@@ -4503,6 +4503,13 @@ tdstNodeInterpret *fn_p_stMathFunctionReal(
             xMin = M_ReturnParam_xValue(p_stValue);
             M_EvalNextParameter(p_stValue);
             xMax = M_ReturnParam_xValue(p_stValue);
+            /* as Rayman Arena (0x00505066): with the bounds the wrong way round it never ended */
+            if (xMax < xMin)
+            {
+                xModulo = xMin;
+                xMin = xMax;
+                xMax = xModulo;
+            }
 
             xModulo = MTH_M_xSub(xMax, xMin);
 
