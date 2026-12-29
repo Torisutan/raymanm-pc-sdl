@@ -5,8 +5,8 @@
 
 typedef struct VID_tdstVideoDescription_
 {
-	long p_szVideoName;
-	long p_szVideoFileName;
+	char *p_szVideoName;
+	char *p_szVideoFileName;
 } VID_tdstVideoDescription;
 
 typedef struct VID_tdstNextVideoToPlay_
