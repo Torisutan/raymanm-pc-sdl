@@ -129,7 +129,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] scenarios and levels against the baseline
 - [x] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
 - [x] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
-- [ ] Rayman Arena, step 1: the edition recognised from the data, its table of commands, its data loaded until the menu appears.
+- [x] Rayman Arena, step 1: the edition recognised from the data, its table of commands, its data loaded until the menu appears.
   Then stop and show the user before step 2
   - [x] the numbers of its script commands paired with those of Rayman M (`docs/ARENA.md`)
   - [x] the edition recognised at the start; numbers read from the scripts go through the edition's table; Rayman M unchanged
@@ -148,7 +148,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
   - [x] its key frames calculated its own way, its pictures with a one-bit alpha; the menu is drawn completely
   - [x] its sounds, which stand in `Sound.cnt` instead of loose files
-  - [ ] the new commands its menu uses; the menu appears
+  - [x] the menu appears and leads through its pages (new game, network, characters); the new commands it uses are all of its network pages: step 3
 - [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
@@ -192,7 +192,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 1: its menu loads, is drawn and heard; the new commands of its menu. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 1 is done, its menu runs; the user looks at it before step 2. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in

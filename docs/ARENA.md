@@ -55,17 +55,33 @@ numbers; every other number is the next one of Rayman M:
 
 | | Arena | Rayman M | new in Arena |
 |---|---|---|---|
-| conditions | 186 | 182 | 141, 183-185 |
-| functions | 517 | 490 | 19, 129-133, 231, 232, 367-370, 419, 428, 430, 437, 441-444, 510-516 |
-| procedures | 908 | 866 | 109, 153, 221, 237, 548-550, 562-564, 639, 640, 691-693, 751, 769-771, 781-784, 889-907 |
+| conditions | 186 | 182 | 142, 183-185 |
+| functions | 517 | 490 | 19, 129-133, 231, 232, 367-370, 419, 428, 430, 436, 441-444, 510-516 |
+| procedures | 908 | 866 | 109, 153, 221, 237, 548-550, 562-564, 639, 640, 691-693, 751, 769-771, 779, 781, 783, 784, 889-907 |
 
 Found with the handlers of both tables and their branches, then checked with the scripts that have the same form in both releases: 445 different
 commands in about 116,000 places, none against the table. Keywords and operators have the same numbers.
 
-Not certain: of procedures 750 and 751 one is Rayman M's 735 and the other new; their code is the same but for a table of virtual functions (network
-variables, step 3).
+Then every command was followed through its handler in both programs, by its number, and what it calls was compared. That decided the neighbours
+whose scripts look alike: 142, 436, 779 and 781 are the new ones, not 141, 437 and 782; and procedure 750 is Rayman M's 735 (a network variable
+with sign), 751 the new one without sign.
 
-The levels use only these of the new ones: conditions 183-185, functions 428, 430, 437, 441-443, procedures 639, 751, 769-771, 781-784.
+The data use only these of the new ones; the menu's all belong to its network pages, whose code is Arena's own (step 3):
+
+| | used in | what it does |
+|---|---|---|
+| condition 185 | menu | is a game of the Ubi.com game service installed (registry); decides whether the button for it is active. Always "no" here |
+| function 428 | menu | a player's number from the place in the game |
+| function 430 | menu | a number of the session, plus 1; 0 without a session |
+| function 436 | menu | an option of a game as a number (435, Rayman M's 420, gives it as text); game -1 is the own one |
+| function 441 | menu | an option by its name (`GameType`, `Map1` to `Map4`, `EndCondition1`, `NbPlayers`, `NbSeries`, `Weapon` ..) |
+| function 442, procedure 784 | menu | result of, and request for, the start by the game service |
+| procedure 779 | menu | takes a player, by the place, to a function of the session |
+| procedure 781 | menu | sets an option of the own game to a number (780, Rayman M's 760, to a text) |
+| procedure 783 | menu | not read yet (0x00568010) |
+| conditions 183, 184 | 29 levels | state of the session (0x004B4410, 0x004B4490) |
+| function 443, procedures 769-771 | 29 levels | not read yet |
+| procedures 639, 751 | 13 levels | 639 not read yet; 751 a network variable without sign |
 
 ## Structures in the level files
 

@@ -509,7 +509,7 @@ M_DEFINE_FUNCTION(eFunc_RA370, "", "", "Func_RA370", fn_p_stNoneFunction, C_NO_P
 M_DEFINE_FUNCTION(eFunc_RA419, "", "", "Func_RA419", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
 M_DEFINE_FUNCTION(eFunc_RA428, "", "", "Func_RA428", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
 M_DEFINE_FUNCTION(eFunc_RA430, "", "", "Func_RA430", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
-M_DEFINE_FUNCTION(eFunc_RA437, "", "", "Func_RA437", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
+M_DEFINE_FUNCTION(eFunc_RA436, "", "", "Func_RA436", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
 M_DEFINE_FUNCTION(eFunc_RA441, "", "", "Func_RA441", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
 M_DEFINE_FUNCTION(eFunc_RA442, "", "", "Func_RA442", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
 M_DEFINE_FUNCTION(eFunc_RA443, "", "", "Func_RA443", fn_p_stNoneFunction, C_NO_PARAM, C_NO_PARAM, 0)
