@@ -30,6 +30,15 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
    as in the original, `SDL_` for what all SDL systems share), or behind the system's fence, as the original does for `U64` and
    `NITRO`. The module's common code knows no system. Decision 3 then means: one renderer for each system, in `GLI/Specif`,
    chosen when building; still no driver interface. SDL_GPU does not exist on the PSP or the Wii.
+9. **Rayman M and Rayman Arena (PC, USA), each true to its original (user, 2026-12-29).** Two editions, never a mixture:
+   - The data decide which edition runs. One program, the edition is set once at the start and does not change.
+   - Rules that stand in the data (scripts, texts, options) come with the data and are not touched.
+   - Each edition has its own table of script commands. Code that is the same is shared; where the two programs differ, both
+     behaviours stay, chosen by the edition, and only where the difference has been seen in both programs.
+   - Rayman M is measured against its reference as before, Arena against its own program. A change for Arena may not move a
+     result of Rayman M.
+   - Saves are kept apart. A LAN game is only for players of the same edition; the others are refused with a message.
+   - A repair of an oversight (decision 7) is checked in each edition on its own.
 
 ## Rules
 
@@ -116,6 +125,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] scenarios and levels against the baseline
 - [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
 - [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
+- [ ] Rayman Arena, step 1: the edition recognised from the data, its table of commands, its data loaded until the menu appears.
+  Then stop and show the user before step 2
+- [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
+- [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
       renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
@@ -181,8 +194,6 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   menu and its texts with the spelling corrected; the race itself through `itribe_gamemode` 6 as the original's scripts expect it.
 - **Public repository (user, 2026-12-29):** github.com/Torisutan/raymanm-pc-sdl. Its history begins with a cleaned state; comments name no
   private paths or reference sources, and that stays a rule for every commit.
-- **Question to the user (2026-12-29):** should the port run the data of Rayman Arena (PC, USA) too? Comparison: `docs/ARENA.md`. Proposal: yes,
-  beside Rayman M, before the LAN menu: first the numbering of the commands and the loader, then the new commands, then the network.
 - **Blocked:** nothing.
 - **Findings:**
   - SDL_GPU against Direct3D 8 (the Phase 3 exe): all levels at five moments each and the scenarios, at most 0.15 % of the pixels of
