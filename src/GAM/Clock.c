@@ -6,15 +6,7 @@
 #include "HIE/HieSpObj.h"
 #include "TMR/Specif/SDL_Timer.h"
 #include "GAM/Specif/PC_SaveSlot.h"
-#ifndef CHEAT_CODE_DELTA_TIME
-	 #define	CHEAT_CODE_DELTA_TIME	1
-#endif
-#ifndef PRF_C_lMaxNbCheatCodeVariable
-	 #define	PRF_C_lMaxNbCheatCodeVariable 3
-#endif
-
-	extern	int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
-	extern	void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
+#include "GAM/Input.h"
 #include "ERM/CpaError.h"
 #include "TMR/TMR.h"
 #include "GLI/Camera.h"

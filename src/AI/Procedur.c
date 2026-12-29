@@ -111,7 +111,6 @@ extern HIE_tdstSuperObject *g_hLastSPOWithChangedFlag;
 
 HIE_tdstSuperObject *DAT_006286B8 = NULL;
 
-extern int a_lCheatCodeVariable[];
 
 
 #include "AI/AI_Struc.h"
@@ -252,20 +251,7 @@ IPT_tdxHandleToEntryElement g_xKeyRight = 0;
 IPT_tdxHandleToEntryElement g_xKeySpeedUp = 0;
 unsigned char g_bCancelKeyboardInertia = 0;
 
-#ifndef CHEAT_CODE_DELTA_TIME
-	 #define	CHEAT_CODE_DELTA_TIME	1
-#endif
-#ifndef PRF_C_lMaxNbCheatCodeVariable
-	 #define	PRF_C_lMaxNbCheatCodeVariable 3
-#endif
-#ifndef CHEAT_CODE_INVERT_PAD
-	 #define	CHEAT_CODE_INVERT_PAD	2
-#endif
-#ifndef CHEAT_CODE_RANDOM_PAD
-	 #define	CHEAT_CODE_RANDOM_PAD	3
-#endif
-		extern	void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable] )(void);
-		extern	int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+#include "GAM/Input.h"
 
 #include "MTH/MTH_Real.h"
 
@@ -5454,17 +5440,17 @@ tdstNodeInterpret *FUN_004d6a10(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
     {
     case eProc_RM661:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        a_lCheatCodeVariable[1] = (M_GetSetParam_lValue(&stParam) != 0);
+        a_lCheatCodeVariable[CHEAT_CODE_DELTA_TIME] = (M_GetSetParam_lValue(&stParam) != 0);
         break;
 
     case eProc_RM662:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        a_lCheatCodeVariable[2] = (M_GetSetParam_lValue(&stParam) != 0);
+        a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD] = (M_GetSetParam_lValue(&stParam) != 0);
         break;
 
     case eProc_RM663:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        a_lCheatCodeVariable[3] = (M_GetSetParam_lValue(&stParam) != 0);
+        a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD] = (M_GetSetParam_lValue(&stParam) != 0);
         break;
 
     case eProc_RM664:

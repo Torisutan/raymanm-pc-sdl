@@ -1145,8 +1145,7 @@ tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, t
 unsigned char AI_g_ucLastMarioPadUsed = 0;
 
 extern long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
-extern int a_lCheatCodeVariable[4];
-extern void (*a_p_fnCheatCodeFonction[4])(void);
+#include "GAM/Input.h"
 
 /* 0x004CE880 */
 tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(
@@ -1319,8 +1318,8 @@ tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(
             else if (iYValue < 0) iYValue = (iYValue * -100) / ((int)cJoystickYmin - cJoystickYcenter);
             AI_PAD_lCurXValue = iXValue;
             AI_PAD_lCurYValue = iYValue;
-            if (a_lCheatCodeVariable[3]) (*a_p_fnCheatCodeFonction[3])();
-            if (a_lCheatCodeVariable[2]) (*a_p_fnCheatCodeFonction[3])();
+            if (a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
+            if (a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_INVERT_PAD])();
             if (AI_PAD_lCurXValue != iXValue) iXValue = AI_PAD_lCurXValue;
             if (AI_PAD_lCurYValue != iYValue) iYValue = AI_PAD_lCurYValue;
             xSquare = MTH_M_xLongToReal(iXValue * iXValue + iYValue * iYValue);

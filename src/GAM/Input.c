@@ -109,12 +109,6 @@ void fnIncDeltaTime(void)
 
 unsigned char g_ucDisplayWaypoints = 0;
 
-#define				PRF_C_lMaxNbCheatCodeVariable 4
-#define				CHEAT_CODE0	0
-#define				CHEAT_CODE_DELTA_TIME	1
-#define				CHEAT_CODE_INVERT_PAD	2
-#define				CHEAT_CODE_RANDOM_PAD 3
-
 int				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};
 
 #include <string.h>
