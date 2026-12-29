@@ -37,6 +37,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
      behaviours stay, chosen by the edition, and only where the difference has been seen in both programs.
    - Rayman M is measured against its reference as before, Arena against its own program. A change for Arena may not move a
      result of Rayman M.
+   - **Loaders (user, 2026-12-29: an elegant way for both, as in the Rayman 2 port).** Each module reads its structures from the file's
+     image in its `Specif` folder and builds the engine's own: `fn_h_Load3dData`, `fn_h_LoadGeometricObject` and so on. Only the loaders
+     know the editions' layouts and command numbers; the rest of the engine has one set of structures. The same loaders widen the pointers
+     for 64-bit and turn the byte order for the Wii.
    - Saves are kept apart. A LAN game is only for players of the same edition; the others are refused with a message.
    - A repair of an oversight (decision 7) is checked in each edition on its own.
 
@@ -129,7 +133,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   Then stop and show the user before step 2
   - [x] the numbers of its script commands paired with those of Rayman M (`docs/ARENA.md`)
   - [x] the edition recognised at the start; numbers read from the scripts go through the edition's table; Rayman M unchanged
-  - [ ] structures in the level files that differ from Rayman M's, found by comparing the two programs' loaders and data
+  - [ ] loaders for each module (decision 9; the item of Phase 6 done early): Rayman M first, on 32-bit, beside the relocated image
+    until every pointer of the `.ptr` tables is reached
+  - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
+  - [ ] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
   - [ ] its sounds, which stand in `Sound.cnt` instead of loose files
   - [ ] the new commands its menu uses; the menu appears
 - [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
@@ -149,7 +156,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ### Phase 6: 64-bit
 - [ ] pointer-in-integer sites fixed; warnings for them are errors
-- [ ] level loader that converts the 32-bit image to native structures, using the `.ptr` tables and typed layouts
+- [ ] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS
 - [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
 - [ ] the loader and the save files also convert the byte order (Wii)
@@ -175,7 +182,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 1: the structures of its level files (`docs/ARENA.md`). Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 1: the module loaders (decision 9), Rayman M first. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in

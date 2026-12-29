@@ -74,9 +74,11 @@ offsets of 757 functions that both programs have, but not with the same bytes, s
 
 | structure | shift | seen in |
 |---|---|---|
-| 3D data of an actor (`GAM/Actions/3dData.h`) | 0x8E > 0x90, from 0x90 on 4 bytes more | 24 functions at 0x90 alone |
-| geometric object (`GEO/GeoObj.h`) | from 0x0C on 4 bytes more: a field before `d_xListOfElementsTypes` | 11 functions at 0x0C, 16 at 0x20 |
+| 3D data of an actor (`GAM/Actions/3dData.h`) | 0x8E > 0x90, from 0x90 on 4 bytes more: the forced frame at 0x8C is a `float`, in Rayman M an `unsigned short` | 24 functions at 0x90 alone |
+| geometric object (`GEO/GeoObj.h`) | from 0x0C on 4 bytes more: a new byte at 0x0C, 0 in a new object, read by the drawing functions; 0x58 bytes in all, in Rayman M 0x54 | 11 functions at 0x0C, 16 at 0x20 |
 | camera (`AI/CAM_Shooter.c`) | 0x10 more from 0x2C or 0x84 on, 0x1C more from 0x1A0 on | 12 functions at 0x1A0 |
 
-Open: whether the camera's structure is in the files or only in memory, and structures whose functions were changed too much to be compared. Other
+The camera's structure is not in the files: the engine has four of them in its own memory (`a_stCamShooter`).
+
+Open: what the bits of the new byte mean, and structures whose functions were changed too much to be compared. Other
 shifts belong to objects of the network and the sound library, which are not in the files.
