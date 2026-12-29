@@ -4,6 +4,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLI.h"
 #include "GAM.h"
+#include "GAM/Edition.h"
 #include "TXT/DisplayText.h"
 #include "GLI/u_Draw.h"
 #include "GLI/Object.h"
@@ -874,6 +875,8 @@ void TXT_GetBoundingBox(int Index, int* x1, int* y1, int* x2, int* y2)
         else if (fRatioVpt < 0.75f)
             TXT_g_CurrentWidthRatio = fRatioVpt * (float)(1.0f / 0.75f);
 
+        if (GAM_g_eEdition == GAM_eRaymanArena) /* 0x00565405: Rayman M measures with the font of the string before */
+            g_ucCurrentNumFont = 0;
         ComputePixelWidthAndHeightOfString((unsigned char *)p->pString, &W, &H);
         *x1 = (int)((double)p->a3_Pos[0] * 0.1f);
         if (p->pString[0] == '\\')
