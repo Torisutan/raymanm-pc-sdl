@@ -4096,7 +4096,6 @@ long FUN_00422960(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, unsigned l
     GEO_tdstElementIndexedTriangles *p_stElement;
     GLI_tdstMultiMaterial *p_stMulti;
 
-    p_stElement = (GEO_tdstElementIndexedTriangles *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[GLI_BIG_GLOBALS->wUnknown_5A6D0];
     while (DAT_008473D0->c_Flags & 0x40)
     {
         if (DAT_008473D0->c_Operator == 8 && !DAT_00611266)
@@ -4117,7 +4116,6 @@ long FUN_00422960(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, unsigned l
         {
         case 0xFF:
             (*p_lPass)++;
-            p_stElement = (GEO_tdstElementIndexedTriangles *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[GLI_BIG_GLOBALS->wUnknown_5A6D0];
             continue;
         case 2:
             if (DAT_008473D0->c_ColorOperator == 2)
@@ -4257,6 +4255,8 @@ long FUN_00422960(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, unsigned l
             DAT_008473A0.lZFunc = GLI_C_lDepthEqual;
             DAT_00611266 = 1;
         }
+        /* not before: for what comes from the sorted list the number is that of the element drawn last */
+        p_stElement = (GEO_tdstElementIndexedTriangles *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[GLI_BIG_GLOBALS->wUnknown_5A6D0];
         if (p_stElement->xUnknown32 != 0)
         {
             DAT_008473A0.lAlphaTest = 0;
