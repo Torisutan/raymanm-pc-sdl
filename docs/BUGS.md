@@ -34,6 +34,7 @@
 | 30 | `GAM/Actions/cineinfo.c` `CAM_fn_vRemindSpeed`, `Pos`, `Time`; `GAM/Chat.c` | A table is moved one place with `memcpy`, whose source and target may not overlap; it worked with the library of VC6. | `memmove`. |
 | 31 | `TXT/DisplayText.c` `TXT_vDrawAStringOnLine`, `ComputePixelWidthAndHeightOfString` | A format code (`\f`, `\z`, `\c`) without its end makes the program copy from there to address 0: a crash, also from the name of a player or a game on the network. A number of more than four digits is written past its five bytes, a line of 300 characters or more past its buffer. | Such a code ends with the text; four digits of a number and 299 characters of a line are taken. |
 | 32 | `AI/ProcRay2.c`, a date as text; `GAM/Engine.c`, `Initeng.c`, `SnapShot.c`, paths of the data; `NET/netgamehostinit.cpp`, `netonline.cpp`, `netgamelog.cpp` | The text can be longer than its buffer: a year of five digits (a time of more than 62 minutes), a long game folder, long names in the host's settings. | Buffers for the longest text. |
+| 33 | `GAM/Basic.c` `fn_lAToI`, the number behind the name of a level | The test for a wrong text can never be true (`< '0'` and `> '9'`), so the error is never reported. | `or`. |
 
 # Original bugs still open
 
@@ -60,4 +61,4 @@
 | `GLI/Specif/PC_DrawObj.c` `FUN_00413AB0`, wave effect on see-through elements | They are drawn later, from the sorted list, but the effect puts the points of the object drawn last back in place, not those of their own: wrong points, or a crash if that object is gone. | Seen with the effect forced on (crash at a change of level). No script of the game uses the effect. |
 | `HIE/HiePick.c` `fn_xIntersectSegmentWithRepositioningSuperObject` | `!bits & 0x200` is always 0: the test whether an actor takes shadows (`GAM_C_CustBitShadowOnMe`) never works, so every actor is hit by the line. | The same in Rayman Arena. Not repaired: scripts and cameras use this function too, and with the test most actors would no longer be found. |
 | `AI/Function.c` `fn_p_stWayFunction` | For an actor without a way the results "no waypoint" and "no capability" are overwritten with the number -1. | Read in the source. Used by the scripts; whether one asks an actor without a way is not known. |
-| `GAM/Basic.c` `fn_lAToI` | The test for a wrong text can never be true (`< '0'` and `> '9'`), so the error is never reported. | Read in the source; no effect on the game. |
+| `SPO/HieDraw.c`, drawing of the objects fixed on the screen | `ulFlags \|= 0x40000` stands where a test of the flag was meant: every object gets the flag and is cut at the fixed frame. | Read in the source. Not repaired: nothing sets the flag, so with the test no object would be cut any more. |

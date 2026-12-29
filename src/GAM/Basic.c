@@ -72,7 +72,7 @@ void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 /* 0x0042D310 */
 long fn_lAToI(char *szString)
 {
-    if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
+    if ((szString[0]<'0'||szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
     {
         M_GameFatalError(E_uwGameAToIBadEntry);
     }

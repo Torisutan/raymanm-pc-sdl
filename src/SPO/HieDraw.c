@@ -98,10 +98,10 @@ unsigned char HIE_fn_bSendSPOToFixViewport(GLD_tdstViewportAttributes* p_stFixVi
     HIE_fn_bInitCameraMatrixStack(p_stFixViewportAttr);
     for (xI = 0, hSPO = (HIE_tdstSuperObject**)gd_hFixSPO; xI < g_xFixIndex; xI++, hSPO++)
     {
-        if ((*hSPO)->ulFlags |= 0x40000)
+        if (((*hSPO)->ulFlags |= 0x40000) != 0)
             GAM_fn_vClipFixObject(p_stFixViewportAttr);
         HIE_fn_vSendSPOToFixViewport(p_stFixViewportAttr, (*hSPO), _lDrawMask & (*hSPO)->lDrawModeMask, 0);
-        if ((*hSPO)->ulFlags |= 0x40000)
+        if (((*hSPO)->ulFlags |= 0x40000) != 0)
             GAM_fn_vResetClipFixObject(p_stFixViewportAttr);
     }
     GLI_fn_SinusEffect_vSetState(cSaveSinusEffectState);
