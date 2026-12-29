@@ -130,10 +130,25 @@ tdstNodeInterpret *FUN_004F3C20(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         FUN_0049B7E0(p_SuperObjPerso, FUN_0049C670(ucVarId, ulFlag, ulMode, 0, lTimeOut, stParam.uParam.lValue, p_vVariable));
         break;
+    case eProc_RA751:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        FUN_0049B7E0(p_SuperObjPerso, NET_fn_p_vNewUnsignedVar(ucVarId, ulFlag, ulMode, 0, lTimeOut, stParam.uParam.lValue, p_vVariable));
+        break;
     default:
         fn_vOnAIErm_M_UpdateLastError(40, 0);
         break;
     }
+    return p_stTree;
+}
+
+/* Rayman Arena, 0x00511BE0: four numbers for the session, without one they are only read */
+tdstNodeInterpret *fn_p_stNetFourNumbers(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    tdstGetSetParam stParam;
+    long i;
+
+    for (i = 0; i < 4; i++)
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     return p_stTree;
 }
 

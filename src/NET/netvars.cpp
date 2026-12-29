@@ -313,6 +313,35 @@ extern "C" void *FUN_0049C670(unsigned long ulVarId, unsigned long ulFlag, unsig
     return new CUnknown0049BB30(new CUnknown00595690(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
 }
 
+/* Rayman Arena, 0x004B3BF0 */
+void CUnknownArena005C19E8::fv_vUnknown8(CUnknown00544A40 *po_Bits)
+{
+    m_lOld = *m_p_lValue;
+    if (m_uiBits > 24)
+        FUN_00544B00(po_Bits, *m_p_lValue);
+    else
+        FUN_00544B60(po_Bits, *m_p_lValue, m_uiBits);
+}
+
+/* Rayman Arena, 0x004B3C50 */
+void CUnknownArena005C19E8::fv_vUnknownC(CUnknown00544800 *po_Bits)
+{
+    if (m_uiBits > 24)
+        *m_p_lValue = FUN_00544830(po_Bits);
+    else
+        *m_p_lValue = FUN_005448A0(po_Bits, m_uiBits);
+}
+
+/* Rayman Arena, 0x004B3A20 */
+extern "C" void *NET_fn_p_vNewUnsignedVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
+{
+    if (lTimeOut == 0)
+        lTimeOut = 50;
+    if (ulFlag & 1)
+        return new CUnknown0049BC00(new CUnknownArena005C19E8(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+    return new CUnknown0049BB30(new CUnknownArena005C19E8(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+}
+
 /* 0x0049C770 */
 extern "C" void *FUN_0049C770(unsigned long ulVarId, unsigned long ulFlag, long *p_lVariable)
 {

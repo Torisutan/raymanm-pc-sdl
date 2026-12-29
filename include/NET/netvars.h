@@ -14,6 +14,7 @@ void *FUN_0049BF80(unsigned long ulVarId, unsigned long ulFlag, unsigned long ul
 void *FUN_0049C270(unsigned long ulVarId, unsigned long ulFlag, long l1, long l2, unsigned long ulMode, long l3, long lTimeOut, float *p_fVariable);
 void *FUN_0049C380(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable);
 void *FUN_0049C670(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable);
+void *NET_fn_p_vNewUnsignedVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable);
 void *FUN_0049C770(unsigned long ulVarId, unsigned long ulFlag, long *p_lVariable);
 void *FUN_0049C7B0(unsigned long ulVarId, unsigned long ulFlag, char *p_cVariable);
 

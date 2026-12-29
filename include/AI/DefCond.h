@@ -187,6 +187,6 @@ M_DEFINE_CONDITION(eCond_NetIsPlayerConnected, "", "", "Func_NetIsPlayerConnecte
 
 /* Rayman Arena only, by its numbers */
 M_DEFINE_CONDITION(eCond_RA142, "", "", "Cond_RA142", fn_p_stNoneCondition, C_NO_PARAM, 1)
-M_DEFINE_CONDITION(eCond_RA183, "", "", "Cond_RA183", fn_p_stNoneCondition, C_NO_PARAM, 0)
+M_DEFINE_CONDITION(eCond_RA183, "", "", "Cond_RA183", fn_p_stNetIsEveryoneReady, C_NO_PARAM, 0)
 M_DEFINE_CONDITION(eCond_RA184, "", "", "Cond_RA184", fn_p_stNoneCondition, C_NO_PARAM, 0)
 M_DEFINE_CONDITION(eCond_RA185, "", "", "Cond_RA185", fn_p_stNoneCondition, C_NO_PARAM, 0)

@@ -168,6 +168,12 @@ extern "C" void FUN_0049B700(void)
     FUN_0049CFD0()->FUN_0049DAC0();
 }
 
+/* Rayman Arena, 0x004B4410: whether all players are ready, without a session always */
+extern "C" long NET_fn_bIsEveryoneReady(void)
+{
+    return DAT_0062757C == NULL;
+}
+
 /* 0x0049B710 */
 extern "C" long FUN_0049B710(void)
 {

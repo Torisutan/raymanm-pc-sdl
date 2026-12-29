@@ -71,6 +71,13 @@ tdstNodeInterpret *FUN_00502330(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	return p_stTree;
 }
 
+/* Rayman Arena, 0x005222A0 */
+tdstNodeInterpret *fn_p_stNetIsEveryoneReady(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	*p_lValue = NET_fn_bIsEveryoneReady();
+	return p_stTree;
+}
+
 /* 0x005020C0 */
 tdstNodeInterpret *FUN_005020C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {

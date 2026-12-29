@@ -37,6 +37,7 @@ typedef struct CAM_Shooter_
 	struct HIE_tdstSuperObject_ * pTargetSkin;
 	struct HIE_tdstSuperObject_ * pMultiControl;
 	struct HIE_tdstSuperObject_ * apMainActors[4];
+	struct HIE_tdstSuperObject_ * apMainActorSkins[4];	/* Rayman Arena: the object of each of them that is hit */
 	short iNumberOfMainActors;
 	struct GLD_tdstViewportAttributes_ * p_stViewport;
 	struct tdstCineinfo_ * hCineInfo;

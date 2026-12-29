@@ -64,6 +64,15 @@ public:
     long         m_lOld;
 };
 
+/* Rayman Arena, 0x005C19E8: the same without sign */
+class CUnknownArena005C19E8 : public CUnknown00595690
+{
+public:
+    CUnknownArena005C19E8(unsigned int uiBits, long *p_lValue) : CUnknown00595690(uiBits, p_lValue) {}
+    virtual void fv_vUnknown8(CUnknown00544A40 *po_Bits);
+    virtual void fv_vUnknownC(CUnknown00544800 *po_Bits);
+};
+
 CUnknown00544800 *FUN_0054CEB0(CUnknown00544800 *po_Bits, CUnknown0054CEA0 &r_oFlags);
 CUnknown00544A40 *FUN_0054CED0(CUnknown00544A40 *po_Bits, CUnknown0054CEA0 &r_oFlags);
 

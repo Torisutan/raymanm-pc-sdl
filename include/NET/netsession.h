@@ -23,6 +23,7 @@ long FUN_0049B5D0(long lGame, char *szName, char *szValue);
 long FUN_0049B660(void);
 void FUN_0049B6A0(void);
 void FUN_0049B700(void);
+long NET_fn_bIsEveryoneReady(void);
 long FUN_0049B710(void);
 long FUN_0049B730(void);
 long FUN_0049B750(struct HIE_tdstSuperObject_ *hPerso);

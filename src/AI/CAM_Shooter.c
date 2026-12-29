@@ -103,6 +103,7 @@
 #include "AI/DsgMem.h"
 #include "GLI/Material.h"
 #include "AGO/AGO_pub.h"
+#include "GAM/Edition.h"
 #include "GAM/GamOpt.h"
 #include "AI/GSParam.h"
 #include "SND/sound3D.h"
@@ -477,6 +478,7 @@ tdstNodeInterpret* fn_p_AddMainActor(HIE_tdstSuperObject* p_SuperObjPerso, tdstN
     if (fn_bIsValidObject(pMainActor) && pcs->iNumberOfMainActors < 4)
     {
         pcs->apMainActors[pcs->iNumberOfMainActors] = pMainActor;
+        pcs->apMainActorSkins[pcs->iNumberOfMainActors] = NULL;
         pcs->iNumberOfMainActors++;
     }
     return p_stTree;
@@ -500,10 +502,32 @@ tdstNodeInterpret* fn_p_RemoveMainActor(HIE_tdstSuperObject* p_SuperObjPerso, td
         if (pcs->apMainActors[k] == pMainActor)
             bFound = 1;
         if (bFound && k < 3)
+        {
             pcs->apMainActors[k] = pcs->apMainActors[k + 1];
+            pcs->apMainActorSkins[k] = pcs->apMainActorSkins[k + 1];
+        }
     }
     if (bFound)
         pcs->iNumberOfMainActors--;
+    return p_stTree;
+}
+
+/* Rayman Arena, 0x00516D20 */
+tdstNodeInterpret* fn_p_SetMainActorSkin(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stValue;
+    HIE_tdstSuperObject* pSkin;
+    struct CAM_Shooter_* pcs;
+    long lIndex;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pSkin = fn_h_StandardGameGetSuperObject(stValue.uParam.p_stEngObjValue->h_StandardGame);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lIndex = stValue.uParam.lValue;
+    hCineInfo = CSH_M_hCineInfo(p_SuperObjPerso);
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    if (fn_bIsValidObject(pSkin) && lIndex >= 0 && lIndex < pcs->iNumberOfMainActors)
+        pcs->apMainActorSkins[lIndex] = pSkin;
     return p_stTree;
 }
 
@@ -1183,6 +1207,21 @@ void FUN_004FB010(struct CAM_Shooter_* pcs)
     }
 }
 
+/* the actor aimed at: in Rayman Arena (0x005173B0) the main actor with the skin that is hit, or none */
+static HIE_tdstSuperObject* fn_pGetAimedActor(struct CAM_Shooter_* pcs, HIE_tdstSuperObject* pHit)
+{
+    int i;
+
+    if (GAM_g_eEdition == GAM_eRaymanM)
+        return pHit;
+    for (i = 0; i < pcs->iNumberOfMainActors; i++)
+    {
+        if (pcs->apMainActorSkins[i] == pHit)
+            return pcs->apMainActors[i];
+    }
+    return NULL;
+}
+
 /* 0x004FB0A0 */
 void FUN_004FB0A0(struct CAM_Shooter_* pcs)
 {
@@ -1205,7 +1244,7 @@ void FUN_004FB0A0(struct CAM_Shooter_* pcs)
             bLocked = 1;
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_hSuperObjectHit->hGlobalMatrix->stTransformMatrix.stCol_3);
             pcs->vViewFinderPosition.xZ += 1.0f;
-            *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = g_hSuperObjectHit;
+            *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = fn_pGetAimedActor(pcs, g_hSuperObjectHit);
         }
         else
         {
@@ -1218,6 +1257,8 @@ void FUN_004FB0A0(struct CAM_Shooter_* pcs)
         fn_GetPersoSighting((MTH3D_tdstVector*)pcs->avExternDsgVarVector[0], pcs->pTargetActor);
     }
 
+    if (!bLocked && GAM_g_eEdition == GAM_eRaymanArena)
+        *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = NULL;
     FUN_004F9760(&v2D, &pcs->vViewFinderPosition, pcs->p_stViewport);
     MTH3D_M_vCopyVector(&vIcon, &v2D);
     v2D.xX -= pcs->xViewFinderWidth_2;
@@ -1271,7 +1312,7 @@ void FUN_004FB390(struct CAM_Shooter_* pcs)
             bLocked = 1;
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_hSuperObjectHit->hGlobalMatrix->stTransformMatrix.stCol_3);
             pcs->vViewFinderPosition.xZ += 1.0f;
-            *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = g_hSuperObjectHit;
+            *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = fn_pGetAimedActor(pcs, g_hSuperObjectHit);
         }
         else
         {
@@ -2058,7 +2099,7 @@ void FUN_004FE1E0(struct CAM_Shooter_* pcs)
                 bLocked = 1;
                 MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_hSuperObjectHit->hGlobalMatrix->stTransformMatrix.stCol_3);
                 pcs->vViewFinderPosition.xZ += 1.0f;
-                *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = g_hSuperObjectHit;
+                *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = fn_pGetAimedActor(pcs, g_hSuperObjectHit);
             }
             else
             {
@@ -2070,6 +2111,8 @@ void FUN_004FE1E0(struct CAM_Shooter_* pcs)
             MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vOrigin, &vDir);
         }
 
+        if (!bLocked && GAM_g_eEdition == GAM_eRaymanArena)
+            *(HIE_tdstSuperObject**)pcs->apExternDsgVarPerso[1] = NULL;
         FUN_004F9760(&v2D, &pcs->vViewFinderPosition, pcs->p_stViewport);
         if (v2D.xX < -5.0f || v2D.xX > 105.0f || v2D.xY < 0.0f)
         {

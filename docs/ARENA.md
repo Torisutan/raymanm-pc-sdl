@@ -79,9 +79,16 @@ The data use only these of the new ones; the menu's all belong to its network pa
 | procedure 779 | menu | takes a player, by the place, to a function of the session |
 | procedure 781 | menu | sets an option of the own game to a number (780, Rayman M's 760, to a text) |
 | procedure 783 | menu | not read yet (0x00568010) |
-| conditions 183, 184 | 29 levels | state of the session (0x004B4410, 0x004B4490) |
-| function 443, procedures 769-771 | 29 levels | not read yet |
-| procedures 639, 751 | 13 levels | 639 not read yet; 751 a network variable without sign |
+| condition 183, procedure 769 | 29 levels | 769 says "ready" to the session, 183 is true when all are (0x004B4460, 0x004B4410); without a session always |
+| condition 184, procedure 770 | 29 levels | 770 begins to agree on a common time, 184 is true when it is known (0x004B44E0, 0x004B4490); from then on it is what `NetGetCurrentTime` gives |
+| function 443, procedure 771 | 29 levels | a number from the session, 0 without one (0x004B4580), and four numbers for it (0x004B4550); in tournaments |
+| procedure 639 | 13 levels | the skin of a main actor of the camera, by its place in the list: a shot that hits the skin counts for the actor |
+| procedure 751 | 13 levels | a network variable without sign |
+
+Of the session's commands only what they do without a session is written.
+
+**Aiming** (0x005189C0, 0x00518CD0, 0x0051BE60): the actor aimed at is the main actor whose skin the line hits; in the first and the
+third function it is none if the line hits no actor, where Rayman M keeps the last one.
 
 ## Structures in the level files
 
