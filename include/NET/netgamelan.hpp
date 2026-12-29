@@ -55,7 +55,7 @@ public:
     char          *FUN_004B0790(void);
     unsigned short FUN_004B07A0(void);
     unsigned short FUN_004B07B0(void);
-    __int64        FUN_004B07C0(char *p_cId);
+    long long        FUN_004B07C0(char *p_cId);
     char          *FUN_004B0850(clDataList *po_List, int *p_iSize);
     bool           FUN_004B0970(const char *p_cData, clDataList *po_List);
     void           FUN_00570030(char *p_cHead, int iSize);
@@ -76,7 +76,7 @@ public:
     int                         m_iUnknown50C;
     int                         m_iUnknown510;
     int                         m_iUnknown514;
-    __int64                     m_llNbIds;
+    long long                     m_llNbIds;
     tdfnUnknown004B0680         m_pf_vUnknown520;
     char                        m_a129_cUnknown524[129];
     char                        m_a129_cAddress[129];
@@ -85,9 +85,9 @@ public:
     unsigned short              m_uwBroadcastPort;
     char                        m_a129_cMask[129];
     unsigned short              m_uwOnline;
-    __int64                     m_llInterval;
-    __int64                     m_llElapsed;
-    __int64                     m_llTime;
+    long long                     m_llInterval;
+    long long                     m_llElapsed;
+    long long                     m_llTime;
     int                         m_bInterval;
 };
 

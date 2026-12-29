@@ -35,7 +35,7 @@ unsigned char IPT_fn_bIsPadHistoricElement(unsigned long _ulElement)
 }
 
 /* 0x004071F0 */
-void __cdecl IPT_fn_vActualizeHistoric(void)
+void IPT_fn_vActualizeHistoric(void)
 {
     long            i,j;
     long            lPadNumber;

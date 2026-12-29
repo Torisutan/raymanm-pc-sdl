@@ -38,7 +38,7 @@
 char gcGlobAleat = 0;
 
 /* 0x00441BD0 */
-void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MTH3D_tdstVector *p_stVector,
+void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MTH3D_tdstVector *p_stVector,
                                            unsigned long ulObstacleType, long lMultiTextureIndex)
 {
     DNM_tdstReport      *p_stDynamReport;
@@ -135,7 +135,7 @@ void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MT
 }
 
 /* 0x00441E80 */
-void __cdecl fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject *hCharacter,
+void fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject *hCharacter,
                                                      HIE_tdstSuperObject *_h_LastCollidedCharacter)
 {
     DNM_tdstReport   *p_stDynamReport;
@@ -197,7 +197,7 @@ void InitArrayOfDynamicFunction(DNM_tdstDynamics* (**p_fnDynamicFunction)(DNM_td
 }
 
 /* 0x00441F40 */
-void *__cdecl fn_h_GetCurrentDNMIdCard(HIE_tdstSuperObject *p_SuperObjPerso)
+void *fn_h_GetCurrentDNMIdCard(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     tdxHandleToState hCurrentState =
         fn_h3dDataGetCurrentState(M_GetMSHandle(p_SuperObjPerso, 3dData));
@@ -208,7 +208,7 @@ void *__cdecl fn_h_GetCurrentDNMIdCard(HIE_tdstSuperObject *p_SuperObjPerso)
 }
 
 /* 0x00441F60 */
-void __cdecl fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject *p_SuperObjPerso, short sLastFrame)
+void fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject *p_SuperObjPerso, short sLastFrame)
 {
     MS_tdxHandleToDynam h_Dynam;
     DNM_tdstDynamics *p_stDynamics;
@@ -233,7 +233,7 @@ void __cdecl fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject *p_SuperObj
 }
 
 /* 0x00441FC0 */
-void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
+void fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
 {
     AI_tdstMind         *p_stMind;
     MS_tdxHandleToBrain  h_Brain;
@@ -263,7 +263,7 @@ void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
 }
 
 /* 0x00442050 */
-void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj)
+void fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj)
 {
     MS_tdxHandleToDynam h_Dynam;
     DNM_tdstDynamics *p_stDynamics;
@@ -296,7 +296,7 @@ void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperOb
 }
 
 /* 0x00442120 */
-void __cdecl fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj)
+void fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj)
 {
     unsigned long              ulCurrentBits;
     MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);

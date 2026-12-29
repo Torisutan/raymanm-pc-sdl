@@ -5,8 +5,6 @@
 using namespace usnd;
 
 /* 0x004704E0 */
-SND_M_SingleInst(CMicroManager)
-
 CMicroManager &DAT_00626CFC = SND_M_LookupSingleInst(CMicroManager);
 
 /* 0x00470550 */

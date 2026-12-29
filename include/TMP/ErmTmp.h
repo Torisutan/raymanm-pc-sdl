@@ -95,8 +95,8 @@ EXTERN unsigned char g_ucTMPModuleId
 
 #if defined(__ERROR_STRINGS__)
 
-EXTERN CPA_EXPORT char * g_a_szTMPInformationModule []
-#if defined(D_TMP_VariableDefine) && !defined(CPA_WANTS_IMPORT)
+EXTERN char * g_a_szTMPInformationModule []
+#if defined(D_TMP_VariableDefine)
 = {C_szTMPVersion, C_szTMPFullName, C_szTMPDate}
 #endif
 ;

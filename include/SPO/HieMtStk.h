@@ -5,7 +5,6 @@
 extern "C" {
 #endif
 
-#include "cpa_expt.h"
 #include "acp_base.h"
 #include "HDL/HDL.h"
 #include "GEO.h"
@@ -28,55 +27,55 @@ extern GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix ;
 extern long HIE_g_lNbMatrixInStack ;
 
 
-extern CPA_EXPORT
+extern 
 void HIE_fn_vCreateMatrixStack(void);
 
-extern CPA_EXPORT
+extern 
 void HIE_fn_vDestroyMatrixStack(void);
 
 
-extern CPA_EXPORT void
+extern void
 HIE_fn_vInitMatrixStack(void) ;
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bLoadIdentity(void);
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bPopMatrix(void);
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bLoadMatrix(GEO_tdxHandleToMatrix _hMatrix);
 
-extern CPA_EXPORT void
+extern void
 HIE_fn_vResetMatrixStack(void);
 
-extern CPA_EXPORT GEO_tdxHandleToMatrix
+extern GEO_tdxHandleToMatrix
 GEO_fn_hCreateMatrix(void);
 
-extern CPA_EXPORT void
+extern void
 GEO_fn_vDestroyMatrix(GEO_tdxHandleToMatrix _hMatrix);
 
 #define GEO_M_vCopyMatrix(a,b) {POS_fn_vCopyMatrix((a),(b));}
 
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bStoreMatrix( GEO_tdxHandleToMatrix _hMatrix );
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVpt);
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bPushOnCameraMatrixStack(GEO_tdxHandleToMatrix _hMatrix);
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bStoreOnCameraMatrixStack(GEO_tdxHandleToMatrix _hMatrix);
 
-extern CPA_EXPORT ACP_tdxBool
+extern ACP_tdxBool
 HIE_fn_bPopOnCameraMatrixStack();
 
-extern CPA_EXPORT void HIE_fn_vSetCurrentInCamCoordsMatrix (POS_tdstCompletePosition  *p_stMatrix);
+extern void HIE_fn_vSetCurrentInCamCoordsMatrix (POS_tdstCompletePosition  *p_stMatrix);
 
-extern CPA_EXPORT POS_tdstCompletePosition * HIE_fn_pGetCurrentInCamCoordsMatrix (void);
+extern POS_tdstCompletePosition * HIE_fn_pGetCurrentInCamCoordsMatrix (void);
 
 #ifdef  __cplusplus
 }

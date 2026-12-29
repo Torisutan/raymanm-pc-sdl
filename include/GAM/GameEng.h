@@ -32,29 +32,29 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex);
 void fn_vBuildWorldTree();
 void fn_vEngine();
 
-extern CPA_EXPORT void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObject);
-extern CPA_EXPORT void fn_vDestructAllFatherSonLinks(void);
-extern CPA_EXPORT ACP_tdxBool fn_bMoveCharacterAtPosition(HIE_tdxHandleToSuperObject _hCharacter,MTH_tdxReal _xX,MTH_tdxReal _xY,MTH_tdxReal _xZ);
-extern CPA_EXPORT ACP_tdxBool GAM_fn_bIsPersoUnderWater(HIE_tdxHandleToSuperObject _hCharacter);
-extern CPA_EXPORT void GAM_fn_vMoveCharacterOneAtCharacterTwoPosition(HIE_tdxHandleToSuperObject _hCharacterOne,HIE_tdxHandleToSuperObject _hCharacterTwo);
+extern void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObject);
+extern void fn_vDestructAllFatherSonLinks(void);
+extern ACP_tdxBool fn_bMoveCharacterAtPosition(HIE_tdxHandleToSuperObject _hCharacter,MTH_tdxReal _xX,MTH_tdxReal _xY,MTH_tdxReal _xZ);
+extern ACP_tdxBool GAM_fn_bIsPersoUnderWater(HIE_tdxHandleToSuperObject _hCharacter);
+extern void GAM_fn_vMoveCharacterOneAtCharacterTwoPosition(HIE_tdxHandleToSuperObject _hCharacterOne,HIE_tdxHandleToSuperObject _hCharacterTwo);
 
-extern CPA_EXPORT void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSuperObj,ACP_tdxBool bForcedActivity);
+extern void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSuperObj,ACP_tdxBool bForcedActivity);
 
-extern CPA_EXPORT long GAM_fn_lGetNbPersoActive();
-extern CPA_EXPORT unsigned char GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj);
+extern long GAM_fn_lGetNbPersoActive();
+extern unsigned char GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj);
 
 #if defined(USE_PROFILER)
 extern void GAM_fn_vShowRasters();
 #endif
 
 #if defined(ACTIVE_EDITOR)
-extern CPA_EXPORT void GAM_fn_vFillHierarchyBeforeEditor(void);
-extern CPA_EXPORT void GAM_fn_vFillHierarchyAfterEditor(void);
+extern void GAM_fn_vFillHierarchyBeforeEditor(void);
+extern void GAM_fn_vFillHierarchyAfterEditor(void);
 #endif
 
 struct HIE_tdstSuperObject_;
 void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter);
-void __cdecl fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);
+void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);
 
 #if defined(__cplusplus)
 }

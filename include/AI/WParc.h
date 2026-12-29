@@ -19,21 +19,21 @@ typedef struct WP_tdstArc_ {
     long m_lWeightInit;
 } WP_tdstWayArc;
 
-WP_tdHandleOfListOfArc __cdecl WPARCLST_fn_hInit(void);
-void __cdecl WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+WP_tdHandleOfListOfArc WPARCLST_fn_hInit(void);
+void WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
                               long lWeight, unsigned long ulCapability);
-long __cdecl WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
+long WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
                                              WP_tdhGraphNode hNode,
                                              unsigned long ulCapability, long lValue);
-long __cdecl WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+long WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
                                           unsigned long *p_ulCapability);
-long __cdecl WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+long WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
                                        long lWeight);
-long __cdecl WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+long WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
                                     long *p_lWeight);
-WP_tdHandleOfArc __cdecl WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight,
+WP_tdHandleOfArc WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight,
                                          unsigned long ulCapability);
-void __cdecl WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList);
-void __cdecl WPARC_fn_vDestroyArc(WP_tdHandleOfArc hArc);
+void WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList);
+void WPARC_fn_vDestroyArc(WP_tdHandleOfArc hArc);
 
 #endif

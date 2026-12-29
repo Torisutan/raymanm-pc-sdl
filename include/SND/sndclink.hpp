@@ -85,7 +85,7 @@ public:
     unsigned char mfn_bApplySectorActivation(void);
     unsigned char mfn_bApplyAllParams(unsigned char bForce);
     unsigned char mfn_bApplyPositionAndVelocity(void);
-    unsigned char mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (__stdcall *pfn_Proc)(int));
+    unsigned char mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (*pfn_Proc)(int));
     unsigned char mfn_bExecute(int s32_CmdId, const CUUID &ro_Id);
     CActorObj        *mpoActorObj;
     TTypedVar<float> *mpoVolumeModifier;
@@ -208,12 +208,12 @@ class CLinkCallbackResObj
 {
 public:
     SND_M_UsndNewDelete
-    CLinkCallbackResObj(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
+    CLinkCallbackResObj(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (*pfn_Proc)(int));
     ~CLinkCallbackResObj();
     unsigned char mfn_bSynchroCallbackResObj(void);
     CActorObj &mroActorObj;
     CResObj   &mroResObj;
-    void     (__stdcall *mpfnProc)(int);
+    void     (*mpfnProc)(int);
     int        ms32Param;
 };
 
@@ -226,7 +226,7 @@ public:
         static CLinkCallbackResObjCont o_LinkCallbackResObjCont;
         return o_LinkCallbackResObjCont;
     }
-    CLinkCallbackResObj *FUN_0046D910(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
+    CLinkCallbackResObj *FUN_0046D910(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (*pfn_Proc)(int));
     unsigned char mfn_bSynchroCallbackInstance(void);
 };
 

@@ -10,9 +10,8 @@ struct COL_tdstCollideObject_;
 extern "C" {
 #endif
 
-#include "cpa_expt.h"
 
-extern CPA_EXPORT PCS_tdxHandleToPhysicalCollSet PCS_fn_hCreatePhysicalCollideSet();
+extern PCS_tdxHandleToPhysicalCollSet PCS_fn_hCreatePhysicalCollideSet();
 
 
 extern struct COL_tdstCollideObject_ *PCS_fn_hGetZddGeoObjOfPhysicalCollSet(PCS_tdxHandleToPhysicalCollSet _hPhyCollSet);

@@ -604,8 +604,8 @@ unsigned long FUN_005426A0(void);
 void FUN_0054E500(const char *szText);
 void FUN_00548500(int iError);
 void FUN_0054E500(const char *szText);
-extern "C" bool __stdcall FUN_004A3E60(char *szText);
+extern "C" bool FUN_004A3E60(char *szText);
 int FUN_004AE720(void);
-extern "C" bool __stdcall FUN_004A3EB0(void);
+extern "C" bool FUN_004A3EB0(void);
 
 #endif

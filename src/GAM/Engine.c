@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include <stdio.h>
 #include <string.h>
 #include "AI.h"
@@ -163,7 +164,7 @@ void fn_vChooseTheGoodInit(void)
         {
             bChangedGamedataDirectory = 0;
             sprintf(szPath, "%sBIN/fix.lvl", FIL_PATH_BUFFER(0));
-            if (_stricmp(szLastFixLoaded, szPath))
+            if (SDL_strcasecmp(szLastFixLoaded, szPath))
             {
                 SND_fn_vPurgeDataDirectory();
                 FUN_0042BFD0();

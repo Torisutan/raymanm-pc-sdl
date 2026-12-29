@@ -10,13 +10,13 @@
 #include "HDL/HDL.h"
 
 /* 0x00403000 */
-GMT_tdxMask __cdecl GMT_fn_hGetCollideMaterialIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat)
+GMT_tdxMask GMT_fn_hGetCollideMaterialIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat)
 {
     return GMT_M_wGetCollideMaterialIdentifier(_hCollideMat);
 }
 
 /* 0x00403040 */
-ACP_tdxBool __cdecl GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat,
+ACP_tdxBool GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat,
                                                                 unsigned short _uwType)
 {
     unsigned short uwMask;
@@ -35,7 +35,7 @@ ACP_tdxBool __cdecl GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdxHandleToC
 }
 
 /* 0x00403060 */
-ACP_tdxBool __cdecl GMT_fn_xMultipleTestCollideIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat,
+ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat,
                                                           GMT_tdxMask _xType)
 {
     GMT_tdxMask xIdentifier;

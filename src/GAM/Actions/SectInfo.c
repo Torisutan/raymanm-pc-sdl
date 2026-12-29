@@ -22,7 +22,7 @@ GAM_PC_tdstMapLinkPos *gs_hFirstSubMapPosition;
 
 #include "GAM/GameEng.h"
 #include "SPO/HieExt.h"
-ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
+ACP_tdxBool fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 
 
@@ -43,7 +43,7 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 #include "GAM/Objinit.h"
 #include "GAM/MainChar.h"
 
-void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
+void fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 
 
 void fn_vSectInfoCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
@@ -57,7 +57,7 @@ unsigned long fn_ulSectInfoSizeOf(void)
 }
 
 /* 0x00436EA0 */
-void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
+void fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 {
 	if (p_stObject==NULL)
 		M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -70,7 +70,7 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 
 
 /* 0x00436F10 */
-MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
+MS_tdxHandleToSectInfo fn_h_SectInfoRealAlloc(void)
 {
 	MS_tdxHandleToSectInfo h_SectInfo;
 
@@ -93,7 +93,7 @@ typedef struct _tdstFixInfo_
 	struct tdstEngineObject_ *a20_stObjects[20];
 } _tdstFixInfo;
 extern _tdstFixInfo g_stFixInfo;
-ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
+ACP_tdxBool fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
 {
 	unsigned long ulI;
 
@@ -106,7 +106,7 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00436F70 */
-void __cdecl fn_vSectInfoInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+void fn_vSectInfoInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
 	MTH3D_tdstVector *p_stV;
 	HIE_tdstSuperObject *h_SO;
@@ -215,7 +215,7 @@ void fn_vSectInfoInitForSingleCharacter(HIE_tdxHandleToSuperObject hCharacter,st
 }
 
 /* 0x00437210 */
-void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
+void fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
 {
     tdstSectInfo * p_stSectInfo;
 
@@ -233,7 +233,7 @@ void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdst
 
 
 /* 0x00437270 */
-void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
+void fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
 {
     MS_tdxHandleToMSLight hMSLight;
 
@@ -253,7 +253,7 @@ void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstS
 
 
 /* 0x004372D0 */
-void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
+void fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 {
     SECT_fn_vIsolateCharListNode(M_GetMSHandle(hCharacter,SectInfo)->hNodeInSector);
     if( M_GetMSHandle(hCharacter,MSLight) )
@@ -269,13 +269,13 @@ void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 #include "SND/snd3d.h"
 
 
-HIE_tdstSuperObject *__cdecl fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo)
+HIE_tdstSuperObject *fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo)
 {
 	return(h_SectInfo->hCurrentSector);
 }
 
 /* 0x00437310 */
-HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter)
+HIE_tdstSuperObject *GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter)
 {
     if (HIE_fn_ulGetSuperObjectType(_hCharacter) != HIE_C_ulActor)
         return NULL;
@@ -382,7 +382,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject * _hCharac
 }
 
 /* 0x0043B530 */
-POS_tdstCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
+POS_tdstCompletePosition *GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
 {
     long lSubMapNumber;
     GAM_PC_tdstMapLinkPos *p_stLink;
@@ -396,7 +396,7 @@ POS_tdstCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long l
     return NULL;
 }
 
-void __cdecl fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo, HIE_tdstSuperObject *hCurrentSector)
+void fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo, HIE_tdstSuperObject *hCurrentSector)
 {
     h_SectInfo->hCurrentSector = hCurrentSector;
 }

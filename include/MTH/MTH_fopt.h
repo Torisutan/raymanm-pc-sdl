@@ -8,11 +8,10 @@
     {
 #endif
 
-#include "cpa_expt.h"
 
-extern CPA_EXPORT unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
-extern CPA_EXPORT unsigned long MTH_g_a1024_fInverse[1024];
-extern CPA_EXPORT unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
+extern unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
+extern unsigned long MTH_g_a1024_fInverse[1024];
+extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
 
 INLINE float MTH_fn_fSquareRootOpt(float f)
 {
@@ -41,7 +40,7 @@ INLINE float MTH_fn_fInvSquareRootOpt(float f)
 #define MTH_M_xQuickSqrt MTH_fn_fSquareRootOpt
 #define MTH_M_xQuickInvSqrt MTH_fn_fInvSquareRootOpt
 
-extern CPA_EXPORT void MTH_fn_vInit( void );
+extern void MTH_fn_vInit( void );
 
 #if defined(__cplusplus)
     }

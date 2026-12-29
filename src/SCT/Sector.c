@@ -53,7 +53,7 @@ struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
 }
 
 /* 0x0053C4B0 */
-BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
+int SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
     MTH3D_tdstVector stMin, stMax;
 
@@ -71,7 +71,7 @@ BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSe
 }
 
 /* 0x0053C540 */
-HIE_tdstSuperObject *__cdecl SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *SECT_hFatherSector,
+HIE_tdstSuperObject *SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *SECT_hFatherSector,
                                                               MTH3D_tdstVector *p_stAbsolutePosition)
 {
     SECT_tdxHandleOfSectorObject hSectorObject;
@@ -191,20 +191,20 @@ void SCT_fn_vTestChangeSectorWithHistory (MTH3D_tdstVector			 *_p_stBeforeAbsolu
 }
 
 /* 0x0053C770 */
-void __cdecl SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter _hNode)
+void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter _hNode)
 {
     LST2_M_DynamicIsolate(_hNode);
 }
 
 /* 0x0053C7D0 */
-void __cdecl SECT_fn_vAddTailCharListNode(HIE_tdstSuperObject *hSector,
+void SECT_fn_vAddTailCharListNode(HIE_tdstSuperObject *hSector,
                                           SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddTail(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfCharacters, hNode);
 }
 
 /* 0x0053C870 */
-void __cdecl SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *hSector,
+void SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *hSector,
                                           SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddHead(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfCharacters, hNode);
@@ -212,7 +212,7 @@ void __cdecl SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *hSector,
 
 
 /* 0x0053C910 */
-void __cdecl SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *hSector,
+void SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *hSector,
                                                SECT_tdxHandleOfElementLstDNMLights hNode)
 {
     LST2_M_DynamicAddTail(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfDNMLights, hNode);

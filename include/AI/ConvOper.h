@@ -3,32 +3,22 @@
 
 #include "AI/Specif/AIOption.h"
 #include "AI/TypePtr.h"
-#include "cpa_expt.h"
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 #undef extern
 #define EXTERN_AI_DLL extern
 
 enum tdeOperatorId_;
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL CPA_EXPORT char *szGetOperatorTypeInParamFromId(enum tdeOperatorId_ eOperatorId);
-	EXTERN_AI_DLL CPA_EXPORT char *szGetOperatorTypeOutParamFromId(enum tdeOperatorId_ eOperatorId);
-	EXTERN_AI_DLL CPA_EXPORT enum tdeOperatorId_ fn_eFindOperatorIdFromEditorName(char *szOperator);
-	EXTERN_AI_DLL CPA_EXPORT char *szFindOperatorEditorNameFromId(enum tdeOperatorId_ eOperatorId);
-	EXTERN_AI_DLL CPA_EXPORT char *szFindOperatorScriptNameFromId(enum tdeOperatorId_ eOperatorId);
+	EXTERN_AI_DLL char *szGetOperatorTypeInParamFromId(enum tdeOperatorId_ eOperatorId);
+	EXTERN_AI_DLL char *szGetOperatorTypeOutParamFromId(enum tdeOperatorId_ eOperatorId);
+	EXTERN_AI_DLL enum tdeOperatorId_ fn_eFindOperatorIdFromEditorName(char *szOperator);
+	EXTERN_AI_DLL char *szFindOperatorEditorNameFromId(enum tdeOperatorId_ eOperatorId);
+	EXTERN_AI_DLL char *szFindOperatorScriptNameFromId(enum tdeOperatorId_ eOperatorId);
 #endif
 
-EXTERN_AI_DLL CPA_EXPORT enum tdeOperatorId_ fn_eFindOperatorIdFromScriptName(char *szOperator);
-EXTERN_AI_DLL CPA_EXPORT enum tdeOperatorId_ fn_eGetNbOperator();
+EXTERN_AI_DLL enum tdeOperatorId_ fn_eFindOperatorIdFromScriptName(char *szOperator);
+EXTERN_AI_DLL enum tdeOperatorId_ fn_eGetNbOperator();
 #define M_IsOperatorIdValid(eOperatorId) ((eOperatorId)<fn_eGetNbOperator())
 
 	tdp_fn_p_stOperatorFunctionPtr fn_p_fn_pGetOperatorFunctionPtr(enum tdeOperatorId_ eOperatorId);

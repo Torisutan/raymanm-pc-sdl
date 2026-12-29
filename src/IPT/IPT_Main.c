@@ -1,5 +1,6 @@
 #define __ERROR_STRINGS__
 #define D_IPT_Input_VariableDefine
+#include <SDL3/SDL_stdinc.h>
 #include "IPT/IPT.h"
 #undef D_IPT_Input_VariableDefine
 #include "IPT/Specif/PC_Kwan.h"
@@ -344,13 +345,13 @@ char *DAT_005AD300 = " ,.;:?/-+&!";
 
 
 /* 0x004037B0 */
-void __cdecl IPT_fn_vFirstInitInput(void)
+void IPT_fn_vFirstInitInput(void)
 {
     Erm_M_InitErrMsg(IPT);
 }
 
 /* 0x00403980 */
-INO_tdhDevice __cdecl FUN_00403980(long i)
+INO_tdhDevice FUN_00403980(long i)
 {
     INO_tdhDevice hDevice;
     long          j;
@@ -390,7 +391,7 @@ INO_tdhDevice __cdecl FUN_00403980(long i)
 }
 
 /* 0x00403A50 */
-void __cdecl FUN_00403A50(struct SDL_Window *_p_stWindow, long lParam)
+void FUN_00403A50(struct SDL_Window *_p_stWindow, long lParam)
 {
     INO_tdhDevice hDevice;
     long          i;
@@ -426,7 +427,7 @@ void IPT_fn_vAddPads(void)
 }
 
 /* 0x00403B00 */
-void __cdecl IPT_fn_vCreateMouseDevice(long _lParam)
+void IPT_fn_vCreateMouseDevice(long _lParam)
 {
     INO_tdhDevice hDevice;
 
@@ -462,7 +463,7 @@ void IPT_fn_vDesinitInputWhenLoadSnapshot()
 }
 
 /* 0x00403B90 */
-void __cdecl FUN_00403B90(IPT_tdstPadReadingOutput *p_stPadReadingOutput)
+void FUN_00403B90(IPT_tdstPadReadingOutput *p_stPadReadingOutput)
 {
     p_stPadReadingOutput->wHorizontalAxis = 0;
     p_stPadReadingOutput->wVerticalAxis = 0;
@@ -493,7 +494,7 @@ unsigned char IPT_fn_bIsEnabled(void)
 }
 
 /* 0x00403C70 */
-IPT_tdstEntryElement *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName)
+IPT_tdstEntryElement *IPT_fn_hGetEntryActionHandleForOptions(char *szName)
 {
     IPT_tdstEntryElement *hFound;
     unsigned long         ulI;
@@ -502,7 +503,7 @@ IPT_tdstEntryElement *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szNam
     for (ulI = 0; ulI < IPT_g_hInputStructure.ulNumberOfEntryElement; ulI++)
     {
         if (IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName != NULL
-            && _stricmp(IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName, szName) == 0)
+            && SDL_strcasecmp(IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName, szName) == 0)
         {
             hFound = &IPT_g_hInputStructure.d_stEntryElementArray[ulI];
         }
@@ -559,7 +560,7 @@ char *IPT_fn_szEntryActionNumber(unsigned long _ulEntryAction)
 }
 
 /* 0x00403D40 */
-void __cdecl IPT_fn_vActivateAllEntryElements(void)
+void IPT_fn_vActivateAllEntryElements(void)
 {
     IPT_tdstEntryElement *hEntryElement;
     unsigned long         ulI;
@@ -578,7 +579,7 @@ void __cdecl IPT_fn_vActivateAllEntryElements(void)
 
 
 /* 0x00403D70 */
-void __cdecl IPT_fn_vDesactivateAllEntryElements(void)
+void IPT_fn_vDesactivateAllEntryElements(void)
 {
     IPT_tdstEntryElement *hEntryElement;
     unsigned long         ulI;
@@ -626,7 +627,7 @@ struct IPT_tdstCommandElement_ *IPT_fn_hGetCommandHandle(char *_szCommandName)
     unsigned long i;
 
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
-        if (_stricmp(IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommandName, _szCommandName) == 0)
+        if (SDL_strcasecmp(IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommandName, _szCommandName) == 0)
             hCommand = &IPT_g_hInputStructure.d_stCommandElementArray[i];
     return hCommand;
 }
@@ -732,7 +733,7 @@ void IPT_fn_vActivePaddleControl(void)
 }
 
 /* 0x00403F90 */
-IPT_tdxHandleToEntryElement __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
+IPT_tdxHandleToEntryElement IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
 {
     unsigned long i;
     IPT_tdxHandleToEntryElement hEntryElement;
@@ -774,7 +775,7 @@ IPT_tdxHandleToEntryElement __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(sig
 }
 
 /* 0x00404000 */
-unsigned char __cdecl IPT_fn_bModifyIPTAction(IPT_tdstEntryElement *_hElementToChange,
+unsigned char IPT_fn_bModifyIPTAction(IPT_tdstEntryElement *_hElementToChange,
                                               IPT_tdstEntryElement *_hReplacingElement)
 {
     long lI;
@@ -881,7 +882,7 @@ unsigned char IPT_fn_bChangeIPTValue(IPT_tdstEntryElement *_hElement, unsigned c
 }
 
 /* 0x004042A0 */
-char *__cdecl IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
+char *IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
 {
     IPT_tdstKeyWordElement *p_stKeyWord;
     unsigned short          uwType;
@@ -999,7 +1000,7 @@ unsigned long IPT_fn_ulGetNumberOfKeyAndPadDefine(void)
 }
 
 /* 0x004044B0 */
-char *__cdecl IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
+char *IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
 {
     long  i;
     char *p_szName = NULL;
@@ -1060,79 +1061,79 @@ unsigned char IPT_fn_ucGetLastKeyPressedForChat(void)
 }
 
 /* 0x004045C0 */
-signed char __cdecl IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
 {
     return INO_fn_cPreCreateConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
 }
 
 /* 0x00404610 */
-void __cdecl IPT_fn_vDeletePreCreatedConstantFFBEffect(unsigned char ucPadNumber, signed char cEffectNumber)
+void IPT_fn_vDeletePreCreatedConstantFFBEffect(unsigned char ucPadNumber, signed char cEffectNumber)
 {
     INO_fn_vDeletePreCreatedConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
 }
 
 /* 0x00404640 */
-void __cdecl IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(unsigned char ucPadNumber)
+void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(unsigned char ucPadNumber)
 {
     INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle);
 }
 
 /* 0x00404660 */
-void __cdecl IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
+void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
 {
     INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
 }
 
 /* 0x00404670 */
-void __cdecl IPT_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
+void IPT_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
 {
     INO_fn_vStartPreCreatedFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
 }
 
 /* 0x004046A0 */
-void __cdecl IPT_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
+void IPT_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
 {
     INO_fn_vStopPreCreatedFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
 }
 
 /* 0x004046D0 */
-signed char __cdecl IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
 {
     return INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
 }
 
 /* 0x00404720 */
-void __cdecl IPT_fn_vStopFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
+void IPT_fn_vStopFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
 {
     INO_fn_vStopFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
 }
 
 /* 0x00404750 */
-void __cdecl IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned long ulCurrentTime, unsigned char ucPadNumber)
+void IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned long ulCurrentTime, unsigned char ucPadNumber)
 {
     INO_fn_vStopAllFFBEffectForDevice(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle);
 }
 
 /* 0x00404770 */
-void __cdecl IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime)
+void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime)
 {
     INO_fn_vStopAllFFBEffectForAllDevice(ulCurrentTime);
 }
 
 /* 0x00404780 */
-signed char __cdecl IPT_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
+signed char IPT_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
 {
     return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber, xFadeOutStopValue, xFadeOutTime);
 }
 
 /* 0x004047C0 */
-void __cdecl IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime)
+void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime)
 {
     INO_fn_vPauseAllFFBEffectForAllDevice(ulCurrentTime);
 }
 
 /* 0x004047D0 */
-void __cdecl IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime)
+void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime)
 {
     INO_fn_vResumeAllFFBEffectForAllDevice();
 }

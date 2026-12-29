@@ -229,8 +229,8 @@ extern unsigned char g_GLI_ForcedAAAColor[3];
 #include "GLI/Material.h"
 #include "SND/snd3d.h"
 
-void __cdecl InitGauges(void);
-void __cdecl InitIcones(void);
+void InitGauges(void);
+void InitIcones(void);
 
 
 AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal TimeLimit, MTH_tdxReal fScaleX, MTH_tdxReal fScaleY, void *pVisualMaterial);
@@ -549,7 +549,7 @@ void AGO_vDestroyAllParts(void)
 }
 
 /* 0x00510610 */
-void __cdecl InitGauges(void)
+void InitGauges(void)
 {
     int i;
     for (i = 0; i < MAX_GAUGES; i++)
@@ -560,7 +560,7 @@ void __cdecl InitGauges(void)
 }
 
 /* 0x00510630 */
-void __cdecl InitIcones(void)
+void InitIcones(void)
 {
     int i;
     for (i = 0 ; i < MAX_ICONES ; i++)
@@ -2497,7 +2497,7 @@ void CreateType1204AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDir
 }
 
 /* 0x00514870 */
-int __cdecl AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
+int AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
 {
 	int i;
 

@@ -49,16 +49,16 @@ HIE_tdstSuperObject *fn_hGetZoomSuperObjectInChannel(CHN_tdxHandleToChannelArray
 	return (hChannelArray) ? hChannelArray[uwChannelNumber].hZoomSupObject : NULL;
 }
 
-void __cdecl fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels);
+void fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels);
 
-void __cdecl fn_vFreeCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray);
+void fn_vFreeCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray);
 
-void __cdecl fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject *_hSOChannel, ACP_tdxBool _bActivate);
+void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject *_hSOChannel, ACP_tdxBool _bActivate);
 
 struct tdstEngineObject_;
-void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled);
+void fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled);
 
-void __cdecl fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate);
+void fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate);
 
 typedef struct tdstMorphChannelList_
 {
@@ -67,11 +67,11 @@ typedef struct tdstMorphChannelList_
     ACP_tdxIndex   MorphListIndex;
 } tdstMorphChannelList;
 
-extern CPA_EXPORT void fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
-ACP_tdxIndex __cdecl fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel);
-void __cdecl fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList);
-void __cdecl fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel);
-void __cdecl fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
+extern void fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
+ACP_tdxIndex fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel);
+void fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList);
+void fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel);
+void fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList);
 PO_tdxHandleToPhysicalObject fn_hGetMorphedObjectInChannel (CHN_tdxHandleToMorphList hMorphList,unsigned short uwChannel);
 
 #ifdef __cplusplus

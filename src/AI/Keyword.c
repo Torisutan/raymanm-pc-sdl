@@ -21,7 +21,7 @@
 tdst_WhileInfo a_stWhileInfo[50];
 int iNumWhile = 0;
 
-tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
+tdstNodeInterpret *fn_p_stSkipThenElseParameter(
     tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
 char gcSimulateRelease = 1;
 char gcSimulateNotU64 = 0;
@@ -38,7 +38,7 @@ tdstNodeInterpret* fn_p_stNoActionKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, 
 }
 
 /* 0x005019C0 */
-tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
+tdstNodeInterpret *fn_p_stMeKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   M_GetSetParam_p_stEngineObjValue(p_stValue) = M_GetEngineObject(p_SuperObjPerso);
@@ -143,7 +143,7 @@ tdstNodeInterpret* fn_p_stNoVMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tds
 }
 
 /* 0x00501BB0 */
-tdstNodeInterpret *__cdecl fn_p_stElseKeyWord(
+tdstNodeInterpret *fn_p_stElseKeyWord(
 HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     p_stTree--;
@@ -151,7 +151,7 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
 }
 
 /* 0x00501BD0 */
-tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit)
+tdstNodeInterpret *fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit)
 {
 	if(M_NodeToSkip(p_stTreeInit))
 	{
@@ -166,7 +166,7 @@ tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stT
 }
 
 /* 0x00501C10 */
-tdstNodeInterpret *__cdecl fn_p_stIfDebug(
+tdstNodeInterpret *fn_p_stIfDebug(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeKeyWordId_	eKeyId=M_eKeyWordIdInterpret(p_stTree-1);
@@ -181,7 +181,7 @@ tdstNodeInterpret *__cdecl fn_p_stIfDebug(
 }
 
 /* 0x00501C50 */
-tdstNodeInterpret *__cdecl fn_p_stIfNotU64(
+tdstNodeInterpret *fn_p_stIfNotU64(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeKeyWordId_	eKeyId=M_eKeyWordIdInterpret(p_stTree-1);
@@ -196,7 +196,7 @@ tdstNodeInterpret *__cdecl fn_p_stIfNotU64(
 }
 
 /* 0x00501C90 */
-tdstNodeInterpret *__cdecl fn_p_stIfKeyWord(
+tdstNodeInterpret *fn_p_stIfKeyWord(
 HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     tdstNodeInterpret	*p_stTreeInit=p_stTree-1;
@@ -358,7 +358,7 @@ tdstNodeInterpret* fn_p_stEndWhileKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, 
 }
 
 /* 0x00501F40 */
-tdstNodeInterpret *__cdecl fn_p_stEngineGotoKeyWord(
+tdstNodeInterpret *fn_p_stEngineGotoKeyWord(
 HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     char szForErrorString[200];

@@ -1,5 +1,4 @@
 #include "CPA_std.h"
-#include <windows.h>
 #include "HIE/HieSpObj.h"
 #include "GAM/ToolCam.h"
 #include "GLI/Camera.h"

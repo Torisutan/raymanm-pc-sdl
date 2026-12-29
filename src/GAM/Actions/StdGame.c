@@ -28,7 +28,7 @@ unsigned long fn_ulStdGameSizeOf()
 }
 
 /* 0x0042F3F0 */
-void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
+void fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject==NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -41,13 +41,13 @@ void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 
-void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
+void fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 
 
-void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
+void fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 
 /* 0x0042F470 */
-MS_tdxHandleToStandardGame __cdecl fn_h_StdGameRealAlloc(void)
+MS_tdxHandleToStandardGame fn_h_StdGameRealAlloc(void)
 {
     MS_tdxHandleToStandardGame h_StdGame;
 
@@ -213,7 +213,7 @@ void fn_vStdGameDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTree
 
 
 /* 0x0042F7F0 */
-void __cdecl fn_vStdGameInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+void fn_vStdGameInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
     h_StdGame->ucSaveHitPoints    = h_StdGame->ucHitPoints;
     h_StdGame->ucSaveHitPointsMax = h_StdGame->ucHitPointsMax;
@@ -223,7 +223,7 @@ void __cdecl fn_vStdGameInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 }
 
 /* 0x0042F820 */
-void __cdecl fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+void fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
     if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
         SAI_fn_bInsertBoolInTable(&h_StdGame->ucMiscFlags, 1, (SAI_tdeFlags)0x200);
@@ -232,7 +232,7 @@ void __cdecl fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 
 
 /* 0x0042F840 */
-void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+void fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
     SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
     SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
@@ -240,7 +240,7 @@ void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame
 }
 
 /* 0x0042F880 */
-void __cdecl fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+void fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
     if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
         SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
@@ -249,7 +249,7 @@ void __cdecl fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 
 
 /* 0x0042F8A0 */
-void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+void fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
     SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
@@ -269,7 +269,7 @@ void fn_vSetHitPointsMaxToInitValue(tdstEngineObject* _p_stObject)
 }
 
 /* 0x0042F900 */
-void __cdecl fn_vStdGameCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
+void fn_vStdGameCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
                                   struct tdstEngineObject_ *_p_stObjectSrc)
 {
     memcpy(_p_stObjectDest->h_StandardGame, _p_stObjectSrc->h_StandardGame,
@@ -278,7 +278,7 @@ void __cdecl fn_vStdGameCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
 
 
 /* 0x0042F930 */
-struct HIE_tdstSuperObject_ *__cdecl fn_h_StandardGameGetSuperObject(
+struct HIE_tdstSuperObject_ *fn_h_StandardGameGetSuperObject(
     MS_tdxHandleToStandardGame h_StdGame)
 {
     return h_StdGame ? h_StdGame->h_SuperObject : NULL;
@@ -297,35 +297,35 @@ void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct 
 
 
 /* 0x0042F960 */
-unsigned long __cdecl fn_ulStandardGameGetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj)
+unsigned long fn_ulStandardGameGetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj)
 {
     return fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSupObj,StandardGame));
 }
 
 
 /* 0x0042F970 */
-void __cdecl fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj, unsigned long ulCustomBits)
+void fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj, unsigned long ulCustomBits)
 {
     fn_vStandardGameSetCustomBits(M_GetMSHandle(hSupObj,StandardGame),ulCustomBits);
 }
 
 
 /* 0x0042F990 */
-ACP_tdxBool __cdecl fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_ *hSupObj)
+ACP_tdxBool fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_ *hSupObj)
 {
     return (ACP_tdxBool) (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hSupObj,StandardGame))==C_ucPlatFormType_StandardPlatForm);
 }
 
 
 /* 0x0042F9B0 */
-unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMinSO(struct HIE_tdstSuperObject_ *hSupObj)
+unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(struct HIE_tdstSuperObject_ *hSupObj)
 {
     MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(hSupObj,StandardGame);
     return (unsigned char)(hStdGame ? fn_ucStandardGameGetTransparencyZoneMin(hStdGame) : C_TRANSPARENCY_ZONE_MIN);
 }
 
 /* 0x0042F9D0 */
-unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObject_ *hSupObj)
+unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObject_ *hSupObj)
 {
     MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(hSupObj,StandardGame);
     return (unsigned char)(hStdGame ? fn_ucStandardGameGetTransparencyZoneMax(hStdGame) : C_TRANSPARENCY_ZONE_MAX);
@@ -403,7 +403,7 @@ void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, 
 }
 
 /* 0x0042FB00 */
-unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj)
+unsigned char fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj)
 {
     if (M_GetMSHandle(_h_SprObj, StandardGame))
         return (TRUE);

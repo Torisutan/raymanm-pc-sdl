@@ -22,6 +22,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
    A float rounding difference against the reference is a bug, not an accepted deviation.
 6. **gcc, clang and MSVC (user, 2026-12-29).** The port builds with all three at their strictest warnings, and runs under
    AddressSanitizer to find bugs.
+7. **Oversights of the original are repaired (user, 2026-12-29)**, also where a level then looks different: what the developers
+   evidently meant, shown by the code or the data, not new effects. Each repair is a commit of its own with its row in
+   `docs/BUGS.md`. A repair that changes the engine state in the scenarios says which lines change and why.
 
 ## Rules
 
@@ -102,6 +105,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ### Phase 5: Linux and robust LAN
 - [ ] Linux 32-bit build with clang and gcc; scenarios against the reference's baseline
+  - [x] Windows' types, words and headers only in the files that call Windows; nothing changes in the checks
+  - [ ] the sources compile for 32-bit Linux with clang and gcc
+  - [ ] CMake, libraries and link for Linux; the test harness without an import table
+  - [ ] scenarios and levels against the baseline
 - [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
 - [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
 - [ ] sockets portable (Winsock / BSD), threads and shared-memory objects of the network code portable
@@ -119,6 +126,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
 
 ### Phase 7: player features
+- [ ] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5)
 - [ ] widescreen with 4:3 interface, high resolutions
 - [ ] rendering above 60 fps by interpolation; game logic and network clock untouched
 - [ ] gamepad hotplug, port settings
@@ -144,8 +152,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   belong to each system's C library, so Linux needs a look at them.
 - The game data has no JPG or PNG file; both readers were tested with made ones against another decoder.
 - **Test machine (user, 2026-12-29):** a Raspberry Pi 4 (64-bit, runs 32-bit ARM too) for LAN games between two machines and for ARM64.
-- **Started:** trial compile for 32-bit Linux: 54 of 464 files pass; nearly all errors are the types of `windows.h` (`BOOL`, `DWORD`,
-  `HWND`), `new.h` and missing C++ headers of the 32-bit gcc.
+- **Started:** compile check for 32-bit Linux with clang: 266 of 463 files pass. Left: names of template base classes in the sound
+  library's containers (`SND/slist.hpp`, `smap.hpp`, `NET/netgamestl.hpp`), sockets, `min`/`max`, a few functions of Microsoft's C library.
+- Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** The shipped game has no way to its LAN mode
   (`docs/NETWORK.md`). So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
   menu and its texts with the spelling corrected; the race itself through `itribe_gamemode` 6 as the original's scripts expect it.

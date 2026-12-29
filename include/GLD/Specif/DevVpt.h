@@ -11,7 +11,7 @@
 typedef struct GLD_stViewport
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
-    BOOL                                bIsLocked;
+    int                                bIsLocked;
 } GLD_tdstViewport, *GLD_tdpstViewport;
 
 typedef struct GLD_stDevice
@@ -19,19 +19,19 @@ typedef struct GLD_stDevice
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
     struct GLD_stViewport           *pstViewports[ C_NB_MAX_VPT_IN_DEV ];
     int                              lWriteInProgress;
-    DWORD                            a7_dwPCReserved[7];
+    unsigned long                            a7_dwPCReserved[7];
 } GLD_tdstDevice, *GLD_tdpstDevice;
 
 
-struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
+struct GLD_stViewport * GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 
 
-struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
+struct GLD_stDevice * GLD_pGetDevice(GLD_tdhDevice hDev);
 
 
-long __cdecl GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode);
+long GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode);
 
-void __cdecl GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount);
+void GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount);
 
 
-long __cdecl GLD_fn_bInitGLD(void);
+long GLD_fn_bInitGLD(void);

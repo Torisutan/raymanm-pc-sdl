@@ -13,7 +13,7 @@ long COL_g_lMaxNumberOfTaggedFaces;
 
 
 /* 0x0050C020 */
-void __cdecl
+void 
 COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,
                                       MTH3D_tdstVector    *p_stMinSituation,
                                       MTH3D_tdstVector    *p_stMaxSituation,
@@ -56,7 +56,7 @@ COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,
 
 
 /* 0x0050C150 */
-void __cdecl
+void 
 COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
                              MTH3D_tdstVector    *p_stMinPoint,
                              MTH3D_tdstVector    *p_stMaxPoint,

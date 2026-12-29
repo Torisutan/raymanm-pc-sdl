@@ -1,7 +1,7 @@
+#include <SDL3/SDL_stdinc.h>
 #include "SND/sndcwavresdata.hpp"
 #include "SND/sndcflowcontext.hpp"
 
-#include <windows.h>
 #include <string.h>
 
 using namespace usnd;
@@ -71,13 +71,13 @@ void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 
     if (m_bUnknown14)
     {
-        char cz_Path[MAX_PATH];
+        char cz_Path[260];
         char cz_Extension[4];
 
         ReadFromFlow(ro_Flow, m_oUnknown2C.m_oText);
         if (m_uiUnknown3C < 2)
             ReadFromFlow(ro_Flow, m_uiUnknown18);
-        FUN_00462110(po_Context->m_oName.c_str(), m_oUnknown2C.m_oText.c_str(), cz_Path, MAX_PATH);
+        FUN_00462110(po_Context->m_oName.c_str(), m_oUnknown2C.m_oText.c_str(), cz_Path, 260);
         m_oUnknown20.m_oText = cz_Path;
         m_uiUnknown18 = 0;
         if (po_Context->f_bInEditor())
@@ -85,7 +85,7 @@ void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         if (m_bUnknown15 && !po_Context->f_bInEditor())
         {
             strcpy(cz_Extension, po_Context->m_oName.c_str() + po_Context->m_oName.size() - 3);
-            strupr(cz_Extension);
+            SDL_strupr(cz_Extension);
             if (strcmp("HXB", cz_Extension) == 0)
                 m_poEdiWaveFile->fv_bRead(m_oUnknown20.m_oText, false);
             else
@@ -131,11 +131,11 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
     WriteToFlow(ro_Flow, m_bUnknown15);
     if (m_bUnknown14)
     {
-        char cz_Path[MAX_PATH];
+        char cz_Path[260];
 
         CFlowContext *po_Context = CFlowContext::fs_poGetFlowContext(ro_Flow);
 
-        if (FUN_004620B0(po_Context->m_oName.c_str(), m_oUnknown20.m_oText.c_str(), cz_Path, MAX_PATH))
+        if (FUN_004620B0(po_Context->m_oName.c_str(), m_oUnknown20.m_oText.c_str(), cz_Path, 260))
             m_oUnknown2C.m_oText = cz_Path;
         WriteToFlow(ro_Flow, m_oUnknown2C.m_oText);
     }

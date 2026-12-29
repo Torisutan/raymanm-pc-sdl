@@ -14,7 +14,7 @@ long WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNo
 
 
 /* 0x004D8EA0 */
-void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
+void WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
 {
     WP_tdhGraphNode hElement, hNextElement;
     int i;
@@ -28,7 +28,7 @@ void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
 }
 
 /* 0x004D8F20 */
-long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
+long WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
 {
     WP_tdhGraphNode hNewNode;
 
@@ -41,7 +41,7 @@ long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWa
 }
 
 /* 0x004D8FD0 */
-long __cdecl WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint,
+long WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint,
                                       WP_tdhWayPoint hDstWayPoint, long lWeight,
                                       unsigned long ulCapability)
 {
@@ -269,7 +269,7 @@ WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(MTH3D_tdstVector *_p_stPos)
 }
 
 /* 0x004D93A0 */
-WP_tdHandleOfGraph __cdecl WPG_fn_lShortestPath(WP_tdHandleOfGraph hGraph,
+WP_tdHandleOfGraph WPG_fn_lShortestPath(WP_tdHandleOfGraph hGraph,
                                                 WP_tdhWayPoint hSrcWayPoint,
                                                 WP_tdhWayPoint hDstWayPoint,
                                                 unsigned long ulCapability)
@@ -740,7 +740,7 @@ WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph (WP_tdHandleOfGraph hGraph, int iIndex
 
 
 /* 0x004D9F70 */
-WP_tdhGraphNode __cdecl WPG_fn_hCreateNode(WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
+WP_tdhGraphNode WPG_fn_hCreateNode(WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
 {
     WP_tdhGraphNode hNewNode = NULL;
 
@@ -759,7 +759,7 @@ WP_tdhGraphNode __cdecl WPG_fn_hCreateNode(WP_tdhWayPoint _hWayPoint, long _lTyp
 }
 
 /* 0x004D9FC0 */
-void __cdecl WPG_fn_vDestroyNode(WP_tdhGraphNode hNode)
+void WPG_fn_vDestroyNode(WP_tdhGraphNode hNode)
 {
     if (hNode) {
         WPARCLST_fn_vDestroy(hNode->m_hListOfArc);
@@ -768,7 +768,7 @@ void __cdecl WPG_fn_vDestroyNode(WP_tdhGraphNode hNode)
 }
 
 /* 0x004D9FF0 */
-void __cdecl WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
+void WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
                             unsigned long ulCapability, long lWeight)
 {
     if (hSrcNode && hDstNode) {

@@ -44,23 +44,22 @@ typedef struct tdstMicro_ * MS_tdxHandleToMicro;
 
 EXTERN struct tdstIndexMicrosList_ g_stIndexMicrosList;
 
-#include "cpa_expt.h"
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern CPA_EXPORT unsigned long fn_ulMicroSizeOf();
-extern CPA_EXPORT void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject);
-extern CPA_EXPORT MS_tdxHandleToMicro fn_h_MicroRealAlloc();
-extern CPA_EXPORT void fn_vMicroFree(struct tdstEngineObject_ *p_stObject);
-extern CPA_EXPORT void fn_vMicroInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
-extern CPA_EXPORT void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
-extern CPA_EXPORT void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
-extern CPA_EXPORT ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro);
+extern unsigned long fn_ulMicroSizeOf();
+extern void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject);
+extern MS_tdxHandleToMicro fn_h_MicroRealAlloc();
+extern void fn_vMicroFree(struct tdstEngineObject_ *p_stObject);
+extern void fn_vMicroInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
+extern void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
+extern ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro);
 
 void                fn_vInitMicrosFunction(void);
-extern CPA_EXPORT void fn_vRemoveAllMicros();
-extern CPA_EXPORT void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *);
-extern CPA_EXPORT struct tdstEngineObject_ * fn_p_stGetFirstEngineObjectInMicroList(void);
-extern CPA_EXPORT struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex);
+extern void fn_vRemoveAllMicros();
+extern void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *);
+extern struct tdstEngineObject_ * fn_p_stGetFirstEngineObjectInMicroList(void);
+extern struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex);
 
 typedef struct _stVector
 {

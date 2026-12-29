@@ -3,35 +3,25 @@
 
 #include "AI/Specif/AIOption.h"
 #include "AI/TypePtr.h"
-#include "cpa_expt.h"
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 #undef extern
 #define EXTERN_AI_DLL extern
 
 enum tdeKeyWordId_;
 
 #if defined(ACTIVE_EDITOR) || defined (U64_AIDEBUG)
-	EXTERN_AI_DLL CPA_EXPORT char *szGetKeyWordTypeInParamFromId(enum tdeKeyWordId_ eKeyWordId);
-	EXTERN_AI_DLL CPA_EXPORT char *szGetKeyWordTypeOutParamFromId(enum tdeKeyWordId_ eKeyWordId);
+	EXTERN_AI_DLL char *szGetKeyWordTypeInParamFromId(enum tdeKeyWordId_ eKeyWordId);
+	EXTERN_AI_DLL char *szGetKeyWordTypeOutParamFromId(enum tdeKeyWordId_ eKeyWordId);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL CPA_EXPORT char *szFindKeyWordScriptNameFromId(enum tdeKeyWordId_ eKeyWordId);
-	EXTERN_AI_DLL CPA_EXPORT char *szFindKeyWordEditorNameFromId(enum tdeKeyWordId_ eKeyWordId);
-	EXTERN_AI_DLL CPA_EXPORT enum tdeKeyWordId_ fn_eFindKeyWordIdFromEditorName(char *szKeyWord);
+	EXTERN_AI_DLL char *szFindKeyWordScriptNameFromId(enum tdeKeyWordId_ eKeyWordId);
+	EXTERN_AI_DLL char *szFindKeyWordEditorNameFromId(enum tdeKeyWordId_ eKeyWordId);
+	EXTERN_AI_DLL enum tdeKeyWordId_ fn_eFindKeyWordIdFromEditorName(char *szKeyWord);
 #endif
 
-EXTERN_AI_DLL CPA_EXPORT enum tdeKeyWordId_ fn_eFindKeyWordIdFromScriptName(char *szKeyWord);
-EXTERN_AI_DLL CPA_EXPORT enum tdeKeyWordId_ fn_eGetNbKeyWord();
+EXTERN_AI_DLL enum tdeKeyWordId_ fn_eFindKeyWordIdFromScriptName(char *szKeyWord);
+EXTERN_AI_DLL enum tdeKeyWordId_ fn_eGetNbKeyWord();
 #define M_IsKeyWordIdValid(eKeyWordId) ((eKeyWordId)<fn_eGetNbKeyWord())
 
 	tdp_fn_p_stKeyWordFunctionPtr fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId);

@@ -1,4 +1,5 @@
 #define __ERROR_STRINGS__
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
 #include <string.h>
 #include "IPT/IPT.h"
@@ -52,7 +53,7 @@ IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandle(char *_szKeyActionName)
 
     for (i = 0; hEntryElement == NULL && i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
         if (IPT_g_hInputStructure.d_stEntryElementArray[i].p_szActionName != NULL
-            && _stricmp(IPT_g_hInputStructure.d_stEntryElementArray[i].p_szActionName, _szKeyActionName) == 0)
+            && SDL_strcasecmp(IPT_g_hInputStructure.d_stEntryElementArray[i].p_szActionName, _szKeyActionName) == 0)
             hEntryElement = &IPT_g_hInputStructure.d_stEntryElementArray[i];
     return hEntryElement;
 }

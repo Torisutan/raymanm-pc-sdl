@@ -7,7 +7,6 @@
 extern "C" {
 #endif
 
-#include "cpa_expt.h"
 
 #ifdef PRT_GLOBALS
  #define PRT_EXTERN extern
@@ -27,12 +26,12 @@ extern "C" {
 #include "GAM/Actions/MSPrtSrc.h"
 
 
-extern CPA_EXPORT void PRT_fn_vDestructParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
+extern void PRT_fn_vDestructParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
 
-extern CPA_EXPORT void PRT_fn_vCopyCloneParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystemDst,
+extern void PRT_fn_vCopyCloneParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystemDst,
                                         PRT_tdstParticlesSystem *_p_stParticlesSystemSrc );
 
-extern CPA_EXPORT void PRT_fn_vMecaParticlesSystem
+extern void PRT_fn_vMecaParticlesSystem
 						(
 							tdstParticleGenerator *_p_stPrtGen,
 							MTH_tdxReal _xTimeT,
@@ -41,7 +40,7 @@ extern CPA_EXPORT void PRT_fn_vMecaParticlesSystem
 
 
 
-extern CPA_EXPORT void PRT_fn_vSourceGenerateParticle
+extern void PRT_fn_vSourceGenerateParticle
 						(
 							PRT_tdstParticlesSystem *_p_stParticlesSystem,
                             PRT_tdstParticlesSource *_p_stParticlesSource,
@@ -50,7 +49,7 @@ extern CPA_EXPORT void PRT_fn_vSourceGenerateParticle
 						);
 
 
-extern CPA_EXPORT void PRT_fn_vPreDrawParticlesSystem ( tdstParticleGenerator *_p_stPrtGen );
+extern void PRT_fn_vPreDrawParticlesSystem ( tdstParticleGenerator *_p_stPrtGen );
 
 #ifdef __cplusplus
 };

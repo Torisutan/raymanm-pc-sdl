@@ -397,7 +397,7 @@ int CUnknown004AF1A0::FUN_004B06A0(void)
 /* 0x004B06E0 */
 int CUnknown004AF1A0::FUN_004B06E0(void)
 {
-    __int64 llTime = time(NULL);
+    long long llTime = time(NULL);
 
     m_llElapsed = llTime - m_llTime;
     if (m_llElapsed >= m_llInterval)
@@ -451,7 +451,7 @@ unsigned short CUnknown004AF1A0::FUN_004B07B0(void)
 }
 
 /* 0x004B07C0 */
-__int64 CUnknown004AF1A0::FUN_004B07C0(char *p_cId)
+long long CUnknown004AF1A0::FUN_004B07C0(char *p_cId)
 {
     char a32_cNumber[32];
 

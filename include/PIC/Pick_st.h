@@ -16,7 +16,6 @@ extern "C" {
 #define GLI_tdstPickedObject_ PIC_tdstPickedObject_
 #define GLI_tdstPickedObject PIC_tdstPickedObject
 
-#include "cpa_expt.h"
 
 #define PIC_C_DepthPickingElements 3
 

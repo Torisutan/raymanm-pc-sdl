@@ -2,17 +2,7 @@
 #define   _INO_MAIN_H
 
 #include "cpa_std.h"
-#include "cpa_expt.h"
 
-#ifndef CPA_EXPORT
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 
 #if !defined(U64) && !defined(NITRO)
 #define  INO_C_wNbMaxDevice          20
@@ -104,23 +94,23 @@ extern "C"
 #define INO_EXTERN extern
 #endif
 
-INO_EXTERN CPA_EXPORT short INO_fn_wInit(struct SDL_Window *_p_stWindow);
-INO_EXTERN CPA_EXPORT void  INO_fn_vRelease();
-INO_EXTERN CPA_EXPORT INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize);
-INO_EXTERN CPA_EXPORT short INO_fn_wReleaseDevice(INO_tdhDevice hDevice);
-INO_EXTERN CPA_EXPORT void  INO_fn_vResetDevice(INO_tdhDevice hDevice);
-INO_EXTERN CPA_EXPORT short INO_fn_wGetNbDevices(unsigned short uwType);
+INO_EXTERN short INO_fn_wInit(struct SDL_Window *_p_stWindow);
+INO_EXTERN void  INO_fn_vRelease();
+INO_EXTERN INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize);
+INO_EXTERN short INO_fn_wReleaseDevice(INO_tdhDevice hDevice);
+INO_EXTERN void  INO_fn_vResetDevice(INO_tdhDevice hDevice);
+INO_EXTERN short INO_fn_wGetNbDevices(unsigned short uwType);
 
-INO_EXTERN CPA_EXPORT short INO_fn_wIsHandleValid(INO_tdhDevice hDev);
-INO_EXTERN CPA_EXPORT short INO_fn_wInvalidateHandle(INO_tdhDevice *hDev);
+INO_EXTERN short INO_fn_wIsHandleValid(INO_tdhDevice hDev);
+INO_EXTERN short INO_fn_wInvalidateHandle(INO_tdhDevice *hDev);
 
-INO_EXTERN CPA_EXPORT short INO_fn_wIsConnected(INO_tdhDevice hDev);
+INO_EXTERN short INO_fn_wIsConnected(INO_tdhDevice hDev);
 
-INO_EXTERN CPA_EXPORT short INO_fn_wReadAllDevices(unsigned short uwType, short wMode);
+INO_EXTERN short INO_fn_wReadAllDevices(unsigned short uwType, short wMode);
 
-INO_EXTERN CPA_EXPORT short INO_fn_wActivateDevice(INO_tdhDevice hDev);
-INO_EXTERN CPA_EXPORT short INO_fn_wDeactivateDevice(INO_tdhDevice hDev);
-INO_EXTERN CPA_EXPORT void  INO_fn_vUpdateLastError(unsigned short uwErrorCode);
+INO_EXTERN short INO_fn_wActivateDevice(INO_tdhDevice hDev);
+INO_EXTERN short INO_fn_wDeactivateDevice(INO_tdhDevice hDev);
+INO_EXTERN void  INO_fn_vUpdateLastError(unsigned short uwErrorCode);
 #if defined(__cplusplus)
 #undef INO_EXTERN
 }

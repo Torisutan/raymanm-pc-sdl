@@ -32,7 +32,7 @@ void	fn_v_InitSinTab( void )
 
 
 /* 0x00448BD0 */
-void __cdecl fn_v_ExpandQuat(tdxQuater4 _a4_xQuatD, tdxSShortQuater4 _a4_xQuatS)
+void fn_v_ExpandQuat(tdxQuater4 _a4_xQuatD, tdxSShortQuater4 _a4_xQuatS)
 {	register SEB_xReal	r_xExpandValue	=	xExpandValue;
 	_a4_xQuatD[0]=	_a4_xQuatS[0] * r_xExpandValue;
 	_a4_xQuatD[1]=	_a4_xQuatS[1] * r_xExpandValue;
@@ -42,7 +42,7 @@ void __cdecl fn_v_ExpandQuat(tdxQuater4 _a4_xQuatD, tdxSShortQuater4 _a4_xQuatS)
 
 
 /* 0x00448C30 */
-void __cdecl fn_v_QuatToMatrix(tdxMatrix33 _a3a3_xMtx, tdxQuater4 _a4_xQuat)
+void fn_v_QuatToMatrix(tdxMatrix33 _a3a3_xMtx, tdxQuater4 _a4_xQuat)
 {
     SEB_xReal  r_xOne;
     SEB_xReal  xXS, xYS, xZS;

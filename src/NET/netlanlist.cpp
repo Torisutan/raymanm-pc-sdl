@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "NET/netonline.hpp"
 #include <stdlib.h>
 #include <string.h>
@@ -5,9 +6,9 @@
 #define M_poLan ((CUnknown0049F290 *)DAT_006276AC)
 
 /* 0x0049F030 */
-void __stdcall FUN_0049F030(char *szAddress, char *, char *szName, unsigned short uwPort, char *szSettings, int iUnknown10, int, int iUnknownC, int)
+void FUN_0049F030(char *szAddress, char *, char *szName, unsigned short uwPort, char *szSettings, int iUnknown10, int, int iUnknownC, int)
 {
-    if (_stricmp(szAddress, M_poLan->m_oUnknown20.c_str()) != 0)
+    if (SDL_strcasecmp(szAddress, M_poLan->m_oUnknown20.c_str()) != 0)
         return;
 
     CUnknown0049F290 *po_Lan = M_poLan;
@@ -113,11 +114,11 @@ void CUnknown0049F290::FUN_0049F820(char *szText1, char *szText2, int iNbPlayers
 /* 0x0049F930 */
 void CUnknown0049F290::FUN_0049F930(char *szName, char *szValue)
 {
-    if (_stricmp(szName, "Name") == 0)
+    if (SDL_strcasecmp(szName, "Name") == 0)
         m_oUnknown20 = szValue;
-    else if (_stricmp(szName, "IP") != 0 && _stricmp(szName, "Port") != 0 && _stricmp(szName, "NbPlayer") != 0)
+    else if (SDL_strcasecmp(szName, "IP") != 0 && SDL_strcasecmp(szName, "Port") != 0 && SDL_strcasecmp(szName, "NbPlayer") != 0)
     {
-        if (_stricmp(szName, "NbMaxPlayer") == 0)
+        if (SDL_strcasecmp(szName, "NbMaxPlayer") == 0)
             m_iNbMaxPlayers = atoi(szValue);
         else
         {
@@ -170,33 +171,33 @@ bool CUnknown0049FD40::FUN_0049FD40(const char *szName, tdNetString &r_oValue)
 {
     char a256_cNumber[256];
 
-    if (!stricmp(szName, "Name"))
+    if (!SDL_strcasecmp(szName, "Name"))
     {
         r_oValue = m_oUnknown0;
         return true;
     }
-    if (!stricmp(szName, "IP"))
+    if (!SDL_strcasecmp(szName, "IP"))
     {
         r_oValue = m_oUnknown14;
         return true;
     }
-    if (!stricmp(szName, "Port"))
+    if (!SDL_strcasecmp(szName, "Port"))
     {
-        itoa(m_iUnknown2C, a256_cNumber, 10);
+        sprintf(a256_cNumber, "%d", m_iUnknown2C);
         r_oValue.resize(strlen(a256_cNumber) + 1);
         r_oValue = a256_cNumber;
         return true;
     }
-    if (!stricmp(szName, "NbPlayer"))
+    if (!SDL_strcasecmp(szName, "NbPlayer"))
     {
-        itoa(m_iUnknown10, a256_cNumber, 10);
+        sprintf(a256_cNumber, "%d", m_iUnknown10);
         r_oValue.resize(strlen(a256_cNumber) + 1);
         r_oValue = a256_cNumber;
         return true;
     }
-    if (!stricmp(szName, "NbMaxPlayer"))
+    if (!SDL_strcasecmp(szName, "NbMaxPlayer"))
     {
-        itoa(m_iUnknownC, a256_cNumber, 10);
+        sprintf(a256_cNumber, "%d", m_iUnknownC);
         r_oValue.resize(strlen(a256_cNumber) + 1);
         r_oValue = a256_cNumber;
         return true;

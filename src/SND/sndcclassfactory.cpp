@@ -6,8 +6,6 @@ using namespace usnd;
 typedef smap<sstring, CClassInfo *, less<sstring> > CClassInfoMap;
 
 /* 0x00478CE0 */
-SND_M_SingleInst(CClassFactory)
-
 CClassFactory &DAT_00626F98 = SND_M_LookupSingleInst(CClassFactory);
 
 /* 0x00478D50 */

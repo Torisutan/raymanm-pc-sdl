@@ -6,7 +6,6 @@
 extern "C" {
 #endif
 
-#include "cpa_expt.h"
 
 #include "POS/PosPubSt.h"
 
@@ -22,7 +21,7 @@ extern POS_tdstCompletePosition g_aDEF_stMatrixStack [ GLI_C_lMaxMatrixInStack ]
 
 extern long g_lNbMatrixInStack ;
 
-extern CPA_EXPORT void
+extern void
 GLI_xInitMatrixStack ( void ) ;
 
 #endif

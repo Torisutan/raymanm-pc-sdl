@@ -28,7 +28,7 @@ void RND_fn_vFirstInitRandom(void)
 }
 
 /* 0x0053BAF0 */
-RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)
+RND_tdxHandleToRandomIndex RND_fn_hReserveANewHandleIndex(void)
 {
     if (RND_g_stRandomStructure.hLastUsedIndex > RND_C_MaxIndex) {
         Erm_fn_ClearLastError(0);

@@ -1,7 +1,4 @@
 #include "acp_base.h"
-#ifdef WIN32
-#include <windows.h>
-#endif
 
 #include "ERM/CpaError.h"
 
@@ -541,7 +538,7 @@ void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel){
 }
 
 /* 0x00407C80 */
-void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
+void *fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 
 #if defined(NITRO) && defined(NITRO_USE_SINGLE_HEAP)
 #pragma message("TBD")
@@ -854,7 +851,7 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 }
 
 /* 0x00407EB0 */
-void __cdecl fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
+void fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
 #ifdef __DEBUG_MALLOC_MODE__
         unsigned char b_ucFound = C_ucFalse;
         tdstMallocInfo * p_stMallocInfo;
@@ -1124,7 +1121,7 @@ void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** 
 }
 
 /* 0x004080B0 */
-void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
+void *Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 {
 	unsigned char ucModuleId = uwModuleBlockId>>8;
 	unsigned char ucBlockId = uwModuleBlockId & 0xFF;
@@ -1133,7 +1130,7 @@ void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 }
 
 /* 0x004080E0 */
-unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
+unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
                                              unsigned char ucGroupId)
 {
     unsigned char    ucI = 1;
@@ -1169,7 +1166,7 @@ unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
 
 
 /* 0x00408170 */
-void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
+void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
                               unsigned char ucNewMode,
                               unsigned char ucChannel)
 {
@@ -1182,7 +1179,7 @@ void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
 
 
 /* 0x004081C0 */
-void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
+void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 {
     unsigned char ucI;
 

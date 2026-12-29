@@ -50,13 +50,13 @@ char DAT_0080F420[100];
 char DAT_0080F320[256];
 
 /* 0x0040C040 */
-void __cdecl VIG_fn_vFirstInit(void)
+void VIG_fn_vFirstInit(void)
 {
     Erm_M_InitErrMsg(VIG);
 }
 
 /* 0x0040C060 */
-void __cdecl VIG_fn_vInitVignette(void)
+void VIG_fn_vInitVignette(void)
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
@@ -64,7 +64,7 @@ void __cdecl VIG_fn_vInitVignette(void)
 }
 
 /* 0x0040C0B0 */
-void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
+void VIG_fn_vOpenBigFileVignette(char *path)
 {
     VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(path);
     if (VIG_g_hConcatVignetteFile == NULL)
@@ -74,13 +74,13 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
 /* 0x0040C160 */
 
 /* 0x0040C160 */
-void __cdecl VIG_fn_vCloseBigFileVignette(void)
+void VIG_fn_vCloseBigFileVignette(void)
 {
     FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
 }
 
 /* 0x0040C170 */
-void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2)
+void GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2)
 {
     VIG_g_hGLDDevice   = p_uArg1;
     VIG_g_hGLDViewport = p_uArg2;
@@ -102,7 +102,7 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
 /* 0x0040C5B0 */
 
 /* 0x0040C6D0 */
-void __cdecl VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress)
+void VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress)
 {
     unsigned long ulWidth, ulHeight;
     unsigned long ulX, ulY;
@@ -143,14 +143,14 @@ void __cdecl VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned l
 /* 0x0040CD50 */
 
 /* 0x0040C1A0 */
-void __cdecl VIG_fn_vRefreshActualVignette(void)
+void VIG_fn_vRefreshActualVignette(void)
 {
     if (VIG_g_stActualVignette.p_stSurface != NULL)
         VIG_fn_vDisplayVignette(0);
 }
 
 /* 0x0040C1C0 */
-void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
+void VIG_fn_vDisplayVignette(unsigned char bFade)
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
@@ -163,14 +163,14 @@ void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
 }
 
 /* 0x0040C270 */
-void __cdecl VIG_fn_vDisplayBarToVignette(void)
+void VIG_fn_vDisplayBarToVignette(void)
 {
     if (VIG_g_stActualVignette.ucProgressBarEnabled && VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
         VIG_fn_vDisplayVignette(0);
 }
 
 /* 0x0040C2A0 */
-void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
+void GLI_RefreshUiSurfaceUnsynchronized(void)
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
@@ -179,7 +179,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
 }
 
 /* 0x0040C300 */
-void __cdecl VIG_fn_vSetPointToMemoryBuffer(                                         int x,
+void VIG_fn_vSetPointToMemoryBuffer(                                         int x,
                                          int y,
                                          float *p_xBlendDesc)
 {
@@ -230,7 +230,7 @@ void __cdecl VIG_fn_vSetPointToMemoryBuffer(                                    
 }
 
 /* 0x0040C5B0 */
-void __cdecl VIG_fn_vAddBarToVignette(void)
+void VIG_fn_vAddBarToVignette(void)
 {
     unsigned long ulX, ulY;
 
@@ -255,7 +255,7 @@ void __cdecl VIG_fn_vAddBarToVignette(void)
 }
 
 /* 0x0040C930 */
-void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
+void VIG_fn_vAddToProgressBar(long lIncrement)
 {
     unsigned long ulSpan;
 
@@ -275,14 +275,14 @@ void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
 }
 
 /* 0x0040CD40 */
-void __cdecl VIG_fn_vLoadVignetteInStructure(char *p_szName)
+void VIG_fn_vLoadVignetteInStructure(char *p_szName)
 {
     VIG_fn_vFreeVignette();
     VIG_fn_vLoadBMPVignette(p_szName);
 }
 
 /* 0x0040CD50 */
-void __cdecl VIG_fn_vFreeVignette(void)
+void VIG_fn_vFreeVignette(void)
 {
     VIG_g_stActualVignette.ucProgressBarEnabled = 0;
     VIG_g_stActualVignette.szName[0] = 0;
@@ -291,7 +291,7 @@ void __cdecl VIG_fn_vFreeVignette(void)
 }
 
 /* 0x0040C9E0 */
-void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
+void VIG_fn_vLoadBMPVignette(char *p_szName)
 {
     char                szFile[260];
     GLD_tdstPixelFormat stSrcFormat;

@@ -16,24 +16,24 @@ extern "C"
 
 
 
-extern CPA_EXPORT unsigned char fn_bPlayerSaveGameAll(void);
-extern CPA_EXPORT unsigned char fn_bLevelSaveGameAll(void);
-extern CPA_EXPORT unsigned char fn_bPlayerSaveGameGeneral(char *_szFileName);
-extern CPA_EXPORT unsigned char fn_bLevelSaveGameItSelf(char *_szFileName);
+extern unsigned char fn_bPlayerSaveGameAll(void);
+extern unsigned char fn_bLevelSaveGameAll(void);
+extern unsigned char fn_bPlayerSaveGameGeneral(char *_szFileName);
+extern unsigned char fn_bLevelSaveGameItSelf(char *_szFileName);
 
-extern CPA_EXPORT unsigned char fn_bLoadPlayerSaveGameAfterLoadLevel(void);
-extern CPA_EXPORT unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
+extern unsigned char fn_bLoadPlayerSaveGameAfterLoadLevel(void);
+extern unsigned char fn_bLoadLevelSaveGameAfterLoadLevel(void);
 
-extern CPA_EXPORT unsigned char fn_bDestroySavedGame(unsigned long _ulSlotId);
-extern CPA_EXPORT ACP_tdxBool fn_bRenameSaveGameSlot(char *_szOldName, char *_szNewName);
-extern CPA_EXPORT ACP_tdxBool fn_bSaveGameInSlot(unsigned long _ulSlotId);
-extern CPA_EXPORT ACP_tdxBool fn_bLoadGameFromSlot(unsigned long _ulSlotId);
-extern CPA_EXPORT ACP_tdxBool fn_bEraseGameInSlot(unsigned long _ulSlotId);
-extern CPA_EXPORT ACP_tdxBool fn_bCopyGameInSlotFromSlot(unsigned long _ulDstSlotId, unsigned long _ulSrcSlotId);
-extern CPA_EXPORT ACP_tdxBool fb_bAreSlotsCorrupted();
-extern CPA_EXPORT ACP_tdxBool fn_b_RepairCorruptSlot();
+extern unsigned char fn_bDestroySavedGame(unsigned long _ulSlotId);
+extern ACP_tdxBool fn_bRenameSaveGameSlot(char *_szOldName, char *_szNewName);
+extern ACP_tdxBool fn_bSaveGameInSlot(unsigned long _ulSlotId);
+extern ACP_tdxBool fn_bLoadGameFromSlot(unsigned long _ulSlotId);
+extern ACP_tdxBool fn_bEraseGameInSlot(unsigned long _ulSlotId);
+extern ACP_tdxBool fn_bCopyGameInSlotFromSlot(unsigned long _ulDstSlotId, unsigned long _ulSrcSlotId);
+extern ACP_tdxBool fb_bAreSlotsCorrupted();
+extern ACP_tdxBool fn_b_RepairCorruptSlot();
 
-extern CPA_EXPORT ACP_tdxBool fn_bIsSlotOccupied(unsigned long _ulSlotId);
+extern ACP_tdxBool fn_bIsSlotOccupied(unsigned long _ulSlotId);
 
 extern unsigned char GAM_g_ucSaveGameBeforeChangeLevel;
 
@@ -45,8 +45,8 @@ extern void GAM_fn_vLoadHiddenSlot( unsigned char *p_ucDemoSlot);
 }
 #endif
 
-char *__cdecl fn_szRecupSlotName(long lSlotId);
+char *fn_szRecupSlotName(long lSlotId);
 
-char *__cdecl fn_szRecupSlotName(long lSlotId);
+char *fn_szRecupSlotName(long lSlotId);
 
 #endif

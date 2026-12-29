@@ -70,15 +70,15 @@ static SDL_Window           *gs_p_stWindow;
 static float                 gs_xWheel;
 static int                   gs_bFFBPaused;
 
-short __cdecl INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_ReadKeyboard(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_ReadJoystick(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice);
-float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice);
+short INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice);
+short INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice);
+short INO_PC_ReadMouse(INO_tdstDevice *pDevice);
+short INO_PC_ReadKeyboard(INO_tdstDevice *pDevice);
+short INO_PC_ReadJoystick(INO_tdstDevice *pDevice);
+short INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice);
+short INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice);
+short INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice);
+float INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice);
 
 #define INO_PC_C_wMaxActiveKey    0x80
 unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
@@ -184,13 +184,13 @@ static INO_PC_tdstDeviceSlot *fn_p_stFindSlot(INO_tdhDevice hDev)
 }
 
 /* 0x004C2E10 */
-void __cdecl INO_PC_vSetStoredValue(int lValue)
+void INO_PC_vSetStoredValue(int lValue)
 {
     INO_PC_g_lStoredValue = lValue;
 }
 
 /* 0x004C2E20 */
-int __cdecl INO_PC_lGetStoredValue(void)
+int INO_PC_lGetStoredValue(void)
 {
     return INO_PC_g_lStoredValue;
 }
@@ -202,7 +202,7 @@ void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
 }
 
 /* 0x004C2E70 */
-void * __cdecl FUN_004C2E70(unsigned long ulSize)
+void * FUN_004C2E70(unsigned long ulSize)
 {
     void *p_vMem;
 
@@ -218,7 +218,7 @@ void * __cdecl FUN_004C2E70(unsigned long ulSize)
 }
 
 /* 0x004C2ED0 */
-void __cdecl FUN_004C2ED0(void *p_vMem)
+void FUN_004C2ED0(void *p_vMem)
 {
     Mmg_M_SetModeAlloc4Ch(INO, E_ucDynamic, 0);
     Mmg_fn_vFree4Ch(p_vMem, 0);
@@ -229,7 +229,7 @@ void __cdecl FUN_004C2ED0(void *p_vMem)
 }
 
 /* 0x004C2F20 */
-short __cdecl INO_PC_bIsInited(void)
+short INO_PC_bIsInited(void)
 {
     if (INO_PC_g_bInited == 0)
     {
@@ -241,7 +241,7 @@ short __cdecl INO_PC_bIsInited(void)
 }
 
 /* 0x004C2F40 */
-short __cdecl INO_fn_wInit(struct SDL_Window *_p_stWindow)
+short INO_fn_wInit(struct SDL_Window *_p_stWindow)
 {
     int i;
 
@@ -276,7 +276,7 @@ short __cdecl INO_fn_wInit(struct SDL_Window *_p_stWindow)
 }
 
 /* 0x004C3030 */
-void __cdecl INO_fn_vRelease(void)
+void INO_fn_vRelease(void)
 {
     int i;
 
@@ -293,7 +293,7 @@ void __cdecl INO_fn_vRelease(void)
 }
 
 /* 0x004C3070 */
-INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
+INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
 {
     INO_tdstDevice *pDevice;
     unsigned int    uCapsSize, uStateSize;
@@ -380,7 +380,7 @@ INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistori
 }
 
 /* 0x004C3250 */
-short __cdecl INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
+short INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
 {
     int i;
 
@@ -412,7 +412,7 @@ short __cdecl INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
 }
 
 /* 0x004C32E0 */
-short __cdecl INO_fn_wIsHandleValid(INO_tdhDevice hDev)
+short INO_fn_wIsHandleValid(INO_tdhDevice hDev)
 {
     int i;
 
@@ -426,11 +426,11 @@ short __cdecl INO_fn_wIsHandleValid(INO_tdhDevice hDev)
     return 0;
 }
 
-void __cdecl INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice);
-void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice);
+void INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice);
+void INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice);
 
 /* 0x004C3310 */
-short __cdecl INO_fn_wInvalidateHandle(INO_tdhDevice *hDev)
+short INO_fn_wInvalidateHandle(INO_tdhDevice *hDev)
 {
     if (!INO_PC_bIsInited())
         return 0;
@@ -439,7 +439,7 @@ short __cdecl INO_fn_wInvalidateHandle(INO_tdhDevice *hDev)
 }
 
 /* 0x004C3330 */
-short __cdecl INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
+short INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
 {
     short sResult;
     int   i;
@@ -530,7 +530,7 @@ void INO_fn_vAddWheel(float _xWheel)
 }
 
 /* 0x004C3730 */
-short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice)
+short INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindSlot(pDevice);
 
@@ -542,7 +542,7 @@ short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C3A40 */
-short __cdecl INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice)
+short INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice)
 {
     if (fn_p_stFindSlot(pDevice) == NULL)
         return 0;
@@ -603,7 +603,7 @@ static void fn_vSetFFB(INO_stForceFeedBack *_p_stFFB, float xFadeInStartValue, f
 }
 
 /* 0x004C3B30 */
-signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime,
+signed char INO_fn_cPreCreateConstantFFBEffect(INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime,
     float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
@@ -623,7 +623,7 @@ signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(INO_tdhDevice hDev, float
 }
 
 /* 0x004C3F90 */
-void __cdecl INO_fn_vDeletePreCreatedConstantFFBEffect(INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vDeletePreCreatedConstantFFBEffect(INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -634,7 +634,7 @@ void __cdecl INO_fn_vDeletePreCreatedConstantFFBEffect(INO_tdhDevice hDev, signe
 }
 
 /* 0x004C4030 */
-void __cdecl INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(INO_tdhDevice hDev)
+void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(INO_tdhDevice hDev)
 {
     signed char i;
 
@@ -643,7 +643,7 @@ void __cdecl INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(INO_tdhDevice
 }
 
 /* 0x004C40B0 */
-void __cdecl INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
+void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
 {
     int i;
 
@@ -652,7 +652,7 @@ void __cdecl INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
 }
 
 /* 0x004C4100. An effect that was deleted does not start (retail: its DirectInput effect is gone) */
-void __cdecl INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -663,7 +663,7 @@ void __cdecl INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_t
 }
 
 /* 0x004C4180 */
-void __cdecl INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -673,7 +673,7 @@ void __cdecl INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_td
 }
 
 /* 0x004C46B0 */
-void __cdecl INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -684,7 +684,7 @@ void __cdecl INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hD
 }
 
 /* 0x004C4760 */
-void __cdecl INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevice hDev)
+void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevice hDev)
 {
     signed char i;
 
@@ -693,7 +693,7 @@ void __cdecl INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_
 }
 
 /* 0x004C47A0 */
-void __cdecl INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
 {
     int i;
 
@@ -702,7 +702,7 @@ void __cdecl INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
 }
 
 /* 0x004C47E0 */
-signed char __cdecl INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber,
+signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber,
     float xFadeOutStopValue, float xFadeOutTime)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
@@ -721,19 +721,19 @@ signed char __cdecl INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, I
 }
 
 /* 0x004C48B0 */
-void __cdecl INO_fn_vPauseAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
 {
     gs_bFFBPaused = 1;
 }
 
 /* 0x004C4900 */
-void __cdecl INO_fn_vResumeAllFFBEffectForAllDevice(void)
+void INO_fn_vResumeAllFFBEffectForAllDevice(void)
 {
     gs_bFFBPaused = 0;
 }
 
 /* 0x004C4950. Every frame: the value of the running effect to the motor */
-void __cdecl INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDev)
+void INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDev)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
     INO_stForceFeedBack   *p_stFFB;
@@ -769,7 +769,7 @@ void __cdecl INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDe
 }
 
 /* 0x004C37E0 */
-short __cdecl INO_fn_wGetNbDevices(unsigned short uwType)
+short INO_fn_wGetNbDevices(unsigned short uwType)
 {
     short wCount = 0;
     int   i;
@@ -781,7 +781,7 @@ short __cdecl INO_fn_wGetNbDevices(unsigned short uwType)
 }
 
 /* 0x004C4200 */
-signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev,
+signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev,
     float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime,
     float xFadeOutStopValue, float xFadeOutTime)
 {
@@ -811,7 +811,7 @@ signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCur
 static void fn_vSetupKeyboard(INO_tdstDevice *pDevice);
 
 /* 0x004C3600 */
-short __cdecl INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice)
+short INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstAxisDeviceCaps *pCaps;
     short                      wSlot;
@@ -848,7 +848,7 @@ short __cdecl INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C49D0 */
-INO_tdhDevice __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize)
+INO_tdhDevice INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize)
 {
     if (IPT_PC_g_bMouseEnabled != 0)
         return INO_fn_hCreateDevice(INO_C_uwMouse, (short)uwHistoricSize);
@@ -856,7 +856,7 @@ INO_tdhDevice __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize)
 }
 
 /* 0x004C49F0 */
-short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
+short INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
 {
     INO_PC_tdstMouseState   *pstMouse;
     GLD_tdstDeviceAttributes stDevAttrib;
@@ -885,7 +885,7 @@ short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
 }
 
 /* 0x004C4C40 */
-short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
+short INO_PC_ReadMouse(INO_tdstDevice *pDevice)
 {
     short sRead;
 
@@ -920,7 +920,7 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
 
 
 /* 0x004C4CB0 */
-short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
+short INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstMouseState *pstMouse;
     unsigned char          ucDraw;
@@ -937,7 +937,7 @@ short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C50D0 */
-void __cdecl INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice)
+void INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstMouseState *pstMouse;
     REGRESS_tdstInput      stInput;
@@ -975,7 +975,7 @@ static int fn_bAcquire(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C4E10 */
-short __cdecl INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice)
+short INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice)
 {
     INO_PC_tdstMouseState *pstMouse;
     REGRESS_tdstInput      stInput;
@@ -1013,7 +1013,7 @@ short __cdecl INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice)
 }
 
 /* 0x004C5220 */
-void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)
+void INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)
 {
     short                   wState;
     INO_PC_tdstMouseRecord *p_stDest;
@@ -1039,27 +1039,27 @@ void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C5290 */
-float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice)
+float INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice)
 {
     return ((INO_PC_tdstMouseState *)pDevice->m_p_stState)->fAxis;
 }
 
 /* 0x004C52A0 */
-unsigned short __cdecl INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum)
+unsigned short INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum)
 {
     return ((INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].uwDirection;
 }
 
 /* 0x004C52D0 */
-unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum)
+unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum)
 {
     return ((INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
 }
 
 /* 0x004C5300 */
-short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
+short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
 {
     const unsigned char *a_ucKey = INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab];
     SDL_Scancode         eScancode = (SDL_Scancode)gs_a_uwKeyToScancode[sScan];
@@ -1094,7 +1094,7 @@ short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDev
 }
 
 /* 0x004C5460 */
-short __cdecl INO_fn_wAddActiveKey(short wKey)
+short INO_fn_wAddActiveKey(short wKey)
 {
     int uCount;
     short i;
@@ -1113,8 +1113,8 @@ short __cdecl INO_fn_wAddActiveKey(short wKey)
 }
 
 
-short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice);
-short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice);
+short INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice);
+short INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice);
 
 /* 0x004C54C0 */
 static void fn_vSetupKeyboard(INO_tdstDevice *pDevice)
@@ -1139,7 +1139,7 @@ static void fn_vSetupKeyboard(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C56C0 */
-short __cdecl INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
+short INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
 {
     short sRead;
 
@@ -1156,7 +1156,7 @@ short __cdecl INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
 
 
 /* 0x004C5700 */
-short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
+short INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
 {
     INO_tdstKeyboardState *pstKbd;
 
@@ -1170,7 +1170,7 @@ short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
 
 
 /* 0x004C5740 */
-short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
+short INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
 {
     INO_tdstKeyboardState *pState;
     REGRESS_tdstInput      stInput;
@@ -1199,7 +1199,7 @@ short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
 }
 
 /* 0x004C58A0 */
-short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice)
+short INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice)
 {
     INO_tdstKeyboardState  *pState;
     INO_tdstKeyboardRecord *pRec;
@@ -1277,11 +1277,11 @@ short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice)
     return 1;
 }
 
-void __cdecl INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice);
-void __cdecl INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice);
+void INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice);
+void INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice);
 
 /* 0x004C5C70 */
-short __cdecl INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
+short INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
 {
     short sRead;
 
@@ -1322,7 +1322,7 @@ static void fn_vReadPadDirections(INO_PC_tdstDeviceSlot *_p_stSlot, long *_a_lAx
 }
 
 /* 0x004C5F50 */
-short __cdecl INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice)
+short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstJoyState   *pstJoy;
     INO_PC_tdstDeviceSlot *p_stSlot;
@@ -1370,7 +1370,7 @@ short __cdecl INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C5CB0 */
-short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
+short INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
 {
     INO_PC_tdstJoyState *pstJoy;
     INO_tdstAxisCaps *pstAxis;
@@ -1392,7 +1392,7 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C6150 */
-void __cdecl INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice)
+void INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice)
 {
     INO_tdstAxisCaps    *pstAxis;
     INO_PC_tdstJoyState *pstJoy;
@@ -1429,7 +1429,7 @@ void __cdecl INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C61C0 */
-void __cdecl INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice)
+void INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice)
 {
     short                 wState;
     INO_PC_tdstJoyRecord *p_stDest;
@@ -1457,7 +1457,7 @@ void __cdecl INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice)
 }
 
 /* 0x004C33D0 */
-short __cdecl INO_fn_wActivateDevice(INO_tdhDevice hDev)
+short INO_fn_wActivateDevice(INO_tdhDevice hDev)
 {
     if (INO_PC_bIsInited() && INO_fn_wIsHandleValid(hDev)) {
         hDev->m_p_stState->m_ucStatus |= INO_C_ucActivated;
@@ -1467,7 +1467,7 @@ short __cdecl INO_fn_wActivateDevice(INO_tdhDevice hDev)
 }
 
 /* 0x004C3410 */
-short __cdecl INO_fn_wDeactivateDevice(INO_tdhDevice hDev)
+short INO_fn_wDeactivateDevice(INO_tdhDevice hDev)
 {
     if (INO_PC_bIsInited() && INO_fn_wIsHandleValid(hDev)) {
         hDev->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucActivated;

@@ -1,7 +1,6 @@
 #if !defined(__SAI_Priv_h__)
 #define __SAI_Priv_h__
 
-#include "cpa_expt.h"
 #include "SAI/SAI_Enum.h"
 #include "SAI/Sai_str.h"
 

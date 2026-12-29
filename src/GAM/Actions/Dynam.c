@@ -55,7 +55,7 @@ void fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 
 
 /* 0x004451D0 */
-MS_tdxHandleToDynam __cdecl fn_h_DynamRealAlloc(void)
+MS_tdxHandleToDynam fn_h_DynamRealAlloc(void)
 {
 	MS_tdxHandleToDynam h_Dynam;
 
@@ -66,7 +66,7 @@ MS_tdxHandleToDynam __cdecl fn_h_DynamRealAlloc(void)
 
 
 /* 0x00445200 */
-void __cdecl fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
+void fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
                                ACP_tdxBool bCollision, ACP_tdxBool bAlways)
 {
     DNM_tdstDynamics *p_stDynamic = NULL;
@@ -250,7 +250,7 @@ void fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEn
 
 
 /* 0x004455E0 */
-DNM_tdstDynamics * __cdecl fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject *hSupObj)
+DNM_tdstDynamics * fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject *hSupObj)
 {
     struct tdstEngineObject_ *h_Object;
     MS_tdxHandleToDynam h_Dynam;

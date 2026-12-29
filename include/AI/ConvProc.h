@@ -3,37 +3,27 @@
 
 #include "AI/Specif/AIOption.h"
 #include "AI/TypePtr.h"
-#include "cpa_expt.h"
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 #undef extern
 #define EXTERN_AI_DLL extern
 
 enum tdeProcedureId_;
 
 #if defined(__DEBUG_AI__) || defined(ACTIVE_EDITOR) || defined (U64_AIDEBUG)
-	EXTERN_AI_DLL CPA_EXPORT char *szGetProcedureTypeInParamFromId(enum tdeProcedureId_ eProcedureId);
+	EXTERN_AI_DLL char *szGetProcedureTypeInParamFromId(enum tdeProcedureId_ eProcedureId);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL CPA_EXPORT char *szGetProcedureTypeOutParamFromId(enum tdeProcedureId_ eProcedureId);
-	EXTERN_AI_DLL CPA_EXPORT enum tdeProcedureId_ fn_eFindProcedureIdFromEditorName(char *szProcedure);
-	EXTERN_AI_DLL CPA_EXPORT char *szFindProcedureEditorNameFromId(enum tdeProcedureId_ eProcedureId);
+	EXTERN_AI_DLL char *szGetProcedureTypeOutParamFromId(enum tdeProcedureId_ eProcedureId);
+	EXTERN_AI_DLL enum tdeProcedureId_ fn_eFindProcedureIdFromEditorName(char *szProcedure);
+	EXTERN_AI_DLL char *szFindProcedureEditorNameFromId(enum tdeProcedureId_ eProcedureId);
 #endif
 
-EXTERN_AI_DLL CPA_EXPORT char *szFindProcedureScriptNameFromId(enum tdeProcedureId_ eProcedureId);
-EXTERN_AI_DLL CPA_EXPORT enum tdeProcedureId_ fn_eFindProcedureIdFromScriptName(char *szFunction);
-EXTERN_AI_DLL CPA_EXPORT enum tdeProcedureId_ fn_eGetNbProcedure();
+EXTERN_AI_DLL char *szFindProcedureScriptNameFromId(enum tdeProcedureId_ eProcedureId);
+EXTERN_AI_DLL enum tdeProcedureId_ fn_eFindProcedureIdFromScriptName(char *szFunction);
+EXTERN_AI_DLL enum tdeProcedureId_ fn_eGetNbProcedure();
 #define M_IsProcedureIdValid(eProcId) ((eProcId) < fn_eGetNbProcedure())
-EXTERN_AI_DLL CPA_EXPORT unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
+EXTERN_AI_DLL unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
 
 	tdp_fn_p_stProcedureFunctionPtr fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
 

@@ -13,27 +13,18 @@ extern "C"
 #if !defined (__WP_WAYPOINTS_FUNCTIONS_PROTOS__)
 #define __WP_WAYPOINTS_FUNCTIONS_PROTOS__
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
+
+#if defined(AI_USE_SCRIPT)
+SCR_tde_Anl_ReturnValue WP_fne_WayPoint_ScriptCallBackLoad(SCR_tdst_File_Description *,char *,char **, SCR_tde_Anl_Action);
+SCR_tde_Anl_ReturnValue WP_fne_WayPoint_ScriptSubSectionCallBackLoad(SCR_tdst_File_Description *,char *,char **, SCR_tde_Anl_Action);
+SCR_tdst_Link_Value* WP_fnh_WayPoint_GetLoaded(char*);
 #endif
 
 #if defined(AI_USE_SCRIPT)
-CPA_EXPORT SCR_tde_Anl_ReturnValue WP_fne_WayPoint_ScriptCallBackLoad(SCR_tdst_File_Description *,char *,char **, SCR_tde_Anl_Action);
-CPA_EXPORT SCR_tde_Anl_ReturnValue WP_fne_WayPoint_ScriptSubSectionCallBackLoad(SCR_tdst_File_Description *,char *,char **, SCR_tde_Anl_Action);
-CPA_EXPORT SCR_tdst_Link_Value* WP_fnh_WayPoint_GetLoaded(char*);
-#endif
+void WP_fnv_WayPoint_InitLinkTable(void);
+void WP_fnv_WayPoint_CloseLinkTable(void);
 
-#if defined(AI_USE_SCRIPT)
-CPA_EXPORT void WP_fnv_WayPoint_InitLinkTable(void);
-CPA_EXPORT void WP_fnv_WayPoint_CloseLinkTable(void);
-
-CPA_EXPORT WP_tdhWayPoint WP_fnh_WayPoint_GetHandleFromLinkTable(SCR_tdst_Link_Value*);
+WP_tdhWayPoint WP_fnh_WayPoint_GetHandleFromLinkTable(SCR_tdst_Link_Value*);
 #endif
 
 #endif

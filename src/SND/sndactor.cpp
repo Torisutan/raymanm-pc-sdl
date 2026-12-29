@@ -61,7 +61,7 @@ extern "C" long SND_fn_iDesInitSound(void)
 }
 
 /* 0x0045FED0 */
-extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff)
+extern "C" void SND_fn_vGetDefaultRollOff(RollOffParam *rolloff)
 {
     CLinkTypeActorCont::mfn_roGetInstance();
     rolloff->rDistSatur = CLinkTypeActorCont::moACPRolloff.rDistSatur;
@@ -69,7 +69,7 @@ extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff)
 }
 
 /* 0x0045FEF0 */
-extern "C" void __stdcall SND_fn_vSetDefaultRollOff(RollOffParam *rolloff)
+extern "C" void SND_fn_vSetDefaultRollOff(RollOffParam *rolloff)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_vSetDefaultRolloff(rolloff);
 }
@@ -148,7 +148,7 @@ extern "C" void SND_fn_vResumeSound(void)
 extern const long DAT_00583B40;
 
 /* 0x004600D0 */
-extern "C" void __stdcall SND_fn_vKillAllObjectSound(void)
+extern "C" void SND_fn_vKillAllObjectSound(void)
 {
     long i;
 

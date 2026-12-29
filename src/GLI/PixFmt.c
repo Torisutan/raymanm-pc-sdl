@@ -6,7 +6,6 @@
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #endif
 
 #define GLI_PC_C_lMaxDefinedPixelFormat 32
@@ -47,7 +46,7 @@ void GLD_vSetDefinedPixelFormat ( GLD_tdpstPixelFormat p_stPixelFormat, ACP_tdxI
 
 
 /* 0x00424960 */
-ACP_tdxBool __cdecl GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixelFormat,
+ACP_tdxBool GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixelFormat,
                                                 short hDev, short hVP)
 {
     (void)hVP;
@@ -60,7 +59,7 @@ ACP_tdxBool __cdecl GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixe
 
 
 /* 0x00424990 */
-void __cdecl GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelFormat,
+void GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelFormat,
                                               GLD_tdpstPixelFormat p_stSrcPixelFormat,
                                               unsigned short *p_usBuffer, long lBufferSize)
 {
@@ -97,7 +96,7 @@ void __cdecl GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelF
 
 
 /* 0x00424AE0 */
-void __cdecl GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer,
+void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer,
                                                    unsigned char *p_ucSrcBuffer,
                                                    long lWidth, long lHeight)
 {

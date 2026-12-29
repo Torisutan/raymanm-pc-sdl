@@ -192,7 +192,7 @@ ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneT
 ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
 
 /* 0x0042FD90 */
-void __cdecl fn_vUpdateCurrentActivationForCharacter(HIE_tdstSuperObject *_hCharacter)
+void fn_vUpdateCurrentActivationForCharacter(HIE_tdstSuperObject *_hCharacter)
 {
    ACP_tdxIndex xIndex,xI;
    tdstZoneSetEncapsulation * p_stZSE;

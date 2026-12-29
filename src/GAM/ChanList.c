@@ -7,7 +7,7 @@
 extern unsigned short g_DEMO_KeybTest;
 
 /* 0x00447630 */
-void __cdecl fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels)
+void fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels)
 {
     unsigned long ulI;
 
@@ -37,7 +37,7 @@ void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
 }
 
 /* 0x004476B0 */
-void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled)
+void fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled)
 {
     unsigned long ulNbChannels ;
     MS_tdxHandleTo3dData hCurrent3dData = _hActor->h_3dData;
@@ -82,7 +82,7 @@ void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject* _hSOChannel, 
 }
 
 /* 0x00447730 */
-void __cdecl fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)
+void fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)
 {
     MS_tdxHandleTo3dData h_3dData = M_GetMSHandle(_hPerso, 3dData);
     tdstAChannel *p_stChannel;
@@ -131,7 +131,7 @@ tdstMorphChannelList *fn_p_stCreateMorphListElement(void)
 
 
 /* 0x004477E0 */
-void __cdecl fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
+void fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
 {
     if (*p_hMorphList != NULL)
     {
@@ -148,7 +148,7 @@ static void fn_vFreeMorphListElement(tdstMorphChannelList *p_stMorphList);
 
 
 /* 0x00447820 */
-void __cdecl fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
+void fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
 {
     if (*p_hMorphList == NULL) return;
 
@@ -166,7 +166,7 @@ void __cdecl fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
 tdstMorphChannelList *fn_p_stCreateMorphListElement(void);
 
 /* 0x004478A0 */
-void __cdecl fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList)
+void fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList)
 {
     tdstMorphChannelList *p_stMorph, *p_stMorph2;
     unsigned short uwIndex, uwNumOfElts;
@@ -206,7 +206,7 @@ void __cdecl fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, u
 }
 
 /* 0x00447A00 */
-void __cdecl fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
+void fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
 {
     tdstMorphChannelList *p_stMorph, *p_stMorph_Next;
     unsigned short uwIndex;
@@ -226,7 +226,7 @@ void __cdecl fn_vRemoveChannelFromMorphList(CHN_tdxHandleToMorphList hMorphList,
 }
 
 /* 0x00447A90 */
-ACP_tdxIndex __cdecl fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
+ACP_tdxIndex fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
 {
     tdstMorphChannelList *p_stMorph;
     unsigned short uwIndex;
@@ -246,7 +246,7 @@ ACP_tdxIndex __cdecl fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, uns
 }
 
 /* 0x00447AC0 */
-PO_tdxHandleToPhysicalObject __cdecl fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
+PO_tdxHandleToPhysicalObject fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
 {
     ACP_tdxIndex xIndex = fn_hMorphListIndex(hMorphList, uwChannel);
     return xIndex != -1 ? MOR_fn_hGetMorphedObject(xIndex) : NULL;

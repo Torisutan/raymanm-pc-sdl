@@ -2,7 +2,7 @@
 #include "SND/sndslider.h"
 
 /* 0x004636B0 */
-extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void)
+extern "C" long SND_fn_s32AddVolumeLineSound(void)
 {
     static int s32_LineId = 0;
     int s32_Answer = -1;
@@ -16,7 +16,7 @@ extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void)
     return s32_Answer;
 }
 
-extern "C" long __stdcall SND_fn_bRemoveVolumeLineSound(long s32_LineId)
+extern "C" long SND_fn_bRemoveVolumeLineSound(long s32_LineId)
 {
     int b_Answer = 0;
     char ch_Buffer[256];

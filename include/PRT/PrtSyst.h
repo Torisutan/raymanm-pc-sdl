@@ -7,7 +7,6 @@
 extern "C" {
 #endif
 
-#include "cpa_expt.h"
 #include "acp_base.h"
 #include "HDL/HDL.h"
 #include "MTH/MTH3D.h"
@@ -43,12 +42,12 @@ typedef struct PRT_tdstParticlesSystem_
 #define PRT_M_vCopyParticlesSystem( _p_stDstParticlesSystem, _p_stSrcParticlesSystem )\
   memcpy ( _p_stDstParticlesSystem, _p_stSrcParticlesSystem, sizeof ( PRT_tdstParticlesSystem ) )
 
-extern CPA_EXPORT void PRT_fn_vCreateParticlesSystem ( PRT_tdstParticlesSystem **_p_pstParticlesSystem,
+extern void PRT_fn_vCreateParticlesSystem ( PRT_tdstParticlesSystem **_p_pstParticlesSystem,
                                      ACP_tdxIndex _xNbParticles );
 
-extern CPA_EXPORT void PRT_fn_vInitParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
+extern void PRT_fn_vInitParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
 
-extern CPA_EXPORT void PRT_fn_vSetObjectParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
+extern void PRT_fn_vSetObjectParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
                                         ACP_tdxHandleOfObject _hParticlesSystemObject );
 
 #ifdef __cplusplus

@@ -293,56 +293,56 @@ bool CUnknown00595908::FUN_004A4BA0(void)
 }
 
 /* 0x004A4BB0 */
-bool CUnknown00595908::FUN_004A4BB0(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+bool CUnknown00595908::FUN_004A4BB0(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
 {
     m_poLogin->FUN_004A9020(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4BD0 */
-bool CUnknown00595908::FUN_004A4BD0(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int))
+bool CUnknown00595908::FUN_004A4BD0(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int))
 {
     m_poLogin->FUN_004AA450(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4BF0 */
-bool CUnknown00595908::FUN_004A4BF0(void (__stdcall *pf_vUnknown)(unsigned char, int))
+bool CUnknown00595908::FUN_004A4BF0(void (*pf_vUnknown)(unsigned char, int))
 {
     m_poLogin->FUN_004A9040(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4C10 */
-bool CUnknown00595908::FUN_004A4C10(void (__stdcall *pf_vUnknown)(unsigned char, int))
+bool CUnknown00595908::FUN_004A4C10(void (*pf_vUnknown)(unsigned char, int))
 {
     m_poLogin->FUN_004A9060(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4C30 */
-bool CUnknown00595908::FUN_004A4C30(void (__stdcall *pf_vUnknown)(int, char *))
+bool CUnknown00595908::FUN_004A4C30(void (*pf_vUnknown)(int, char *))
 {
     m_poLogin->FUN_004AA4B0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4C50 */
-bool CUnknown00595908::FUN_004A4C50(void (__stdcall *pf_vUnknown)(void))
+bool CUnknown00595908::FUN_004A4C50(void (*pf_vUnknown)(void))
 {
     m_poLogin->FUN_004AA4D0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4C70 */
-bool CUnknown00595908::FUN_004A4C70(void (__stdcall *pf_vUnknown)(unsigned char, int))
+bool CUnknown00595908::FUN_004A4C70(void (*pf_vUnknown)(unsigned char, int))
 {
     m_poLogin->FUN_004AA470(pf_vUnknown);
     return true;
 }
 
 /* 0x004A4C90 */
-bool CUnknown00595908::FUN_004A4C90(void (__stdcall *pf_vUnknown)(unsigned char, int))
+bool CUnknown00595908::FUN_004A4C90(void (*pf_vUnknown)(unsigned char, int))
 {
     m_poLogin->FUN_004AA490(pf_vUnknown);
     return true;
@@ -462,145 +462,145 @@ bool CUnknown00595908::FUN_004A4FA0(char *szUnknown)
 }
 
 /* 0x004A4FB0 */
-bool CUnknown00595908::FUN_004A4FB0(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+bool CUnknown00595908::FUN_004A4FB0(void (*pf_vUnknown)(unsigned char, int, int))
 {
     return m_poSession->FUN_004A9020(pf_vUnknown);
 }
 
 /* 0x004A4FC0 */
-bool CUnknown00595908::FUN_004A4FC0(void (__stdcall *pf_vUnknown)(unsigned char, int, char *, int))
+bool CUnknown00595908::FUN_004A4FC0(void (*pf_vUnknown)(unsigned char, int, char *, int))
 {
     return m_poSession->FUN_004A9040(pf_vUnknown);
 }
 
 /* 0x004A4FD0 */
-bool CUnknown00595908::FUN_004A4FD0(void (__stdcall *pf_vUnknown)(int))
+bool CUnknown00595908::FUN_004A4FD0(void (*pf_vUnknown)(int))
 {
     return m_poSession->FUN_004A9060(pf_vUnknown);
 }
 
 /* 0x004A4FE0 */
-bool CUnknown00595908::FUN_004A4FE0(void (__stdcall *pf_vUnknown)(int, char *, int))
+bool CUnknown00595908::FUN_004A4FE0(void (*pf_vUnknown)(int, char *, int))
 {
     return m_poSession->FUN_004AA4B0(pf_vUnknown);
 }
 
 /* 0x004A4FF0 */
-bool CUnknown00595908::FUN_004A4FF0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+bool CUnknown00595908::FUN_004A4FF0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
 {
     return m_poSession->FUN_004AA4D0(pf_vUnknown);
 }
 
 /* 0x004A5000 */
-bool CUnknown00595908::FUN_004A5000(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown00595908::FUN_004A5000(void (*pf_vUnknown)(int, int))
 {
     return m_poSession->FUN_004AA470(pf_vUnknown);
 }
 
 /* 0x004A5010 */
-bool CUnknown00595908::FUN_004A5010(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+bool CUnknown00595908::FUN_004A5010(void (*pf_vUnknown)(unsigned char, int, int))
 {
     return m_poSession->FUN_004AA490(pf_vUnknown);
 }
 
 /* 0x004A5020 */
-bool CUnknown00595908::FUN_004A5020(void (__stdcall *pf_vUnknown)(unsigned char, int))
+bool CUnknown00595908::FUN_004A5020(void (*pf_vUnknown)(unsigned char, int))
 {
     return m_poSession->FUN_004A9080(pf_vUnknown);
 }
 
 /* 0x004A5030 */
-bool CUnknown00595908::FUN_004A5030(void (__stdcall *pf_vUnknown)(int, char *))
+bool CUnknown00595908::FUN_004A5030(void (*pf_vUnknown)(int, char *))
 {
     return m_poSession->FUN_004A90A0(pf_vUnknown);
 }
 
 /* 0x004A5040 */
-bool CUnknown00595908::FUN_004A5040(void (__stdcall *pf_vUnknown)(int, char *, char *))
+bool CUnknown00595908::FUN_004A5040(void (*pf_vUnknown)(int, char *, char *))
 {
     return m_poSession->FUN_004A90C0(pf_vUnknown);
 }
 
 /* 0x004A5050 */
-bool CUnknown00595908::FUN_004A5050(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
+bool CUnknown00595908::FUN_004A5050(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
 {
     return m_poSession->FUN_004A90E0(pf_vUnknown);
 }
 
 /* 0x004A5060 */
-bool CUnknown00595908::FUN_004A5060(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown00595908::FUN_004A5060(void (*pf_vUnknown)(int, int))
 {
     return m_poSession->FUN_004A9100(pf_vUnknown);
 }
 
 /* 0x004A5070 */
-bool CUnknown00595908::FUN_004A5070(void (__stdcall *pf_vUnknown)(char *, int, unsigned char))
+bool CUnknown00595908::FUN_004A5070(void (*pf_vUnknown)(char *, int, unsigned char))
 {
     return m_poSession->FUN_004A9120(pf_vUnknown);
 }
 
 /* 0x004A5080 */
-bool CUnknown00595908::FUN_004A5080(void (__stdcall *pf_vUnknown)(char *, int))
+bool CUnknown00595908::FUN_004A5080(void (*pf_vUnknown)(char *, int))
 {
     return m_poSession->FUN_004A9140(pf_vUnknown);
 }
 
 /* 0x004A5090 */
-bool CUnknown00595908::FUN_004A5090(void (__stdcall *pf_vUnknown)(int, char *))
+bool CUnknown00595908::FUN_004A5090(void (*pf_vUnknown)(int, char *))
 {
     return m_poSession->FUN_004A9160(pf_vUnknown);
 }
 
 /* 0x004A50A0 */
-bool CUnknown00595908::FUN_004A50A0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
+bool CUnknown00595908::FUN_004A50A0(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
 {
     return m_poSession->FUN_004A9180(pf_vUnknown);
 }
 
 /* 0x004A50B0 */
-bool CUnknown00595908::FUN_004A50B0(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown00595908::FUN_004A50B0(void (*pf_vUnknown)(int, int))
 {
     return m_poSession->FUN_004A91A0(pf_vUnknown);
 }
 
 /* 0x004A50C0 */
-bool CUnknown00595908::FUN_004A50C0(void (__stdcall *pf_vUnknown)(int))
+bool CUnknown00595908::FUN_004A50C0(void (*pf_vUnknown)(int))
 {
     return m_poSession->FUN_004A91C0(pf_vUnknown);
 }
 
 /* 0x004A50D0 */
-bool CUnknown00595908::FUN_004A50D0(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+bool CUnknown00595908::FUN_004A50D0(void (*pf_vUnknown)(unsigned char, int, int))
 {
     return m_poSession->FUN_004A91E0(pf_vUnknown);
 }
 
 /* 0x004A50E0 */
-bool CUnknown00595908::FUN_004A50E0(void (__stdcall *pf_vUnknown)(int, char *, int, char *))
+bool CUnknown00595908::FUN_004A50E0(void (*pf_vUnknown)(int, char *, int, char *))
 {
     return m_poSession->FUN_004A9200(pf_vUnknown);
 }
 
 /* 0x004A50F0 */
-bool CUnknown00595908::FUN_004A50F0(void (__stdcall *pf_vUnknown)(char *, int, unsigned char))
+bool CUnknown00595908::FUN_004A50F0(void (*pf_vUnknown)(char *, int, unsigned char))
 {
     return m_poSession->FUN_004A9220(pf_vUnknown);
 }
 
 /* 0x004A5100 */
-bool CUnknown00595908::FUN_004A5100(void (__stdcall *pf_vUnknown)(int, unsigned char))
+bool CUnknown00595908::FUN_004A5100(void (*pf_vUnknown)(int, unsigned char))
 {
     return m_poSession->FUN_004A9240(pf_vUnknown);
 }
 
 /* 0x004A5110 */
-bool CUnknown00595908::FUN_004A5110(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown00595908::FUN_004A5110(void (*pf_vUnknown)(int, int))
 {
     return m_poSession->FUN_004A9260(pf_vUnknown);
 }
 
 /* 0x004A5120 */
-bool CUnknown00595908::FUN_004A5120(void (__stdcall *pf_vUnknown)(void))
+bool CUnknown00595908::FUN_004A5120(void (*pf_vUnknown)(void))
 {
     return m_poSession->FUN_004A9280(pf_vUnknown);
 }

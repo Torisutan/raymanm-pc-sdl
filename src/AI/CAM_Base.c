@@ -208,7 +208,7 @@ void CAM_fn_vBoundAngleWithTolerance
 	double	xAngleMax;
 	MTH_tdxReal	xDelta;
 	double xNewAngle;
-	BOOL		bInTolerance;
+	int		bInTolerance;
 
 	if (MTH_M_bGreaterEqual(_xTolerance, MTH_C_Pi))
 	{

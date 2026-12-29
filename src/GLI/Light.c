@@ -64,13 +64,13 @@ float         GLI_PC_g_xLightFactor = 0.0f;
 
 
 /* 0x00416A00 */
-void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue)
+void GLI_vResetTableOfActiveLightsForChar(char _cValue)
 {
     memset((void *)g_ucTableOfActiveLightsForChar, (int)_cValue, C_lMaxLightInViewport);
 }
 
 /* 0x00416A20 */
-void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
+void GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 {
     g_ucTableOfActiveLightsForChar[iNum] = ucState;
 }
@@ -119,7 +119,7 @@ unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tds
 }
 
 /* 0x00416B40 */
-void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
+void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
                                      struct GLI_tdstLight_ *p_stLight)
 {
 	if( gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport )
@@ -140,7 +140,7 @@ void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsi
 }
 
 /* 0x00416B80 */
-void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     gs_CurrentNumberOfLightInViewport = 0;
 }
@@ -177,7 +177,7 @@ void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
 }
 
 /* 0x00416C80 */
-void __cdecl GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *p_stLightSrc)
+void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *p_stLightSrc)
 {
     memcpy(p_stLightDst, p_stLightSrc, sizeof(struct GLI_tdstLight_));
 }
@@ -291,7 +291,7 @@ void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, floa
 
 
 /* 0x00416FA0 */
-void __cdecl GLI_vSetLightAlphas(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xLittleAlpha, MTH_tdxReal xBigAlpha)
+void GLI_vSetLightAlphas(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xLittleAlpha, MTH_tdxReal xBigAlpha)
 {
     p_stLight->xLittleAlpha = xLittleAlpha;
     p_stLight->xBigAlpha = xBigAlpha;

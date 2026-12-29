@@ -1,7 +1,6 @@
 #ifndef RAYMAN2_HIE_HIESPOBJ_H
 #define RAYMAN2_HIE_HIESPOBJ_H
 
-#include "cpa_expt.h"
 #include "acp_base.h"
 #include "HDL/HDL.h"
 #include "MTH/MTH3D.h"

@@ -25,7 +25,7 @@ void CAM_fn_vComputeCameraSystemAxis
 	MTH3D_tdstVector			*_p_stAxisZ
 );
 
-DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
+DNM_tdstDynamics * DNM_p_stDynamicsCameraMechanics(
     DNM_tdstDynamics *_p_stDynamics,
     HIE_tdstSuperObject *_hSupObj,
     DNM_tdstParsingDatas *_p_stParsingDatas,

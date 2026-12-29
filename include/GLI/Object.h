@@ -9,17 +9,17 @@
 #include "GEO.h"
 
 struct GLI_tdstLight_;
-void __cdecl
+void 
 GLI_xSendObjectToViewport ( struct GLD_tdstViewportAttributes_ *p_stVpt ,
                             struct GEO_tdstGeometricObject_ *p_stObj ,
                             struct GLI_tdstLight_ *p_stLight ,
                             long lDrawModeMask);
 
-extern CPA_EXPORT  void
+extern void
 GLI_vCreateObjectsReference();
 
 struct GLI_tdstCamera_;
-extern CPA_EXPORT ACP_tdxBool GLI_vAdjustCameraToMirror(
+extern ACP_tdxBool GLI_vAdjustCameraToMirror(
 							ACP_tdxHandleOfObject hHandleOfGometricMirror,
 						   GEO_tdxHandleToMatrix	hGlobalMatrixOfMirror,
 						   GEO_tdxHandleToMatrix	hGlobalMatrixOfCamera,
@@ -27,7 +27,7 @@ extern CPA_EXPORT ACP_tdxBool GLI_vAdjustCameraToMirror(
 						   GLD_tdstViewportAttributes *p_stVpt,
 						   long lDrawModeMask);
 void GLI_fn_vInitMenuBackground(void);
-void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
+void GLI_fn_vDisplayMenuBackground(void *pvParam);
 extern struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject;
 extern void                            *GLI_gp_stMenuBackgroundElement;
 
@@ -36,7 +36,7 @@ void
 
 void GLI_vSetGlobalAlpha(MTH_tdxReal Alpha);
 double GLI_vGetGlobalAlpha(void);
-void __cdecl GLI_vDraw2DSpriteWithPercent(
+void GLI_vDraw2DSpriteWithPercent(
     GLD_tdstViewportAttributes        *p_stViewport,
     MTH_tdxReal                        XMin,
     MTH_tdxReal                        YMin,
@@ -44,12 +44,12 @@ void __cdecl GLI_vDraw2DSpriteWithPercent(
     MTH_tdxReal                        YMax,
     ACP_tdxHandleOfMaterial            hMaterial);
 
-void __cdecl GLI_xSendObjectToViewportWithLights(
+void GLI_xSendObjectToViewportWithLights(
     GLD_tdstViewportAttributes        *p_stVpt,
     struct GEO_tdstGeometricObject_   *p_stObj,
     long                               lDrawModeMask);
 
-void __cdecl GLI_vDoMaterialSelection(
+void GLI_vDoMaterialSelection(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);
 
 void
@@ -60,11 +60,11 @@ void
                        MTH_tdxReal  xYPointB,
                        ACP_tdxHandleOfMaterial hMaterial);
 
-extern CPA_EXPORT void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
+extern void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
                                 GEO_tdstColor *Tab_stColor,
                                 long bShadows);
 
 extern char g_GLI_bForceAAAColor;
 
-void __cdecl GLI_xSendObjectElement(
+void GLI_xSendObjectElement(
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);

@@ -65,7 +65,7 @@ void GEO_vComputeObjectParallelBox(
     ACP_tdxIndex                        xIndexElement , xIndexInElement;
     MTH3D_tdstVector                    *p_stMinPoint , *p_stMaxPoint;
     GEO_tdxHandleToParallelBox          hParallelBox;
-    BOOL                                bInit;
+    int                                bInit;
 
     bInit = FALSE;
     hParallelBox = GEO_hGetParallelBox( hObject, xParallelBox );

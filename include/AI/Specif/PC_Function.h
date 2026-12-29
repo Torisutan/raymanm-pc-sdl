@@ -3,10 +3,10 @@
 
 #include "AI.h"
 
-tdstNodeInterpret *__cdecl fn_p_stSaveCurrentResolution(
+tdstNodeInterpret *fn_p_stSaveCurrentResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
-tdstNodeInterpret *__cdecl fn_p_stIsDisplayModeAvailable(
+tdstNodeInterpret *fn_p_stIsDisplayModeAvailable(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
 extern char AI_PC_szSlotScoreBuf[16];

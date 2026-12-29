@@ -13,9 +13,9 @@ public:
     int  m_iServerPort;
 };
 
-typedef void (__stdcall *tdfnUnknown30)(unsigned char ucReason, const char *szReason);
-typedef void (__stdcall *tdfnUnknown34)(void);
-typedef void (__stdcall *tdfnUnknown38)(const char *szName);
+typedef void (*tdfnUnknown30)(unsigned char ucReason, const char *szReason);
+typedef void (*tdfnUnknown34)(void);
+typedef void (*tdfnUnknown38)(const char *szName);
 
 class CUnknown00567BE0 : public virtual ExtAlloc::OverrideAllocOperators
 {
@@ -49,11 +49,11 @@ public:
     CUnknown0056EDA0 *m_poLog;
 };
 
-bool __stdcall FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log);
-bool __stdcall FUN_00567AD0(const char *szAddress, int iPort, int iUnknown);
-bool __stdcall FUN_00567B10(tdfnUnknown30 pfnUnknown);
-bool __stdcall FUN_00567B30(tdfnUnknown34 pfnUnknown);
-bool __stdcall FUN_00567B50(tdfnUnknown38 pfnUnknown);
-bool __stdcall FUN_00567B70(tdfnUnknown38 pfnUnknown);
+bool FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log);
+bool FUN_00567AD0(const char *szAddress, int iPort, int iUnknown);
+bool FUN_00567B10(tdfnUnknown30 pfnUnknown);
+bool FUN_00567B30(tdfnUnknown34 pfnUnknown);
+bool FUN_00567B50(tdfnUnknown38 pfnUnknown);
+bool FUN_00567B70(tdfnUnknown38 pfnUnknown);
 
 #endif

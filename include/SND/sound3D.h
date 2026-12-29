@@ -1,36 +1,35 @@
 #ifndef SND_SOUND3D_H
 #define SND_SOUND3D_H
 
-#include "cpa_expt.h"
 #include "SND/sndtype.h"
 #include "SND/snddef.h"
 #include "SND/sndreal.h"
 #include "SND/sndactor.h"
 
-extern CPA_EXPORT void SND_fn_vKillObjectSound(long indice);
-extern CPA_EXPORT void SND_fn_vKillAllObjectButTypeSound(long indice);
+extern void SND_fn_vKillObjectSound(long indice);
+extern void SND_fn_vKillAllObjectButTypeSound(long indice);
 
-extern CPA_EXPORT long SND_fn_lAddVolumeLineSound(void);
+extern long SND_fn_lAddVolumeLineSound(void);
 #define SND_fn_lAddObjectTypeSound(ptrfn) SND_fn_lAddObjectTypeSound2(ptrfn,SND_C_LINE_FANTOME)
 
-void __cdecl SND_fn_vSetInfoForTypeSound(long type,td_pfn_vCopyString fct);
+void SND_fn_vSetInfoForTypeSound(long type,td_pfn_vCopyString fct);
 
-void __cdecl SND_fn_vGetInfoForObjectSound(long id, long type, char *str, long size_ptr);
+void SND_fn_vGetInfoForObjectSound(long id, long type, char *str, long size_ptr);
 
 
-void __cdecl SND_fn_vSetRollOffFunctionForTypeSound(long type,td_pfn_bRetRollOffFactor fct);
+void SND_fn_vSetRollOffFunctionForTypeSound(long type,td_pfn_bRetRollOffFactor fct);
 
-extern CPA_EXPORT long SND_fn_lGetVolumeLineSound(long lLine);
+extern long SND_fn_lGetVolumeLineSound(long lLine);
 
-extern CPA_EXPORT int SND_fn_iTestInitSound(void);
-extern CPA_EXPORT void SND_fn_vDesInitSound(void);
+extern int SND_fn_iTestInitSound(void);
+extern void SND_fn_vDesInitSound(void);
 
-extern CPA_EXPORT void SND_fn_vDestroyAllMicroSound(void);
+extern void SND_fn_vDestroyAllMicroSound(void);
 
-extern CPA_EXPORT SndBool SND_fn_bReleaseDriverSound(void);
-extern CPA_EXPORT SndBool SND_fn_bRestoreDriverSound(void);
-extern CPA_EXPORT void SND_fn_vReleaseDriverSound(void);
-extern CPA_EXPORT void SND_fn_vRestoreDriverSound(void);
+extern SndBool SND_fn_bReleaseDriverSound(void);
+extern SndBool SND_fn_bRestoreDriverSound(void);
+extern void SND_fn_vReleaseDriverSound(void);
+extern void SND_fn_vRestoreDriverSound(void);
 
 
 #define EVT_FANTOME_PTR NULL
@@ -46,24 +45,24 @@ extern CPA_EXPORT void SND_fn_vRestoreDriverSound(void);
 
 #define SND_C_NO_DOPPLER (M_IntToRealSnd(0))
 
-int __cdecl SND_PC_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
+int SND_PC_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
 
-void __cdecl SND_fn_vSetMusicFadeOut(double dValue);
+void SND_fn_vSetMusicFadeOut(double dValue);
 
 
 SndBool fn_bIsChannelActive(long key,long indice,long type);
 
 
-SndVector __cdecl fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
+SndVector fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
     SndVector stAxisX, SndVector stAxisY, SndVector stAxisZ);
 
 
-long __cdecl SND_fn_lSendRequestChannelSound(long lPcExtra,long indice,long type,SND_tduRefEvt evt,long prio,void *proc);
+long SND_fn_lSendRequestChannelSound(long lPcExtra,long indice,long type,SND_tduRefEvt evt,long prio,void *proc);
 
 void desinit_object_type(void);
 
 void desinit_volume_lines(void);
 
-void __cdecl fn_vSetDefaultRetChannelSound(long lTypeId);
+void fn_vSetDefaultRetChannelSound(long lTypeId);
 
 #endif

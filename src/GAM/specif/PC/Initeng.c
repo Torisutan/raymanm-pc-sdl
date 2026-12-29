@@ -1,5 +1,5 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
-#include <windows.h>
 #include <direct.h>
 #include <stdio.h>
 #include <string.h>
@@ -66,7 +66,7 @@
 #include "SND/sndunknown00460430.h"
 #include "SND/sndunknown004621d0.h"
 
-extern void __stdcall FUN_0056FD50(void *);
+extern void FUN_0056FD50(void *);
 extern void FUN_0042BFD0(void);
 long DAT_00879BE0;
 extern char g_szTrueExePath[];
@@ -181,7 +181,7 @@ void FUN_0042C470(void)
     char szLanguage[256] = "English";
 
     FUN_0042DA30("RaymanM", "Language", 255, szLanguage);
-    if (GAM_fn_lReadIntInUbiIniFile("YamakasiVideo", 1) && !_stricmp(szLanguage, "French"))
+    if (GAM_fn_lReadIntInUbiIniFile("YamakasiVideo", 1) && !SDL_strcasecmp(szLanguage, "French"))
     {
         FUN_005411D0("Videos\\Yamakasi.bik", 0, 0, 0, 0x4000);
         GAM_fn_vWriteStringInUbiIniFile("RaymanM", "YamakasiVideo", "0");
@@ -381,7 +381,7 @@ void fn_vInitLevelLoop(void)
     g_stEngineStructure.ucCurrentLanguage = (unsigned char)j;
     for (; j < g_stEngineStructure.ucNbLanguages; j++)
     {
-        if (!_stricmp(szLanguage, g_stEngineStructure.p_stLanguageTable[j].szLanguageCode))
+        if (!SDL_strcasecmp(szLanguage, g_stEngineStructure.p_stLanguageTable[j].szLanguageCode))
         {
             g_stEngineStructure.ucCurrentLanguage = j;
             break;
@@ -430,6 +430,6 @@ void fn_vDesInitLevelLoop(void)
         VID_fn_vPlayVideoIfAskedAfterLevel();
 }
 
-void __stdcall FUN_0056FD50(void *p_vUnknown)
+void FUN_0056FD50(void *p_vUnknown)
 {
 }

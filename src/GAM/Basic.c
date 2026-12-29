@@ -1,4 +1,5 @@
 #define D_SectInfo_StructureDefine
+#include <SDL3/SDL_stdinc.h>
 #include "GAM.h"
 #include "GAM/Specif/PC_Init.h"
 #include "GAM/Specif/PC_Basic.h"
@@ -69,7 +70,7 @@ void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 }
 
 /* 0x0042D310 */
-long __cdecl fn_lAToI(char *szString)
+long fn_lAToI(char *szString)
 {
     if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
     {
@@ -296,7 +297,7 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool _bAskForAutosave
     else
     {
         *p_cDelimiter++ = 0;
-        if (_stricmp(szLevelName, fn_p_szGetLevelName()))
+        if (SDL_strcasecmp(szLevelName, fn_p_szGetLevelName()))
         {
             fn_vSetNextLevelName(szNewLevelName);
             fn_vChangeEngineMode(6);
@@ -389,7 +390,7 @@ void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
         return;
     for (cI = 0; cI < 2; cI++)
     {
-        if (_stricmp(GAM_g_a_stLoadingLevel_Properties[cI].szScriptTag, _szLevelTag) == 0)
+        if (SDL_strcasecmp(GAM_g_a_stLoadingLevel_Properties[cI].szScriptTag, _szLevelTag) == 0)
         {
             GAM_g_uwLoadingLevel = GAM_g_a_stLoadingLevel_Properties[cI].uwMaskValue;
             break;
@@ -568,7 +569,7 @@ void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName, ACP_tdxBool _b
     else
     {
         *p_cDelimiter++ = 0;
-        if (_stricmp(szLevelName, fn_p_szGetLevelName()))
+        if (SDL_strcasecmp(szLevelName, fn_p_szGetLevelName()))
         {
             fn_vSetNextLevelName(szNewLevelName);
             fn_vChangeEngineMode(6);

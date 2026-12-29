@@ -52,7 +52,7 @@ tdstNodeInterpret* fn_p_stGetPersoSighting(HIE_tdstSuperObject* p_SuperObjPerso,
 }
 
 /* 0x004E1F90 */
-tdstNodeInterpret *__cdecl fn_p_stGetCollision(
+tdstNodeInterpret *fn_p_stGetCollision(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
@@ -175,7 +175,7 @@ tdstNodeInterpret *fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject *p_SuperObjP
 }
 
 /* 0x004E2DE0 */
-tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
+tdstNodeInterpret *fn_p_GetMechanicParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     DNM_tdstDynamics     *pstDynamic;
@@ -422,7 +422,7 @@ tdstNodeInterpret *fn_p_GetCustomValuesFunc(HIE_tdstSuperObject *p_SuperObjPerso
 }
 
 /* 0x004E3490 */
-tdstNodeInterpret *__cdecl fn_p_ComputeJumpImpulsion(
+tdstNodeInterpret *fn_p_ComputeJumpImpulsion(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
@@ -566,7 +566,7 @@ tdstNodeInterpret* fn_p_stGetCurrentFrame(HIE_tdstSuperObject* p_SuperObjPerso, 
 }
 
 /* 0x004E3F00 */
-tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
+tdstNodeInterpret *fn_p_stComputeProtectKey(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
@@ -583,7 +583,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeProtectKey(
 }
 
 /* 0x004E3F50 */
-tdstNodeInterpret *__cdecl fn_p_stComputeXor(
+tdstNodeInterpret *fn_p_stComputeXor(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     tdstGetSetParam       stParam1, stParam2;
@@ -624,7 +624,7 @@ tdstNodeInterpret* fn_p_stComputeNot(HIE_tdstSuperObject* p_SuperObjPerso, tdstN
 }
 
 /* 0x004E6AE0 */
-tdstNodeInterpret *__cdecl fn_p_stMiscFunction(
+tdstNodeInterpret *fn_p_stMiscFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);

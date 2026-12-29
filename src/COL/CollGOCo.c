@@ -22,7 +22,7 @@ extern long COL_g_lMaxNumberOfCollisions;
       M_bEqEps((pV)->xZ, (z), (eps)) )
 
 /* 0x00569910 */
-void __cdecl
+void 
 COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
                                   MTH3D_tdstVector *_p_stTranslation,
                                   MTH3D_tdstVector *_p_stHit,

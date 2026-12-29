@@ -1,27 +1,23 @@
 #ifndef RAYMAN2_SCT_SECTEXT_H
 #define RAYMAN2_SCT_SECTEXT_H
 
-#ifdef WIN32
-#include <windows.h>
-#endif
-#include "cpa_expt.h"
 #include "SCT/Sector.h"
 #include "GLD/GLD_Pub.h"
 struct GLD_tdstViewportAttributes_;
 
-extern CPA_EXPORT HIE_tdstSuperObject *SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *_SECT_hFatherSector,
+extern HIE_tdstSuperObject *SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *_SECT_hFatherSector,
 																   MTH3D_tdstVector *_p_stAbsolutePosition);
 
-extern CPA_EXPORT BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector);
+extern int SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector);
 
-extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewport(
+extern void SCT_fn_vSendSectorWhereIAmToViewport(
 	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
   struct GLD_tdstViewportAttributes_ *_p_stVpt,
   HIE_tdstSuperObject *   _hSprObjSector ,
   long _lDrawMask
 );
 
-extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
+extern void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
 	GLD_tdhDevice _hDevice,
 	GLD_tdhViewport _hViewport,
@@ -35,42 +31,42 @@ extern void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 	HIE_tdstSuperObject *_hSprObjSector
 );
 
-extern CPA_EXPORT void SCT_fn_vTestChangeSectorWithHistory(
+extern void SCT_fn_vTestChangeSectorWithHistory(
                                                             MTH3D_tdstVector *_p_stBeforeAbsolutePosition,
                                                             MTH3D_tdstVector *_p_stAfterAbsolutePosition,
                                                             HIE_tdstSuperObject **_p_hSectorSOWhereIWas
                                                           );
 
-extern CPA_EXPORT void SCT_fn_vInitMaterialForGoThrough(void);
+extern void SCT_fn_vInitMaterialForGoThrough(void);
 
-extern CPA_EXPORT ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
+extern ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
 
-extern CPA_EXPORT void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter);
-extern CPA_EXPORT void SECT_fn_vAddTailCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
-extern CPA_EXPORT void SECT_fn_vAddHeadCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
+extern void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter);
+extern void SECT_fn_vAddTailCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
+extern void SECT_fn_vAddHeadCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
 
-extern CPA_EXPORT void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights);
-extern CPA_EXPORT void SECT_fn_vAddTailDNMLightsListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstDNMLights);
+extern void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights);
+extern void SECT_fn_vAddTailDNMLightsListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstDNMLights);
 
-extern CPA_EXPORT SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void);
+extern SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void);
 
-extern CPA_EXPORT SECT_tdxHandleOfElementLstDNMLights SECT_fn_hCreateElementLstDNMLights(void);
+extern SECT_tdxHandleOfElementLstDNMLights SECT_fn_hCreateElementLstDNMLights(void);
 
-extern CPA_EXPORT void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject _hSector,
+extern void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject _hSector,
 													 MTH3D_tdstVector			 *_p_stMinPoint);
 
-extern CPA_EXPORT void SECT_fn_vGetMaxPointInBorder (SECT_tdxHandleOfSectorObject _hSector,
+extern void SECT_fn_vGetMaxPointInBorder (SECT_tdxHandleOfSectorObject _hSector,
 													 MTH3D_tdstVector			 *_p_stMaxPoint);
 
 MTH3D_tdstVector *SECT_fn_p_stGetMinPointInBorder(SECT_tdxHandleOfSectorObject _hSector);
 MTH3D_tdstVector *SECT_fn_p_stGetMaxPointInBorder(SECT_tdxHandleOfSectorObject _hSector);
 
-extern CPA_EXPORT void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
+extern void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
 												   MTH3D_tdstVector			   *_p_stCenter);
 
-extern CPA_EXPORT char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector);
+extern char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector);
 
-extern CPA_EXPORT MTH_tdxReal fn_xGetSectorZFar(HIE_tdstSuperObject *_hSprObjSector);
+extern MTH_tdxReal fn_xGetSectorZFar(HIE_tdstSuperObject *_hSprObjSector);
 
 #ifndef CODEWARRIOR
 static

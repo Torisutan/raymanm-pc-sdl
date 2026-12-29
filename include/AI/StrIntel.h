@@ -202,9 +202,9 @@ typedef struct tdstIntelligence_
     unsigned long             ulNoComportInit;
 } tdstIntelligence;
 
-void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence);
+void fn_vReinitComport(tdstIntelligence *p_stIntelligence);
 
-unsigned char __cdecl fn_ucChangeComportIntell(
+unsigned char fn_ucChangeComportIntell(
     tdstIntelligence *p_stIntelligence,
     tdstComport      *p_stComport);
 

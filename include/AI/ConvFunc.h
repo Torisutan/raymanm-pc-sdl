@@ -3,37 +3,27 @@
 
 #include "AI/Specif/AIOption.h"
 #include "AI/TypePtr.h"
-#include "cpa_expt.h"
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 #undef extern
 #define EXTERN_AI_DLL extern
 
 enum tdeFuncId_;
 
 #if defined(__DEBUG_AI__) || defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL CPA_EXPORT char *szFindFunctionScriptNameFromId(enum tdeFuncId_ eFuncId);
+	EXTERN_AI_DLL char *szFindFunctionScriptNameFromId(enum tdeFuncId_ eFuncId);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL CPA_EXPORT char *szGetFunctionTypeOutParamFromId(enum tdeFuncId_ eFuncId);
-	EXTERN_AI_DLL CPA_EXPORT enum tdeFuncId_ fn_eFindFunctionIdFromEditorName(char *szFunction);
-	EXTERN_AI_DLL CPA_EXPORT char *szFindFunctionEditorNameFromId(enum tdeFuncId_ eFuncId);
+	EXTERN_AI_DLL char *szGetFunctionTypeOutParamFromId(enum tdeFuncId_ eFuncId);
+	EXTERN_AI_DLL enum tdeFuncId_ fn_eFindFunctionIdFromEditorName(char *szFunction);
+	EXTERN_AI_DLL char *szFindFunctionEditorNameFromId(enum tdeFuncId_ eFuncId);
 #endif
 
-EXTERN_AI_DLL CPA_EXPORT char *szGetFunctionTypeInParamFromId(enum tdeFuncId_ eFuncId);
-EXTERN_AI_DLL CPA_EXPORT enum tdeFuncId_ fn_eGetNbFunc();
-EXTERN_AI_DLL CPA_EXPORT enum tdeFuncId_ fn_eFindFunctionIdFromScriptName(char *szFunction);
+EXTERN_AI_DLL char *szGetFunctionTypeInParamFromId(enum tdeFuncId_ eFuncId);
+EXTERN_AI_DLL enum tdeFuncId_ fn_eGetNbFunc();
+EXTERN_AI_DLL enum tdeFuncId_ fn_eFindFunctionIdFromScriptName(char *szFunction);
 #define M_IsFuncIdValid(eFuncId) ((eFuncId)<fn_eGetNbFunc())
-EXTERN_AI_DLL CPA_EXPORT unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
+EXTERN_AI_DLL unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
 
 	tdp_fn_p_stFunctionFunctionPtr fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId);
 

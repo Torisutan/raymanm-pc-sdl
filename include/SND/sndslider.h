@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-long __stdcall SND_fn_s32AddVolumeLineSound(void);
+long SND_fn_s32AddVolumeLineSound(void);
 void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
 long SND_fn_s32GetVolumeLineSound(long s32_LineId);
 long SND_fn_lCreateMicroSound(void);

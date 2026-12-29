@@ -21,7 +21,7 @@ HIE_tdstSuperObject *g_hOldTargetedPerso = NULL;
 
 
 /* 0x004E8720 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stUpdatePosition(
+tdstNodeInterpret *CAM_fn_p_stUpdatePosition(
     HIE_tdstSuperObject *_hSuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo      hCineinfo;
@@ -223,7 +223,7 @@ void CAM_fn_vChangeAVectorParameter
 
 
 /* 0x004E8B10 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stChangeVectorParameter(
+tdstNodeInterpret *CAM_fn_p_stChangeVectorParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -286,7 +286,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeVectorParameter(
 
 
 /* 0x004E8BD0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stChangeRealParameter(
+tdstNodeInterpret *CAM_fn_p_stChangeRealParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -456,7 +456,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeRealParameter(
 
 
 /* 0x004E8F10 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
+tdstNodeInterpret *CAM_fn_p_stChangeTgtPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo          hCineInfo;
@@ -521,7 +521,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeTgtPerso(
 
 
 /* 0x004E8FF0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
+tdstNodeInterpret *CAM_fn_p_stChangeSecondTgtPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo          hCineInfo;
@@ -594,7 +594,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeSecondTgtPerso(
 
 
 /* 0x004E9100 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stChangeChannel(
+tdstNodeInterpret *CAM_fn_p_stChangeChannel(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     HIE_tdstSuperObject            *hCamera;
@@ -656,7 +656,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeChannel(
 void CAM_fn_vActivateCamera ( MS_tdxHandleToCineinfo _hCineInfo, long _lTypeOfChange, ACP_tdxBool _bActive );
 
 /* 0x004E91C0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stActivate(
+tdstNodeInterpret *CAM_fn_p_stActivate(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -743,7 +743,7 @@ tdstNodeInterpret* CAM_fn_p_stAssociateViewport(HIE_tdstSuperObject* p_SuperObjP
 }
 
 /* 0x004E9360 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
+tdstNodeInterpret *CAM_fn_p_stSetIAFlags(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -881,7 +881,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stSetIAFlags(
 
 
 /* 0x004E9510 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo			hCineInfo;
 	HIE_tdstSuperObject				*hCamera;
@@ -1015,7 +1015,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperOb
 
 
 /* 0x004E96D0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo(
+tdstNodeInterpret *CAM_fn_p_stShowInfo(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo  hCineInfo;
@@ -1042,7 +1042,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stShowInfo(
 
 
 /* 0x004E9740 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo		hCineInfo;
 	HIE_tdstSuperObject			*hCamera;
@@ -1121,7 +1121,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_Sup
 
 
 /* 0x004E98A0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stConstants(
+tdstNodeInterpret *CAM_fn_p_stConstants(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -1143,7 +1143,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stConstants(
 
 
 /* 0x004E98F0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stSetForce(
+tdstNodeInterpret *CAM_fn_p_stSetForce(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     MS_tdxHandleToCineinfo          hCineInfo;
@@ -1223,7 +1223,7 @@ extern char	cNoDynChangeTheta;
 
 
 /* 0x004E9A60 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stReset(
+tdstNodeInterpret *CAM_fn_p_stReset(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     HIE_tdstSuperObject    *hCamera;
@@ -1246,7 +1246,7 @@ extern char cCanTestStatic;
 
 
 /* 0x004E9AA0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stForceBestPos(
+tdstNodeInterpret *CAM_fn_p_stForceBestPos(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     HIE_tdstSuperObject         *hCamera;
@@ -1300,7 +1300,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stForceBestPos(
 
 
 /* 0x004E9BE0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stForceNormalState(
+tdstNodeInterpret *CAM_fn_p_stForceNormalState(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     HIE_tdstSuperObject    *hCamera;
@@ -1321,7 +1321,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stForceNormalState(
 }
 
 /* 0x004E9C40 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	HIE_tdstSuperObject			*hCamera;
     MS_tdxHandleToCineinfo		hCineinfo;
@@ -1542,7 +1542,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_S
 }
 
 /* 0x004EA220 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stCameraMode(
+tdstNodeInterpret *CAM_fn_p_stCameraMode(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;

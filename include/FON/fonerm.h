@@ -10,7 +10,6 @@ extern "C" {
 #define C_szFONDate "Nov 18 2001"
 
 #include "ERM/CpaError.h"
-#include "cpa_expt.h"
 
 #undef EXTERN
 #if !defined(FON_MainFile)
@@ -54,8 +53,8 @@ EXTERN unsigned char g_ucFONModuleId
 ;
 
 #ifndef _FIRE_DEADCODE_U64_
-EXTERN CPA_EXPORT  char * g_a_szFONInformationModule []
-#if defined(FON_MainFile) && !defined(CPA_WANTS_IMPORT)
+EXTERN char * g_a_szFONInformationModule []
+#if defined(FON_MainFile)
 = {C_szFONVersion, C_szFONFullName, C_szFONDate}
 #endif
 ;

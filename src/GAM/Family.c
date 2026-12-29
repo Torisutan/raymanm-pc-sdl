@@ -6,7 +6,7 @@
 #include "GAM/Micros.h"
 
 /* 0x00438C20 */
-void __cdecl fn_vLastDesinitFamilyStructure(void)
+void fn_vLastDesinitFamilyStructure(void)
 {
     tdstFamily       *p_stThisFamily;
     tdstFamily       *p_stNextFamily;
@@ -60,7 +60,7 @@ GEO_tdxHandleToBoundingSphere fn_vGetBoundingVolumeOfFamily(tdxHandleToFamilyLis
 }
 
 /* 0x00438D10 */
-tdxHandleToObjectsTablesList __cdecl fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex)
+tdxHandleToObjectsTablesList fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex)
 {
 	ACP_tdxIndex xForMacro = 0;
 	tdxHandleToObjectsTablesList hTable;

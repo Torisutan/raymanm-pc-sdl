@@ -28,7 +28,7 @@ int MaxMorphTask = -1;
 
 
 /* 0x005398A0 */
-ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float *_axStart, float *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
+ACP_tdxIndex MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float *_axStart, float *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
 {
     ACP_tdxIndex xMorphListIndex;
     ACP_tdxIndex xFreePosition = -1;
@@ -125,7 +125,7 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSupe
 }
 
 /* 0x00539D10 */
-ACP_tdxIndex __cdecl MOR_fn_xMorphing(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
+ACP_tdxIndex MOR_fn_xMorphing(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
 {
     ACP_tdxIndex xMorphListIndex;
     short j;
@@ -231,7 +231,7 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing(HIE_tdxHandleToSuperObject _hActorSuperObj
 }
 
 /* 0x0053A0C0 */
-ACP_tdxIndex __cdecl MOR_fn_xMorphing2(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
+ACP_tdxIndex MOR_fn_xMorphing2(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
 {
     ACP_tdxIndex xMorphListIndex;
     short j;
@@ -441,7 +441,7 @@ void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * mp)
 }
 
 /* 0x0053A910 */
-void __cdecl GEO_fn_vMorphAddInMainLoop(void)
+void GEO_fn_vMorphAddInMainLoop(void)
 {
     short i;
     short j;
@@ -570,7 +570,7 @@ void MOR_fn_vRemoveAllMorphedObjects(void)
 }
 
 /* 0x0053ACA0 */
-unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(HIE_tdstSuperObject *hSuperObject, void *p_stPhysicalObjectToRemove, void *p_stPhysicalObjectToPut)
+unsigned char MOR_fn_bRemoveMorphedObjectFromHierarchy(HIE_tdstSuperObject *hSuperObject, void *p_stPhysicalObjectToRemove, void *p_stPhysicalObjectToPut)
 {
     HIE_tdxHandleToSuperObject hChildSuperObject;
     ACP_tdxIndex i;
@@ -612,7 +612,7 @@ void FUN_0053AD50(ACP_tdxIndex _xIndex)
         *(_type *)pNew->d_stListOfElements[i] = *(_type *)_pGeometricObjectToCopy->d_stListOfElements[i]
 
 /* 0x0053AD80 */
-ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy)
+ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObject *_pGeometricObjectToCopy)
 {
     GEO_tdstGeometricObject *pNew;
     short xNbPoints = _pGeometricObjectToCopy->xNbPoints;
@@ -693,7 +693,7 @@ ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeomet
 #undef MOR_M_CopyElement
 
 /* 0x0053B1B0 */
-void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
+void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
 {
     GEO_tdstGeometricObject **ppGeo = (GEO_tdstGeometricObject **)_ppGeometricObject;
     GEO_tdstGeometricObject  *pGeo  = *ppGeo;
@@ -751,7 +751,7 @@ void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricOb
 }
 
 /* 0x0053B2D0 */
-void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject)
+void MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject)
 {
     short i;
 

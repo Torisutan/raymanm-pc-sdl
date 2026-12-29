@@ -39,20 +39,20 @@ void FUN_0040E240(void)
 }
 
 /* 0x0040E320 */
-void __cdecl FUN_0040E320(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
+void FUN_0040E320(int bClearZBuffer, int bClearTarget, unsigned long ulColor)
 {
     if (GLI_xIsGliInit())
         GLI_fn_vClearTarget(bClearZBuffer != 0, bClearTarget != 0, ((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF));
 }
 
 /* 0x0040E390 */
-void __cdecl FUN_0040E390(long lParam1, long lParam2, long lParam3, long lParam4)
+void FUN_0040E390(long lParam1, long lParam2, long lParam3, long lParam4)
 {
     FUN_0040E320(TRUE, FALSE, 0);
 }
 
 /* 0x0040E3A0 */
-void __cdecl FUN_0040E3A0(void)
+void FUN_0040E3A0(void)
 {
     if (!GLI_xIsGliInit())
         return;
@@ -82,7 +82,7 @@ void __cdecl FUN_0040E3A0(void)
 }
 
 /* 0x0040E460 */
-void __cdecl FUN_0040E460(void)
+void FUN_0040E460(void)
 {
     void **p_v1 = GLI_g_d_vUnknown61529C;
     void **p_v2 = GLI_g_d_vUnknown6152A4;
@@ -93,7 +93,7 @@ void __cdecl FUN_0040E460(void)
 }
 
 /* 0x0040E4A0 */
-void __cdecl FUN_0040E4A0(void)
+void FUN_0040E4A0(void)
 {
     void **p_v = GLI_g_d_vUnknown61529C;
     void **p_vEnd = p_v + GLI_g_ulNbUnknown6152A0;
@@ -103,7 +103,7 @@ void __cdecl FUN_0040E4A0(void)
 }
 
 /* 0x0040E540 */
-void __cdecl FUN_0040E540(char *p_szMode)
+void FUN_0040E540(char *p_szMode)
 {
     char *p_cParse;
 
@@ -122,7 +122,7 @@ void __cdecl FUN_0040E540(char *p_szMode)
 }
 
 /* 0x0040E6A0 */
-void __cdecl FUN_0040E6A0(unsigned char ucValue)
+void FUN_0040E6A0(unsigned char ucValue)
 {
     DAT_0084B6A6 = ucValue;
 }
@@ -134,7 +134,7 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport
 }
 
 /* 0x0040E6F0 */
-BOOL FUN_0040E6F0(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+int FUN_0040E6F0(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     SDL_Surface *p_stPicture, *p_stDest;
 
@@ -149,13 +149,13 @@ BOOL FUN_0040E6F0(unsigned long ulWidth, unsigned long ulHeight, unsigned char *
 }
 
 /* 0x0040E890 */
-void __cdecl FUN_0040E890(void)
+void FUN_0040E890(void)
 {
     DAT_008473A0.lMipFilter = GLI_C_lMipNone;
 }
 
 /* 0x0040E8B0 */
-void __cdecl FUN_0040E8B0(void)
+void FUN_0040E8B0(void)
 {
     DAT_008473A0.lMipFilter = DAT_0084B6A6 ? GLI_C_lMipLinear : GLI_C_lMipPoint;
 }

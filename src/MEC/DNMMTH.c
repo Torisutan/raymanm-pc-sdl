@@ -5,7 +5,7 @@
 #include "MTH/MTH3D.h"
 
 /* 0x0052D570 */
-void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
+void MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
 {
 	MTH3D_tdstVector a_stVector[1];
 	MTH3D_tdstVector *p_stTmp = a_stVector;
@@ -36,7 +36,7 @@ void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D
 
 
 /* 0x0052D670 */
-MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)
+MTH_tdstRotation * MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)
 {
 	MTH3D_tdstVector *p_stAxis;
 	MTH_tdxReal xCos;
@@ -73,7 +73,7 @@ MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdst
 }
 
 /* 0x0052D880 */
-MTH3D_tdstVector * __cdecl MTH_p_stRotationMulVector (MTH_tdstRotation *_p_stRotation, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stResult)
+MTH3D_tdstVector * MTH_p_stRotationMulVector (MTH_tdstRotation *_p_stRotation, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stResult)
 {
 	MTH3D_tdstVector stTmp0, stTmp1;
 	MTH3D_tdstVector *p_stAxis;

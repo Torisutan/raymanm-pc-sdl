@@ -15,7 +15,7 @@ void GAM_fn_vSetGameMemoryInFix(void);
 void GAM_fn_vSetGameMemoryInLevel(void);
 
 void *fnp_vGameMallocInHLM(unsigned long ulSize);
-void __cdecl fn_vGameFreeInHLM(void *p_vPointer);
+void fn_vGameFreeInHLM(void *p_vPointer);
 
 void fn_vFreeLevelAllowedMemory(void);
 

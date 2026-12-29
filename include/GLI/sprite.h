@@ -14,11 +14,11 @@ struct stLensFlareTab_ {
 
 extern tdstLensFlareTab g_stLensFlare;
 
-void __cdecl GLI_vSetLensFlareRef ( void *p_vRef ) ;
-char __cdecl GLI_cRegisterLensFlare (void *p_vRef) ;
-void __cdecl GLI_vUnregisterLensFlare(void *p_vRef) ;
-long __cdecl GLI_lLensFlareExist(void *p_vRef) ;
-void __cdecl GLI_vInitLensFlare (void) ;
+void GLI_vSetLensFlareRef ( void *p_vRef ) ;
+char GLI_cRegisterLensFlare (void *p_vRef) ;
+void GLI_vUnregisterLensFlare(void *p_vRef) ;
+long GLI_lLensFlareExist(void *p_vRef) ;
+void GLI_vInitLensFlare (void) ;
 
 void
 GLI_vDrawIndexedSprite ( struct GLD_tdstViewportAttributes_ *p_stVpt ,

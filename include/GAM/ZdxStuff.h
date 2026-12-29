@@ -9,7 +9,6 @@
 #include "GMT/GmtProto.h"
 #include "GMT/GmtStruc.h"
 #include "GMT/GmtFunct.h"
-#include "cpa_expt.h"
 
 #include "GAM/GAMHandl.h"
 
@@ -73,9 +72,9 @@ long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,struct HIE_tdstSupe
 
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
 
-extern CPA_EXPORT ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
+extern ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
 
-extern CPA_EXPORT struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
+extern struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
 struct HIE_tdstSuperObject_;
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_ * _hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,struct HIE_tdstSuperObject_ * * _hSuperObjTable,unsigned short * _p_wNumber,GMT_tdxMask _wMaterialMask);
@@ -152,7 +151,7 @@ struct COL_tdstCollideObject_ *fn_hIsThisZoneActive(
 extern struct COL_tdstCollideObject_ *g_hCollisionGeoObj;
 extern struct COL_tdstCollideObject_ *g_hStaticCollisionGeoObj;
 
-extern CPA_EXPORT void fn_vCorrectActivationList(
+extern void fn_vCorrectActivationList(
    struct tdstCsaList_ * _p_stCsaList,long _lNumberOfState);
 
 #define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \

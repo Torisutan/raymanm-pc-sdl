@@ -368,7 +368,7 @@ CUnknown004A3320::CUnknown004A3320(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSup
     int               iUnknown = 0;
     char              szName[16];
 
-    itoa(p_stObject->h_StandardGame->otObjectPersonalType, szName, 10);
+    sprintf(szName, "%d", (int)p_stObject->h_StandardGame->otObjectPersonalType);
 
     CUnknown0054CEA0 oFlags;
 

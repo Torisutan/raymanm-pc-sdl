@@ -181,7 +181,7 @@ void CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject)
 
 /* 0x00442E40 */
 extern void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo);
-void __cdecl CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
+void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
 {
     if (g_ucIsEdInGhostMode)
         return;
@@ -220,7 +220,7 @@ void __cdecl CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
 }
 
 /* 0x00442ED0 */
-void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
+void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
 {
     struct HIE_tdstSuperObject_ *hSuperObj;
     MTH3D_tdstVector Axis;
@@ -255,7 +255,7 @@ void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, int _eObject
 
 
 /* 0x004430E0 */
-void __cdecl CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
+void CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
     memcpy(_p_stObjectDest->h_Cineinfo->hInit,
            _p_stObjectSrc->h_Cineinfo->hInit,
@@ -264,14 +264,14 @@ void __cdecl CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest
 
 
 /* 0x00443100 */
-struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
+struct HIE_tdstSuperObject_ *CAM_fn_hCineInfoGetSuperObjectTargeted(
     struct tdstInternalStructurCineinfo_ *_hIntCineinfo)
 {
     return _hIntCineinfo->hSuperObjectTargeted;
 }
 
 /* 0x00443110 */
-unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
+unsigned char CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
 {
 	return (_hIntCineinfo -> cChannel);
 }

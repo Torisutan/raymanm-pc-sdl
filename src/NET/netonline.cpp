@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "NET/netonline.h"
 
-void __stdcall FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *);
+void FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *);
 
 CUnknown005956FC *DAT_006276AC = NULL;
 
@@ -20,12 +20,12 @@ tdstUnknown0049DC80 *FUN_0049DC80(int iError)
 }
 
 /* 0x0049DD90 */
-void __stdcall FUN_0049DD90(unsigned char, char *, char *, char *, char *, char *, char *, char *, int)
+void FUN_0049DD90(unsigned char, char *, char *, char *, char *, char *, char *, char *, int)
 {
 }
 
 /* 0x0049DDA0 */
-void __stdcall FUN_0049DDA0(unsigned char ucResult, int iError)
+void FUN_0049DDA0(unsigned char ucResult, int iError)
 {
     tdstUnknown0049DC80 *p_stEvent;
 
@@ -40,7 +40,7 @@ void __stdcall FUN_0049DDA0(unsigned char ucResult, int iError)
 }
 
 /* 0x0049DE70 */
-void __stdcall FUN_0049DE70(unsigned char ucResult, char *szAddress, unsigned short uwPort, int iError)
+void FUN_0049DE70(unsigned char ucResult, char *szAddress, unsigned short uwPort, int iError)
 {
     tdstUnknown0049DC80 *p_stEvent;
 
@@ -59,7 +59,7 @@ void __stdcall FUN_0049DE70(unsigned char ucResult, char *szAddress, unsigned sh
 }
 
 /* 0x0049DF60 */
-void __stdcall FUN_0049DF60(unsigned char ucResult, int iError)
+void FUN_0049DF60(unsigned char ucResult, int iError)
 {
     tdstUnknown0049DC80 *p_stEvent;
 
@@ -75,7 +75,7 @@ void __stdcall FUN_0049DF60(unsigned char ucResult, int iError)
 }
 
 /* 0x0049E040 */
-void __stdcall FUN_0049E040(void)
+void FUN_0049E040(void)
 {
     CUnknown0049E590 *po_Online = M_poOnline;
 
@@ -84,7 +84,7 @@ void __stdcall FUN_0049E040(void)
 }
 
 /* 0x0049E0E0 */
-void __stdcall FUN_0049E0E0(int iId)
+void FUN_0049E0E0(int iId)
 {
     CUnknown0049E590                                 *po_Online = M_poOnline;
     CUnknownMap<long, tdstUnknown0049E310 *>::iterator oIt = po_Online->m_oById.find(iId);
@@ -94,7 +94,7 @@ void __stdcall FUN_0049E0E0(int iId)
 }
 
 /* 0x0049E230 */
-void __stdcall FUN_0049E230(unsigned char ucResult, int iError)
+void FUN_0049E230(unsigned char ucResult, int iError)
 {
     tdstUnknown0049DC80 *p_stEvent;
 
@@ -112,7 +112,7 @@ void __stdcall FUN_0049E230(unsigned char ucResult, int iError)
 }
 
 /* 0x0049E310 */
-void __stdcall FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *)
+void FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *)
 {
     tdstUnknown0049E310 *p_stSession = new tdstUnknown0049E310;
 
@@ -135,54 +135,54 @@ void __stdcall FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnk
 }
 
 /* 0x0049E570 */
-void __stdcall FUN_0049E570(char *, int, int, int, int, int, int, char *, int, char *, char *)
+void FUN_0049E570(char *, int, int, int, int, int, int, char *, int, char *, char *)
 {
 }
-void __stdcall FUN_0049E570(char *, int, int, int, int, int, char *, int, char *, char *, int)
+void FUN_0049E570(char *, int, int, int, int, int, char *, int, char *, char *, int)
 {
 }
 
 /* 0x0049E580 */
-void __stdcall FUN_0049E580(unsigned char, int, int)
+void FUN_0049E580(unsigned char, int, int)
 {
 }
-void __stdcall FUN_0049E580(int, char *, int)
+void FUN_0049E580(int, char *, int)
 {
 }
-void __stdcall FUN_0049E580(int, char *, char *)
+void FUN_0049E580(int, char *, char *)
 {
 }
-void __stdcall FUN_0049E580(char *, int, unsigned char)
+void FUN_0049E580(char *, int, unsigned char)
 {
 }
 
 /* 0x0049F740 */
-void __stdcall FUN_0049F740(unsigned char, int, char *, int)
+void FUN_0049F740(unsigned char, int, char *, int)
 {
 }
-void __stdcall FUN_0049F740(int, char *, int, char *)
+void FUN_0049F740(int, char *, int, char *)
 {
 }
 
-void __stdcall FUN_0054E490(int, char *)
+void FUN_0054E490(int, char *)
 {
 }
-void __stdcall FUN_0054E490(unsigned char, int)
+void FUN_0054E490(unsigned char, int)
 {
 }
-void __stdcall FUN_0054E490(int, int)
+void FUN_0054E490(int, int)
 {
 }
-void __stdcall FUN_0054E490(char *, int)
+void FUN_0054E490(char *, int)
 {
 }
-void __stdcall FUN_0054E490(int, unsigned char)
+void FUN_0054E490(int, unsigned char)
 {
 }
-void __stdcall FUN_0056FD50(int)
+void FUN_0056FD50(int)
 {
 }
-void __stdcall FUN_00402EA0(void)
+void FUN_00402EA0(void)
 {
 }
 

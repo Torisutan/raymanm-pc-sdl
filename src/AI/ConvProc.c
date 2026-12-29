@@ -14,14 +14,14 @@ typedef char AI_PC_ac_CheckNbProcedure[(eNbProcedure == 866) ? 1 : -1];
 
 
 /* 0x004ECAF0 */
-unsigned char __cdecl fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId)
+unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId)
 {
     return (a_stProcedureTable[eProcId].bUltraProcedureFlag);
 }
 
 
 /* 0x004ECB00 */
-tdp_fn_p_stProcedureFunctionPtr __cdecl fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId)
+tdp_fn_p_stProcedureFunctionPtr fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId)
 {
     return a_stProcedureTable[eProcedureId].p_fn_p_stProcedureFunction;
 }

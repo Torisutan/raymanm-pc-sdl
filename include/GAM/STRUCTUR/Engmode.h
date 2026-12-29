@@ -171,10 +171,10 @@ typedef struct tdstEngineStructure_
 #define C_CamModeNormal 0
 #define C_CamModeLook	1
 
-EXTERN CPA_EXPORT struct tdstEngineStructure_ g_stEngineStructure;
+EXTERN struct tdstEngineStructure_ g_stEngineStructure;
 
 #ifndef _FIRE_DEADCODE_U64_
-EXTERN CPA_EXPORT char	g_cIsLevelOk;
+EXTERN char	g_cIsLevelOk;
 #endif
 #ifndef _FIRE_DEADCODE_U64_
 #endif

@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
 #include "HIE/HieSpObj.h"
 #include "IPO/IPOStruc.h"
@@ -123,7 +124,7 @@ unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName)
     {
         if (IPO_g_a_szAdditionnalRLITables[lI] != NULL)
         {
-            if (_stricmp(IPO_g_a_szAdditionnalRLITables[lI], _szRLITableName) == 0)
+            if (SDL_strcasecmp(IPO_g_a_szAdditionnalRLITables[lI], _szRLITableName) == 0)
             {
                 return (unsigned char)lI;
             }

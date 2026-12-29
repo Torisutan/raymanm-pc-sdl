@@ -6,18 +6,18 @@ void INO_fn_vOpenPads(void);
 void INO_fn_vAddWheel(float _xWheel);
 
 /* PC-only internal: the reads of the devices themselves. */
-short __cdecl INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice);
-short __cdecl INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice);
+short INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice);
+short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice);
 
-unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum);
+unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum);
 
-unsigned short __cdecl INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum);
+unsigned short INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum);
 
-short __cdecl INO_PC_wCheckInitReturnZero(void *_pvIgnored);
+short INO_PC_wCheckInitReturnZero(void *_pvIgnored);
 
-INO_tdhDevice __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
+INO_tdhDevice INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
 
-short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev);
+short INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev);
 
 #define INO_PC_M_pKeyboardState(hDev)  ((INO_tdstKeyboardState *)(hDev)->m_p_stState)
 
@@ -80,7 +80,7 @@ typedef struct INO_PC_tdstMouseState_
     float           fScale;
     float           fPosX;
     float           fPosY;
-    short (__cdecl *p_fnInitMouseState)(struct stDevice *pDevice, short hDev);
+    short (*p_fnInitMouseState)(struct stDevice *pDevice, short hDev);
     float           fAxis;
 } INO_PC_tdstMouseState;
 

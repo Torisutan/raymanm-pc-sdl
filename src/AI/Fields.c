@@ -30,7 +30,7 @@ unsigned char fn_ucSetFieldDefaultFunction(HIE_tdxHandleToSuperObject hSuperObjP
 }
 
 /* 0x00506CD0 */
-unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
+unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
     tdstComport *p_stComport;
@@ -42,7 +42,7 @@ unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject 
 
 
 /* 0x00506D00 */
-unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
+unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
     tdstComport *p_stComport;
@@ -89,7 +89,7 @@ unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, tds
 }
 
 /* 0x00506DB0 */
-unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
+unsigned char fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
                                             tdstGetSetParam *p_stGetSetParam)
 {
 	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,POS_fn_vGetTranslationVectorReadOnly(hSuperObjPerso->hGlobalMatrix));
@@ -123,7 +123,7 @@ unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, tdst
 }
 
 /* 0x00506EE0 */
-unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
+unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                          tdstGetSetParam *p_stGetSetParam)
 {
 	MS_tdxHandleToDynam h_Dynam;
@@ -148,7 +148,7 @@ unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
 
 
 /* 0x00506F40 */
-unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso,
+unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                              tdstGetSetParam *p_stGetSetParam)
 {
 	MS_tdxHandleToDynam h_Dynam;
@@ -175,7 +175,7 @@ unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso
 
 
 /* 0x00506FA0 */
-unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
+unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
@@ -188,7 +188,7 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjP
     return(C_VALID_GET);
 }
 
-unsigned char __cdecl fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSuperObjPerso,
+unsigned char fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
@@ -201,7 +201,7 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSup
     return(C_VALID_GET);
 }
 
-unsigned char __cdecl fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSuperObjPerso,
+unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;

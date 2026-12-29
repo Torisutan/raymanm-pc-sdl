@@ -3,7 +3,6 @@
 
 #include "HIE/HieSpObj.h"
 
-#include "cpa_expt.h"
 
 
 HIE_tdstSuperObject *HIE_fn_hCreateSuperObject(void);
@@ -18,11 +17,11 @@ void HIE_fn_vInvalidateAllGlobalMatrices(void);
 
 void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj);
 
-extern CPA_EXPORT void HIE_fn_vPopMatrix (void);
+extern void HIE_fn_vPopMatrix (void);
 
 void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj);
 
-extern CPA_EXPORT void HIE_fn_vPopOnCameraMatrixStack();
+extern void HIE_fn_vPopOnCameraMatrixStack();
 
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj);
 
@@ -35,7 +34,7 @@ void HIE_fn_vPseudoIsolate(HIE_tdstSuperObject *_hSprObj);
 
 HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize);
 
-extern CPA_EXPORT struct HIE_tdstSuperObject_ * HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_ * _hParent, long _lNumber);
+extern struct HIE_tdstSuperObject_ * HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_ * _hParent, long _lNumber);
 
 void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj);
 

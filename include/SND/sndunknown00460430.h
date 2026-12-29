@@ -6,12 +6,12 @@
 extern "C" {
 #endif
 
-int __stdcall SND_fn_bInitDataLoadSnd(const char *szName);
-int __stdcall SND_fn_bLoadBank(const char *szName);
-int __stdcall SND_fn_bUnloadBank(const char *szName);
-void __stdcall SND_fn_vFinishLoad(const char *szName);
+int SND_fn_bInitDataLoadSnd(const char *szName);
+int SND_fn_bLoadBank(const char *szName);
+int SND_fn_bUnloadBank(const char *szName);
+void SND_fn_vFinishLoad(const char *szName);
 char *FUN_00460B20(void);
-void *__stdcall SND_fn_pstGetBlockEventFromId(unsigned int uiId);
+void *SND_fn_pstGetBlockEventFromId(unsigned int uiId);
 
 #ifdef __cplusplus
 }

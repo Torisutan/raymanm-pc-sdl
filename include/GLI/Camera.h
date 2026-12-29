@@ -37,27 +37,27 @@ GLI_tdstCamera;
 #define GLI_C_lPersCamWithDistorsion    102
 #define GLI_C_lPersCamWithoutDistorsion 103
 
-void __cdecl GLI_xGetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_tdstTransformation_ *p_stMatrix);
-void __cdecl GLI_xSetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_tdstTransformation_ *p_stMatrix);
-void __cdecl GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float xAlphaX, float xRatio);
-void __cdecl GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float *p_xAlphaX, float *p_xRatio);
-void __cdecl GLI_xSetCameraRatio(struct GLI_tdstCamera_ *p_stCam, float xRatio);
-void __cdecl GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_ *p_stCam, unsigned char _bMirrorMode);
-void __cdecl GLI_xSetCameraNearFar(struct GLI_tdstCamera_ *p_stCam, float xNear_unused, float xFar);
+void GLI_xGetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_tdstTransformation_ *p_stMatrix);
+void GLI_xSetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_tdstTransformation_ *p_stMatrix);
+void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float xAlphaX, float xRatio);
+void GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float *p_xAlphaX, float *p_xRatio);
+void GLI_xSetCameraRatio(struct GLI_tdstCamera_ *p_stCam, float xRatio);
+void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_ *p_stCam, unsigned char _bMirrorMode);
+void GLI_xSetCameraNearFar(struct GLI_tdstCamera_ *p_stCam, float xNear_unused, float xFar);
 
-void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode);
+void GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode);
 
-void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice, GLD_tdhViewport,
+void GLI_xSetViewportCamera ( GLD_tdhDevice, GLD_tdhViewport,
                          struct GLI_tdstCamera_ * ) ;
 
-extern CPA_EXPORT void
+extern void
 GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
                                GLD_tdstViewportAttributes *p_stVpt,
                                struct GLI_tdstCamera_ *p_stCam ) ;
 
-void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource );
+void GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource );
 
-void __cdecl GLI_xGetViewportCamera ( GLD_tdhDevice hDevice,
+void GLI_xGetViewportCamera ( GLD_tdhDevice hDevice,
                          GLD_tdhViewport hViewport,
                          struct GLI_tdstCamera_ **p_stCam );
 
@@ -65,4 +65,4 @@ void GLI_xAdjustCameraToViewport ( short hDevice,
                               short hViewport,
                               struct GLI_tdstCamera_ *p_stCam ) ;
 
-extern CPA_EXPORT void GLI_vGet3DVertexFromScreenPos ( GLD_tdstViewportAttributes *p_stVpt,MTH3D_tdstVector *p_stVertex,MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xSize ) ;
+extern void GLI_vGet3DVertexFromScreenPos ( GLD_tdstViewportAttributes *p_stVpt,MTH3D_tdstVector *p_stVertex,MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xSize ) ;

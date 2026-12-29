@@ -13,7 +13,7 @@
 	 #define	PRF_C_lMaxNbCheatCodeVariable 3
 #endif
 
-	extern	BOOL a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+	extern	int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 	extern	void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 #include "ERM/CpaError.h"
 #include "TMR/TMR.h"
@@ -64,7 +64,7 @@ void fn_vFirstInitEngineClock(void)
 
 
 /* 0x00437AB0 */
-void __cdecl fn_vInitFrameLenght(void)
+void fn_vInitFrameLenght(void)
 {
     MTH_tdxReal xTicks;
 

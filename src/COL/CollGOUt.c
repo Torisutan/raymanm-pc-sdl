@@ -4,7 +4,7 @@
 #include "COL/CollObj.h"
 
 /* 0x00569E70 */
-ACP_tdxBool __cdecl COL_fn_bGetSurfaceInGeometricObject(struct COL_tdstCollideObject_ *_hGeometricObject)
+ACP_tdxBool COL_fn_bGetSurfaceInGeometricObject(struct COL_tdstCollideObject_ *_hGeometricObject)
 {
     ACP_tdxIndex xElementIndex;
 

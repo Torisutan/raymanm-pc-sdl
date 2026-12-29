@@ -9,12 +9,12 @@
 #include "MTH/MTH_Real.h"
 #include "SPO/HieHand.h"
 
-void __cdecl MEC_fn_vBaseObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
-void __cdecl MEC_fn_vGiObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
-void __cdecl MEC_fn_vGroundObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
-void __cdecl MEC_fn_vSpiderObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
-void __cdecl MEC_fn_vClimbObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
-void __cdecl MEC_fn_vGroundGuess (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT);
+void MEC_fn_vBaseObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
+void MEC_fn_vGiObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
+void MEC_fn_vGroundObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
+void MEC_fn_vSpiderObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
+void MEC_fn_vClimbObstacleManagement (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, MTH_tdxReal xDT);
+void MEC_fn_vGroundGuess (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT);
 
 struct DNM_stDynamics;
 void MEC_fn_vSwimObstacleManagement(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);

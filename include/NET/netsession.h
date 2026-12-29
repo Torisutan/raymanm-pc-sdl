@@ -49,8 +49,8 @@ long FUN_0049CAB0(void);
 float FUN_0049CAD0(void);
 char FUN_0049CAF0(void);
 float FUN_0049CB10(void);
-void *__stdcall FUN_0049CB30(size_t uiSize);
-void __stdcall FUN_0049CB70(void *p_vMem);
+void *FUN_0049CB30(size_t uiSize);
+void FUN_0049CB70(void *p_vMem);
 
 #ifdef __cplusplus
 }

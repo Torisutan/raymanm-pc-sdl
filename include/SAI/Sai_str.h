@@ -16,7 +16,7 @@ extern "C"
 {
 #endif
 
-typedef __int64 tdLong64;
+typedef long long tdLong64;
 
 
 typedef struct tdstPointerData_

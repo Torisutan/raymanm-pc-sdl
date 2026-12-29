@@ -25,7 +25,7 @@ extern struct stPadOutput_ g_stPadOutput;
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
-void __cdecl fn_vUpdateSuperObjectAfter3DChanges(struct HIE_tdstSuperObject_ *_p_SuperObj, POS_tdstCompletePosition *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
+void fn_vUpdateSuperObjectAfter3DChanges(struct HIE_tdstSuperObject_ *_p_SuperObj, POS_tdstCompletePosition *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
 void AI_vBatchProccessOrder(void);
 
 #endif

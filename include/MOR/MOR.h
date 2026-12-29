@@ -44,16 +44,16 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObj
 
 void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex);
 
-PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(short _xIndex);
+PO_tdxHandleToPhysicalObject MOR_fn_hGetMorphedObject(short _xIndex);
 
-unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
+unsigned char MOR_fn_bRemoveMorphedObjectFromHierarchy(
     HIE_tdstSuperObject *hSuperObject, void *p_stPhysicalObjectToRemove,
     void *p_stPhysicalObjectToPut);
 
-ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
-void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject);
+ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
+void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject);
 struct PO_tdstPhysicalObject_;
-void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject);
+void MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject);
 
 #ifdef __cplusplus
 }

@@ -3,10 +3,9 @@
 #include "SND/SND.h"
 #include "SND/snderr.h"
 #include "SND/sndfile.h"
-#include "SND/Specif/PC_SndFile.h"
 
 /* 0x00462A00 */
-SndBool SND_CALL SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar)
+SndBool SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar)
 {
     char *szDirectory = SDL_GetCurrentDirectory();
 

@@ -210,41 +210,41 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 		)\
 )
 
-void __cdecl CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo);
-void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo);
-void __cdecl CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_ *hCineinfo);
-void __cdecl CAM_fn_vSetCineinfoCurrentFromVisibility(struct tdstCineinfo_ *hCineinfo);
-void __cdecl CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_ *hCineinfo);
+void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo);
+void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo);
+void CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_ *hCineinfo);
+void CAM_fn_vSetCineinfoCurrentFromVisibility(struct tdstCineinfo_ *hCineinfo);
+void CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_ *hCineinfo);
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern CPA_EXPORT unsigned long						CAM_fn_ulCineinfoSizeOf( void );
-extern CPA_EXPORT unsigned long						CAM_fn_ulCineinfoInternalSizeOf( void );
-extern CPA_EXPORT void								CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject);
-extern CPA_EXPORT MS_tdxHandleToCineinfo			CAM_fn_hCineinfoRealAlloc( void );
-extern CPA_EXPORT MS_tdxHandleToInternalCineinfo	CAM_fn_hCineinfoInternalRealAlloc( void );
-extern CPA_EXPORT void								CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject);
-extern CPA_EXPORT void								CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject,enum tdeObjectTreeInit_ _eObjectInit);
-extern CPA_EXPORT void								CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject,enum tdeObjectTreeInit_ _eObjectInit);
-extern CPA_EXPORT void								CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest,struct tdstEngineObject_ *_p_stObjectSrc);
-extern CPA_EXPORT void							CAM_fn_vSetCineinfoVisibilityFromCurrent(MS_tdxHandleToCineinfo _hCineinfo);
-extern CPA_EXPORT void                              fn_vGetPersoSightAxisSystem(MS_tdxHandleToCineinfo _hCineinfo,MTH3D_tdstVector *_p_stSightAxis,MTH3D_tdstVector *_p_stFirstComplementaryAxis,MTH3D_tdstVector *_p_stSecondComplementaryAxis);
-void __cdecl CAM_fn_vRemindSpeed(struct tdstCineinfo_ *hCineinfo, MTH_tdstMove *p_Speed);
-void __cdecl CAM_fn_vRemindPos  (struct tdstCineinfo_ *hCineinfo, MTH_tdstMove *p_Pos);
-void __cdecl CAM_fn_vRemindTime (struct tdstCineinfo_ *hCineinfo, MTH_tdxReal _dt);
+extern unsigned long						CAM_fn_ulCineinfoSizeOf( void );
+extern unsigned long						CAM_fn_ulCineinfoInternalSizeOf( void );
+extern void								CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject);
+extern MS_tdxHandleToCineinfo			CAM_fn_hCineinfoRealAlloc( void );
+extern MS_tdxHandleToInternalCineinfo	CAM_fn_hCineinfoInternalRealAlloc( void );
+extern void								CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject);
+extern void								CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject,enum tdeObjectTreeInit_ _eObjectInit);
+extern void								CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject,enum tdeObjectTreeInit_ _eObjectInit);
+extern void								CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest,struct tdstEngineObject_ *_p_stObjectSrc);
+extern void							CAM_fn_vSetCineinfoVisibilityFromCurrent(MS_tdxHandleToCineinfo _hCineinfo);
+extern void                              fn_vGetPersoSightAxisSystem(MS_tdxHandleToCineinfo _hCineinfo,MTH3D_tdstVector *_p_stSightAxis,MTH3D_tdstVector *_p_stFirstComplementaryAxis,MTH3D_tdstVector *_p_stSecondComplementaryAxis);
+void CAM_fn_vRemindSpeed(struct tdstCineinfo_ *hCineinfo, MTH_tdstMove *p_Speed);
+void CAM_fn_vRemindPos  (struct tdstCineinfo_ *hCineinfo, MTH_tdstMove *p_Pos);
+void CAM_fn_vRemindTime (struct tdstCineinfo_ *hCineinfo, MTH_tdxReal _dt);
 
-extern CPA_EXPORT void CAM_fn_vAverageSpeed     (MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,MTH3D_tdstVector *p_result);
+extern void CAM_fn_vAverageSpeed     (MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,MTH3D_tdstVector *p_result);
 
-void __cdecl CAM_fn_vAveragePosition(struct tdstCineinfo_ *_hCineinfo, MTH_tdxReal xTimeWindow,
+void CAM_fn_vAveragePosition(struct tdstCineinfo_ *_hCineinfo, MTH_tdxReal xTimeWindow,
                                      MTH3D_tdstVector *p_result);
 
-void __cdecl CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_ *hCineinfo);
-void __cdecl fn_vCineinfoSetSightAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);
-void __cdecl fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);
-void __cdecl fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);
+void CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_ *hCineinfo);
+void fn_vCineinfoSetSightAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);
+void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);
+void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_ *hCineinfo, MTH3D_tdstVector *p_stVector);
 
-unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo);
+unsigned char CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo);
 
-struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
+struct HIE_tdstSuperObject_ *CAM_fn_hCineInfoGetSuperObjectTargeted(
     struct tdstInternalStructurCineinfo_ *_hIntCineinfo);
 
 struct tdstCineinfo_;

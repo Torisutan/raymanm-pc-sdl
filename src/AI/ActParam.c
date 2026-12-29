@@ -27,7 +27,7 @@ return(AccesMacro(&M_ActionParam(p_stIntellOrReflex).a_uParam[(ucN)]));
 
 
 /* 0x004F1FA0 */
-void __cdecl fn_vSetActionParamxValue(unsigned char ucN,
+void fn_vSetActionParamxValue(unsigned char ucN,
                                       HIE_tdstSuperObject *p_SuperObjPerso, float xValue)
 {
   M_SetActionParam(p_SuperObjPerso, ucN, xValue, M_tduGetSetParam_xValue);
@@ -35,7 +35,7 @@ void __cdecl fn_vSetActionParamxValue(unsigned char ucN,
 
 
 /* 0x004F1FF0 */
-MTH_tdxReal __cdecl fn_xGetActionParamxValue(unsigned char ucN,
+MTH_tdxReal fn_xGetActionParamxValue(unsigned char ucN,
                                              HIE_tdstSuperObject *p_SuperObjPerso)
 {
   M_GetActionParam(p_SuperObjPerso, ucN, MTH_M_xLongToReal(0), M_tduGetSetParam_xValue);
@@ -45,7 +45,7 @@ MTH_tdxReal __cdecl fn_xGetActionParamxValue(unsigned char ucN,
 
 
 /* 0x004F2090 */
-long __cdecl fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso)
+long fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso)
 {
     struct tdstActionTable_* p_stActionTable;
     p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
@@ -53,7 +53,7 @@ long __cdecl fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_
 }
 
 /* 0x004F2040 */
-void __cdecl fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, long lValue)
+void fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, long lValue)
 {
     struct tdstActionTable_* p_stActionTable;
     p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
@@ -62,7 +62,7 @@ void __cdecl fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_
 
 
 /* 0x004F20E0 */
-void __cdecl fn_vSetActionParamp_stVertex(unsigned char ucN,
+void fn_vSetActionParamp_stVertex(unsigned char ucN,
                                           HIE_tdstSuperObject *p_SuperObjPerso,
                                           MTH3D_tdstVector *p_stVertex)
 {
@@ -72,19 +72,19 @@ void __cdecl fn_vSetActionParamp_stVertex(unsigned char ucN,
 
 
 /* 0x004F2170 */
-MTH3D_tdstVector *__cdecl fn_p_stGetActionParamp_stVertex(unsigned char ucN,
+MTH3D_tdstVector *fn_p_stGetActionParamp_stVertex(unsigned char ucN,
                                                           HIE_tdstSuperObject *p_SuperObjPerso)
 {
   tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
     return(&M_tduGetSetParam_stVertexValue(&M_ActionParam(p_stIntellOrReflex).a_uParam[ucN]) );
 }
 
-void __cdecl fn_vSetActionParamStateValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, struct tdstState_ *hState)
+void fn_vSetActionParamStateValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, struct tdstState_ *hState)
 {
   M_SetActionParam(p_SuperObjPerso, ucN, hState, M_tduGetSetParam_HandleToState);
 }
 
-struct tdstState_ *__cdecl fn_xGetActionParamStateValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso)
+struct tdstState_ *fn_xGetActionParamStateValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso)
 {
   M_GetActionParam(p_SuperObjPerso, ucN, NULL, M_tduGetSetParam_HandleToState);
 }

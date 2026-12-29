@@ -11,29 +11,29 @@ extern char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 #define FIL_PATH_BUFFER(i) (FIL_g_aaszPathRegistry[i])
 
 
-void  __cdecl fn_vSetOptionsDataPath(char *szDirectory);
+void  fn_vSetOptionsDataPath(char *szDirectory);
 
- char *__cdecl fn_szGetVignettesDataPath(void);
+ char *fn_szGetVignettesDataPath(void);
 
-void  __cdecl fn_vSetVignettesDataPath(char *szDirectory);
+void  fn_vSetVignettesDataPath(char *szDirectory);
 
-void  __cdecl fn_vSetGraphicsClassesDataPath(char *szDirectory);
+void  fn_vSetGraphicsClassesDataPath(char *szDirectory);
 
-void  __cdecl fn_vSetSoundDataPath(char *szDirectory);
+void  fn_vSetSoundDataPath(char *szDirectory);
 
-    char *__cdecl fn_szGetLevelsDataPath(void);
+    char *fn_szGetLevelsDataPath(void);
 
-void  __cdecl fn_vSetLevelsDataPath(char *szDirectory);
+void  fn_vSetLevelsDataPath(char *szDirectory);
 
-void  __cdecl fn_vSetWorldDataPath(char *szDirectory);
+void  fn_vSetWorldDataPath(char *szDirectory);
 
-char *__cdecl fn_szGetGameDataPath(void);
+char *fn_szGetGameDataPath(void);
 
-void  __cdecl fn_vSetGameDataPath(char *szDirectory);
+void  fn_vSetGameDataPath(char *szDirectory);
 
-char *__cdecl fn_szGetEngineDLLPath(void);
+char *fn_szGetEngineDLLPath(void);
 
-void  __cdecl fn_vSetEngineDLLPath(char *szDirectory);
+void  fn_vSetEngineDLLPath(char *szDirectory);
 
 extern unsigned char g_ucFILModuleId;
 

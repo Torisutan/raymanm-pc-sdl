@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 
-SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir);
-SndBool SND_CALL SND_fn_bResolveFileName(const char *szName, char *szPath);
-void SND_CALL SND_fn_vPurgeDataDirectory(void);
+SndBool SND_fn_bAddDataDirectory(const char *czDir);
+SndBool SND_fn_bResolveFileName(const char *szName, char *szPath);
+void SND_fn_vPurgeDataDirectory(void);
 
 #ifdef __cplusplus
 }

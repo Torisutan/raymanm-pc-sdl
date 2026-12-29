@@ -13,7 +13,7 @@
 #include "GAM/PlayAnim/PlayAnim.h"
 
 HIE_tdxHandleToSuperObject   gp_SuperObjPersoGenerated[MAX_TEXTAFFICHE];
-BOOL g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
+int g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
 tdstInfoTextAffiche g_stInfoTextAffiche[MAX_TEXTAFFICHE];
 
 static RND_tdxHandleToRandomIndex gs_hRandomHandleForTFMT = (RND_tdxHandleToRandomIndex) -1;
@@ -65,10 +65,10 @@ unsigned long TFMT_ga_ulNbScale = 0 ;
 #define GetLetterSpacing(n) (TFMT_ga_fLetterSpacing[(n)])
 
 
-void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex, short wSourceObject, MTH_tdxReal xBaseCharX, MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth, MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom);
+void fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex, short wSourceObject, MTH_tdxReal xBaseCharX, MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth, MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom);
 
 /* 0x0043B560 */
-void __cdecl TFMT_vSetDefaultValuesCharacter(
+void TFMT_vSetDefaultValuesCharacter(
     MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)
 {
 	g_stDefaultValuesForCharacter.m_xCharWidth  = MTH_C_ZERO ;
@@ -85,7 +85,7 @@ void __cdecl TFMT_vSetDefaultValuesCharacter(
 }
 
 /* 0x0043B5B0 */
-void __cdecl TFMT_vInitFormatterStatus(tdstTfmtStatus *_p_stStatus,
+void TFMT_vInitFormatterStatus(tdstTfmtStatus *_p_stStatus,
                                        HIE_tdstSuperObject *_hSuperObjPerso,
                                        MTH_tdxReal _xScreenWidth)
 {
@@ -107,7 +107,7 @@ void __cdecl TFMT_vInitFormatterStatus(tdstTfmtStatus *_p_stStatus,
 }
 
 /* 0x0043B630 */
-char *__cdecl TFMT_pszReadNextChar(tdstTfmtStatus *_p_stStatus,
+char *TFMT_pszReadNextChar(tdstTfmtStatus *_p_stStatus,
                                           HIE_tdstSuperObject *_hSuperObjPerso,
                                           char *_pszCurrentChar,
                                           unsigned char *_p_ucReturnedChar,
@@ -230,7 +230,7 @@ char *__cdecl TFMT_pszReadNextChar(tdstTfmtStatus *_p_stStatus,
 }
 
 /* 0x0043B900 */
-unsigned short __cdecl TFMT_uwGetNbCharsFillingALine(tdstTfmtStatus *_p_stStatus,
+unsigned short TFMT_uwGetNbCharsFillingALine(tdstTfmtStatus *_p_stStatus,
                                                    HIE_tdstSuperObject *_hSuperObjPerso,
                                                    char *_pszText, float *_p_xActualWidth)
 {
@@ -271,7 +271,7 @@ unsigned short __cdecl TFMT_uwGetNbCharsFillingALine(tdstTfmtStatus *_p_stStatus
 }
 
 /* 0x0043B9B0 */
-short __cdecl TFMT_wPositionModulesAccordingToText(
+short TFMT_wPositionModulesAccordingToText(
     tdstTfmtStatus *_p_stStatus, HIE_tdstSuperObject *_hSuperObjPerso,
     char *_pszText, long _lStart, long _lEnd, MTH_tdxReal _xScreenWidth,
     tdstTfmtLineResults *_d_stLineResults, short _wNbLines)
@@ -435,7 +435,7 @@ long TFMT_lProcessFormater(tdstTfmtStatus *p_stStatus, char *szString,
 }
 
 /* 0x0043BE80 */
-void __cdecl TEXT_vComputeLengthOgString(char *p_szString, tdstTfmtStatus *p_stStatus)
+void TEXT_vComputeLengthOgString(char *p_szString, tdstTfmtStatus *p_stStatus)
 {
     long lNbChar = 0;
     double xMaxScreenWidth = MTH_C_ZERO;
@@ -480,7 +480,7 @@ char *TFMT_pszReadNextChar2(
                              char                       *_pszCurrentChar,
                              unsigned char              *_p_ucReturnedChar,
                              ACP_tdxBool                *_p_bLineBreak,
-                             BOOL                       bDisplayFullString,
+                             int                       bDisplayFullString,
                              short                      *wCurrentChar,
                              unsigned long              *ulEvent,
                              unsigned long              **ulDelay,
@@ -668,7 +668,7 @@ char *TFMT_pszReadNextChar2(
 }
 
 /* 0x0043C420 */
-void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
+void fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
 {
     CHN_tdxHandleToChannelArray hChannelArray;
 
@@ -679,7 +679,7 @@ void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Curren
 }
 
 /* 0x0043C460 */
-void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex,
+void fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex,
 short wSourceObject, MTH_tdxReal xBaseCharX,
 MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth,
 MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom)
@@ -778,7 +778,7 @@ unsigned long TFMT_wPositionModulesAccordingToText2(
 
     unsigned long ulEvent = 0;
 
-    BOOL  bDisplayFullString = FALSE;
+    int  bDisplayFullString = FALSE;
 
     char *pszEndText  = _pszText + (_lEnd >= 0 ? _lEnd : strlen(_pszText));
 
@@ -900,7 +900,7 @@ void TFMT_vChangeLetter
 }
 
 /* 0x0043C8E0 */
-void __cdecl TFMT_vInitTextAfficheStructure(void)
+void TFMT_vInitTextAfficheStructure(void)
 {
     int iCpt = 0;
     int iSizeOfStructure = sizeof(tdstInfoTextAffiche);
@@ -929,7 +929,7 @@ unsigned char TFMT_ucNumberOfCurrentTextAffiche( HIE_tdstSuperObject *p_SuperObj
 }
 
 /* 0x0043C960 */
-unsigned char __cdecl TFMT_ucSetNumber4CurrentTextAffiche(void)
+unsigned char TFMT_ucSetNumber4CurrentTextAffiche(void)
 {
     unsigned char i;
     for (i = 0; i < MAX_TEXTAFFICHE; i++)
@@ -945,7 +945,7 @@ unsigned char __cdecl TFMT_ucSetNumber4CurrentTextAffiche(void)
 }
 
 /* 0x0043C9A0 */
-void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated)
+void TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated)
 {
     unsigned char i;
 
@@ -963,7 +963,7 @@ void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_Super
 }
 
 /* 0x0043CA10 */
-void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue)
+void TFMT_vInitScapingTable(MTH_tdxReal _xValue)
 {
     long i;
 

@@ -24,7 +24,7 @@ void FUN_0053BE10(void)
 }
 
 /* 0x0053BE30 */
-SAI_tdxHandleToListEntry __cdecl SAI_fn_hCreateAListEntry(void)
+SAI_tdxHandleToListEntry SAI_fn_hCreateAListEntry(void)
 {
     SAI_tdxHandleToListEntry hListEntry;
 
@@ -39,7 +39,7 @@ SAI_tdxHandleToListEntry __cdecl SAI_fn_hCreateAListEntry(void)
 }
 
 /* 0x0053BE90 */
-void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel(
+void SAI_fn_vIsolateAllListEntryByMemoryLevel(
     SAI_tdstInternalStructure *p_stInternalStructure, unsigned char ucMemoryLevel)
 {
     SAI_tdstListEntry *p_stPreviousListEntry = NULL;
@@ -65,7 +65,7 @@ void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel(
 }
 
 /* 0x0053BED0 */
-SAI_tdeFlags __cdecl SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
+SAI_tdeFlags SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
 {
     eFlags &= C_UserFlags;
 
@@ -93,7 +93,7 @@ SAI_tdeFlags __cdecl SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
 }
 
 /* 0x0053BF70 */
-SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
+SAI_tdxHandleToListEntry fn_hSearchAnElementInList(
     SAI_tdstInternalStructure *p_stInternalStructure,
     void *p_vData, SAI_tdeFlags eUserFlags)
 {
@@ -112,7 +112,7 @@ SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
 }
 
 /* 0x0053BFB0 */
-unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
+unsigned char SAI_fn_bFreeAnElementFromList(
     SAI_tdstInternalStructure *p_stInternalStructure, void *p_stData, SAI_tdeFlags eUserFlags)
 {
     SAI_tdstListEntry *p_stPreviousListEntry = NULL;
@@ -149,7 +149,7 @@ unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
 }
 
 /* 0x0053C020 */
-unsigned char __cdecl SAI_fn_bInsertAnElementInList(
+unsigned char SAI_fn_bInsertAnElementInList(
     struct SAI_tdstInternalStructure_ *p_stInternalStructure,
     void *p_stData, unsigned long ulSizeOfData,
     SAI_tdeFlags eTypeOfData, SAI_tdeFlags eUserFlags)
@@ -293,7 +293,7 @@ unsigned char SAI_fn_bRestoreAnElementFromList(SAI_tdstListEntry* hListEntry)
 }
 
 /* 0x0053C380 */
-unsigned char __cdecl SAI_fn_bInitAllTableWhen(
+unsigned char SAI_fn_bInitAllTableWhen(
     SAI_tdstInternalStructure *p_stInternalStructure, SAI_tdeFlags eUserFlags)
 {
     SAI_tdxHandleToListEntry hListEntry = p_stInternalStructure->p_stFirstEntry;
@@ -309,7 +309,7 @@ unsigned char __cdecl SAI_fn_bInitAllTableWhen(
 }
 
 /* 0x0053C3B0 */
-unsigned char __cdecl SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
+unsigned char SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
 {
     unsigned char ucPos = 0;
 

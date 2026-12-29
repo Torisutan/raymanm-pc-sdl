@@ -18,7 +18,7 @@ extern tdstEngineStructure g_stEngineStructure;
 #include "AI/AI_Erm.h"
 
 /* 0x00502710 */
-tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
+tdstNodeInterpret *fn_p_stComparisonCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     tdstGetSetParam    stParam1 = {0}, stParam2 = {0};

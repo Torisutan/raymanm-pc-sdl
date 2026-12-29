@@ -9,8 +9,6 @@ usnd::CEventResObj::CEventResObj(CResData &ro_ResData) : CResObj(ro_ResData, CEv
 }
 
 /* 0x0047F820 */
-SND_M_SingleInst(CEventResType)
-
 CEventResType &DAT_00627208 = SND_M_LookupSingleInst(CEventResType);
 
 /* 0x0047F890 */

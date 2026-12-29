@@ -44,7 +44,7 @@ AI_tdstMind* fn_pstAllocMind(void)
 }
 
 /* 0x004C6270 */
-void __cdecl fn_vFirstInitAIMemory(void)
+void fn_vFirstInitAIMemory(void)
 {
     Erm_M_InitErrMsg(AI);
 }
@@ -57,7 +57,7 @@ void AI_fn_vFirstInit(void)
 }
 
 /* 0x004C6290 */
-ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
+ACP_tdxBool fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
 
@@ -70,7 +70,7 @@ ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso
 }
 
 /* 0x004C62C0 */
-ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
+ACP_tdxBool fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
 
@@ -141,7 +141,7 @@ void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind* p_stMind, tdeObjectTreeIn
 }
 
 /* 0x004C6410 */
-void __cdecl ReinitDesignerVariables(AI_tdstMind *p_stMind)
+void ReinitDesignerVariables(AI_tdstMind *p_stMind)
 {
     if (p_stMind != NULL)
     {
@@ -216,7 +216,7 @@ void fn_vInsertOneDsgVarInSAI(void *p_vAddr, enum tdeDsgVarTypeId_ eDsgVarType, 
 }
 
 /* 0x004C6590 */
-void __cdecl AI_fn_vInsertDsgVarInSAI(AI_tdstMind *p_stMind)
+void AI_fn_vInsertDsgVarInSAI(AI_tdstMind *p_stMind)
 {
   if (p_stMind!=NULL)
   {
@@ -254,7 +254,7 @@ void __cdecl AI_fn_vInsertDsgVarInSAI(AI_tdstMind *p_stMind)
 }
 
 /* 0x004C6680 */
-void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
+void fn_vReinitAIComport(AI_tdstMind *p_stMind)
 {
     fn_vSetUltraOperatorPerso(NULL, NULL);
 
@@ -275,7 +275,7 @@ void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
 }
 
 /* 0x004C66C0 */
-void __cdecl fn_vReinitAI(AI_tdstMind *p_stMind)
+void fn_vReinitAI(AI_tdstMind *p_stMind)
 {
     if (p_stMind != NULL)
     {
@@ -285,16 +285,16 @@ void __cdecl fn_vReinitAI(AI_tdstMind *p_stMind)
 }
 
 /* 0x004C66E0 */
-void __cdecl fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
+void fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 {
     eObjIniType = eObjIniType;
     fn_vReinitAIComport(p_stMind);
 }
 
-void __cdecl fn_vReinitDesignerVariablesWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType);
+void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType);
 
 /* 0x004C66F0 */
-void __cdecl fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
+void fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 {
     if (p_stMind != NULL)
     {
@@ -305,7 +305,7 @@ void __cdecl fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObj
 }
 
 /* 0x004C6720 */
-char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
+char *fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
                                                  unsigned long ulSize)
 {
     char *p_cDsgMemBuffer = NULL;
@@ -317,7 +317,7 @@ char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
 }
 
 /* 0x004C6750 */
-tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
+tdstDsgMem *fn_p_stSimulateAllocDsgMem(
     char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
 {
     tdstDsgMem *p_stDsgMem = NULL;
@@ -334,7 +334,7 @@ tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
 }
 
 /* 0x004C6790 */
-tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
+tdstActionTableEntry *fn_p_stSimulateAllocActionTableEntry(
     char **p_ptr,
     unsigned char ucActionTableNbEntry)
 {
@@ -347,7 +347,7 @@ tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
 }
 
 /* 0x004C67D0 */
-tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
+tdstActionTable *fn_p_stSimulateAllocActionTable(
     char **p_ptr,
     unsigned char ucActionTableNbEntry)
 {
@@ -385,7 +385,7 @@ tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
 }
 
 /* 0x004C6840 */
-tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
+tdstIntelligence *fn_p_stSimulateAllocIntelligence(
     char **p_ptr, tdstScriptAI **p_p_stScriptAI,
     unsigned char ucActionTableNbEntry)
 {
@@ -410,7 +410,7 @@ tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
 }
 
 /* 0x004C6890 */
-void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
+void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
                                                        AI_tdstMind *p_stMindDst)
 {
     if ((p_stMindSrc != NULL) && (p_stMindDst != NULL))

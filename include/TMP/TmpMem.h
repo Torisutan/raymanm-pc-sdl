@@ -1,7 +1,6 @@
 #if !defined(__TmpMem_h__)
 #define __TmpMem_h__
 
-#include "cpa_expt.h"
 
 #undef EXTERN
 #undef extern

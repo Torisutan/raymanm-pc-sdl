@@ -28,7 +28,7 @@ void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition,
                        float Transparency,
                        struct GLD_tdstViewportAttributes_ *_p_stViewport);
 
-int __cdecl GLI_vDrawWorldSprite(
+int GLI_vDrawWorldSprite(
     MTH3D_tdstVector                  *pPosition,
     void                              *pVisualMaterial,
     MTH_tdxReal                        fscaleX,

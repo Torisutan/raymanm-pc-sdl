@@ -71,8 +71,6 @@
 #include "GAM/Family.h"
 #include "GAM/Actions/Brain.h"
 #include "FIL/Specif/PC_File.h"
-#include <windows.h>
-#include <shellapi.h>
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
 #include "HIE/HieSpObj.h"
@@ -151,7 +149,7 @@ extern void AI_vComputeNewRotationMatrix(MAT_tdstTransformation* hMatrix, MTH3D_
 
 
 /* 0x004C8A80 */
-tdstNodeInterpret *__cdecl fn_p_stCustomBitsProc(
+tdstNodeInterpret *fn_p_stCustomBitsProc(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
@@ -631,7 +629,7 @@ void AI_vComputeNewRotationMatrix(MAT_tdstTransformation* hMatrix, MTH3D_tdstVec
 
 
 /* 0x004CABD0 */
-tdstNodeInterpret *__cdecl fn_p_st3DProc(
+tdstNodeInterpret *fn_p_st3DProc(
     HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	tdstGetSetParam stParam;
@@ -1147,11 +1145,11 @@ tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, t
 unsigned char AI_g_ucLastMarioPadUsed = 0;
 
 extern long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
-extern BOOL a_lCheatCodeVariable[4];
+extern int a_lCheatCodeVariable[4];
 extern void (*a_p_fnCheatCodeFonction[4])(void);
 
 /* 0x004CE880 */
-tdstNodeInterpret *__cdecl fn_p_stReadAnalogJoystickMario(
+tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(
     HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam             stParam;                    
@@ -1999,7 +1997,7 @@ tdstNodeInterpret *fn_p_stSetAnalogJoystickAxes2(HIE_tdstSuperObject *p_SuperObj
 }
 
 /* 0x004D5420 */
-tdstNodeInterpret *__cdecl fn_p_stTurnPersoProcedure(
+tdstNodeInterpret *fn_p_stTurnPersoProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam    stParam;

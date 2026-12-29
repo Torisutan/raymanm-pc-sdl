@@ -13,13 +13,13 @@
 
 
 /* 0x004E8640 */
-void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg)
+void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg)
 {
     Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, FatalErrorNum, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szMsg);
 }
 
 /* 0x004E8670 */
-void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
+void fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 {
     (void) fn_ucChangeComportIntell(p_stIntelligence, (tdstComport *)M_GetNoComportInit(p_stIntelligence));
     M_GetPrevComport(p_stIntelligence) = M_GetCurrentComport(p_stIntelligence);
@@ -28,7 +28,7 @@ void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 #include "AI/ActTable.h"
 
 /* 0x004E8690 */
-unsigned char __cdecl fn_ucChangeComportIntell(
+unsigned char fn_ucChangeComportIntell(
     tdstIntelligence *p_stIntelligence,
     tdstComport      *p_stComport)
 {
@@ -45,7 +45,7 @@ unsigned char __cdecl fn_ucChangeComportIntell(
 }
 
 /* 0x004E86D0 */
-unsigned char __cdecl fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
+unsigned char fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
 {
     unsigned char ucNbParam = 0;
     unsigned char ucDepth   = M_DepthInterpret(p_stTree - 1);

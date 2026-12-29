@@ -75,48 +75,48 @@ void clLoginCB::fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1)
 }
 
 /* 0x004A6370 */
-void clLoginCB::FUN_004A6370(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int))
+void clLoginCB::FUN_004A6370(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int))
 {
     m_pf_vUnknown1 = pf_vUnknown;
 }
 
 /* 0x004A6380 */
-void clLoginCB::FUN_004A6380(void (__stdcall *pf_vUnknown)(unsigned char, int))
+void clLoginCB::FUN_004A6380(void (*pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown2 = pf_vUnknown;
 }
 
 /* 0x004A6390 */
-void clLoginCB::FUN_004A6390(void (__stdcall *pf_vUnknown)(unsigned char, int))
+void clLoginCB::FUN_004A6390(void (*pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown3 = pf_vUnknown;
 }
 
 /* 0x004A63A0 */
-void clLoginCB::FUN_004A63A0(void (__stdcall *pf_vUnknown)(int, char *))
+void clLoginCB::FUN_004A63A0(void (*pf_vUnknown)(int, char *))
 {
     m_pf_vUnknown4 = pf_vUnknown;
 }
 
 /* 0x004A63B0 */
-void clLoginCB::FUN_004A63B0(void (__stdcall *pf_vUnknown)(void))
+void clLoginCB::FUN_004A63B0(void (*pf_vUnknown)(void))
 {
     m_pf_vUnknown5 = pf_vUnknown;
 }
 
 /* 0x004A63C0 */
-void clLoginCB::FUN_004A63C0(void (__stdcall *pf_vUnknown)(unsigned char, int))
+void clLoginCB::FUN_004A63C0(void (*pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown6 = pf_vUnknown;
 }
 
 /* 0x004A63D0 */
-void clLoginCB::FUN_004A63D0(void (__stdcall *pf_vUnknown)(unsigned char, int))
+void clLoginCB::FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown7 = pf_vUnknown;
 }
 
-void clLoginCB::FUN_004A6360(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+void clLoginCB::FUN_004A6360(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
 {
     m_pf_vUnknown0 = pf_vUnknown;
 }

@@ -70,8 +70,6 @@
 #include "GAM/Family.h"
 #include "GAM/Actions/Brain.h"
 #include "FIL/Specif/PC_File.h"
-#include <windows.h>
-#include <shellapi.h>
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
 #include "HIE/HieSpObj.h"

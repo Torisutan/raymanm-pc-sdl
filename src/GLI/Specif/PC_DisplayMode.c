@@ -1,4 +1,3 @@
-#include <windows.h>
 #include "GLI/GLD.h"
 #include "GLD/GLD_Pub.h"
 #include "GLD/GLD_Pu1.h"
@@ -150,21 +149,21 @@ long GLI_fn_lGetNumberOfDisplayModes(void)
     return 0;
 }
 
-long __cdecl GLI_fn_lGetDisplayModeDescription(long lMode, char *szName)
+long GLI_fn_lGetDisplayModeDescription(long lMode, char *szName)
 {
     return 1;
 }
 
-long __cdecl GLI_fn_lRequestNewDisplayMode(long lSlot)
+long GLI_fn_lRequestNewDisplayMode(long lSlot)
 {
     return 1;
 }
 
-long __cdecl GLI_lIsDisplayModeAvailable(long lSlot)
+long GLI_lIsDisplayModeAvailable(long lSlot)
 {
     return 1;
 }
 
-void __cdecl GLI_fn_vSetBrightness(long lValue)
+void GLI_fn_vSetBrightness(long lValue)
 {
 }

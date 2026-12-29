@@ -9,7 +9,6 @@
 #include "SPO/HieHand.h"
 #include "GAM/STRUCTUR/StdObjSt.h"
 #include "GAM/InitEnum.h"
-#include "cpa_expt.h"
 struct tdstEngineObject_;
 
 #if defined(__cplusplus)
@@ -45,8 +44,8 @@ void fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObject _hChar
 void fn_vInitAllObjectsWhenPlayerDead(void);
 
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType,HIE_tdxHandleToSuperObject p_stSupObject);
-extern CPA_EXPORT void fn_vAddChildToSuperObject(HIE_tdxHandleToSuperObject hChild,char *szFamily,char *szModel,char *szPersonal);
-extern CPA_EXPORT void fn_vInitOneObject(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjIniType);
+extern void fn_vAddChildToSuperObject(HIE_tdxHandleToSuperObject hChild,char *szFamily,char *szModel,char *szPersonal);
+extern void fn_vInitOneObject(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjIniType);
 
 struct tdstEngineObject_;
 struct tdstFamilyList_;

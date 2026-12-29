@@ -1,8 +1,5 @@
 #pragma once
 
-#ifdef WIN32
-#include <windows.h>
-#endif
 #include <stdlib.h>
 
 #if defined(U64) || defined(NITRO)
@@ -199,6 +196,7 @@ void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void));
 
 void Erm_fn_v_PrintModuleList(void);
 
+#define ERM_C_uiWarning 0x30    /* the exclamation mark; without it the box is an information */
 int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle);
 
 void Erm_fn_v_PrintErrMsg(char *p_cTxt1, char *p_cTxt2);

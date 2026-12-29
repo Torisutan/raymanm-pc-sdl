@@ -62,7 +62,7 @@ void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFi
 
 
 /* 0x00448160 */
-void fn_vDesInitAllEvents(HIE_tdstSuperObject *p_stSuperObject,tdxHandleToState hNextState,BOOL bStopEvents)
+void fn_vDesInitAllEvents(HIE_tdstSuperObject *p_stSuperObject,tdxHandleToState hNextState,int bStopEvents)
 {
 	MS_tdxHandleTo3dData h_3dData;
 	tdxHandleToState h_State;
@@ -289,7 +289,7 @@ void fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject *p_stSuperObject)
 }
 
 /* 0x004486C0 */
-void __cdecl fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperObject *p_stSuperObject)
+void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperObject *p_stSuperObject)
 {
     SND_tduRefEvt SoundEvt;
 
@@ -367,7 +367,7 @@ void __cdecl fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tds
 }
 
 /* 0x00448870 */
-unsigned short __cdecl fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSuperObject *p_stSuperObject)
+unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSuperObject *p_stSuperObject)
 {
     return M_GetMSHandle(p_stSuperObject, 3dData)->uwNbEngineFrameSinceLastMechEvent;
 }

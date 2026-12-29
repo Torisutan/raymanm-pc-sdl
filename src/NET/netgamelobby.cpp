@@ -6,7 +6,7 @@
 CUnknown00567BE0 *g_poUnknown00766240;
 
 /* 0x005679E0 */
-bool __stdcall FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log)
+bool FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log)
 {
     if (g_poUnknown00766240)
         return false;
@@ -16,7 +16,7 @@ bool __stdcall FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Lo
 }
 
 /* 0x00567A70 */
-bool __stdcall FUN_00567A70(void)
+bool FUN_00567A70(void)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -27,13 +27,13 @@ bool __stdcall FUN_00567A70(void)
 }
 
 /* 0x00567AC0 */
-bool __stdcall FUN_00567AC0(void)
+bool FUN_00567AC0(void)
 {
     return g_poUnknown00766240 ? true : false;
 }
 
 /* 0x00567AD0 */
-bool __stdcall FUN_00567AD0(const char *szAddress, int iPort, int iUnknown)
+bool FUN_00567AD0(const char *szAddress, int iPort, int iUnknown)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -41,7 +41,7 @@ bool __stdcall FUN_00567AD0(const char *szAddress, int iPort, int iUnknown)
 }
 
 /* 0x00567AF0 */
-bool __stdcall FUN_00567AF0(void)
+bool FUN_00567AF0(void)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -49,7 +49,7 @@ bool __stdcall FUN_00567AF0(void)
 }
 
 /* 0x00567B10 */
-bool __stdcall FUN_00567B10(tdfnUnknown30 pfnUnknown)
+bool FUN_00567B10(tdfnUnknown30 pfnUnknown)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -58,7 +58,7 @@ bool __stdcall FUN_00567B10(tdfnUnknown30 pfnUnknown)
 }
 
 /* 0x00567B30 */
-bool __stdcall FUN_00567B30(tdfnUnknown34 pfnUnknown)
+bool FUN_00567B30(tdfnUnknown34 pfnUnknown)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -67,7 +67,7 @@ bool __stdcall FUN_00567B30(tdfnUnknown34 pfnUnknown)
 }
 
 /* 0x00567B50 */
-bool __stdcall FUN_00567B50(tdfnUnknown38 pfnUnknown)
+bool FUN_00567B50(tdfnUnknown38 pfnUnknown)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -76,7 +76,7 @@ bool __stdcall FUN_00567B50(tdfnUnknown38 pfnUnknown)
 }
 
 /* 0x00567B70 */
-bool __stdcall FUN_00567B70(tdfnUnknown38 pfnUnknown)
+bool FUN_00567B70(tdfnUnknown38 pfnUnknown)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -85,7 +85,7 @@ bool __stdcall FUN_00567B70(tdfnUnknown38 pfnUnknown)
 }
 
 /* 0x00567B90 */
-bool __stdcall FUN_00567B90(char *szName)
+bool FUN_00567B90(char *szName)
 {
     if (g_poUnknown00766240 == NULL)
         return false;
@@ -93,7 +93,7 @@ bool __stdcall FUN_00567B90(char *szName)
 }
 
 /* 0x00567BB0 */
-bool __stdcall FUN_00567BB0(char *szName)
+bool FUN_00567BB0(char *szName)
 {
     if (g_poUnknown00766240 == NULL)
         return false;

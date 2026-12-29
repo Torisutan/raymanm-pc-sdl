@@ -23,4 +23,6 @@
 | 19 | `GLI/`, settings in `Ubi.ini` | `Adapter`, `Identifier`, `TnL`, `TexturesCompressed` | not read: SDL chooses the card, textures are never compressed again | no use left |
 | 20 | `GLI/`, colour and depth | 16 or 32 bits a pixel; depth 32 bits, else 16 | always 32; depth 24 bits, else 32 as floating point | every card has them |
 | 21 | `GLI/Specif/PC_DisplayMode.c`, fades and pictures of the screen | read from the front buffer: in a window that is the whole desktop, with whatever lies over the game | the last picture the game showed | SDL_GPU cannot read the desktop, and the game's own picture is meant |
-| 22 | `GLI/`, stencil shadows (`DAT_00615298`) | leftover, never switched on | removed | no use |
+| 22 | `GLI/`, stencil shadows (`DAT_00615298`) | a switch nothing sets: it would clear the stencil buffer and reset five counters; no code draws such a shadow | removed | nothing to see is lost; the shadows under the characters are another module (`SHW`) and unchanged |
+| 23 | `NET/netgameshare.cpp`, messages to Ubi's service program | in memory shared with that program, behind a mutex | in memory of the game alone | the program and its service are gone |
+| 24 | `AI/Procedur.c`, script command `Proc_ShellExecute` | `ShellExecute` | `SDL_OpenURL` | same on every system |

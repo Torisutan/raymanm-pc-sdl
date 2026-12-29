@@ -314,7 +314,7 @@ double CAM_fn_xComputeRotation(
 }
 
 /* 0x004DA720 */
-ACP_tdxBool __cdecl CAM_fn_bEqualVectorWithEpsilon(MTH3D_tdstVector *_p_stVector1,
+ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(MTH3D_tdstVector *_p_stVector1,
                                                    MTH3D_tdstVector *_p_stVector2,
                                                    MTH_tdxReal _xEpsilon)
 {
@@ -428,7 +428,7 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVect
 
 
 /* 0x004DA9B0 */
-double __cdecl Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *_p_stTargetedPersoPos,
+double Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *_p_stTargetedPersoPos,
                                                   MTH3D_tdstVector *_p_stWpPosition,
                                                   MTH3D_tdstVector *_p_stDestWpPosition)
 {

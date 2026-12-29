@@ -73,7 +73,7 @@ ACP_tdxBool fn_bIsGeometricObjectValidForCollision(COL_tdstCollideObject *_hGeoO
 }
 
 /* 0x00541560 */
-long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
+long COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
                                           HIE_tdstSuperObject *_p_stSupObj,
                                           POS_tdstCompletePosition *_p_stStartPosition,
                                           POS_tdstCompletePosition *_p_stEndPosition)
@@ -303,7 +303,7 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdxHandleToSuperObject hCharacte
 }
 
 /* 0x005418B0 */
-void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
+void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
                                                    HIE_tdstSuperObject *_hSector,
                                                    POS_tdstCompletePosition *_p_stStartMatrix,
                                                    POS_tdstCompletePosition *_p_stEndMatrix)
@@ -424,7 +424,7 @@ void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hChara
 }
 
 /* 0x00541B80 */
-void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject *_p_stEngineObj,
+void COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject *_p_stEngineObj,
 HIE_tdstSuperObject *_p_stSuperObj,
 COL_tdstCollideObject *_p_stDynamicGeoColl,
 POS_tdstCompletePosition *_p_stStartMatrix,

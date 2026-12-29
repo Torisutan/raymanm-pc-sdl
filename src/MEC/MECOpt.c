@@ -83,7 +83,7 @@ POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
 }
 
 /* 0x005368F0 */
-void __cdecl MEC_fn_vGravitySpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
+void MEC_fn_vGravitySpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
 	double xGravity = DNM_M_xDynamicsGetGravityFactor(p_stDynamic);
 	MTH3D_tdstVector *p_stPreviousTranslation, *p_stCurrentTranslation;
@@ -112,7 +112,7 @@ void __cdecl MEC_fn_vGravitySpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT
 }
 
 /* 0x00536930 */
-void __cdecl MEC_fn_vInertia(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT,
+void MEC_fn_vInertia(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT,
 POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
 {
     if (DNM_M_bDynamicsIsInertia(p_stDynamic))
@@ -135,7 +135,7 @@ POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
 }
 
 /* 0x00536A60 */
-void __cdecl MEC_fn_vAddTiltSpeed ( DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDt )
+void MEC_fn_vAddTiltSpeed ( DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDt )
 {
 	MTH3D_tdstVector stPreviousI, stCurrentJ, stCurrentK;
 	MTH3D_tdstVector stInitialTranslation, stVector;
@@ -194,7 +194,7 @@ void __cdecl MEC_fn_vAddTiltSpeed ( DNM_tdstDynamics *p_stDynamic, MTH_tdxReal x
 }
 
 /* 0x00536C80 */
-void __cdecl MEC_fn_vCancelTilt(DNM_tdstDynamics *p_stDynamic)
+void MEC_fn_vCancelTilt(DNM_tdstDynamics *p_stDynamic)
 {
     MTH3D_tdstVector stInitialTranslation, stVector;
     MTH3D_tdstVector stCurrentK;
@@ -223,7 +223,7 @@ void __cdecl MEC_fn_vCancelTilt(DNM_tdstDynamics *p_stDynamic)
 }
 
 /* 0x00536DB0 */
-void __cdecl MEC_fn_vImposeSpeed
+void MEC_fn_vImposeSpeed
 (
 DNM_tdstDynamics *p_stDynamic,
 MTH_tdxReal xDT,
@@ -271,7 +271,7 @@ POS_tdxHandleToPosition hInvMatrix
 }
 
 /* 0x00536FD0 */
-void __cdecl MEC_fn_vAddSpeed
+void MEC_fn_vAddSpeed
 (
 	DNM_tdstDynamics *p_stDynamic,
 	MTH_tdxReal xDT,
@@ -313,7 +313,7 @@ void __cdecl MEC_fn_vAddSpeed
 }
 
 /* 0x00537200 */
-void __cdecl MEC_fn_vProposeSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT,
+void MEC_fn_vProposeSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT,
 	POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
 {
 	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
@@ -352,7 +352,7 @@ void __cdecl MEC_fn_vProposeSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT
 }
 
 /* 0x00537420 */
-void __cdecl MEC_fn_vAddStream (
+void MEC_fn_vAddStream (
 	DNM_tdstDynamics *p_stDynamic,
 	MTH_tdxReal xDT,
 	ACP_tdxBool bSlide
@@ -380,7 +380,7 @@ void MEC_fn_vImposeRotation(DNM_tdstDynamics* p_stDynamic)
 }
 
 /* 0x005374A0 */
-void __cdecl MEC_fn_vAdditionnalTranslation ( DNM_tdstDynamics *p_stDynamic )
+void MEC_fn_vAdditionnalTranslation ( DNM_tdstDynamics *p_stDynamic )
 {
 	POS_tdxHandleToPosition hCurrentMatrix;
 	MTH3D_tdstVector *p_stTranslation;
@@ -394,7 +394,7 @@ void __cdecl MEC_fn_vAdditionnalTranslation ( DNM_tdstDynamics *p_stDynamic )
 }
 
 /* 0x005374E0 */
-void __cdecl MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stSafePreviousPosition )
+void MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stSafePreviousPosition )
 {
 	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	MTH3D_tdstVector *p_stPreviousPosition, *p_stCurrentPosition;
@@ -450,7 +450,7 @@ void __cdecl MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVe
 }
 
 /* 0x005376D0 */
-void __cdecl MEC_fn_vSpeedLimit
+void MEC_fn_vSpeedLimit
 (
 	DNM_tdstDynamics *p_stDynamic,
 	MTH_tdxReal xDT,
@@ -498,7 +498,7 @@ void __cdecl MEC_fn_vSpeedLimit
 }
 
 /* 0x00537920 */
-void __cdecl MEC_fn_vAdjustScaleData
+void MEC_fn_vAdjustScaleData
 (
 	DNM_tdstDynamics *p_stDynamic,
 	POS_tdxHandleToPosition hMatrix,

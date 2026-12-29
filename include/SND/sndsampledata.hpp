@@ -1,7 +1,6 @@
 #ifndef SND_SNDSAMPLEDATA_HPP
 #define SND_SNDSAMPLEDATA_HPP
 
-#include <windows.h>
 #include "SND/sndflow.hpp"
 #include "SND/sndthread.hpp"
 #include "SND/sndcprogramresobj.hpp"

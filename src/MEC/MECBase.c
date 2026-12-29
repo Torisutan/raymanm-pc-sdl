@@ -89,7 +89,7 @@ MTH_tdxReal xDT, MTH_tdxReal xCoef)
 }
 
 /* 0x00529950 */
-void __cdecl MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
+void MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
                                        MTH3D_tdstVector *p_stX,
                                        MTH3D_tdstVector *p_stY,
                                        MTH3D_tdstVector *p_stZ)
@@ -119,7 +119,7 @@ void MEC_vImposeRelativeRotation(DNM_tdstDynamics* p_stDynamic, MTH3D_tdstMatrix
 }
 
 /* 0x00529A30 */
-void __cdecl MEC_vImposeTranslation(DNM_tdstDynamics *p_stDynamic,
+void MEC_vImposeTranslation(DNM_tdstDynamics *p_stDynamic,
                                     MTH3D_tdstVector *p_stVector)
 {
     MTH3D_tdstVector stVector;
@@ -138,7 +138,7 @@ void __cdecl MEC_vImposeTranslation(DNM_tdstDynamics *p_stDynamic,
 }
 
 /* 0x00529AB0 */
-void __cdecl MEC_vInitTranslation(DNM_tdstDynamics *p_stDynamic,
+void MEC_vInitTranslation(DNM_tdstDynamics *p_stDynamic,
                                   HIE_tdstSuperObject *hSupObj,
                                   MTH3D_tdstVector *p_stVector)
 {
@@ -183,7 +183,7 @@ void __cdecl MEC_vInitTranslation(DNM_tdstDynamics *p_stDynamic,
 }
 
 /* 0x00529C10 */
-void __cdecl MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject *hSupObj)
+void MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject *hSupObj)
 {
     POS_tdxHandleToPosition hCurrentMatrix, hPreviousMatrix;
     POS_tdxHandleToPosition hAbsolutePreviousMatrix, hPrevPreviousMatrix;
@@ -213,7 +213,7 @@ void __cdecl MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject *hSupObj)
 }
 
 /* 0x00529C90 */
-void __cdecl MEC_vTurnAroundZAxis(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xAngle)
+void MEC_vTurnAroundZAxis(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xAngle)
 {
     POS_tdxHandleToPosition hCurrentMatrix;
     MTH3D_tdstVector stVectorZ;
@@ -252,7 +252,7 @@ void __cdecl MEC_vTurnAroundZAxis(struct DNM_stDynamics *p_stDynamic, MTH_tdxRea
 }
 
 /* 0x00529DF0 */
-void __cdecl MEC_vTurnAbsolute(DNM_tdstDynamics *p_stDynamic,
+void MEC_vTurnAbsolute(DNM_tdstDynamics *p_stDynamic,
                                MTH3D_tdstVector *p_stVector)
 {
     POS_tdxHandleToPosition hCurrentMatrix;
@@ -277,7 +277,7 @@ void __cdecl MEC_vTurnAbsolute(DNM_tdstDynamics *p_stDynamic,
 }
 
 /* 0x00529FD0 */
-void __cdecl DNM_fn_vSetHangingLimit(DNM_tdstDynamics *p_stDynamic,
+void DNM_fn_vSetHangingLimit(DNM_tdstDynamics *p_stDynamic,
                                      MTH_tdxReal xValue)
 {
     if (MEC_fn_bIsPlatform(p_stDynamic))
@@ -295,7 +295,7 @@ void __cdecl DNM_fn_vSetHangingLimit(DNM_tdstDynamics *p_stDynamic,
 }
 
 /* 0x0052A000 */
-void __cdecl MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj)
+void MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj)
 {
     MS_tdxHandleToDynam h_Dynam;
     DNM_tdstDynamics *p_stDynamic;

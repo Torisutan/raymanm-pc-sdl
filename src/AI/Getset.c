@@ -55,7 +55,7 @@ unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNb
 }
 
 /* 0x004F1E50 */
-void __cdecl fn_vSetFieldTypeInteger(struct tdstGetSetParam_ *p_stGetSetParam)
+void fn_vSetFieldTypeInteger(struct tdstGetSetParam_ *p_stGetSetParam)
 {
   fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
 }
@@ -89,7 +89,7 @@ unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject 
 
 
 /* 0x004F1EA0 */
-void __cdecl fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
+void fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
 {
   if (!M_IsFloatType(p_stGetSetParam))
   {
@@ -99,7 +99,7 @@ void __cdecl fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
 
 
 /* 0x004F1EC0 */
-void __cdecl fn_vGetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)
+void fn_vGetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)
 {
   if (M_IsFloatType(p_stGetSetParam))
   {

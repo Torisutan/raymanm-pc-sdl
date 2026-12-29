@@ -4,8 +4,8 @@
 extern char GLI_PC_g_aszTexArchiveFileName[0x100];
 
 
-void          __cdecl TEX_vLoadGlobales(void);
+void          TEX_vLoadGlobales(void);
 
-void          __cdecl TEX_vLoadGlobalesFix(void);
+void          TEX_vLoadGlobalesFix(void);
 
 #endif

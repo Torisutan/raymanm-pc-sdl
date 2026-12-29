@@ -33,7 +33,7 @@
 struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 /* 0x00415980 */
-void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
+void GLI_vSetGlobalAlpha(float xAlpha)
 {
     if (xAlpha > 255.0f)
         GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;

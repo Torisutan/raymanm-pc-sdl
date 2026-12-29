@@ -36,7 +36,7 @@ long HIE_gs_lCurrentFrame;
 #include "SPO/HieMtStk.h"
 
 #undef HIE_fn_bIsSuperObjectValid
-unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
+unsigned char HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
 
 #undef HIE_fn_vSetSuperObjectObjectAndType
 

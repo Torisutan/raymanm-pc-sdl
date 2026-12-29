@@ -90,7 +90,7 @@ void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeIni
 }
 
 /* 0x00444090 */
-void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
+void fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
     MSWay_fn_vDesinitPath(_p_stObjectDest->h_MSWay);
     memcpy(_p_stObjectDest->h_MSWay, _p_stObjectSrc->h_MSWay, fn_ulMSWaySizeOf());
@@ -192,7 +192,7 @@ long MSWay_fn_lSetCurrentIndexInPath (MS_tdxHandleToMSWay hWay, long _lIndex)
 }
 
 /* 0x00444210 */
-long __cdecl MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ *_hWayPoint)
+long MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ *_hWayPoint)
 {
   long lNbOfElts;
   int iIndex;

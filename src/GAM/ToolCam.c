@@ -26,7 +26,7 @@ tdstViewportManagement *CAM_fn_p_stGetViewPortManagement(long lViewport)
 }
 
 /* 0x00437700 */
-HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
+HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(long _lViewportNumber)
 {
 	tdxHandleToViewportManagement	hViewport;
 
@@ -90,7 +90,7 @@ void CAM_fn_vReInitCameras(void)
 }
 
 /* 0x004377E0 */
-ACP_tdxBool __cdecl CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj)
+ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj)
 {
     if (hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor)
         return FALSE;

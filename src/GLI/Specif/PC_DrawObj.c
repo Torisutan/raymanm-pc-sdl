@@ -898,7 +898,7 @@ long FUN_00412850(ACP_tdxHandleOfObject hObject, short xElement)
 }
 
 extern void FUN_0041D400(void);
-long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
+long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_ucTableOfActiveLightsForChar[300];          /* 0x00847AC0 */
 float DAT_005C02BC = 0.0f;                          /* 0x005C02BC */
 extern void FUN_00418820(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
@@ -1910,14 +1910,14 @@ void FUN_004169B0(void)
     }
 }
 
-long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
+long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC */
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */
 extern float g_BaseTimeForParticleAnimation;                      /* 0x0084B590 */
 
 /* 0x00417300 */
-long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight)
+long FUN_00417300(struct GLI_tdstLight_ *p_stLight)
 {
     GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals = GLI_BIG_GLOBALS;
     MTH3D_tdstVector stVector;
@@ -1931,7 +1931,7 @@ long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight)
     return 0;
 }
 
-long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
+long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC */
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */
@@ -2248,7 +2248,7 @@ void FUN_00417650(void)
     DAT_00847AB4->a_stMultiMaterial[0].c_Operator = 3;
 }
 
-long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
+long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC */
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */

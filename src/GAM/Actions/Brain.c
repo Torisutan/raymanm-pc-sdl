@@ -23,7 +23,7 @@
 #include "PLD/pld_call.h"
 #include "SAI/Sai_Priv.h"
 
-void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
+void fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 
 unsigned long fn_ulBrainSizeOf()
 {
@@ -35,7 +35,7 @@ void fn_vBrainFree(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00444EF0 */
-void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
+void fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -47,7 +47,7 @@ void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00444F60 */
-MS_tdxHandleToBrain __cdecl fn_h_BrainRealAlloc(void)
+MS_tdxHandleToBrain fn_h_BrainRealAlloc(void)
 {
     MS_tdxHandleToBrain h_Brain;
 
@@ -58,7 +58,7 @@ MS_tdxHandleToBrain __cdecl fn_h_BrainRealAlloc(void)
 }
 
 /* 0x00444F80 */
-void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
+void fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
 {
     AI_tdstMind *p_stMind = fn_pstAllocMind();
     h_Brain->p_stMind = p_stMind;
@@ -101,7 +101,7 @@ void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
 }
 
 /* 0x004450A0 */
-void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+void fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -112,7 +112,7 @@ void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObje
 }
 
 /* 0x00445110 */
-void __cdecl fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,
+void fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,
                                    struct tdstEngineObject_ *p_stObjectSrc)
 {
     AI_tdstMind *hMindSrc, *hMindDest;

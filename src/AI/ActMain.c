@@ -45,7 +45,7 @@ tdstNodeInterpret *fn_p_stExecuteActionInit(HIE_tdstSuperObject *p_SuperObjPerso
 }
 
 /* 0x005062D0 */
-unsigned char __cdecl fn_ucExecuteAction(HIE_tdstSuperObject *p_SuperObjPerso)
+unsigned char fn_ucExecuteAction(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     struct tdstState_ *h_WantedState = fn_xGetActionParamStateValue(1, p_SuperObjPerso);
 
@@ -81,7 +81,7 @@ tducActionReturn fn_ucSpeakAndWaitEnd(HIE_tdxHandleToSuperObject p_SuperObjPerso
 }
 
 /* 0x00506380 */
-unsigned char __cdecl fn_ucWaitEndOfAction(HIE_tdstSuperObject *p_SuperObjPerso)
+unsigned char fn_ucWaitEndOfAction(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     if (PLA_fn_bTestIfEndOfAction(p_SuperObjPerso))
         return C_DefaultMetaActionFinished;
@@ -89,7 +89,7 @@ unsigned char __cdecl fn_ucWaitEndOfAction(HIE_tdstSuperObject *p_SuperObjPerso)
 }
 
 /* 0x005063A0 */
-unsigned char __cdecl fn_ucWaitEndOfAnim(HIE_tdstSuperObject *p_SuperObjPerso)
+unsigned char fn_ucWaitEndOfAnim(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     if (PLA_fn_bTestIfEndOfAnim(p_SuperObjPerso))
         return C_DefaultMetaActionFinished;
@@ -97,7 +97,7 @@ unsigned char __cdecl fn_ucWaitEndOfAnim(HIE_tdstSuperObject *p_SuperObjPerso)
 }
 
 /* 0x005063C0 */
-tdstNodeInterpret *__cdecl fn_p_stFrozenWaitInit(HIE_tdstSuperObject *p_SuperObjPerso,
+tdstNodeInterpret *fn_p_stFrozenWaitInit(HIE_tdstSuperObject *p_SuperObjPerso,
                                                     tdstNodeInterpret *p_stTree)
 {
     p_stTree = fn_p_stDefaultActionInit(p_SuperObjPerso, p_stTree);
@@ -109,7 +109,7 @@ tdstNodeInterpret *__cdecl fn_p_stFrozenWaitInit(HIE_tdstSuperObject *p_SuperObj
 }
 
 /* 0x00506400 */
-unsigned char __cdecl fn_ucFrozenWait(HIE_tdstSuperObject *p_SuperObjPerso)
+unsigned char fn_ucFrozenWait(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     unsigned char ucReturn;
 

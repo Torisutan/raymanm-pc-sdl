@@ -7,7 +7,7 @@
 #include "POS.h"
 
 /* 0x00569EB0 */
-void __cdecl COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p_stGV)
+void COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p_stGV)
 {
     MAT_fn_vSetIdentity(&p_stGV->stInvMatrix);
     MAT_fn_vSetIdentity(&p_stGV->stD2ST0TransformMatrix);
@@ -42,7 +42,7 @@ void __cdecl COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForColl
 }
 
 /* 0x00569F60 */
-void __cdecl COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p_stGV)
+void COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p_stGV)
 {
 	ACP_tdxIndex xDynamicElementIndex;
     COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(p_stGV);
@@ -70,7 +70,7 @@ void __cdecl COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(COL_tdstGVFo
 }
 
 /* 0x00569FD0 */
-void __cdecl COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(
+void COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(
     COL_tdstCollideObject *     _hGeometricObject1,
     POS_tdstCompletePosition *_p_stGeometricObjectStartMatrix1,
     POS_tdstCompletePosition *_p_stGeometricObjectEndMatrix1,
@@ -106,7 +106,7 @@ void __cdecl COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(
 }
 
 /* 0x00569C60 */
-ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(struct COL_tdstBoundingSphere_ *_hDynamicGeometricObject, POS_tdstCompletePosition *_p_stDynamicGeometricObjectMatrix, void *_hStaticGeometricObject, POS_tdstCompletePosition *_p_stStaticGeometricObjectMatrix, ACP_tdxBool _bStaticGeomObjHasNoTransformationMatrix, ACP_tdxBool _bDynamicGeomObjHasZoomInsteadOfScale, ACP_tdxBool _bHasABoxBoundingVolume)
+ACP_tdxBool COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(struct COL_tdstBoundingSphere_ *_hDynamicGeometricObject, POS_tdstCompletePosition *_p_stDynamicGeometricObjectMatrix, void *_hStaticGeometricObject, POS_tdstCompletePosition *_p_stStaticGeometricObjectMatrix, ACP_tdxBool _bStaticGeomObjHasNoTransformationMatrix, ACP_tdxBool _bDynamicGeomObjHasZoomInsteadOfScale, ACP_tdxBool _bHasABoxBoundingVolume)
 {
     MTH3D_tdstVector  stDinGPoint;
     MTH3D_tdstVector  stSinGPoint;

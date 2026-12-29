@@ -12,13 +12,13 @@
 
 
 /* 0x0053B520 */
-BOOL PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
+int PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
                                               MTH3D_tdstVector *p_stVertex12,
                                               struct COL_tdstCollideObject_ *p_stObject ,
                                               GLI_tdstPickedObject *p_stPickedObject)
 {
 	ACP_tdxIndex xNbElements;
-	BOOL bTest,bReturn = FALSE;
+	int bTest,bReturn = FALSE;
 	MTH3D_tdstVector stSouris3D;
 
 	MTH3D_M_vAddVector(&stSouris3D, p_stCameraPos, p_stVertex12);

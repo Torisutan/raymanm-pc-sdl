@@ -1,4 +1,3 @@
-#include <windows.h>
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
 #include "GLD/GLD_Pub.h"
@@ -24,7 +23,7 @@ long g_lGliInit = 0;                                 /* 0x005C0294 */
 
 
 /* 0x0040D9A0 */
-long __cdecl GLI_xIsGliInit(void)
+long GLI_xIsGliInit(void)
 {
     return g_lGliInit == 1;
 }
@@ -40,7 +39,7 @@ void FUN_0040DCC0(unsigned long ulWidth, unsigned long ulHeight);
 void FUN_0040DDB0(unsigned long ulWidth, unsigned long ulHeight);
 
 /* 0x0040D9B0 */
-void __cdecl GLI_xInitGli(void)
+void GLI_xInitGli(void)
 {
     if (g_lGliInit == 0)
     {
@@ -83,7 +82,7 @@ void __cdecl GLI_xInitGli(void)
 }
 
 /* 0x0040DB60 */
-void __cdecl GLI_vCloseGli(void)
+void GLI_vCloseGli(void)
 {
     if (g_lGliInit == 1)
     {
@@ -134,13 +133,13 @@ void FUN_0040DB90(GLI_tdstTexture *p_stTexture)
 }
 
 /* 0x0040DC80 */
-void __cdecl GLI_vEndofGeometricLoad(void)
+void GLI_vEndofGeometricLoad(void)
 {
     GLI_vComputeTextures();
 }
 
 /* 0x0040DC90 */
-void __cdecl GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel)
+void GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel)
 {
     GLI_TEX_vSignalCurrentMemoryChannel(CurrentChannel);
 }

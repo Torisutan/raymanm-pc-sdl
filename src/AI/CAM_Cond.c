@@ -80,7 +80,7 @@ typedef unsigned short AI_GMT_tdxMask;
 #include "SND/snd3d.h"
 
 /* 0x00502390 */
-tdstNodeInterpret *__cdecl fn_p_stIsInStereoMode(
+tdstNodeInterpret *fn_p_stIsInStereoMode(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	*p_lValue = SND_fn_bGetStereoSound();
@@ -88,7 +88,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsInStereoMode(
 }
 
 /* 0x005023A0 */
-tdstNodeInterpret *__cdecl fn_p_stIsMusicPlaying(
+tdstNodeInterpret *fn_p_stIsMusicPlaying(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	*p_lValue = SND_fn_bIsMusicPlayingSound();
@@ -96,7 +96,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsMusicPlaying(
 }
 
 /* 0x005023B0 */
-tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
+tdstNodeInterpret *CAM_fn_p_stIs(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     HIE_tdstSuperObject         *hCamera;

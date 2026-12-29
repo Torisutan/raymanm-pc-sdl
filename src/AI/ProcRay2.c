@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
 #include "AI/StrIntel.h"
 #include "HIE/HieSpObj.h"
@@ -765,7 +766,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 				*p_cDelimiter = 0;
 		}
 	}
-	if ((_stricmp(szMapName, fn_p_szGetLevelName()) != 0) || (lSubMapNumber != lCurrentSubMapNumber))
+	if ((SDL_strcasecmp(szMapName, fn_p_szGetLevelName()) != 0) || (lSubMapNumber != lCurrentSubMapNumber))
 	{
 		if (lSubMapNumber != 0)
 			sprintf(szName, "%s$%02d", szMapName, lSubMapNumber);

@@ -7,7 +7,7 @@ extern CUnknown0056EDA0 *g_poUnknown0076621C;
 CUnknown0055A290 *DAT_00766210;
 
 /* 0x0055A020 */
-int __stdcall FUN_0055A020(void)
+int FUN_0055A020(void)
 {
     WSADATA stData;
 
@@ -19,7 +19,7 @@ int __stdcall FUN_0055A020(void)
 }
 
 /* 0x0055A0C0 */
-int __stdcall FUN_0055A0C0(void)
+int FUN_0055A0C0(void)
 {
     delete DAT_00766210;
     DAT_00766210 = NULL;
@@ -28,31 +28,31 @@ int __stdcall FUN_0055A0C0(void)
 }
 
 /* 0x0055A0F0 */
-int __stdcall FUN_0055A0F0(const char *szAddress, unsigned int uiPort)
+int FUN_0055A0F0(const char *szAddress, unsigned int uiPort)
 {
     return DAT_00766210->FUN_0055A860(szAddress, uiPort);
 }
 
 /* 0x0055A100 */
-int __stdcall FUN_0055A100(void)
+int FUN_0055A100(void)
 {
     return DAT_00766210->FUN_0055A8F0();
 }
 
 /* 0x0055A110 */
-int __stdcall FUN_0055A110(void)
+int FUN_0055A110(void)
 {
     return DAT_00766210->FUN_0055AB60();
 }
 
 /* 0x0055A120 */
-int __stdcall FUN_0055A120(const char *szName, unsigned char ucUnknown)
+int FUN_0055A120(const char *szName, unsigned char ucUnknown)
 {
     return DAT_00766210->FUN_0055AEC0(szName, ucUnknown);
 }
 
 /* 0x0055A140 */
-int __stdcall FUN_0055A140(unsigned char ucType, unsigned char ucMode, const void *p_vData, int iSize)
+int FUN_0055A140(unsigned char ucType, unsigned char ucMode, const void *p_vData, int iSize)
 {
     if (ucType > 200)
         return -9;
@@ -71,43 +71,43 @@ int __stdcall FUN_0055A140(unsigned char ucType, unsigned char ucMode, const voi
 }
 
 /* 0x0055A200 */
-int __stdcall FUN_0055A200(tdfnConnected pfnConnected)
+int FUN_0055A200(tdfnConnected pfnConnected)
 {
     return DAT_00766210->FUN_0055B020(pfnConnected);
 }
 
 /* 0x0055A210 */
-int __stdcall FUN_0055A210(tdfnPlayer pfnPlayer)
+int FUN_0055A210(tdfnPlayer pfnPlayer)
 {
     return DAT_00766210->FUN_0055B040(pfnPlayer);
 }
 
 /* 0x0055A220 */
-int __stdcall FUN_0055A220(tdfnPlayerId pfnPlayer)
+int FUN_0055A220(tdfnPlayerId pfnPlayer)
 {
     return DAT_00766210->FUN_0055B060(pfnPlayer);
 }
 
 /* 0x0055A230 */
-int __stdcall FUN_0055A230(tdfnVoid pfnDisconnected)
+int FUN_0055A230(tdfnVoid pfnDisconnected)
 {
     return DAT_00766210->FUN_0055B0C0(pfnDisconnected);
 }
 
 /* 0x0055A240 */
-int __stdcall FUN_0055A240(tdfnData pfnData, unsigned char ucType)
+int FUN_0055A240(tdfnData pfnData, unsigned char ucType)
 {
     return DAT_00766210->FUN_0055B080(pfnData, ucType);
 }
 
 /* 0x0055A260 */
-int __stdcall FUN_0055A260(unsigned char ucType)
+int FUN_0055A260(unsigned char ucType)
 {
     return DAT_00766210->FUN_0055B0E0(ucType);
 }
 
 /* 0x0055A280 */
-int __stdcall FUN_0055A280(void)
+int FUN_0055A280(void)
 {
     return DAT_00766210->FUN_0055AFC0();
 }

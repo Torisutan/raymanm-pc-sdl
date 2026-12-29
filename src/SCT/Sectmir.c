@@ -41,7 +41,7 @@
 #include "IPO/IPO.h"
 
 /* 0x0053CB90 */
-void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_stSourceMatrix,
+void SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_stSourceMatrix,
                                             POS_tdstCompletePosition *_p_stMirrorMatrix,
                                             MTH3D_tdstVector         *_p_stReflectedPoint,
                                             MTH3D_tdstVector         *_p_stPlaneNormal,
@@ -308,7 +308,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                             if (idxPt[k])
                                 GEO_vGetPointOfObject(p_hHandleOfGeometricMirror[i], &stPoint[kk++], k);
                         }
-                        qsort(stPoint, kk, sizeof(MTH3D_tdstVector), (int (__cdecl *)(const void*, const void*))fn_iZCompare);
+                        qsort(stPoint, kk, sizeof(MTH3D_tdstVector), (int (*)(const void*, const void*))fn_iZCompare);
                         MTH3D_M_vSubVector(&stVect1, &stPoint[1], &stPoint[0]);
                         fDot = MTH3D_M_xDotProductVector(&stVect1, &stPreviousICam);
                         if (fDot < 0.0f)

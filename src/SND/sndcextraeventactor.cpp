@@ -226,7 +226,7 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
 }
 
 /* 0x00467A00 */
-unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (__stdcall *pfn_Proc)(int))
+unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (*pfn_Proc)(int))
 {
     unsigned char b_Answer = 0;
     CResData *po_ResData;

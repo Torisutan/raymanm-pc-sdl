@@ -3,33 +3,23 @@
 
 #include "AI/Specif/AIOption.h"
 #include "AI/TypePtr.h"
-#include "cpa_expt.h"
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 #undef extern
 #define EXTERN_AI_DLL extern
 
 enum tdeMetaActionId_;
 
-EXTERN_AI_DLL CPA_EXPORT char *szGetMetaActionTypeInParamFromId(enum tdeMetaActionId_ eMetaActionId);
+EXTERN_AI_DLL char *szGetMetaActionTypeInParamFromId(enum tdeMetaActionId_ eMetaActionId);
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL CPA_EXPORT char *szGetMetaActionTypeOutParamFromId(enum tdeMetaActionId_ eMetaActionId);
-	EXTERN_AI_DLL CPA_EXPORT enum tdeMetaActionId_ fn_eFindMetaActionIdFromEditorName(char *szMetaAction);
-	EXTERN_AI_DLL CPA_EXPORT char *szFindMetaActionEditorNameFromId(enum tdeMetaActionId_ eMetaActionId);
+	EXTERN_AI_DLL char *szGetMetaActionTypeOutParamFromId(enum tdeMetaActionId_ eMetaActionId);
+	EXTERN_AI_DLL enum tdeMetaActionId_ fn_eFindMetaActionIdFromEditorName(char *szMetaAction);
+	EXTERN_AI_DLL char *szFindMetaActionEditorNameFromId(enum tdeMetaActionId_ eMetaActionId);
 #endif
 
-EXTERN_AI_DLL CPA_EXPORT char *szFindMetaActionScriptNameFromId(enum tdeMetaActionId_ eMetaActionId);
-EXTERN_AI_DLL CPA_EXPORT enum tdeMetaActionId_ fn_eFindMetaActionIdFromScriptName(char *szMetaAction);
-EXTERN_AI_DLL CPA_EXPORT enum tdeMetaActionId_ fn_eGetNbMetaAction(void);
+EXTERN_AI_DLL char *szFindMetaActionScriptNameFromId(enum tdeMetaActionId_ eMetaActionId);
+EXTERN_AI_DLL enum tdeMetaActionId_ fn_eFindMetaActionIdFromScriptName(char *szMetaAction);
+EXTERN_AI_DLL enum tdeMetaActionId_ fn_eGetNbMetaAction(void);
 #define M_IsMetaActionIdValid(eMetaActionId) ((eMetaActionId)<fn_eGetNbMetaAction())
 
 tdp_fn_p_stMetaActionInitFunctionPtr fn_p_fn_pGetMetaActionInitFunctionPtr(enum tdeMetaActionId_ eMetaActionId);

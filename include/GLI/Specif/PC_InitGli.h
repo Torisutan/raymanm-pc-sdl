@@ -3,6 +3,6 @@
 
 extern long g_lGliInit;
 
-extern long (__cdecl *GLI_g_pfn_SetCommonData)(char const *, void *);
+extern long (*GLI_g_pfn_SetCommonData)(char const *, void *);
 
 #endif

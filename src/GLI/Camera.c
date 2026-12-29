@@ -16,7 +16,7 @@
 #include "GLI/Specif/PC_Quads.h"
 
 /* 0x0040FB50 */
-void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode)
+void GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode)
 {
 	*h_stCam = (GLI_tdstCamera *)HMU_fn_p_vMalloc(sizeof(GLI_tdstCamera), 0);
 
@@ -265,7 +265,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
 }
 
 /* 0x00410510 */
-void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
+void GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
 {
     memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
 }
@@ -281,13 +281,13 @@ void GLI_xSetCameraNearFar(GLI_tdstCamera* p_stCam, float xNear, float xFar)
 }
 
 /* 0x00410560 */
-void __cdecl GLI_xGetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
+void GLI_xGetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
 {
     *p_stMatrix = p_stCam -> stMatrix ;
 }
 
 /* 0x00410580 */
-void __cdecl GLI_xSetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
+void GLI_xSetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
 {
     p_stCam -> stMatrix = *p_stMatrix ;
 }
@@ -308,14 +308,14 @@ void GLI_xGetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float* p_xAlphaX, flo
 }
 
 /* 0x004105F0 */
-void __cdecl GLI_xSetCameraRatio(GLI_tdstCamera *p_stCam, float xRatio)
+void GLI_xSetCameraRatio(GLI_tdstCamera *p_stCam, float xRatio)
 {
     p_stCam->xRatio  = xRatio ;
     p_stCam->xAlphaY = MTH_M_xMul ( p_stCam->xAlphaX , xRatio ) ;
 }
 
 /* 0x00410610 */
-void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, GLI_tdstCamera *p_stCam )
+void GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, GLI_tdstCamera *p_stCam )
 {
     GLD_tdstViewportAttributes      stViewAttrib;
     GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
@@ -332,7 +332,7 @@ void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hVi
 }
 
 /* 0x00410660 */
-void __cdecl GLI_xGetViewportCamera(short hDevice, short hViewport, struct GLI_tdstCamera_ **p_stCam)
+void GLI_xGetViewportCamera(short hDevice, short hViewport, struct GLI_tdstCamera_ **p_stCam)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
     GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;

@@ -2,16 +2,16 @@
 #include "NET/netgamesocket.hpp"
 #include "TMR/Specif/SDL_Timer.h"
 
-static __int64 DAT_00766250;
+static long long DAT_00766250;
 static bool DAT_005BEC54 = true;
 int DAT_005BEC58 = 1;
 
-static __int64 fn_llGetCounter(void)
+static long long fn_llGetCounter(void)
 {
     stTimerCount stCounter;
 
     fn_vTimerGetCounter(C_wTimerFrequencyMedium, &stCounter);
-    return (__int64)stCounter.m_ulHighPart << 32 | stCounter.m_ulLowPart;
+    return (long long)stCounter.m_ulHighPart << 32 | stCounter.m_ulLowPart;
 }
 
 /* 0x0056C820 */

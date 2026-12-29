@@ -4,8 +4,6 @@
 using namespace usnd;
 
 /* 0x00485800 */
-SND_M_SingleInst(CWavResType)
-
 CWavResType &DAT_006272F8 = SND_M_LookupSingleInst(CWavResType);
 
 /* 0x00485870 */

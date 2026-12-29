@@ -803,140 +803,140 @@ bool CUnknown005958F0::FUN_004A8FC0(int *p_iUnknown0, char *szUnknown1)
 }
 
 /* 0x004A9020 */
-bool CUnknown005958F0::FUN_004A9020(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+bool CUnknown005958F0::FUN_004A9020(void (*pf_vUnknown)(unsigned char, int, int))
 {
     m_poCallbacks->FUN_004A6360(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9040 */
-bool CUnknown005958F0::FUN_004A9040(void (__stdcall *pf_vUnknown)(unsigned char, int, char *, int))
+bool CUnknown005958F0::FUN_004A9040(void (*pf_vUnknown)(unsigned char, int, char *, int))
 {
     m_poCallbacks->FUN_004A6380(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9060 */
-bool CUnknown005958F0::FUN_004A9060(void (__stdcall *pf_vUnknown)(int))
+bool CUnknown005958F0::FUN_004A9060(void (*pf_vUnknown)(int))
 {
     m_poCallbacks->FUN_004A6390(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9080 */
-bool CUnknown005958F0::FUN_004A9080(void (__stdcall *pf_vUnknown)(unsigned char, int))
+bool CUnknown005958F0::FUN_004A9080(void (*pf_vUnknown)(unsigned char, int))
 {
     m_poCallbacks->FUN_004A5EA0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A90A0 */
-bool CUnknown005958F0::FUN_004A90A0(void (__stdcall *pf_vUnknown)(int, char *))
+bool CUnknown005958F0::FUN_004A90A0(void (*pf_vUnknown)(int, char *))
 {
     m_poCallbacks->FUN_004A5EB0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A90C0 */
-bool CUnknown005958F0::FUN_004A90C0(void (__stdcall *pf_vUnknown)(int, char *, char *))
+bool CUnknown005958F0::FUN_004A90C0(void (*pf_vUnknown)(int, char *, char *))
 {
     m_poCallbacks->FUN_004A5EC0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A90E0 */
-bool CUnknown005958F0::FUN_004A90E0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
+bool CUnknown005958F0::FUN_004A90E0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
 {
     m_poCallbacks->FUN_004A5ED0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9100 */
-bool CUnknown005958F0::FUN_004A9100(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown005958F0::FUN_004A9100(void (*pf_vUnknown)(int, int))
 {
     m_poCallbacks->FUN_004A5EE0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9120 */
-bool CUnknown005958F0::FUN_004A9120(void (__stdcall *pf_vUnknown)(char *, int, unsigned char))
+bool CUnknown005958F0::FUN_004A9120(void (*pf_vUnknown)(char *, int, unsigned char))
 {
     m_poCallbacks->FUN_004A5EF0(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9140 */
-bool CUnknown005958F0::FUN_004A9140(void (__stdcall *pf_vUnknown)(char *, int))
+bool CUnknown005958F0::FUN_004A9140(void (*pf_vUnknown)(char *, int))
 {
     m_poCallbacks->FUN_004A5F00(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9160 */
-bool CUnknown005958F0::FUN_004A9160(void (__stdcall *pf_vUnknown)(int, char *))
+bool CUnknown005958F0::FUN_004A9160(void (*pf_vUnknown)(int, char *))
 {
     m_poCallbacks->FUN_004A5F10(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9180 */
-bool CUnknown005958F0::FUN_004A9180(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
+bool CUnknown005958F0::FUN_004A9180(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
 {
     m_poCallbacks->FUN_004A5F20(pf_vUnknown);
     return true;
 }
 
 /* 0x004A91A0 */
-bool CUnknown005958F0::FUN_004A91A0(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown005958F0::FUN_004A91A0(void (*pf_vUnknown)(int, int))
 {
     m_poCallbacks->FUN_004A5F30(pf_vUnknown);
     return true;
 }
 
 /* 0x004A91C0 */
-bool CUnknown005958F0::FUN_004A91C0(void (__stdcall *pf_vUnknown)(int))
+bool CUnknown005958F0::FUN_004A91C0(void (*pf_vUnknown)(int))
 {
     m_poCallbacks->FUN_004A5F40(pf_vUnknown);
     return true;
 }
 
 /* 0x004A91E0 */
-bool CUnknown005958F0::FUN_004A91E0(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+bool CUnknown005958F0::FUN_004A91E0(void (*pf_vUnknown)(unsigned char, int, int))
 {
     m_poCallbacks->FUN_004A5F50(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9200 */
-bool CUnknown005958F0::FUN_004A9200(void (__stdcall *pf_vUnknown)(int, char *, int, char *))
+bool CUnknown005958F0::FUN_004A9200(void (*pf_vUnknown)(int, char *, int, char *))
 {
     m_poCallbacks->FUN_004A5F60(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9220 */
-bool CUnknown005958F0::FUN_004A9220(void (__stdcall *pf_vUnknown)(char *, int, unsigned char))
+bool CUnknown005958F0::FUN_004A9220(void (*pf_vUnknown)(char *, int, unsigned char))
 {
     m_poCallbacks->FUN_004A5F70(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9240 */
-bool CUnknown005958F0::FUN_004A9240(void (__stdcall *pf_vUnknown)(int, unsigned char))
+bool CUnknown005958F0::FUN_004A9240(void (*pf_vUnknown)(int, unsigned char))
 {
     m_poCallbacks->FUN_004A5F80(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9260 */
-bool CUnknown005958F0::FUN_004A9260(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown005958F0::FUN_004A9260(void (*pf_vUnknown)(int, int))
 {
     m_poCallbacks->FUN_004A5F90(pf_vUnknown);
     return true;
 }
 
 /* 0x004A9280 */
-bool CUnknown005958F0::FUN_004A9280(void (__stdcall *pf_vUnknown)(void))
+bool CUnknown005958F0::FUN_004A9280(void (*pf_vUnknown)(void))
 {
     m_poCallbacks->FUN_004A5FA0(pf_vUnknown);
     return true;
@@ -1367,25 +1367,25 @@ void CUnknown005958F0::FUN_004A9EF0(char *szDest, const char *szSource)
     strcpy(szDest, szSource);
 }
 
-bool CUnknown005958F0::FUN_004AA470(void (__stdcall *pf_vUnknown)(int, int))
+bool CUnknown005958F0::FUN_004AA470(void (*pf_vUnknown)(int, int))
 {
     m_poCallbacks->FUN_004A63C0(pf_vUnknown);
     return true;
 }
 
-bool CUnknown005958F0::FUN_004AA490(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+bool CUnknown005958F0::FUN_004AA490(void (*pf_vUnknown)(unsigned char, int, int))
 {
     m_poCallbacks->FUN_004A63D0(pf_vUnknown);
     return true;
 }
 
-bool CUnknown005958F0::FUN_004AA4B0(void (__stdcall *pf_vUnknown)(int, char *, int))
+bool CUnknown005958F0::FUN_004AA4B0(void (*pf_vUnknown)(int, char *, int))
 {
     m_poCallbacks->FUN_004A63A0(pf_vUnknown);
     return true;
 }
 
-bool CUnknown005958F0::FUN_004AA4D0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+bool CUnknown005958F0::FUN_004AA4D0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
 {
     m_poCallbacks->FUN_004A63B0(pf_vUnknown);
     return true;

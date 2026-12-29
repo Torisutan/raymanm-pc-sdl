@@ -4,35 +4,35 @@
 CUnknown0055BC50 *g_poUnknown00766214;
 
 /* 0x0055B960 */
-void __stdcall FUN_0055B960(unsigned char ucReason, const char *szReason)
+void FUN_0055B960(unsigned char ucReason, const char *szReason)
 {
     if (g_poUnknown00766214)
         g_poUnknown00766214->FUN_0055D030(ucReason, szReason);
 }
 
 /* 0x0055B980 */
-void __stdcall FUN_0055B980(void)
+void FUN_0055B980(void)
 {
     if (g_poUnknown00766214)
         g_poUnknown00766214->FUN_0055D0A0();
 }
 
 /* 0x0055B990 */
-void __stdcall FUN_0055B990(const char *szName)
+void FUN_0055B990(const char *szName)
 {
     if (g_poUnknown00766214)
         g_poUnknown00766214->FUN_0055D110(szName);
 }
 
 /* 0x0055B9B0 */
-void __stdcall FUN_0055B9B0(const char *szMaster)
+void FUN_0055B9B0(const char *szMaster)
 {
     if (g_poUnknown00766214)
         g_poUnknown00766214->FUN_0055D0C0(szMaster);
 }
 
 /* 0x0055B9D0 */
-bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, bool bMessages, const char *szUnknown6, int iUnknown7)
+bool FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, bool bMessages, const char *szUnknown6, int iUnknown7)
 {
     CUnknown0055BC50 *po_New = new CUnknown0055BC50(szUnknown0, szUnknown1, iUnknown2, szUnknown3, iUnknown4, bMessages, szUnknown6, iUnknown7);
 
@@ -41,14 +41,14 @@ bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int 
 }
 
 /* 0x0055BA30 */
-unsigned short __stdcall FUN_0055BA30(const char *szUnknown0, const char *szUnknown1, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8)
+unsigned short FUN_0055BA30(const char *szUnknown0, const char *szUnknown1, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8)
 {
     g_poUnknown00766214 = new CUnknown0055BC50(szUnknown0, szUnknown1, szUnknown2, iPort, iTimeout, szLog, iLevel, bMessages, iUnknown8);
     return g_poUnknown00766214->m_uwPort;
 }
 
 /* 0x0055BAA0 */
-bool __stdcall FUN_0055BAA0(void)
+bool FUN_0055BAA0(void)
 {
     if (g_poUnknown00766214 == NULL)
         return false;
@@ -56,7 +56,7 @@ bool __stdcall FUN_0055BAA0(void)
 }
 
 /* 0x0055BAC0 */
-bool __stdcall FUN_0055BAC0(void)
+bool FUN_0055BAC0(void)
 {
     if (g_poUnknown00766214 == NULL)
         return false;
@@ -66,7 +66,7 @@ bool __stdcall FUN_0055BAC0(void)
 }
 
 /* 0x0055BAF0 */
-bool __stdcall FUN_0055BAF0(int iPlayer, char *szName, unsigned short *p_uwId)
+bool FUN_0055BAF0(int iPlayer, char *szName, unsigned short *p_uwId)
 {
     if (g_poUnknown00766214 == NULL)
         return false;
@@ -74,7 +74,7 @@ bool __stdcall FUN_0055BAF0(int iPlayer, char *szName, unsigned short *p_uwId)
 }
 
 /* 0x0055BB10 */
-bool __stdcall FUN_0055BB10(unsigned long ulPlayer)
+bool FUN_0055BB10(unsigned long ulPlayer)
 {
     if (g_poUnknown00766214 == NULL)
         return false;
@@ -82,7 +82,7 @@ bool __stdcall FUN_0055BB10(unsigned long ulPlayer)
 }
 
 /* 0x0055BB40 */
-bool __stdcall FUN_0055BB40(int iChannel, unsigned long ulPlayer, unsigned char ucMode, const unsigned char *p_ucData, unsigned long ulNbBytes)
+bool FUN_0055BB40(int iChannel, unsigned long ulPlayer, unsigned char ucMode, const unsigned char *p_ucData, unsigned long ulNbBytes)
 {
     if (g_poUnknown00766214 == NULL)
         return false;
@@ -92,7 +92,7 @@ bool __stdcall FUN_0055BB40(int iChannel, unsigned long ulPlayer, unsigned char 
 }
 
 /* 0x0055BBA0 */
-unsigned char *__stdcall FUN_0055BBA0(unsigned short *p_uwPlayer, unsigned char *p_ucType, unsigned long *p_ulNbBytes)
+unsigned char *FUN_0055BBA0(unsigned short *p_uwPlayer, unsigned char *p_ucType, unsigned long *p_ulNbBytes)
 {
     if (g_poUnknown00766214 == NULL)
         return NULL;
@@ -100,7 +100,7 @@ unsigned char *__stdcall FUN_0055BBA0(unsigned short *p_uwPlayer, unsigned char 
 }
 
 /* 0x0055BBC0 */
-void __stdcall FUN_0055BBC0(unsigned char *p_ucData)
+void FUN_0055BBC0(unsigned char *p_ucData)
 {
     if (g_poUnknown00766214)
         g_poUnknown00766214->FUN_0055EA60((char *)p_ucData);

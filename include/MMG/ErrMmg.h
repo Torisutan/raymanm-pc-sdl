@@ -1,17 +1,8 @@
 #ifndef __MMG_ERRMMG_H__
 #define __MMG_ERRMMG_H__
 
-#undef CPA_EXPORT
-#if defined(CPA_WANTS_IMPORT)
- #define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
- #define CPA_EXPORT __declspec(dllexport)
-#else
- #define CPA_EXPORT
-#endif
 
 #include "ERM/CpaError.h"
-#include "cpa_expt.h"
 
 #define D_CheckSystemForBlockWithoutFree
 
@@ -91,22 +82,22 @@ typedef enum e_uwMmgErrNumber_{
 #define __ERRMMG_EXTERN
 #endif
 
-__ERRMMG_EXTERN CPA_EXPORT  unsigned char g_ucMmgModuleId
-#if defined(__DeclareGlobalVariableErrMmg_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRMMG_EXTERN unsigned char g_ucMmgModuleId
+#if defined(__DeclareGlobalVariableErrMmg_h__)
 = C_ucModuleNotInitialized
 #endif
 ;
 
 #ifdef __ERROR_STRINGS__
 
-__ERRMMG_EXTERN CPA_EXPORT  char * g_a_szMmgInformationModule []
-#if defined(__DeclareGlobalVariableErrMmg_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRMMG_EXTERN char * g_a_szMmgInformationModule []
+#if defined(__DeclareGlobalVariableErrMmg_h__)
 = {C_szMmgVersion, C_szMmgFullName, C_szMmgDate}
 #endif
 ;
 
-__ERRMMG_EXTERN CPA_EXPORT  struct tdstErrorMsg_ g_a_stMmgTabErr []
-#if defined(__DeclareGlobalVariableErrMmg_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRMMG_EXTERN struct tdstErrorMsg_ g_a_stMmgTabErr []
+#if defined(__DeclareGlobalVariableErrMmg_h__)
 ={
 #ifdef __FATAL_ERR_MMG__
 	E_uwMmgPbInvalidMallocInfo, "The block tested by testMalloc is not valid, it's should be not initialize !",

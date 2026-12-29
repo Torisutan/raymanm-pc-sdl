@@ -9,17 +9,17 @@
 extern "C" {
 #endif
 
-long __stdcall SND_fn_hGetCurrentSoundHandle(void);
-long __stdcall SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_SemaphoreSize);
-long __stdcall SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId);
-long __stdcall SND_fn_s32SendRequestSemaphoreSound(long s32_SemaphoreId, long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
-long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
-long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
-long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt);
+long SND_fn_hGetCurrentSoundHandle(void);
+long SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_SemaphoreSize);
+long SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId);
+long SND_fn_s32SendRequestSemaphoreSound(long s32_SemaphoreId, long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
+long SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
+long SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
+long SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt);
 void SND_fn_vSynchroSound(void);
 SndReal SND_fn_rGetPosSound(long handle);
-void __stdcall SND_fn_vSetNearestMicro(long lValue);
-void __stdcall SND_fn_vDisplayError(unsigned short uwErrNum, char *message);
+void SND_fn_vSetNearestMicro(long lValue);
+void SND_fn_vDisplayError(unsigned short uwErrNum, char *message);
 void SND_fn_vSetDopplerFactorSound(SndReal factor);
 void SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume);
 void SND_fn_vSetStereoSound(SndBool active);

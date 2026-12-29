@@ -3,7 +3,7 @@
 #include "HDL/GmtHandl.h"
 #include "acp_base.h"
 
-tdstNodeInterpret *__cdecl fn_p_stComputeNot(
+tdstNodeInterpret *fn_p_stComputeNot(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
 struct HIE_tdstSuperObject_;

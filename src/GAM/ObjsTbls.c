@@ -5,7 +5,7 @@
 
 
 /* 0x00445600 */
-void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdxHandleToSuperObject p_stSuperObject,
+void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdxHandleToSuperObject p_stSuperObject,
                                                          unsigned short w_ObjectA, unsigned short w_ObjectB)
 {
     struct tdstObjectsTableElement_ stObjectsTableElement;
@@ -28,7 +28,7 @@ void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdxHandleToSuperObj
 
 
 /* 0x00445680 */
-void __cdecl fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList _hTargetTable,
+void fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList _hTargetTable,
                                                     tdxHandleToObjectsTablesList _hSourceTable,
                                                     unsigned short _uwTargetObject,
                                                     unsigned short _uwSourceObject)
@@ -40,7 +40,7 @@ void __cdecl fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList
 
 
 /* 0x004456C0 */
-unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTablesList _hTargetTable)
+unsigned short fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTablesList _hTargetTable)
 {
     if (_hTargetTable)
         return _hTargetTable->wNumberOfElement;
@@ -51,7 +51,7 @@ unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTab
 
 
 /* 0x004456E0 */
-void __cdecl fn_vReInitObjectTable(tdstObjectsTablesList *p_stList)
+void fn_vReInitObjectTable(tdstObjectsTablesList *p_stList)
 {
     memcpy(p_stList->d_stObjectsTable, p_stList->d_stInitObjectsTable,
            (unsigned int)p_stList->wNumberOfElement * 20);
@@ -59,7 +59,7 @@ void __cdecl fn_vReInitObjectTable(tdstObjectsTablesList *p_stList)
 
 
 /* 0x00445710 */
-ACP_tdxBool __cdecl fn_bObjectTableHasZde(tdxHandleToObjectsTablesList _hObjectTableList)
+ACP_tdxBool fn_bObjectTableHasZde(tdxHandleToObjectsTablesList _hObjectTableList)
 {
     return (ACP_tdxBool) ((_hObjectTableList -> wZDxUsed & C_wObjectTableHasZde) != 0);
 }

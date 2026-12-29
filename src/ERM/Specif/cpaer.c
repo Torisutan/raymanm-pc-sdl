@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,7 +13,7 @@ int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
         fprintf(stderr, "message box: %s: %s\n", _szTitle, _szText);
         exit(3);
     }
-    return SDL_ShowSimpleMessageBox((_uiStyle & MB_ICONEXCLAMATION) ? SDL_MESSAGEBOX_WARNING : SDL_MESSAGEBOX_INFORMATION, _szTitle, _szText, NULL);
+    return SDL_ShowSimpleMessageBox((_uiStyle & ERM_C_uiWarning) ? SDL_MESSAGEBOX_WARNING : SDL_MESSAGEBOX_INFORMATION, _szTitle, _szText, NULL);
 }
 
 /* 0x00402EA0 */

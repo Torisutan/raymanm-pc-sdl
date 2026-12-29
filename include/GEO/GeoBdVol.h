@@ -6,14 +6,6 @@ extern "C" {
 #endif
 
 
-#undef CPA_EXPORT
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
 
 
 #ifdef GEO_GLOBALS
@@ -24,65 +16,65 @@ extern "C" {
 
 #include "GEO/GeoObj.h"
 #include "MTH/MTH3D.h"
-extern CPA_EXPORT ACP_tdxHandleOfObject GEO_fn_hCreateGeometricSphere
+extern ACP_tdxHandleOfObject GEO_fn_hCreateGeometricSphere
 			(
 				void
 			);
-extern CPA_EXPORT void GEO_fn_vGetInfoFromGeometricSphere
+extern void GEO_fn_vGetInfoFromGeometricSphere
 							(
 								MTH3D_tdstVector		*_p_stSphereCenter,
 								MTH_tdxReal				*_p_xSphereRadius,
 								ACP_tdxHandleOfObject	_hBoundingVolume
 							);
-extern CPA_EXPORT void GEO_fn_vSetGeometricSphere
+extern void GEO_fn_vSetGeometricSphere
 							(
 								MTH3D_tdstVector		*_p_stSphereCenter,
 								MTH_tdxReal				_xSphereRadius,
 								ACP_tdxHandleOfObject	_hBoundingSphere
 							);
-extern CPA_EXPORT void GEO_fn_vUpdateBoundingSphere
+extern void GEO_fn_vUpdateBoundingSphere
 							(
 								ACP_tdxHandleOfObject			_hGeometricSphere,
 								GEO_tdxHandleToBoundingSphere	_hBoundingSphere
 							);
-extern CPA_EXPORT void GEO_fn_vUpdateGeometricSphere
+extern void GEO_fn_vUpdateGeometricSphere
 							(
 								ACP_tdxHandleOfObject			_hGeometricSphere,
 								GEO_tdxHandleToBoundingSphere	_hBoundingSphere
 							);
-extern CPA_EXPORT ACP_tdxHandleOfObject GEO_fn_hCreateSphereGeometricObject
+extern ACP_tdxHandleOfObject GEO_fn_hCreateSphereGeometricObject
 							(
 									void
 							);
-extern CPA_EXPORT void GEO_fn_vCreateParallelBox
+extern void GEO_fn_vCreateParallelBox
 							(
 								GEO_tdxHandleToParallelBox * _p_hNewBox
 							);
-extern CPA_EXPORT void GEO_vDeleteParallelBox
+extern void GEO_vDeleteParallelBox
 							(
 								GEO_tdxHandleToParallelBox _hParallelBox
 							);
-extern CPA_EXPORT void GEO_fn_vCreateAndInitBoxBoundingVolume
+extern void GEO_fn_vCreateAndInitBoxBoundingVolume
 							(
 								GEO_tdxHandleToParallelBox *	_p_hNewBox,
 								MTH3D_tdstVector*				_p_stMaxBoxPoint,
 								MTH3D_tdstVector*				_p_stMinBoxPoint
 							);
-extern CPA_EXPORT void GEO_fn_vGetSphereFromParallelBox
+extern void GEO_fn_vGetSphereFromParallelBox
 							(
 								MTH3D_tdstVector *	_p_stCenter,
 								MTH_tdxReal *		_p_xRadius,
 								MTH3D_tdstVector *	_p_stMaxBoxPoint,
 								MTH3D_tdstVector *	_p_stMinBoxPoint
 							);
-extern CPA_EXPORT void GEO_fn_vComputeParallelBoxOfSphere
+extern void GEO_fn_vComputeParallelBoxOfSphere
 							(
 								MTH3D_tdstVector *	_p_stMaxBoxPoint,
 								MTH3D_tdstVector *	_p_stMinBoxPoint,
 								MTH3D_tdstVector *	_p_stCenter,
 								MTH_tdxReal			_p_xSphereRadius
 							);
-extern CPA_EXPORT void GEO_fn_vComputeParallelBoxOfTwoBoxes
+extern void GEO_fn_vComputeParallelBoxOfTwoBoxes
 							(
 								MTH3D_tdstVector * _p_stMaxReturnedBoxPoint,
 								MTH3D_tdstVector * _p_stMinReturnedBoxPoint,
@@ -91,7 +83,7 @@ extern CPA_EXPORT void GEO_fn_vComputeParallelBoxOfTwoBoxes
 								MTH3D_tdstVector * _p_stMaxSecondBoxPoint,
 								MTH3D_tdstVector * _p_stMinSecondBoxPoint
 							);
-extern CPA_EXPORT void GEO_fn_vAddObjectToBox
+extern void GEO_fn_vAddObjectToBox
 							(
 								ACP_tdxHandleOfObject			_hGeometricObject,
 								POS_tdstCompletePosition*		_p_stGlobalMatrix,
@@ -99,20 +91,20 @@ extern CPA_EXPORT void GEO_fn_vAddObjectToBox
 								MTH3D_tdstVector*				_p_stMin
 							);
 #ifdef USE_ALTIMAPS
-extern CPA_EXPORT void GEO_fn_vAddAltimapToSphere
+extern void GEO_fn_vAddAltimapToSphere
 							(
 								ACP_tdxHandleOfObject	 _hGeometricObject,
 								MTH3D_tdstVector		*_p_stSphereCenter,
 								MTH_tdxReal				*_p_xSphereRadius
 							);
 #endif
-extern CPA_EXPORT void GEO_fn_vAddObjectToSphere
+extern void GEO_fn_vAddObjectToSphere
 							(
 								ACP_tdxHandleOfObject	_hGeometricObject,
 								MTH3D_tdstVector		*_p_stSphereCenter,
 								MTH_tdxReal				*_p_xSphereRadius
 							);
-extern CPA_EXPORT void GEO_fn_vComputeBoundingSphereOfTwoSpheres
+extern void GEO_fn_vComputeBoundingSphereOfTwoSpheres
 							(
 								MTH3D_tdstVector	*_p_stReturnedSphereCenter,
 								MTH_tdxReal			*_p_xReturnedSphereRadius,
@@ -121,27 +113,27 @@ extern CPA_EXPORT void GEO_fn_vComputeBoundingSphereOfTwoSpheres
 								MTH3D_tdstVector	*_p_stSecondSphereCenter,
 								MTH_tdxReal			_xSecondSphereRadius
 							);
-extern CPA_EXPORT void GEO_fn_vCreateBoundingSphere
+extern void GEO_fn_vCreateBoundingSphere
 							(
 								GEO_tdxHandleToBoundingSphere *_p_hNewSphere
 							);
-extern CPA_EXPORT void GEO_fn_vSetBoundingSphere
+extern void GEO_fn_vSetBoundingSphere
 							(
 								GEO_tdxHandleToBoundingSphere	_hBoundingSphere,
 								MTH3D_tdstVector*				_p_stCenterPoint,
 								MTH_tdxReal						_xRadius
 							);
-extern CPA_EXPORT void GEO_fn_vCreateAndInitBoundingSphere
+extern void GEO_fn_vCreateAndInitBoundingSphere
 							(
 								GEO_tdxHandleToBoundingSphere	*_p_hNewSphere,
 								MTH3D_tdstVector				*_p_stCenter,
 								MTH_tdxReal						_xRadius
 							);
-extern CPA_EXPORT void GEO_fn_vInitBoundingVolumeMaterial
+extern void GEO_fn_vInitBoundingVolumeMaterial
 							(
 								void
 							);
-extern CPA_EXPORT void GEO_fn_vAddObjectToBox2
+extern void GEO_fn_vAddObjectToBox2
 			(
 				ACP_tdxHandleOfObject			_hGeometricObject,
 				POS_tdstCompletePosition	*_p_stGlobalMatrix,

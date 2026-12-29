@@ -38,7 +38,7 @@ GEO_tdstDoubledIndex COL_g_a12_stBoxEdges[COL_C_xNbEdgesPerBox] =
 #include "COL/CollGOCo.h"
 
 /* 0x0050C7F0 */
-void __cdecl COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,
+void COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,
                                      MTH3D_tdstVector *p_stMinPoint,
                                      MTH3D_tdstVector *p_stMaxPoint )
 {
@@ -53,7 +53,7 @@ void __cdecl COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest
 }
 
 /* 0x0050C890 */
-void __cdecl COL_fn_vComputeBoundingBoxOfSphere(MTH3D_tdstVector *p_stMinBounding, MTH3D_tdstVector *p_stMaxBounding,
+void COL_fn_vComputeBoundingBoxOfSphere(MTH3D_tdstVector *p_stMinBounding, MTH3D_tdstVector *p_stMaxBounding,
                                                 MTH3D_tdstVector *p_stSphereCenter, MTH_tdxReal xSphereRadius)
 {
   MTH3D_M_vSubScalarVector ( p_stMinBounding, xSphereRadius, p_stSphereCenter );
@@ -61,7 +61,7 @@ void __cdecl COL_fn_vComputeBoundingBoxOfSphere(MTH3D_tdstVector *p_stMinBoundin
 }
 
 /* 0x0050C8E0 */
-void __cdecl COL_fn_vComputeBoundingBoxOfSphereAndBox ( MTH3D_tdstVector *p_stMinBounding,
+void COL_fn_vComputeBoundingBoxOfSphereAndBox ( MTH3D_tdstVector *p_stMinBounding,
                                                 MTH3D_tdstVector *p_stMaxBounding,
                                                 MTH3D_tdstVector *p_stSphereCenter,
                                                 MTH_tdxReal xSphereRadius,
@@ -78,7 +78,7 @@ void __cdecl COL_fn_vComputeBoundingBoxOfSphereAndBox ( MTH3D_tdstVector *p_stMi
 }
 
 /* 0x0050C9A0 */
-ACP_tdxBool __cdecl COL_fn_bDetectCollisionBetweenTwoParallelBoxes(MTH3D_tdstVector * _p_stFirstBoxMaxPoint,
+ACP_tdxBool COL_fn_bDetectCollisionBetweenTwoParallelBoxes(MTH3D_tdstVector * _p_stFirstBoxMaxPoint,
                                                                    MTH3D_tdstVector * _p_stFirstBoxMinPoint,
                                                                    MTH3D_tdstVector * _p_stSecondBoxMaxPoint,
                                                                    MTH3D_tdstVector * _p_stSecondBoxMinPoint)

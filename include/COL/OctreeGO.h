@@ -42,20 +42,20 @@ extern long COL_g_lFacesTagCounter;
 
 extern long *COL_g_d_lTaggedFacesTable;
 
-void __cdecl COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,
+void COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,
                                                    MTH3D_tdstVector    *p_stMinSituation,
                                                    MTH3D_tdstVector    *p_stMaxSituation,
                                                    COL_tdpstOctreeNode *d_pstSelectedNode,
                                                    ACP_tdxIndex        *p_xNumberOfSelectedNodes);
 
-void __cdecl COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdpstOctreeNode  p_stNodeToBeExplored,
+void COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdpstOctreeNode  p_stNodeToBeExplored,
                                                        MTH3D_tdstVector    *p_stVertexA,
                                                        MTH3D_tdstVector    *p_stVectAB,
                                                        COL_tdpstOctreeNode *d_pstSelectedNode,
                                                        MTH_tdxReal         *d_xSelectedT,
                                                        ACP_tdxIndex        *p_xNumberOfSelectedNodes);
 
-void __cdecl COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
+void COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
                                           MTH3D_tdstVector    *p_stMinPoint,
                                           MTH3D_tdstVector    *p_stMaxPoint,
                                           COL_tdpstOctreeNode *d_pstSelectedNode,

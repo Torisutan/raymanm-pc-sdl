@@ -1,7 +1,7 @@
 #ifndef GLI_SPECIF_PC_UDRAW_H
 #define GLI_SPECIF_PC_UDRAW_H
 
-unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt);
+unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt);
 
 extern MTH_tdxReal GLI_g_fZValueForSprite;
 

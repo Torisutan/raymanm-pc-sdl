@@ -4,8 +4,6 @@
 using namespace usnd;
 
 /* 0x0046AC80 */
-SND_M_SingleInst(CIdObjPtrMgr)
-
 CIdObjPtrMgr &DAT_00626B7C = SND_M_LookupSingleInst(CIdObjPtrMgr);
 
 /* 0x0046ACF0 */

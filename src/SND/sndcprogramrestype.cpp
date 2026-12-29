@@ -4,8 +4,6 @@
 using namespace usnd;
 
 /* 0x00480940 */
-SND_M_SingleInst(CProgramResType)
-
 CProgramResType &DAT_00627290 = SND_M_LookupSingleInst(CProgramResType);
 
 /* 0x004809B0 */

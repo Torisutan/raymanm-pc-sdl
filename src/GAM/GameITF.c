@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -101,7 +100,7 @@ void fn_vFileNotFound(char *_szFileName)
     char szText[512];
 
     sprintf(szText, "File not found: %s", _szFileName);
-    Erm_fn_iMessageBox(szText, GAM_C_szTitle, MB_ICONEXCLAMATION);
+    Erm_fn_iMessageBox(szText, GAM_C_szTitle, ERM_C_uiWarning);
     GLI_FatalExitOrSleep();
 }
 
@@ -272,7 +271,7 @@ void FUN_004014A0(void)
 }
 
 /* 0x00402570 */
-BOOL fn_bCreateMainDisplayScreen(void)
+int fn_bCreateMainDisplayScreen(void)
 {
     GLD_tdstDeviceAttributes stDevAttrib;
     GLD_tdstViewportAttributes stVpAttrib;   /* only the listed fields are set, as in retail */
@@ -280,8 +279,6 @@ BOOL fn_bCreateMainDisplayScreen(void)
     stDevAttrib.bFullScreen         = TRUE;
     stDevAttrib.dwFullScreenModeX   = GLI_fn_lDisplayModeWidth();
     stDevAttrib.dwFullScreenModeY   = GLI_fn_lDisplayModeHeight();
-    stDevAttrib.hFullScreenModeWnd  = FUN_004013E0();
-    stDevAttrib.hNormalModeWnd      = FUN_004013E0();
     stDevAttrib.dwFullScreenModeBpp = C_dwScreenDepth;
     stDevAttrib.uiTypeDriver        = 10;
     if (GLD_bCreateDevice(&stDevAttrib, &g_hDeviceHandle) == 0)
@@ -316,7 +313,7 @@ static int GAM_fn_bCreateMainWindow(void)
     gs_p_stWindow = SDL_CreateWindow(GAM_C_szTitle, GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), ulFlags);
     if (gs_p_stWindow == NULL)
     {
-        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, MB_ICONEXCLAMATION);
+        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, ERM_C_uiWarning);
         return 0;
     }
     return fn_bCreateMainDisplayScreen();
@@ -346,7 +343,7 @@ int GAM_fn_iMain(int argc, char **argv)
     FIL_fn_vInitUserFolder();
     if (!SDL_Init(SDL_INIT_VIDEO))
     {
-        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, MB_ICONEXCLAMATION);
+        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, ERM_C_uiWarning);
         return -1;
     }
     GAM_PC_fn_vInitModulesWhenInitApplication();

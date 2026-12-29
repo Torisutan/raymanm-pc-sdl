@@ -6,9 +6,6 @@
 #endif
 
 #include "GAM/Header.h"
-#ifdef WIN32
-#include <windows.h>
-#endif
 
 #if defined(__cplusplus)
 extern "C"
@@ -39,7 +36,7 @@ typedef struct stTfmtLineResults_
 
 typedef struct stInfoTextAffiche_
 {
-    BOOL            bFirstInit;
+    int            bFirstInit;
     unsigned long   ulCurrentDelay;
     unsigned long   ulTimer;
     unsigned long   ulEvent;
@@ -52,7 +49,7 @@ typedef struct stInfoTextAffiche_
 extern unsigned char g_ucTextAfficheId;
 extern HIE_tdxHandleToSuperObject   gp_SuperObjPersoGenerated[MAX_TEXTAFFICHE];
 extern tdstInfoTextAffiche g_stInfoTextAffiche[MAX_TEXTAFFICHE];
-extern BOOL g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
+extern int g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
 
 short TFMT_wPositionModulesAccordingToText(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char *_pszText, long _lStart, long _lEnd, MTH_tdxReal _xScreenWidth, tdstTfmtLineResults *_d_stLineResults, short _wNbLines);
 unsigned long TFMT_wPositionModulesAccordingToText2(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char *_pszText, long _lStart, long _lEnd, ACP_tdxBool *bFirstTime, short *pwCurrentChar, unsigned long *ulDelay);

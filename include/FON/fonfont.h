@@ -1,7 +1,6 @@
 #ifndef __FONFONT_H__
 #define __FONFONT_H__
 
-#include "cpa_expt.h"
 #include "RND/RND_Main.h"
 
 #undef EXTERN

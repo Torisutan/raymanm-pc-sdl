@@ -85,7 +85,7 @@ void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList)
 }
 
 /* 0x0044D290 */
-void __cdecl FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement)
+void FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement)
 {
     LST2_M_DynamicIsolate(hFileNameListElement);
 
@@ -94,7 +94,7 @@ void __cdecl FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListE
 }
 
 /* 0x0050CA20 */
-void __cdecl fn_vSetEngineDLLPath(char *szDirectory)
+void fn_vSetEngineDLLPath(char *szDirectory)
 {
     strcpy(FIL_PATH_BUFFER(1), szDirectory);
 }
@@ -189,14 +189,14 @@ void FIL_fn_vFirstInit(void)
 
 
 /* 0x0044D320 */
-unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
+unsigned char FIL_fn_bIsFileExist(char *_szFileName)
 {
     return FIL_fn_bIsPathExist(_szFileName);
 }
 
 
 /* 0x0044D350 */
-unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szFileName)
+unsigned char FIL_fn_bValidatePath(char *_p_szFileName)
 {
     char szFolder[260];
 
@@ -210,7 +210,7 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szFileName)
 
 
 /* 0x0044D530 */
-unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
+unsigned long FIL_fn_ulGetFileSize(char *szFileName)
 {
     FILE *p_stFile = FIL_fn_p_stOpenFile(szFileName, "rb");
     long lLength = 0;

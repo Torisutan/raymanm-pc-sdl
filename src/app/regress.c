@@ -23,6 +23,9 @@
  * Time is virtual (1/60 s per frame), rand() has a fixed seed and its state is part of the hash. No pointers, handles
  * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
  */
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include "acp_base.h"
 #include <stdio.h>
 #include <stdlib.h>

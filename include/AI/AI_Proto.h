@@ -75,38 +75,29 @@ void fn_vInitDesignerVariablesWithComputedDatas(AI_tdxHandleToMind p_stMind);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 #undef extern
 #define EXTERN_AI_DLL extern
-EXTERN_AI_DLL CPA_EXPORT void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
+EXTERN_AI_DLL void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
 
-EXTERN_AI_DLL CPA_EXPORT void fn_vSecondPassOfDsgMem(AI_tdxHandleToMind p_stMind,ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit);
+EXTERN_AI_DLL void fn_vSecondPassOfDsgMem(AI_tdxHandleToMind p_stMind,ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit);
 
-EXTERN_AI_DLL CPA_EXPORT void fn_vRESET_STOP_AI_ENGINE_FLAG();
+EXTERN_AI_DLL void fn_vRESET_STOP_AI_ENGINE_FLAG();
 
-EXTERN_AI_DLL CPA_EXPORT SCR_tdst_Link_Table *AI_fn_p_stGetDsgVarLinkTable(void);
+EXTERN_AI_DLL SCR_tdst_Link_Table *AI_fn_p_stGetDsgVarLinkTable(void);
 
 typedef struct tdstTreeInterpret_ tdstTreeInterpret ;
 typedef struct AI_tdstAIModel_  AI_tdstAIModel ;
 
-EXTERN_AI_DLL CPA_EXPORT void fn_vLoadCRR(AI_tdxHandleToMind, char *) ;
-EXTERN_AI_DLL CPA_EXPORT void fn_vSecondPassOfTree(AI_tdxHandleToMind p_stMind,tdstTreeInterpret *p_stTree) ;
-EXTERN_AI_DLL CPA_EXPORT SCR_tdst_Link_Value * fn_vGetLinkTableForCRR ( AI_tdstAIModel *p_stAIModel ) ;
-EXTERN_AI_DLL CPA_EXPORT void fn_vSetLinkTableForCRR ( SCR_tdst_Link_Value *p_stValue, unsigned long ulValue ) ;
+EXTERN_AI_DLL void fn_vLoadCRR(AI_tdxHandleToMind, char *) ;
+EXTERN_AI_DLL void fn_vSecondPassOfTree(AI_tdxHandleToMind p_stMind,tdstTreeInterpret *p_stTree) ;
+EXTERN_AI_DLL SCR_tdst_Link_Value * fn_vGetLinkTableForCRR ( AI_tdstAIModel *p_stAIModel ) ;
+EXTERN_AI_DLL void fn_vSetLinkTableForCRR ( SCR_tdst_Link_Value *p_stValue, unsigned long ulValue ) ;
 
 #undef EXTERN_AI_DLL
 #endif
 
 void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
-void __cdecl fn_vReInitAllDynamicActors(void);
+void fn_vReInitAllDynamicActors(void);
 
 #define AI_C_ActionMalloc  0
 #define AI_C_ActionRealloc 1

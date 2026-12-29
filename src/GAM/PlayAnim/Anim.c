@@ -18,7 +18,7 @@ char* FON_fn_szGetTextPointerForHandle(FON_tdxHandleOfText hString)
 }
 
 /* 0x005414E0 */
-void __cdecl ANI_fn_vFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
+void ANI_fn_vFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
     MS_tdxHandleTo3dData h_Current3dData = M_GetMSHandle(hSuperObjPerso, 3dData);
 
@@ -28,7 +28,7 @@ void __cdecl ANI_fn_vFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
 
 
 /* 0x00541500 */
-void __cdecl ANI_fn_vUnFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
+void ANI_fn_vUnFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
     MS_tdxHandleTo3dData h_Current3dData = M_GetMSHandle(hSuperObjPerso, 3dData);
 

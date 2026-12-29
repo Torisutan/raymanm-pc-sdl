@@ -142,10 +142,9 @@ GEO_xGetGeometricObjectNumberOfElementsMax
 void GEO_vCreateObjectListOfPointsMaterial(ACP_tdxHandleOfObject hObject);
 void GEO_vComputeObjectListOfPointsMaterial(ACP_tdxHandleOfObject hObject);
 
-#include "cpa_expt.h"
 #include "HDL/GmtHandl.h"
 #include "acp_base.h"
-extern CPA_EXPORT void
+extern void
 GEO_vGetNormalOfGeometricObjectElement
 (
         ACP_tdxHandleOfObject hObject,
@@ -168,27 +167,27 @@ void GEO_xComputeObjectSphereBox(
     MTH3D_tdstVector        *p_stCenter,
     MTH_tdxReal             *p_xRadius);
 
-extern CPA_EXPORT ACP_tdxBool GEO_vGetFaceSurfaceSpeed(
+extern ACP_tdxBool GEO_vGetFaceSurfaceSpeed(
 	ACP_tdxHandleOfObject hObject,
 	ACP_tdxIndex xElement,
 	ACP_tdxIndex xFace,
 	MTH3D_tdstVector * p_vSpeed,
 	long _lMultiTextureIndex);
 
-extern CPA_EXPORT void
+extern void
 GEO_vCreateObjectListOfParallelBox
 (
         ACP_tdxHandleOfObject hObject,
 		ACP_tdxIndex xNumberOfParallelBoxes
 );
 
-extern CPA_EXPORT void
+extern void
 GEO_vComputeObjectListOfParallelBox
 (
         ACP_tdxHandleOfObject hObject
 );
 
-extern CPA_EXPORT void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
+extern void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
                                          GLD_tdxHandleToViewportAttributes hVpt,
                                          struct GLI_tdstCamera_ *,
                                          struct MAT_tdstTransformation_ * p_stCurrentMatrix) ;

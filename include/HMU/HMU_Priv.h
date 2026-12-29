@@ -1,7 +1,6 @@
 #ifndef __HMU_PRIV_H__
 #define __HMU_PRIV_H__
 
-#include <windows.h>
 #include <string.h>
 #include "HMU.h"
 #include "ERM/CpaError.h"

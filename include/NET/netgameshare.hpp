@@ -1,7 +1,6 @@
 #ifndef NET_NETGAMESHARE_HPP
 #define NET_NETGAMESHARE_HPP
 
-#include <windows.h>
 #include <list>
 #include "NET/netsession.h"
 
@@ -68,7 +67,6 @@ public:
 
     int    m_bOpen;
     char   m_a128_cName[128];
-    HANDLE m_hMapping;
     int    m_iUnknown98;
 };
 

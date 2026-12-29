@@ -5,11 +5,11 @@
 #include "GAM/GamSave.h"
 #include "GAM/Specif/PC_GamSave.h"
 
-unsigned char __cdecl GAM_PC_fn_bBuildSaveSlotPath(char *pszOut, long lSlotId);
+unsigned char GAM_PC_fn_bBuildSaveSlotPath(char *pszOut, long lSlotId);
 
-long  __cdecl GAM_PC_fn_lCountSaveSlotDirs(char *pszPath);
+long  GAM_PC_fn_lCountSaveSlotDirs(char *pszPath);
 
-unsigned char __cdecl GAM_PC_fn_ucGrowSaveSlotList(long lCount);
+unsigned char GAM_PC_fn_ucGrowSaveSlotList(long lCount);
 
 
 typedef struct GAM_tdstSaveSlot_ {
@@ -27,4 +27,4 @@ extern char *GAM_PC_g_a_szSlotDirName[4];
 
 extern char GAM_g_szSlotNameWork[4];
 
-int   __cdecl GAM_PC_fn_bDeleteDirectoryTree(char *pszDir);
+int   GAM_PC_fn_bDeleteDirectoryTree(char *pszDir);

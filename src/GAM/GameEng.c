@@ -46,7 +46,6 @@
 
 
 char gc_EraseBackground=1;
-#include <windows.h>
 
 #include "SHW/ShwFunct.h"
 
@@ -454,7 +453,7 @@ void fn_vEngine(void)
 }
 
 /* 0x0043DF90 */
-void __cdecl fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject)
+void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject)
 {
     HIE_fn_vChangeFather(
         h_SupObject,
@@ -546,7 +545,7 @@ long GAM_fn_lGetNbPersoActive()
 }
 
 /* 0x0043E120 */
-unsigned char __cdecl GAM_fn_bIsCharacterActive(HIE_tdstSuperObject *hSuperObj)
+unsigned char GAM_fn_bIsCharacterActive(HIE_tdstSuperObject *hSuperObj)
 {
     return (unsigned char)
            ( ((HIE_fn_hGetSuperObjectFather(hSuperObj)==gp_stDynamicWorld) ||
@@ -855,7 +854,7 @@ void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit)
 }
 
 /* 0x004427E0 */
-void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
+void fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
 {
 	ACP_tdxIndex							xI;
 	SECT_tdxHandleOfSectorObject			hSectorObject;
@@ -877,10 +876,9 @@ void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
 			GLI_xGetLightBackgroundColor(hStaticLightsElement->hStaticLights, &stColor);
 			GLD_bSetBackgroundColorForDevice(
 				fn_hGetGLDDevice(0),
-				RGB(
-				(char)(MTH_M_xRealToLong(MTH_M_xMul(stColor.xR, MTH_M_xLongToReal(255)))),
-				(char)(MTH_M_xRealToLong(MTH_M_xMul(stColor.xG, MTH_M_xLongToReal(255)))),
-				(char)(MTH_M_xRealToLong(MTH_M_xMul(stColor.xB, MTH_M_xLongToReal(255))))));
+				(unsigned char)MTH_M_xRealToLong(MTH_M_xMul(stColor.xR, MTH_M_xLongToReal(255)))
+				| (unsigned char)MTH_M_xRealToLong(MTH_M_xMul(stColor.xG, MTH_M_xLongToReal(255))) << 8
+				| (unsigned char)MTH_M_xRealToLong(MTH_M_xMul(stColor.xB, MTH_M_xLongToReal(255))) << 16);
 			break;
 		}
 	}

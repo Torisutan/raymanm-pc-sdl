@@ -31,7 +31,7 @@ static char              gs_szUnknown00626910[0x100];
 
 
 /* 0x00460430 */
-extern "C" int __stdcall SND_fn_bInitDataLoadSnd(const char *szName)
+extern "C" int SND_fn_bInitDataLoadSnd(const char *szName)
 {
     char szPath[0x400];
 
@@ -79,7 +79,7 @@ unsigned int FUN_00460560(const sstring &ro_Text)
 }
 
 /* 0x004607A0 */
-extern "C" int __stdcall SND_fn_bLoadBank(const char *szName)
+extern "C" int SND_fn_bLoadBank(const char *szName)
 {
     char szFile[0x400];
     char szPath[0x400];
@@ -106,7 +106,7 @@ extern "C" int __stdcall SND_fn_bLoadBank(const char *szName)
 }
 
 /* 0x004609E0 */
-extern "C" int __stdcall SND_fn_bUnloadBank(const char *szName)
+extern "C" int SND_fn_bUnloadBank(const char *szName)
 {
     int bAnswer = 0;
 
@@ -118,7 +118,7 @@ extern "C" int __stdcall SND_fn_bUnloadBank(const char *szName)
 }
 
 /* 0x00460A20 */
-extern "C" void __stdcall SND_fn_vFinishLoad(const char *szName)
+extern "C" void SND_fn_vFinishLoad(const char *szName)
 {
     CUnknown0046BF00 *po_Bank = gs_roBanks.FUN_0046A6C0(szName);
 
@@ -133,7 +133,7 @@ extern "C" void __stdcall SND_fn_vFinishLoad(const char *szName)
 }
 
 /* 0x00460B10 */
-extern "C" const char *__stdcall SND_fn_czGetProjectTitle(void)
+extern "C" const char *SND_fn_czGetProjectTitle(void)
 {
     return gs_szUnknown00626910;
 }
@@ -145,33 +145,33 @@ extern "C" char *FUN_00460B20(void)
 }
 
 /* 0x00460B30 */
-extern "C" void *__stdcall SND_fn_pstGetBlockEventFromId(unsigned int uiId)
+extern "C" void *SND_fn_pstGetBlockEventFromId(unsigned int uiId)
 {
     return gs_roIdObjPtrMgr.f_poGetIdObj(CUUID(1, uiId));
 }
 
 /* 0x00460B60 */
-extern "C" int __stdcall SND_fn_bLoadBinaryBank(int _iBankNum)
+extern "C" int SND_fn_bLoadBinaryBank(int _iBankNum)
 {
     return 0;
 }
 
-extern "C" int __stdcall SND_fn_bUnLoadBinaryBank(int _iBankNum)
+extern "C" int SND_fn_bUnLoadBinaryBank(int _iBankNum)
 {
     return 0;
 }
 
-extern "C" int __stdcall SND_fn_iGetNumberOfEventInBank(int bank)
+extern "C" int SND_fn_iGetNumberOfEventInBank(int bank)
 {
     return 0;
 }
 
-extern "C" int __stdcall SND_fn_iGetNumberOfBanks(void)
+extern "C" int SND_fn_iGetNumberOfBanks(void)
 {
     return 0;
 }
 
-extern "C" int __stdcall SND_fn_bDesInitDataLoadSnd(void)
+extern "C" int SND_fn_bDesInitDataLoadSnd(void)
 {
     return 1;
 }

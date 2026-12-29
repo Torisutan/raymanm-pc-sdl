@@ -82,7 +82,7 @@ void fn_vKillAllAlwaysModel(void)
 }
 
 /* 0x0043EA90 */
-void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
+void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
     unsigned long i;
     ALW_tdxHandleToModelList h_AlwaysModelChild;
@@ -94,13 +94,13 @@ void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 }
 
 /* 0x0043EAC0 */
-unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
+unsigned char fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
 {
 	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
 }
 
 /* 0x0043EAE0 */
-unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
+unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
 {
 	unsigned long				i;
 	ALW_tdxHandleToModelList	h_AlwaysModelChild;
@@ -126,7 +126,7 @@ HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSu
 }
 
 /* 0x0043EB50 */
-HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
+HIE_tdxHandleToSuperObject fn_p_stAllocateAlways(
     tdObjectType                otObjectModelType,
     HIE_tdxHandleToSuperObject  p_stFatherSuperObject,
     HIE_tdxHandleToSuperObject  _hGenerator,
@@ -270,7 +270,7 @@ HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
 }
 
 /* 0x0043EF20 */
-void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
+void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
 {
     HIE_tdstSuperObject         *h_SuperObject;
     HIE_tdstSuperObject         *h_Child,*h_NextChild;
@@ -356,7 +356,7 @@ void fn_vKillAllAlways()
 
 
 /* 0x0043F100 */
-unsigned long __cdecl fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerator)
+unsigned long fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerator)
 {
 	unsigned long i;
 	unsigned long ulReturn = 0;

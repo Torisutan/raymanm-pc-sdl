@@ -41,7 +41,7 @@ void fn_vLastDesinitEngine(void)
 }
 
 /* 0x0043F380 */
-void __cdecl fnInvertPad(void)
+void fnInvertPad(void)
 {
     AI_PAD_lCurXValue = -AI_PAD_lCurXValue;
     AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
@@ -49,7 +49,7 @@ void __cdecl fnInvertPad(void)
 
 
 /* 0x0043F3A0 */
-void __cdecl fnRandomPad(void)
+void fnRandomPad(void)
 {
     double Test;
 
@@ -114,7 +114,7 @@ unsigned char g_ucDisplayWaypoints = 0;
 #define				CHEAT_CODE_INVERT_PAD	2
 #define				CHEAT_CODE_RANDOM_PAD 3
 
-BOOL				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};
+int				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};
 
 #include <string.h>
 #include "GAM/ToolCam.h"

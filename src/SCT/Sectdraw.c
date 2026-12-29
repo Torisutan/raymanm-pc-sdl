@@ -27,7 +27,7 @@
 
 #define GEO_C_lCullingOut_PC 0x00
 
-static BOOL bNotCreateDefaultMaterial = TRUE;
+static int bNotCreateDefaultMaterial = TRUE;
 
 
 extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Tail;

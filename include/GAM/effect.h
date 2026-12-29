@@ -46,13 +46,13 @@ typedef struct tdstWaterStreakEffect_
     float             xGap;
 } tdstWaterStreakEffect;
 
-void __cdecl fn_vWaterStreakEffect(GLD_tdstViewportAttributes *_p_stViewportAttr, HIE_tdxHandleToSuperObject _hCharacter, long _lDrawMask);
+void fn_vWaterStreakEffect(GLD_tdstViewportAttributes *_p_stViewportAttr, HIE_tdxHandleToSuperObject _hCharacter, long _lDrawMask);
 
 void fn_vInitWaterStreakEffect(void);
 
-void __cdecl fn_v_FootPath_ReInit(tdstFootPath *_hFootPath);
-void __cdecl fn_v_FootPath_Add(HIE_tdxHandleToSuperObject _hCharacter, ACP_tdxIndex _xFootPrintType);
+void fn_v_FootPath_ReInit(tdstFootPath *_hFootPath);
+void fn_v_FootPath_Add(HIE_tdxHandleToSuperObject _hCharacter, ACP_tdxIndex _xFootPrintType);
 
-void __cdecl fn_vTreatWaterStreak(tdstWaterStreakEffect *_hWaterStreak, long _lElapsedTime);
+void fn_vTreatWaterStreak(tdstWaterStreakEffect *_hWaterStreak, long _lElapsedTime);
 
 #endif

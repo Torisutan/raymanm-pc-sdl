@@ -9,20 +9,19 @@ struct COL_tdstCollideObject_;
 extern "C" {
 #endif
 
-#include "cpa_expt.h"
 
-extern CPA_EXPORT struct COL_tdstCollideObject_ *PCS_fn_hGetGeoObjOfPhysicalCollSet(
+extern struct COL_tdstCollideObject_ *PCS_fn_hGetGeoObjOfPhysicalCollSet(
                                           unsigned char                   ucZoneType,
                                           PCS_tdxHandleToPhysicalCollSet  hPhyCollSet);
 
 
-extern CPA_EXPORT void PCS_fn_vSetGeoObjOfPhysicalCollSet(
+extern void PCS_fn_vSetGeoObjOfPhysicalCollSet(
                                           unsigned char                   ucZoneType,
                                           PCS_tdxHandleToPhysicalCollSet  hPhyCollSet,
                                           struct COL_tdstCollideObject_ *hGeoObj);
 
 
-extern CPA_EXPORT void PCS_fn_vAddPhysicalCollSetToBoundingVolume(
+extern void PCS_fn_vAddPhysicalCollSetToBoundingVolume(
                                           ACP_tdxHandleOfObject           _hBoundingVolume,
                                           PCS_tdxHandleToPhysicalCollSet  _hPhyCollSet);
 

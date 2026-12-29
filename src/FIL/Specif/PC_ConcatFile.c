@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "ERM/CpaError.h"
@@ -5,7 +6,6 @@
 
 #ifdef WIN32
 #include <direct.h>
-#include <io.h>
 #endif
 #include <fcntl.h>
 #include <limits.h>
@@ -110,7 +110,7 @@ FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberO
 }
 
 /* 0x0044A1B0 */
-void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
+void fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 {
     unsigned long i;
 
@@ -132,7 +132,7 @@ void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 }
 
 /* 0x0044A250 */
-unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,
+unsigned char FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,
                                                     unsigned long ulPathNumber,
                                                     char *p_szPathName)
 {
@@ -148,7 +148,7 @@ unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hCo
 }
 
 /* 0x0044A2A0 */
-unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,
+unsigned char FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,
                                                     unsigned long ulFileNumber,
                                                     char *p_szFileName)
 {
@@ -164,7 +164,7 @@ unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hCo
 }
 
 /* 0x0044A300 */
-void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
+void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
                                                   FIL_tdxHandleToConcatFile hConcatFile,
                                                   unsigned long ulIndex)
 {
@@ -182,7 +182,7 @@ void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
 
 
 /* 0x0044A350 */
-long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
+long fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension)
 {
@@ -208,7 +208,7 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
             if ((strncmp(FIL_g_aucRiffChunkScratch, szExtension, 4) == 0) &&
                 (s_fread(&ucNameLength, 1, 1, pFile) == 1) &&
                 (s_fread(szRecordName, 1, ucNameLength, pFile) == ucNameLength) &&
-                ((strlen(szSectionName) == 0) || (_stricmp(szRecordName, szSectionName) == 0)))
+                ((strlen(szSectionName) == 0) || (SDL_strcasecmp(szRecordName, szSectionName) == 0)))
             {
                 lResult = s_ftell(pFile);
                 break;
@@ -223,7 +223,7 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
 
 
 /* 0x0044A4F0 */
-FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
+FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
 {
     char *pcAt;
     char *pcDot;
@@ -272,7 +272,7 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
 
 
 /* 0x0044A630 */
-FIL_tdxHandleToConcatFile __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
+FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
 {
     FILE               *pFile;
     long                lSectionBase;
@@ -348,7 +348,7 @@ FIL_tdxHandleToConcatFile __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
 
 
 /* 0x0044A880 */
-void __cdecl FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
+void FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
 {
     if (*hConcatFile != NULL) {
         fclose(((FIL_tdstConcatFile *)*hConcatFile)->p_stFile);
@@ -365,7 +365,7 @@ void __cdecl FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
 
 
 /* 0x0044A8B0 */
-FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
+FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(
     FIL_tdxHandleToConcatFile hConcatFile,
     char *p_szPath,
     char *p_szFilename)
@@ -395,10 +395,10 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
     {
         for (ulIdx = 0; (ulIdx < hConcatFile->ulNumberOfFile) && !bFound; ulIdx++)
         {
-            if (_stricmp(pcBasename, hConcatFile->d_stConcatFileElement[ulIdx].p_szFileName) == 0)
+            if (SDL_strcasecmp(pcBasename, hConcatFile->d_stConcatFileElement[ulIdx].p_szFileName) == 0)
             {
                 FIL_fn_vBuildConcatCompleteFileName(szCompleteName, hConcatFile, ulIdx);
-                if (_stricmp(p_szFilename, szCompleteName) == 0)
+                if (SDL_strcasecmp(p_szFilename, szCompleteName) == 0)
                 {
                     bFound  = 1;
                     pHandle = (FIL_tdstFileInConcatFile *)HMU_fn_p_vMalloc(sizeof(FIL_tdstFileInConcatFile), 1);
@@ -465,7 +465,7 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
 }
 
 /* 0x0044AB00 */
-unsigned long __cdecl FUN_0044AB00(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
+unsigned long FUN_0044AB00(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
 {
     unsigned long ulBytesRead;
     unsigned long ulIdx;
@@ -493,7 +493,7 @@ unsigned long __cdecl FUN_0044AB00(struct FIL_tdstFileInConcatFile_ *hHandleToFi
 }
 
 /* 0x0044ABB0 */
-void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile)
+void FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile)
 {
     if (((*hHandleToFile)->ulFileEndSeek == (*hHandleToFile)->ulFileActualSeek) &&
         ((*hHandleToFile)->ulFileCheckSum != 0) &&
@@ -519,7 +519,7 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHan
 #define FIL_M_ulMin(a, b) (((a) <= (b)) ? (a) : (b))
 
 /* 0x0044AC40 */
-long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
+long FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
                                           FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
     unsigned long ulBytesAsked;

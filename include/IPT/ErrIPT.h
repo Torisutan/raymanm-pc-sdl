@@ -10,8 +10,6 @@
 #define C_szIPTVersion "IPT V5.0.1"
 #define C_szIPTFullName "Input devices manager"
 #define C_szIPTDate "Mai 5 1997"
-#undef CPA_EXPORT
-#define CPA_EXPORT
  
 #define M_IPTFatalError(ErrorNum) \
 { \
@@ -108,8 +106,8 @@ EXTERN unsigned char g_ucIPTModuleId
  
 #if defined(__ERROR_STRINGS__)
  
-EXTERN CPA_EXPORT char * g_a_szIPTInformationModule []
-#if defined(D_IPT_Input_VariableDefine) && !defined(CPA_WANTS_IMPORT)
+EXTERN char * g_a_szIPTInformationModule []
+#if defined(D_IPT_Input_VariableDefine)
 = {C_szIPTVersion, C_szIPTFullName, C_szIPTDate}
 #endif
 ;

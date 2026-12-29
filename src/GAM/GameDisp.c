@@ -1,5 +1,4 @@
 #include "CPA_std.h"
-#include <windows.h>
 #include "gam/actions/3ddata.h"
 #include "GAM/ToolCam.h"
 #include "GAM/ErrGame.h"
@@ -67,7 +66,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
 char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
 {
     MTH3D_tdstVector stAbsolutePositionOfCamera;
-    BOOL bWriteEnabled;
+    int bWriteEnabled;
     HIE_tdstSuperObject *hSprObjCamera;
     HIE_tdstSuperObject *hCamCurrentSector;
 

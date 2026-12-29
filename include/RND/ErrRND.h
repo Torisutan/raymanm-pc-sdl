@@ -93,8 +93,8 @@ EXTERN unsigned char g_ucRNDModuleId
 ;
 
 #if defined(__ERROR_STRINGS__)
-EXTERN CPA_EXPORT char * g_a_szRNDInformationModule []
-#if defined(D_RND_Input_VariableDefine) && !defined(CPA_WANTS_IMPORT)
+EXTERN char * g_a_szRNDInformationModule []
+#if defined(D_RND_Input_VariableDefine)
 = {C_szRNDVersion, C_szRNDFullName, C_szRNDDate}
 #endif
 ;

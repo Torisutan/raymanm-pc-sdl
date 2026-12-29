@@ -35,7 +35,7 @@ unsigned long fn_ulCollSetSizeOf()
 }
 
 /* 0x004444F0 */
-void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
+void fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
 {
 
     if (p_stObject==NULL)
@@ -126,7 +126,7 @@ void fn_vCollSetInit(tdstEngineObject* p_stObject, tdeObjectTreeInit eObjectInit
 }
 
 /* 0x004446F0 */
-void __cdecl fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+void fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -150,7 +150,7 @@ void __cdecl fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
 
 
 /* 0x00444760 */
-void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
+void fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
                                       struct tdstEngineObject_ * _p_stObjectSrc)
 {
     memcpy(_p_stObjectDest->h_CollSet,
@@ -269,7 +269,7 @@ MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _w
 
 
 /* 0x00444880 */
-void __cdecl fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
+void fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
                                               MTH3D_tdstVector *_p_stVector)
 {
     if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors)
@@ -277,14 +277,14 @@ void __cdecl fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short
 }
 
 /* 0x004448E0 */
-void __cdecl fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex, MTH_tdxReal _xReal)
+void fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex, MTH_tdxReal _xReal)
 {
     if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
         _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
 }
 
 /* 0x00444900 */
-ZDX_tdxHandleToZdxList __cdecl CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObject)
+ZDX_tdxHandleToZdxList CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObject)
 {
    if( !M_GetMSHandle(hSuperObject,CollSet) )
       return NULL;
@@ -524,7 +524,7 @@ void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char ucZoneType, MS_td
 }
 
 /* 0x00444DC0 */
-void __cdecl CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, MS_tdxHandleToCollSet hCollSet,
+void CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, MS_tdxHandleToCollSet hCollSet,
                                                 short wIndex, tdeCollSetPrivilegedActivation ePrivilege)
 {
     short         wDecal = (short)(wIndex << 1);

@@ -58,7 +58,7 @@ tdstNodeInterpret* fn_p_stEvalModelRef(HIE_tdstSuperObject* p_SuperObjPerso, tds
 }
 
 /* 0x004EA820 */
-tdstNodeInterpret *__cdecl fn_p_stEvalField(
+tdstNodeInterpret *fn_p_stEvalField(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     if (fn_ucGetFieldValue(M_eFieldIdInterpret(p_stTree), p_SuperObjPerso, p_stValue)
@@ -71,7 +71,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalField(
 
 
 /* 0x004EA850 */
-tdstNodeInterpret *__cdecl fn_p_stEvalDsgVarRef(
+tdstNodeInterpret *fn_p_stEvalDsgVarRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     unsigned char ucId = (unsigned char)M_ucVarIdInterpret(p_stTree);
@@ -101,7 +101,7 @@ tdstNodeInterpret* fn_p_stEvalButton(HIE_tdstSuperObject* p_SuperObjPerso, tdstN
 }
 
 /* 0x004EA8C0 */
-tdstNodeInterpret *__cdecl fn_p_stEvalSuperObjectRef(
+tdstNodeInterpret *fn_p_stEvalSuperObjectRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -121,7 +121,7 @@ tdstNodeInterpret* fn_p_stEvalSOLinksRef(HIE_tdstSuperObject* p_SuperObjPerso, t
 }
 
 /* 0x004EA900 */
-tdstNodeInterpret *__cdecl fn_p_stEvalObjectTableRef(
+tdstNodeInterpret *fn_p_stEvalObjectTableRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -132,7 +132,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalObjectTableRef(
 
 
 /* 0x004EA920 */
-tdstNodeInterpret *__cdecl fn_p_stEvalPersoRef(
+tdstNodeInterpret *fn_p_stEvalPersoRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -152,7 +152,7 @@ tdstNodeInterpret* fn_p_stEvalActionRef(HIE_tdstSuperObject* p_SuperObjPerso, td
 }
 
 /* 0x004EA960 */
-tdstNodeInterpret *__cdecl fn_p_stEvalReal(
+tdstNodeInterpret *fn_p_stEvalReal(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -162,7 +162,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalReal(
 
 
 /* 0x004EA980 */
-tdstNodeInterpret *__cdecl fn_p_stEvalVector(
+tdstNodeInterpret *fn_p_stEvalVector(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   double xZ;
@@ -187,7 +187,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalVector(
 
 
 /* 0x004EAA10 */
-tdstNodeInterpret *__cdecl fn_p_stEvalConstantVector(
+tdstNodeInterpret *fn_p_stEvalConstantVector(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -197,7 +197,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalConstantVector(
 
 
 /* 0x004EAA40 */
-tdstNodeInterpret *__cdecl fn_p_stEvalWayPointRef(
+tdstNodeInterpret *fn_p_stEvalWayPointRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -207,7 +207,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalWayPointRef(
 
 
 /* 0x004EAA60 */
-tdstNodeInterpret *__cdecl fn_p_stEvalModuleRef(
+tdstNodeInterpret *fn_p_stEvalModuleRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -217,7 +217,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalModuleRef(
 
 
 /* 0x004EAA80 */
-tdstNodeInterpret *__cdecl fn_p_stEvalDsgVarId(
+tdstNodeInterpret *fn_p_stEvalDsgVarId(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -227,7 +227,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalDsgVarId(
 
 
 /* 0x004EAAA0 */
-tdstNodeInterpret *__cdecl fn_p_stEvalMask(
+tdstNodeInterpret *fn_p_stEvalMask(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -237,7 +237,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMask(
 
 
 /* 0x004EAAC0 */
-tdstNodeInterpret *__cdecl fn_p_stEvalString(
+tdstNodeInterpret *fn_p_stEvalString(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -247,7 +247,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalString(
 
 
 /* 0x004EAAE0 */
-tdstNodeInterpret *__cdecl fn_p_stEvalLipsSynchroRef(
+tdstNodeInterpret *fn_p_stEvalLipsSynchroRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
   p_SuperObjPerso=p_SuperObjPerso;
@@ -300,7 +300,7 @@ tdstNodeInterpret* fn_p_stEvalEndOfTree(HIE_tdstSuperObject* p_SuperObjPerso, td
 }
 
 /* 0x004EAB60 */
-tdstNodeInterpret *__cdecl fn_p_stEvalBeginMacro(
+tdstNodeInterpret *fn_p_stEvalBeginMacro(
     HIE_tdstSuperObject  *p_SuperObjPerso,
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
@@ -399,7 +399,7 @@ tdstNodeInterpret* fn_p_stEvalNULL(HIE_tdxHandleToSuperObject hSuperObjPerso, td
 }
 
 /* 0x004EAC90 */
-tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
+tdstNodeInterpret *fn_p_stEvalKeyWord(
     HIE_tdstSuperObject  *p_SuperObjPerso,
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
@@ -413,7 +413,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
 
 
 /* 0x004EACC0 */
-tdstNodeInterpret *__cdecl fn_p_stEvalCondition(
+tdstNodeInterpret *fn_p_stEvalCondition(
     HIE_tdstSuperObject  *p_SuperObjPerso,
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
@@ -430,7 +430,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalCondition(
 
 
 /* 0x004EAD10 */
-tdstNodeInterpret *__cdecl fn_p_stEvalFunction(
+tdstNodeInterpret *fn_p_stEvalFunction(
     HIE_tdstSuperObject  *p_SuperObjPerso,
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
@@ -444,7 +444,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalFunction(
 
 
 /* 0x004EAD40 */
-tdstNodeInterpret *__cdecl fn_p_stEvalOperator(
+tdstNodeInterpret *fn_p_stEvalOperator(
     HIE_tdstSuperObject  *p_SuperObjPerso,
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
@@ -473,7 +473,7 @@ tducActionReturn fn_ucGetProcedureActionReturn(void)
 
 
 /* 0x004EAD90 */
-tdstNodeInterpret *__cdecl fn_p_stEvalProcedure(
+tdstNodeInterpret *fn_p_stEvalProcedure(
     HIE_tdstSuperObject  *p_SuperObjPerso,
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
@@ -495,7 +495,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalProcedure(
 
 
 /* 0x004EADE0 */
-tdstNodeInterpret *__cdecl fn_p_stSwapNextParameter(tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stSwapNextParameter(tdstNodeInterpret *p_stTree)
 {
     unsigned char ucDepth = M_DepthInterpret(p_stTree);
 
@@ -516,7 +516,7 @@ tdstNodeInterpret *fn_p_stSwapNextParameter2(tdstNodeInterpret *p_stTree)
 }
 
 /* 0x004EAE40 */
-tdstNodeInterpret *__cdecl fn_p_stSkipThisArgument(tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stSkipThisArgument(tdstNodeInterpret *p_stTree)
 {
     unsigned char ucDepth = p_stTree->ucDepth;
 
@@ -554,7 +554,7 @@ static unsigned char fn_ucComputeActionNextPerso(HIE_tdstSuperObject *p_SuperObj
 
 
 /* 0x004EAED0 */
-tdstNodeInterpret *__cdecl fn_p_stEvalMetaAction(
+tdstNodeInterpret *fn_p_stEvalMetaAction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     tdstNodeInterpret *p_stTreeForActionTable = (g_ucIsInMacro != 0)?g_p_stTreeMacro:p_stTree;
@@ -619,16 +619,16 @@ unsigned char fn_ucIsThereAnotherCommand(tdstNodeInterpret *p_stTree, unsigned c
 	return (M_DepthInterpret(p_stTree) == ucDepth);
 }
 
-unsigned char __cdecl fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperObjPerso, tdstIntelligence *p_stIntelligence);
+unsigned char fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperObjPerso, tdstIntelligence *p_stIntelligence);
 
-unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_SuperObjPerso, tdstIntelligence *p_stIntelligence);
+unsigned char fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_SuperObjPerso, tdstIntelligence *p_stIntelligence);
 
-void          __cdecl fn_vComputeScheduleInterrupt(tdstIntelligence *p_stIntelligence);
+void          fn_vComputeScheduleInterrupt(tdstIntelligence *p_stIntelligence);
 
-unsigned char __cdecl fn_ucGetActionReturn(tdstGetSetParam *p_stValue, tdstNodeInterpret *p_stTree, unsigned char ucDepth);
+unsigned char fn_ucGetActionReturn(tdstGetSetParam *p_stValue, tdstNodeInterpret *p_stTree, unsigned char ucDepth);
 
 /* 0x004EB050 */
-tdstNodeInterpret *__cdecl fn_p_stIntelligenceEvalTreeEngine(
+tdstNodeInterpret *fn_p_stIntelligenceEvalTreeEngine(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree,
     tdstGetSetParam *p_stValue)
 {
@@ -671,7 +671,7 @@ ComputeActionReturn:
 }
 
 /* 0x004EB190 */
-unsigned char __cdecl fn_ucGetActionReturn(tdstGetSetParam *p_stValue,
+unsigned char fn_ucGetActionReturn(tdstGetSetParam *p_stValue,
                                            tdstNodeInterpret *p_stTree, unsigned char ucDepth)
 {
     unsigned char ucActionReturn = (unsigned char)M_GetSetParam_ActionReturnValue(p_stValue);
@@ -696,7 +696,7 @@ unsigned char __cdecl fn_ucGetActionReturn(tdstGetSetParam *p_stValue,
 }
 
 /* 0x004EB200 */
-ACP_tdxBool __cdecl fn_bIntelligenceEngine(HIE_tdstSuperObject *p_SuperObjPerso,
+ACP_tdxBool fn_bIntelligenceEngine(HIE_tdstSuperObject *p_SuperObjPerso,
                                            tdstIntelligence *p_stIntelligence)
 {
     ACP_tdxBool   ReturnValue = FALSE;
@@ -722,7 +722,7 @@ ACP_tdxBool __cdecl fn_bIntelligenceEngine(HIE_tdstSuperObject *p_SuperObjPerso,
 }
 
 /* 0x004EB280 */
-unsigned char __cdecl fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperObjPerso,
+unsigned char fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperObjPerso,
                                                     tdstIntelligence *p_stIntelligence)
 {
     char                  cNRule;
@@ -768,7 +768,7 @@ BeginComport:
 }
 
 /* 0x004EB350 */
-unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_SuperObjPerso,
+unsigned char fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_SuperObjPerso,
                                                        tdstIntelligence *p_stIntelligence)
 {
     tdstNodeInterpret *p_stTree;
@@ -802,7 +802,7 @@ unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_Sup
 }
 
 /* 0x004EB3F0 */
-void __cdecl fn_vComputeScheduleInterrupt(tdstIntelligence *p_stIntelligence)
+void fn_vComputeScheduleInterrupt(tdstIntelligence *p_stIntelligence)
 {
     unsigned char ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, 0);
 

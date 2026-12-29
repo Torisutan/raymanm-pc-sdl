@@ -19,19 +19,19 @@ ACP_tdxHandleOfMaterial   DAT_0061126C = 0;           /* 0x0061126C */
 GLI_tdstTexture          *DAT_00611270 = NULL;       /* 0x00611270 */
 
 /* 0x00424080 */
-unsigned char *__cdecl FUN_00424080(SDL_Surface *p_stSurface)
+unsigned char *FUN_00424080(SDL_Surface *p_stSurface)
 {
     return (unsigned char *)p_stSurface->pixels;
 }
 
 /* 0x004240B0 */
-void __cdecl FUN_004240B0(SDL_Surface *p_stSurface, unsigned char **pp_ucBuffer)
+void FUN_004240B0(SDL_Surface *p_stSurface, unsigned char **pp_ucBuffer)
 {
     *pp_ucBuffer = NULL;
 }
 
 /* 0x004240D0 */
-void __cdecl FUN_004240D0(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat)
+void FUN_004240D0(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat)
 {
     const SDL_PixelFormatDetails *p_stDetails = SDL_GetPixelFormatDetails(p_stSurface->format);
 
@@ -54,7 +54,7 @@ void __cdecl FUN_004240D0(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPix
 }
 
 /* 0x004241C0 */
-void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(SDL_Surface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
+void GLI_fn_vBlitSurfaceForBlitInBackBuffer(SDL_Surface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
 {
     SDL_Rect stDest = { lLeft, lTop, lRight - lLeft, lBottom - lTop };
 
@@ -62,7 +62,7 @@ void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(SDL_Surface *p_stSurface, lo
 }
 
 /* 0x00424230 */
-void __cdecl FUN_00424230(void)
+void FUN_00424230(void)
 {
     GEO_tdstColor stColor = { 1.0f, 1.0f, 1.0f, 1.0f };
 
@@ -93,14 +93,14 @@ void __cdecl FUN_00424230(void)
 
 /* the texture for a video; NULL when it is too large */
 /* 0x004243D0 */
-void __cdecl FUN_004243D0(SDL_GPUTexture **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight)
+void FUN_004243D0(SDL_GPUTexture **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight)
 {
     if (ulWidth <= 512 && ulHeight <= 512)
         *pp_stTexture = (SDL_GPUTexture *)DAT_00611268->p_stSpecParam;
 }
 
 /* 0x004245A0 */
-void __cdecl FUN_004245A0(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom)
+void FUN_004245A0(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom)
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
@@ -109,7 +109,7 @@ void __cdecl FUN_004245A0(unsigned long ulWidth, unsigned long ulHeight, unsigne
 }
 
 /* 0x00424670 */
-void __cdecl FUN_00424670(void)
+void FUN_00424670(void)
 {
     if (DAT_00611270 == NULL)
     {
@@ -127,19 +127,19 @@ void __cdecl FUN_00424670(void)
 }
 
 /* 0x00424860 */
-void __cdecl FUN_00424860(void)
+void FUN_00424860(void)
 {
     GLI_fn_vSetTarget(NULL, 0, 0);
 }
 
 /* 0x004248A0 */
-GLI_tdstTexture *__cdecl FUN_004248A0(void)
+GLI_tdstTexture *FUN_004248A0(void)
 {
     return DAT_00611270;
 }
 
 /* 0x00424AA0 */
-void __cdecl FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight)
+void FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight)
 {
     long lNbPixels;
 
@@ -154,20 +154,20 @@ void __cdecl FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long l
 
 
 /* 0x00424B50 */
-BOOL FUN_00424B50(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+int FUN_00424B50(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     return FUN_0040E6F0(ulWidth, ulHeight, p_ucBuffer);
 }
 
 /* 0x00424050 */
-void __cdecl GLI_fn_vFreeSurfaceForBlit(SDL_Surface **pp_stSurface)
+void GLI_fn_vFreeSurfaceForBlit(SDL_Surface **pp_stSurface)
 {
     SDL_DestroySurface(*pp_stSurface);
     *pp_stSurface = NULL;
 }
 
 /* 0x004243A0 */
-void __cdecl FUN_004243A0(void)
+void FUN_004243A0(void)
 {
     GLI_fn_vReleaseTexture((SDL_GPUTexture *)DAT_00611268->p_stSpecParam);
     DAT_00611268->p_stSpecParam = NULL;
@@ -175,7 +175,7 @@ void __cdecl FUN_004243A0(void)
 }
 
 /* 0x004248B0 */
-void __cdecl FUN_004248B0(void)
+void FUN_004248B0(void)
 {
     if (DAT_00611270 != NULL)
     {
@@ -186,7 +186,7 @@ void __cdecl FUN_004248B0(void)
 }
 
 /* 0x00423F90 */
-unsigned char __cdecl FUN_00423F90(SDL_Surface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted)
+unsigned char FUN_00423F90(SDL_Surface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted)
 {
     *pp_stSurface = SDL_CreateSurface(lWidth, lHeight, ucBitsPerPixelWanted == 16 ? SDL_PIXELFORMAT_RGB565 : SDL_PIXELFORMAT_XRGB8888);
     return ucBitsPerPixelWanted == 16 ? 16 : 32;

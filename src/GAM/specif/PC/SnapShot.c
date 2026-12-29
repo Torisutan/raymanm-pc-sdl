@@ -1,5 +1,5 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
-#include <windows.h>
 #include <stdio.h>
 #include <string.h>
 #include "GAM.h"
@@ -55,13 +55,13 @@ void FUN_00449F40(void)
     strcpy(szFormat, "Bmp");
     FUN_0042DA30("RaymanM", "SnapShotFormat", 4, szFormat);
     sprintf(szFileName, "%sSnapShot/Snap%04d.%s", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4, szFormat);
-    if (!stricmp(szFormat, "Bmp"))
+    if (!SDL_strcasecmp(szFormat, "Bmp"))
         FUN_0044B760(szFileName, &stGF);
-    else if (!stricmp(szFormat, "Jpg"))
+    else if (!SDL_strcasecmp(szFormat, "Jpg"))
         FUN_0044BF20(szFileName, &stGF);
-    else if (!stricmp(szFormat, "Png"))
+    else if (!SDL_strcasecmp(szFormat, "Png"))
         FUN_0044BAB0(szFileName, &stGF);
-    else if (!stricmp(szFormat, "Gf"))
+    else if (!SDL_strcasecmp(szFormat, "Gf"))
         FUN_0044C8D0(szFileName, &stGF);
     HMU_fn_vFree((void **)&stGF.p_ucBitMap, 1);
 }

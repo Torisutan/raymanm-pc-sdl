@@ -4,8 +4,6 @@
 using namespace usnd;
 
 /* 0x00474E90 */
-SND_M_SingleInst(CActorResType)
-
 CActorResType &DAT_00626EF8 = SND_M_LookupSingleInst(CActorResType);
 
 /* 0x00474F00 */

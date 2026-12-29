@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
 #include <string.h>
 #include "GAM.h"
@@ -39,7 +40,7 @@ CINE_tdstCine *CINE_fn_pFindCine(char *szName)
     hElement = g_stEngineStructure.stCineManager->hCineList.hFirstElementDyn;
     while (hElement != NULL)
     {
-        if (_stricmp(szName, hElement->szName) == 0)
+        if (SDL_strcasecmp(szName, hElement->szName) == 0)
             return hElement;
         hElement = hElement->hNextBrotherDyn;
     }

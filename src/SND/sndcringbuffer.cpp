@@ -1,5 +1,4 @@
 #include "SND/sndsampledata.hpp"
-#include "SND/sndunknown00494b70.hpp"
 
 using namespace usnd;
 
@@ -12,12 +11,6 @@ usnd::CUnknown0048E5A0::CUnknown0048E5A0(void) : m_pcBuffer(NULL), m_pcRead(NULL
 /* 0x0048E5C0 */
 usnd::CUnknown0048E5A0::~CUnknown0048E5A0()
 {
-    if (m_pcBuffer)
-    {
-        if (!VirtualFree(m_pcBuffer, 0, MEM_DECOMMIT))
-            FUN_00494B70();
-        m_pcBuffer = NULL;
-    }
 }
 
 /* 0x0048E630 */

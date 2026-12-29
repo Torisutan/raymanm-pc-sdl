@@ -65,7 +65,7 @@ long fn_lLSGetNumberOfFrame(tdxHandleOfLipsSynchroTable hLSTable)
 /* 0x00447B10 */
 
 /* 0x00447EE0 */
-BOOL fn_bIsDiscussionOver(HIE_tdxHandleToSuperObject hSOM)
+int fn_bIsDiscussionOver(HIE_tdxHandleToSuperObject hSOM)
 {
 	return (fn_x3dDataGetLipsTable(M_GetMSHandle(hSOM,3dData))==NULL);
 }
@@ -82,7 +82,7 @@ short fn_vGetLipsSynchObject(HIE_tdxHandleToSuperObject hSOM,short wChannelNumbe
   tdstObjectsTablesList * hObjTable;
   short i;
   short wObject2=0,wObject1=0,wObject=0,wDistance,wDistance1;
-  BOOL bFound=FALSE;
+  int bFound=FALSE;
   HIE_tdxHandleToSuperObject hChild;
   short a_wObjectSelected[255],wNbOS=0,a_wObjectSelected2[255],wNbOS2=0;
   SndReal xSndTime;

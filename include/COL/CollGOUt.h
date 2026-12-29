@@ -6,8 +6,8 @@
 
 struct COL_tdstCollideObject_;
 
-ACP_tdxBool __cdecl COL_fn_bGetSurfaceInGeometricObject(struct COL_tdstCollideObject_ *_hGeometricObject);
+ACP_tdxBool COL_fn_bGetSurfaceInGeometricObject(struct COL_tdstCollideObject_ *_hGeometricObject);
 
-ACP_tdxBool __cdecl COL_fn_bGetSphereAndPointOnlyInGeometricObject(ACP_tdxHandleOfObject _hGeometricObject);
+ACP_tdxBool COL_fn_bGetSphereAndPointOnlyInGeometricObject(ACP_tdxHandleOfObject _hGeometricObject);
 
 #endif

@@ -348,7 +348,7 @@ MTH3D_tdstVector* fn_p_stGetLinearSpeedVector(tdstAnim3d* _p_stAnim3d, unsigned 
 }
 
 /* 0x004465D0 */
-MTH3D_tdstMatrix *__cdecl fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, unsigned short _uwFrame,
+MTH3D_tdstMatrix *fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, unsigned short _uwFrame,
                                                        MTH3D_tdstMatrix *p_stMatrix)
 {
     unsigned short uwNumOfA3dGENERAL;

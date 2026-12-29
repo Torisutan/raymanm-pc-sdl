@@ -8,7 +8,7 @@ using namespace usnd;
 static CUnknown0046DB60 DAT_00626A70;
 
 /* 0x004622A0 */
-extern "C" SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir)
+extern "C" SndBool SND_fn_bAddDataDirectory(const char *czDir)
 {
     SndBool bResult = 0;
 
@@ -18,7 +18,7 @@ extern "C" SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir)
 }
 
 /* 0x004623C0 */
-extern "C" SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir)
+extern "C" SndBool SND_fn_bRemoveDataDirectory(const char *czDir)
 {
     SndBool bResult = 0;
 
@@ -28,7 +28,7 @@ extern "C" SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir)
 }
 
 /* 0x004624E0 */
-extern "C" SndBool SND_CALL SND_fn_bResolveFileName(const char *szName, char *szPath)
+extern "C" SndBool SND_fn_bResolveFileName(const char *szName, char *szPath)
 {
     SndBool bResult = 0;
 
@@ -38,13 +38,13 @@ extern "C" SndBool SND_CALL SND_fn_bResolveFileName(const char *szName, char *sz
 }
 
 /* 0x00462800 */
-extern "C" SndBool SND_CALL SND_fn_vResolveFileName(char *RelativeName, char *AbsoluteName)
+extern "C" SndBool SND_fn_vResolveFileName(char *RelativeName, char *AbsoluteName)
 {
     return SND_fn_bResolveFileName(RelativeName, AbsoluteName);
 }
 
 /* 0x00462810 */
-extern "C" void SND_CALL SND_fn_vPurgeDataDirectory(void)
+extern "C" void SND_fn_vPurgeDataDirectory(void)
 {
     char szDirectory[0x100];
 
@@ -54,25 +54,25 @@ extern "C" void SND_CALL SND_fn_vPurgeDataDirectory(void)
 }
 
 /* 0x00462850 */
-extern "C" SndBool SND_CALL SND_fn_bGetOneDataDirectory(int id, char *czDir, int iMaxChar)
+extern "C" SndBool SND_fn_bGetOneDataDirectory(int id, char *czDir, int iMaxChar)
 {
     return 0;
 }
 
 /* 0x00462860 */
-extern "C" int SND_CALL SND_fn_iGetNumberOfDataDirectory(void)
+extern "C" int SND_fn_iGetNumberOfDataDirectory(void)
 {
     return DAT_00626A70.m_oDirectories.size();
 }
 
 /* 0x00462880 */
-extern "C" int SND_CALL SND_fn_iGetIdDataDirectory(const char *szDir)
+extern "C" int SND_fn_iGetIdDataDirectory(const char *szDir)
 {
     return -1;
 }
 
 /* 0x00462890 */
-extern "C" SndBool SND_CALL SND_fn_bIsDataDirectory(const char *szDir)
+extern "C" SndBool SND_fn_bIsDataDirectory(const char *szDir)
 {
     SndBool bResult = 0;
 
@@ -81,45 +81,45 @@ extern "C" SndBool SND_CALL SND_fn_bIsDataDirectory(const char *szDir)
     return bResult;
 }
 
-extern "C" SndBool SND_CALL SND_fn_bSetCurrentDirectory(char *czDir)
+extern "C" SndBool SND_fn_bSetCurrentDirectory(char *czDir)
 {
     return 0;
 }
 
-extern "C" void SND_CALL SND_fn_vSetSoftDirectory(char *czDir)
+extern "C" void SND_fn_vSetSoftDirectory(char *czDir)
 {
 }
 
-extern "C" char * SND_CALL SND_fn_szGetSoftDirectory(void)
-{
-    return 0;
-}
-
-extern "C" tdhSndFile SND_CALL SND_fn_hOpenFileReadSnd(char *czFileName)
+extern "C" char * SND_fn_szGetSoftDirectory(void)
 {
     return 0;
 }
 
-extern "C" unsigned long SND_CALL SND_fn_dwReadFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+extern "C" tdhSndFile SND_fn_hOpenFileReadSnd(char *czFileName)
 {
     return 0;
 }
 
-extern "C" unsigned long SND_CALL SND_fn_dwSeekFileSnd(tdhSndFile hSndFile, unsigned long dwOffset, unsigned long dwOrigin)
+extern "C" unsigned long SND_fn_dwReadFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
 {
     return 0;
 }
 
-extern "C" void SND_CALL SND_fn_vCloseFileSnd(tdhSndFile hSndFile)
-{
-}
-
-extern "C" unsigned long SND_CALL SND_fn_dwFileSndLength(tdhSndFile hSndFile)
+extern "C" unsigned long SND_fn_dwSeekFileSnd(tdhSndFile hSndFile, unsigned long dwOffset, unsigned long dwOrigin)
 {
     return 0;
 }
 
-extern "C" unsigned long SND_CALL SND_fn_dwWriteFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+extern "C" void SND_fn_vCloseFileSnd(tdhSndFile hSndFile)
+{
+}
+
+extern "C" unsigned long SND_fn_dwFileSndLength(tdhSndFile hSndFile)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_fn_dwWriteFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
 {
     return 0;
 }

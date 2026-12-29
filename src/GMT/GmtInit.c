@@ -15,7 +15,7 @@
 
 
 /* 0x00402EB0 */
-void __cdecl GMT_fn_vInitFor3DOS(void)
+void GMT_fn_vInitFor3DOS(void)
 {
     GMT_p_fn_hVirtualCreate = &GMT_fn_hCreateFor3DOS;
     GMT_p_fn_vVirtualCopy   = &GMT_fn_vCopyFor3DOS;

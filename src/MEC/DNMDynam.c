@@ -22,7 +22,7 @@
 
 #include "MEC/dnmdynam.h"
 /* 0x0052CBB0 */
-void __cdecl DNM_fn_vDynamicsInitDefault(DNM_tdstDynamics *_p_stDynamic)
+void DNM_fn_vDynamicsInitDefault(DNM_tdstDynamics *_p_stDynamic)
 {
     DNM_tdstReport *p_stReport = NULL;
     unsigned long   ulEndFlags = 0;
@@ -78,7 +78,7 @@ void DNM_fn_vInitBaseMechanic (DNM_tdstDynamics *p_stDynamic)
 }
 
 /* 0x0052CC70 */
-void __cdecl DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToMecIdentityCard hIdCard)
+void DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToMecIdentityCard hIdCard)
 {
     DNM_tdstMecBaseIdCard* p_IdCard = (DNM_tdstMecBaseIdCard*)hIdCard;
 

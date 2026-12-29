@@ -1,8 +1,8 @@
+#include <SDL3/SDL_stdinc.h>
 #include "NET/netgameshare.hpp"
 #include <string.h>
 
 CUnknown006276E4 *g_p_stUnknown006276E4;
-HANDLE            g_hUnknown006276E8;
 
 /* 0x004AE770 */
 CUnknown004AE770::CUnknown004AE770(const char *szName, int iUnknown98)
@@ -78,21 +78,10 @@ int CUnknown004AE770::FUN_004AE9B0(unsigned char ucType, const char *szTarget, c
 /* 0x004AEB50 */
 int CUnknown004AE770::FUN_004AEB50(void)
 {
-    DWORD ulError;
-
-    g_hUnknown006276E8 = CreateMutex(NULL, TRUE, "GameService ShareMem Mutex");
-    if (g_hUnknown006276E8 == NULL)
-        return 0;
-    m_hMapping = CreateFileMapping(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, 0x10000, "GameService ShareMem Block");
-    if (m_hMapping == NULL)
-        return 0;
-    ulError = GetLastError();
-    g_p_stUnknown006276E4 = (CUnknown006276E4 *)MapViewOfFile(m_hMapping, FILE_MAP_ALL_ACCESS, 0, 0, 0);
+    /* a memory of this program alone; retail shared it with the program of Ubi's service, which is no more */
+    g_p_stUnknown006276E4 = (CUnknown006276E4 *)SDL_calloc(1, 0x10000);
     if (g_p_stUnknown006276E4 == NULL)
         return 0;
-    if (ulError != ERROR_ALREADY_EXISTS)
-        g_p_stUnknown006276E4->wNbMessages = 0;
-    ReleaseMutex(g_hUnknown006276E8);
     m_bOpen = TRUE;
     return 1;
 }
@@ -102,9 +91,8 @@ int CUnknown004AE770::FUN_004AEBF0(void)
 {
     if (!m_bOpen)
         return 0;
-    UnmapViewOfFile(g_p_stUnknown006276E4);
-    CloseHandle(m_hMapping);
-    CloseHandle(g_hUnknown006276E8);
+    SDL_free(g_p_stUnknown006276E4);
+    g_p_stUnknown006276E4 = NULL;
     return 1;
 }
 
@@ -121,8 +109,6 @@ int CUnknown004AE770::FUN_004AEC30(void)
     oIt = begin();
     while (oIt != end())
         oIt = erase(oIt);
-    if (WaitForSingleObject(g_hUnknown006276E8, 1000) == WAIT_TIMEOUT)
-        return 0;
     for (i = 0; i < g_p_stUnknown006276E4->wNbMessages; i++)
     {
         p_stMessage = (CUnknown00000508 *)((char *)g_p_stUnknown006276E4 + g_p_stUnknown006276E4->a_iOffsets[i]);
@@ -133,7 +119,6 @@ int CUnknown004AE770::FUN_004AEC30(void)
         stMessage.ucType = p_stMessage->ucType;
         push_back(stMessage);
     }
-    ReleaseMutex(g_hUnknown006276E8);
     return 1;
 }
 
@@ -145,8 +130,6 @@ int CUnknown004AE770::FUN_004AED90(void)
     int               iNb;
 
     if (!m_bOpen)
-        return 0;
-    if (WaitForSingleObject(g_hUnknown006276E8, 1000) == WAIT_TIMEOUT)
         return 0;
     iNb = 0;
     for (oIt = begin(); oIt != end(); ++oIt)
@@ -160,7 +143,6 @@ int CUnknown004AE770::FUN_004AED90(void)
         g_p_stUnknown006276E4->a_iOffsets[iNb++] = (char *)p_stMessage - (char *)g_p_stUnknown006276E4;
         p_stMessage++;
     }
-    ReleaseMutex(g_hUnknown006276E8);
     return 1;
 }
 

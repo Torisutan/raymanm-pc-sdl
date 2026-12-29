@@ -27,7 +27,7 @@ short       TMR_g_wErmOK = 0;
 
 
 /* 0x0053E570 */
-void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
+void fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
     unsigned long ulTmpValue;
 
@@ -92,7 +92,7 @@ short TMR_fn_wInitLibrary( void )
 }
 
 /* 0x0053E6A0 */
-short __stdcall TMR_fn_wCreateTimer( short wTimerType )
+short TMR_fn_wCreateTimer( short wTimerType )
 {
     short   i;
 
@@ -133,7 +133,7 @@ short __stdcall TMR_fn_wCreateTimer( short wTimerType )
 }
 
 /* 0x0053E7D0 */
-short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
+short TMR_fn_wStartTimer( short wTimerHandle )
 {
     short          wTimerType;
     stTimerCount   stValue;
@@ -177,7 +177,7 @@ short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
 }
 
 /* 0x0053E900 */
-short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
+short TMR_fn_wStopTimer( short wTimerHandle )
 {
     short          wTimerType;
     stTimerCount   stValue;
@@ -231,7 +231,7 @@ short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
 }
 
 /* 0x0053EA50 */
-short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue )
+short TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue )
 {
     short           wTimerType;
 
@@ -262,7 +262,7 @@ short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stVal
 }
 
 /* 0x0053EB20 */
-short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
+short TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
 {
     short           wTimerState;
     stTimerCount    stValue;
@@ -323,7 +323,7 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
 }
 
 /* 0x0053ECC0 */
-short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
+short TMR_fn_wResetTimer( short wTimerHandle )
 {
     if ( TimerLibOk == 0 )
     {
@@ -359,7 +359,7 @@ short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
 }
 
 /* 0x0053EDB0 */
-short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
+short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
 {
     if ( TimerLibOk == 0 )
     {
@@ -381,7 +381,7 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
 }
 
 /* 0x0053EE60 */
-short __stdcall TMR_fn_wWait( unsigned long ulTimeToWait )
+short TMR_fn_wWait( unsigned long ulTimeToWait )
 {
     if ( TimerLibOk == 0 )
     {
@@ -431,13 +431,13 @@ unsigned long fn_ulTimerTickPerSecond(short xType)
 }
 
 /* 0x0053F140 */
-unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
+unsigned long fn_ulTimerEventTickPerSecond(short channel)
 {
     return channel == 0 ? 1000 : 0;
 }
 
 /* 0x0053F160 */
-void __cdecl fn_vTimerGetCounter(short i_TypeOfCount, stTimerCount *p_stTarget)
+void fn_vTimerGetCounter(short i_TypeOfCount, stTimerCount *p_stTarget)
 {
     Uint64 ullCounter;
 

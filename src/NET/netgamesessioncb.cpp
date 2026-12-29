@@ -213,103 +213,103 @@ void clSessionCB::fv_vUnknown26(int iUnknown0, char *szUnknown1)
 }
 
 /* 0x004A5EA0 */
-void clSessionCB::FUN_004A5EA0(void (__stdcall *pf_vUnknown)(unsigned char, int))
+void clSessionCB::FUN_004A5EA0(void (*pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown8 = pf_vUnknown;
 }
 
 /* 0x004A5EB0 */
-void clSessionCB::FUN_004A5EB0(void (__stdcall *pf_vUnknown)(int, char *))
+void clSessionCB::FUN_004A5EB0(void (*pf_vUnknown)(int, char *))
 {
     m_pf_vUnknown9 = pf_vUnknown;
 }
 
 /* 0x004A5EC0 */
-void clSessionCB::FUN_004A5EC0(void (__stdcall *pf_vUnknown)(int, char *, char *))
+void clSessionCB::FUN_004A5EC0(void (*pf_vUnknown)(int, char *, char *))
 {
     m_pf_vUnknown10 = pf_vUnknown;
 }
 
 /* 0x004A5ED0 */
-void clSessionCB::FUN_004A5ED0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
+void clSessionCB::FUN_004A5ED0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
 {
     m_pf_vUnknown11 = pf_vUnknown;
 }
 
 /* 0x004A5EE0 */
-void clSessionCB::FUN_004A5EE0(void (__stdcall *pf_vUnknown)(int, int))
+void clSessionCB::FUN_004A5EE0(void (*pf_vUnknown)(int, int))
 {
     m_pf_vUnknown12 = pf_vUnknown;
 }
 
 /* 0x004A5EF0 */
-void clSessionCB::FUN_004A5EF0(void (__stdcall *pf_vUnknown)(char *, int, unsigned char))
+void clSessionCB::FUN_004A5EF0(void (*pf_vUnknown)(char *, int, unsigned char))
 {
     m_pf_vUnknown13 = pf_vUnknown;
 }
 
 /* 0x004A5F00 */
-void clSessionCB::FUN_004A5F00(void (__stdcall *pf_vUnknown)(char *, int))
+void clSessionCB::FUN_004A5F00(void (*pf_vUnknown)(char *, int))
 {
     m_pf_vUnknown14 = pf_vUnknown;
 }
 
 /* 0x004A5F10 */
-void clSessionCB::FUN_004A5F10(void (__stdcall *pf_vUnknown)(int, char *))
+void clSessionCB::FUN_004A5F10(void (*pf_vUnknown)(int, char *))
 {
     m_pf_vUnknown15 = pf_vUnknown;
 }
 
 /* 0x004A5F20 */
-void clSessionCB::FUN_004A5F20(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
+void clSessionCB::FUN_004A5F20(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
 {
     m_pf_vUnknown16 = pf_vUnknown;
 }
 
 /* 0x004A5F30 */
-void clSessionCB::FUN_004A5F30(void (__stdcall *pf_vUnknown)(int, int))
+void clSessionCB::FUN_004A5F30(void (*pf_vUnknown)(int, int))
 {
     m_pf_vUnknown17 = pf_vUnknown;
 }
 
 /* 0x004A5F40 */
-void clSessionCB::FUN_004A5F40(void (__stdcall *pf_vUnknown)(int))
+void clSessionCB::FUN_004A5F40(void (*pf_vUnknown)(int))
 {
     m_pf_vUnknown18 = pf_vUnknown;
 }
 
 /* 0x004A5F50 */
-void clSessionCB::FUN_004A5F50(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+void clSessionCB::FUN_004A5F50(void (*pf_vUnknown)(unsigned char, int, int))
 {
     m_pf_vUnknown19 = pf_vUnknown;
 }
 
 /* 0x004A5F60 */
-void clSessionCB::FUN_004A5F60(void (__stdcall *pf_vUnknown)(int, char *, int, char *))
+void clSessionCB::FUN_004A5F60(void (*pf_vUnknown)(int, char *, int, char *))
 {
     m_pf_vUnknown20 = pf_vUnknown;
 }
 
 /* 0x004A5F70 */
-void clSessionCB::FUN_004A5F70(void (__stdcall *pf_vUnknown)(char *, int, unsigned char))
+void clSessionCB::FUN_004A5F70(void (*pf_vUnknown)(char *, int, unsigned char))
 {
     m_pf_vUnknown21 = pf_vUnknown;
 }
 
 /* 0x004A5F80 */
-void clSessionCB::FUN_004A5F80(void (__stdcall *pf_vUnknown)(int, unsigned char))
+void clSessionCB::FUN_004A5F80(void (*pf_vUnknown)(int, unsigned char))
 {
     m_pf_vUnknown22 = pf_vUnknown;
 }
 
 /* 0x004A5F90 */
-void clSessionCB::FUN_004A5F90(void (__stdcall *pf_vUnknown)(int, int))
+void clSessionCB::FUN_004A5F90(void (*pf_vUnknown)(int, int))
 {
     m_pf_vUnknown23 = pf_vUnknown;
 }
 
 /* 0x004A5FA0 */
-void clSessionCB::FUN_004A5FA0(void (__stdcall *pf_vUnknown)(void))
+void clSessionCB::FUN_004A5FA0(void (*pf_vUnknown)(void))
 {
     m_pf_vUnknown24 = pf_vUnknown;
 }
@@ -474,37 +474,37 @@ void clFriendsCB::fv_vUnknown16(unsigned char ucUnknown0, int iUnknown1, int iUn
         m_pf_vUnknown16(ucUnknown0, iUnknown1, iUnknown2, iUnknown3, iUnknown4);
 }
 
-void clSessionCB::FUN_004A6360(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+void clSessionCB::FUN_004A6360(void (*pf_vUnknown)(unsigned char, int, int))
 {
     m_pf_vUnknown0 = pf_vUnknown;
 }
 
-void clSessionCB::FUN_004A6380(void (__stdcall *pf_vUnknown)(unsigned char, int, char *, int))
+void clSessionCB::FUN_004A6380(void (*pf_vUnknown)(unsigned char, int, char *, int))
 {
     m_pf_vUnknown2 = pf_vUnknown;
 }
 
-void clSessionCB::FUN_004A6390(void (__stdcall *pf_vUnknown)(int))
+void clSessionCB::FUN_004A6390(void (*pf_vUnknown)(int))
 {
     m_pf_vUnknown3 = pf_vUnknown;
 }
 
-void clSessionCB::FUN_004A63A0(void (__stdcall *pf_vUnknown)(int, char *, int))
+void clSessionCB::FUN_004A63A0(void (*pf_vUnknown)(int, char *, int))
 {
     m_pf_vUnknown4 = pf_vUnknown;
 }
 
-void clSessionCB::FUN_004A63B0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+void clSessionCB::FUN_004A63B0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
 {
     m_pf_vUnknown5 = pf_vUnknown;
 }
 
-void clSessionCB::FUN_004A63C0(void (__stdcall *pf_vUnknown)(int, int))
+void clSessionCB::FUN_004A63C0(void (*pf_vUnknown)(int, int))
 {
     m_pf_vUnknown6 = pf_vUnknown;
 }
 
-void clSessionCB::FUN_004A63D0(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+void clSessionCB::FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int, int))
 {
     m_pf_vUnknown7 = pf_vUnknown;
 }

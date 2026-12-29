@@ -46,7 +46,7 @@ extern int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
 extern int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 
 /* 0x0043CB40 */
-void __cdecl RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
+void RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
 {
     DNM_tdstDynamics *p_stDynamics;
     MTH3D_tdstVector stVertex;

@@ -27,7 +27,7 @@ IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 
 /* 0x00406E30 */
-void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
+void IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
     unsigned long          i;
     IPT_tdstEntryElement  *hEntryElement;
@@ -94,7 +94,7 @@ void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
 }
 
 /* 0x00406F90 */
-long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
+long IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState == 1)
         return IPT_C_TRUE;
@@ -138,7 +138,7 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 
 
 /* 0x00406FB0 */
-long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
+long IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState > 0)
         return IPT_C_TRUE;
@@ -147,7 +147,7 @@ long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 
 
 /* 0x00406FF0 */
-long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
+long IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState >= 0)
         return IPT_C_FALSE;
@@ -157,7 +157,7 @@ long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 
 
 /* 0x00407070 */
-unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
+unsigned char IPT_fn_bAKeyJustPressed(void)
 {
     INO_tdstDevice          *pDevice;
     IPT_tdxHandleToScriptValue hKeyList;

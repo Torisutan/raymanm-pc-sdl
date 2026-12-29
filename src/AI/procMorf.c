@@ -268,7 +268,7 @@ tdstNodeInterpret* fn_p_stPrepareMorphMT(HIE_tdstSuperObject* p_SuperObjPerso, t
 }
 
 /* 0x004FF950 */
-tdstNodeInterpret *__cdecl fn_p_stStopMorph(
+tdstNodeInterpret *fn_p_stStopMorph(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
@@ -283,7 +283,7 @@ tdstNodeInterpret *__cdecl fn_p_stStopMorph(
 
 
 /* 0x004FF9A0 */
-tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
+tdstNodeInterpret *fn_p_stIsMorphing(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
@@ -307,7 +307,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
 #include "PO/POProto.h"
 
 /* 0x004FFA00 */
-tdstNodeInterpret *__cdecl fn_p_stMorphing(
+tdstNodeInterpret *fn_p_stMorphing(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);

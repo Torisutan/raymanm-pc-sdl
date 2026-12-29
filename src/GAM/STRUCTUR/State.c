@@ -1,7 +1,7 @@
 #include "GAM/STRUCTUR/State.h"
 #include "HMU.h"
 
-tdxHandleToState __cdecl fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition);
+tdxHandleToState fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition);
 
 
 /* 0x00447F20 */
@@ -51,7 +51,7 @@ tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState  h
 }
 
 /* 0x00447FE0 */
-long __cdecl fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
+long fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {
   struct tdstProhibit_ *p_stProhibit;
 	int i,max;

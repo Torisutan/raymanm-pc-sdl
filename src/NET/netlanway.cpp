@@ -24,31 +24,31 @@ CUnknown005984E8::~CUnknown005984E8()
 }
 
 /* 0x005488A0 */
-void __stdcall FUN_005488A0(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown)
+void FUN_005488A0(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown)
 {
     DAT_007661E8->fv_vUnknown30(uwPlayer, ucUnknown, bUnknown);
 }
 
 /* 0x005488D0 */
-void __stdcall FUN_005488D0(unsigned short uwPlayer, const char *szName)
+void FUN_005488D0(unsigned short uwPlayer, const char *szName)
 {
     DAT_007661E8->fv_vUnknown34(uwPlayer, szName);
 }
 
 /* 0x005488F0 */
-void __stdcall FUN_005488F0(unsigned short uwPlayer)
+void FUN_005488F0(unsigned short uwPlayer)
 {
     DAT_007661E8->fv_vUnknown38(uwPlayer);
 }
 
 /* 0x00548910 */
-void __stdcall FUN_00548910(void)
+void FUN_00548910(void)
 {
     DAT_007661E8->fv_vUnknown3C();
 }
 
 /* 0x00548920 */
-void __stdcall FUN_00548920(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
+void FUN_00548920(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
 {
     DAT_007661E8->fv_vUnknown40(uwPlayer, p_ucData, ulNbBytes);
 }

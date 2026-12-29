@@ -15,13 +15,13 @@ long FUN_00461690(long bSet, long lHandle)
 }
 
 /* 0x004616B0 */
-extern "C" long __stdcall SND_fn_hGetCurrentSoundHandle(void)
+extern "C" long SND_fn_hGetCurrentSoundHandle(void)
 {
     return FUN_00461690(0, 0);
 }
 
 /* 0x004616C0 */
-extern "C" long __stdcall SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_SemaphoreSize)
+extern "C" long SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_SemaphoreSize)
 {
     int s32_Answer;
 
@@ -32,7 +32,7 @@ extern "C" long __stdcall SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long
 }
 
 /* 0x00461720 */
-extern "C" long __stdcall SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId)
+extern "C" long SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId)
 {
     int b_Answer;
 
@@ -43,7 +43,7 @@ extern "C" long __stdcall SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId)
 }
 
 /* 0x00461770 */
-extern "C" long __stdcall SND_fn_s32SendRequestSemaphoreSound(long s32_SemaphoreId, long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
+extern "C" long SND_fn_s32SendRequestSemaphoreSound(long s32_SemaphoreId, long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
 {
     int s32_Answer = -2;
     CSoundSemaphore *po_Channel = CSoundSemaphoreCont::mfn_roGetInstance().mfn_poFindSoundSemaphore(s32_SemaphoreId);
@@ -58,7 +58,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSemaphoreSound(long s32_Semaphore
 }
 
 /* 0x00461810 */
-extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
+extern "C" long SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
 {
     int s32_Answer = -2;
     CEventResData *ro_EventResData = (CEventResData *)u_RefEvt.pstPtr;
@@ -78,7 +78,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
             CLinkActor *po_LinkActor = po_TypeActor->mfn_poAddActorInTypeActorInstance(s32_ObjectId, s32_ChannelId);
             CExtraEventActor *po_EventActor = po_LinkActor->mfn_poAddExtraEventActorInstance(s32_ChannelId, ro_EventResData);
 
-            if (po_EventActor->mfn_bPlay(*ro_EventResData, s32_Handle, (void (__stdcall *)(int))pfn_Proc))
+            if (po_EventActor->mfn_bPlay(*ro_EventResData, s32_Handle, (void (*)(int))pfn_Proc))
                 s32_Answer = s32_Handle++;
             break;
         }
@@ -108,7 +108,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
 }
 
 /* 0x00461930 */
-extern "C" long __stdcall SND_fn_bReaffectChannelSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, long s32_NewChannelId)
+extern "C" long SND_fn_bReaffectChannelSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, long s32_NewChannelId)
 {
     int b_Answer = 0;
     CLinkTypeActor *po_Type = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
@@ -132,7 +132,7 @@ extern "C" long __stdcall SND_fn_bReaffectChannelSound(long s32_ObjectId, long s
 }
 
 /* 0x00461980 */
-extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId)
+extern "C" long SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId)
 {
     long s32_Answer = -1;
 
@@ -173,7 +173,7 @@ extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long 
 }
 
 /* 0x00461A70 */
-extern "C" long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
+extern "C" long SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
 {
     unsigned char b_Answer = 0;
     CEventResData *ro_EventResData = (CEventResData *)u_RefEvt.pstPtr;
@@ -341,13 +341,13 @@ extern "C" SndReal SND_fn_rGetPosSound(long handle)
 static long gs_lUnknown005B1860 = 1;
 
 /* 0x00461FF0 */
-extern "C" void __stdcall SND_fn_vSetNearestMicro(long lValue)
+extern "C" void SND_fn_vSetNearestMicro(long lValue)
 {
     gs_lUnknown005B1860 = lValue;
 }
 
 /* 0x00462000 */
-extern "C" long __stdcall SND_fn_bGetNearestMicro(void)
+extern "C" long SND_fn_bGetNearestMicro(void)
 {
     return gs_lUnknown005B1860;
 }
@@ -360,7 +360,7 @@ extern "C" void SND_fn_vGetTargetLabelSound(char *name, int nb_char)
 
 
 /* 0x00462030 */
-extern "C" void __stdcall SND_fn_vDisplayError(unsigned short uwErrNum, char *message)
+extern "C" void SND_fn_vDisplayError(unsigned short uwErrNum, char *message)
 {
     FUN_00467FA0(message, __FILE__, __LINE__);
 }

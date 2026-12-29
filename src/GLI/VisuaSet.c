@@ -224,7 +224,7 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
 }
 
 /* 0x00416920 */
-ACP_tdxHandleToRadiosity __cdecl GLI_hGetRLI(GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex)
+ACP_tdxHandleToRadiosity GLI_hGetRLI(GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex)
 {
     if (ucIndex < hVisualSet->lNumberOfRLI)
         return hVisualSet->d_hRLI[ucIndex];

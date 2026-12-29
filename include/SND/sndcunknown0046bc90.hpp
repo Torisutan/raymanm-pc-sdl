@@ -1,7 +1,6 @@
 #ifndef SND_SNDCUNKNOWN0046BC90_HPP
 #define SND_SNDCUNKNOWN0046BC90_HPP
 
-#include <windows.h>
 #include "FIL/Specif/PC_Path.h"
 #include "SND/sstring.hpp"
 

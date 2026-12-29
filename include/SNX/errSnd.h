@@ -9,18 +9,9 @@ extern "C" {
 #define C_szSndFullName "Sound Module for CPA"
 #define C_szSndDate __DATE__
 
-#undef CPA_EXPORT
-#if defined(CPA_WANTS_IMPORT)
- #define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
- #define CPA_EXPORT __declspec(dllexport)
-#else
- #define CPA_EXPORT
-#endif
 
 #ifndef NO_ACP_MEMORY
 #include "ERM/CpaError.h"
-#include "cpa_expt.h"
 #else
 #ifndef _MMG_H
 #define C_ucErmOpenInfoWindow (0xFF)
@@ -47,30 +38,30 @@ typedef struct tdstErrorMsg_{
 #define __ERRSND_EXTERN
 #endif
 
-__ERRSND_EXTERN CPA_EXPORT  unsigned char g_ucSndModuleId
-#if defined(__DeclareGlobalVariableErrSnd_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRSND_EXTERN unsigned char g_ucSndModuleId
+#if defined(__DeclareGlobalVariableErrSnd_h__)
 = C_ucModuleNotInitialized
 #endif
 ;
 
 #ifdef __ERROR_STRINGS__
 
-__ERRSND_EXTERN CPA_EXPORT  char * g_a_szSndInformationModule[]
-#if defined(__DeclareGlobalVariableErrSnd_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRSND_EXTERN char * g_a_szSndInformationModule[]
+#if defined(__DeclareGlobalVariableErrSnd_h__)
 ={
 #include "SNDext\version.txt"
     , C_szSndFullName,C_szSndDate}
 #endif
 ;
 
-__ERRSND_EXTERN CPA_EXPORT  char * g_szSndModuleName
-#if defined(__DeclareGlobalVariableErrSnd_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRSND_EXTERN char * g_szSndModuleName
+#if defined(__DeclareGlobalVariableErrSnd_h__)
 = "Module Snd"
 #endif
 ;
 
-__ERRSND_EXTERN CPA_EXPORT tdstErrorMsg g_a_stSndTabErr[]
-#if defined(__DeclareGlobalVariableErrSnd_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRSND_EXTERN tdstErrorMsg g_a_stSndTabErr[]
+#if defined(__DeclareGlobalVariableErrSnd_h__)
 ={ 
 #ifdef __FATAL_ERR_SND__   
 	E_uwSndMemoryBlockError, "Cannot allocate main memory-block for sound engine",

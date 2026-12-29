@@ -27,7 +27,6 @@
 #ifndef SND_SMAP_HPP
 #define SND_SMAP_HPP
 
-#include <new.h>
 
 extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);

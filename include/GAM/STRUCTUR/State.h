@@ -3,7 +3,6 @@
 #include <stddef.h>
 #include "MTH/MTH3D.h"
 #include "GAM/GAMLst.h"
-#include "cpa_expt.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,18 +57,18 @@ typedef struct tdstState_
 	unsigned char ucCustomBits;
 } tdstState;
 
-void            *__cdecl fn_hGetStateMechanicsIdCard(tdxHandleToState h_State);
-unsigned char    __cdecl fn_ucGetStateCustomBits(tdxHandleToState h_State);
-signed char      __cdecl fn_scGetSpeedInState(tdxHandleToState h_State);
-tdxHandleToState __cdecl fn_hGetStateToGoInTransition(tdxHandleToTransition h_Transition);
-unsigned char    __cdecl fn_ucGetLinkingTypeInTransition(tdxHandleToTransition h_Transition);
-void             __cdecl fn_vSetLinkingTypeInTransition(tdxHandleToTransition h_Transition, unsigned char ucLinkingType);
-tdxHandleToState __cdecl fn_hGetNextStateInState(tdxHandleToState h_State);
-tdxHandleToTransition __cdecl fn_hIfExistTransitionalWithTargetState(
+void            *fn_hGetStateMechanicsIdCard(tdxHandleToState h_State);
+unsigned char    fn_ucGetStateCustomBits(tdxHandleToState h_State);
+signed char      fn_scGetSpeedInState(tdxHandleToState h_State);
+tdxHandleToState fn_hGetStateToGoInTransition(tdxHandleToTransition h_Transition);
+unsigned char    fn_ucGetLinkingTypeInTransition(tdxHandleToTransition h_Transition);
+void             fn_vSetLinkingTypeInTransition(tdxHandleToTransition h_Transition, unsigned char ucLinkingType);
+tdxHandleToState fn_hGetNextStateInState(tdxHandleToState h_State);
+tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(
     tdxHandleToState h_State, tdxHandleToState h_TargetState);
-long             __cdecl fn_hIfExistProhibitedState(
+long             fn_hIfExistProhibitedState(
     tdxHandleToState h_State, tdxHandleToState h_TargetState);
-extern CPA_EXPORT struct tdstAnim3d_* fn_p_stGetAnimInState(tdxHandleToState h_State);
+extern struct tdstAnim3d_* fn_p_stGetAnimInState(tdxHandleToState h_State);
 
 struct tdstAnim3d_;
 struct tdstState_;

@@ -86,7 +86,7 @@ extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 #include "GLI/Specif/PC_DrawObj.h"
 
 /* 0x0041CB50 */
-unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
+unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
 {
     struct GLD_tdstViewportAttributes_ *p_stVptAttr;
     SECT_tdxHandleOfSectorObject hSectorObject;
@@ -323,6 +323,6 @@ void FUN_0041D3C0(void)
     GLI_g_ucUnknown5AE861 = 0xFF;
 }
 
-void __cdecl GLI_vSetLensFlareRef(void *p_vRef)
+void GLI_vSetLensFlareRef(void *p_vRef)
 {
 }

@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
 #include <stdio.h>
 #include <string.h>
@@ -208,7 +209,7 @@ void PLD_fn_vLoadFix(void)
     for (p_stFile = p_stFile->p_stNext; p_stFile; p_stFile = p_stFile->p_stNext)
     {
         ucLength = (unsigned char)strlen(p_stFile->szName);
-        if (stricmp(&p_stFile->szName[ucLength - 4], ".sav") == 0)
+        if (SDL_strcasecmp(&p_stFile->szName[ucLength - 4], ".sav") == 0)
         {
             p_cName = strrchr(p_stFile->szName, '/');
             *p_cName = 0;
@@ -513,11 +514,11 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         FUN_0042A3A0(0xE2, 1, &p_cAddress, &g_stFixInfo.a20_stObjects[i]->h_3dData->stGLIObjectMatrix);
     p_cAnimAddress = *(char **)p_cAddress;
     PLD_fn_vReadAnimationsBanks(&p_cAnimAddress, 1, 4);
-    if (stricmp(FIL_g_aaszPathRegistry[0], "tribe") == 0 || stricmp(FIL_g_aaszPathRegistry[0], "gametrib") == 0)
+    if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "tribe") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gametrib") == 0)
         SND_fn_bInitDataLoadSnd("Tribe");
-    else if (stricmp(FIL_g_aaszPathRegistry[0], "menu") == 0 || stricmp(FIL_g_aaszPathRegistry[0], "gamemenu") == 0)
+    else if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "menu") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gamemenu") == 0)
         SND_fn_bInitDataLoadSnd("MenuBank");
-    else if (stricmp(FIL_g_aaszPathRegistry[0], "fish") == 0 || stricmp(FIL_g_aaszPathRegistry[0], "gamefish") == 0)
+    else if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "fish") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gamefish") == 0)
         SND_fn_bInitDataLoadSnd("RaymanSF");
     strcpy(szBankName, fn_p_szGetLevelName());
     strrchr(szBankName, 0);

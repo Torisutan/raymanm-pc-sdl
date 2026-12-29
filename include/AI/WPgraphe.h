@@ -25,15 +25,15 @@ typedef struct tdstGraphChainedListNode_ {
     struct tdstGraphChainedListNode_ *p_NextGraphChainedListNode;
 } tdstGraphChainedListNode;
 
-void __cdecl WPG_fn_vReinitGraph(WP_tdHandleOfGraph hGraph);
-void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph);
-WP_tdhGraphNode __cdecl WPG_fn_hCreateNode(WP_tdhWayPoint hWayPoint, long lTypeOfWP);
-void __cdecl WPG_fn_vDestroyNode(WP_tdhGraphNode hNode);
-void __cdecl WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
+void WPG_fn_vReinitGraph(WP_tdHandleOfGraph hGraph);
+void WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph);
+WP_tdhGraphNode WPG_fn_hCreateNode(WP_tdhWayPoint hWayPoint, long lTypeOfWP);
+void WPG_fn_vDestroyNode(WP_tdhGraphNode hNode);
+void WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
                             unsigned long ulCapability, long lWeight);
-long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hWayPoint,
+long WPG_fn_lAddWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hWayPoint,
                                  long lTypeOfWP);
-long __cdecl WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint,
+long WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint,
                                       WP_tdhWayPoint hDstWayPoint, long lWeight,
                                       unsigned long ulCapability);
 long WPG_fn_lChangeLinkCapabilities (WP_tdHandleOfGraph hGraph,

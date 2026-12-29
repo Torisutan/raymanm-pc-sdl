@@ -10,14 +10,6 @@ extern "C" {
 #define C_szINOFullName "Module InOut"
 #define C_szINODate "Nov 21 1997"
  
-#undef CPA_EXPORT
-#if defined(CPA_WANTS_IMPORT)
- #define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
- #define CPA_EXPORT __declspec(dllexport)
-#else
- #define CPA_EXPORT
-#endif
  
  
 #include "ERM/CpaError.h"
@@ -60,28 +52,28 @@ typedef enum e_uwINOErrNumber_{
 #define __ERRINO_EXTERN
 #endif
  
-__ERRINO_EXTERN CPA_EXPORT  unsigned char g_ucINOModuleId
-#if defined(__DeclareGlobalVariableErrINO_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRINO_EXTERN unsigned char g_ucINOModuleId
+#if defined(__DeclareGlobalVariableErrINO_h__)
 = C_ucModuleNotInitialized
 #endif
 ;
  
 #ifdef __ERROR_STRINGS__
  
-__ERRINO_EXTERN CPA_EXPORT  char * g_a_szINOInformationModule []
-#if defined(__DeclareGlobalVariableErrINO_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRINO_EXTERN char * g_a_szINOInformationModule []
+#if defined(__DeclareGlobalVariableErrINO_h__)
 = {C_szINOVersion, C_szINOFullName, C_szINODate}
 #endif
 ;
  
-__ERRINO_EXTERN CPA_EXPORT  char * g_szINOModuleName
-#if defined(__DeclareGlobalVariableErrINO_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRINO_EXTERN char * g_szINOModuleName
+#if defined(__DeclareGlobalVariableErrINO_h__)
 = "Module INO"
 #endif
 ;
  
-__ERRINO_EXTERN CPA_EXPORT  struct tdstErrorMsg_ g_a_stINOTabErr []
-#if defined(__DeclareGlobalVariableErrINO_h__) && !defined(CPA_WANTS_IMPORT)
+__ERRINO_EXTERN struct tdstErrorMsg_ g_a_stINOTabErr []
+#if defined(__DeclareGlobalVariableErrINO_h__)
 ={ 
 #ifdef __FATAL_ERR_INO__   
     E_uwINO_FatalFailedAllocationMem, "Memory allocation failed.",

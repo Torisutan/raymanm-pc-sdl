@@ -6,7 +6,6 @@
 #endif
 
 #if (!defined(GAMECONSOLE))  || defined(WIN32) || defined(WIN95)
-#include <windows.h>
 #endif
 
 #if !defined(GAMECONSOLE)
@@ -127,7 +126,7 @@
 
 
 #if !defined(GAMECONSOLE)  || defined(GENERIC)
-#define FILE_MODE_C_WIN95
+
 #if (defined(_MSC_VER) && !defined(VISUAL))     || (defined(__WACTOMC__) && !defined(WATCOM))
 #pragma message("Macros definitions are not homogenious")
 #endif
@@ -172,24 +171,19 @@
 typedef struct _SND_tdstInitStruct
 {
 #if !defined(GAMECONSOLE) && !defined(GENERIC)
-        HINSTANCE hProcessInstance;
-        HWND hMainWindow;
-        HANDLE hMutexDX;
+        void *hProcessInstance;
+        void *hMainWindow;
+        void *hMutexDX;
 #else
         int bidon;
 #endif
 
 } SND_tdstInitStruct;
 
-#if !defined(GAMECONSOLE) || defined(WIN95) || defined(WIN32)
-#define SND_CALL WINAPI
-#else
-#define SND_CALL
-#endif
 
 typedef unsigned long tdxId;
 
-typedef void (SND_CALL *SND_td_pfn_vSoundCallback)(long par);
+typedef void (*SND_td_pfn_vSoundCallback)(long par);
 
 #define UNINITIALIZED_VALUE 0x12345678
 

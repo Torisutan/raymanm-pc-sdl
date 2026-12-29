@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void __cdecl FUN_00576520(const char *szFormat, ...);
+void FUN_00576520(const char *szFormat, ...);
 
 #ifdef __cplusplus
 }

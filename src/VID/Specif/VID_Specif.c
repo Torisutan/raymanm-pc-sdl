@@ -96,7 +96,7 @@ static AVCodecContext *VIDSPE_fn_p_stOpenDecoder(enum AVMediaType eType, int *p_
 static unsigned char VIDSPE_fn_bOpen(const char *szName, long lVolume)
 {
     VID_tdstPlayer *p_stPlayer = &gs_stPlayer;
-    char szPath[MAX_PATH];
+    char szPath[260];
 
     SDL_strlcpy(szPath, szName, sizeof(szPath));
     FIL_fn_vFindPath(szPath);
@@ -292,7 +292,7 @@ static void FUN_0040BB20(void)
 /* 0x0040B780. A video that is missing or cannot be read is left out */
 void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume)
 {
-    char szFileName[MAX_PATH];
+    char szFileName[260];
     GLD_tdstViewportAttributes stViewAttrib;
     unsigned char ucVideoNumber = VID_g_stGeneralVideos.stNextVideoToPlay.ucVideoNumber;
     double fRatio;

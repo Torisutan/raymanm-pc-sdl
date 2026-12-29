@@ -15,7 +15,7 @@
 #include "AI/ConvCst.h"
 
 /* 0x004EB430 */
-tdstNodeInterpret *__cdecl fn_p_stDefaultActionInit(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stDefaultActionInit(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	char *szTypeParam = NULL;
 	unsigned char ucNbParam = 0;

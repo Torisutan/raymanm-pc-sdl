@@ -442,13 +442,13 @@ extern "C" float FUN_0049CB10(void)
 }
 
 /* 0x0049CB30. The memory of the network code; not the engine's, whose blocks go with a level: a session stays. */
-extern "C" void *__stdcall FUN_0049CB30(size_t uiSize)
+extern "C" void *FUN_0049CB30(size_t uiSize)
 {
     return malloc(uiSize);
 }
 
 /* 0x0049CB70 */
-extern "C" void __stdcall FUN_0049CB70(void *p_vMem)
+extern "C" void FUN_0049CB70(void *p_vMem)
 {
     free(p_vMem);
 }

@@ -7,7 +7,6 @@
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #endif
 
 #define GLI_PC_C_lMaxDefinedPixelFormat 16
@@ -30,19 +29,19 @@ void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned 
 
 
 /* 0x00424C50 */
-long __cdecl TEX_fn_lGetTextureRealHeight(GLI_tdstTexture *p_stTexture)
+long TEX_fn_lGetTextureRealHeight(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealHeight;
 }
 
 /* 0x00424C60 */
-long __cdecl TEX_fn_lGetTextureRealWidth(GLI_tdstTexture *p_stTexture)
+long TEX_fn_lGetTextureRealWidth(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealWidth;
 }
 
 /* 0x00424C70 */
-void TEX_vSetTextureTilingMode(GLI_tdstTexture *p_stTexture, BOOL bTilingX, BOOL bTilingY)
+void TEX_vSetTextureTilingMode(GLI_tdstTexture *p_stTexture, int bTilingX, int bTilingY)
 {
     p_stTexture->ucCyclingMode &= ~3;
     if (bTilingX)
@@ -62,13 +61,13 @@ void TEX_vSetTextureTilingMode(GLI_tdstTexture *p_stTexture, BOOL bTilingX, BOOL
 }
 
 /* 0x00424CC0 */
-void __cdecl FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
+void FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown5 = ucValue;
 }
 
 /* 0x00424CD0 */
-void __cdecl FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
+void FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown6 = ucValue;
 }
@@ -90,7 +89,7 @@ struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex)
 }
 
 /* 0x00424D10 */
-void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
+void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 {
     int i;
 
@@ -103,7 +102,7 @@ void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 }
 
 /* 0x00424D50 */
-void __cdecl GLI_fn_vUnallocAllTextures(void)
+void GLI_fn_vUnallocAllTextures(void)
 {
     int i;
 
@@ -116,7 +115,7 @@ void __cdecl GLI_fn_vUnallocAllTextures(void)
 }
 
 /* 0x00424D80 */
-unsigned long __cdecl GLI_lGetBigestSizeOfTexture(void)
+unsigned long GLI_lGetBigestSizeOfTexture(void)
 {
     int  i;
     long lSize, lBiggest = 0;

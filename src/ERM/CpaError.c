@@ -1,6 +1,3 @@
-#ifdef WIN32
-#include <windows.h>
-#endif
 
 #include "ERM/CpaError.h"
 #include "ERM/PrivErm.h"

@@ -36,7 +36,7 @@
 
 
 /* 0x004E7E10 */
-char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
+char *fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
 {
   char *pszString = NULL;
 
@@ -70,7 +70,7 @@ void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector
 }
 
 /* 0x004E7E80 */
-double __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperObjPerso, WP_tdhWayPoint hWP)
+double fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperObjPerso, WP_tdhWayPoint hWP)
 {
     MTH3D_tdstVector stVertex1, stVertex2;
     MTH3D_tdstVector *p_stTranslation;
@@ -147,7 +147,7 @@ double fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject *p_SuperObjPerso1, H
 }
 
 /* 0x004E8120 */
-double __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
+double fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
 {
     double xRealX, xRealY, xAngle;
 
@@ -169,7 +169,7 @@ double __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
 
 
 /* 0x004E81C0 */
-double __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
+double fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
 {
     double xDeltaAngle = MTH_M_xSub(xAngleToFollow, xAngleFollowed);
 
@@ -251,7 +251,7 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stPara
 }
 
 /* 0x004E8310 */
-unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
+unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
                                                          tdstGetSetParam *p_stParam2)
 {
 	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam1);
@@ -275,7 +275,7 @@ unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stPa
 
 
 /* 0x004E8340 */
-unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
+unsigned char fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
 {
     struct DNM_stDynamics* pstDynamic;
     MS_tdxHandleToDynam h_Dynam;

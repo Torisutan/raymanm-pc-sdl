@@ -1,7 +1,6 @@
 #if !defined(__ACTTABLE_H__)
 #define __ACTTABLE_H__
 
-#include "cpa_expt.h"
 
 struct tdstIntelligence_;
 struct tdstNodeInterpret_;
@@ -87,7 +86,7 @@ struct tdstNodeInterpret_ *fn_p_stGetTableAction(struct tdstIntelligence_ *p_stI
 #undef extern
 #define EXTERN_AI_DLL extern
 
-EXTERN_AI_DLL CPA_EXPORT void fn_vInitActionTable(struct tdstIntelligence_ *p_stIntelligence);
+EXTERN_AI_DLL void fn_vInitActionTable(struct tdstIntelligence_ *p_stIntelligence);
 
 #undef EXTERN_AI_DLL
 

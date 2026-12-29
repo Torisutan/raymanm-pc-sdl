@@ -295,7 +295,7 @@ unsigned char fn_ucGetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 
 
 /* 0x004EB9B0 */
-unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
+unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
                                      AI_tdstMind *p_stMind, tdstGetSetParam *p_stGetSetParam)
 {
     return (fn_ucGetDsgVarValue((void *)M_GetDsgVarAddr(p_stMind, ucId), ucIndex,
@@ -518,7 +518,7 @@ unsigned char fn_ucSetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 
 
 /* 0x004EBBC0 */
-unsigned char __cdecl fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex,
+unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex,
                                      AI_tdstMind *p_stPerso, tdstGetSetParam *p_stGetSetParam)
 {
 	tdeDsgVarTypeId eDsgVarTypeId=M_GetDsgVarType(p_stPerso,ucId);

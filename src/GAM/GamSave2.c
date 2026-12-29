@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "TMR/Specif/SDL_Timer.h"
 #include "CPA_std.h"
 #include <stdio.h>
@@ -8,7 +9,6 @@
 #include "GAM/Specif/PC_Basic.h"
 #include "MMG/CpaMmg.h"
 #include "AI/AITools.h"
-#include <windows.h>
 #include "FIL/Specif/PC_Directory.h"
 #include "GAM/GamOpt.h"
 #include "FIL/Specif/PC_File.h"
@@ -179,7 +179,7 @@ SAV2_tdstElement* SAV2_fn_p_stFindElementByName(char* p_szElementName)
 
     for (p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn; p_stElement != NULL; p_stElement = p_stElement->hNextBrotherDyn)
     {
-        if (_stricmp((char*)p_stElement->p_szElementName, p_szElementName) == 0)
+        if (SDL_strcasecmp((char*)p_stElement->p_szElementName, p_szElementName) == 0)
             return p_stElement;
     }
 

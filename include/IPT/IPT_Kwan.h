@@ -6,17 +6,7 @@
 #endif
 
 #include "IPT/IPT_Hdl.h"
-#include "cpa_expt.h"
 
-#if !defined(CPA_EXPORT)
-#if defined(CPA_WANTS_IMPORT)
-#define CPA_EXPORT __declspec(dllimport)
-#elif defined(CPA_WANTS_EXPORT)
-#define CPA_EXPORT __declspec(dllexport)
-#else
-#define CPA_EXPORT
-#endif
-#endif
 
 #if defined(__cplusplus)
 extern "C"
@@ -56,8 +46,8 @@ unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdxHandleToKeyWordElement _
 unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdxHandleToKeyWordElement _hKeyWordElement);
 
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *hKeyWordElement);
-unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement);
+unsigned char IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *hKeyWordElement);
+unsigned char IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement);
 
 extern float IPT_KW_a_xCorrectionTable[46];
 

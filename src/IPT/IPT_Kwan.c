@@ -88,7 +88,7 @@ enum { IPT_C_lAxisCapsRangeOffset = offsetof(INO_PC_tdstAxisDeviceCaps, a_stAxis
                                   + offsetof(INO_tdstAxisCaps, m_lRange) };
 
 /* 0x00404810 */
-unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement)
+unsigned char IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement)
 {
     unsigned char ucIsValid = IPT_C_FALSE;
 
@@ -105,7 +105,7 @@ unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryEl
 
 
 /* 0x00404840 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     IPT_tdfn_bIsKeyWordValid *p_fn_bFunction;
@@ -120,7 +120,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *_hKeyWordEl
 }
 
 /* 0x004048A0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -134,7 +134,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement *_hKeyWo
 
 
 /* 0x004048E0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_Or(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_Or(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -148,7 +148,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Or(IPT_tdstKeyWordElement *_hKeyWor
 
 
 /* 0x00404920 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -160,7 +160,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement *_hKeyWo
 
 
 /* 0x00404940 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_KeyJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -176,7 +176,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustPressed(IPT_tdstKeyWordEleme
 }
 
 /* 0x004049A0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -193,7 +193,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdstKeyWordElem
 
 
 /* 0x00404A00 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_KeyPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -213,7 +213,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyPressed(IPT_tdstKeyWordElement *
 }
 
 /* 0x00404A60 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -234,7 +234,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdstKeyWordElement 
 
 
 /* 0x00404AC0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -268,7 +268,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdstKeyWordEleme
 }
 
 /* 0x00404BF0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -302,7 +302,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdstKeyWordElem
 }
 
 /* 0x004057E0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -324,7 +324,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdstKeyWord
 }
 
 /* 0x00405880 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -346,7 +346,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdstKeyWor
 }
 
 /* 0x00405920 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -368,7 +368,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdstKeyWordElem
 }
 
 /* 0x004059B0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -390,7 +390,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdstKeyWordEle
 }
 
 /* 0x00405B70 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -425,7 +425,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdstK
 }
 
 /* 0x00405A40 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -459,7 +459,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdstKe
 }
 
 /* 0x00405CB0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -497,7 +497,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdstKeyWor
 }
 
 /* 0x00405DB0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -535,7 +535,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(IPT_tdstKeyWo
 }
 
 /* 0x00404D30 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -591,7 +591,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdstKeyWordElement *
 }
 
 /* 0x00404E20 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -634,7 +634,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdstKeyWordElement 
 }
 
 /* 0x00405080 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
     unsigned long   ulJoyNumber;
@@ -703,7 +703,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdstKeyWor
 }
 
 /* 0x004052F0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
     unsigned long   ulJoyNumber;
@@ -765,7 +765,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdstKeyWo
 }
 
 /* 0x00405540 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
     unsigned long   ulJoyNumber;
@@ -841,7 +841,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdst
 }
 
 /* 0x00404F10 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     long           ulJoyNumber;
@@ -888,7 +888,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdstKeyWordEle
 }
 
 /* 0x00405EB0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -903,7 +903,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdstKeyWord
 
 
 /* 0x00405EE0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -918,7 +918,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdstKeyWordElem
 
 
 /* 0x00405F10 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -933,7 +933,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdstKeyWo
 
 
 /* 0x00405F40 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -975,7 +975,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdstKeyWordEl
 
 
 /* 0x00405F70 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_TRUE;
     unsigned long i;
@@ -991,7 +991,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement *_h
 
 
 /* 0x00405FB0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKey(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_SequenceKey(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
 
@@ -1013,7 +1013,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKey(IPT_tdstKeyWordElement 
 
 
 /* 0x00406030 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
 
@@ -1035,7 +1035,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdstKeyWordEleme
 
 
 /* 0x004060B0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     unsigned long ulPadNumber;
@@ -1060,7 +1060,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement 
 
 
 /* 0x00406130 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     unsigned long ulPadNumber;
@@ -1085,7 +1085,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordEleme
 
 
 /* 0x00406290 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     INO_tdstDevice *hDevice;
@@ -1134,7 +1134,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdstKeyWordEle
 }
 
 /* 0x004061B0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     unsigned char ucReturn;
     INO_tdstDevice *hDevice;
@@ -1193,7 +1193,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdstKeyWordElemen
 }
 
 /* 0x00406340 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     if (IPT_PC_g_bMouseEnabled == 0)
         IPT_g_hNextParameter = _hKeyWordElement + 2;
@@ -1228,7 +1228,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordEle
 
 
 /* 0x00406360 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     long            bReturn = IPT_C_FALSE;
     INO_tdstDevice *hDev;
@@ -1259,7 +1259,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdstKeyWordEl
 }
 
 /* 0x004064E0 */
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MousePressed(IPT_tdstKeyWordElement *_hKeyWordElement)
+unsigned char IPT_fn_bIsKeyWordValid_MousePressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
     long            bReturn = IPT_C_FALSE;
     INO_tdstDevice *hDev;

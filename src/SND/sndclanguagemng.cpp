@@ -4,8 +4,6 @@
 using namespace usnd;
 
 /* 0x0047A890 */
-SND_M_SingleInst(CLanguageMng)
-
 CLanguageMng &DAT_006271AC = SND_M_LookupSingleInst(CLanguageMng);
 
 /* 0x0047A900 */

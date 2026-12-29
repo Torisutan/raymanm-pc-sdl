@@ -243,7 +243,7 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 /* 0x0056BF50 */
 
 /* 0x0056A070 */
-void __cdecl COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision *p_stGV)
+void COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision *p_stGV)
 {
     double           xSqrDistance;
     double           xDistance;
@@ -277,7 +277,7 @@ void __cdecl COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision *p_stGV)
 }
 
 /* 0x0056A160 */
-void __cdecl COL_fn_vUseInitialSphere(COL_tdstGVForCollision *p_stGV)
+void COL_fn_vUseInitialSphere(COL_tdstGVForCollision *p_stGV)
 {
     double           xTmpRadius;
     MTH3D_tdstVector stTmpVector;
@@ -297,7 +297,7 @@ void __cdecl COL_fn_vUseInitialSphere(COL_tdstGVForCollision *p_stGV)
 }
 
 /* 0x0056A1D0 */
-void __cdecl COL_fn_vUseEnlargeSphere(COL_tdstGVForCollision *p_stGV)
+void COL_fn_vUseEnlargeSphere(COL_tdstGVForCollision *p_stGV)
 {
     double           xTmpRadius;
     MTH3D_tdstVector stTmpVector;
@@ -317,7 +317,7 @@ void __cdecl COL_fn_vUseEnlargeSphere(COL_tdstGVForCollision *p_stGV)
 }
 
 /* 0x0056A240 */
-void __cdecl
+void 
 COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
                                           MTH3D_tdstVector       *p_stNormal)
 {
@@ -476,7 +476,7 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
 }
 
 /* 0x0056AAC0 */
-ACP_tdxBool __cdecl
+ACP_tdxBool 
 COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(COL_tdstGVForCollision *p_stGV,
                                                      ACP_tdxBool bFaceMapInsteadOfIndexedTriangle)
 {
@@ -644,7 +644,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles ( COL_
 }
 
 /* 0x0056B2D0 */
-void __cdecl COL_fn_vCollideStaticSphereWithStaticSphere(COL_tdstGVForCollision *p_stGV)
+void COL_fn_vCollideStaticSphereWithStaticSphere(COL_tdstGVForCollision *p_stGV)
 {
     MTH_tdxReal xRadiusSum;
 
@@ -887,7 +887,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticOctree ( COL_tdstGVForCollisio
 }
 
 /* 0x0056BBC0 */
-void __cdecl
+void 
 COL_fn_vCollideStaticElementSpheresWithStaticElements(COL_tdstGVForCollision *p_stGV)
 {
     long         a_DEF_lBitsFieldOfCollisionsWithBoundingBox[COL_C_xMaxStaticBoundingBoxes];

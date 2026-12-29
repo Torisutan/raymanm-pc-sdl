@@ -41,7 +41,7 @@
 #include "GLI.h"
 
 /* 0x0040DCA0 */
-void __cdecl GLI_fn_vDrawMirror(int bDetected)
+void GLI_fn_vDrawMirror(int bDetected)
 {
     GLI_BIG_GLOBALS->lAMirrorIsDetected = (bDetected != 0) ? 3 : 0;
 }

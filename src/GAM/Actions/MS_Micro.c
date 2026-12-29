@@ -28,7 +28,7 @@
 #include "SND/sndmicro.h"
 #include "SND/sndslider.h"
 
-void __cdecl fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
+void fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
 
 
 extern void fn_vDeleteMicro(tdstEngineObject* _hEngObj);
@@ -82,7 +82,7 @@ MS_tdxHandleToMicro fn_h_MicroRealAlloc()
 
 
 /* 0x0043F720 */
-void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
+void fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
 {
    if (p_stObject==NULL)
       M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -274,7 +274,7 @@ extern int fn_rGetMicroTangentY(int s32_ObjectId);
 extern int fn_rGetMicroTangentZ(int s32_ObjectId);
 extern int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector);
 extern long RetMicroSonoreFILTRE(long lObj);
-void __cdecl fn_vInitMicrosFunction(void)
+void fn_vInitMicrosFunction(void)
 {
    tdstAllRetMicroSound st_pfnRetMicroSound;
 
