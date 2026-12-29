@@ -113,7 +113,7 @@ GLD_tdstDevice * GLD_pGetDevice(GLD_tdhDevice hDev)
 /* 0x0040CEA0 */
 int GLD_bClearDevice(short hDev)
 {
-    return GLD_bClearDeviceWithChoice(*(unsigned long *)&hDev, 3);
+    return GLD_bClearDeviceWithChoice(hDev, 3);
 }
 
 

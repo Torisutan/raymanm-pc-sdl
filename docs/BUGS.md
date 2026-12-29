@@ -36,6 +36,7 @@
 | 32 | `AI/ProcRay2.c`, a date as text; `GAM/Engine.c`, `Initeng.c`, `SnapShot.c`, paths of the data; `NET/netgamehostinit.cpp`, `netonline.cpp`, `netgamelog.cpp` | The text can be longer than its buffer: a year of five digits (a time of more than 62 minutes), a long game folder, long names in the host's settings. | Buffers for the longest text. |
 | 33 | `GAM/Basic.c` `fn_lAToI`, the number behind the name of a level | The test for a wrong text can never be true (`< '0'` and `> '9'`), so the error is never reported. | `or`. |
 | 34 | `AGO/AGO.c` `AGO_vAddParticleContd`, particles of the second kind | They take a position and a direction of four numbers and get vectors of three: the fourth is read from behind the variable. Nothing uses it. | Vectors of four numbers, the last one 1 as in the original's other call. |
+| 35 | `GLI/DevVpt.c` `GLD_bClearDevice` | The device's number of 16 bits is read as one of 32. | Read as what it is. |
 
 # Original bugs still open
 
