@@ -25,13 +25,18 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 7. **Oversights of the original are repaired (user, 2026-12-29)**, also where a level then looks different: what the developers
    evidently meant, shown by the code or the data, not new effects. Each repair is a commit of its own with its row in
    `docs/BUGS.md`. A repair that changes the engine state in the scenarios says which lines change and why.
+8. **Written as Ubisoft would have, for several systems (user, 2026-12-29).** PSP, Wii and other systems are planned, with LAN games
+   between all of them. What depends on a system goes into the module's `Specif` folder, in a file with the system's prefix (`PC_`
+   as in the original, `SDL_` for what all SDL systems share), or behind the system's fence, as the original does for `U64` and
+   `NITRO`. The module's common code knows no system. Decision 3 then means: one renderer for each system, in `GLI/Specif`,
+   chosen when building; still no driver interface. SDL_GPU does not exist on the PSP or the Wii.
 
 ## Rules
 
 - Keep the engine's modules, file layout, data structures and naming style (CPA: `fn_v`, `p_st`, `ul`, `/* */`).
-- No layers the port does not need: no DLL export machinery, console or editor branches, or build option for
-  something that is always on. Removed code is deleted, not fenced; the decomp keeps the original.
-- Platform code calls SDL directly in the module that owns it. No emulation of Win32 APIs, no `#define` of Win32 names.
+- No layers the port does not need: no DLL export machinery, editor branches, branches for systems that are not planned, or build
+  option for something that is always on. Removed code is deleted, not fenced; the decomp keeps the original.
+- Platform code calls SDL directly in the `Specif` files of the module that owns it (decision 8). No emulation of Win32 APIs, no `#define` of Win32 names.
 - Never guess a name. `FUN_`/`DAT_` stay until evidence names them. Keep the retail address comments.
 - A departure from retail behaviour gets a row in `docs/DEVIATIONS.md`; every original bug found gets one in `docs/BUGS.md`,
   every error of the decompilation one in `docs/DECOMP_ERRORS.md`, also when it is not fixed yet.
@@ -111,7 +116,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [ ] scenarios and levels against the baseline
 - [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
 - [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
-- [ ] sockets portable (Winsock / BSD), threads and shared-memory objects of the network code portable
+- [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
+- [ ] sockets portable (Winsock / BSD, in `NET/Specif`), threads and shared-memory objects of the network code portable
+- [ ] LAN packets the same on every system: byte order, sizes and layout fixed, for big-endian systems (Wii) too
 - [ ] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address
 - [ ] LAN entry in the main menu, in the front end's own style (see State)
 - [ ] ping without `ICMP.dll`
@@ -124,6 +131,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] level loader that converts the 32-bit image to native structures, using the `.ptr` tables and typed layouts
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS
 - [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
+- [ ] the loader and the save files also convert the byte order (Wii)
 
 ### Phase 7: player features
 - [ ] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5)
@@ -137,6 +145,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] decision with the user: existing emulator (`ubi-gs`, `ubisoft_gameservice`), own small lobby/relay, or both
 - [ ] configurable server address; no default server without the user's decision
 - [ ] proof: a race between two networks
+
+### Phase 9: consoles
+- [ ] PSP, Wii, then others: toolchain, memory needed against memory there, renderer, input, sound, files, each in `Specif`
+- [ ] proof: scenarios against the baseline as far as the system's arithmetic allows; a LAN race between a console and a PC
 
 ## State
 
