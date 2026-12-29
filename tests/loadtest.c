@@ -42,6 +42,8 @@ void *SND_fn_pstGetBlockEventFromId(unsigned int uiId) { return (void *)(unsigne
 void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc) { return malloc(ulSize); }
 void HMU_fn_vFree(void *p_vPointer, unsigned char bTempFree) { free(*(void **)p_vPointer); *(void **)p_vPointer = NULL; }
 void HMU_fn_vSetMemoriesInBinaryMode(void) {}
+void HMU_fn_vSetActualNormalMemoryBlock(unsigned char ucBlocNumber) {}
+unsigned char HMU_fn_ucGetActualNormalMemoryBlockUsed(void) { return 0; }
 
 void fn_vFileNotFound(char *_szFileName)
 {
@@ -330,9 +332,24 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
     fn_vLoadInside(xAddress + 0x18, &GAM_g_stLoadAlways);
 }
 
+/* the sum of the first objects loaded from the fixed area; a level may load more of them */
+static unsigned long fn_ulSumOfFix(unsigned long ulNbObjects)
+{
+    MNC_tdstObject *p_stObject;
+    unsigned long i, j, ulSum = 0;
+
+    for (i = 1; i < ulNbObjects; i++)
+    {
+        p_stObject = &gs_a_stImage[0].d_stObject[i];
+        for (j = 0; j < p_stObject->lNumber * p_stObject->p_stLoader->ulSize; j++)
+            ulSum = ulSum * 31 + (unsigned char)p_stObject->p_cObject[j];
+    }
+    return ulSum;
+}
+
 int main(int argc, char **argv)
 {
-    unsigned long i, ulReached, ulPointers;
+    unsigned long i, ulReached, ulPointers, ulNbInFix = 0, ulSum = 0;
     MNC_tdxAddress xArea;
     long lArea;
 
@@ -349,8 +366,13 @@ int main(int argc, char **argv)
             fn_vLoadFix(xArea);
         else
             fn_vLoadLevel(xArea);
+        MNC_fn_vFinishLoad();
+        if (lArea == 0)
+        {
+            ulNbInFix = gs_a_stImage[0].ulNbObjects;
+            ulSum = fn_ulSumOfFix(ulNbInFix);
+        }
     }
-    MNC_fn_vFinishLoad();
     for (lArea = 0; lArea < 2; lArea++)
     {
         fn_vCheckEvents(gs_a_xEvents[lArea]);
@@ -373,9 +395,11 @@ int main(int argc, char **argv)
         }
         printf("area %ld: %lu objects, %lu of %lu pointers\n", lArea, gs_a_stImage[lArea].ulNbObjects, ulReached, ulPointers);
     }
-    for (lArea = 0; lArea < 2; lArea++)
+    for (lArea = 1; lArea >= 0; lArea--)
     {
         MNC_fn_vCloseImage(lArea);
+        if (lArea == 1 && fn_ulSumOfFix(ulNbInFix) != ulSum && gs_ulErrors++ < 20)
+            printf("the level leaves the fixed area changed\n");
         free(gs_a_ucReached[lArea]);
         free(gs_a_p_stOwner[lArea]);
     }

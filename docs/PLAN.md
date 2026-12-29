@@ -67,7 +67,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - Direct3D 8 calls: `GLI`, mostly `GLI/Specif` (about 40 methods, fixed function, one vertex declaration).
   Bink: `VID/Specif/VID_Specif.c`.
   Sockets: `NET/netgamesocket.cpp`, `netgameudp.cpp` and a few small users. ICMP: `NET/netgameping.cpp`.
-- Level data: `.lvl` image plus `.ptr` pointer table, read by `MNC/load/loadarea.c` and `PLD/pld_call.c`.
+- Level data: `.lvl` image plus `.ptr` pointer table, read by `MNC/load/loadobj.c`, the loaders in the modules' `Specif` folders and `PLD/pld_call.c`.
 - Network: 77 files, about 20,000 lines. Bit-packed messages (`netbits`), shared variables (`netshared*`), dead
   reckoning (`netreckon`), LAN list by UDP (`netlan*`, `netgamelan*`), Ubi.com service (`netgame*`, `netonline`).
   The LAN list is constructed with 0xA028 (41000), which is its UDP port (`docs/NETWORK.md`).
@@ -143,8 +143,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     - [x] scripts (`AI`)
     - [x] what is left: saved values, demo, input, texts, videos, random numbers, sound events, banks of the animations; the test follows every
       pointer of the levels and the fixed areas (the manager of the cutscenes is in Arena's files only)
-    - [ ] the heads of the files read through the core (`PLD`); the links behind the `.ptr` table on the loaded objects of the fixed area
-  - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
+    - [x] the heads of the files read through the core (`PLD`); the links behind the `.ptr` table on the loaded objects of the fixed area
+  - [x] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
   - [ ] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
   - [ ] its sounds, which stand in `Sound.cnt` instead of loose files
   - [ ] the new commands its menu uses; the menu appears
@@ -191,7 +191,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 1: the module loaders (decision 9), Rayman M first, after `docs/LEVELDATA.md`. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** the texts scripts write into (last row of `docs/BUGS.md`), then Phase 5, Rayman Arena step 1: Arena's layouts and command numbers in the loaders. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
@@ -208,7 +208,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   included. Run in WSL without a graphics card.
   20 pictures of four scenarios, drawn by Mesa on the processor, against Windows: mean difference below 0.9 of 255, no pixel more than 24
   apart. Not tried: a real graphics card, a window, sound, videos and input there.
-- **Sanitizers (gcc, 32-bit Linux):** no findings in the 12 scenarios with LAN, 8 level runs and the network test over all recordings.
+- **Sanitizers (gcc, 32-bit Linux):** in the 12 scenarios with LAN, 8 level runs and the network test over all recordings, with each loaded list in an
+  allocation of its own, one finding is left: the texts scripts write into (last row of `docs/BUGS.md`).
   The crash of the sound thread seen on Linux was never caught again: two faults were found where it happened and repaired (`docs/BUGS.md`),
   and 36 of 36 runs passed after that. If it comes back, it had another cause.
 - Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.

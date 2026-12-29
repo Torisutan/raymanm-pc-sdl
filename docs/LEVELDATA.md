@@ -62,3 +62,6 @@ Places that a loader must treat apart:
   of events may lead into other data; nothing reads it.
 - `hLastCollidedGoThroughMaterial` holds 0xCDCDCDCD (memory never set) and some `hCollideMaterial` -1: no addresses.
 - Levels point into the fixed area; the fixed area points into a level only through the links behind the level's `.ptr` table.
+- Bounding volumes of a super object: with flag 0x10 a box, two corners (6 numbers), else a sphere, radius and centre (4).
+- An always object has room behind its own mind for the mind of any model, with states, action tables, variables and their start values:
+  the clone is built there in one piece. The files hold it, the port makes it when the level is loaded (`fn_vAllocMindForAlways`).

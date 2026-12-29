@@ -333,7 +333,6 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 
 void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 
-unsigned long DAT_007C8FE0;
 
 /* 0x00403B00 */
 

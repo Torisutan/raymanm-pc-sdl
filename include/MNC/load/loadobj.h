@@ -30,7 +30,7 @@ extern const MNC_tdstLoader MNC_g_stLoadPointers;
 
 /* the area's .lvl and .ptr (name without extension); returns the address of its first byte, 0: no file. The area before is freed */
 MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, long _lAreaId);
-/* the image and all that was built from it */
+/* the image and all that was built from it; other areas get back the pointers that this one had changed */
 void MNC_fn_vCloseImage(long _lAreaId);
 
 unsigned char MNC_fn_ucRead(MNC_tdxAddress _xAddress);
@@ -50,7 +50,8 @@ void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoad
 MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, long _lNumber);
 /* a text with its closing 0 */
 void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress);
-/* what stands inside the structure being filled and has pointers leading to it (the anchor of a list, a matrix) */
+/* what stands inside the structure being filled and has pointers leading to it (the anchor of a list, a matrix), or a variable of the game;
+   it is cleared first */
 void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber);
 /* a field of the structure being filled that pointers lead to; the structure itself is loaded as usual */
 void MNC_fn_vLoadPlace(void *_p_vField, MNC_tdxAddress _xAddress);
@@ -59,7 +60,9 @@ void MNC_fn_vLoadPlace(void *_p_vField, MNC_tdxAddress _xAddress);
 void MNC_fn_vLoadReference(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader);
 /* what was loaded from an area with this loader */
 void MNC_fn_vForEachObject(long _lAreaId, const MNC_tdstLoader *_p_stLoader, void (*_p_fn_vDo)(void *_p_vObject));
-/* fills all that was asked for */
+/* memory that lives as long as the area, all 0 */
+void *MNC_fn_p_vAlloc(long _lAreaId, unsigned long _ulSize);
+/* fills all that was asked for, then sets the pointers in other areas that the opened ones change (the links behind the table of a .ptr) */
 void MNC_fn_vFinishLoad(void);
 
 #endif

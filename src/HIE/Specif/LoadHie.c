@@ -15,6 +15,7 @@ const MNC_tdstLoader HIE_g_stLoadSuperObject = { "HIE_tdstSuperObject", fn_vLoad
 static void fn_vLoadSuperObject(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct HIE_tdstSuperObject_ *p_stSuperObject = (struct HIE_tdstSuperObject_ *)_p_vObject;
+    long lNbReals;
 
     p_stSuperObject->ulTypeOfLinkedObject = MNC_fn_ulRead(_xAddress + 0x00);
     switch (p_stSuperObject->ulTypeOfLinkedObject)
@@ -45,8 +46,10 @@ static void fn_vLoadSuperObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stSuperObject->lLastComputeFrame = MNC_fn_lRead(_xAddress + 0x28);
     p_stSuperObject->lDrawModeMask = MNC_fn_lRead(_xAddress + 0x2C);
     p_stSuperObject->ulFlags = MNC_fn_ulRead(_xAddress + 0x30);
-    MNC_fn_vLoad(&p_stSuperObject->hVisualBoundingVolume, _xAddress + 0x34, &MNC_g_stLoadFloats, 4);
-    MNC_fn_vLoad(&p_stSuperObject->hCollideBoundingVolume, _xAddress + 0x38, &MNC_g_stLoadFloats, 4);
+    /* two corners of a box, or the radius and the centre of a sphere */
+    lNbReals = HIE_fn_SO_bHasABoxBoundingVolume(p_stSuperObject) ? 6 : 4;
+    MNC_fn_vLoad(&p_stSuperObject->hVisualBoundingVolume, _xAddress + 0x34, &MNC_g_stLoadFloats, lNbReals);
+    MNC_fn_vLoad(&p_stSuperObject->hCollideBoundingVolume, _xAddress + 0x38, &MNC_g_stLoadFloats, lNbReals);
     MNC_fn_vReadFloats(&p_stSuperObject->stSemiLookAtVector, _xAddress + 0x3C, 3);
     p_stSuperObject->fTransparenceLevel = MNC_fn_xRead(_xAddress + 0x48);
     p_stSuperObject->ulOutlineColor = (unsigned int)MNC_fn_lRead(_xAddress + 0x4C);

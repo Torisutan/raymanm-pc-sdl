@@ -409,6 +409,37 @@ tdstIntelligence *fn_p_stSimulateAllocIntelligence(
     return p_stIntelligence;
 }
 
+static unsigned long fn_ulGetSizeOfIntelligence(tdstScriptAI *p_stScriptAI)
+{
+    unsigned long ulSize;
+
+    if (p_stScriptAI == NULL || p_stScriptAI->ulNbComport == 0)
+        return 0;
+    ulSize = sizeof(tdstIntelligence);
+    if (p_stScriptAI->ucActionTableNbEntry != 0)
+        ulSize += sizeof(tdstActionTable) + p_stScriptAI->ucActionTableNbEntry * sizeof(tdstActionTableEntry);
+    return ulSize;
+}
+
+/* what fn_vSimulateMindAllocationFromAnotherMind needs for a copy of this mind */
+unsigned long fn_ulGetSizeOfMindWithoutAIModel(AI_tdstMind *p_stMind)
+{
+    AI_tdstAIModel *p_stAIModel = AI_M_p_stGetAIModel(p_stMind);
+    unsigned long ulSize = sizeof(AI_tdstMind);
+
+    if (p_stAIModel == NULL)
+        return ulSize;
+    ulSize += fn_ulGetSizeOfIntelligence(AI_M_p_stGetIntelligenceScriptAIModel(p_stAIModel));
+    ulSize += fn_ulGetSizeOfIntelligence(AI_M_p_stGetReflexScriptAIModel(p_stAIModel));
+    if (AI_M_p_stGetDsgVar(p_stMind) != NULL && AI_M_p_stGetDsgVar(p_stMind)->ulSize != 0)
+    {
+        ulSize += sizeof(tdstDsgMem) + AI_M_p_stGetDsgVar(p_stMind)->ulSize;
+        if (p_stMind->p_stDsgMem->p_cDsgMemBufferInit != NULL)
+            ulSize += AI_M_p_stGetDsgVar(p_stMind)->ulSize;
+    }
+    return ulSize;
+}
+
 /* 0x004C6890 */
 void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
                                                        AI_tdstMind *p_stMindDst)

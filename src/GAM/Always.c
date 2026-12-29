@@ -23,6 +23,8 @@ static int g_swAlwaysNumber = -1;
 #include "GAM/Actions/3dData.h"
 
 #include "AI.h"
+#include "AI/AI_Proto.h"
+#include "MNC/load/loadobj.h"
 
 #include "GAM/Family.h"
 
@@ -78,6 +80,36 @@ void fn_vKillAllAlwaysModel(void)
         }
         h_AlwaysModelChild = h_AlwaysModelNextChild;
         h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;
+    }
+}
+
+/* an always object gets the mind of the model it is made from, with all that belongs to it in one piece: the files have the room behind
+   its own mind, here it is made when the level is loaded, for the largest one */
+void fn_vAllocMindForAlways(void)
+{
+    ALW_tdxHandleToModelList h_AlwaysModelChild;
+    MS_tdxHandleToBrain h_Brain;
+    AI_tdstMind *p_stMind;
+    unsigned long ulSize, ulMaxSize = 0;
+    unsigned long i;
+
+    LST2_M_DynamicForEachElementOf(&(g_stAlways.ALW_h_LstAlwaysModel), h_AlwaysModelChild, i)
+    {
+        h_Brain = h_AlwaysModelChild->p_stAlwaysObject->h_Brain;
+        if (h_Brain == NULL || h_Brain->p_stMind == NULL)
+            continue;
+        ulSize = fn_ulGetSizeOfMindWithoutAIModel(h_Brain->p_stMind);
+        if (ulSize > ulMaxSize)
+            ulMaxSize = ulSize;
+    }
+    for (i = 0; i < g_stAlways.ulMaxNumberOfAlways; i++)
+    {
+        h_Brain = g_stAlways.d_stAlwaysEngineObjectInit[i].h_Brain;
+        if (h_Brain == NULL || h_Brain->p_stMind == NULL || ulMaxSize == 0)
+            continue;
+        p_stMind = (AI_tdstMind *)MNC_fn_p_vAlloc(1, ulMaxSize);
+        *p_stMind = *h_Brain->p_stMind;
+        h_Brain->p_stMind = p_stMind;
     }
 }
 

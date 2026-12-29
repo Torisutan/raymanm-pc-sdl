@@ -41,6 +41,7 @@ void fn_vLastDesinitAlwaysStructure();
 
 extern void fn_vAddAnAlwaysModel(struct tdstEngineObject_ *p_stAlwaysObject);
 void fn_vKillAllAlwaysModel();
+void fn_vAllocMindForAlways(void);
 void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType);
 extern unsigned char fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject);
 extern unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject);

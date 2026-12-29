@@ -27,7 +27,7 @@
 #include "GLI/Init_Gli.h"
 #include "GLI/Material.h"
 #include "GLI/Specif/PC_Texture.h"
-#include "MNC/load/loadarea.h"
+#include "MNC/load/loadobj.h"
 #include "PLD/pld_call.h"
 #include "PLD/pld_path.h"
 #include "SHW/ShadDraw.h"
@@ -35,6 +35,21 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "ERM/Specif/cpaer.h"
 #include "SND/sndunknown00460430.h"
+#include "COL/Specif/LoadCol.h"
+#include "FON/Specif/LoadFon.h"
+#include "GAM/Specif/LoadAnim.h"
+#include "GAM/Specif/LoadGam.h"
+#include "GAM/Specif/LoadObj.h"
+#include "GEO/Specif/LoadGeo.h"
+#include "GLI/Specif/LoadGli.h"
+#include "HIE/Specif/LoadHie.h"
+#include "IPT/Specif/LoadIPT.h"
+#include "ISI/Specif/LoadISI.h"
+#include "RND/Specif/LoadRnd.h"
+#include "SAI/Specif/LoadSAI.h"
+#include "SND/Specif/LoadSnd.h"
+#include "VID/VID_Pub.h"
+#include "VID/Specif/LoadVid.h"
 
 extern tdstStackInfos g_tdstStackInfos[100][13];
 extern void *g_ax_pA3dGENERAL[100];
@@ -50,30 +65,6 @@ extern void *g_ax_pKeyFrames[100];
 extern void *g_ax_pEvents[100];
 extern void *g_ax_pMorphData[100];
 extern void *g_ax_pDeformations[100];
-unsigned short DAT_005AF158[241] =
-{
-    0x1, 0x1, 0x80, 0xC, 0x30, 0x9C, 0x10, 0x18, 0x158, 0x190, 0xC, 0xC,
-    0x14, 0x64, 0xC, 0x120, 0x8, 0x28, 0xC, 0xC, 0x38, 0x34, 0xC, 0x10,
-    0xC, 0xC, 0xC, 0x8, 0x26, 0x10, 0x8, 0xC, 0xC, 0x3C, 0x10, 0x10,
-    0xC, 0x14, 0x18, 0x4, 0x2, 0x54, 0x4C, 0x4C, 0xC, 0x8, 0x38, 0x4,
-    0x4, 0x8, 0x8, 0xC, 0x8, 0x10, 0x70, 0x2C, 0x24, 0x8, 0xC, 0x10,
-    0x8, 0x8, 0x8, 0x188, 0xCC, 0xC, 0x48, 0x18, 0x10, 0x8, 0x18, 0x6,
-    0x6, 0x4, 0x24, 0x20, 0x2, 0x2, 0x10, 0x44, 0xC, 0x24, 0x4, 0x24,
-    0x6, 0x8, 0x8, 0x8, 0x8, 0x64, 0xC, 0x14C, 0x1D4, 0x328, 0x14C, 0x88,
-    0x154, 0x16C, 0x28, 0x1C, 0x10, 0x7C, 0x1C, 0x1C, 0x10, 0x6, 0xDC, 0x1ADC,
-    0xC, 0x124, 0x20, 0x1, 0x1, 0x14, 0x18, 0x110, 0x1C, 0xC, 0xC, 0xC,
-    0xC, 0x20, 0x8, 0x8, 0x8, 0x4, 0x10, 0x10, 0x10, 0x18, 0xC, 0x68,
-    0x8, 0x60, 0x14, 0xC, 0x7C, 0x258, 0x14, 0xE0, 0x24, 0x10, 0x8, 0xC,
-    0xC, 0xC, 0xC, 0xC, 0xC, 0x4C, 0x8, 0x18, 0x2C, 0x10, 0xC, 0x8,
-    0x8, 0x8, 0x1C, 0x18, 0x18, 0x10, 0xC, 0x40, 0x18, 0xC, 0x10, 0x8,
-    0xC, 0x8, 0x8, 0xC, 0xC, 0xC, 0x8, 0xC, 0x8, 0xC, 0xC, 0xC,
-    0xC, 0xC, 0xC, 0xC, 0x14, 0x14, 0x3C, 0x4, 0xE, 0x10, 0x24, 0xC,
-    0x1C, 0xC, 0x14, 0x24, 0x14, 0xC, 0x8, 0xC, 0x14, 0x8, 0x28, 0xC,
-    0x8, 0xC, 0xDC, 0x10, 0xC, 0x10, 0xC, 0x14, 0xC, 0x14, 0x6, 0xDC,
-    0x4, 0x4, 0x8, 0x18, 0x4, 0xC, 0x48, 0x2A, 0x40, 0x10, 0x54, 0xE,
-    0x6, 0x12B2, 0x18, 0x8, 0x4, 0x4, 0x70, 0xF0, 0x8, 0x10, 0x34, 0xC,
-    0x10,
-};
 char DAT_006152F8[8] = {0};
 char DAT_005AF33C[8] = "I";
 char szLastFixLoaded[2 * FIL_PATH_BUFFER_SIZE];
@@ -84,29 +75,15 @@ typedef struct PLD_tdstLinksOfSuperObject_
 PLD_tdstLinksOfSuperObject *g_a_LinksOfSuperObjectInFix;
 
 
-/* 0x0042A380 */
-void FUN_0042A380(unsigned long *p_ulValue, unsigned long ulAlign)
-{
-    if (*p_ulValue % ulAlign)
-        *p_ulValue = *p_ulValue - *p_ulValue % ulAlign + ulAlign;
-}
-
-/* 0x0042A3A0 */
-void FUN_0042A3A0(long lType, long lNumber, char **p_pSource, void *p_vDest)
-{
-    memcpy(p_vDest, *p_pSource, DAT_005AF158[lType] * lNumber);
-    *p_pSource += DAT_005AF158[lType] * lNumber;
-}
-
 /* 0x0042A3F0 */
-long *PLD_fn_pcLoadArea(long lType, char *szName)
+MNC_tdxAddress PLD_fn_xLoadArea(long lType, char *szName)
 {
     char *szFile;
 
     szFile = PLD_szLocationFromAreaId(lType, szName);
     if (lType == 0)
         strcpy(szLastFixLoaded, szFile);
-    return (long *)MNC_fn_pcLoadArea(szFile, lType);
+    return MNC_fn_xOpenImage(szFile, lType);
 }
 
 /* 0x0042A430 */
@@ -139,14 +116,9 @@ typedef struct _tdstFixInfo_
 
 extern _tdstFixInfo g_stFixInfo;
 extern void PLD_fn_vLoadFix(void);
-extern unsigned long DAT_007C8FE0;
-long DAT_0084E280;
-unsigned long *g_a_u32SoundEventTable;
-unsigned long g_ulSoundEventTableIndexInFix;
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-extern long VID_g_stGeneralVideos[];
-extern void PLD_fn_vReadAnimationsBanks(char **_ppcCMBAddress, int iStartBank, int iNumberOfBanks);
+extern VID_tdstGeneral VID_g_stGeneralVideos;
 
 extern long DAT_00879BE0;
 extern unsigned char g_bFrozenWhenStart;
@@ -167,43 +139,103 @@ extern unsigned char g_bBeginMapSoundEventFlag;
 extern void FUN_0042ACF0(char *, unsigned char);
 extern char *FUN_0042A460(unsigned char);
 
-#define PLD_M_vRead(_xType, _xDest) \
-    _xDest = *(_xType *)p_cAddress; \
-    p_cAddress += 4
+/* the head of an area, one element after the other */
+#define PLD_M_ulRead(_ulDest) \
+    _ulDest = MNC_fn_ulRead(xAddress); \
+    xAddress += 4
+#define PLD_M_vReadText(_szDest, _lSize) \
+    MNC_fn_vReadBytes(_szDest, xAddress, _lSize); \
+    xAddress += _lSize
+#define PLD_M_vLoad(_hDest, _p_stLoader, _lNumber) \
+    MNC_fn_vLoad(&_hDest, xAddress, _p_stLoader, _lNumber); \
+    xAddress += 4
+#define PLD_M_vLoadInside(_stDest, _stLoader) \
+    MNC_fn_vLoadInside(&_stDest, xAddress, &_stLoader, 1); \
+    xAddress += _stLoader.ulSizeInFile
+
+/* the last key has the number 0xFFFF */
+static long PLD_fn_lNumberOfKeys(MNC_tdxAddress xKey)
+{
+    long lNumber = 0;
+
+    while (xKey != 0 && MNC_fn_uwRead(xKey + IPT_g_stLoadKeyAndPadDefine.ulSizeInFile * lNumber++) != 0xFFFF)
+        ;
+    return lNumber;
+}
+
+static void PLD_fn_vLoadPointers(void *p_vList, MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, unsigned long ulNumber)
+{
+    MNC_tdxAddress xList = MNC_fn_xLoadPointers(p_vList, xAddress, ulNumber);
+    char **p_p_cList;
+    unsigned long i;
+
+    memcpy(&p_p_cList, p_vList, sizeof(p_p_cList));
+    for (i = 0; xList != 0 && i < ulNumber; i++)
+        MNC_fn_vLoad(&p_p_cList[i], xList + 4 * i, p_stLoader, 1);
+}
+
+/* fonts are words, but for the last two bytes of a character */
+static void PLD_fn_vReadFont(_tdstFont *p_stFont, MNC_tdxAddress xAddress)
+{
+    _tdstDefCharacter *p_stCharacter;
+    tdstKerningPair *p_stPair;
+
+    for (p_stCharacter = p_stFont->TabOfCharacter; p_stCharacter < p_stFont->TabOfCharacter + 256; p_stCharacter++)
+    {
+        p_stCharacter->uwX = MNC_fn_uwRead(xAddress + 0x00);
+        p_stCharacter->uwY = MNC_fn_uwRead(xAddress + 0x02);
+        p_stCharacter->uwH = MNC_fn_uwRead(xAddress + 0x04);
+        p_stCharacter->uwW = MNC_fn_uwRead(xAddress + 0x06);
+        p_stCharacter->uwXBlackBox = MNC_fn_uwRead(xAddress + 0x08);
+        p_stCharacter->wYBaseLine = (short)MNC_fn_uwRead(xAddress + 0x0A);
+        p_stCharacter->ucRefToFontBitmap = MNC_fn_ucRead(xAddress + 0x0C);
+        p_stCharacter->ucDef = MNC_fn_ucRead(xAddress + 0x0D);
+        xAddress += 0x0E;
+    }
+    for (p_stPair = p_stFont->TabOfKerningPairsNotNull; p_stPair < p_stFont->TabOfKerningPairsNotNull + 200; p_stPair++)
+    {
+        p_stPair->wFirst = (short)MNC_fn_uwRead(xAddress + 0x00);
+        p_stPair->wSecond = (short)MNC_fn_uwRead(xAddress + 0x02);
+        p_stPair->wKernAmount = (short)MNC_fn_uwRead(xAddress + 0x04);
+        xAddress += 0x06;
+    }
+    p_stFont->uwNbKerning = MNC_fn_uwRead(xAddress);
+}
 
 /* 0x0042A4B0 */
 void PLD_fn_vLoadFix(void)
 {
-    char *p_cAddress;
-    char *p_cStart;
-    char *p_cAnimAddress;
-    char szPath[100];
-    char szUnused[32];
+    MNC_tdxAddress xAddress;
     unsigned char ucLength;
     unsigned long i;
     unsigned long ulNbTextures;
     unsigned long ulClass;
-    unsigned long *p_ulEvent;
     unsigned long ulRandomIndex;
     FIL_tdstFoundFile *p_stFile;
     HIE_tdstSuperObject *hSuperObject;
     char *p_cName;
 
-    p_cAddress = p_cStart = (char *)PLD_fn_pcLoadArea(0, NULL);
+    xAddress = PLD_fn_xLoadArea(0, NULL);
     HMU_fn_vSetMemoriesInFixMode();
-    p_cAddress += 12;
-    PLD_M_vRead(unsigned long, ulClass);
+    xAddress += 12;
+    PLD_M_ulRead(ulClass);
     if (ulClass == 0)
         Erm_fn_iMessageBox("Error : data are debug but engine is release !", "Error", 0);
-    p_cAddress += 8;
-    PLD_M_vRead(unsigned long, DAT_007C8FE0);
-    FUN_0042A3A0(0xC8, 1, &p_cAddress, &FON_g_stGeneral);
-    PLD_M_vRead(unsigned char, g_stEngineStructure.ucNumberOfLevels);
-    PLD_M_vRead(unsigned char, g_stEngineStructure.ucNumberOfDemos);
+    /* the last of these was read, but never used */
+    xAddress += 12;
+    PLD_M_vLoadInside(FON_g_stGeneral, FON_g_stLoadGeneral);
+    g_stEngineStructure.ucNumberOfLevels = MNC_fn_ucRead(xAddress);
+    xAddress += 4;
+    g_stEngineStructure.ucNumberOfDemos = MNC_fn_ucRead(xAddress);
+    xAddress += 4;
     for (i = 0; i < g_stEngineStructure.ucNumberOfDemos; i++)
-        FUN_0042A3A0(0x6F, 12, &p_cAddress, g_stEngineStructure.a_szDemoName[i]);
+    {
+        PLD_M_vReadText(g_stEngineStructure.a_szDemoName[i], 12);
+    }
     for (i = 0; i < g_stEngineStructure.ucNumberOfDemos; i++)
-        FUN_0042A3A0(0x6F, 12, &p_cAddress, g_stEngineStructure.a_szDemoLevelName[i]);
+    {
+        PLD_M_vReadText(g_stEngineStructure.a_szDemoLevelName[i], 12);
+    }
     p_stFile = (FIL_tdstFoundFile *)FIL_fn_hSearchFile("Demos/*/*.sav", 0);
     g_stEngineStructure.ucNumberOfDemos = 0;
     for (p_stFile = p_stFile->p_stNext; p_stFile; p_stFile = p_stFile->p_stNext)
@@ -220,27 +252,30 @@ void PLD_fn_vLoadFix(void)
         }
     }
     for (i = 0; i < g_stEngineStructure.ucNumberOfLevels; i++)
-        FUN_0042A3A0(0x6F, 30, &p_cAddress, g_stEngineStructure.a_szLevelName[i]);
-    FUN_0042A3A0(0x6F, 30, &p_cAddress, szUnused);
-    FUN_0042A3A0(0x6F, 30, &p_cAddress, g_stEngineStructure.szNextLevelName);
-    FUN_0042A3A0(0x6F, 30, &p_cAddress, g_stEngineStructure.szFirstLevelName);
+    {
+        PLD_M_vReadText(g_stEngineStructure.a_szLevelName[i], 30);
+    }
+    xAddress += 30;
+    PLD_M_vReadText(g_stEngineStructure.szNextLevelName, 30);
+    PLD_M_vReadText(g_stEngineStructure.szFirstLevelName, 30);
     FUN_00402EA0();
-    p_cAddress += 4 - ((unsigned long)p_cAddress & 3);
-    PLD_M_vRead(unsigned char, g_stEngineStructure.ucNbLanguages);
-    PLD_M_vRead(tdstLanguageStructure *, g_stEngineStructure.p_stLanguageTable);
-    PLD_M_vRead(unsigned long, ulNbTextures);
+    xAddress += 4 - (xAddress & 3);
+    g_stEngineStructure.ucNbLanguages = MNC_fn_ucRead(xAddress);
+    xAddress += 4;
+    PLD_M_vLoad(g_stEngineStructure.p_stLanguageTable, &MNC_g_stLoadBytes, g_stEngineStructure.ucNbLanguages * (long)sizeof(tdstLanguageStructure));
+    PLD_M_ulRead(ulNbTextures);
     for (i = 0; i < ulNbTextures; i++)
     {
-        PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_gs_aDEFTableOfTextureAlreadyRead[i]);
+        PLD_M_vLoad(GLI_gs_aDEFTableOfTextureAlreadyRead[i], &GLI_g_stLoadTexture, 1);
     }
     for (i = 0; i < ulNbTextures; i++)
     {
-        PLD_M_vRead(unsigned long, GLI_gs_aDEFTableOfTextureMemoryChannels[i]);
+        PLD_M_ulRead(GLI_gs_aDEFTableOfTextureMemoryChannels[i]);
     }
-    FUN_0042A3A0(0x6B, 1, &p_cAddress, &IPT_g_hInputStructure);
-    PLD_M_vRead(struct IPT_tdstKeyAndPadDefine_ *, IPT_gd_hKeyAndPadDefine);
-    FUN_0042A3A0(0x6A, 1, &p_cAddress, &g_st_3DOS_EntryActions);
-    PLD_M_vRead(unsigned long, g_stFixInfo.ulNbObject);
+    PLD_M_vLoadInside(IPT_g_hInputStructure, IPT_g_stLoadInput);
+    PLD_M_vLoad(IPT_gd_hKeyAndPadDefine, &IPT_g_stLoadKeyAndPadDefine, PLD_fn_lNumberOfKeys(MNC_fn_xReadPointer(xAddress)));
+    PLD_M_vLoadInside(g_st_3DOS_EntryActions, GAM_g_stLoadEntryActions);
+    PLD_M_ulRead(g_stFixInfo.ulNbObject);
     if (g_stFixInfo.ulNbObject)
     {
         g_a_LinksOfSuperObjectInFix = (PLD_tdstLinksOfSuperObject *)HMU_fn_p_vMalloc(g_stFixInfo.ulNbObject * sizeof(PLD_tdstLinksOfSuperObject), 1);
@@ -250,71 +285,39 @@ void PLD_fn_vLoadFix(void)
         g_a_LinksOfSuperObjectInFix = NULL;
     for (i = 0; i < g_stFixInfo.ulNbObject; i++)
     {
-        PLD_M_vRead(struct tdstEngineObject_ *, g_stFixInfo.a20_stObjects[i]);
+        PLD_M_vLoad(g_stFixInfo.a20_stObjects[i], &GAM_g_stLoadEngineObject, 1);
+    }
+    ulRandomIndex = RND_g_stRandomStructure.a_ulIndex[0];
+    PLD_M_vLoadInside(RND_g_stRandomStructure, RND_g_stLoadRandom);
+    /* the table of the sound events: their loader knows them */
+    xAddress += 8;
+    g_ucNbFontBitmap = MNC_fn_ucRead(xAddress);
+    g_NbFont = MNC_fn_ucRead(xAddress + 1);
+    xAddress += 2;
+    for (i = 0; i < g_NbFont; i++)
+    {
+        PLD_fn_vReadFont(&g_ListOfFonts[i], xAddress);
+        xAddress += 0x12B2;
+    }
+    xAddress = (xAddress + 3) & ~3UL;
+    for (i = 0; i < g_ucNbFontBitmap; i++)
+    {
+        PLD_M_vLoad(g_TabBitmapFont[i].p_TextureData, &GLI_g_stLoadTexture, 1);
+    }
+    PLD_M_vLoadInside(VID_g_stGeneralVideos, VID_g_stLoadGeneral);
+    GAM_fn_vLoadAnimationsBanks(MNC_fn_xReadPointer(xAddress), 0, 1);
+    MNC_fn_vFinishLoad();
+    for (i = 0; i < g_stFixInfo.ulNbObject; i++)
+    {
         hSuperObject = g_stFixInfo.a20_stObjects[i]->h_StandardGame->h_SuperObject;
         if (hSuperObject)
             memcpy(&g_a_LinksOfSuperObjectInFix[i], &hSuperObject->hFirstElementDyn, sizeof(PLD_tdstLinksOfSuperObject));
     }
-    ulRandomIndex = RND_g_stRandomStructure.a_ulIndex[0];
-    FUN_0042A3A0(0xD7, 1, &p_cAddress, &RND_g_stRandomStructure);
     RND_g_stRandomStructure.a_ulIndex[0] = ulRandomIndex;
     SND_fn_bLoadBank("fixe");
     SND_fn_vFinishLoad("fixe");
-    PLD_M_vRead(unsigned long, g_ulSoundEventTableIndexInFix);
-    PLD_M_vRead(unsigned long *, g_a_u32SoundEventTable);
-    for (i = 0; i < g_ulSoundEventTableIndexInFix; i++)
-    {
-        p_ulEvent = (unsigned long *)(p_cStart + g_a_u32SoundEventTable[i]);
-        if (DAT_0084E280 != -1)
-            *p_ulEvent = (unsigned long)SND_fn_pstGetBlockEventFromId(*p_ulEvent);
-        else
-            *p_ulEvent = 0;
-    }
-    g_ucNbFontBitmap = *(unsigned char *)p_cAddress;
-    p_cAddress++;
-    g_NbFont = *(unsigned char *)p_cAddress;
-    p_cAddress++;
-    FUN_0042A3A0(0xE5, g_NbFont, &p_cAddress, g_ListOfFonts);
-    FUN_0042A380((unsigned long *)&p_cAddress, 4);
-    for (i = 0; i < g_ucNbFontBitmap; i++)
-    {
-        PLD_M_vRead(struct GLI_tdstTexture_ *, g_TabBitmapFont[i].p_TextureData);
-    }
-    FUN_0042A3A0(0xE6, 1, &p_cAddress, VID_g_stGeneralVideos);
-    p_cAnimAddress = *(char **)p_cAddress;
-    PLD_fn_vReadAnimationsBanks(&p_cAnimAddress, 0, 1);
+    SND_fn_vFindBlockEvents(0);
     SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 1);
-}
-
-#define PLD_M_vReadBank(_a_p_vTable, _iStack) \
-    if (g_tdstStackInfos[i][_iStack].ulMaxPos > 0) \
-    { \
-        _a_p_vTable[i] = *(void **)*_ppcCMBAddress; \
-        *_ppcCMBAddress += 4; \
-    }
-
-/* 0x0042A9A0 */
-void PLD_fn_vReadAnimationsBanks(char **_ppcCMBAddress, int iStartBank, int iNumberOfBanks)
-{
-    int i;
-
-    FUN_0042A3A0(0xB9, iNumberOfBanks * 13, _ppcCMBAddress, g_tdstStackInfos[iStartBank]);
-    for (i = iStartBank; i < iStartBank + iNumberOfBanks; i++)
-    {
-        PLD_M_vReadBank(g_ax_pA3dGENERAL, 0)
-        PLD_M_vReadBank(g_ax_pVectors, 1)
-        PLD_M_vReadBank(g_ax_pQuaternions, 2)
-        PLD_M_vReadBank(g_ax_pHierarchies, 3)
-        PLD_M_vReadBank(g_ax_pNTTO, 4)
-        PLD_M_vReadBank(g_ax_pOnlyFrames, 5)
-        PLD_M_vReadBank(g_ax_pChannels, 6)
-        PLD_M_vReadBank(g_ax_pFramesNumOfNTTO, 7)
-        PLD_M_vReadBank(g_ax_pFramesKFIndex, 8)
-        PLD_M_vReadBank(g_ax_pKeyFrames, 9)
-        PLD_M_vReadBank(g_ax_pEvents, 10)
-        PLD_M_vReadBank(g_ax_pMorphData, 11)
-        PLD_M_vReadBank(g_ax_pDeformations, 12)
-    }
 }
 
 /* 0x0042AB60 */
@@ -358,14 +361,13 @@ void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
 /* 0x0042ACF0 */
 void FUN_0042ACF0(char *szName, unsigned char ucId)
 {
-    long *p_lData;
-    char *p_cSource;
+    MNC_tdxAddress xAddress;
 
-    p_lData = PLD_fn_pcLoadArea(ucId, szName);
-    if (p_lData)
+    xAddress = PLD_fn_xLoadArea(ucId, szName);
+    if (xAddress != 0)
     {
-        p_cSource = (char *)(p_lData + 1);
-        PLD_fn_vReadAnimationsBanks(&p_cSource, ucId, 1);
+        GAM_fn_vLoadAnimationsBanks(xAddress + 4, ucId, 1);
+        MNC_fn_vFinishLoad();
     }
 }
 
@@ -373,15 +375,14 @@ void FUN_0042ACF0(char *szName, unsigned char ucId)
 void FUN_0042AD30(unsigned char ucId)
 {
     PLD_fn_vClearAnimationsBanks(ucId, 1);
-    MNC_fn_pcUnLoadArea(ucId);
+    MNC_fn_vCloseImage(ucId);
 }
 
 /* 0x0042AD50 */
 void PLD_fn_vLoadLevel(char *_szLevelName)
 {
-    char *p_cAddress;
-    char *p_cStart;
-    char *p_cAnimAddress;
+    MNC_tdxAddress xAddress;
+    MNC_tdxAddress xAlways;
     char szAnimName[32];
     char szBankName[1024];
     unsigned long i;
@@ -389,8 +390,6 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     unsigned long ulTempMemSize;
     unsigned long ulNbTextures;
     unsigned long ulMapSoundEventId;
-    unsigned long ulNbSoundEvents;
-    unsigned long *d_ulSoundEvents;
     unsigned char ucId;
     struct tdstFamilyList_ *hFamily;
     HIE_tdstSuperObject *hSuperObject;
@@ -402,18 +401,18 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         if (hSuperObject)
             memcpy(&hSuperObject->hFirstElementDyn, &g_a_LinksOfSuperObjectInFix[i], sizeof(PLD_tdstLinksOfSuperObject));
     }
-    p_cAddress = p_cStart = (char *)PLD_fn_pcLoadArea(1, _szLevelName);
-    p_cAddress += 12;
-    PLD_M_vRead(unsigned long, ulClass);
+    xAddress = PLD_fn_xLoadArea(1, _szLevelName);
+    xAddress += 12;
+    PLD_M_ulRead(ulClass);
     if (ulClass == 0)
         Erm_fn_iMessageBox("Error : data are debug but engine is release !", "Error", 0);
-    p_cAddress += 4;
+    xAddress += 4;
     HMU_fn_vInitNormalLevelMemory(0x19000);
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
-    PLD_M_vRead(unsigned long, ulTempMemSize);
+    PLD_M_ulRead(ulTempMemSize);
     HMU_fn_vInitTempLevelMemory(ulTempMemSize);
-    FUN_0042A3A0(0x6F, 0x104, &p_cAddress, &VIG_g_stActualVignette.szName[0x104]);
+    PLD_M_vReadText(&VIG_g_stActualVignette.szName[0x104], 0x104);
     VIG_fn_vLoadVignetteInStructure(&VIG_g_stActualVignette.szName[0x104]);
     VIG_fn_vDisplayVignette(1);
     VIG_g_stActualVignette.a_xBorderBlend[0] = 0.0f;
@@ -452,68 +451,79 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     VIG_g_stActualVignette.ucProgressBarEnabled = 1;
     VIG_fn_vAddToProgressBar(1);
     VIG_fn_vRefreshActualVignette();
-    PLD_M_vRead(unsigned long, ulClass);
+    PLD_M_ulRead(ulClass);
     g_bFrozenWhenStart = (unsigned char)ulClass;
-    PLD_M_vRead(unsigned long, ulNbTextures);
+    PLD_M_ulRead(ulNbTextures);
     for (i = ulNbTextures; i < 1024; i++)
         GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
     for (i = ulNbTextures; i < 1024; i++)
     {
-        PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_gs_aDEFTableOfTextureAlreadyRead[i]);
+        PLD_M_vLoad(GLI_gs_aDEFTableOfTextureAlreadyRead[i], &GLI_g_stLoadTexture, 1);
     }
     for (i = ulNbTextures; i < 1024; i++)
     {
-        PLD_M_vRead(unsigned long, GLI_gs_aDEFTableOfTextureMemoryChannels[i]);
+        PLD_M_ulRead(GLI_gs_aDEFTableOfTextureMemoryChannels[i]);
     }
-    PLD_M_vRead(void *, GLI_BIG_GLOBALS->pvUnknown_5A58C);
+    PLD_M_vLoad(GLI_BIG_GLOBALS->pvUnknown_5A58C, &GLI_g_stLoadTexture, 1);
+    PLD_M_vLoad(gp_stActualWorld, &HIE_g_stLoadSuperObject, 1);
+    PLD_M_vLoad(gp_stDynamicWorld, &HIE_g_stLoadSuperObject, 1);
+    PLD_M_vLoad(gp_stInactiveDynamicWorld, &HIE_g_stLoadSuperObject, 1);
+    PLD_M_vLoad(SECT_hFatherSector, &HIE_g_stLoadSuperObject, 1);
+    /* never in the files */
+    gs_hFirstSubMapPosition = NULL;
+    xAddress += 4;
+    xAlways = xAddress;
+    xAddress += GAM_g_stLoadAlways.ulSizeInFile;
+    PLD_M_vLoadInside(g_stObjectTypes, GAM_g_stLoadObjectType);
+    PLD_M_vLoad(gp_stLight, &GLI_g_stLoadLight, 1);
+    PLD_M_vLoad(g_hCharacterLauchingSoundEvents, &HIE_g_stLoadSuperObject, 1);
+    PLD_M_vLoad(g_hCollisionGeoObj, &COL_g_stLoadCollideObject, 1);
+    PLD_M_vLoad(g_hStaticCollisionGeoObj, &COL_g_stLoadCollideObject, 1);
+    PLD_M_vLoad(g_stEngineStructure.a_hViewportArray, &GAM_g_stLoadViewport, C_ucMaxNbViewports);
+    PLD_M_vLoadInside(g_stEngineStructure.hCameraList, GAM_g_stLoadCameraList);
+    PLD_M_vLoadInside(g_stEngineStructure.hFamilyList, GAM_g_stLoadFamilyList);
+    PLD_M_vLoadInside(g_stEngineStructure.hAlwaysActiveCharactersList, GAM_g_stLoadAlwaysActiveList);
+    PLD_M_vLoadInside(g_stEngineStructure.hMainCharacterList, GAM_g_stLoadMainCharacterList);
+    PLD_M_vLoad(g_stEngineStructure.h_StdCamCaracter, &HIE_g_stLoadSuperObject, 1);
+    PLD_M_ulRead(g_stEngineStructure.ulNumberOfSOLAllocated);
+    PLD_M_ulRead(g_stEngineStructure.ulNumberOfSOLLoaded);
+    /* never in the files */
+    g_stEngineStructure.p_hSOL = NULL;
+    g_stEngineStructure.stCineManager = NULL;
+    xAddress += 8;
+    g_stEngineStructure.ucCurrentLevel = MNC_fn_ucRead(xAddress);
+    IPO_g_ucNumberOfRLITables = MNC_fn_ucRead(xAddress + 1);
+    xAddress += 4;
+    PLD_M_vLoad(COL_g_d_lTaggedFacesTable, &MNC_g_stLoadFloats, MNC_fn_lRead(xAddress + 4));
+    COL_g_lMaxNumberOfTaggedFaces = MNC_fn_lRead(xAddress);
+    xAddress += 4;
+    PLD_M_vLoad(g_hCollisionGeoObj, &COL_g_stLoadCollideObject, 1);
+    PLD_M_vLoad(g_hStaticCollisionGeoObj, &COL_g_stLoadCollideObject, 1);
+    PLD_M_ulRead(ulMapSoundEventId);
+    /* the table of the sound events: their loader knows them */
+    xAddress += 8;
+    PLD_M_vLoadInside(SAI_g_stInternalStructure, SAI_g_stLoadInternalStructure);
+    PLD_M_ulRead(GLI_g_ulNbUnknown6152A0);
+    PLD_fn_vLoadPointers(&GLI_g_d_vUnknown61529C, xAddress, &GEO_g_stLoadGeometricObject, GLI_g_ulNbUnknown6152A0);
+    PLD_fn_vLoadPointers(&GLI_g_d_vUnknown6152A4, xAddress + 4, &ISI_g_stLoadISI, GLI_g_ulNbUnknown6152A0);
+    xAddress += 8;
+    PLD_M_ulRead(GLI_g_ulNumberOfVisualMaterials);
+    PLD_fn_vLoadPointers(&GLI_g_pArrayOfVisualMaterial, xAddress, &GLI_g_stLoadMaterial, GLI_g_ulNumberOfVisualMaterials);
+    xAddress += 4;
+    PLD_M_vLoad(g_hDemoSOList, &GAM_g_stLoadDemoList, 1);
+    for (i = 0; i < g_stFixInfo.ulNbObject; i++)
+    {
+        MNC_fn_vReadFloats(&g_stFixInfo.a20_stObjects[i]->h_3dData->stGLIObjectMatrix, xAddress, 0x54 / 4);
+        xAddress += 0x54;
+    }
+    GAM_fn_vLoadAnimationsBanks(MNC_fn_xReadPointer(xAddress), 1, 4);
+    /* the last is filled first: the always objects are lists, and others point to single ones of them */
+    MNC_fn_vLoadInside(&g_stAlways, xAlways, &GAM_g_stLoadAlways, 1);
+    MNC_fn_vFinishLoad();
+    fn_vAllocMindForAlways();
     FUN_0040DB90(GLI_BIG_GLOBALS->pvUnknown_5A58C);
-    PLD_M_vRead(HIE_tdstSuperObject *, gp_stActualWorld);
-    PLD_M_vRead(HIE_tdstSuperObject *, gp_stDynamicWorld);
-    PLD_M_vRead(HIE_tdstSuperObject *, gp_stInactiveDynamicWorld);
-    PLD_M_vRead(HIE_tdstSuperObject *, SECT_hFatherSector);
-    PLD_M_vRead(GAM_PC_tdstMapLinkPos *, gs_hFirstSubMapPosition);
-    FUN_0042A3A0(0xC0, 1, &p_cAddress, &g_stAlways);
-    FUN_0042A3A0(0xC3, 1, &p_cAddress, &g_stObjectTypes);
-    PLD_M_vRead(struct GLI_tdstLight_ *, gp_stLight);
-    PLD_M_vRead(HIE_tdstSuperObject *, g_hCharacterLauchingSoundEvents);
-    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hCollisionGeoObj);
-    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hStaticCollisionGeoObj);
-    PLD_M_vRead(tdxHandleToViewportManagement, g_stEngineStructure.a_hViewportArray);
-    FUN_0042A3A0(0xD0, 1, &p_cAddress, &g_stEngineStructure.hCameraList);
-    FUN_0042A3A0(0x50, 1, &p_cAddress, &g_stEngineStructure.hFamilyList);
-    FUN_0042A3A0(0xD2, 1, &p_cAddress, &g_stEngineStructure.hAlwaysActiveCharactersList);
-    FUN_0042A3A0(0xD4, 1, &p_cAddress, &g_stEngineStructure.hMainCharacterList);
-    PLD_M_vRead(HIE_tdstSuperObject *, g_stEngineStructure.h_StdCamCaracter);
-    PLD_M_vRead(unsigned long, g_stEngineStructure.ulNumberOfSOLAllocated);
-    PLD_M_vRead(unsigned long, g_stEngineStructure.ulNumberOfSOLLoaded);
-    PLD_M_vRead(struct tdstSuperObjectLinks_ **, g_stEngineStructure.p_hSOL);
-    PLD_M_vRead(struct CINE_Manager_ *, g_stEngineStructure.stCineManager);
-    g_stEngineStructure.ucCurrentLevel = *(unsigned char *)p_cAddress;
-    p_cAddress++;
-    IPO_g_ucNumberOfRLITables = *(unsigned char *)p_cAddress;
-    p_cAddress += 3;
-    PLD_M_vRead(long *, COL_g_d_lTaggedFacesTable);
-    PLD_M_vRead(long, COL_g_lMaxNumberOfTaggedFaces);
-    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hCollisionGeoObj);
-    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hStaticCollisionGeoObj);
-    PLD_M_vRead(unsigned long, ulMapSoundEventId);
-    ulNbSoundEvents = (unsigned long)*(char **)p_cAddress;
-    p_cAddress += 4;
-    d_ulSoundEvents = (unsigned long *)*(char **)p_cAddress;
-    p_cAddress += 4;
-    FUN_0042A3A0(0xDA, 1, &p_cAddress, &SAI_g_stInternalStructure);
-    PLD_M_vRead(unsigned long, GLI_g_ulNbUnknown6152A0);
-    PLD_M_vRead(void **, GLI_g_d_vUnknown61529C);
-    PLD_M_vRead(void **, GLI_g_d_vUnknown6152A4);
-    PLD_M_vRead(unsigned long, GLI_g_ulNumberOfVisualMaterials);
-    PLD_M_vRead(struct GLI_tdstMaterial_ **, GLI_g_pArrayOfVisualMaterial);
     for (i = 0; i < GLI_g_ulNumberOfVisualMaterials; i++)
         FUN_00415570(GLI_g_pArrayOfVisualMaterial[i]);
-    PLD_M_vRead(void *, g_hDemoSOList);
-    for (i = 0; i < g_stFixInfo.ulNbObject; i++)
-        FUN_0042A3A0(0xE2, 1, &p_cAddress, &g_stFixInfo.a20_stObjects[i]->h_3dData->stGLIObjectMatrix);
-    p_cAnimAddress = *(char **)p_cAddress;
-    PLD_fn_vReadAnimationsBanks(&p_cAnimAddress, 1, 4);
     if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "tribe") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gametrib") == 0)
         SND_fn_bInitDataLoadSnd("Tribe");
     else if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "menu") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gamemenu") == 0)
@@ -567,10 +577,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     SND_fn_vFinishLoad("GAME");
     g_stBeginMapSoundEvent.Id = (unsigned long)SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
     g_bBeginMapSoundEventFlag = g_stBeginMapSoundEvent.Id != 0;
-    for (i = 0; i < ulNbSoundEvents; i++)
-    {
-        *(unsigned long *)(p_cStart + d_ulSoundEvents[i]) = (unsigned long)SND_fn_pstGetBlockEventFromId(*(unsigned long *)(p_cStart + d_ulSoundEvents[i]));
-    }
+    SND_fn_vFindBlockEvents(1);
     VIG_fn_vAddToProgressBar(1);
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
@@ -615,13 +622,13 @@ void PLD_fn_vUnLoadLevel(void)
     VIG_fn_vFreeVignette();
     SND_fn_bUnloadBank("GAME");
     HMU_fn_vDeleteLevelMemories();
-    MNC_fn_pcUnLoadArea(1);
+    MNC_fn_vCloseImage(1);
 }
 
 /* 0x0042B660 */
 void PLD_fn_vUnLoadFix(void)
 {
-    MNC_fn_pcUnLoadArea(0);
+    MNC_fn_vCloseImage(0);
     FUN_004083F0(g_stEngineStructure.hGLDDevice);
     SND_fn_bUnloadBank("fixe");
     strcpy(g_stEngineStructure.szLevelName, g_stEngineStructure.szNextLevelName);

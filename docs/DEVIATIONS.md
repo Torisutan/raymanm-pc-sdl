@@ -26,3 +26,4 @@
 | 22 | `GLI/`, stencil shadows (`DAT_00615298`) | a switch nothing sets: it would clear the stencil buffer and reset five counters; no code draws such a shadow | removed | nothing to see is lost; the shadows under the characters are another module (`SHW`) and unchanged |
 | 23 | `NET/netgameshare.cpp`, messages to Ubi's service program | in memory shared with that program, behind a mutex | in memory of the game alone | the program and its service are gone |
 | 24 | `AI/Procedur.c`, script command `Proc_ShellExecute` | `ShellExecute` | `SDL_OpenURL` | same on every system |
+| 25 | `PLD/`, `MNC/load/`, level files | the image is kept as it was in the memory of the program that wrote it, its pointers moved | each module builds its structures from the image in its `Specif` folder; the memory for it is 60,000,000 bytes instead of 30,000,000, because image and structures are both there | other pointer sizes and byte orders, two editions |
