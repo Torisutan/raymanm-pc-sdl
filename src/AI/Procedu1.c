@@ -1,3 +1,5 @@
+#include <SDL3/SDL_stdinc.h>
+#include "FON/FonPub.h"
 #include "COL/COL.h"
 #include <string.h>
 #include "AI/Procedu1.h"
@@ -279,7 +281,7 @@ tdstNodeInterpret *fn_p_stCreateTextWithFormat(HIE_tdstSuperObject *p_SuperObjPe
 {
 	tdstGetSetParam stParam;
 	char *szStringFormat, *szStringDest, *szTmp;
-	char szFormatedText[200];
+	char szFormatedText[FON_C_ulSizeOfText];
 	char szNumTmp[48];
 	unsigned char ucNbParam = 0;
 	unsigned char i;
@@ -302,22 +304,22 @@ tdstNodeInterpret *fn_p_stCreateTextWithFormat(HIE_tdstSuperObject *p_SuperObjPe
 	for (i = 0; i < ucNbParam; i++)
 	{
 		szTmp = strstr(szStringFormat, "%");
-		strncat(szFormatedText, szStringFormat, szTmp - szStringFormat);
+		SDL_strlcat(szFormatedText, szStringFormat, SDL_min(sizeof(szFormatedText), strlen(szFormatedText) + (szTmp - szStringFormat) + 1));
 		szStringFormat = szTmp + 2;
 		M_EvalNextParameter(&stParam);
 		switch (M_GetSetParam_Type(&stParam))
 		{
 		case E_vt_Integer:
 			sprintf(szNumTmp, "%ld", M_GetSetParam_lValue(&stParam));
-			strcat(szFormatedText, szNumTmp);
+			SDL_strlcat(szFormatedText, szNumTmp, sizeof(szFormatedText));
 			break;
 		case E_vt_Float:
 			sprintf(szNumTmp, "%.3f", M_GetSetParam_xValue(&stParam));
-			strcat(szFormatedText, szNumTmp);
+			SDL_strlcat(szFormatedText, szNumTmp, sizeof(szFormatedText));
 			break;
 		case E_vt_String:
 		case E_vt_Text:
-			strcat(szFormatedText, fn_szGetStringFromTextOrStringParam(&stParam));
+			SDL_strlcat(szFormatedText, fn_szGetStringFromTextOrStringParam(&stParam), sizeof(szFormatedText));
 			break;
 		}
 	}
@@ -357,6 +359,8 @@ tdstNodeInterpret *fn_p_stStringProc(HIE_tdstSuperObject *p_SuperObjPerso, tdstN
 			M_EvalNextParameter(&stParam);
 			wNewCharacter = (short)M_GetSetParam_lValue(&stParam);
 			pszString += wAffectedPos;
+			if (eProcedureId == eProc_StringAddChar && wStringLength + 1 >= FON_C_ulSizeOfText)
+				break;
 			if (eProcedureId == eProc_StringAddChar)
 				memmove(pszString + 1, pszString, wStringLength - wAffectedPos + 1);
 			*pszString = (char)wNewCharacter;
@@ -389,7 +393,7 @@ tdstNodeInterpret *fn_p_stRealToText(HIE_tdstSuperObject *p_SuperObjPerso, tdstN
 	M_EvalNextParameter(&stParam);
 	lPrecision = M_GetSetParam_Type(&stParam) == E_vt_Float ? (long)M_GetSetParam_xValue(&stParam) : M_GetSetParam_lValue(&stParam);
 	sprintf(cFormater, "%%.%ldf", lPrecision);
-	sprintf(pszString, cFormater, xValue);
+	snprintf(pszString, FON_C_ulSizeOfText, cFormater, xValue);
 	return p_stTree;
 }
 

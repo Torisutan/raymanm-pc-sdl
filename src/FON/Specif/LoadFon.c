@@ -1,5 +1,6 @@
 /* FON/Specif/LoadFon.c -- texts from the image of an area */
 #include "cpa_std.h"
+#include "FON/FonPub.h"
 #include "FON/fonfont.h"
 #include "FON/Specif/LoadFon.h"
 
@@ -31,6 +32,6 @@ static void fn_vLoadLanguage(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stLanguage->uwNumberOfTexts = MNC_fn_uwRead(_xAddress + 0x06);
     xTexts = MNC_fn_xLoadPointers(&p_stLanguage->d_pTextsArray, _xAddress + 0x00, p_stLanguage->uwNumberOfTexts);
     for (i = 0; xTexts != 0 && i < p_stLanguage->uwNumberOfTexts; i++)
-        MNC_fn_vLoadString(&p_stLanguage->d_pTextsArray[i], xTexts + 4 * i);
+        MNC_fn_vLoadText(&p_stLanguage->d_pTextsArray[i], xTexts + 4 * i, FON_C_ulSizeOfText);
     p_stLanguage->uwMaxNumberOfTexts = MNC_fn_uwRead(_xAddress + 0x04);
 }

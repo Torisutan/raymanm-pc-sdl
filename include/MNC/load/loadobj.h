@@ -50,6 +50,8 @@ void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoad
 MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, long _lNumber);
 /* a text with its closing 0 */
 void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress);
+/* a string that may get longer, up to _ulRoom bytes */
+void MNC_fn_vLoadText(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned long _ulRoom);
 /* what stands inside the structure being filled and has pointers leading to it (the anchor of a list, a matrix), or a variable of the game;
    it is cleared first */
 void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber);

@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include "FON/FonPub.h"
 #include "cpa_std.h"
 #include "AI/StrIntel.h"
 #include "HIE/HieSpObj.h"
@@ -70,7 +71,7 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 	char *pszStringFormat;
 	char *pszStringSource;
 	char *pszStringDestination;
-	char szTmpString[255];
+	char szTmpString[FON_C_ulSizeOfText];
 
 	switch (M_eProcedureIdInterpret(p_stTree-1))
 	{
@@ -167,9 +168,9 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 		pszStringFormat = fn_szGetStringFromTextOrStringParam(&stParam);
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 		pszStringDestination = fn_szGetStringFromTextOrStringParam(&stParam);
-		strcpy(szTmpString, pszStringSource);
+		SDL_strlcpy(szTmpString, pszStringSource, sizeof(szTmpString));
 		if (SDL_strcasecmp(pszStringFormat, "\\0") != 0)
-			strcat(szTmpString, pszStringFormat);
+			SDL_strlcat(szTmpString, pszStringFormat, sizeof(szTmpString));
 		strcpy(pszStringDestination, szTmpString);
 		break;
 	}

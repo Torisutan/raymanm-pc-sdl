@@ -388,7 +388,8 @@ static void fn_vIsLink(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tds
     gs_lLinkNumber = _lNumber;
 }
 
-void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
+/* _ulRoom: the memory for it, if that is more than it needs */
+static void fn_vLoadWithRoom(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber, unsigned long _ulRoom)
 {
     MNC_tdxAddress xObject = MNC_fn_xReadPointer(_xAddress);
     MNC_tdstObject *p_stObject;
@@ -416,7 +417,9 @@ void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoad
         }
         else
         {
-            p_cObject = fn_p_cAlloc(fn_p_stImage(xObject), _lNumber * _p_stLoader->ulSize);
+            if (_ulRoom < _lNumber * _p_stLoader->ulSize)
+                _ulRoom = _lNumber * _p_stLoader->ulSize;
+            p_cObject = fn_p_cAlloc(fn_p_stImage(xObject), _ulRoom);
             if (_p_stLoader->ulSizeInFile <= 4)
                 fn_vAddObject(xObject, _p_stLoader, p_cObject, _lNumber);
             else
@@ -429,20 +432,30 @@ void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoad
     memcpy(_pp_vField, &p_cObject, sizeof(p_cObject));
 }
 
+void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
+{
+    fn_vLoadWithRoom(_pp_vField, _xAddress, _p_stLoader, _lNumber, 0);
+}
+
 MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, long _lNumber)
 {
     MNC_fn_vLoad(_pp_vField, _xAddress, &MNC_g_stLoadPointers, _lNumber);
     return _lNumber > 0 && gs_xLink == 0 ? MNC_fn_xReadPointer(_xAddress) : 0;
 }
 
-void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress)
+void MNC_fn_vLoadText(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned long _ulRoom)
 {
     MNC_tdxAddress xText = MNC_fn_xReadPointer(_xAddress);
     long lNumber = 0;
 
     while (xText != 0 && MNC_fn_ucRead(xText + lNumber++) != 0)
         ;
-    MNC_fn_vLoad(_pp_vField, _xAddress, &MNC_g_stLoadBytes, lNumber);
+    fn_vLoadWithRoom(_pp_vField, _xAddress, &MNC_g_stLoadBytes, lNumber, _ulRoom);
+}
+
+void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress)
+{
+    MNC_fn_vLoadText(_pp_vField, _xAddress, 0);
 }
 
 void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
