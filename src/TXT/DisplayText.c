@@ -549,12 +549,43 @@ double fn_fDrawAChar(float fX, float fY, unsigned char cChar)
     return fWidth + (double)g_fCurrentSizeFontW * fKerning;
 }
 
+/* the number of a format code, i from the character before it to the one that ends it; without one the text's end does */
+static int TXT_fn_iReadNumber(unsigned char* szText, unsigned short* p_uwI, char cEnd)
+{
+    char szNum[5];
+    char* szBegin;
+    char* szEnd;
+    int n;
+
+    if (!szText[*p_uwI])
+        return 0;
+    szBegin = (char*)szText + *p_uwI + 1;
+    szEnd = TXT_strchr(szBegin, cEnd);
+    if (!szEnd && cEnd == TXT_g_EndCode[0])
+        szEnd = TXT_strchr(szBegin, '\\');
+    if (!szEnd)
+        szEnd = szBegin + TXT_strlen(szBegin);
+    for (n = 0; n < 4 && szBegin + n < szEnd; n++)
+        szNum[n] = szBegin[n];
+    szNum[n] = 0;
+    *p_uwI += szEnd - szBegin + 1;
+    return TXT_atoi(szNum);
+}
+
+static void TXT_vCheckEndCode(unsigned char* szText, _JFFTXT_* p)
+{
+    char Str[100];
+
+    if (!TXT_bFirstAlert || TXT_strchr((char*)szText, TXT_g_EndCode[0]))
+        return;
+    TXT_bFirstAlert = 0;
+    sprintf(Str, "Num = %d, String = %.60s", (int)(p - g_JFFTXT), p->pString);
+    Erm_fn_iMessageBox(Str, "Bad Text", 0);
+}
+
 /* 0x005400A0 */
 void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, _JFFTXT_* p)
 {
-    unsigned char* szTmp;
-    unsigned char* szTmp2;
-    unsigned char szNum[5];
     float fCurX;
     unsigned short L;
     unsigned short i;
@@ -574,76 +605,18 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, _JFFTXT_*
             switch (szText[i])
             {
             case 'f':
-                szTmp = szText + i + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
-                if (!szTmp2)
-                {
-                    if (TXT_bFirstAlert)
-                    {
-                        char Str[100];
-
-                        TXT_bFirstAlert = 0;
-                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
-                    }
-                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
-                }
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                ((char*)szNum)[szTmp2 - szTmp] = 0;
-                g_ucCurrentNumFont = TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
+                TXT_vCheckEndCode(szText + i, p);
+                g_ucCurrentNumFont = TXT_fn_iReadNumber(szText, &i, TXT_g_EndCode[0]);
                 break;
             case 'z':
-                szTmp = szText + i + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
-                if (!szTmp2)
-                {
-                    if (TXT_bFirstAlert)
-                    {
-                        char Str[100];
-
-                        TXT_bFirstAlert = 0;
-                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
-                    }
-                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
-                }
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                ((char*)szNum)[szTmp2 - szTmp] = 0;
-                g_fCurrentSizeFontW = 0.004901961f * (double)TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
+                TXT_vCheckEndCode(szText + i, p);
+                g_fCurrentSizeFontW = 0.004901961f * (double)TXT_fn_iReadNumber(szText, &i, TXT_g_EndCode[0]);
                 break;
             case 'c':
-                szTmp = szText + i + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                ((char*)szNum)[szTmp2 - szTmp] = 0;
-                g_stColor.xR = 0.003921569f * (double)TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
-                szTmp = szTmp2 + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                ((char*)szNum)[szTmp2 - szTmp] = 0;
-                g_stColor.xG = 0.003921569f * (double)TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
-                szTmp = szTmp2 + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
-                if (!szTmp2)
-                {
-                    if (TXT_bFirstAlert)
-                    {
-                        char Str[100];
-
-                        TXT_bFirstAlert = 0;
-                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
-                    }
-                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
-                }
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                ((char*)szNum)[szTmp2 - szTmp] = 0;
-                g_stColor.xB = 0.003921569f * (double)TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
+                g_stColor.xR = 0.003921569f * (double)TXT_fn_iReadNumber(szText, &i, ':');
+                g_stColor.xG = 0.003921569f * (double)TXT_fn_iReadNumber(szText, &i, ':');
+                TXT_vCheckEndCode(szText + i, p);
+                g_stColor.xB = 0.003921569f * (double)TXT_fn_iReadNumber(szText, &i, TXT_g_EndCode[0]);
                 if (g_stColor.xR == 0.0f && g_stColor.xG == 0.0f && g_stColor.xB == 0.0f)
                 {
                     g_stColor.xR = MTH_M_xMul((double)((p->ulColor >> 16) & 0xFF), 0.003921569f);
@@ -705,9 +678,6 @@ void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* 
     float fHeightMax = 0.0f;
     float fCurrentSizeFont = g_fCurrentSizeFontW;
     unsigned char ucCurrentNumFont = g_ucCurrentNumFont;
-    unsigned char* szTmp;
-    unsigned char* szTmp2;
-    unsigned char szNum[5];
     unsigned short i;
     unsigned short L;
 
@@ -721,37 +691,15 @@ void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* 
             switch (szText[i])
             {
             case 'f':
-                szTmp = szText + i + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
-                if (!szTmp2)
-                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                szNum[szTmp2 - szTmp] = 0;
-                ucCurrentNumFont = TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
+                ucCurrentNumFont = TXT_fn_iReadNumber(szText, &i, TXT_g_EndCode[0]);
                 break;
             case 'z':
-                szTmp = szText + i + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
-                if (!szTmp2)
-                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
-                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
-                szNum[szTmp2 - szTmp] = 0;
-                fCurrentSizeFont = 0.004901961f * (double)TXT_atoi((char*)szNum);
-                i += TXT_strlen((char*)szNum) + 1;
+                fCurrentSizeFont = 0.004901961f * (double)TXT_fn_iReadNumber(szText, &i, TXT_g_EndCode[0]);
                 break;
             case 'c':
-                szTmp = szText + i + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
-                i += szTmp2 - szTmp + 1;
-                szTmp = szTmp2 + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
-                i += szTmp2 - szTmp + 1;
-                szTmp = szTmp2 + 1;
-                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
-                if (!szTmp2)
-                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
-                i += szTmp2 - szTmp + 1;
+                TXT_fn_iReadNumber(szText, &i, ':');
+                TXT_fn_iReadNumber(szText, &i, ':');
+                TXT_fn_iReadNumber(szText, &i, TXT_g_EndCode[0]);
                 break;
             case 'j':
                 i++;
@@ -843,6 +791,8 @@ void TXT_vDrawString(GLD_tdstViewportAttributes * p_stVpt, _JFFTXT_ * p)
             {
                 L = TXT_strlen((char*)szString);
             }
+            if (L >= sizeof(g_szTmpStringToDisplay))
+                L = sizeof(g_szTmpStringToDisplay) - 1;
             TXT_memcpy((char*)g_szTmpStringToDisplay, (char*)szString, L);
             szDisplayString = g_szTmpStringToDisplay;
             g_szTmpStringToDisplay[L] = 0;

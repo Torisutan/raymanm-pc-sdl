@@ -32,6 +32,7 @@
 | 28 | `IPT/IPT_Main.c`, start of the input | The loop that marks the 16 pads as absent runs over 18 devices: the mouse, set up only afterwards, and one behind the table. | 16 pads. |
 | 29 | `SND/sndcproginstrs.cpp`, a sound program turns a number into text | 10 bytes for it: a number of ten digits, or one from 100000 with its three decimals, is written past them. | As many bytes as the longest number needs. |
 | 30 | `GAM/Actions/cineinfo.c` `CAM_fn_vRemindSpeed`, `Pos`, `Time`; `GAM/Chat.c` | A table is moved one place with `memcpy`, whose source and target may not overlap; it worked with the library of VC6. | `memmove`. |
+| 31 | `TXT/DisplayText.c` `TXT_vDrawAStringOnLine`, `ComputePixelWidthAndHeightOfString` | A format code (`\f`, `\z`, `\c`) without its end makes the program copy from there to address 0: a crash, also from the name of a player or a game on the network. A number of more than four digits is written past its five bytes, a line of 300 characters or more past its buffer. | Such a code ends with the text; four digits of a number and 299 characters of a line are taken. |
 
 # Original bugs still open
 
