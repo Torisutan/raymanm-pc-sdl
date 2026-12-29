@@ -34,7 +34,11 @@ Mode 1 starts from the command line (`-GSLaunch`): `FUN_0049CE10` waits for Ubi'
 shared memory. The script nodes in the level files show the LAN commands (`RM417` to `RM421`, `RM757` to `RM759`) in
 all race levels (`TribeBin`) and none in `MenuBin`. The battle levels (`FishBin`) only have the commands for shared objects.
 
-### The LAN menu cannot be reached
+### The LAN menu cannot be reached in Rayman M
+
+This is about the data of the European Rayman M. The PC version of Rayman Arena (North America) did have a LAN menu, by a review of its
+time and by players' guides: a name, a character, "Create" or "Join", up to four players. Its data was not at hand here. In Rayman M the texts of
+the main menu still hold "??ONLINE??" and "??OFFLINE??" (`MenuBin/fix.lvl` 0xCED4, 0xCEC0); what uses them was not followed.
 
 The LAN commands belong to an actor in every race level that holds the developers' own menu ("Network mode", "Create Game", "Join
 Game"; in `crypt1` the model at 0x29B768, comports 5 and 19 to 28). In the shipped game only its pause menu opens: no script
