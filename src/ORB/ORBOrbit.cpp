@@ -1,35 +1,35 @@
 #include "ORB/ORB.hpp"
 
 /* 0x00552FD0 */
-CUnknown00552FD0::CUnknown00552FD0(long lId, long lPage)
+CORBOrbit::CORBOrbit(long lId, long lPage)
 {
     m_lId = lId;
     m_lPage = lPage;
-    m_lUnknownC = 0;
-    m_xUnknown10 = 0.0f;
+    m_lData = 0;
+    m_xData = 0.0f;
     m_oIt = m_oDiscs.begin();
 }
 
 /* 0x00553090 */
-CUnknown00552FD0::~CUnknown00552FD0()
+CORBOrbit::~CORBOrbit()
 {
-    CUnknownList<CUnknown005533E0 *>::iterator oIt;
+    CUnknownList<CORBDisc *>::iterator oIt;
 
     for (oIt = m_oDiscs.begin(); oIt != m_oDiscs.end(); ++oIt)
         delete *oIt;
 }
 
 /* 0x00553140 */
-CUnknown005533E0 *CUnknown00552FD0::FUN_00553140(long lId)
+CORBDisc *CORBOrbit::fn_poAddDisc(long lId)
 {
-    CUnknownList<CUnknown005533E0 *>::iterator oEnd = m_oDiscs.end();
-    CUnknownList<CUnknown005533E0 *>::iterator oIt = std::find_if(m_oDiscs.begin(), oEnd, CUnknownOrbId(lId));
+    CUnknownList<CORBDisc *>::iterator oEnd = m_oDiscs.end();
+    CUnknownList<CORBDisc *>::iterator oIt = std::find_if(m_oDiscs.begin(), oEnd, CORBSameId(lId));
 
-    CUnknown005533E0 *po_New;
+    CORBDisc *po_New;
 
     if (oIt == oEnd)
     {
-        po_New = new CUnknown005533E0(lId, m_lId);
+        po_New = new CORBDisc(lId, m_lId);
         m_oDiscs.push_back(po_New);
         return po_New;
     }
@@ -37,10 +37,10 @@ CUnknown005533E0 *CUnknown00552FD0::FUN_00553140(long lId)
 }
 
 /* 0x00553250 */
-bool CUnknown00552FD0::FUN_00553250(long lId)
+bool CORBOrbit::fn_bRemoveDisc(long lId)
 {
-    CUnknownList<CUnknown005533E0 *>::iterator oEnd = m_oDiscs.end();
-    CUnknownList<CUnknown005533E0 *>::iterator oIt = std::find_if(m_oDiscs.begin(), oEnd, CUnknownOrbId(lId));
+    CUnknownList<CORBDisc *>::iterator oEnd = m_oDiscs.end();
+    CUnknownList<CORBDisc *>::iterator oIt = std::find_if(m_oDiscs.begin(), oEnd, CORBSameId(lId));
 
     if (oIt != oEnd)
     {
@@ -53,7 +53,7 @@ bool CUnknown00552FD0::FUN_00553250(long lId)
 }
 
 /* 0x00553300 */
-CUnknown005533E0 *CUnknown00552FD0::FUN_00553300(void)
+CORBDisc *CORBOrbit::fn_poGetFirstDisc(void)
 {
     m_oIt = m_oDiscs.begin();
     if (m_oIt == m_oDiscs.end())
@@ -62,9 +62,9 @@ CUnknown005533E0 *CUnknown00552FD0::FUN_00553300(void)
 }
 
 /* 0x00553320 */
-CUnknown005533E0 *CUnknown00552FD0::FUN_00553320(void)
+CORBDisc *CORBOrbit::fn_poGetNextDisc(void)
 {
-    CUnknownList<CUnknown005533E0 *>::iterator oEnd = m_oDiscs.end();
+    CUnknownList<CORBDisc *>::iterator oEnd = m_oDiscs.end();
 
     if (m_oIt == oEnd)
         return NULL;
@@ -75,7 +75,7 @@ CUnknown005533E0 *CUnknown00552FD0::FUN_00553320(void)
 }
 
 /* 0x00553350 */
-CUnknown005533E0 *CUnknown00552FD0::FUN_00553350(void)
+CORBDisc *CORBOrbit::fn_poGetPreviousDisc(void)
 {
     if (m_oIt == m_oDiscs.begin())
         return NULL;
@@ -84,7 +84,7 @@ CUnknown005533E0 *CUnknown00552FD0::FUN_00553350(void)
 }
 
 /* 0x00553370 */
-CUnknown005533E0 *CUnknown00552FD0::FUN_00553370(void)
+CORBDisc *CORBOrbit::fn_poGetCurrentDisc(void)
 {
     if (m_oIt == m_oDiscs.end())
         return NULL;
@@ -92,7 +92,7 @@ CUnknown005533E0 *CUnknown00552FD0::FUN_00553370(void)
 }
 
 /* 0x00553390 */
-CUnknown005533E0 *CUnknown00552FD0::FUN_00553390(void)
+CORBDisc *CORBOrbit::fn_poGetLastDisc(void)
 {
     m_oIt = m_oDiscs.end();
     if (m_oIt == m_oDiscs.begin())
@@ -102,8 +102,8 @@ CUnknown005533E0 *CUnknown00552FD0::FUN_00553390(void)
 }
 
 /* 0x005533B0 */
-void CUnknown00552FD0::FUN_005533B0(void)
+void CORBOrbit::fn_vUpdate(void)
 {
-    for (CUnknownList<CUnknown005533E0 *>::iterator oIt = m_oDiscs.begin(); oIt != m_oDiscs.end(); ++oIt)
-        (*oIt)->FUN_00553800();
+    for (CUnknownList<CORBDisc *>::iterator oIt = m_oDiscs.begin(); oIt != m_oDiscs.end(); ++oIt)
+        (*oIt)->fn_vUpdate();
 }

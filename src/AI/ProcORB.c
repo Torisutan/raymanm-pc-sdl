@@ -14,31 +14,31 @@
 #define M_ORB_lNumber(stValue) ((stValue).eType == 8 ? (long)(stValue).uParam.xValue : (stValue).uParam.lValue)
 
 
-HIE_tdxHandleToSuperObject FUN_004F2A80(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel);
-void FUN_004F21B0(void);
+HIE_tdxHandleToSuperObject fn_hORBAllocateAlways(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel);
+void fn_vORBKillRemovedObjects(void);
 
 /* 0x004F21E0 */
-tdstNodeInterpret *FUN_004F21E0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuInitProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_Init)
     {
-        FUN_0054F7D0();
+        ORB_fn_vMenuInit();
     }
     return p_stTree;
 }
 
 /* 0x004F2200 */
-tdstNodeInterpret *FUN_004F2200(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuDestroyProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_Destroy)
     {
-        FUN_0054F800();
+        ORB_fn_vMenuDestroy();
     }
     return p_stTree;
 }
 
 /* 0x004F2350 */
-tdstNodeInterpret *FUN_004F2350(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuAddPageProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     long lPage;
@@ -48,160 +48,160 @@ tdstNodeInterpret *FUN_004F2350(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         lPage = M_ORB_lNumber(stValue);
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054F820(lPage, M_ORB_lNumber(stValue));
+        ORB_fn_vMenuAddPage(lPage, M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F23E0 */
-tdstNodeInterpret *FUN_004F23E0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuRemovePageProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_RemovePage)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054F840(M_ORB_lNumber(stValue));
-        FUN_004F21B0();
+        ORB_fn_vMenuRemovePage(M_ORB_lNumber(stValue));
+        fn_vORBKillRemovedObjects();
     }
     return p_stTree;
 }
 
 /* 0x004F2440 */
-tdstNodeInterpret *FUN_004F2440(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuAddWindowProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_AddWindow)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054F860(M_ORB_lNumber(stValue));
+        ORB_fn_vMenuAddWindow(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F24A0 */
-tdstNodeInterpret *FUN_004F24A0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuRemoveWindowProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_RemoveWindow)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054F880(M_ORB_lNumber(stValue));
+        ORB_fn_vMenuRemoveWindow(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F2500 */
-tdstNodeInterpret *FUN_004F2500(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBPageAddOrbitProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Page_AddOrbit)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FAB0(M_ORB_lNumber(stValue));
+        ORB_fn_vPageAddOrbit(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F2560 */
-tdstNodeInterpret *FUN_004F2560(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuRemoveOrbitProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_RemoveOrbit)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FAD0(M_ORB_lNumber(stValue));
-        FUN_004F21B0();
+        ORB_fn_vMenuRemoveOrbit(M_ORB_lNumber(stValue));
+        fn_vORBKillRemovedObjects();
     }
     return p_stTree;
 }
 
 /* 0x004F25C0 */
-tdstNodeInterpret *FUN_004F25C0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBOrbitAddDiscProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Orbit_AddDisc)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FB70(M_ORB_lNumber(stValue));
+        ORB_fn_vOrbitAddDisc(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F2620 */
-tdstNodeInterpret *FUN_004F2620(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuRemoveDiscProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_RemoveDisc)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FB90(M_ORB_lNumber(stValue));
-        FUN_004F21B0();
+        ORB_fn_vMenuRemoveDisc(M_ORB_lNumber(stValue));
+        fn_vORBKillRemovedObjects();
     }
     return p_stTree;
 }
 
 /* 0x004F2680 */
-tdstNodeInterpret *FUN_004F2680(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBDiscAddButtonSetProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Disc_AddButtonSet)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FC70(M_ORB_lNumber(stValue));
+        ORB_fn_vDiscAddButtonSet(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F26E0 */
-tdstNodeInterpret *FUN_004F26E0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuRemoveButtonSetProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_RemoveButtonSet)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FC90(M_ORB_lNumber(stValue));
-        FUN_004F21B0();
+        ORB_fn_vMenuRemoveButtonSet(M_ORB_lNumber(stValue));
+        fn_vORBKillRemovedObjects();
     }
     return p_stTree;
 }
 
 /* 0x004F2740 */
-tdstNodeInterpret *FUN_004F2740(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBButtonSetAddButtonProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_ButtonSet_AddButton)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FD70(M_ORB_lNumber(stValue));
+        ORB_fn_bButtonSetAddButton(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F27A0 */
-tdstNodeInterpret *FUN_004F27A0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuRemoveButtonProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_RemoveButton)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FD90(M_ORB_lNumber(stValue));
+        ORB_fn_vMenuRemoveButton(M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F2800 */
-tdstNodeInterpret *FUN_004F2800(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuSetCurrentProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -210,22 +210,22 @@ tdstNodeInterpret *FUN_004F2800(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
     p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
     lIndex = M_ORB_lNumber(stValue);
     if (eProcedureId == eProc_ORB_Menu_SetCurrentPage)
-        FUN_0054F8A0(lIndex);
+        ORB_fn_vMenuSetCurrentPage(lIndex);
     else if (eProcedureId == eProc_ORB_Menu_SetCurrentWindow)
-        FUN_0054F8C0(lIndex);
+        ORB_fn_vMenuSetCurrentWindow(lIndex);
     else if (eProcedureId == eProc_ORB_Menu_SetCurrentOrbit)
-        FUN_0054F8E0(lIndex);
+        ORB_fn_vMenuSetCurrentOrbit(lIndex);
     else if (eProcedureId == eProc_ORB_Menu_SetCurrentDisc)
-        FUN_0054F900(lIndex);
+        ORB_fn_vMenuSetCurrentDisc(lIndex);
     else if (eProcedureId == eProc_ORB_Menu_SetCurrentButtonSet)
-        FUN_0054F920(lIndex);
+        ORB_fn_vMenuSetCurrentButtonSet(lIndex);
     else if (eProcedureId == eProc_ORB_Menu_SetCurrentButton)
-        FUN_0054F940(lIndex);
+        ORB_fn_vMenuSetCurrentButton(lIndex);
     return p_stTree;
 }
 
 /* 0x004F28D0 */
-tdstNodeInterpret *FUN_004F28D0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBPageSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     char *szText;
@@ -243,13 +243,13 @@ tdstNodeInterpret *FUN_004F28D0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         l4 = stValue.uParam.lValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l5 = stValue.uParam.lValue;
-        FUN_0054FEB0(szText, (void *)l2, (void *)l3, (void *)l4, (void *)l5);
+        ORB_fn_vPageSetData(szText, (void *)l2, (void *)l3, (void *)l4, (void *)l5);
     }
     return p_stTree;
 }
 
 /* 0x004F2970 */
-tdstNodeInterpret *FUN_004F2970(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBWindowSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     char *szText;
@@ -263,13 +263,13 @@ tdstNodeInterpret *FUN_004F2970(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         stA = stValue.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         stB = stValue.uParam.stVectorValue;
-        FUN_005500E0(szText, &stA, &stB);
+        ORB_fn_vWindowSetData(szText, &stA, &stB);
     }
     return p_stTree;
 }
 
 /* 0x004F2F60 */
-tdstNodeInterpret *FUN_004F2F60(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBDiscDisplayProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     MTH3D_tdstVector stA, stB, stC, stD;
@@ -284,23 +284,23 @@ tdstNodeInterpret *FUN_004F2F60(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         stC = stValue.uParam.stVectorValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         stD = stValue.uParam.stVectorValue;
-        FUN_00550400(&stA, &stB, &stC, &stD);
+        ORB_fn_vDiscDisplay(&stA, &stB, &stC, &stD);
     }
     return p_stTree;
 }
 
 /* 0x004F2F40 */
-tdstNodeInterpret *FUN_004F2F40(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBPageUpdateProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Page_Update)
     {
-        FUN_00550210();
+        ORB_fn_vPageUpdate();
     }
     return p_stTree;
 }
 
 /* 0x004F3030 */
-tdstNodeInterpret *FUN_004F3030(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBDiscChangePointedButtonStatusProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     long l1, l2;
@@ -314,13 +314,13 @@ tdstNodeInterpret *FUN_004F3030(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         l2 = M_ORB_lNumber(stValue);
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         uc3 = (unsigned char)M_ORB_lNumber(stValue);
-        FUN_00550C10(l1, l2, uc3);
+        ORB_fn_vDiscChangePointedButtonStatus(l1, l2, uc3);
     }
     return p_stTree;
 }
 
 /* 0x004F3100 */
-tdstNodeInterpret *FUN_004F3100(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBStatusFlagProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -329,18 +329,18 @@ tdstNodeInterpret *FUN_004F3100(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
     p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
     ucFlag = (unsigned char)M_ORB_lNumber(stValue);
     if (eProcedureId == eProc_ORB_Button_SetStatusFlag)
-        FUN_0054FE70(ucFlag);
+        ORB_fn_vButtonSetStatusFlag(ucFlag);
     else if (eProcedureId == eProc_ORB_Button_ResetStatusFlag)
-        FUN_0054FE90(ucFlag);
+        ORB_fn_vButtonResetStatusFlag(ucFlag);
     else if (eProcedureId == eProc_ORB_Window_SetStatusFlag)
-        FUN_0054FB20(ucFlag);
+        ORB_fn_vWindowSetStatusFlag(ucFlag);
     else if (eProcedureId == eProc_ORB_Window_ResetStatusFlag)
-        FUN_0054FB40(ucFlag);
+        ORB_fn_vWindowResetStatusFlag(ucFlag);
     return p_stTree;
 }
 
 /* 0x004F2220 */
-tdstNodeInterpret *FUN_004F2220(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBMenuButtonModifiersProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
 
@@ -358,7 +358,7 @@ tdstNodeInterpret *FUN_004F2220(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         l4 = stValue.uParam.lValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l5 = stValue.uParam.lValue;
-        FUN_00550D10((void *)l1, (void *)l2, (void *)l3, l4, l5);
+        ORB_fn_vMenuSetButtonModifiers((void *)l1, (void *)l2, (void *)l3, l4, l5);
     }
     else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_SetMPButtonModifiers)
     {
@@ -376,13 +376,13 @@ tdstNodeInterpret *FUN_004F2220(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         l5 = stValue.uParam.lValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l6 = stValue.uParam.lValue;
-        FUN_00550D60((void *)l1, (void *)l2, (void *)l3, (void *)l4, (void *)l5, (void *)l6);
+        ORB_fn_vMenuSetMPButtonModifiers((void *)l1, (void *)l2, (void *)l3, (void *)l4, (void *)l5, (void *)l6);
     }
     return p_stTree;
 }
 
 /* 0x004F2A10 */
-tdstNodeInterpret *FUN_004F2A10(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBOrbitSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     long l1;
@@ -394,13 +394,13 @@ tdstNodeInterpret *FUN_004F2A10(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         l1 = M_ORB_lNumber(stValue);
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         x2 = stValue.uParam.xValue;
-        FUN_0054FF00(l1, x2);
+        ORB_fn_vOrbitSetData(l1, x2);
     }
     return p_stTree;
 }
 
 /* 0x004F2AE0 */
-tdstNodeInterpret *FUN_004F2AE0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBDiscSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     char *szText;
@@ -416,14 +416,14 @@ tdstNodeInterpret *FUN_004F2AE0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         p_stModel = stValue.uParam.p_stEngObjValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         x3 = stValue.uParam.xValue;
-        hSuperObject = FUN_004F2A80(hPerso, p_stModel);
-        FUN_0054FF20(szText, hSuperObject, x3);
+        hSuperObject = fn_hORBAllocateAlways(hPerso, p_stModel);
+        ORB_fn_vDiscSetData(szText, hSuperObject, x3);
     }
     return p_stTree;
 }
 
 /* 0x004F2A80 */
-HIE_tdxHandleToSuperObject FUN_004F2A80(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel)
+HIE_tdxHandleToSuperObject fn_hORBAllocateAlways(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel)
 {
     MAT_tdstTransformation stTransform;
     long lModelType;
@@ -438,7 +438,7 @@ HIE_tdxHandleToSuperObject FUN_004F2A80(HIE_tdxHandleToSuperObject hPerso, struc
 }
 
 /* 0x004F2CC0 */
-tdstNodeInterpret *FUN_004F2CC0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBButtonSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     double l4;
@@ -457,13 +457,13 @@ tdstNodeInterpret *FUN_004F2CC0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l4 = stValue.uParam.xValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_00550050(szText1, szText2, l3, l4, M_ORB_lNumber(stValue));
+        ORB_fn_vButtonSetData(szText1, szText2, l3, l4, M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F2B60 */
-tdstNodeInterpret *FUN_004F2B60(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBDiscSetCenterButtonDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     double l8;
@@ -490,13 +490,13 @@ tdstNodeInterpret *FUN_004F2B60(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l8 = stValue.uParam.xValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_0054FFA0(l1, szText1, szText2, l4, l5, (void *)l6, (void *)l7, l8);
+        ORB_fn_bDiscSetCenterButtonData(l1, szText1, szText2, l4, l5, (void *)l6, (void *)l7, l8);
     }
     return p_stTree;
 }
 
 /* 0x004F2EC0 */
-tdstNodeInterpret *FUN_004F2EC0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBButtonSetIconDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     double l3, x4;
@@ -512,13 +512,13 @@ tdstNodeInterpret *FUN_004F2EC0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         l3 = stValue.uParam.xValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         x4 = stValue.uParam.xValue;
-        FUN_005500A0((void *)l1, (void *)l2, l3, x4);
+        ORB_fn_vButtonSetIconData((void *)l1, (void *)l2, l3, x4);
     }
     return p_stTree;
 }
 
 /* 0x004F2DA0 */
-tdstNodeInterpret *FUN_004F2DA0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBButtonSetAddButtonSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     double l4;
@@ -529,7 +529,7 @@ tdstNodeInterpret *FUN_004F2DA0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
     if (M_eProcedureIdInterpret(p_stTree - 1) != eProc_ORB_ButtonSet_AddButton_SetData)
         return p_stTree;
     p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-    if (FUN_0054FD70(M_ORB_lNumber(stValue)))
+    if (ORB_fn_bButtonSetAddButton(M_ORB_lNumber(stValue)))
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         szText1 = fn_szGetStringFromTextOrStringParam(&stValue);
@@ -540,22 +540,22 @@ tdstNodeInterpret *FUN_004F2DA0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l4 = stValue.uParam.xValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        FUN_00550050(szText1, szText2, l3, l4, M_ORB_lNumber(stValue));
+        ORB_fn_vButtonSetData(szText1, szText2, l3, l4, M_ORB_lNumber(stValue));
     }
     return p_stTree;
 }
 
 /* 0x004F21B0 */
-void FUN_004F21B0(void)
+void fn_vORBKillRemovedObjects(void)
 {
     HIE_tdxHandleToSuperObject hSuperObject;
 
-    while ((hSuperObject = FUN_005501E0()) != NULL)
+    while ((hSuperObject = ORB_fn_hMenuGetRemovedObject()) != NULL)
         fn_vKillEngineObjectOrAlwaysByPointer(hSuperObject->ulTypeOfLinkedObject != 2 ? NULL : hSuperObject->hLinkedObject.p_stCharacter);
 }
 
 /* 0x004F31C0 */
-tdstNodeInterpret *FUN_004F31C0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stORBDiscGenerateSeparatorsProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
     struct tdstEngineObject_ *p_stModel;
@@ -566,14 +566,14 @@ tdstNodeInterpret *FUN_004F31C0(HIE_tdxHandleToSuperObject hPerso, tdstNodeInter
     {
         p_stNext = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         p_stModel = stValue.uParam.p_stEngObjValue;
-        i = FUN_0054FD50();
+        i = ORB_fn_lDiscGetNumberOfButtonSets();
         if (i >= 2)
         {
-            FUN_0054FCB0();
+            ORB_fn_lDiscGetFirstButtonSet();
             for (; i > 0; i--)
             {
-                FUN_00550DC0(FUN_004F2A80(hPerso, p_stModel));
-                FUN_0054FCD0();
+                ORB_fn_vButtonSetSetSeparator(fn_hORBAllocateAlways(hPerso, p_stModel));
+                ORB_fn_lDiscGetNextButtonSet();
             }
         }
         p_stTree = p_stNext;

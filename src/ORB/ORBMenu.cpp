@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x00550E90 */
-CUnknown00550E90::CUnknown00550E90(void)
+CORBMenu::CORBMenu(void)
 {
     m_poPage = NULL;
     m_poOrbit = NULL;
@@ -9,39 +9,39 @@ CUnknown00550E90::CUnknown00550E90(void)
     m_poButtonSet = NULL;
     m_poButton = NULL;
     m_poWindow = NULL;
-    m_hUnknown68 = NULL;
-    m_hUnknown6C = NULL;
-    m_hUnknown70 = NULL;
-    m_lUnknown8C = 0;
-    m_lUnknown90 = 0;
+    m_hPointed = NULL;
+    m_hSelected = NULL;
+    m_hSelectedPointed = NULL;
+    m_lModifier4 = 0;
+    m_lModifier5 = 0;
     m_ulFrame = 22;
 }
 
 /* 0x00551400 */
-CUnknown00550E90::~CUnknown00550E90()
+CORBMenu::~CORBMenu()
 {
-    CUnknownMap<long, CUnknown005540F0 *>::iterator oPage;
-    CUnknownMap<long, CUnknown005540F0 *>::iterator oPageEnd = m_oPages.end();
+    CUnknownMap<long, CORBPage *>::iterator oPage;
+    CUnknownMap<long, CORBPage *>::iterator oPageEnd = m_oPages.end();
 
     for (oPage = m_oPages.begin(); oPage != oPageEnd; ++oPage)
         delete (*oPage).second;
 
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oWindow;
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oWindowEnd = m_oWindows.end();
+    CUnknownMap<long, CORBWindow *>::iterator oWindow;
+    CUnknownMap<long, CORBWindow *>::iterator oWindowEnd = m_oWindows.end();
 
     for (oWindow = m_oWindows.begin(); oWindow != oWindowEnd; ++oWindow)
         delete (*oWindow).second;
 }
 
 /* 0x00551630 */
-bool CUnknown00550E90::FUN_00551630(long lId, long lBackPage)
+bool CORBMenu::fn_bAddPage(long lId, long lBackPage)
 {
-    CUnknownMap<long, CUnknown005540F0 *>::iterator oIt = m_oPages.find(lId);
+    CUnknownMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
 
     if (oIt != m_oPages.end())
         return false;
 
-    CUnknown005540F0 *po_Page = new CUnknown005540F0(lId, lBackPage);
+    CORBPage *po_Page = new CORBPage(lId, lBackPage);
 
     m_poPage = po_Page;
     m_oPages[lId] = po_Page;
@@ -49,16 +49,16 @@ bool CUnknown00550E90::FUN_00551630(long lId, long lBackPage)
 }
 
 /* 0x00551730 */
-bool CUnknown00550E90::FUN_00551730(long lId)
+bool CORBMenu::fn_bRemovePage(long lId)
 {
-    CUnknownMap<long, CUnknown005540F0 *>::iterator oIt = m_oPages.find(lId);
+    CUnknownMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
 
     if (oIt != m_oPages.end())
     {
-        CUnknown005540F0 *po_Page = (*oIt).second;
+        CORBPage *po_Page = (*oIt).second;
 
         if (po_Page->m_poOrbit)
-            FUN_00551A10(po_Page->m_poOrbit->m_lId);
+            fn_bRemoveOrbit(po_Page->m_poOrbit->m_lId);
         if (po_Page == m_poPage)
             m_poPage = NULL;
         m_oPages.erase(oIt);
@@ -69,13 +69,13 @@ bool CUnknown00550E90::FUN_00551730(long lId)
 }
 
 /* 0x005517C0 */
-bool CUnknown00550E90::FUN_005517C0(long lId)
+bool CORBMenu::fn_bAddWindow(long lId)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.find(lId);
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
 
     if (oIt == m_oWindows.end())
     {
-        CUnknown00552F40 *po_New = new CUnknown00552F40(lId);
+        CORBWindow *po_New = new CORBWindow(lId);
 
         m_poWindow = po_New;
         m_oWindows[lId] = po_New;
@@ -85,13 +85,13 @@ bool CUnknown00550E90::FUN_005517C0(long lId)
 }
 
 /* 0x005518C0 */
-bool CUnknown00550E90::FUN_005518C0(long lId)
+bool CORBMenu::fn_bRemoveWindow(long lId)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.find(lId);
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
 
     if (oIt != m_oWindows.end())
     {
-        CUnknown00552F40 *po_Window = (*oIt).second;
+        CORBWindow *po_Window = (*oIt).second;
 
         if (po_Window == m_poWindow)
             m_poWindow = NULL;
@@ -104,13 +104,13 @@ bool CUnknown00550E90::FUN_005518C0(long lId)
 }
 
 /* 0x00551940 */
-bool CUnknown00550E90::FUN_00551940(long lId)
+bool CORBMenu::fn_bAddOrbit(long lId)
 {
-    CUnknownMap<long, CUnknown00552FD0 *>::iterator oIt = m_oOrbits.find(lId);
+    CUnknownMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
 
     if (oIt == m_oOrbits.end())
     {
-        CUnknown00552FD0 *po_New = m_poPage->FUN_00554170(lId);
+        CORBOrbit *po_New = m_poPage->fn_poAddOrbit(lId);
 
         if (po_New)
         {
@@ -123,21 +123,21 @@ bool CUnknown00550E90::FUN_00551940(long lId)
 }
 
 /* 0x00551A10 */
-bool CUnknown00550E90::FUN_00551A10(long lId)
+bool CORBMenu::fn_bRemoveOrbit(long lId)
 {
-    CUnknownMap<long, CUnknown00552FD0 *>::iterator oIt = m_oOrbits.find(lId);
+    CUnknownMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
 
     if (oIt != m_oOrbits.end())
     {
-        CUnknown00552FD0 *po_Element = (*oIt).second;
-        CUnknown005533E0 *po_First;
+        CORBOrbit *po_Element = (*oIt).second;
+        CORBDisc *po_First;
 
-        while ((po_First = po_Element->FUN_00553300()) != NULL)
-            FUN_00551BB0(po_First->m_lId);
+        while ((po_First = po_Element->fn_poGetFirstDisc()) != NULL)
+            fn_bRemoveDisc(po_First->m_lId);
 
-        CUnknownMap<long, CUnknown005540F0 *>::iterator oParent = m_oPages.find(po_Element->m_lPage);
+        CUnknownMap<long, CORBPage *>::iterator oParent = m_oPages.find(po_Element->m_lPage);
 
-        if (oParent != m_oPages.end() && (*oParent).second->FUN_00554200(lId))
+        if (oParent != m_oPages.end() && (*oParent).second->fn_bRemoveOrbit(lId))
         {
             if (po_Element == m_poOrbit)
                 m_poOrbit = NULL;
@@ -149,13 +149,13 @@ bool CUnknown00550E90::FUN_00551A10(long lId)
 }
 
 /* 0x00551AE0 */
-bool CUnknown00550E90::FUN_00551AE0(long lId)
+bool CORBMenu::fn_bAddDisc(long lId)
 {
-    CUnknownMap<long, CUnknown005533E0 *>::iterator oIt = m_oDiscs.find(lId);
+    CUnknownMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
 
     if (oIt == m_oDiscs.end())
     {
-        CUnknown005533E0 *po_New = m_poOrbit->FUN_00553140(lId);
+        CORBDisc *po_New = m_poOrbit->fn_poAddDisc(lId);
 
         if (po_New)
         {
@@ -168,24 +168,24 @@ bool CUnknown00550E90::FUN_00551AE0(long lId)
 }
 
 /* 0x00551BB0 */
-bool CUnknown00550E90::FUN_00551BB0(long lId)
+bool CORBMenu::fn_bRemoveDisc(long lId)
 {
-    CUnknownMap<long, CUnknown005533E0 *>::iterator oIt = m_oDiscs.find(lId);
+    CUnknownMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
 
     if (oIt != m_oDiscs.end())
     {
-        CUnknown005533E0 *po_Element = (*oIt).second;
-        CUnknown00553C10 *po_First;
+        CORBDisc *po_Element = (*oIt).second;
+        CORBButtonSet *po_First;
 
-        while ((po_First = po_Element->FUN_00553750()) != NULL)
-            FUN_00551DA0(po_First->m_lId);
-        FUN_00552100(po_Element->m_poCenter->m_lId);
+        while ((po_First = po_Element->fn_poGetFirstButtonSet()) != NULL)
+            fn_bRemoveButtonSet(po_First->m_lId);
+        fn_bRemoveCenterButton(po_Element->m_poCenter->m_lId);
         if (po_Element->m_hSkin)
             m_oKilled.push_back(po_Element->m_hSkin);
 
-        CUnknownMap<long, CUnknown00552FD0 *>::iterator oParent = m_oOrbits.find(po_Element->m_lOrbit);
+        CUnknownMap<long, CORBOrbit *>::iterator oParent = m_oOrbits.find(po_Element->m_lOrbit);
 
-        if (oParent != m_oOrbits.end() && (*oParent).second->FUN_00553250(lId))
+        if (oParent != m_oOrbits.end() && (*oParent).second->fn_bRemoveDisc(lId))
         {
             if (po_Element == m_poDisc)
                 m_poDisc = NULL;
@@ -197,13 +197,13 @@ bool CUnknown00550E90::FUN_00551BB0(long lId)
 }
 
 /* 0x00551CD0 */
-bool CUnknown00550E90::FUN_00551CD0(long lId)
+bool CORBMenu::fn_bAddButtonSet(long lId)
 {
-    CUnknownMap<long, CUnknown00553C10 *>::iterator oIt = m_oButtonSets.find(lId);
+    CUnknownMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
 
     if (oIt == m_oButtonSets.end())
     {
-        CUnknown00553C10 *po_New = m_poDisc->FUN_00553590(lId);
+        CORBButtonSet *po_New = m_poDisc->fn_poAddButtonSet(lId);
 
         if (po_New)
         {
@@ -216,23 +216,23 @@ bool CUnknown00550E90::FUN_00551CD0(long lId)
 }
 
 /* 0x00551DA0 */
-bool CUnknown00550E90::FUN_00551DA0(long lId)
+bool CORBMenu::fn_bRemoveButtonSet(long lId)
 {
-    CUnknownMap<long, CUnknown00553C10 *>::iterator oIt = m_oButtonSets.find(lId);
+    CUnknownMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
 
     if (oIt != m_oButtonSets.end())
     {
-        CUnknown00553C10 *po_Element = (*oIt).second;
-        CUnknown00554000 *po_First;
+        CORBButtonSet *po_Element = (*oIt).second;
+        CORBButton *po_First;
 
-        while ((po_First = po_Element->FUN_00553F50()) != NULL)
-            FUN_00551F80(po_First->m_lId);
+        while ((po_First = po_Element->fn_poGetFirstButton()) != NULL)
+            fn_bRemoveButton(po_First->m_lId);
         if (po_Element->m_hSeparator)
             m_oKilled.push_back(po_Element->m_hSeparator);
 
-        CUnknownMap<long, CUnknown005533E0 *>::iterator oParent = m_oDiscs.find(po_Element->m_lDisc);
+        CUnknownMap<long, CORBDisc *>::iterator oParent = m_oDiscs.find(po_Element->m_lDisc);
 
-        if (oParent != m_oDiscs.end() && (*oParent).second->FUN_005536A0(lId))
+        if (oParent != m_oDiscs.end() && (*oParent).second->fn_bRemoveButtonSet(lId))
         {
             if (po_Element == m_poButtonSet)
                 m_poButtonSet = NULL;
@@ -244,13 +244,13 @@ bool CUnknown00550E90::FUN_00551DA0(long lId)
 }
 
 /* 0x00551EB0 */
-bool CUnknown00550E90::FUN_00551EB0(long lId)
+bool CORBMenu::fn_bAddButton(long lId)
 {
-    CUnknownMap<long, CUnknown00554000 *>::iterator oIt = m_oButtons.find(lId);
+    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt == m_oButtons.end())
     {
-        CUnknown00554000 *po_New = m_poButtonSet->FUN_00553D90(lId);
+        CORBButton *po_New = m_poButtonSet->fn_poAddButton(lId);
 
         if (po_New)
         {
@@ -263,17 +263,17 @@ bool CUnknown00550E90::FUN_00551EB0(long lId)
 }
 
 /* 0x00551F80 */
-bool CUnknown00550E90::FUN_00551F80(long lId)
+bool CORBMenu::fn_bRemoveButton(long lId)
 {
-    CUnknownMap<long, CUnknown00554000 *>::iterator oIt = m_oButtons.find(lId);
+    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt != m_oButtons.end())
     {
-        CUnknown00554000 *po_Element = (*oIt).second;
+        CORBButton *po_Element = (*oIt).second;
 
-        CUnknownMap<long, CUnknown00553C10 *>::iterator oParent = m_oButtonSets.find(po_Element->m_lButtonSet);
+        CUnknownMap<long, CORBButtonSet *>::iterator oParent = m_oButtonSets.find(po_Element->m_lButtonSet);
 
-        if (oParent != m_oButtonSets.end() && (*oParent).second->FUN_00553EA0(lId))
+        if (oParent != m_oButtonSets.end() && (*oParent).second->fn_bRemoveButton(lId))
         {
             if (po_Element == m_poButton)
                 m_poButton = NULL;
@@ -285,9 +285,9 @@ bool CUnknown00550E90::FUN_00551F80(long lId)
 }
 
 /* 0x00552030 */
-bool CUnknown00550E90::FUN_00552030(long lId)
+bool CORBMenu::fn_bAddCenterButton(long lId)
 {
-    CUnknown00554000 *po_Button = m_poDisc->m_poCenter;
+    CORBButton *po_Button = m_poDisc->m_poCenter;
 
     if (m_oButtons.find(lId) == m_oButtons.end())
     {
@@ -301,13 +301,13 @@ bool CUnknown00550E90::FUN_00552030(long lId)
 }
 
 /* 0x00552100 */
-bool CUnknown00550E90::FUN_00552100(long lId)
+bool CORBMenu::fn_bRemoveCenterButton(long lId)
 {
-    CUnknownMap<long, CUnknown00554000 *>::iterator oIt = m_oButtons.find(lId);
+    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt != m_oButtons.end())
     {
-        CUnknown00554000 *po_Button = (*oIt).second;
+        CORBButton *po_Button = (*oIt).second;
 
         if (po_Button == m_poButton)
             m_poButton = NULL;
@@ -321,9 +321,9 @@ bool CUnknown00550E90::FUN_00552100(long lId)
 }
 
 /* 0x00552190 */
-bool CUnknown00550E90::FUN_00552190(long lId)
+bool CORBMenu::fn_bSetCurrentPage(long lId)
 {
-    CUnknownMap<long, CUnknown005540F0 *>::iterator oIt = m_oPages.find(lId);
+    CUnknownMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
 
     if (oIt != m_oPages.end())
     {
@@ -334,9 +334,9 @@ bool CUnknown00550E90::FUN_00552190(long lId)
 }
 
 /* 0x005521E0 */
-bool CUnknown00550E90::FUN_005521E0(long lId)
+bool CORBMenu::fn_bSetCurrentWindow(long lId)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.find(lId);
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
 
     if (oIt != m_oWindows.end())
     {
@@ -347,9 +347,9 @@ bool CUnknown00550E90::FUN_005521E0(long lId)
 }
 
 /* 0x00552230 */
-bool CUnknown00550E90::FUN_00552230(long lId)
+bool CORBMenu::fn_bSetCurrentOrbit(long lId)
 {
-    CUnknownMap<long, CUnknown00552FD0 *>::iterator oIt = m_oOrbits.find(lId);
+    CUnknownMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
 
     if (oIt != m_oOrbits.end())
     {
@@ -360,9 +360,9 @@ bool CUnknown00550E90::FUN_00552230(long lId)
 }
 
 /* 0x00552280 */
-bool CUnknown00550E90::FUN_00552280(long lId)
+bool CORBMenu::fn_bSetCurrentDisc(long lId)
 {
-    CUnknownMap<long, CUnknown005533E0 *>::iterator oIt = m_oDiscs.find(lId);
+    CUnknownMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
 
     if (oIt != m_oDiscs.end())
     {
@@ -373,9 +373,9 @@ bool CUnknown00550E90::FUN_00552280(long lId)
 }
 
 /* 0x005522D0 */
-bool CUnknown00550E90::FUN_005522D0(long lId)
+bool CORBMenu::fn_bSetCurrentButtonSet(long lId)
 {
-    CUnknownMap<long, CUnknown00553C10 *>::iterator oIt = m_oButtonSets.find(lId);
+    CUnknownMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
 
     if (oIt != m_oButtonSets.end())
     {
@@ -386,9 +386,9 @@ bool CUnknown00550E90::FUN_005522D0(long lId)
 }
 
 /* 0x00552320 */
-bool CUnknown00550E90::FUN_00552320(long lId)
+bool CORBMenu::fn_bSetCurrentButton(long lId)
 {
-    CUnknownMap<long, CUnknown00554000 *>::iterator oIt = m_oButtons.find(lId);
+    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt != m_oButtons.end())
     {
@@ -399,7 +399,7 @@ bool CUnknown00550E90::FUN_00552320(long lId)
 }
 
 /* 0x00552370 */
-HIE_tdxHandleToSuperObject CUnknown00550E90::FUN_00552370(void)
+HIE_tdxHandleToSuperObject CORBMenu::fn_hGetRemovedObject(void)
 {
     HIE_tdxHandleToSuperObject                         hSuperObject = NULL;
     CUnknownList<HIE_tdxHandleToSuperObject>::iterator oIt = m_oKilled.begin();
@@ -413,9 +413,9 @@ HIE_tdxHandleToSuperObject CUnknown00550E90::FUN_00552370(void)
 }
 
 /* 0x005523B0 */
-CUnknown00552F40 *CUnknown00550E90::FUN_005523B0(void)
+CORBWindow *CORBMenu::fn_poGetFirstWindow(void)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.begin();
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.begin();
 
     if (oIt != m_oWindows.end())
         return m_poWindow = (*oIt).second;
@@ -423,9 +423,9 @@ CUnknown00552F40 *CUnknown00550E90::FUN_005523B0(void)
 }
 
 /* 0x005523D0 */
-CUnknown00552F40 *CUnknown00550E90::FUN_005523D0(void)
+CORBWindow *CORBMenu::fn_poGetNextWindow(void)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
 
     if (oIt != m_oWindows.end())
     {
@@ -437,9 +437,9 @@ CUnknown00552F40 *CUnknown00550E90::FUN_005523D0(void)
 }
 
 /* 0x00552420 */
-CUnknown00552F40 *CUnknown00550E90::FUN_00552420(void)
+CORBWindow *CORBMenu::fn_poGetPreviousWindow(void)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
 
     if (oIt != m_oWindows.end() && oIt != m_oWindows.begin())
         return m_poWindow = (*--oIt).second;
@@ -447,9 +447,9 @@ CUnknown00552F40 *CUnknown00550E90::FUN_00552420(void)
 }
 
 /* 0x00552470 */
-CUnknown00552F40 *CUnknown00550E90::FUN_00552470(void)
+CORBWindow *CORBMenu::fn_poGetLastWindow(void)
 {
-    CUnknownMap<long, CUnknown00552F40 *>::iterator oIt = m_oWindows.end();
+    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.end();
 
     if (oIt != m_oWindows.begin())
         return m_poWindow = (*--oIt).second;

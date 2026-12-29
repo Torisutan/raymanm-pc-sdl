@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x005533E0 */
-CUnknown005533E0::CUnknown005533E0(long lId, long lOrbit)
+CORBDisc::CORBDisc(long lId, long lOrbit)
 {
     m_lId = lId;
     m_lOrbit = lOrbit;
@@ -9,15 +9,15 @@ CUnknown005533E0::CUnknown005533E0(long lId, long lOrbit)
     m_xStartAngle = 0.0f;
     m_hSkin = NULL;
     m_szName = NULL;
-    m_poCenter = new CUnknown00554000(0, 0);
-    m_poCenter->m_ucUnknownC = 1;
+    m_poCenter = new CORBButton(0, 0);
+    m_poCenter->m_bCenter = 1;
     m_poCenter->m_ucStatus = 1;
 }
 
 /* 0x005534D0 */
-CUnknown005533E0::~CUnknown005533E0()
+CORBDisc::~CORBDisc()
 {
-    CUnknownList<CUnknown00553C10 *>::iterator oIt;
+    CUnknownList<CORBButtonSet *>::iterator oIt;
 
     delete m_poCenter;
     for (oIt = m_oButtonSets.begin(); oIt != m_oButtonSets.end(); ++oIt)
@@ -25,16 +25,16 @@ CUnknown005533E0::~CUnknown005533E0()
 }
 
 /* 0x00553590 */
-CUnknown00553C10 *CUnknown005533E0::FUN_00553590(long lId)
+CORBButtonSet *CORBDisc::fn_poAddButtonSet(long lId)
 {
-    CUnknownList<CUnknown00553C10 *>::iterator oEnd = m_oButtonSets.end();
-    CUnknownList<CUnknown00553C10 *>::iterator oIt = std::find_if(m_oButtonSets.begin(), oEnd, CUnknownOrbId(lId));
+    CUnknownList<CORBButtonSet *>::iterator oEnd = m_oButtonSets.end();
+    CUnknownList<CORBButtonSet *>::iterator oIt = std::find_if(m_oButtonSets.begin(), oEnd, CORBSameId(lId));
 
-    CUnknown00553C10 *po_New;
+    CORBButtonSet *po_New;
 
     if (oIt == oEnd)
     {
-        po_New = new CUnknown00553C10(lId, m_lId);
+        po_New = new CORBButtonSet(lId, m_lId);
         m_oButtonSets.push_back(po_New);
         return po_New;
     }
@@ -42,10 +42,10 @@ CUnknown00553C10 *CUnknown005533E0::FUN_00553590(long lId)
 }
 
 /* 0x005536A0 */
-bool CUnknown005533E0::FUN_005536A0(long lId)
+bool CORBDisc::fn_bRemoveButtonSet(long lId)
 {
-    CUnknownList<CUnknown00553C10 *>::iterator oEnd = m_oButtonSets.end();
-    CUnknownList<CUnknown00553C10 *>::iterator oIt = std::find_if(m_oButtonSets.begin(), oEnd, CUnknownOrbId(lId));
+    CUnknownList<CORBButtonSet *>::iterator oEnd = m_oButtonSets.end();
+    CUnknownList<CORBButtonSet *>::iterator oIt = std::find_if(m_oButtonSets.begin(), oEnd, CORBSameId(lId));
 
     if (oIt != oEnd)
     {
@@ -58,7 +58,7 @@ bool CUnknown005533E0::FUN_005536A0(long lId)
 }
 
 /* 0x00553750 */
-CUnknown00553C10 *CUnknown005533E0::FUN_00553750(void)
+CORBButtonSet *CORBDisc::fn_poGetFirstButtonSet(void)
 {
     m_oIt = m_oButtonSets.begin();
     if (m_oIt == m_oButtonSets.end())
@@ -67,9 +67,9 @@ CUnknown00553C10 *CUnknown005533E0::FUN_00553750(void)
 }
 
 /* 0x00553770 */
-CUnknown00553C10 *CUnknown005533E0::FUN_00553770(void)
+CORBButtonSet *CORBDisc::fn_poGetNextButtonSet(void)
 {
-    CUnknownList<CUnknown00553C10 *>::iterator oEnd = m_oButtonSets.end();
+    CUnknownList<CORBButtonSet *>::iterator oEnd = m_oButtonSets.end();
 
     if (m_oIt == oEnd)
         return NULL;
@@ -80,7 +80,7 @@ CUnknown00553C10 *CUnknown005533E0::FUN_00553770(void)
 }
 
 /* 0x005537A0 */
-CUnknown00553C10 *CUnknown005533E0::FUN_005537A0(void)
+CORBButtonSet *CORBDisc::fn_poGetPreviousButtonSet(void)
 {
     if (m_oIt == m_oButtonSets.begin())
         return NULL;
@@ -89,7 +89,7 @@ CUnknown00553C10 *CUnknown005533E0::FUN_005537A0(void)
 }
 
 /* 0x005537C0 */
-CUnknown00553C10 *CUnknown005533E0::FUN_005537C0(void)
+CORBButtonSet *CORBDisc::fn_poGetCurrentButtonSet(void)
 {
     if (m_oIt == m_oButtonSets.end())
         return NULL;
@@ -97,7 +97,7 @@ CUnknown00553C10 *CUnknown005533E0::FUN_005537C0(void)
 }
 
 /* 0x005537E0 */
-CUnknown00553C10 *CUnknown005533E0::FUN_005537E0(void)
+CORBButtonSet *CORBDisc::fn_poGetLastButtonSet(void)
 {
     m_oIt = m_oButtonSets.end();
     if (m_oIt == m_oButtonSets.begin())
@@ -107,10 +107,10 @@ CUnknown00553C10 *CUnknown005533E0::FUN_005537E0(void)
 }
 
 /* 0x00553800 */
-void CUnknown005533E0::FUN_00553800(void)
+void CORBDisc::fn_vUpdate(void)
 {
-    CUnknownList<CUnknown00553C10 *>::iterator oSet;
-    CUnknownList<CUnknown00554000 *>::iterator oIt;
+    CUnknownList<CORBButtonSet *>::iterator oSet;
+    CUnknownList<CORBButton *>::iterator oIt;
     double                                     xAngle = m_xStartAngle;
     double                                     xSum = 0.0f;
     float                                      xScale;
@@ -124,7 +124,7 @@ void CUnknown005533E0::FUN_00553800(void)
     for (oSet = m_oButtonSets.begin(); oSet != m_oButtonSets.end(); ++oSet)
     {
         for (oIt = (*oSet)->m_oButtons.begin(); oIt != (*oSet)->m_oButtons.end(); ++oIt)
-            xSum += (*oIt)->m_xUnknown10;
+            xSum += (*oIt)->m_xWeight;
     }
     xScale = 2.0 * MTH_C_Pi / xSum;
     for (oSet = m_oButtonSets.begin(); oSet != m_oButtonSets.end(); ++oSet)
@@ -133,7 +133,7 @@ void CUnknown005533E0::FUN_00553800(void)
         for (oIt = (*oSet)->m_oButtons.begin(); oIt != (*oSet)->m_oButtons.end(); ++oIt)
         {
             (*oIt)->m_xStartAngle = xAngle;
-            xButton = (double)xScale * (*oIt)->m_xUnknown10;
+            xButton = (double)xScale * (*oIt)->m_xWeight;
             (*oIt)->m_xAngle = xButton;
             lButton = (long)(xButton * (float)(26.0f / (2.0 * MTH_C_Pi)));
             xAngle += xButton;
@@ -154,16 +154,16 @@ void CUnknown005533E0::FUN_00553800(void)
     m_a53_stPoint[0].xY = 0.0f;
     m_a53_stTexture[0].xX = 0.5f;
     m_a53_stTexture[0].xY = 0.5f;
-    m_a108_stIcon[0].xX = -m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[0].xY = m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[1].xX = m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[1].xY = m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[2].xX = m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[2].xY = -m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[3].xX = -m_poCenter->fn_xUnknownInlined1C();
-    m_a108_stIcon[3].xY = -m_poCenter->fn_xUnknownInlined1C();
+    m_a108_stIcon[0].xX = -m_poCenter->m_xIconSize;
+    m_a108_stIcon[0].xY = m_poCenter->m_xIconSize;
+    m_a108_stIcon[1].xX = m_poCenter->m_xIconSize;
+    m_a108_stIcon[1].xY = m_poCenter->m_xIconSize;
+    m_a108_stIcon[2].xX = m_poCenter->m_xIconSize;
+    m_a108_stIcon[2].xY = -m_poCenter->m_xIconSize;
+    m_a108_stIcon[3].xX = -m_poCenter->m_xIconSize;
+    m_a108_stIcon[3].xY = -m_poCenter->m_xIconSize;
     m_poCenter->m_stIconBasePoint.xX = 0.0f;
-    m_poCenter->m_stIconBasePoint.xY = -m_poCenter->fn_xUnknownInlined1C();
+    m_poCenter->m_stIconBasePoint.xY = -m_poCenter->m_xIconSize;
     for (oSet = m_oButtonSets.begin(); oSet != m_oButtonSets.end(); ++oSet)
     {
         for (oIt = (*oSet)->m_oButtons.begin(); oIt != (*oSet)->m_oButtons.end(); ++oIt)
@@ -178,25 +178,25 @@ void CUnknown005533E0::FUN_00553800(void)
             (*oIt)->m_xPartAngle = (double)(*oIt)->m_xAngle / (*oIt)->m_lNbParts;
             xPart = (*oIt)->m_xStartAngle;
             xMiddle = (double)(*oIt)->m_xAngle * 0.5f + xPart;
-            xRadius = (double)(*oIt)->m_xUnknown20 * (float)(1.35f - 0.4f) + 0.4f;
+            xRadius = (double)(*oIt)->m_xIconPosition * (float)(1.35f - 0.4f) + 0.4f;
             xX = sin(xMiddle);
             xX *= xRadius;
             xY = cos(xMiddle);
             xY *= xRadius;
-            m_a108_stIcon[lIcon].xX = xX - (*oIt)->fn_xUnknownInlined1C();
-            m_a108_stIcon[lIcon].xY = xY + (*oIt)->fn_xUnknownInlined1C();
+            m_a108_stIcon[lIcon].xX = xX - (*oIt)->m_xIconSize;
+            m_a108_stIcon[lIcon].xY = xY + (*oIt)->m_xIconSize;
             lIcon++;
-            m_a108_stIcon[lIcon].xX = xX + (*oIt)->fn_xUnknownInlined1C();
-            m_a108_stIcon[lIcon].xY = xY + (*oIt)->fn_xUnknownInlined1C();
+            m_a108_stIcon[lIcon].xX = xX + (*oIt)->m_xIconSize;
+            m_a108_stIcon[lIcon].xY = xY + (*oIt)->m_xIconSize;
             lIcon++;
-            m_a108_stIcon[lIcon].xX = xX + (*oIt)->fn_xUnknownInlined1C();
-            m_a108_stIcon[lIcon].xY = xY - (*oIt)->fn_xUnknownInlined1C();
+            m_a108_stIcon[lIcon].xX = xX + (*oIt)->m_xIconSize;
+            m_a108_stIcon[lIcon].xY = xY - (*oIt)->m_xIconSize;
             lIcon++;
-            m_a108_stIcon[lIcon].xX = xX - (*oIt)->fn_xUnknownInlined1C();
-            m_a108_stIcon[lIcon].xY = xY - (*oIt)->fn_xUnknownInlined1C();
+            m_a108_stIcon[lIcon].xX = xX - (*oIt)->m_xIconSize;
+            m_a108_stIcon[lIcon].xY = xY - (*oIt)->m_xIconSize;
             lIcon++;
             (*oIt)->m_stIconBasePoint.xX = xX;
-            (*oIt)->m_stIconBasePoint.xY = xY - (*oIt)->fn_xUnknownInlined1C();
+            (*oIt)->m_stIconBasePoint.xY = xY - (*oIt)->m_xIconSize;
             for (l = 0; l < (*oIt)->m_lNbParts; l++)
             {
                 double xSin = sin(xPart);

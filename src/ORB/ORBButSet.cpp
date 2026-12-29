@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x00553C10 */
-CUnknown00553C10::CUnknown00553C10(long lId, long lDisc)
+CORBButtonSet::CORBButtonSet(long lId, long lDisc)
 {
     m_lId = lId;
     m_lDisc = lDisc;
@@ -12,25 +12,25 @@ CUnknown00553C10::CUnknown00553C10(long lId, long lDisc)
 }
 
 /* 0x00553C90 */
-CUnknown00553C10::~CUnknown00553C10()
+CORBButtonSet::~CORBButtonSet()
 {
-    CUnknownList<CUnknown00554000 *>::iterator oIt;
+    CUnknownList<CORBButton *>::iterator oIt;
 
     for (oIt = m_oButtons.begin(); oIt != m_oButtons.end(); ++oIt)
         delete *oIt;
 }
 
 /* 0x00553D90 */
-CUnknown00554000 *CUnknown00553C10::FUN_00553D90(long lId)
+CORBButton *CORBButtonSet::fn_poAddButton(long lId)
 {
-    CUnknownList<CUnknown00554000 *>::iterator oEnd = m_oButtons.end();
-    CUnknownList<CUnknown00554000 *>::iterator oIt = std::find_if(m_oButtons.begin(), oEnd, CUnknownOrbId(lId));
+    CUnknownList<CORBButton *>::iterator oEnd = m_oButtons.end();
+    CUnknownList<CORBButton *>::iterator oIt = std::find_if(m_oButtons.begin(), oEnd, CORBSameId(lId));
 
-    CUnknown00554000 *po_New;
+    CORBButton *po_New;
 
     if (oIt == oEnd)
     {
-        po_New = new CUnknown00554000(lId, m_lId);
+        po_New = new CORBButton(lId, m_lId);
         m_oButtons.push_back(po_New);
         return po_New;
     }
@@ -38,10 +38,10 @@ CUnknown00554000 *CUnknown00553C10::FUN_00553D90(long lId)
 }
 
 /* 0x00553EA0 */
-bool CUnknown00553C10::FUN_00553EA0(long lId)
+bool CORBButtonSet::fn_bRemoveButton(long lId)
 {
-    CUnknownList<CUnknown00554000 *>::iterator oEnd = m_oButtons.end();
-    CUnknownList<CUnknown00554000 *>::iterator oIt = std::find_if(m_oButtons.begin(), oEnd, CUnknownOrbId(lId));
+    CUnknownList<CORBButton *>::iterator oEnd = m_oButtons.end();
+    CUnknownList<CORBButton *>::iterator oIt = std::find_if(m_oButtons.begin(), oEnd, CORBSameId(lId));
 
     if (oIt != oEnd)
     {
@@ -54,7 +54,7 @@ bool CUnknown00553C10::FUN_00553EA0(long lId)
 }
 
 /* 0x00553F50 */
-CUnknown00554000 *CUnknown00553C10::FUN_00553F50(void)
+CORBButton *CORBButtonSet::fn_poGetFirstButton(void)
 {
     m_oIt = m_oButtons.begin();
     if (m_oIt == m_oButtons.end())
@@ -63,9 +63,9 @@ CUnknown00554000 *CUnknown00553C10::FUN_00553F50(void)
 }
 
 /* 0x00553F70 */
-CUnknown00554000 *CUnknown00553C10::FUN_00553F70(void)
+CORBButton *CORBButtonSet::fn_poGetNextButton(void)
 {
-    CUnknownList<CUnknown00554000 *>::iterator oEnd = m_oButtons.end();
+    CUnknownList<CORBButton *>::iterator oEnd = m_oButtons.end();
 
     if (m_oIt == oEnd)
         return NULL;
@@ -76,7 +76,7 @@ CUnknown00554000 *CUnknown00553C10::FUN_00553F70(void)
 }
 
 /* 0x00553FA0 */
-CUnknown00554000 *CUnknown00553C10::FUN_00553FA0(void)
+CORBButton *CORBButtonSet::fn_poGetPreviousButton(void)
 {
     if (m_oIt == m_oButtons.begin())
         return NULL;
@@ -85,7 +85,7 @@ CUnknown00554000 *CUnknown00553C10::FUN_00553FA0(void)
 }
 
 /* 0x00553FC0 */
-CUnknown00554000 *CUnknown00553C10::FUN_00553FC0(void)
+CORBButton *CORBButtonSet::fn_poGetCurrentButton(void)
 {
     if (m_oIt == m_oButtons.end())
         return NULL;
@@ -93,7 +93,7 @@ CUnknown00554000 *CUnknown00553C10::FUN_00553FC0(void)
 }
 
 /* 0x00553FE0 */
-CUnknown00554000 *CUnknown00553C10::FUN_00553FE0(void)
+CORBButton *CORBButtonSet::fn_poGetLastButton(void)
 {
     m_oIt = m_oButtons.end();
     if (m_oIt == m_oButtons.begin())

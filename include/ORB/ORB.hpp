@@ -17,23 +17,22 @@ public:
     CUnknownList(void) {}
 };
 
-class CUnknown00554000 : public CUnknownNetMemory
+class CORBButton : public CUnknownNetMemory
 {
 public:
-    CUnknown00554000(long lId, long lButtonSet);
-    virtual ~CUnknown00554000();
-    void FUN_005540A0(unsigned char ucFlag);
-    void FUN_005540B0(unsigned char ucFlag);
-    bool FUN_005540D0(unsigned char ucFlag);
-    float fn_xUnknownInlined1C(void) { return m_xUnknown1C; }
+    CORBButton(long lId, long lButtonSet);
+    virtual ~CORBButton();
+    void fn_vSetStatusFlag(unsigned char ucFlag);
+    void fn_vResetStatusFlag(unsigned char ucFlag);
+    bool fn_bGetStatusFlag(unsigned char ucFlag);
     long             m_lId;
     long             m_lButtonSet;
-    unsigned char    m_ucUnknownC;
-    float            m_xUnknown10;
+    unsigned char    m_bCenter;
+    float            m_xWeight;
     float            m_xAngle;
     float            m_xStartAngle;
-    float            m_xUnknown1C;
-    float            m_xUnknown20;
+    float            m_xIconSize;
+    float            m_xIconPosition;
     long             m_lFirstPart;
     long             m_lNbParts;
     float            m_xPartAngle;
@@ -43,89 +42,89 @@ public:
     unsigned char    m_ucStatus;
     long             m_lType;
     long             m_lData;
-    void            *m_hUnknown48;
-    void            *m_hUnknown4C;
+    void            *m_hIcon;
+    void            *m_hInactiveIcon;
     MTH3D_tdstVector m_stIconBasePoint;
 };
 
-class CUnknown00553C10 : public CUnknownNetMemory
+class CORBButtonSet : public CUnknownNetMemory
 {
 public:
-    CUnknown00553C10(long lId, long lDisc);
-    virtual ~CUnknown00553C10();
-    CUnknown00554000 *FUN_00553D90(long lId);
-    bool              FUN_00553EA0(long lId);
-    CUnknown00554000 *FUN_00553F50(void);
-    CUnknown00554000 *FUN_00553F70(void);
-    CUnknown00554000 *FUN_00553FA0(void);
-    CUnknown00554000 *FUN_00553FC0(void);
-    CUnknown00554000 *FUN_00553FE0(void);
+    CORBButtonSet(long lId, long lDisc);
+    virtual ~CORBButtonSet();
+    CORBButton *fn_poAddButton(long lId);
+    bool              fn_bRemoveButton(long lId);
+    CORBButton *fn_poGetFirstButton(void);
+    CORBButton *fn_poGetNextButton(void);
+    CORBButton *fn_poGetPreviousButton(void);
+    CORBButton *fn_poGetCurrentButton(void);
+    CORBButton *fn_poGetLastButton(void);
     long                                     m_lId;
     long                                     m_lDisc;
     float                                    m_xAngle;
     float                                    m_xStartAngle;
     long                                     m_lUnknown14;
     HIE_tdxHandleToSuperObject               m_hSeparator;
-    CUnknownList<CUnknown00554000 *>           m_oButtons;
-    CUnknownList<CUnknown00554000 *>::iterator m_oIt;
+    CUnknownList<CORBButton *>           m_oButtons;
+    CUnknownList<CORBButton *>::iterator m_oIt;
 };
 
-class CUnknown005533E0 : public CUnknownNetMemory
+class CORBDisc : public CUnknownNetMemory
 {
 public:
-    CUnknown005533E0(long lId, long lOrbit);
-    virtual ~CUnknown005533E0();
-    CUnknown00553C10 *FUN_00553590(long lId);
-    bool              FUN_005536A0(long lId);
-    CUnknown00553C10 *FUN_00553750(void);
-    CUnknown00553C10 *FUN_00553770(void);
-    CUnknown00553C10 *FUN_005537A0(void);
-    CUnknown00553C10 *FUN_005537C0(void);
-    CUnknown00553C10 *FUN_005537E0(void);
-    void              FUN_00553800(void);
+    CORBDisc(long lId, long lOrbit);
+    virtual ~CORBDisc();
+    CORBButtonSet *fn_poAddButtonSet(long lId);
+    bool              fn_bRemoveButtonSet(long lId);
+    CORBButtonSet *fn_poGetFirstButtonSet(void);
+    CORBButtonSet *fn_poGetNextButtonSet(void);
+    CORBButtonSet *fn_poGetPreviousButtonSet(void);
+    CORBButtonSet *fn_poGetCurrentButtonSet(void);
+    CORBButtonSet *fn_poGetLastButtonSet(void);
+    void              fn_vUpdate(void);
     long                                     m_lId;
     long                                     m_lOrbit;
     long                                     m_lUnknownC;
     float                                    m_xStartAngle;
     HIE_tdxHandleToSuperObject               m_hSkin;
     char                                    *m_szName;
-    CUnknown00554000                        *m_poCenter;
-    CUnknownList<CUnknown00553C10 *>           m_oButtonSets;
-    CUnknownList<CUnknown00553C10 *>::iterator m_oIt;
+    CORBButton                        *m_poCenter;
+    CUnknownList<CORBButtonSet *>           m_oButtonSets;
+    CUnknownList<CORBButtonSet *>::iterator m_oIt;
     MTH2D_tdstVector                         m_a53_stPoint[53];
     MTH2D_tdstVector                         m_a53_stTexture[53];
     MTH2D_tdstVector                         m_a108_stIcon[108];
 };
 
-class CUnknown00552FD0 : public CUnknownNetMemory
+class CORBOrbit : public CUnknownNetMemory
 {
 public:
-    CUnknown00552FD0(long lId, long lPage);
-    virtual ~CUnknown00552FD0();
-    CUnknown005533E0 *FUN_00553140(long lId);
-    bool              FUN_00553250(long lId);
-    CUnknown005533E0 *FUN_00553300(void);
-    CUnknown005533E0 *FUN_00553320(void);
-    CUnknown005533E0 *FUN_00553350(void);
-    CUnknown005533E0 *FUN_00553370(void);
-    CUnknown005533E0 *FUN_00553390(void);
-    void              FUN_005533B0(void);
+    CORBOrbit(long lId, long lPage);
+    virtual ~CORBOrbit();
+    CORBDisc *fn_poAddDisc(long lId);
+    bool              fn_bRemoveDisc(long lId);
+    CORBDisc *fn_poGetFirstDisc(void);
+    CORBDisc *fn_poGetNextDisc(void);
+    CORBDisc *fn_poGetPreviousDisc(void);
+    CORBDisc *fn_poGetCurrentDisc(void);
+    CORBDisc *fn_poGetLastDisc(void);
+    void              fn_vUpdate(void);
     long                                     m_lId;
     long                                     m_lPage;
-    long                                     m_lUnknownC;
-    float                                    m_xUnknown10;
-    CUnknownList<CUnknown005533E0 *>           m_oDiscs;
-    CUnknownList<CUnknown005533E0 *>::iterator m_oIt;
+    long                                     m_lData;
+    float                                    m_xData;
+    CUnknownList<CORBDisc *>           m_oDiscs;
+    CUnknownList<CORBDisc *>::iterator m_oIt;
 };
 
-class CUnknown005540F0 : public CUnknownNetMemory
+class CORBPage : public CUnknownNetMemory
 {
 public:
-    CUnknown005540F0(long lId, long lBackPage);
-    virtual ~CUnknown005540F0();
-    CUnknown00552FD0 *FUN_00554170(long lId);
-    bool              FUN_00554200(long lId);
-    void              FUN_00554230(void);
+    CORBPage(long lId, long lBackPage);
+    virtual ~CORBPage();
+    CORBOrbit *fn_poAddOrbit(long lId);
+    bool              fn_bRemoveOrbit(long lId);
+    void              fn_vUpdate(void);
     long              m_lId;
     long              m_lBackPage;
     char             *m_szName;
@@ -134,16 +133,16 @@ public:
     void             *m_hTarget;
     void             *m_hCenter;
     void             *m_hSide;
-    CUnknown00552FD0 *m_poOrbit;
+    CORBOrbit *m_poOrbit;
 };
 
-class CUnknown00552F40 : public CUnknownNetMemory
+class CORBWindow : public CUnknownNetMemory
 {
 public:
-    CUnknown00552F40(long lId);
-    virtual ~CUnknown00552F40();
-    void FUN_00552FA0(unsigned char ucFlag);
-    void FUN_00552FB0(unsigned char ucFlag);
+    CORBWindow(long lId);
+    virtual ~CORBWindow();
+    void fn_vSetStatusFlag(unsigned char ucFlag);
+    void fn_vResetStatusFlag(unsigned char ucFlag);
     long             m_lId;
     long             m_lUnknown8;
     char            *m_szName;
@@ -152,71 +151,71 @@ public:
     unsigned char    m_ucStatus;
 };
 
-class CUnknown00550E90
+class CORBMenu
 {
 public:
-    CUnknown00550E90(void);
-    virtual ~CUnknown00550E90();
-    bool FUN_00551630(long lId, long lBackPage);
-    bool FUN_00551730(long lId);
-    bool FUN_005517C0(long lId);
-    bool FUN_005518C0(long lId);
-    bool FUN_00551940(long lId);
-    bool FUN_00551A10(long lId);
-    bool FUN_00551AE0(long lId);
-    bool FUN_00551BB0(long lId);
-    bool FUN_00551CD0(long lId);
-    bool FUN_00551DA0(long lId);
-    bool FUN_00551EB0(long lId);
-    bool FUN_00551F80(long lId);
-    bool FUN_00552030(long lId);
-    bool FUN_00552100(long lId);
-    bool FUN_00552190(long lId);
-    bool FUN_005521E0(long lId);
-    bool FUN_00552230(long lId);
-    bool FUN_00552280(long lId);
-    bool FUN_005522D0(long lId);
-    bool FUN_00552320(long lId);
-    HIE_tdxHandleToSuperObject FUN_00552370(void);
-    CUnknown00552F40 *FUN_005523B0(void);
-    CUnknown00552F40 *FUN_005523D0(void);
-    CUnknown00552F40 *FUN_00552420(void);
-    CUnknown00552F40 *FUN_00552470(void);
-    CUnknownMap<long, CUnknown005540F0 *>      m_oPages;
-    CUnknownMap<long, CUnknown00552FD0 *>      m_oOrbits;
-    CUnknownMap<long, CUnknown005533E0 *>      m_oDiscs;
-    CUnknownMap<long, CUnknown00553C10 *>      m_oButtonSets;
-    CUnknownMap<long, CUnknown00554000 *>      m_oButtons;
-    CUnknownMap<long, CUnknown00552F40 *>      m_oWindows;
-    CUnknown005540F0                        *m_poPage;
-    CUnknown00552FD0                        *m_poOrbit;
-    CUnknown005533E0                        *m_poDisc;
-    CUnknown00553C10                        *m_poButtonSet;
-    CUnknown00554000                        *m_poButton;
-    CUnknown00552F40                        *m_poWindow;
+    CORBMenu(void);
+    virtual ~CORBMenu();
+    bool fn_bAddPage(long lId, long lBackPage);
+    bool fn_bRemovePage(long lId);
+    bool fn_bAddWindow(long lId);
+    bool fn_bRemoveWindow(long lId);
+    bool fn_bAddOrbit(long lId);
+    bool fn_bRemoveOrbit(long lId);
+    bool fn_bAddDisc(long lId);
+    bool fn_bRemoveDisc(long lId);
+    bool fn_bAddButtonSet(long lId);
+    bool fn_bRemoveButtonSet(long lId);
+    bool fn_bAddButton(long lId);
+    bool fn_bRemoveButton(long lId);
+    bool fn_bAddCenterButton(long lId);
+    bool fn_bRemoveCenterButton(long lId);
+    bool fn_bSetCurrentPage(long lId);
+    bool fn_bSetCurrentWindow(long lId);
+    bool fn_bSetCurrentOrbit(long lId);
+    bool fn_bSetCurrentDisc(long lId);
+    bool fn_bSetCurrentButtonSet(long lId);
+    bool fn_bSetCurrentButton(long lId);
+    HIE_tdxHandleToSuperObject fn_hGetRemovedObject(void);
+    CORBWindow *fn_poGetFirstWindow(void);
+    CORBWindow *fn_poGetNextWindow(void);
+    CORBWindow *fn_poGetPreviousWindow(void);
+    CORBWindow *fn_poGetLastWindow(void);
+    CUnknownMap<long, CORBPage *>      m_oPages;
+    CUnknownMap<long, CORBOrbit *>      m_oOrbits;
+    CUnknownMap<long, CORBDisc *>      m_oDiscs;
+    CUnknownMap<long, CORBButtonSet *>      m_oButtonSets;
+    CUnknownMap<long, CORBButton *>      m_oButtons;
+    CUnknownMap<long, CORBWindow *>      m_oWindows;
+    CORBPage                        *m_poPage;
+    CORBOrbit                        *m_poOrbit;
+    CORBDisc                        *m_poDisc;
+    CORBButtonSet                        *m_poButtonSet;
+    CORBButton                        *m_poButton;
+    CORBWindow                        *m_poWindow;
     CUnknownList<HIE_tdxHandleToSuperObject> m_oKilled;
-    void                                    *m_hUnknown68;
-    void                                    *m_hUnknown6C;
-    void                                    *m_hUnknown70;
-    void                                    *m_hUnknown74;
-    void                                    *m_hUnknown78;
-    void                                    *m_hUnknown7C;
-    void                                    *m_hUnknown80;
-    void                                    *m_hUnknown84;
-    void                                    *m_hUnknown88;
-    long                                     m_lUnknown8C;
-    long                                     m_lUnknown90;
+    void                                    *m_hPointed;
+    void                                    *m_hSelected;
+    void                                    *m_hSelectedPointed;
+    void                                    *m_hSelectedPlayer2;
+    void                                    *m_hSelectedPointedPlayer2;
+    void                                    *m_hSelectedPlayer3;
+    void                                    *m_hSelectedPointedPlayer3;
+    void                                    *m_hSelectedPlayer4;
+    void                                    *m_hSelectedPointedPlayer4;
+    long                                     m_lModifier4;
+    long                                     m_lModifier5;
     unsigned long                            m_ulFrame;
 };
 
-class CUnknownOrbId
+class CORBSameId
 {
 public:
-    CUnknownOrbId(long lId) : m_lId(lId) {}
+    CORBSameId(long lId) : m_lId(lId) {}
     template <class T> bool operator()(T *po_Element) const { return po_Element->m_lId == m_lId; }
     long m_lId;
 };
 
-extern CUnknown00550E90 *g_poUnknown00766208;
+extern CORBMenu *ORB_g_poMenu;
 
 #endif
