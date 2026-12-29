@@ -141,7 +141,7 @@ tdstNodeInterpret* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject* p_SuperObjPerso, 
 {
     HIE_tdstSuperObject* hNewSuperObjPerso;
     tdeCondId eCondId;
-    eCondId = (p_stTree - 1)->uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
     case eCond_CheckAnimSmooth:
@@ -190,7 +190,7 @@ tdstNodeInterpret* fn_p_stCheckSubAnim(HIE_tdstSuperObject* p_SuperObjPerso, tds
     tdeCondId eCondId;
     HIE_tdstSuperObject* hNewSuperObjPerso;
     tdstGetSetParam stParam;
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
     case eCond_IsInSubAnim:
@@ -214,7 +214,7 @@ tdstNodeInterpret* fn_p_stTooFarCondition(HIE_tdstSuperObject* p_SuperObjPerso, 
     struct tdstStandardGame_* p_stStandardGame;
     HIE_tdstSuperObject* hNewSuperObjPerso;
 
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     if (hNewSuperObjPerso == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))
         *p_lValue = 0;
@@ -237,7 +237,7 @@ tdstNodeInterpret* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject* p_SuperObjP
     HIE_tdstSuperObject* hNewSuperObjPerso;
     tdstGetSetParam stParam;
     unsigned int ulSubAnimNumber;
-    eCondId = (p_stTree - 1)->uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
     case eCond_CheckCustomBitSubAnim:
@@ -256,7 +256,7 @@ tdstNodeInterpret* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject* p_SuperObjP
 tdstNodeInterpret* fn_p_stCheckSAV2LastError(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;
-    eCondId = (p_stTree - 1)->uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     switch (eCondId) {
     case eCond_SAV2_LastError:
         *p_lValue = SAV2_LastError();

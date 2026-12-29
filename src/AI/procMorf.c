@@ -178,7 +178,7 @@ tdstNodeInterpret* fn_p_stPrepareMorph(HIE_tdstSuperObject* p_SuperObjPerso, tds
     HIE_tdstSuperObject* hNewSuperObjPerso;
     short xEndIndexInObjectTable;
 
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
@@ -221,7 +221,7 @@ tdstNodeInterpret* fn_p_stPrepareMorphMT(HIE_tdstSuperObject* p_SuperObjPerso, t
     unsigned char ucArrayId_EndObject;
     unsigned char ucArrayId_Ratios;
 
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[0]);
@@ -359,7 +359,7 @@ tdstNodeInterpret* fn_p_stMorphingMT(HIE_tdstSuperObject* p_SuperObjPerso, tdstN
     HIE_tdstSuperObject* hNewSuperObjPerso;
     tdeProcedureId eProcedureId;
 
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[0]);
     M_vEvalNextVarId(p_stMind1, ucArrayId1);

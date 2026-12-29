@@ -12,7 +12,7 @@ tdstConditionEntry a_stConditionTable[eNbCond]
 	#undef M_DEFINE_CONDITION
 }
 ;
-typedef char AI_PC_ac_CheckNbCond[(eNbCond == 182) ? 1 : -1];
+typedef char AI_PC_ac_CheckNbCond[(eNbCond == 186) ? 1 : -1];
 
 
 /* 0x004F1F40 */

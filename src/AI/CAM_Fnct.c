@@ -447,7 +447,7 @@ tdstNodeInterpret* CAM_fn_p_stGetCameraOfViewport(HIE_tdstSuperObject* p_SuperOb
 {
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     switch (eFuncId)
     {
     case eFct_Cam_GetCameraOfViewport:
@@ -590,7 +590,7 @@ tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPe
     struct tdstCineinfo_* hCineinfo;
     HIE_tdstSuperObject* hCamera;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
 
@@ -624,7 +624,7 @@ tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_Supe
     struct tdstCineinfo_* hCineinfo;
     HIE_tdstSuperObject* hCamera;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
 
@@ -679,7 +679,7 @@ tdstNodeInterpret* CAM_fn_p_GetViewportCoordinates(HIE_tdstSuperObject* p_SuperO
     tdstGetSetParam stValue;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
     hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);

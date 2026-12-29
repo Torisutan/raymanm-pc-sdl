@@ -10,7 +10,7 @@ tdstFunctionEntry a_stFunctionTable[eNbFunc] =
 #include "AI/DefFunc.h"
 #undef M_DEFINE_FUNCTION
 };
-typedef char AI_PC_ac_CheckNbFunc[(eNbFunc == 490) ? 1 : -1];
+typedef char AI_PC_ac_CheckNbFunc[(eNbFunc == 517) ? 1 : -1];
 
 /* 0x004F1E30 */
 unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId)

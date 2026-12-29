@@ -1562,7 +1562,7 @@ tdstNodeInterpret * CAM_fn_p_stCameraSetTransparencyFlag(HIE_tdstSuperObject * p
     HIE_tdstSuperObject * hCamera;
     tdeProcedureId eProcedureId;
 
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);

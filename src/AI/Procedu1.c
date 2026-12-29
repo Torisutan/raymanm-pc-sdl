@@ -229,7 +229,7 @@ tdstNodeInterpret *fn_p_stCustomBitsProc(
 tdstNodeInterpret* fn_p_stCustomValuesProc(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;
-    tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+    tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject* hNewSuperObjPerso;
     short xIndex;
     double xValue;
@@ -422,7 +422,7 @@ tdstNodeInterpret *fn_p_stCollideReinitCommunicationProc(HIE_tdstSuperObject *p_
 tdstNodeInterpret* fn_p_st3DProc_ForReorientation(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
 	tdstGetSetParam stParam;
-	tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+	tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 	HIE_tdstSuperObject* hNewSuperObjPerso = p_SuperObjPerso;
 	HIE_tdstSuperObject* hChannelSuperObject = NULL;
 	HIE_tdstSuperObject* hCharSO;
@@ -1076,7 +1076,7 @@ tdstNodeInterpret* fn_p_stChangeGameMaterialZDx(HIE_tdstSuperObject* p_SuperObjP
     HIE_tdstSuperObject* hPerso;
     int lZoneNumber;
     tdeProcedureId eProcedureId;
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1104,7 +1104,7 @@ tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, t
     unsigned int ulFlags;
     unsigned int ulMask;
     tdeProcedureId eProcedureId;
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     hSPO = (HIE_tdstSuperObject*)stValue.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -1812,7 +1812,7 @@ tdstNodeInterpret* fn_p_st_InputProcedure(HIE_tdstSuperObject* p_SuperObjPerso, 
     tdeProcedureId eProcedureId;
     tdstGetSetParam stParam;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     switch (eProcedureId) {
     case eProc_PAD2_SetLongDescValue:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1884,7 +1884,7 @@ tdstNodeInterpret* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject* p_SuperObj
 	MAT_tdstTransformation* hMatrix;
 	MTH3D_tdstVector stTmpV0;
 	MTH3D_tdstVector stT;
-	tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+	tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 	hMatrix = hNewSuperObjPerso->hGlobalMatrix;
@@ -1952,7 +1952,7 @@ tdstNodeInterpret* fn_p_stSHWSetShadowMode(HIE_tdstSuperObject* p_SuperObjPerso,
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId;
     tdstNodeInterpret* p_stResult;
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     switch (eProcedureId) {
     case eProc_SetModifierModeNormal:
         p_stResult = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);

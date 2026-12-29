@@ -224,7 +224,7 @@ tdstNodeInterpret* fn_p_stCode4MagicPointsProcedures(HIE_tdstSuperObject* p_Supe
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId;
     unsigned char iMagicPoints;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     iMagicPoints = (unsigned char)stParam.uParam.ulValue;
     switch (eProcedureId) {
@@ -266,7 +266,7 @@ tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPers
     struct tdstMSLight_* hMSLight;
     tdeProcedureId eProcedureId;
     tdstGetSetParam stParam;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     if (eProcedureId == eProc_FixeLumierePersoOnOff) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
@@ -630,7 +630,7 @@ tdstNodeInterpret* fn_p_stSetZDxSize(HIE_tdstSuperObject* p_SuperObjPerso, tdstN
     COL_tdstCollideObject* hGeoObj;
     tdeProcedureId eProcedureId;
     HIE_tdstSuperObject* hNewSuperObjPerso;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lZoneNumber = stParam.uParam.lValue;
@@ -1369,7 +1369,7 @@ tdstNodeInterpret* fn_p_stSetSOLCoordinates_SPOParam(HIE_tdstSuperObject* p_Supe
     HIE_tdstSuperObject* hSpo;
     tdstSuperObjectLinks* hSOL;
     MTH3D_tdstVector* p_stCoordinatesAfter;
-    eProcId = (p_stTree - 1)->uId.eProcedureId;
+    eProcId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hSpo = (HIE_tdstSuperObject*)stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1388,7 +1388,7 @@ tdstNodeInterpret* fn_p_stSetSOLCoordinates_SOLParam(HIE_tdstSuperObject* p_Supe
     tdstGetSetParam stParam;
     struct tdstSuperObjectLinks_* hSOL;
     MTH3D_tdstVector* p_stCoordinatesAfter;
-    eProcId = (p_stTree - 1)->uId.eProcedureId;
+    eProcId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hSOL = (struct tdstSuperObjectLinks_*)stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1538,7 +1538,7 @@ tdstNodeInterpret* fn_p_stSetOutlineMode(HIE_tdstSuperObject* p_SuperObjPerso, t
     unsigned int ulRed;
     unsigned int ulGreen;
     unsigned char bMode;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     switch (eProcedureId) {
     case eProc_SetOutlineMode:
         fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
@@ -1608,7 +1608,7 @@ tdstNodeInterpret* fn_p_stPS2SetLanguageProc(HIE_tdstSuperObject* p_SuperObjPers
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     switch (eProcedureId) {
     case eProc_PS2_SetCurrentLanguage:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1627,7 +1627,7 @@ tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso,
     tdstGetSetParam stParam;
     HIE_tdstSuperObject* hSuperObj;
     tdst3dData* h_3dData;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
     h_3dData = hSuperObj->hLinkedObject.p_stCharacter->h_3dData;
     switch (eProcedureId) {
@@ -1687,7 +1687,7 @@ tdstNodeInterpret* fn_p_stCode4InternalLights(HIE_tdstSuperObject* p_SuperObjPer
     tdeProcedureId eProcedureId;
     tdstGetSetParam stParam;
     HIE_tdstSuperObject* hSuperObj;
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
     switch (eProcedureId) {
     case eProc_ActivateInternalLight:

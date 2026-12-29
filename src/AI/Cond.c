@@ -235,7 +235,7 @@ tdstNodeInterpret* fn_p_stButtonCondition(HIE_tdstSuperObject* p_SuperObjPerso, 
     tdeCondId eCondId;
     tdstGetSetParam stParam;
 
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     switch (eCondId) {
     case eCond_PressedBut:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -314,7 +314,7 @@ tdstNodeInterpret* fn_p_stZDDCondition(HIE_tdstSuperObject* p_SuperObjPerso, tds
     unsigned char ucChannelNumber;
     unsigned char ucModuleOrCharacter;
 
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1185,7 +1185,7 @@ tdstNodeInterpret* fn_p_stRLITransitionCondition(HIE_tdstSuperObject* p_SuperObj
     tdeCondId eCondId;
     int lValue;
     lValue = 0;
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     switch (eCondId) {
     case eCond_IsRLITransitionInProgress:
         lValue = IPO_fn_bRLITransitionInProgress();
@@ -1203,7 +1203,7 @@ tdstNodeInterpret* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject* p_SuperObjPerso,
     HIE_tdstSuperObject* hNewSuperObjPerso;
 
     lValue = 0;
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
     case 66:
@@ -1225,7 +1225,7 @@ tdstNodeInterpret* fn_p_stInputCondition(HIE_tdstSuperObject* p_SuperObjPerso, t
     tdstGetSetParam stParam;
 
     lValue = 0;
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     switch (eCondId) {
     case eCond_IsAnActivePad:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1256,7 +1256,7 @@ tdstNodeInterpret* fn_p_stSAV2Condition(HIE_tdstSuperObject* p_SuperObjPerso, td
     char* p_szElementName;
 
     lValue = 0;
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_szElementName = fn_szGetStringFromTextOrStringParam(&stParam);
     switch (eCondId) {
@@ -1287,7 +1287,7 @@ tdstNodeInterpret* fn_p_stCineIsPlaying(HIE_tdstSuperObject* p_SuperObjPerso, td
     char* p_szString;
     tdeCondId eCondId;
 
-    eCondId = p_stTree[-1].uId.eCondId;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
     switch (eCondId) {
     case eCond_CineIsPlaying:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1798,4 +1798,11 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValu
 {
     *p_lValue = 1;
     return(p_stTree);
+}
+
+/* a command of Rayman Arena that is not written yet */
+tdstNodeInterpret *fn_p_stNoneCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+    *p_lValue = FALSE;
+    return fn_p_stSwapNextParameter2(p_stTree);
 }

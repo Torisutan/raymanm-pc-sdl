@@ -10,6 +10,7 @@
 #include "acp_base.h"
 #include "app/regress.h"
 #include "GAM.h"
+#include "GAM/Edition.h"
 #include "GAM/GameITF.h"
 #include "GAM/Initeng.h"
 #include "GAM/engine.h"
@@ -340,6 +341,7 @@ int GAM_fn_iMain(int argc, char **argv)
         SDL_strlcat(gs_szCmdLine, " ", sizeof(gs_szCmdLine));
     }
     fn_vGoToGameDirectory();
+    GAM_fn_vInitEdition();
     FIL_fn_vInitUserFolder();
     if (!SDL_Init(SDL_INIT_VIDEO))
     {

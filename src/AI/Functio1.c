@@ -43,7 +43,7 @@ tdstNodeInterpret* fn_p_stGetPersoSighting(HIE_tdstSuperObject* p_SuperObjPerso,
     tdeFuncId eFuncId;
     HIE_tdstSuperObject* hNewSuperObjPerso;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     MAT_fn_vGetRotationVectorBaseJ(hNewSuperObjPerso->hGlobalMatrix, &p_stValue->uParam.stVectorValue);
     MTH3D_M_vNegVector(&p_stValue->uParam.stVectorValue, &p_stValue->uParam.stVectorValue);
@@ -363,7 +363,7 @@ tdstNodeInterpret* fn_p_GetCollidedSPO(HIE_tdstSuperObject* p_SuperObjPerso, tds
     }
     p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
     if (p_stDynamReport != NULL) {
-        eValue = p_stTree[-1].uId.eFuncId;
+        eValue = M_eFuncIdInterpret(p_stTree - 1);
         switch (eValue) {
         case eFunc_GetSPO_GetCollidedSPO:
             if ((p_stDynamReport->m_ulCurrSurfaceState & 1) == 1) {
@@ -548,7 +548,7 @@ tdstNodeInterpret* fn_p_stGetCurrentFrame(HIE_tdstSuperObject* p_SuperObjPerso, 
     tdst3dData* h3dData;
     unsigned int ulValue;
     ulValue = 0;
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
     h3dData = hPerso->hLinkedObject.p_stCharacter->h_3dData;
     if (h3dData != NULL) {

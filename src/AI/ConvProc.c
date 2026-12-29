@@ -10,7 +10,7 @@ tdstProcedureEntry a_stProcedureTable[eNbProcedure] =
 #include "AI/DefProc.h"
 #undef M_DEFINE_PROCEDURE
 };
-typedef char AI_PC_ac_CheckNbProcedure[(eNbProcedure == 866) ? 1 : -1];
+typedef char AI_PC_ac_CheckNbProcedure[(eNbProcedure == 908) ? 1 : -1];
 
 
 /* 0x004ECAF0 */

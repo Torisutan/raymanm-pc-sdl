@@ -24,6 +24,7 @@ EXTERN_AI_DLL enum tdeCondId_ fn_eFindConditionIdFromScriptName(char *szConditio
 EXTERN_AI_DLL enum tdeCondId_ fn_eGetNbCond();
 #define M_IsConditionIdValid(eCondId) ((eCondId)<fn_eGetNbCond())
 EXTERN_AI_DLL unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId);
+enum tdeCondId_ fn_eGetConditionOfEdition(enum tdeCondId_ eCondId);
 
 	tdp_fn_p_stConditionFunctionPtr fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId);
 

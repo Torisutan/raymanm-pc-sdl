@@ -446,7 +446,7 @@ tdstNodeInterpret* LNK_fn_p_Kill(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeI
     LinkActorType* p_link;
     HIE_tdstSuperObject* hNewSuperObjPerso;
 
-    eFuncId = p_stTree[-1].uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
@@ -472,7 +472,7 @@ tdstNodeInterpret* LNK_fn_p_GetNoCutPoints(HIE_tdstSuperObject* p_SuperObjPerso,
     LinkActorType* p_link;
     unsigned short uwNumber;
 
-    eFuncId = p_stTree[-1].uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     uwNumber = p_link ? p_link->ui_CutPointNb : 0;
@@ -490,7 +490,7 @@ tdstNodeInterpret* LNK_fn_p_GetCutPoint(HIE_tdstSuperObject* p_SuperObjPerso, td
     unsigned short i;
     LinkActorType* p_link;
 
-    eFuncId = p_stTree[-1].uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     i = stValue.uParam.uwValue;
@@ -524,7 +524,7 @@ tdstNodeInterpret* LNK_fn_p_SetGaugeSpeed(HIE_tdstSuperObject* p_SuperObjPerso, 
     tdstGetSetParam stValue;
     HIE_tdstSuperObject* hNewSuperObjPerso;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
@@ -543,7 +543,7 @@ tdstNodeInterpret * LNK_fn_SetLaunchSpeed(HIE_tdstSuperObject * p_SuperObjPerso,
     HIE_tdstSuperObject * hNewSuperObjPerso;
     tdeProcedureId eProcedureId;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
@@ -566,7 +566,7 @@ tdstNodeInterpret * LNK_fn_SetFlagStraight(HIE_tdstSuperObject * p_SuperObjPerso
     HIE_tdstSuperObject * hNewSuperObjPerso;
     tdeProcedureId eProcedureId;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
@@ -585,7 +585,7 @@ tdstNodeInterpret* LNK_fn_SetUnlaunch(HIE_tdstSuperObject* p_SuperObjPerso, tdst
     HIE_tdstSuperObject* hNewSuperObjPerso;
     LinkActorType* p_link;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
@@ -605,7 +605,7 @@ tdstNodeInterpret* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject* p_SuperObjP
     tdstGetSetParam stValue;
     LinkActorType* p_link;
 
-    eFuncId = p_stTree[-1].uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     MTH3D_M_vSetVectorElements(&vDirection, 0.0f, 0.0f, 0.0f);
     p_link = fn_p_SPO2Link(p_SuperObjPerso);
@@ -1304,7 +1304,7 @@ tdstNodeInterpret * LNK_fn_SetSendDataRate(HIE_tdstSuperObject * p_SuperObjPerso
     HIE_tdstSuperObject * hNewSuperObjPerso;
     tdeProcedureId eProcedureId;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
@@ -1331,7 +1331,7 @@ tdstNodeInterpret* LNK_fn_SetSendStatusPeriod(HIE_tdstSuperObject* p_SuperObjPer
     unsigned int k;
     HIE_tdstSuperObject* hNewSuperObjPerso;
 
-    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)

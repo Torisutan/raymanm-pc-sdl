@@ -4581,7 +4581,7 @@ tdstNodeInterpret * fn_p_stLocalToGlobal(HIE_tdstSuperObject * p_SuperObjPerso, 
     HIE_tdstSuperObject * hNewSuperObjPerso;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     MAT_fn_vRotateVector(&p_stValue->uParam.stVectorValue, hNewSuperObjPerso->hGlobalMatrix, &p_stValue->uParam.stVectorValue);
@@ -4595,7 +4595,7 @@ tdstNodeInterpret * fn_p_stGlobalToLocal(HIE_tdstSuperObject * p_SuperObjPerso, 
     HIE_tdstSuperObject * hNewSuperObjPerso;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     MAT_fn_vInvertRotation(&stInvertRotation, hNewSuperObjPerso->hGlobalMatrix);
@@ -5046,7 +5046,7 @@ tdstNodeInterpret* fn_p_stGameMaterialFunction(HIE_tdstSuperObject* p_SuperObjPe
     tdeFuncId eFuncId;
 
     hGameMaterial = (GMT_tdstGameMaterial*)0xcdcdcdcd;
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eFuncId)
     {
@@ -5411,7 +5411,7 @@ tdstNodeInterpret* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject* p_SuperObjPe
     tdstGetSetParam stParam;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
     switch (eFuncId)
     {
@@ -5470,7 +5470,7 @@ tdstNodeInterpret* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject* p_SuperObjPe
     unsigned char ucVarId;
     int i;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
     switch (eFuncId)
     {
@@ -5504,7 +5504,7 @@ tdstNodeInterpret* fn_p_st_RLIFunction(HIE_tdstSuperObject* p_SuperObjPerso, tds
     tdstGetSetParam stParam;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
     switch (eFuncId)
     {
@@ -5527,7 +5527,7 @@ tdstNodeInterpret* fn_p_st_PAD2_Function(HIE_tdstSuperObject* p_SuperObjPerso, t
     tdstGetSetParam stParam;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ucPadNumber = stParam.uParam.ucValue;
     if (ucPadNumber > 15)
@@ -5578,7 +5578,7 @@ tdstNodeInterpret* fn_p_st_TXT_Function(HIE_tdstSuperObject* p_SuperObjPerso, td
     tdstGetSetParam stParam;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     lNumberOfLines = 0;
 
     switch (eFuncId)
@@ -5664,7 +5664,7 @@ tdstNodeInterpret* fn_p_stFFBFunctions(HIE_tdstSuperObject* p_SuperObjPerso, tds
     MTH3D_tdstVector stFadeOut;
     unsigned int ulCurrentTime;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     cEffectNumber = -1;
     ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -5734,4 +5734,11 @@ tdstNodeInterpret* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject* p_SuperObjP
     p_stValue->uParam.lValue = lChannel;
     p_stValue->eType = (tdeVariableType)6;
     return p_stTree + 1;
+}
+
+/* a command of Rayman Arena that is not written yet */
+tdstNodeInterpret *fn_p_stNoneFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+    M_Full_GetSetParam_Integer(p_stValue, 0);
+    return fn_p_stSwapNextParameter2(p_stTree);
 }

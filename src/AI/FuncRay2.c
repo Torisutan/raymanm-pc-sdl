@@ -865,7 +865,7 @@ tdstNodeInterpret* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject* p_SuperObjPe
     char* p_szString;
     tdstGetSetParam stParam;
     CINE_tdstCine* hCine;
-    eFuncId = *((tdeFuncId*)p_stTree - 2);
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     if (eFuncId == eFunc_CINEGetGenerateEvent) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_szString = fn_szGetStringFromTextOrStringParam(&stParam);

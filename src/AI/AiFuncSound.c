@@ -151,7 +151,7 @@ tdstNodeInterpret* fn_p_stOptionGetTypeVolume(HIE_tdstSuperObject* p_SuperObjPer
     int s32_LineId;
     tdeFuncId eFuncId;
 
-    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
     switch (eFuncId)
     {

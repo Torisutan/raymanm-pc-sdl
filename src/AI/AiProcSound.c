@@ -164,7 +164,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureSendRequest(HIE_tdstSuperObject* p_Super
     int s32_TypeId;
     SND_tduRefEvt u_RefEvt;
 
-    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
@@ -229,7 +229,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureChangeVolumeId(HIE_tdstSuperObject* p_Su
     int s32_Handle;
     HIE_tdstSuperObject* h_UltraAbleObject;
 
-    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
     s32_Handle = (int)h_UltraAbleObject;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
@@ -266,7 +266,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureStopRequest(HIE_tdstSuperObject* p_Super
     int s32_TypeId;
     tdeProcedureId e_ProcedureId;
 
-    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     switch (e_ProcedureId)
     {
@@ -382,7 +382,7 @@ tdstNodeInterpret* fn_p_stSoundProcedure(HIE_tdstSuperObject* p_SuperObjPerso, t
     tdstGetSetParam st_Param;
     tdeProcedureId e_ProcedureId;
 
-    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
 
     switch (e_ProcedureId)
@@ -446,7 +446,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureChangeVolume(HIE_tdstSuperObject* p_Supe
     tdstGetSetParam st_Param;
     tdeProcedureId e_ProcedureId;
 
-    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
@@ -484,7 +484,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureSetVolume(HIE_tdstSuperObject* p_SuperOb
     int s32_Volume;
     tdeProcedureId e_ProcedureId;
 
-    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
     s32_Volume = st_Param.uParam.lValue;
@@ -526,7 +526,7 @@ tdstNodeInterpret* fn_p_stSetRollOffDistances(HIE_tdstSuperObject* p_SuperObjPer
     float xSatur;
     double xBackGround;
 
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xSatur = (stParam.eType == 8) ? stParam.uParam.xValue : (double)stParam.uParam.lValue;
@@ -572,7 +572,7 @@ tdstNodeInterpret* fn_p_stSaveCurrentSoundRequest(HIE_tdstSuperObject* p_SuperOb
     int s32_Index;
     tdstGetSetParam stParam;
 
-    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     s32_Index = stParam.uParam.lValue;
