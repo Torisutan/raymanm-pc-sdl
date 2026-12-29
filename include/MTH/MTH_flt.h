@@ -1,6 +1,8 @@
 #ifndef MTH_FLT_H
 #define MTH_FLT_H
 
+#include "RND/RND_Rand.h"
+
 #include <math.h>
 #include "MTH/MTH_Real.h"
 
@@ -90,8 +92,8 @@
                 ((double)(A) / (B))
 
 /* random real in [x, y]: retail rounds x and the difference of two constants, not the difference of two values */
-#define MTH_M_xRandom(x, y)         ((float)(x) + (double)rand() * (float)((y) - (x)) * (float)(1.0f / RAND_MAX))
-#define MTH_M_xRandomOfValues(x, y) ((float)(x) + (double)rand() * ((double)(y) - (float)(x)) * (float)(1.0f / RAND_MAX))
+#define MTH_M_xRandom(x, y)         ((float)(x) + (double)RND_fn_iRand() * (float)((y) - (x)) * (float)(1.0f / RND_C_iMaxRand))
+#define MTH_M_xRandomOfValues(x, y) ((float)(x) + (double)RND_fn_iRand() * ((double)(y) - (float)(x)) * (float)(1.0f / RND_C_iMaxRand))
  
 INLINE
 float MTH_M_xNegOpt( MTH_tdxReal xA ) 

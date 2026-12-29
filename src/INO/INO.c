@@ -16,6 +16,7 @@
 #include <string.h>
 #include <time.h>
 #include "INO/INO.h"
+#include "RND/RND_Rand.h"
 #include "GEO.h"
 #include "GLI.h"
 #include "INO/Specif/PC_INO.h"
@@ -269,7 +270,7 @@ short INO_fn_wInit(struct SDL_Window *_p_stWindow)
         /* without the gamepads the keyboard and the mouse still work; a test run has none */
         if (!REGRESS_fn_bActive() && SDL_InitSubSystem(SDL_INIT_GAMEPAD))
             INO_fn_vOpenPads();
-        srand((unsigned int)time(NULL));
+        RND_fn_vSetRandSeed((unsigned int)time(NULL));
         INO_PC_g_bInputProduced = 0;
     }
     return 1;
@@ -909,7 +910,7 @@ short INO_PC_ReadMouse(INO_tdstDevice *pDevice)
 }
 
 #define INO_PC_M_xRangedRandom(lMin, lMax)                                                  \
-    ((lMin) + ((double)rand() * (float)(1.0f / RAND_MAX)) * ((lMax) - (lMin)))
+    ((lMin) + ((double)RND_fn_iRand() * (float)(1.0f / RND_C_iMaxRand)) * ((lMax) - (lMin)))
 
 #define INO_PC_M_vDemoInput(lInput, lMin, lMax)                                             \
     ucDraw = (unsigned char)INO_PC_M_xRangedRandom(0, 130);                                 \

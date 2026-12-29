@@ -132,11 +132,6 @@ static int __cdecl fn_rand(void)
     return REGRESS_fn_iRand();
 }
 #pragma optimize("", on)
-#else
-static int __cdecl fn_rand(void)
-{
-    return REGRESS_fn_bActive() && REGRESS_fn_bEngine() ? REGRESS_fn_iRand() : gs_pfnRand();
-}
 #endif
 
 /* where a run crashed: the address and what looks like return addresses, for the .map file */
@@ -506,12 +501,14 @@ static HANDLE WINAPI fn_OpenEvent(DWORD a, BOOL b, LPCSTR sz)
 
 /* ---- network: each instance has an address of its own on the loopback; a broadcast reaches them all ---- */
 
+#if _MSC_VER < 1300
 static clock_t (__cdecl *gs_pfnClock)(void);
 
 static clock_t __cdecl fn_clock(void)
 {
     return REGRESS_fn_bActive() ? (clock_t)REGRESS_fn_ulClock(0) : gs_pfnClock();
 }
+#endif
 
 static int WINAPI fn_WSAIoctl(SOCKET s, DWORD c, LPVOID in, DWORD n, LPVOID out, DWORD m, LPDWORD p_ul, LPWSAOVERLAPPED o,
                               LPWSAOVERLAPPED_COMPLETION_ROUTINE f)
@@ -653,6 +650,8 @@ static const struct { const char *szName; void *pfn; void *d_pfnReal; } gs_a_stH
     {"QueryPerformanceCounter", (void *)fn_QueryPerformanceCounter},
     {"GetLocalTime", (void *)fn_GetLocalTime},
     {"CreateThread", (void *)fn_CreateThread},
+    {"rand", (void *)fn_rand, &gs_pfnRand},
+    {"clock", (void *)fn_clock, &gs_pfnClock},
     {"DirectInput8Create", (void *)fn_DirectInput8Create},
     {"Direct3DCreate8", (void *)fn_Direct3DCreate8},
 #endif
@@ -676,9 +675,7 @@ static const struct { const char *szName; void *pfn; void *d_pfnReal; } gs_a_stH
     {"OpenEventA", (void *)fn_OpenEvent},
     {"time", (void *)fn_time, &gs_pfnTime},
     {"_time64", (void *)fn_time, &gs_pfnTime},
-    {"clock", (void *)fn_clock, &gs_pfnClock},
     {"WSAIoctl", (void *)fn_WSAIoctl},
-    {"rand", (void *)fn_rand, &gs_pfnRand},
 };
 
 /* the socket functions are imported by number */

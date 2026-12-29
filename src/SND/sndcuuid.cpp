@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include "TMR/Specif/SDL_Timer.h"
+#include "RND/RND_Rand.h"
 #include "SND/sndresdata.hpp"
 
 using namespace usnd;
@@ -30,11 +31,11 @@ void usnd::CUUID::f_vGenerate(void)
     m_uiLowWord = stCounter.m_ulLowPart + uiNbCalls++;
     if (bFirst)
     {
-        srand(stCounter.m_ulLowPart);
+        RND_fn_vSetRandSeed(stCounter.m_ulLowPart);
         bFirst = false;
     }
 
-    int iRandom = rand();
+    int iRandom = RND_fn_iRand();
 
     SDL_GetCurrentTime(&llTime);
     SDL_TimeToWindows(llTime, &ulLow, &ulHigh);

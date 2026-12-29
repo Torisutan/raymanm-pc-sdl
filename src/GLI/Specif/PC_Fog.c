@@ -1,5 +1,6 @@
 #include <string.h>
 #include "POS.h"
+#include "RND/RND_Rand.h"
 #include "GLI/light.h"
 #include "GLI/Specif/PC_Fog.h"
 #include "GLI/light_st.h"
@@ -40,10 +41,10 @@ void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal 
         GLI_gp_stCurrentFog->stColor.xG = 1.0f;
         GLI_gp_stCurrentFog->stColor.xB = 1.0f;
         GLI_gp_stCurrentFog->stColor.xA = 1.0f;
-        xDepthEnd = ((double)rand() * (float)(1.0f / RAND_MAX)) * 40.0f + 60.0f;
+        xDepthEnd = ((double)RND_fn_iRand() * (float)(1.0f / RND_C_iMaxRand)) * 40.0f + 60.0f;
         xDepthStart = 0.0f;
         xBlendStart = 10.0f;
-        xBlendEnd = ((double)rand() * (float)(1.0f / RAND_MAX)) * 55.0f + 150.0f;
+        xBlendEnd = ((double)RND_fn_iRand() * (float)(1.0f / RND_C_iMaxRand)) * 55.0f + 150.0f;
     }
     else
         GLI_gp_stCurrentFog->stColor = *p_stFogColor;

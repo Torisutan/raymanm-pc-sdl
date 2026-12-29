@@ -1,4 +1,5 @@
 #include "GLI.h"
+#include "RND/RND_Rand.h"
 #include "HMU.h"
 #include <stdlib.h>
 #include "MTH/MTH4D.h"
@@ -237,7 +238,7 @@ void FUN_00429B90(void)
 
     DAT_006152F0 = (float *)HMU_fn_p_vMalloc(GLI_C_lNbNoiseValues * sizeof(float), 1);
     for (i = 0; i < GLI_C_lNbNoiseValues; i++)
-        DAT_006152F0[i] = (double)rand() * (float)(10.0f / 32767.0f) - 5.0f;
+        DAT_006152F0[i] = (double)RND_fn_iRand() * (float)(10.0f / 32767.0f) - 5.0f;
 }
 
 /* 0x00429BE0 */

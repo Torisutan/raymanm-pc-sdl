@@ -1,4 +1,5 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
+#include "RND/RND_Rand.h"
 #include "AGO/AGO2.h"
 #include "HIE/HieSpObj.h"
 #include "GLD/GLD_Pub.h"
@@ -605,9 +606,9 @@ unsigned char AGO2_CreateFlow(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D
     p->xShrinkingSpeed = 0.1f;
     for (i = 0; i < ParticleNumber; i++)
     {
-        rand();
-        rand();
-        rand();
+        RND_fn_iRand();
+        RND_fn_iRand();
+        RND_fn_iRand();
         pParticleArray[i].Position.xX = Position->xX;
         pParticleArray[i].Position.xY = Position->xY;
         pParticleArray[i].Position.xZ = Position->xZ;

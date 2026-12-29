@@ -400,6 +400,12 @@ unsigned long TMR_fn_ulGetTicks(void)
     return (unsigned long)SDL_GetTicks();
 }
 
+/* the same for the network, whose calls do not count in a test run: a session keeps its time while a level loads */
+unsigned long TMR_fn_ulGetNetTicks(void)
+{
+    return REGRESS_fn_bActive() ? REGRESS_fn_ulClock(0) : (unsigned long)SDL_GetTicks();
+}
+
 /* date and time of day at this place */
 void TMR_fn_vGetLocalTime(SDL_DateTime *_p_stTime)
 {

@@ -1,4 +1,5 @@
 #include "AI.h"
+#include "RND/RND_Rand.h"
 #include "AI/AI_Proto.h"
 #include "AI/StrIntel.h"
 #include "AI/WParc.h"
@@ -470,7 +471,7 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdstGraphNode* _hStartingNo
                             if (lSizeOfResultForNextNode)
                             {
                                 if (bIsRandom)
-                                    lTmpPonderation = rand() % 0x7FFFFFFF;
+                                    lTmpPonderation = RND_fn_iRand() % 0x7FFFFFFF;
                                 else
                                     lTmpPonderation = lWeight;
                                 if (lTmpPonderation < lBestWeight)
@@ -647,7 +648,7 @@ WP_tdHandleOfGraph WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph, WP_tdhWay
                 if (iCount != iCurrentIndex) {
                     if ((WPG_fn_lGetArcCapabilities(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[iCount], &ulCapability) != -1)
                         && (WPG_fn_lGetArcWeight      (d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[iCount], &lWeight ) != -1)) {
-                        lPonderation = bIsRandom ? rand() % 0x7FFFFFFF : lWeight;
+                        lPonderation = bIsRandom ? RND_fn_iRand() % 0x7FFFFFFF : lWeight;
                         if (lPonderation < lBestPonderation) {
                             lBestPonderation = lPonderation;
                             lBestWeight = lWeight;
@@ -660,7 +661,7 @@ WP_tdHandleOfGraph WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph, WP_tdhWay
             if (bIsRandom) {
                 if ((WPG_fn_lGetArcCapabilities(d_hListOfWPNode[iCurrentIndex], hFirstNode, &ulCapability) != -1)
                     && (WPG_fn_lGetArcWeight(d_hListOfWPNode[iCurrentIndex], hFirstNode, &lWeight) != -1)) {
-                    if (rand() % 0x7FFFFFFF < lBestPonderation)
+                    if (RND_fn_iRand() % 0x7FFFFFFF < lBestPonderation)
                         iIndexOfBestNode = -1;
                 }
             }

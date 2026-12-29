@@ -2,6 +2,7 @@
 #include <math.h>
 
 #include "AGO/AGO.h"
+#include "RND/RND_Rand.h"
 #include "GAM.h"
 #include "GLI/u_Draw.h"
 #include "GLI/Specif/PC_UDraw.h"
@@ -1232,7 +1233,7 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
             OldRegularPos.xX += vDir.xX * dPos;
             OldRegularPos.xY += vDir.xY * dPos;
             OldRegularPos.xZ += vDir.xZ * dPos;
-            rand();
+            RND_fn_iRand();
             for (i = 0; i < 10; i++)
             {
                 MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
@@ -1393,7 +1394,7 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
                 GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector *)x3, (MTH3D_tdstVector *)x1, (MTH3D_tdstVector *)x2, (MTH3D_tdstVector *)x4, p->VisualMaterial);
                 i--;
             }
-            GLI_vSetGlobalAlpha(p->Transparency * (double)rand() * (float)(1.0f / RAND_MAX));
+            GLI_vSetGlobalAlpha(p->Transparency * (double)RND_fn_iRand() * (float)(1.0f / RND_C_iMaxRand));
             GLI_vDrawWorldSpriteOpt(&Position, p->AdditionnalMaterial, p->fScale[1], p->fScale[1], _p_stViewport, 1);
             Direction.xX = ((double)Position.xX - p->a3_fPosition[0]) * 3.0f;
             Direction.xY = ((double)Position.xY - p->a3_fPosition[1]) * 3.0f;
@@ -2572,7 +2573,7 @@ void CreateType3AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirect
         Pos[1] += FLOAT_RANGED_RANDOM(-p_stDirection->xY, p_stDirection->xY);
         Direction[0] = 0.0f;
         Direction[1] = 0.0f;
-        Direction[2] = (double)rand() * p_stDirection->xZ * (float)(1.0f / RAND_MAX);
+        Direction[2] = (double)RND_fn_iRand() * p_stDirection->xZ * (float)(1.0f / RND_C_iMaxRand);
         fScale = AGO_gExtraParameter1[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[1], AGO_gExtraParameter1[1]));
         g_AGO_AnimTimeLag = 60.0f * FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], 0.0f);
         g_AGO_AnimTimeScale = AGO_gExtraParameter2[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter2[1], AGO_gExtraParameter2[1]));

@@ -1,4 +1,5 @@
 #include "COL/COL.h"
+#include "RND/RND_Rand.h"
 #include <string.h>
 #include "AI.h"
 #include "AI/Specif/PC_Procedur.h"
@@ -312,14 +313,14 @@ tdstNodeInterpret* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject* p_SuperObjPerso, td
             if (p_link->ulCurrentTime - p_link->ulLastSendDataTime > p_link->ulSendDataPeriod)
             {
                 p_link->ulLastSendDataTime = p_link->ulCurrentTime;
-                p_link->bIsMessageSent = (rand() % 10) < 9;
+                p_link->bIsMessageSent = (RND_fn_iRand() % 10) < 9;
             }
             else
                 p_link->bIsMessageSent = 0;
             if (p_link->ulCurrentTime - p_link->ulLastSendStatusTime > p_link->ulSendStatusPeriod)
             {
                 p_link->ulLastSendStatusTime = p_link->ulCurrentTime;
-                bSendStatus = (rand() % 10) < 9;
+                bSendStatus = (RND_fn_iRand() % 10) < 9;
             }
             else
                 bSendStatus = 0;

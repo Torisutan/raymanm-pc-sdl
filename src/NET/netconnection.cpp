@@ -1,6 +1,7 @@
 #include "NET/netbits.hpp"
 #include "NET/netsession.hpp"
 #include <time.h>
+#include "TMR/Specif/SDL_Timer.h"
 
 #undef min
 #undef max
@@ -323,7 +324,7 @@ unsigned long CUnknown005426B0::FUN_00542630(void)
 /* 0x005426A0 */
 unsigned long FUN_005426A0(void)
 {
-    return clock();
+    return TMR_fn_ulGetNetTicks();
 }
 
 /* 0x005426B0 */

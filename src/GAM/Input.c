@@ -1,20 +1,21 @@
 #include "AI.h"
+#include "RND/RND_Rand.h"
 #include "SND/sndtype.h"
 #include "SND/sound3D.h"
 #include "AI/Specif/PC_Procedur.h"
 
 #include <stdlib.h>
-#include "mth/mth3d.h"
-#include "gam/actions/collset.h"
-#include "erm/cpaerror.h"
-#include "sai/sai.h"
-#include "gam/zdxstuff.h"
-#include "gam/family.h"
-#include "gam/initenum.h"
-#include "gam/actions/3ddata.h"
-#include "gam/zemem.h"
-#include "gam/errgame.h"
-#include "gam/macros.h"
+#include "MTH/MTH3D.h"
+#include "GAM/Actions/CollSet.h"
+#include "ERM/CpaError.h"
+#include "SAI/SAI.h"
+#include "GAM/ZdxStuff.h"
+#include "GAM/Family.h"
+#include "GAM/InitEnum.h"
+#include "GAM/Actions/3dData.h"
+#include "GAM/ZeMem.h"
+#include "GAM/ErrGame.h"
+#include "GAM/Macros.h"
 #include "IPT/IPT_Main.h"
 #include "GAM/Demos.h"
 #include "VIG/Specif/PC_Vignette.h"
@@ -53,8 +54,8 @@ void fnRandomPad(void)
 {
     double Test;
 
-    Test = (double) (rand() *2);
-    Test *= (float)(1.0f / RAND_MAX);
+    Test = (double) (RND_fn_iRand() *2);
+    Test *= (float)(1.0f / RND_C_iMaxRand);
     AI_PAD_lCurXValue *= Test;
     AI_PAD_lCurYValue *= Test;
 }
@@ -120,7 +121,7 @@ int				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALS
 #include "GAM/ToolCam.h"
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/Chat.h"
-#include "GAM/specif/PC/SnapShot.h"
+#include "GAM/Specif/PC/SnapShot.h"
 
 unsigned char DAT_008528CC;
 

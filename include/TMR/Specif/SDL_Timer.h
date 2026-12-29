@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 unsigned long TMR_fn_ulGetTicks(void);
+unsigned long TMR_fn_ulGetNetTicks(void);
 void          TMR_fn_vGetLocalTime(SDL_DateTime *_p_stTime);
 
 /* TMR/TimerPrv.h; type 1: the finest clock there is */
