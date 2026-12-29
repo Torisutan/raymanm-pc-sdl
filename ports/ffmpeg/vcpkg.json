@@ -1,0 +1,7 @@
+{
+  "name": "ffmpeg",
+  "version": "9.1",
+  "description": "FFmpeg with nothing but its reader and decoders of Bink files (LGPL parts only)",
+  "homepage": "https://ffmpeg.org",
+  "license": "LGPL-2.1-or-later"
+}

@@ -1,0 +1,4685 @@
+#include <stdlib.h>
+#include <math.h>
+
+#include "AGO/AGO.h"
+#include "GAM.h"
+#include "GLI/u_Draw.h"
+#include "GLI/Specif/PC_UDraw.h"
+#include "GLI/Object.h"
+#include "MTH/MTH3D.h"
+#include "GLI/mater_st.h"
+#include "AGO/AGO2.h"
+#include "COL/Inters.h"
+#include "GAM/MultiVP.h"
+#include "GAM/Specif/PC/DspFix.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Particle.h"
+#include "GLI/Specif/PC_Quads.h"
+#include "TXT/DisplayText.h"
+#include "VIG/Specif/PC_Vignette.h"
+
+#define AGO_MAX_NUMBER_OF_AGOS		500
+
+
+#define AGO_TYPEMASK		0x000000FF
+#define AGO_STILL			0x00000000
+#define AGO_FALLING			0x00000001
+#define AGO_SINUSING		0x00000002
+#define AGO_MOVING			0x00000003
+#define AGO_GEISER			0x00000004
+#define AGO_FALLING_SLOW	0x00000005
+#define AGO_ROTATING_SLOW	0x00000006
+#define AGO_MOVINGSINXY		0x00000007
+#define AGO_SPIRALE			0x00000008
+#define AGO_MOVING_AND_SLOWING 0x00000009
+#define AGO_GOINGTO			0x0000000A
+#define AGO_MOVINGSINXYUP	0x0000000B
+#define AGO_2DSPIRALE		0x0000000C
+#define AGO_FASEGOINGTO		0x0000000E
+#define AGO_FIREWORKS		0x0000000F
+#define AGO_FALLING_MEGAFAST 0x00000010
+#define AGO_FRAME			0x00000011
+#define AGO_GOTO			0x00000012
+
+#define AGO_GOTO_STEP		MTH_M_xLongToReal(9)
+
+#define AGO_SCALEMASK			0x00000F00
+#define AGO_SCALING_SLOW		0x00000100
+#define AGO_SCALING_MID			0x00000200
+#define AGO_SCALING_FAST		0x00000300
+#define AGO_SCALING_FASTEST		0x00000400
+#define AGO_UNSCALING_FAST		0x00000500
+#define AGO_UNSCALING_SLOW		0x00000600
+#define AGO_UNSCALING_FASTEST	0x00000700
+#define AGO_SCALING_MEGASLOW	0x00000800
+#define AGO_SCALING_MEGAFASTY	0x00000900
+#define AGO_SCALING_XTOY		0x00000A00
+#define AGO_SCALING_YTOX		0x00000B00
+#define AGO_SCALING_YTOX2		0x00000D00
+#define AGO_BIG_RANDOM_SCALE	0x00000E00
+#define AGO_SMALL_RANDOM_SCALE	0x00000F00
+
+
+#define AGO_SHADEMASK		0x0000F000
+#define AGO_SHADE_SLOW		0x00001000
+#define AGO_SHADE_MID 		0x00002000
+#define AGO_SHADE_FAST		0x00003000
+#define AGO_SHADE_FASTEST   0x00004000
+#define AGO_SHADE_MEGAFAST  0x00005000
+#define AGO_SHADE_TWOFRAMES	0x00006000
+#define AGO_APPEAR			0x00007000
+#define AGO_WAIT			0x00008000
+#define AGO_RANDOM_SHADE	0x00009000
+#define AGO_UNSHADE			0x0000A000
+
+#define AGO_TIMELIMITED		0x00010000
+#define AGO_ENDASPLOUF		0x00020000
+#define AGO_ZLIMITED		0x00040000
+#define AGO_ZELDA			0x00080000
+#define AGO_MUSTDIE			0x01000000
+#define AGO_FOLLOWZ			0x02000000
+#define AGO_LOOPANIM		0x04000000
+#define AGO_BASEDSCALE		0x08000000
+
+
+#define AGO_GEOMETRY_TYPE_MASK	0xF0000000
+#define AGO_XYPLAN				0x10000000
+#define AGO_ORTHOPLAN			0x20000000
+#define AGO_ORIENTEDXYPLAN		0x30000000
+#define AGO_REMANANCE			0x40000000
+#define AGO_REMANANCE2			0x50000000
+#define AGO_REMANANCE3			0x60000000
+
+
+#define AGO_G				MTH_M_xConstFloatToReal(9.81f)
+#define AGO_G_SLOW			MTH_M_xConstFloatToReal(3.50f)
+
+
+#define AGO_RAYMAN_PLOUF (AGO_STILL | AGO_XYPLAN | AGO_SCALING_FAST   |  AGO_SHADE_FAST)
+#define AGO_RAYMAN_SMALL_PLOUF (AGO_STILL | AGO_XYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_FAST)
+
+#define AGO_RAYMAN_PLOUF_SKI (AGO_STILL | AGO_ORIENTEDXYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_MEGAFAST)
+#define AGO_NAISSANCE_OBUS (AGO_MOVING | AGO_SCALING_SLOW | AGO_SHADE_SLOW)
+#define AGO_APPARITION_FUMEE (AGO_MOVING | AGO_SCALING_FAST | AGO_SHADE_FAST)
+
+
+
+#define MAX_NUMBER_OF_ZELDA_AGOS	35
+
+
+char AGO_bPrevAGOWasExtraParam = 0;
+
+typedef struct AGO_Gauge_
+{
+	MTH_tdxReal Coords[4];
+	void *EmptyMaterial;
+	void *FullMaterial;
+	MTH_tdxReal Position;
+	long Transparency;
+	unsigned char DestinationViewport;
+} AGO_Gauge;
+
+typedef struct AGO_Icone_
+{
+	MTH_tdxReal Coords[4];
+	MTH_tdxReal fZ;
+	void *Material;
+	long Transparency;
+	unsigned char DestinationViewport;
+	MTH_tdxReal UVs[2][2];
+} AGO_Icone;
+
+#define MAX_ICONES 200
+#define MAX_GAUGES 40
+
+
+#define MAX_AGO_TRIANGLES	200
+
+#define AGO_TRI_FADE 0x00002
+
+typedef struct AGO_Triangles_
+{
+	float c[3][3];
+	float uv[3][2];
+	void *VisualMaterial;
+	unsigned long DelayTime;
+	unsigned long type;
+	float fTransparency;
+	unsigned long CreationTime;
+
+} AGO_Triangles;
+
+
+
+AGO_Gauge g_TheGauges[MAX_GAUGES];
+AGO_Icone g_TheIcones[MAX_ICONES];
+
+#include "AGO/AGO_pub.h"
+
+#define M_vSetZValueForSprites(Z) (GLI_g_fZValueForSprite = (Z))
+
+#define FLOAT_RANGED_RANDOM(x, y) MTH_M_xRandom(x, y)
+#define AGO_PC_M_vCopyVector(VectDest, VectA) \
+{ \
+	MTH_tdxReal *pfDest = (MTH_tdxReal *)(VectDest); \
+	MTH_tdxReal *pfSrc = (MTH_tdxReal *)(VectA); \
+	*pfDest++ = *pfSrc++; \
+	*pfDest++ = *pfSrc++; \
+	*pfDest++ = *pfSrc++; \
+}
+#define SINUS(f)                  MTH_M_xSin(f)
+#define COSINUS(f)                MTH_M_xCos(f)
+
+unsigned long g_ulNumberOfAgos = 0;
+
+AGO_Part g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];
+int g_AGO_MustReinitStaticVars = 1;
+
+int AGO_g_OddFrame = 0;
+
+MTH_tdxReal g_AGO_AnimTimeScale;
+
+MTH_tdxReal AGO_gExtraParameter1[3];
+MTH_tdxReal AGO_gExtraParameter2[3];
+
+float AGO_gExtraFloatParameter;
+
+void *g_AGO_PloufMaterial = NULL;
+void *AGO_gExtraMaterial = NULL;
+
+unsigned char g_bUsingMapMondeAGOs = 0;
+
+int g_AGO355_AlreadyCalled = 0;
+MTH3D_tdstVector g_AGO355_OldPosition = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
+
+char g_bForceWhiteFog = 0;
+char g_DoSmallPlouf = 0;
+
+
+MTH_tdxReal g_ffFrameTime = MTH_C_ZERO;
+MTH_tdxReal g_ffLastFrameTime = MTH_C_ZERO;
+MTH_tdxReal g_fTimeDifference = MTH_C_ZERO;
+
+int g_NumberOfZeldaAgos = 0;
+
+MTH_tdxReal g_fNextPlouf = MTH_C_ZERO;
+
+
+void *LogoMaterials[6 * 3];
+MTH_tdxReal g_LogoTransparency = 0;
+MTH_tdxReal g_LogoPosition[4];
+
+void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat);
+void AddIcone(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat);
+void CreateType72AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType83AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType104AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                      void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType158AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                      void *hVisualMaterial, MTH_tdxReal parameter);
+void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial);
+void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal parameter);
+
+#include "GLD/GLD_Pub.h"
+extern unsigned char g_GLI_ForcedAAAColor[3];
+#include "GLI/Material.h"
+#include "SND/snd3d.h"
+
+void __cdecl InitGauges(void);
+void __cdecl InitIcones(void);
+
+
+AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal TimeLimit, MTH_tdxReal fScaleX, MTH_tdxReal fScaleY, void *pVisualMaterial);
+void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection,MTH3D_tdstVector *p_stV1,MTH3D_tdstVector *p_stV2);
+void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
+
+void AGO_vTrianglesInit(void);
+
+void AGO_vDisplayTriangles(GLD_tdstViewportAttributes *p_stVpt);
+
+void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
+			 float U1, float V1,
+			 float U2, float V2,
+			 float U3, float V3,
+			 float DelayTime,
+			 unsigned long Parameter);
+
+void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
+
+void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt);
+void AGO_vDestroyAllParts(void);
+void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *pPos,
+                           MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction);
+void CreateType5AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType8AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType15AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType21AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType28AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType35AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType52AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType60AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType62AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType65AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+void CreateType67AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
+#define EXPLOSION_SPEED           MTH_M_xLongToReal(3)
+static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
+{
+    pfdest[0] += (double)pfsrc[0] * mul;
+    pfdest[1] += (double)pfsrc[1] * mul;
+    pfdest[2] += (double)pfsrc[2] * mul;
+}
+#define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (double)(mul))
+
+#define Copy_a3f_Array(dest, src) \
+{ \
+    float *p1 = (float *)(dest); \
+    float *p2 = (float *)(src); \
+    *(p1++) = *(p2++); \
+    *(p1++) = *(p2++); \
+    *(p1++) = *(p2++); \
+}
+
+#define LIMIT_AGO_TO_EVERY(timelimit) \
+{ \
+	static MTH_tdxReal NextBubble;					 \
+	g_ffFrameTime = AGO_fGetTimeInSeconds();			 \
+	if ((g_AGO_MustReinitStaticVars) || (NextBubble == MTH_C_ZERO)) NextBubble = g_ffFrameTime;	 \
+	if (NextBubble > g_ffFrameTime) return;			 \
+	NextBubble = g_ffFrameTime + timelimit;				 \
+}
+
+AGO_Triangles g_pAGO_Triangles[MAX_AGO_TRIANGLES];
+
+
+extern float gs_fCoefOfMultiplicationForAnimatedTexture;
+
+
+
+extern ACP_tdxBool g_bInGameMenu;
+
+
+unsigned long AGO_g_CurrentFrame;
+unsigned long AGO_g_PreviousCurrentFrame;
+
+extern int g_NumberOfZeldaAgos;
+extern float g_ffLastFrameTime;
+extern unsigned char g_bUsingMapMondeAGOs;
+extern float g_LogoTransparency;
+void *g_pHeatSFXMaterial = NULL;
+extern int g_AGO_MustReinitStaticVars;
+extern void FUN_00519c00(void);
+extern void InitGauges(void);
+extern void InitIcones(void);
+extern void AGO_vTrianglesInit(void);
+extern void LUM_vInit(void);
+extern void FUN_0051a230(void);
+extern void FUN_00510650(void);
+
+float AGO2_g_pfCosTable[512];
+
+/* 0x00510080 */
+void AGO_vInit(void)
+{
+    g_ulNumberOfAgos = 0;
+    g_bUsingMapMondeAGOs = 0;
+    g_ffLastFrameTime = 0.0f;
+    g_NumberOfZeldaAgos = 0;
+    g_AGO_MustReinitStaticVars = 1;
+    g_AGO_PloufMaterial = NULL;
+    g_fNextPlouf = 0.0f;
+    g_DoSmallPlouf = 0;
+    g_LogoTransparency = 0.0f;
+    g_pHeatSFXMaterial = NULL;
+    FUN_00519c00();
+    InitGauges();
+    InitIcones();
+    FUN_00510650();
+    FUN_0051a270();
+    AGO_vTrianglesInit();
+    LUM_vInit();
+    FUN_0051a230();
+}
+
+/* 0x005100F0 */
+double AGO_fGetTimeInSeconds(void)
+{
+    AGO_g_PreviousCurrentFrame = AGO_g_CurrentFrame;
+    AGO_g_CurrentFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    return MTH_M_xMul(MTH_M_xLongToReal(AGO_g_CurrentFrame), (float)(1.0f / 1000.0f));
+}
+
+/* 0x00510130 */
+int AGO_ulGetElderOne(void)
+{
+    double fOldestTime;
+    unsigned int ulOldestIndex;
+    AGO_Part* p;
+    unsigned int i;
+
+    for (i = 0, p = &g_AGO[0]; p->ulType != 0x60000000 && i < 500; i++, p++)
+        ;
+    if (i >= 499)
+        return -1;
+
+    ulOldestIndex = i;
+    fOldestTime = p->fCreationTime;
+    for (i++; i < 500; i++, p++)
+    {
+        if (p->ulType & 0x01000000)
+            return i;
+        if (p->fCreationTime < fOldestTime && p->ulType != 0x60000000 && (p->ulType & 0xFF) != 20 && (p->ulType & 0xFF) != 22)
+        {
+            fOldestTime = p->fCreationTime;
+            ulOldestIndex = i;
+        }
+    }
+    return ulOldestIndex;
+}
+
+float g_AGO_AnimTimeLag;
+void *AGO_g_pCurrentMaterial = NULL;
+extern unsigned char g_bHasTextureAnimationFinished;
+extern unsigned char g_bOneShotAnim;
+extern unsigned char g_bTakeCareOfAnimationCoordination;
+extern float g_BaseTimeForParticleAnimation;
+extern void FUN_00519d10(void);
+extern void FUN_00519dc0(GLD_tdstViewportAttributes *_p_stViewport);
+extern void FUN_00519ff0(GLD_tdstViewportAttributes *_p_stViewport);
+extern void FUN_0051a1e0(GLD_tdstViewportAttributes *_p_stViewport);
+extern void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
+extern void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
+
+/* 0x005101D0 */
+AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition,
+                          MTH3D_tdstVector *pDirection, MTH_tdxReal TimeLimit,
+                          MTH_tdxReal fScaleX, MTH_tdxReal fScaleY,
+                          void *pVisualMaterial)
+{
+    AGO_Part     *p;
+
+    if ((parm_ulType & AGO_ZELDA) && (g_ulNumberOfAgos != AGO_MAX_NUMBER_OF_AGOS))
+    {
+        if (g_NumberOfZeldaAgos == MAX_NUMBER_OF_ZELDA_AGOS)
+            return NULL;
+        g_NumberOfZeldaAgos++;
+    }
+
+    if (g_ulNumberOfAgos == AGO_MAX_NUMBER_OF_AGOS)
+    {
+        long i = AGO_ulGetElderOne();
+        if (i == -1)
+            return NULL;
+        p = &g_AGO[i];
+    }
+    else
+    {
+
+        p = &g_AGO[g_ulNumberOfAgos++];
+    }
+
+    p->ulType          = parm_ulType;
+    AGO_PC_M_vCopyVector(p->a3_fPosition, pPosition);
+    AGO_PC_M_vCopyVector(p->a3_fInitialPosition, pPosition);
+    if (pDirection != NULL)
+        AGO_PC_M_vCopyVector(p->a3_fDirection, pDirection);
+    g_ffFrameTime  = AGO_fGetTimeInSeconds();
+    p->fCreationTime   = g_ffFrameTime;
+    p->Channel         = 0;
+    p->fScale[0]       = fScaleX;
+    p->fScale[1]       = fScaleY;
+    p->CreationFrame   = AGO_g_CurrentFrame;
+    p->LimitParam.fTimeLimit      = TimeLimit;
+    p->VisualMaterial  = pVisualMaterial;
+    p->AnimTime        = (unsigned long)((double)(long)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
+    p->fAnimTimeScale  = g_AGO_AnimTimeScale;
+    p->Transparency    = MTH_M_xLongToReal(255);
+    if ((parm_ulType == AGO_RAYMAN_PLOUF) && (pDirection != NULL))
+        p->Transparency = pDirection->xX;
+    if ((parm_ulType & AGO_SHADEMASK) == AGO_APPEAR)
+        p->Transparency = MTH_M_xLongToReal(5);
+
+	if ((parm_ulType & AGO_TYPEMASK) == AGO_ROTATING_SLOW)
+	{
+
+		p->a3_fInitialPosition[0] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.5f), MTH_M_xConstFloatToReal(3.5f));
+		p->a3_fInitialPosition[1] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.5f), MTH_M_xConstFloatToReal(3.5f));
+		p->a3_fInitialPosition[2] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.5f), MTH_M_xConstFloatToReal(3.5f));
+	}
+
+	if (((parm_ulType & AGO_TYPEMASK) == AGO_MOVINGSINXY) || ((parm_ulType & AGO_TYPEMASK) == AGO_MOVINGSINXYUP))
+	{
+		if (parm_ulType & AGO_ZELDA)
+		{
+
+			p->a3_fInitialPosition[0] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-1.5f), MTH_M_xConstFloatToReal(1.5f));
+
+			p->a3_fInitialPosition[2] = FLOAT_RANGED_RANDOM(MTH_C_ONE, MTH_C_4);
+		}
+		else
+		{
+
+			p->a3_fInitialPosition[0] = FLOAT_RANGED_RANDOM(-MTH_C_Inv2, MTH_C_Inv2);
+
+			p->a3_fInitialPosition[2] = FLOAT_RANGED_RANDOM(MTH_C_ONE, MTH_C_2);
+		}
+	}
+
+	if ((parm_ulType & AGO_TYPEMASK) == AGO_SPIRALE)
+	{
+
+		p->a3_fInitialPosition[0] = FLOAT_RANGED_RANDOM(MTH_C_ZERO, MTH_M_xConstFloatToReal(0.005f));
+		p->a3_fInitialPosition[1] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.05f), MTH_M_xConstFloatToReal(0.05f));
+
+		p->a3_fInitialPosition[2] = FLOAT_RANGED_RANDOM(MTH_C_5, MTH_M_xLongToReal(6));
+		p->Transparency = MTH_M_xLongToReal(200);
+	}
+
+	if ((parm_ulType & AGO_TYPEMASK) == AGO_GOTO)
+	{
+
+		int j;
+
+		p->LimitParam.fTimeLimit = MTH_C_ZERO;
+		for (j = 0 ; j < 3 ; j++)
+			p->a3_fInitialPosition[j] = ((double)p->a3_fDirection[j] - p->a3_fPosition[j]) * (float)(1.0f / AGO_GOTO_STEP);
+	}
+
+	if ((parm_ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
+	{
+		MTH3D_tdstVector V1,V2;
+		double Sin1, Cos1;
+		MTH_tdxReal Angle;
+
+		AGO_PC_M_vCopyVector(p->a3_fInitialPosition, pPosition);
+		AGO_Define_OrthogonalVectors(pDirection, &V1, &V2);
+
+		Angle = FLOAT_RANGED_RANDOM(MTH_C_ZERO, MTH_M_xConstFloatToReal(7.0f));
+		p->fAnimTimeScale = Angle;
+
+		*(MTH_tdxReal *)&p->AnimTime = FLOAT_RANGED_RANDOM(MTH_C_Inv2, MTH_C_ONE);
+
+		Sin1 = SINUS(Angle) * TimeLimit;
+		Cos1 = COSINUS(Angle) * TimeLimit;
+		p->a3_fPosition[0] = pPosition->xX + V1.xX * Sin1 + V2.xX * Cos1;
+		p->a3_fPosition[1] = pPosition->xY + V1.xY * Sin1 + V2.xY * Cos1;
+		p->a3_fPosition[2] = pPosition->xZ + V1.xZ * Sin1 + V2.xZ * Cos1;
+	}
+
+	if ((parm_ulType & 0xF0000000) == 0x20000000)
+		AGO_Define_OrthogonalVectors((MTH3D_tdstVector *)p->a3_fDirection, (MTH3D_tdstVector *)p->a3_fInitialPosition, (MTH3D_tdstVector *)p->a3_fAdditionnalVector);
+
+	return p;
+}
+
+/* 0x005105A0 */
+void AGO_vDestroyAllParts(void)
+{
+    AGO_Part *pDst;
+    AGO_Part *pSrc;
+    int       iRemoved;
+    unsigned int i;
+
+    i = (unsigned int)g_ulNumberOfAgos;
+    iRemoved = 0;
+    pDst = g_AGO;
+    pSrc = pDst;
+
+    for (; i > 0u; i--)
+    {
+        if ((pSrc->ulType & AGO_MUSTDIE) != 0)
+        {
+            if (pSrc->ulType & AGO_ZELDA)
+                g_NumberOfZeldaAgos--;
+            iRemoved++;
+        }
+        else
+        {
+            if (pSrc != pDst)
+                *pDst = *pSrc;
+            pDst++;
+        }
+        pSrc++;
+    }
+    g_ulNumberOfAgos -= iRemoved;
+}
+
+/* 0x00510610 */
+void __cdecl InitGauges(void)
+{
+    int i;
+    for (i = 0; i < MAX_GAUGES; i++)
+    {
+        g_TheGauges[i].Transparency = MTH_C_ZERO;
+        g_TheGauges[i].Position = MTH_C_ZERO;
+    }
+}
+
+/* 0x00510630 */
+void __cdecl InitIcones(void)
+{
+    int i;
+    for (i = 0 ; i < MAX_ICONES ; i++)
+    {
+        g_TheIcones[i].Transparency = MTH_C_ZERO;
+    }
+}
+
+AGO_Bitmap g_stTheBitmaps[20];
+
+/* 0x00510650 */
+void FUN_00510650(void)
+{
+    static unsigned char bFirstTime = 1;
+    int k;
+
+    for (k = 0; k < 20; k++)
+    {
+        if (!bFirstTime && g_stTheBitmaps[k].p_vBitmapSurface)
+            GLI_fn_vFreeSurfaceForBlit((SDL_Surface **)&g_stTheBitmaps[k].p_vBitmapSurface);
+        g_stTheBitmaps[k].p_vBitmapSurface = NULL;
+    }
+    bFirstTime = 0;
+}
+
+/* 0x00510690 */
+void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xNiveau, float xTransparency, void* hVisualMaterial1, void* hVisualMaterial2)
+{
+    g_TheGauges[NumeroGauge].Coords[0] = V1[0];
+    g_TheGauges[NumeroGauge].Coords[1] = V1[1];
+    g_TheGauges[NumeroGauge].Coords[2] = V2[0];
+    g_TheGauges[NumeroGauge].Coords[3] = V2[1];
+    g_TheGauges[NumeroGauge].EmptyMaterial = hVisualMaterial1;
+    g_TheGauges[NumeroGauge].FullMaterial = hVisualMaterial2;
+    g_TheGauges[NumeroGauge].Position = xNiveau;
+    g_TheGauges[NumeroGauge].Transparency = (int)xTransparency;
+    if (NumeroVp == 0)
+    {
+        g_TheGauges[NumeroGauge].DestinationViewport = 0xFF;
+    }
+    else
+    {
+        g_TheGauges[NumeroGauge].DestinationViewport = NumeroVp - 1;
+    }
+}
+
+
+extern float g_AGO_AnimTimeScale;
+extern float g_ffFrameTime;
+extern double AGO_fGetTimeInSeconds(void);
+extern void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection, MTH3D_tdstVector *p_stV1, MTH3D_tdstVector *p_stV2);
+extern unsigned char g_ucCurrentViewport;
+int AGO_g_iIndexOfClippedSprite = -1;
+char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
+unsigned long AGO_g_b_DisplayingAGOs = 0;
+extern float g_fTimeDifference;
+extern void *GLI_g_AnimatedTextureToUse;
+extern void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
+extern float g_LogoTransparency;
+extern void FUN_0051a230(void);
+
+/* 0x00510710 */
+void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat)
+{
+    int i = (int)Num;
+
+    g_TheGauges[i].Coords[0] = V1[0];
+    g_TheGauges[i].Coords[1] = V1[1];
+    g_TheGauges[i].Coords[2] = V2[0];
+    g_TheGauges[i].Coords[3] = V2[1];
+    g_TheGauges[i].EmptyMaterial = EmptyMat;
+    g_TheGauges[i].FullMaterial = FullMat;
+    g_TheGauges[i].Position = V1[2];
+    g_TheGauges[i].Transparency = (int)V2[2];
+    g_TheGauges[i].DestinationViewport = 0xFF;
+}
+
+/* 0x00510780 */
+void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparency, void* Mat)
+{
+    if (AGO_bPrevAGOWasExtraParam)
+    {
+        g_TheIcones[Num].UVs[0][0] = AGO_gExtraParameter1[0];
+        g_TheIcones[Num].UVs[0][1] = AGO_gExtraParameter1[1];
+        g_TheIcones[Num].UVs[1][0] = AGO_gExtraParameter2[0];
+        g_TheIcones[Num].UVs[1][1] = AGO_gExtraParameter2[1];
+        AGO_bPrevAGOWasExtraParam = 0;
+    }
+    else
+    {
+        g_TheIcones[Num].UVs[0][0] = g_TheIcones[Num].UVs[0][1] = 0.0f;
+        g_TheIcones[Num].UVs[1][0] = g_TheIcones[Num].UVs[1][1] = 1.0f;
+    }
+
+    g_TheIcones[Num].Coords[0] = V1[0];
+    g_TheIcones[Num].Coords[1] = V1[1];
+    g_TheIcones[Num].Coords[2] = V2[0];
+    g_TheIcones[Num].Coords[3] = V2[1];
+
+    if (V1[2] != 0.0f)
+        g_TheIcones[Num].fZ = V1[2];
+    else
+        g_TheIcones[Num].fZ = 1.0f;
+
+    g_TheIcones[Num].Material = Mat;
+    g_TheIcones[Num].Transparency = (int)xTransparency;
+
+    if (NumeroVp == 0)
+        g_TheIcones[Num].DestinationViewport = 0xff;
+    else
+        g_TheIcones[Num].DestinationViewport = NumeroVp - 1;
+}
+
+/* 0x00510880 */
+void AddIcone(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat)
+{
+    int i = (int)Num;
+
+    g_TheIcones[i].Coords[0] = V1[0];
+    g_TheIcones[i].Coords[1] = V1[1];
+    g_TheIcones[i].Coords[2] = V2[0];
+    g_TheIcones[i].Coords[3] = V2[1];
+    g_TheIcones[i].UVs[0][0] = g_TheIcones[i].UVs[0][1] = 0.0f;
+    g_TheIcones[i].UVs[1][0] = g_TheIcones[i].UVs[1][1] = 1.0f;
+
+    if (V1[2] != 0.0f)
+        g_TheIcones[i].fZ = V1[2];
+    else
+        g_TheIcones[i].fZ = 1.0f;
+
+    g_TheIcones[i].Material = Mat;
+    g_TheIcones[i].Transparency = (int)V2[2];
+    g_TheIcones[i].DestinationViewport = 0xff;
+
+    if (g_TheIcones[i].Coords[3] < 0.0f)
+        g_TheIcones[i].Transparency = 0;
+}
+
+/* 0x00510950 */
+void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat, MTH_tdxReal *UV1, MTH_tdxReal *UV2)
+{
+    int i = (int)Num;
+
+    g_TheIcones[i].Coords[0] = V1[0];
+    g_TheIcones[i].Coords[1] = V1[1];
+    g_TheIcones[i].Coords[2] = V2[0];
+    g_TheIcones[i].Coords[3] = V2[1];
+
+    if (V1[2] != 0.0f)
+        g_TheIcones[i].fZ = V1[2];
+    else
+        g_TheIcones[i].fZ = 1.0f;
+
+    g_TheIcones[i].Material = Mat;
+    g_TheIcones[i].Transparency = (int)V2[2];
+    g_TheIcones[i].DestinationViewport = 0xff;
+
+    if (g_TheIcones[i].Coords[3] < 0.0f)
+        g_TheIcones[i].Transparency = 0;
+
+    g_TheIcones[i].UVs[0][0] = UV1[0];
+    g_TheIcones[i].UVs[0][1] = UV1[1];
+    g_TheIcones[i].UVs[1][0] = UV2[0];
+    g_TheIcones[i].UVs[1][1] = UV2[1];
+}
+
+/* 0x00510A20 */
+void FUN_00510a20(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, void *p_vSurface, unsigned long ulWidth, unsigned long ulHeight)
+{
+    if (g_stTheBitmaps[Num].p_vBitmapSurface)
+        GLI_fn_vFreeSurfaceForBlit((SDL_Surface **)&g_stTheBitmaps[Num].p_vBitmapSurface);
+
+    g_stTheBitmaps[Num].a_fCoords[0] = V1[0];
+    g_stTheBitmaps[Num].a_fCoords[1] = V1[1];
+    g_stTheBitmaps[Num].a_fCoords[2] = V2[0];
+    g_stTheBitmaps[Num].a_fCoords[3] = V2[1];
+    g_stTheBitmaps[Num].ulWidth = ulWidth;
+    g_stTheBitmaps[Num].ulHeight = ulHeight;
+    g_stTheBitmaps[Num].p_vBitmapSurface = p_vSurface;
+    if (NumeroVp == 0)
+        g_stTheBitmaps[Num].ucDestinationViewport = 0xFF;
+    else
+        g_stTheBitmaps[Num].ucDestinationViewport = NumeroVp - 1;
+}
+
+/* 0x00510AB0 */
+void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
+{
+    int i;
+
+    FUN_0040E890();
+    for (i = MAX_ICONES - 1; i >= 0; i--)
+    {
+        if (i == AGO_g_iIndexOfClippedSprite)
+            GAM_fn_vClipFixObject(p_stVpt);
+
+        if ((g_TheIcones[i].Transparency > 0) && (g_TheIcones[i].DestinationViewport == g_ucCurrentViewport))
+        {
+            GLI_vSetGlobalAlpha((double)g_TheIcones[i].Transparency);
+            GLI_g_AnimatedTextureToUse = (void *)GLI_xRefreshAnimatedTextureIfNeeded(g_TheIcones[i].Material);
+            GLI_vDraw2DSpriteWithPercentAndUVs(p_stVpt,
+                                               g_TheIcones[i].Coords[0], g_TheIcones[i].Coords[1],
+                                               g_TheIcones[i].Coords[2], g_TheIcones[i].Coords[3],
+                                               g_TheIcones[i].UVs[0][0], g_TheIcones[i].UVs[1][0],
+                                               g_TheIcones[i].UVs[0][1], g_TheIcones[i].UVs[1][1],
+                                               g_TheIcones[i].Material);
+        }
+
+        if (i == AGO_g_iIndexOfClippedSprite)
+            GAM_fn_vResetClipFixObject(p_stVpt);
+    }
+    FUN_0040E8B0();
+    GLI_g_AnimatedTextureToUse = 0;
+}
+
+/* 0x00510B70 */
+void AGO_vDisplayGAUGES(GLD_tdstViewportAttributes *p_stVpt)
+{
+    int i;
+    double diffx;
+    float diffy;
+    float position;
+
+    AGO_g_b_DisplayingAGOs = 1;
+
+    GLI_vPrepareDisplayingAGOs(p_stVpt);
+
+    if (!fn_bIsEngineInPause() || !g_stEngineStructure.bEngineFrozen)
+    {
+        AGO_vDisplayIcones(p_stVpt);
+
+        for (i = 0; i < MAX_GAUGES; i++)
+        {
+            if ((g_TheGauges[i].Transparency > 0) && (g_TheGauges[i].DestinationViewport == g_ucCurrentViewport))
+            {
+                diffx = (double)g_TheGauges[i].Coords[2] - g_TheGauges[i].Coords[0];
+                diffy = g_TheGauges[i].Coords[3] - g_TheGauges[i].Coords[1];
+
+                if (diffx > diffy)
+                {
+                    position = g_TheGauges[i].Coords[0] + diffx * g_TheGauges[i].Position * (float)(1.0f / 100.0f);
+                    GLI_vSetGlobalAlpha((double)g_TheGauges[i].Transparency);
+                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], position, g_TheGauges[i].Coords[3], g_TheGauges[i].FullMaterial);
+                    if (g_TheGauges[i].Position < 100.0f)
+                        GLI_vDraw2DSpriteWithPercent(p_stVpt, position, g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2], g_TheGauges[i].Coords[3], g_TheGauges[i].EmptyMaterial);
+                }
+                else
+                {
+                    position = g_TheGauges[i].Coords[3] - (double)diffy * g_TheGauges[i].Position * (float)(1.0f / 100.0f);
+                    GLI_vSetGlobalAlpha((double)g_TheGauges[i].Transparency);
+                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], position, g_TheGauges[i].Coords[2], g_TheGauges[i].Coords[3], g_TheGauges[i].FullMaterial);
+                    if (g_TheGauges[i].Position < 100.0f)
+                        GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2], position, g_TheGauges[i].EmptyMaterial);
+                }
+            }
+        }
+
+        if (g_LogoTransparency > 0.01f)
+            AGO_vDisplayLogo(p_stVpt);
+    }
+
+    TXT_vAffiche(p_stVpt, g_fTimeDifference);
+
+    AGO_g_b_DisplayingAGOs = 0;
+
+    if (g_ucCurrentViewport == 0xff)
+        FUN_0051a230();
+}
+
+/* 0x00510D10 */
+void AGO_fn_vDisplayBitmaps(GLD_tdstViewportAttributes *p_stVpt)
+{
+    int i;
+
+    for (i = 19; i >= 0; i--)
+    {
+        if (g_stTheBitmaps[i].p_vBitmapSurface && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
+        {
+            GLI_fn_vBlitSurfaceForBlitInBackBuffer((void *)g_stTheBitmaps[i].p_vBitmapSurface,
+                                                   g_stTheBitmaps[i].ulWidth, g_stTheBitmaps[i].ulHeight,
+                                                   (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * ((double)g_stTheBitmaps[i].a_fCoords[0] * (float)(1.0f / 100.0f))),
+                                                   (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * ((double)g_stTheBitmaps[i].a_fCoords[1] * (float)(1.0f / 100.0f))),
+                                                   (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * ((double)g_stTheBitmaps[i].a_fCoords[2] * (float)(1.0f / 100.0f))),
+                                                   (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * ((double)g_stTheBitmaps[i].a_fCoords[3] * (float)(1.0f / 100.0f))),
+                                                   0);
+        }
+    }
+}
+
+/* 0x00511210 */
+void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    unsigned long i;
+    MTH_tdxReal AlphaTemp;
+    long Start;
+    void *CurrentTexture;
+    void *NextTexture;
+
+    GLI_vPrepareDisplayingAGOs(_p_stViewport);
+    FUN_00429680();
+    GLI_g_AnimatedTextureToUse = NULL;
+    AGO2_vDisplayAllParts(_p_stViewport);
+    FUN_00519dc0(_p_stViewport);
+    FUN_0051a1e0(_p_stViewport);
+    FUN_00519ff0(_p_stViewport);
+
+    if (g_ulNumberOfAgos == 0)
+    {
+        AGO_vDisplayTriangles(_p_stViewport);
+        return;
+    }
+
+    AlphaTemp = GLI_vGetGlobalAlpha();
+    g_bTakeCareOfAnimationCoordination = 1;
+    AGO_g_b_DisplayingAGOs = 1;
+    AGO_g_pCurrentMaterial = NULL;
+    if (g_ulNumberOfAgos != 0)
+    {
+        for (i = 0; i < g_ulNumberOfAgos; i++)
+            g_AGO[i].Displayed = 0;
+        Start = 0;
+        do
+        {
+            CurrentTexture = g_AGO[Start].pTempTexture;
+            NextTexture = (void *)-1;
+            GLI_vEndWorldSprites();
+            GLI_g_AnimatedTextureToUse = CurrentTexture;
+            for (i = Start; i < g_ulNumberOfAgos; i++)
+            {
+                if (g_AGO[i].pTempTexture == CurrentTexture)
+                {
+                    AGO_vDisplayPart(i, _p_stViewport);
+                    g_AGO[i].Displayed = 1;
+                }
+                else if ((NextTexture == (void *)-1) && !g_AGO[i].Displayed)
+                {
+                    NextTexture = g_AGO[i].pTempTexture;
+                    Start = i;
+                }
+            }
+        }
+        while (NextTexture != (void *)-1);
+    }
+
+    GLI_vEndWorldSprites();
+    g_bTakeCareOfAnimationCoordination = 0;
+    AGO_g_pCurrentMaterial = NULL;
+    AGO_vDisplayTriangles(_p_stViewport);
+    AGO_g_b_DisplayingAGOs = 0;
+    AGO_g_pCurrentMaterial = NULL;
+    GLI_vSetGlobalAlpha(AlphaTemp);
+    g_AGO_MustReinitStaticVars = 0;
+}
+
+extern unsigned char g_bHasTextureAnimationFinished;
+extern unsigned char g_bOneShotAnim;
+extern unsigned char g_bTakeCareOfAnimationCoordination;
+extern float g_BaseTimeForParticleAnimation;
+extern void FUN_00519d10(void);
+extern void FUN_00519dc0(GLD_tdstViewportAttributes *_p_stViewport);
+extern void FUN_00519ff0(GLD_tdstViewportAttributes *_p_stViewport);
+extern void FUN_0051a1e0(GLD_tdstViewportAttributes *_p_stViewport);
+extern void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
+extern void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
+
+/* 0x00510DF0 */
+void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    AGO_Part *p;
+    unsigned long i;
+    unsigned long MustDestroy;
+    unsigned long Type;
+    MTH_tdxReal AlphaTemp;
+    long Start;
+    void *CurrentTexture;
+    void *NextTexture;
+    static int LastFrozen = 0;
+
+    GLI_vPrepareDisplayingAGOs(_p_stViewport);
+    FUN_00429680();
+
+    g_ffFrameTime = AGO_fGetTimeInSeconds();
+    if (g_ffLastFrameTime != MTH_C_ZERO)
+    {
+        if (fn_bIsEngineInPause() || EngineIsFrozen())
+        {
+            g_fTimeDifference = MTH_C_ZERO;
+            g_ffFrameTime = g_ffLastFrameTime;
+        }
+        else
+        {
+            g_fTimeDifference = g_ffFrameTime - g_ffLastFrameTime;
+            g_ffLastFrameTime = g_ffFrameTime;
+        }
+    }
+    else
+    {
+        g_fTimeDifference = MTH_C_ZERO;
+        g_ffLastFrameTime = g_ffFrameTime;
+    }
+
+    if ((g_bInGameMenu) && (!LastFrozen) && (g_bUsingMapMondeAGOs == 0))
+    {
+        LastFrozen = 1;
+        g_ulNumberOfAgos = 0;
+        g_NumberOfZeldaAgos = 0;
+    }
+    else if ((!g_bInGameMenu) && (LastFrozen) && (g_bUsingMapMondeAGOs == 0))
+    {
+        LastFrozen = 0;
+        g_ulNumberOfAgos = 0;
+        g_NumberOfZeldaAgos = 0;
+    }
+
+    if (g_bForceWhiteFog)
+    {
+        g_bForceWhiteFog++;
+        if (g_bForceWhiteFog == 10)
+        {
+            g_bForceWhiteFog = 0;
+        }
+    }
+
+    AGO2_vProcessAllParts();
+    GLI_g_AnimatedTextureToUse = NULL;
+    AGO2_vDisplayAllParts(_p_stViewport);
+    FUN_00519d10();
+    FUN_00519dc0(_p_stViewport);
+    FUN_0051a1e0(_p_stViewport);
+    FUN_00519ff0(_p_stViewport);
+
+    if (g_ulNumberOfAgos == 0)
+    {
+        AGO_vDisplayTriangles(_p_stViewport);
+        return;
+    }
+
+    AGO_g_OddFrame = (AGO_g_OddFrame == 0) ? 1 : 0;
+    AlphaTemp = GLI_vGetGlobalAlpha();
+
+    i = 0;
+    g_bTakeCareOfAnimationCoordination = 1;
+    while (i < g_ulNumberOfAgos)
+    {
+        p = &g_AGO[i];
+        Type = p->ulType;
+        MustDestroy = 0;
+
+        if (Type & AGO_TIMELIMITED)
+        {
+            if ((double)g_ffFrameTime - p->fCreationTime > p->LimitParam.fTimeLimit)
+                MustDestroy = 1;
+        }
+        else if (Type & 0x200000)
+        {
+            p->LimitParam.fTimeLimit -= MTH_C_ONE;
+            if (p->LimitParam.fTimeLimit < 0.0)
+                MustDestroy = 1;
+        }
+        if (Type & AGO_ZLIMITED)
+        {
+            if (p->a3_fPosition[2] > p->LimitParam.f_ZLimit)
+                MustDestroy = 1;
+        }
+        else if (Type & 0x100000)
+        {
+            if (p->a3_fPosition[2] < p->LimitParam.f_ZLimit)
+                MustDestroy = 1;
+        }
+
+        if (p->Transparency <= MTH_C_ZERO)
+        {
+            MustDestroy = 1;
+        }
+
+        g_bHasTextureAnimationFinished = 0;
+        if (!(p->ulType & 0x4000000))
+            g_bOneShotAnim = 1;
+        if ((p->ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
+            g_AGO_AnimTimeScale = MTH_C_ONE;
+        else
+            g_AGO_AnimTimeScale = p->fAnimTimeScale;
+        g_bTakeCareOfAnimationCoordination = (p->ulType & 0x400000) ? 0 : 1;
+        g_BaseTimeForParticleAnimation = (double)p->AnimTime;
+        p->pTempTexture = (void *)GLI_xRefreshAnimatedTextureIfNeeded(g_AGO[i].VisualMaterial);
+        g_bOneShotAnim = 0;
+        p->Displayed = 0;
+        if (g_bHasTextureAnimationFinished)
+            MustDestroy = 1;
+
+        if ((MustDestroy) || (p->ulType & AGO_MUSTDIE))
+        {
+            if (p->ulType & AGO_ENDASPLOUF)
+            if (p->ulType & AGO_ZELDA)
+            {
+                if (FLOAT_RANGED_RANDOM(MTH_M_xLongToReal(-6), MTH_C_ONE) > MTH_C_ZERO)
+                {
+                    AGO_vAddParticle(68,
+                            (MTH3D_tdstVector *)p->a3_fPosition,
+                            (MTH3D_tdstVector *)p->a3_fDirection,
+                            p->VisualMaterial,
+                            MTH_C_ONE);
+                }
+            }
+            p->ulType |= AGO_MUSTDIE;
+            i++;
+        }
+        else
+        {
+            i++;
+        }
+    }
+    AGO_vDestroyAllParts();
+
+    AGO_g_b_DisplayingAGOs = 1;
+    AGO_g_pCurrentMaterial = NULL;
+    if (g_ulNumberOfAgos != 0)
+    {
+        Start = 0;
+        do
+        {
+            CurrentTexture = g_AGO[Start].pTempTexture;
+            NextTexture = (void *)-1;
+            GLI_vEndWorldSprites();
+            GLI_g_AnimatedTextureToUse = CurrentTexture;
+            for (i = Start; i < g_ulNumberOfAgos; i++)
+            {
+                if (g_AGO[i].pTempTexture == CurrentTexture)
+                {
+                    AGO_vProcessPart(i, _p_stViewport);
+                    g_AGO[i].Displayed = 1;
+                }
+                else if ((NextTexture == (void *)-1) && !g_AGO[i].Displayed)
+                {
+                    NextTexture = g_AGO[i].pTempTexture;
+                    Start = i;
+                }
+            }
+        }
+        while (NextTexture != (void *)-1);
+    }
+
+    GLI_vEndWorldSprites();
+    g_bTakeCareOfAnimationCoordination = 0;
+    AGO_g_pCurrentMaterial = NULL;
+    AGO_vDisplayTriangles(_p_stViewport);
+    AGO_g_b_DisplayingAGOs = 0;
+    AGO_g_pCurrentMaterial = NULL;
+    GLI_vSetGlobalAlpha(AlphaTemp);
+    g_AGO_MustReinitStaticVars = 0;
+}
+
+float g_a3f_WindDirection[3] = { -0.5f, 0.5f, 0.0f };
+extern int GLI_vDrawWorldSpriteWithUVAnimation(void *hMaterial, MTH3D_tdstVector *p_stPosition, float fScaleX, float fScaleY, float fAnimTime);
+#define AGO2_M_xRand(x, y) MTH_M_xRandom(x, y)
+
+int GLI_vDrawWorldSpriteWithUVAnimation(void *hMaterial, MTH3D_tdstVector *p_stPosition, float fScaleX, float fScaleY, float fAnimTime)
+{
+    return 0;
+}
+
+/* 0x00511360 */
+void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
+{
+    AGO_Part *p;
+    float AddX = 0.0f;
+    float AddY = 0.0f;
+    float AddZ = 0.0f;
+
+    p = &g_AGO[ulPartNumber];
+    switch (p->ulType & 0xff)
+    {
+    case 7:
+    case 11:
+        {
+            float timet = ((double)g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2];
+            AddX = sin(timet) * p->a3_fInitialPosition[0];
+            AddY = cos(timet) * p->a3_fInitialPosition[0];
+            p->a3_fPosition[0] += AddX;
+            p->a3_fPosition[1] += AddY;
+            p->a3_fPosition[2] = (double)AddY + p->a3_fPosition[2] + AddX;
+        }
+        break;
+    case 8:
+        {
+            float *pp2 = p->a3_fPosition;
+            float *pp = p->a3_fInitialPosition;
+            float timet = ((double)g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2] + p->a3_fDirection[2];
+            double fCos = cos(timet);
+            AddY = fCos * pp[0];
+            AddZ = sin(timet);
+            AddX = sin(timet) * pp[0] + fCos * pp[1];       /* retail: AddZ before it is rounded */
+            AddZ = AddZ * pp[1];
+            pp2[0] += AddX;
+            pp2[1] += AddY;
+            pp2[2] += AddZ;
+        }
+        break;
+    }
+
+    g_bOneShotAnim = (p->ulType & 0x4000000) ? 0 : 1;
+    if ((p->ulType & 0xff) == 12)
+        g_AGO_AnimTimeScale = 1.0f;
+    else
+        g_AGO_AnimTimeScale = p->fAnimTimeScale;
+
+    if (p->Transparency >= 255.0f)
+        GLI_vSetGlobalAlpha(255.0f);
+    else
+        GLI_vSetGlobalAlpha(p->Transparency);
+
+    if (p->VisualMaterial == NULL)
+        return;
+
+    if (!(p->ulType & 0x1000000))
+    {
+        if ((p->ulType & 0xff) == 0x11)
+        {
+            GLI_vDisplayFrame((MTH3D_tdstVector *)p->a3_fPosition, (MTH3D_tdstVector *)p->a3_fDirection, p->Transparency, _p_stViewport);
+            p->ulType |= 0x1000000;
+        }
+        else if ((p->ulType & 0xf0000000) == 0x30000000)
+        {
+            MTH3D_tdstVector stV1, stV2;
+            double fNorm;
+
+            stV2.xX = -p->a3_fDirection[0];
+            stV2.xY = -p->a3_fDirection[1];
+            stV2.xZ = 0.0f;
+            fNorm = MTH_M_xSqrt((double)stV2.xX * stV2.xX + (double)stV2.xY * stV2.xY);
+            if (fNorm >= 0.01f)
+            {
+                fNorm = 1.0f / fNorm;
+                stV1.xX = -(p->a3_fDirection[1] * fNorm);
+                stV1.xY = p->a3_fDirection[0] * fNorm;
+                stV1.xZ = 0.0f;
+                stV2.xX *= fNorm;
+                stV2.xY *= fNorm;
+                if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector *)p->a3_fPosition, p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, &stV1, &stV2))
+                    p->ulType |= 0x1000000;
+            }
+            else
+                p->ulType |= 0x1000000;
+        }
+        else if ((p->ulType & 0xf0000000) == 0x70000000)
+        {
+            FUN_0041AA40((MTH3D_tdstVector *)p->a3_fPosition, (MTH3D_tdstVector *)p->a3_fDirection, p->VisualMaterial, p->fScale[0], _p_stViewport, (double)p->AnimTime, 1, 0.0f, 0.0f);
+        }
+        else if ((p->ulType & 0xf0000000) == 0x80000000)
+        {
+            if (GLI_vDrawWorldSpriteWithUVAnimation(p->VisualMaterial, (MTH3D_tdstVector *)p->a3_fPosition, p->fScale[0], p->fScale[1], (double)p->AnimTime))
+                p->ulType |= 0x1000000;
+        }
+        else if ((p->ulType & 0xff) == 0x20)
+        {
+            MTH3D_tdstVector OldRegularPos, NewPos, vDir, vDir2, VX, VY;
+            double dPos, Time;
+            float Scale, Alpha;
+            int i;
+
+            MTH3D_M_vSubVector(&vDir, (MTH3D_tdstVector *)p->a3_fDirection, (MTH3D_tdstVector *)p->a3_fPosition);
+            MTH3D_M_vNormalizeVector(&vDir2, &vDir);
+            AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
+            MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
+            MTH3D_M_vCopyVector(&OldRegularPos, (MTH3D_tdstVector *)p->a3_fPosition);
+            Time = (double)g_ffFrameTime * 50.0f;
+            dPos = (double)(unsigned long)Time;
+            dPos = Time - dPos;
+            OldRegularPos.xX += vDir.xX * dPos;
+            OldRegularPos.xY += vDir.xY * dPos;
+            OldRegularPos.xZ += vDir.xZ * dPos;
+            rand();
+            for (i = 0; i < 10; i++)
+            {
+                MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
+                MTH3D_M_vAddVector(&NewPos, &NewPos, &vDir);
+                MTH3D_M_vCopyVector(&OldRegularPos, &NewPos);
+                if (i < 5)
+                {
+                    Alpha = 30.0f * (double)i;
+                    Scale = p->fScale[0] * (1.0f + (double)i * 0.2f);
+                }
+                else
+                {
+                    Alpha = 150.0f - 30.0f * (double)(i - 5);
+                    Scale = (double)p->fScale[0] * 2.0f - (double)(i - 5) * p->fScale[0] * 0.2f;
+                }
+                GLI_vSetGlobalAlpha(Alpha);
+                GLI_vDrawWorldOrthoPlanarSprite(&NewPos, p->VisualMaterial, Scale, Scale, _p_stViewport, p->AnimTime, &VX, &VY);
+            }
+        }
+        else if ((p->ulType & 0xff) == 0x19)
+        {
+            MTH3D_tdstVector OldModifiedPos, OldRegularPos, NewPos, vDir, vDir2, VX, VY;
+            double dy, A2;
+            float scale, dx, Alpha;
+            int i;
+
+            MTH3D_M_vSubVector(&vDir, (MTH3D_tdstVector *)p->a3_fDirection, (MTH3D_tdstVector *)p->a3_fPosition);
+            MTH3D_M_vNormalizeVector(&vDir2, &vDir);
+            AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
+            MTH3D_M_vCopyVector(&OldModifiedPos, (MTH3D_tdstVector *)p->a3_fPosition);
+            MTH3D_M_vMulScalarVector(&vDir, 0.2f, &vDir);
+            scale = MTH3D_M_xNormVector(&vDir) * 0.2f;
+            MTH3D_M_vCopyVector(&OldRegularPos, (MTH3D_tdstVector *)p->a3_fPosition);
+            Alpha = AGO2_M_xRand(20.0f, 200.0f);
+            for (i = 0; i < 5; i++)
+            {
+                MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
+                MTH3D_M_vAddVector(&NewPos, &NewPos, &vDir);
+                MTH3D_M_vCopyVector(&OldRegularPos, &NewPos);
+                if (i == 4)
+                {
+                    dx = 0.0f;
+                    dy = 0.0f;
+                    A2 = 0.0f;
+                }
+                else
+                {
+                    dx = AGO2_M_xRand(-scale, scale);
+                    dy = AGO2_M_xRand(-scale, scale);
+                    A2 = Alpha;
+                }
+                NewPos.xX += (double)VX.xX * dx + VY.xX * dy;
+                NewPos.xY += (double)VX.xY * dx + VY.xY * dy;
+                NewPos.xZ += (double)VX.xZ * dx + VY.xZ * dy;
+                FUN_0041AA40(&OldModifiedPos, &NewPos, p->VisualMaterial, p->fScale[0], _p_stViewport, (double)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
+                MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
+            }
+        }
+        else if ((p->ulType & 0xf0000000) == 0x40000000 || (p->ulType & 0xf0000000) == 0x50000000 || (p->ulType & 0xf0000000) == 0x60000000)
+        {
+            MTH3D_tdstVector stV1, stV2, stV3;
+            float Val1;
+            double Val2, xInv, xZ, xV2Y;     /* retail never rounds these, Val2 only as a scale */
+            MTH3D_tdstVector TempPos;
+
+            stV1.xX = p->a3_fPosition[0] - p->a3_fInitialPosition[0];
+            stV1.xY = p->a3_fPosition[1] - p->a3_fInitialPosition[1];
+            xZ = (double)p->a3_fPosition[2] - p->a3_fInitialPosition[2];
+            if ((p->ulType & 0xf0000000) == 0x60000000)
+                xZ = 0.0f;
+            TempPos.xX = p->a3_fInitialPosition[0] + (double)stV1.xX * 0.5f;
+            TempPos.xY = p->a3_fInitialPosition[1] + (double)stV1.xY * 0.5f;
+            TempPos.xZ = p->a3_fInitialPosition[2] + xZ * 0.5f;
+            stV2.xX = -stV1.xY;
+            xV2Y = xZ;
+            stV2.xZ = 0.0f;
+            if ((p->ulType & 0xf0000000) == 0x60000000)
+                xV2Y = stV1.xX;
+            Val1 = (double)stV1.xX * stV1.xX + (double)stV1.xY * stV1.xY;
+            if ((double)stV1.xX * stV1.xX + (double)stV1.xY * stV1.xY >= 0.05f)     /* retail: Val1 before it is rounded */
+            {
+                Val2 = Val1 + xZ * xZ;
+                Val2 = MTH_M_xSqrt(Val2);
+                p->fScale[0] = Val2 * 0.5f;
+                xInv = 1.0f / MTH_M_xSqrt(Val1);
+                Val2 = (float)(1.0f / Val2);
+                stV2.xX *= xInv;
+                stV2.xY = xV2Y * xInv;
+                stV1.xX *= Val2;
+                stV1.xY *= Val2;
+                stV1.xZ = xZ * Val2;
+                if ((p->ulType & 0xf0000000) == 0x60000000)
+                {
+                    if (!g_bInGameMenu)
+                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, p->VisualMaterial, 0.4f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1);
+                }
+                else if ((p->ulType & 0xf0000000) == 0x50000000)
+                {
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1);
+                    stV3.xX = (double)stV1.xY * stV2.xZ - (double)stV1.xZ * stV2.xY;
+                    stV3.xY = (double)stV1.xZ * stV2.xX - (double)stV1.xX * stV2.xZ;
+                    stV3.xZ = (double)stV1.xX * stV2.xY - (double)stV1.xY * stV2.xX;
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1);
+                }
+                else if (AGO_g_OddFrame)
+                {
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1);
+                }
+                else
+                {
+                    stV3.xX = (double)stV1.xY * stV2.xZ - (double)stV1.xZ * stV2.xY;
+                    stV3.xY = (double)stV1.xZ * stV2.xX - (double)stV1.xX * stV2.xZ;
+                    stV3.xZ = (double)stV1.xX * stV2.xY - (double)stV1.xY * stV2.xX;
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1);
+                }
+            }
+        }
+        else if ((p->ulType & 0xff) == 0x14)
+        {
+            double zz2;
+            float FragTransparency, Z, Scale, xx2, dt, Angle;
+            float x1[3], x2[3], x3[3], x4[3];
+            MTH3D_tdstVector Position, Direction;
+            int i;
+
+            xx2 = p->a3_fDirection[2] * (float)(1.0f / 20.0f);
+            zz2 = p->fScale[1];
+            Angle = p->a3_fDirection[0];
+            Z = p->a3_fPosition[2] + ((double)p->a3_fDirection[0] * (float)(1.0f / 0.31415925f)) * xx2;
+            FragTransparency = p->Transparency;
+            dt = FragTransparency / p->a3_fAdditionnalVector[1];
+            Scale = p->fScale[0];
+            x3[0] = p->a3_fPosition[0] + sin(Angle) * Scale;
+            x3[1] = p->a3_fPosition[1] + cos(Angle) * Scale;
+            Position.xX = x3[0];
+            Position.xY = x3[1];
+            Position.xZ = Z - zz2 * 0.5f;
+            x3[2] = Z;
+            i = (int)p->a3_fAdditionnalVector[1];
+            while ((double)Angle - 0.31415925f >= p->a3_fAdditionnalVector[0] && i != 0)
+            {
+                x1[0] = x3[0];
+                x1[1] = x3[1];
+                x1[2] = x3[2];
+                Angle -= 0.31415925f;
+                Z -= xx2;
+                x3[0] = p->a3_fPosition[0] + sin(Angle) * Scale;
+                x3[1] = p->a3_fPosition[1] + cos(Angle) * Scale;
+                x3[2] = Z;
+                x2[0] = x1[0];
+                x2[1] = x1[1];
+                x2[2] = x1[2] - zz2;
+                x4[0] = x3[0];
+                x4[1] = x3[1];
+                x4[2] = x3[2] - zz2;
+                GLI_vSetGlobalAlpha(FragTransparency);
+                FragTransparency -= dt;
+                GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector *)x3, (MTH3D_tdstVector *)x1, (MTH3D_tdstVector *)x2, (MTH3D_tdstVector *)x4, p->VisualMaterial);
+                i--;
+            }
+            GLI_vSetGlobalAlpha(p->Transparency * (double)rand() * (float)(1.0f / RAND_MAX));
+            GLI_vDrawWorldSpriteOpt(&Position, p->AdditionnalMaterial, p->fScale[1], p->fScale[1], _p_stViewport, 1);
+            Direction.xX = ((double)Position.xX - p->a3_fPosition[0]) * 3.0f;
+            Direction.xY = ((double)Position.xY - p->a3_fPosition[1]) * 3.0f;
+            Direction.xZ = 2.0f;
+            AGO_vCreatePart(0x4001, &Position, &Direction, 0.0f, 0.015f, 0.015f, p->AdditionnalMaterial);
+            p->a3_fDirection[0] += (double)p->a3_fDirection[1] * g_fTimeDifference;
+            p->fScale[0] += (double)p->a2_fScaleSpeed[0] * g_fTimeDifference;
+            p->a3_fDirection[1] += 3.0 * g_fTimeDifference;
+        }
+        else if ((p->ulType & 0xff) == 0x16)
+        {
+            double zz2;
+            float FragTransparency, Z, Scale, xx2, dt, Angle;
+            float x1[3], x2[3], x3[3], x4[3];
+            int i;
+
+            xx2 = p->a3_fDirection[2] * (float)(1.0f / 12.0f);
+            zz2 = p->fScale[1];
+            Angle = p->a3_fDirection[0];
+            Z = p->a3_fPosition[2] + ((double)p->a3_fDirection[0] * (float)(1.0f / 0.52359873f)) * xx2;
+            FragTransparency = p->Transparency;
+            dt = FragTransparency / p->a3_fAdditionnalVector[1];
+            Scale = p->fScale[0];
+            x3[0] = p->a3_fPosition[0] + sin(Angle) * Scale;
+            x3[1] = p->a3_fPosition[1] + cos(Angle) * Scale;
+            x3[2] = Z;
+            i = (int)p->a3_fAdditionnalVector[1];
+            while ((double)Angle - 0.52359873f >= p->a3_fAdditionnalVector[0] && i != 0)
+            {
+                x1[0] = x3[0];
+                x1[1] = x3[1];
+                x1[2] = x3[2];
+                Angle -= 0.52359873f;
+                Z -= xx2;
+                x3[0] = p->a3_fPosition[0] + sin(Angle) * Scale;
+                x3[1] = p->a3_fPosition[1] + cos(Angle) * Scale;
+                x3[2] = Z;
+                Scale += 0.2f;
+                x2[0] = x1[0];
+                x2[1] = x1[1];
+                x2[2] = x1[2] - zz2;
+                x4[0] = x3[0];
+                x4[1] = x3[1];
+                x4[2] = x3[2] - zz2;
+                GLI_vSetGlobalAlpha(FragTransparency);
+                FragTransparency -= dt;
+                GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector *)x3, (MTH3D_tdstVector *)x1, (MTH3D_tdstVector *)x2, (MTH3D_tdstVector *)x4, p->VisualMaterial);
+                i--;
+            }
+            p->a3_fDirection[0] += 2.0f * ((double)p->a3_fDirection[1] * g_fTimeDifference);
+            p->fScale[0] += 3.0f * ((double)p->a2_fScaleSpeed[0] * g_fTimeDifference);
+            p->a3_fDirection[1] += 6.0 * g_fTimeDifference;
+            for (i = 0; i < 3; i++)
+                p->a3_fPosition[i] += (double)p->fAnimTimeScale * g_a3f_WindDirection[i] * g_fTimeDifference;
+        }
+        else if ((p->ulType & 0xff) == 0x17)
+        {
+            float v1[3];
+            float v2[3];
+            float x1[3];
+            float x2[3];
+            float x3[3];
+            float x4[3];
+            int i;
+
+            v1[0] = p->a3_fDirection[0];
+            v1[1] = p->a3_fDirection[1];
+            v1[2] = p->a3_fDirection[2];
+            v2[0] = -v1[1];
+            v2[1] = v1[0];
+            v2[2] = 0.0f;
+            for (i = 0; i < 3; i++)
+            {
+                x1[i] = p->a3_fPosition[i];
+                /* retail: the second product is rounded, x2 is not yet */
+                x2[i] = x1[i] + (double)p->fScale[0] * v1[i];
+                x3[i] = x1[i] + (double)p->fScale[0] * v1[i] + (float)(p->fScale[1] * v2[i]);
+                x4[i] = x1[i] + (float)(p->fScale[1] * v2[i]);
+            }
+            GLI_vSetGlobalAlpha(p->Transparency);
+            GLI_vDrawWorldQuadOpt(_p_stViewport, (MTH3D_tdstVector *)x1, (MTH3D_tdstVector *)x2, (MTH3D_tdstVector *)x3, (MTH3D_tdstVector *)x4, p->VisualMaterial);
+            p->a3_fPosition[0] += p->a3_fAdditionnalVector[0] * ((double)p->a3_fDirection[0] * g_fTimeDifference);
+            p->a3_fPosition[1] += (double)p->a3_fAdditionnalVector[0] * g_fTimeDifference * p->a3_fDirection[1];
+            if (p->a3_fAdditionnalVector[1] == 1.0f)
+            {
+                double xTransparency = p->Transparency + 700.0 * g_fTimeDifference;
+
+                p->Transparency = xTransparency;
+                if (xTransparency >= p->a3_fAdditionnalVector[2])
+                {
+                    p->a3_fAdditionnalVector[1] = 0.0f;
+                    p->Transparency = p->a3_fAdditionnalVector[2];
+                }
+            }
+            else
+            {
+                p->Transparency -= 400.0 * g_fTimeDifference;
+                if (p->Transparency <= 0.0f)
+                {
+                    p->ulType |= 0x1000000;
+                    p->Transparency = 0.0f;
+                }
+            }
+        }
+        else if ((p->ulType & 0xf0000000) == 0x20000000)
+        {
+            if (GLI_vDrawWorldOrthoPlanarSprite((MTH3D_tdstVector *)p->a3_fPosition, p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, (MTH3D_tdstVector *)p->a3_fInitialPosition, (MTH3D_tdstVector *)p->a3_fAdditionnalVector))
+                p->ulType |= 0x1000000;
+        }
+        else if ((p->ulType & 0xf0000000) == 0x10000000)
+        {
+            if (GLI_vDrawWorldPlanarSprite((MTH3D_tdstVector *)p->a3_fPosition, p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
+                p->ulType |= 0x1000000;
+        }
+        else
+        {
+            if (p->ulType & 0x8000000)
+                p->a3_fPosition[2] += p->fScale[1];
+            if (GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector *)p->a3_fPosition, p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
+                p->ulType |= 0x1000000;
+            if (p->ulType & 0x8000000)
+                p->a3_fPosition[2] -= p->fScale[1];
+        }
+    }
+
+    if ((p->ulType & 0xff) == 7 || (p->ulType & 0xff) == 11)
+    {
+        p->a3_fPosition[0] -= AddX;
+        p->a3_fPosition[1] -= AddY;
+        p->a3_fPosition[2] -= (double)AddY + AddX;
+    }
+    if ((p->ulType & 0xff) == 8)
+    {
+        p->a3_fPosition[0] -= AddX;
+        p->a3_fPosition[1] -= AddY;
+        p->a3_fPosition[2] -= AddZ;
+    }
+}
+
+/* 0x00512500 */
+void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
+{
+    AGO_Part *p;
+    double TempValue;
+    double xNewValue;       /* retail tests the new values before they are rounded */
+
+    p = &g_AGO[ulPartNumber];
+
+    switch (p->ulType & AGO_TYPEMASK)
+    {
+    case AGO_STILL:
+        break;
+
+    case AGO_FALLING_MEGAFAST:
+        p->a3_fDirection[2] += -((double)MTH_M_xConstFloatToReal(39.24f) * g_fTimeDifference);
+        AGO_vVectorMulAdd(p->a3_fPosition, p->a3_fDirection, g_fTimeDifference);
+        break;
+
+    case AGO_GEISER:
+    case AGO_FALLING:
+        p->a3_fDirection[2] += -((double)AGO_G * g_fTimeDifference);
+        AGO_vVectorMulAdd(p->a3_fPosition, p->a3_fDirection, g_fTimeDifference);
+        break;
+
+    case AGO_FALLING_SLOW:
+        p->a3_fDirection[2] += -((double)AGO_G_SLOW * g_fTimeDifference);
+        AGO_vVectorMulAdd(p->a3_fPosition, p->a3_fDirection, g_fTimeDifference);
+        break;
+
+    case AGO_MOVING:
+        AGO_vVectorMulAdd(p->a3_fPosition, p->a3_fDirection, g_fTimeDifference);
+        break;
+
+    case 24:
+        AGO_vVectorMulAdd(p->a3_fPosition, p->a3_fDirection, g_fTimeDifference);
+        p->a3_fDirection[2] *= pow(p->a3_fAdditionnalVector[0], g_fTimeDifference);
+        break;
+
+    case AGO_FASEGOINGTO:
+        {
+            double Val1;
+            MTH_tdxReal Val2;
+            int Finished = 0;
+            int i;
+
+            for (i = 0; i < 3; i++)
+            {
+                Val1 = (double)p->a3_fDirection[i] - p->a3_fPosition[i];
+                if (MTH_M_xAbs(Val1) <= MTH_M_xConstFloatToReal(0.1f))
+                    Finished++;
+                else
+                {
+                    p->a3_fInitialPosition[i] = p->a3_fPosition[i];
+                    Val2 = MTH_M_xConstFloatToReal(6.5f) * Val1 * g_fTimeDifference;
+                    if (MTH_M_xAbs(Val2) >= MTH_M_xAbs(Val1))
+                    {
+                        Finished++;
+                        p->a3_fPosition[i] = p->a3_fDirection[i];
+                    }
+                    else
+                        p->a3_fPosition[i] += Val2;
+                }
+            }
+            if (Finished)
+                p->ulType |= AGO_MUSTDIE;
+        }
+        break;
+
+    case AGO_GOINGTO:
+        {
+            double Val1;
+            MTH_tdxReal Val2;
+            int Finished = 0;
+            int i;
+
+            for (i = 0; i < 3; i++)
+            {
+                Val1 = (double)p->a3_fDirection[i] - p->a3_fPosition[i];
+                if (MTH_M_xAbs(Val1) <= MTH_M_xConstFloatToReal(0.1f))
+                    Finished++;
+                else
+                {
+                    p->a3_fInitialPosition[i] = p->a3_fPosition[i];
+                    Val2 = MTH_M_xConstFloatToReal(1.5f) * Val1 * g_fTimeDifference;
+                    if (MTH_M_xAbs(Val2) >= MTH_M_xAbs(Val1))
+                    {
+                        Finished++;
+                        p->a3_fPosition[i] = p->a3_fDirection[i];
+                    }
+                    else
+                        p->a3_fPosition[i] += Val2;
+                }
+            }
+            if (Finished)
+                p->ulType |= AGO_MUSTDIE;
+        }
+        break;
+
+    case AGO_GOTO:
+        {
+            int i;
+
+            for (i = 0; i < 3; i++)
+                p->a3_fPosition[i] = p->a3_fPosition[i] + p->a3_fInitialPosition[i];
+            p->LimitParam.fTimeLimit += MTH_C_ONE;
+            if (p->LimitParam.fTimeLimit >= MTH_M_xSub(AGO_GOTO_STEP, MTH_C_ONE))
+                p->ulType |= AGO_MUSTDIE;
+        }
+        break;
+
+    case AGO_MOVING_AND_SLOWING:
+        {
+            MTH_tdxReal *pp = p->a3_fDirection;
+            MTH_tdxReal *pp2 = p->a3_fPosition;
+
+            TempValue = (double)MTH_M_xConstFloatToReal(-1.6f) * g_fTimeDifference;
+            pp2[0] += (pp[0] + TempValue) * g_fTimeDifference;      /* retail: the new pp[0] before it is rounded */
+            pp[0] += TempValue;
+            pp[1] += TempValue;
+            pp[2] += TempValue;
+            pp2[1] += (double)pp[1] * g_fTimeDifference;
+            pp2[2] += (double)pp[2] * g_fTimeDifference;
+        }
+        break;
+
+    case AGO_MOVINGSINXYUP:
+    case AGO_MOVINGSINXY:
+        AGO_vVectorMulAdd(p->a3_fPosition, p->a3_fDirection, g_fTimeDifference);
+        break;
+
+    case 19:
+        {
+            MTH_tdxReal xUnscale, xUnshade;
+
+            p->a3_fPosition[0] += FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+            p->a3_fPosition[1] += FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+            p->a3_fPosition[2] += FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.5f));
+            xUnscale = FLOAT_RANGED_RANDOM(MTH_M_xLongToReal(6), MTH_M_xLongToReal(10));
+            xUnshade = FLOAT_RANGED_RANDOM(MTH_M_xLongToReal(100), MTH_M_xLongToReal(150));
+            p->fScale[0] -= (float)(xUnscale * g_fTimeDifference);
+            p->fScale[1] -= (float)(xUnscale * g_fTimeDifference);
+            p->Transparency -= (double)xUnshade * g_fTimeDifference;
+            if ((p->fScale[0] <= MTH_C_ZERO) || (p->fScale[1] <= MTH_C_ZERO) || (p->Transparency <= MTH_C_ZERO))
+            {
+                p->Transparency = MTH_C_ZERO;
+                p->fScale[0] = MTH_M_xConstFloatToReal(0.01f);
+                p->fScale[1] = MTH_M_xConstFloatToReal(0.01f);
+                p->ulType |= AGO_MUSTDIE;
+            }
+        }
+        break;
+
+    case AGO_SPIRALE:
+        if (p->a3_fInitialPosition[0] < MTH_M_xConstFloatToReal(0.25f))
+        {
+            p->a3_fInitialPosition[0] = p->a3_fInitialPosition[0] * MTH_M_xConstFloatToReal(1.51f);
+            p->a3_fInitialPosition[1] = p->a3_fInitialPosition[1] * MTH_M_xConstFloatToReal(1.1f);
+        }
+        else if (p->a3_fInitialPosition[0] < MTH_M_xConstFloatToReal(0.5f))
+        {
+            p->a3_fInitialPosition[0] = p->a3_fInitialPosition[0] * MTH_M_xConstFloatToReal(1.1f);
+            p->a3_fInitialPosition[1] = p->a3_fInitialPosition[1] * MTH_M_xConstFloatToReal(1.01f);
+        }
+        else
+        {
+            p->a3_fInitialPosition[0] = p->a3_fInitialPosition[0] * MTH_M_xConstFloatToReal(0.9f);
+            p->a3_fInitialPosition[1] = p->a3_fInitialPosition[1] * MTH_M_xConstFloatToReal(0.98f);
+        }
+        break;
+
+    case AGO_2DSPIRALE:
+        {
+            MTH3D_tdstVector V1, V2;
+            double Angle;
+            MTH_tdxReal Sin1, Cos1;
+
+            p->fAnimTimeScale += (double)g_fTimeDifference * MTH_M_xConstFloatToReal(6.5f) * (*((MTH_tdxReal *)(&p->AnimTime)));
+
+            (*((MTH_tdxReal *)(&p->AnimTime))) += (double)g_fTimeDifference * MTH_M_xConstFloatToReal(0.20f);
+            TempValue = (double)p->LimitParam.fTimeLimit - g_fTimeDifference;       /* retail goes on with it before it is rounded */
+            p->LimitParam.fTimeLimit = TempValue;
+            if (TempValue <= MTH_M_xConstFloatToReal(0.01f))
+            {
+                p->ulType |= AGO_MUSTDIE;
+            }
+
+            Angle = p->fAnimTimeScale;
+            Sin1 = SINUS(Angle) * TempValue;
+            Cos1 = COSINUS(Angle) * TempValue;
+
+            AGO_Define_OrthogonalVectors((MTH3D_tdstVector *)p->a3_fDirection, &V1, &V2);
+            p->a3_fPosition[0] = p->a3_fInitialPosition[0] + (double)V1.xX * Sin1 + (double)V2.xX * Cos1;
+            p->a3_fPosition[1] = p->a3_fInitialPosition[1] + (double)V1.xY * Sin1 + (double)V2.xY * Cos1;
+            p->a3_fPosition[2] = p->a3_fInitialPosition[2] + (double)V1.xZ * Sin1 + (double)V2.xZ * Cos1;
+        }
+        break;
+
+    case AGO_ROTATING_SLOW:
+        {
+            double siny, cosz, sinz;
+            MTH_tdxReal cosx, sinx, cosy;
+            double X, Y, Z;
+            double pos0, pos1;
+            MTH_tdxReal pos2;
+
+            X = MTH_M_xConstFloatToReal(0.707f);
+            Y = MTH_M_xConstFloatToReal(0.50f);
+            Z = MTH_M_xConstFloatToReal(0.50f);
+
+            pos0 = (double)p->a3_fInitialPosition[0] * g_ffFrameTime;
+            pos1 = (double)p->a3_fInitialPosition[1] * g_ffFrameTime;
+            pos2 = p->a3_fInitialPosition[2] * g_ffFrameTime;
+
+            cosx = COSINUS(pos0); sinx = SINUS(pos0);
+            cosy = COSINUS(pos1); siny = SINUS(pos1);
+            cosz = COSINUS(pos2); sinz = SINUS(pos2);
+
+            p->a3_fPosition[0] = p->a3_fDirection[0] +
+                MTH_M_xMul(p->LimitParam.fTimeLimit,
+                (
+                (cosy * cosz) * X +
+                (-(siny * cosx * cosz) - cosx * sinz) * Y +
+                (-(siny * cosx * cosz) + sinx * sinz) * Z
+                ));
+            p->a3_fPosition[1] = p->a3_fDirection[1] +
+                MTH_M_xMul(p->LimitParam.fTimeLimit,
+                (cosy * sinz) * X +
+                (cosx * cosz - sinx * (sinz * siny)) * Y +
+                (-(cosx * (sinz * siny)) - sinx * cosz) * Z
+                );
+            p->a3_fPosition[2] = p->a3_fDirection[2] +
+                MTH_M_xMul(p->LimitParam.fTimeLimit,
+                (
+                siny * X +
+                (sinx * siny) * Y +
+                ((double)cosx * cosy) * Z
+                ));
+
+            TempValue = p->LimitParam.fTimeLimit - MTH_M_xMul(MTH_M_xConstFloatToReal(4.5f), g_fTimeDifference);
+            p->LimitParam.fTimeLimit = TempValue;
+            if (TempValue <= MTH_M_xConstFloatToReal(0.01f))
+                p->ulType |= AGO_MUSTDIE;
+        }
+        break;
+
+    default:
+        break;
+    }
+
+    if ((p->ulType & AGO_ENDASPLOUF) && (g_AGO_PloufMaterial != NULL) && (!(p->ulType & AGO_ZELDA)))
+    {
+        if (p->a3_fPosition[2] <= p->LimitParam.f_ZLimit)
+        {
+            p->a3_fPosition[2] = p->LimitParam.f_ZLimit;
+            p->ulType = AGO_RAYMAN_SMALL_PLOUF;
+            p->fScale[0] = MTH_M_xConstFloatToReal(0.1f);
+            p->fScale[1] = MTH_M_xConstFloatToReal(0.1f);
+            p->fCreationTime = g_ffFrameTime;
+            p->Transparency = MTH_M_xLongToReal(250);
+            p->VisualMaterial = g_AGO_PloufMaterial;
+        }
+    }
+
+    TempValue = MTH_C_ZERO;
+    switch (p->ulType & AGO_SCALEMASK)
+    {
+    case AGO_SCALING_MEGAFASTY:
+        p->fScale[0] += (double)MTH_M_xConstFloatToReal(5.3f) * g_fTimeDifference;
+        p->fScale[1] += (double)MTH_M_xConstFloatToReal(20.5f) * g_fTimeDifference;
+        break;
+    case AGO_SCALING_XTOY:
+        xNewValue = p->fScale[0] + (double)EXPLOSION_SPEED * MTH_M_xLongToReal(20) * g_fTimeDifference;
+        p->fScale[0] = xNewValue;
+        p->fScale[1] -= (double)EXPLOSION_SPEED * MTH_M_xConstFloatToReal(5.5f) * g_fTimeDifference;
+        if (xNewValue >= MTH_C_5)
+        {
+            p->ulType &= (~AGO_SCALEMASK);
+            p->ulType |= AGO_SCALING_YTOX;
+        }
+        break;
+    case AGO_SCALING_YTOX:
+        xNewValue = p->fScale[0] - (double)EXPLOSION_SPEED * MTH_M_xLongToReal(20) * g_fTimeDifference;
+        p->fScale[0] = xNewValue;
+        if (xNewValue <= MTH_C_ONE)
+        {
+            p->fScale[0] = MTH_C_2;
+            p->ulType &= (~AGO_SCALEMASK);
+            p->ulType |= AGO_SCALING_YTOX2;
+        }
+        break;
+    case AGO_SCALING_YTOX2:
+        p->fScale[0] -= (double)EXPLOSION_SPEED * MTH_M_xConstFloatToReal(5.5f) * g_fTimeDifference;
+        xNewValue = p->fScale[1] + (double)EXPLOSION_SPEED * MTH_M_xConstFloatToReal(20.5f) * g_fTimeDifference;
+        p->fScale[1] = xNewValue;
+        if (xNewValue >= MTH_M_xLongToReal(10))
+        {
+            p->ulType |= AGO_MUSTDIE;
+        }
+        break;
+    case AGO_SCALING_MEGASLOW:
+        TempValue = MTH_M_xConstFloatToReal(0.05f);
+        break;
+    case AGO_SCALING_SLOW:
+        TempValue = MTH_M_xConstFloatToReal(1.3f);
+        break;
+    case AGO_SCALING_MID:
+        TempValue = MTH_M_xConstFloatToReal(3.7f);
+        break;
+    case AGO_SCALING_FAST:
+        TempValue = MTH_M_xConstFloatToReal(6.5f);
+        break;
+    case AGO_SCALING_FASTEST:
+        TempValue = MTH_M_xConstFloatToReal(9.5f);
+        break;
+    case AGO_UNSCALING_FAST:
+        TempValue = MTH_M_xConstFloatToReal(-0.5f);
+        break;
+    case AGO_UNSCALING_SLOW:
+        TempValue = MTH_M_xConstFloatToReal(-0.2f);
+        break;
+    case AGO_UNSCALING_FASTEST:
+        p->fScale[0] += (double)p->a2_fScaleSpeed[0] * g_fTimeDifference;
+        p->fScale[1] += (double)p->a2_fScaleSpeed[1] * g_fTimeDifference;
+        break;
+    default:
+        break;
+    }
+
+    if (TempValue != MTH_C_ZERO)
+    {
+        TempValue = MTH_M_xMul(TempValue, g_fTimeDifference);
+        p->fScale[0] += TempValue;
+        p->fScale[1] += TempValue;
+    }
+
+    if ((p->ulType & AGO_SCALEMASK) == AGO_BIG_RANDOM_SCALE)
+    {
+        p->fScale[1] = p->fScale[0] = FLOAT_RANGED_RANDOM(MTH_C_ZERO, MTH_C_ONE);
+    }
+    else if ((p->ulType & AGO_SCALEMASK) == AGO_SMALL_RANDOM_SCALE)
+    {
+        p->fScale[1] = p->fScale[0] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.6f));
+    }
+
+    if (p->fScale[0] <= MTH_C_ZERO)
+    {
+        p->fScale[0] = MTH_M_xConstFloatToReal(0.01f);
+        p->ulType |= AGO_MUSTDIE;
+    }
+    if (p->fScale[1] <= MTH_C_ZERO)
+    {
+        p->fScale[1] = MTH_M_xConstFloatToReal(0.01f);
+        p->ulType |= AGO_MUSTDIE;
+    }
+
+    switch (p->ulType & AGO_SHADEMASK)
+    {
+    case AGO_WAIT:
+        if ((double)g_ffFrameTime - p->fCreationTime > p->LimitParam.fTimeLimit)
+        {
+            p->ulType &= ~AGO_SHADEMASK;
+            p->ulType |= AGO_SHADE_FAST;
+        }
+        break;
+    case AGO_APPEAR:
+        xNewValue = p->Transparency + (double)MTH_M_xLongToReal(350) * g_fTimeDifference;
+        p->Transparency = xNewValue;
+        if (xNewValue >= MTH_M_xLongToReal(255))
+        {
+            p->Transparency = MTH_M_xLongToReal(255);
+            p->ulType &= ~AGO_SHADEMASK;
+            p->ulType |= AGO_WAIT;
+            p->fCreationTime = g_ffFrameTime;
+        }
+        break;
+    case AGO_SHADE_SLOW:
+        p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(100), g_fTimeDifference);
+        break;
+    case AGO_SHADE_MID:
+        p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(160), g_fTimeDifference);
+        break;
+    case AGO_SHADE_FAST:
+        p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(260), g_fTimeDifference);
+        break;
+    case AGO_SHADE_FASTEST:
+        p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(350), g_fTimeDifference);
+        break;
+    case AGO_SHADE_MEGAFAST:
+        p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(850), g_fTimeDifference);
+        break;
+    case AGO_SHADE_TWOFRAMES:
+        p->Transparency -= MTH_M_xMul(MTH_M_xLongToReal(2500), g_fTimeDifference);
+        break;
+    case 0xF000:
+        if (p->CreationFrame != AGO_g_PreviousCurrentFrame)
+        {
+            p->ulType |= AGO_MUSTDIE;
+            p->Transparency = MTH_C_ZERO;
+        }
+        break;
+    case AGO_RANDOM_SHADE:
+        p->Transparency = FLOAT_RANGED_RANDOM(MTH_M_xLongToReal(100), MTH_M_xLongToReal(255));
+        break;
+    case AGO_UNSHADE:
+        p->Transparency += (double)MTH_M_xLongToReal(100) * g_fTimeDifference;
+        break;
+    case 0xB000:
+        p->Transparency = MTH_M_xLongToReal(255) * (MTH_C_ONE - ((double)g_ffFrameTime - p->fCreationTime) / p->LimitParam.fTimeLimit);
+        break;
+    case 0xC000:
+        p->Transparency -= (double)p->fShadeSpeed * g_fTimeDifference;
+        break;
+    default:
+        break;
+    }
+
+    if ((p->Transparency < MTH_C_ZERO) && ((p->ulType & AGO_SHADEMASK) != AGO_APPEAR))
+    {
+        p->ulType |= AGO_MUSTDIE;
+        p->Transparency = MTH_C_ZERO;
+    }
+
+    if (!(p->ulType & AGO_MUSTDIE))
+        AGO_vDisplayPart(ulPartNumber, _p_stViewport);
+}
+
+/* 0x005130A0 */
+void CreateType5AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                    void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+
+	p_stPosition->xZ += MTH_M_xConstFloatToReal(0.6f);
+
+	g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.7f), MTH_M_xConstFloatToReal(2.0f));
+	Pos.xX = p_stPosition->xX;
+	Pos.xY = p_stPosition->xY + MTH_C_Inv2;
+	Pos.xZ = p_stPosition->xZ + MTH_M_xConstFloatToReal(0.8f);
+
+	Direction.xX = MTH_C_ONE;
+	Direction.xY = MTH_M_xConstFloatToReal(0.56f);
+	Direction.xZ = MTH_M_xConstFloatToReal(-0.53f);
+	AGO_vCreatePart( AGO_NAISSANCE_OBUS ,  &Pos,  &Direction,  parameter, MTH_M_xConstFloatToReal(0.8f), MTH_M_xConstFloatToReal(0.8f), hVisualMaterial );
+
+	g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.7f), MTH_M_xConstFloatToReal(2.0f));
+	Pos.xX = p_stPosition->xX;
+	Pos.xY = p_stPosition->xY - MTH_C_Inv2;
+	Pos.xZ = p_stPosition->xZ + MTH_M_xConstFloatToReal(1.5f);
+	Direction.xX = -MTH_C_Inv2;
+	Direction.xY = MTH_M_xConstFloatToReal(-0.98f);
+	Direction.xZ = MTH_M_xConstFloatToReal(0.23f);
+	AGO_vCreatePart( AGO_NAISSANCE_OBUS  ,  &Pos,  &Direction,  parameter, MTH_C_Inv2, MTH_M_xConstFloatToReal(0.6f), hVisualMaterial );
+
+	g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.7f), MTH_M_xConstFloatToReal(2.0f));
+	Pos.xX = p_stPosition->xX;
+	Pos.xY = p_stPosition->xY + MTH_C_Inv2;
+	Pos.xZ = p_stPosition->xZ - MTH_C_Inv2;
+	Direction.xX = MTH_C_Inv2;
+	Direction.xY = MTH_M_xConstFloatToReal(0.16f);
+	Direction.xZ = MTH_M_xConstFloatToReal(0.13f);
+	AGO_vCreatePart( AGO_NAISSANCE_OBUS ,  &Pos,  &Direction,  parameter, MTH_M_xConstFloatToReal(0.3f), MTH_M_xConstFloatToReal(0.3f), hVisualMaterial );
+
+	g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.7f), MTH_M_xConstFloatToReal(2.0f));
+	Pos.xX = p_stPosition->xX;
+	Pos.xY = p_stPosition->xY - MTH_C_Inv2;
+	Pos.xZ = p_stPosition->xZ;
+	Direction.xX = MTH_C_ONE;
+	Direction.xY = MTH_M_xConstFloatToReal(-0.29f);
+	Direction.xZ = MTH_M_xConstFloatToReal(-0.63f);
+	AGO_vCreatePart( AGO_NAISSANCE_OBUS ,  &Pos,  &Direction,  parameter, MTH_C_ONE, MTH_C_ONE, hVisualMaterial );
+}
+
+/* 0x005132C0 */
+void CreateType8AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	MTH3D_tdstVector Pos2;
+	double fNorm;
+	MTH_tdxReal vx,vy;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	Pos.xZ = Pos.xZ + MTH_M_xConstFloatToReal(0.2f);
+	AGO_PC_M_vCopyVector(&Pos2, &Pos);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	vx = -(Direction.xY);
+	vy = Direction.xX;
+
+	fNorm = MTH_M_xSqrt(MTH_M_xSqrAddSqr(vx, vy));
+
+	if (fNorm >= 0.01f)
+	{
+		fNorm = MTH_M_xConstFloatToReal(0.4f) / fNorm;
+		vx = vx * fNorm;
+		vy = vy * fNorm;
+
+		fNorm = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.9f), MTH_M_xConstFloatToReal(0.0f));
+
+		Pos.xX = fNorm * Direction.xX - vx + Pos.xX;
+		Pos.xY = fNorm * Direction.xY - vy + Pos.xY;
+
+		fNorm = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.9f), MTH_M_xConstFloatToReal(0.0f));
+		Pos2.xX = fNorm * Direction.xX + Pos2.xX + vx;
+		Pos2.xY = fNorm * Direction.xY + Pos2.xY + vy;
+
+		AGO_vCreatePart( AGO_RAYMAN_PLOUF_SKI ,  &Pos,   &Direction, MTH_M_xLongToReal(200), MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.8f), hVisualMaterial );
+		AGO_vCreatePart( AGO_RAYMAN_PLOUF_SKI ,  &Pos2,  &Direction, MTH_M_xLongToReal(200), MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.8f), hVisualMaterial );
+	}
+}
+
+/* 0x00513430 */
+void CreateType72AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter)
+{
+    MTH3D_tdstVector Pos;
+    MTH3D_tdstVector Direction;
+    int i;
+    MTH_tdxReal scale;
+
+    AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+    for (i = 0 ; i < 3 ; i++)
+    {
+        double x = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.05f), MTH_M_xConstFloatToReal(0.95f));
+        Pos.xX = p_stPosition->xX + x * ((double)p_stDirection->xX - p_stPosition->xX);
+        Pos.xY = p_stPosition->xY + x * ((double)p_stDirection->xY - p_stPosition->xY);
+        Pos.xZ = p_stPosition->xZ + x * ((double)p_stDirection->xZ - p_stPosition->xZ);
+        scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(1.0f));
+        AGO_vCreatePart(AGO_STILL | AGO_SHADE_MEGAFAST | AGO_SCALING_FASTEST, &Pos, &Direction, parameter, scale, scale, hVisualMaterial);
+    }
+}
+
+/* 0x00513500 */
+void CreateType52AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	int i;
+	MTH_tdxReal scale;
+	MTH_tdxReal *pPos = &Pos.xX;
+	MTH_tdxReal *pDir = &Direction.xX;
+	MTH_tdxReal *pInPos = &p_stPosition->xX;
+	MTH_tdxReal *pInDir = &p_stDirection->xX;
+	MTH_tdxReal *pExtra = AGO_gExtraParameter1;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	for (i = 0 ; i < 3 ; i++)
+	{
+		pPos[i] = FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4) + (double)MTH_C_4 * pInDir[i] + (double)MTH_M_xConstFloatToReal(0.3f) * pExtra[i] + pInPos[i];
+		pDir[i] = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f)) + pExtra[i];
+	}
+
+	scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.40f), MTH_M_xConstFloatToReal(0.45f));
+	AGO_vCreatePart( AGO_ZELDA |  AGO_MOVING |  AGO_TIMELIMITED,  &Pos, &Direction,  MTH_C_ONE, scale, scale, hVisualMaterial );
+}
+
+/* 0x00513630 */
+void CreateType60AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	int i;
+	MTH_tdxReal scale;
+
+	if (g_DoSmallPlouf)
+		return;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	for (i = 0 ; i < 10 ; i++)
+	{
+		Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.0f), MTH_M_xConstFloatToReal(3.0f));
+		Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.0f), MTH_M_xConstFloatToReal(3.0f));
+		Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.0f), MTH_M_xConstFloatToReal(6.0f));
+		scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.03f), MTH_M_xConstFloatToReal(0.05f));
+		AGO_vCreatePart( AGO_FALLING | AGO_SHADE_SLOW | AGO_ENDASPLOUF,  &Pos,  &Direction,  Pos.xZ, scale, scale, hVisualMaterial);
+	}
+}
+
+/* 0x00513740 */
+void CreateType62AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	int i;
+	MTH_tdxReal scale;
+	MTH_tdxReal time;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	for (i = 0 ; i < 10 ; i++)
+	{
+		Direction.xX = FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
+		Direction.xY = FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
+		Direction.xZ = MTH_C_ZERO;
+
+		scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.01f), MTH_M_xConstFloatToReal(0.10f));
+		if (g_DoSmallPlouf)
+		{
+			time = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(1.0f));
+		}
+		else
+		{
+			time = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(1.0f), MTH_M_xConstFloatToReal(3.0f));
+		}
+
+		AGO_vCreatePart( AGO_MOVING | AGO_TIMELIMITED,  &Pos,  &Direction,  time, scale, scale, hVisualMaterial );
+	}
+}
+
+/* 0x00513860 */
+void CreateType35AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    double sin1;
+    double cos1;
+    double Mul2;
+    float Mul1;
+    double xX, xY, xZ, xScale;
+    float Pos[3];
+    float Direction[3];
+    MTH3D_tdstVector stV2;
+    MTH3D_tdstVector stV3;
+    MTH3D_tdstVector stV1;
+    /* retail: the differences are not rounded before the products, but for one of the two Z; the scale is for Y and Z */
+    xX = (double)p_stPosition->xX - p_stDirection->xX;
+    xY = (double)p_stPosition->xY - p_stDirection->xY;
+    xZ = (double)p_stPosition->xZ - p_stDirection->xZ;
+    xScale = 1.0f / MTH_M_xSqrt(xZ * (float)xZ + xY * xY + xX * xX);
+    stV1.xX = xScale * xX;
+    stV1.xY = (float)xScale * xY;
+    stV1.xZ = (float)xScale * (float)xZ;
+    AGO_Define_OrthogonalVectors(&stV1, &stV2, &stV3);
+    Mul1 = FLOAT_RANGED_RANDOM(-6.28f, 6.28f);
+    cos1 = cos(Mul1);
+    sin1 = sin(Mul1);
+    stV1.xX = cos1 * stV2.xX + sin1 * stV3.xX;
+    stV1.xY = cos1 * stV2.xY + sin1 * stV3.xY;
+    stV1.xZ = cos1 * stV2.xZ + sin1 * stV3.xZ;
+    Mul2 = (double)stV1.xZ * stV1.xZ + (double)stV1.xY * stV1.xY + (double)stV1.xX * stV1.xX;
+    if (Mul2 < 1.0f && AGO_g_OddFrame)
+        Mul2 = Mul2 * parameter;
+    else
+        Mul2 = parameter * (1.0f / MTH_M_xSqrt(Mul2));
+    Pos[0] = p_stDirection->xX + Mul2 * stV1.xX;
+    Pos[1] = p_stDirection->xY + Mul2 * stV1.xY;
+    Pos[2] = p_stDirection->xZ + Mul2 * stV1.xZ;
+    Direction[0] = p_stPosition->xX;
+    Direction[1] = p_stPosition->xY;
+    Direction[2] = p_stPosition->xZ;
+    AGO_vCreatePart(0x4000000a, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 2.0f, 0.9f, 0.9f, hVisualMaterial);
+}
+
+/* 0x005139E0 */
+void CreateType15AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	MTH_tdxReal scale;
+	int i,j;
+	MTH_tdxReal offset,offset2;
+
+	for (i = 8 ; i ; i--)
+	{
+		g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_C_3);
+		offset = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.5f), MTH_M_xConstFloatToReal(0.8f));
+		offset2 = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.5f), MTH_M_xConstFloatToReal(2.2f)) * parameter;
+		scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.8f), MTH_M_xConstFloatToReal(1.5f));
+
+		for (j = 0 ; j < 3 ; j++)
+		{
+			(&Direction.xX)[j] = (&p_stDirection->xX)[j] * offset2;
+			(&Pos.xX)[j] = (&p_stPosition->xX)[j] + (double)offset * (&p_stDirection->xX)[j];
+		}
+
+		AGO_vCreatePart( AGO_MOVING_AND_SLOWING | AGO_SHADE_FAST,  &Pos,  &Direction,  offset2 , scale, scale, hVisualMaterial );
+	}
+}
+
+/* 0x00513B00 */
+void CreateType158AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                      void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	double scale;
+	int i, j;
+	MTH_tdxReal offset2;
+
+	for (i = 8 ; i ; i--)
+	{
+		g_AGO_AnimTimeScale=FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(3.0f));
+		offset2 = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(4.0f), MTH_M_xConstFloatToReal(6.5f));
+		scale = parameter;
+
+		for (j = 0 ; j < 3 ; j++)
+		{
+			(&Direction.xX)[j] = (double)(&p_stDirection->xX)[j] * offset2 + (&p_stDirection->xX)[j] * FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-1.5f), MTH_M_xConstFloatToReal(1.5f));
+			(&Pos.xX)[j] = (&p_stPosition->xX)[j] + FLOAT_RANGED_RANDOM(MTH_C_ZERO, MTH_M_xConstFloatToReal(0.3f)) * (&p_stDirection->xX)[j];
+		}
+
+		AGO_vCreatePart( AGO_MOVING   | AGO_SHADE_MID | AGO_SCALING_SLOW,  &Pos,  &Direction,  offset2 , scale, scale, hVisualMaterial );
+	}
+}
+
+/* 0x00513C20 */
+void CreateType21AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                       void *hVisualMaterial, float parameter)
+{
+	double xOffset;
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	int i;
+	int j;
+	static MTH_tdxReal Offset = MTH_C_ZERO;
+	double xTemp;
+
+	xTemp = (double)MTH_C_ONE / parameter;
+
+	for (j = 0 ; j < 3 ; j++)
+		(&Direction.xX)[j] = ((double)(&p_stDirection->xX)[j] - (&p_stPosition->xX)[j]) * xTemp;
+
+	for (i = 0 ; MTH_M_xLongToReal(i) < parameter ; i++)
+	{
+		AGO_Part *p;
+
+		for (j = 0 ; j < 3 ; j++)
+			(&Pos.xX)[j] = (&p_stPosition->xX)[j] + ((double)MTH_M_xLongToReal(i) + Offset) * (&Direction.xX)[j];
+
+		p = AGO_vCreatePart( AGO_STILL |  AGO_SHADE_TWOFRAMES,  &Pos,  NULL,  MTH_C_2 , MTH_M_xConstFloatToReal(0.7f), MTH_M_xConstFloatToReal(0.7f), hVisualMaterial);
+		if (p)
+			p->Transparency = MTH_M_xLongToReal(400);
+	}
+	xOffset = Offset + (double)MTH_M_xConstFloatToReal(6.123456f) * g_fTimeDifference;	/* retail rounds it after the loop */
+	while (xOffset >= MTH_C_ONE)
+		xOffset -= MTH_C_ONE;
+	Offset = xOffset;
+}
+
+extern void FUN_00519c20(unsigned long ulRibbon, float *p_fPosition, void *hMaterial, float fTime, float fSize);
+extern unsigned long LUM_TestPosition(float *pPosition);
+extern void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance);
+extern void FUN_0051a060(MTH3D_tdstVector *p_stPosition, void *hMaterial, long lNb);
+extern void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat, MTH_tdxReal *UV1, MTH_tdxReal *UV2);
+extern void LUM_vInit(void);
+extern void FUN_00513d40(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+void *AGO_g_VisualMaterialForAuras = NULL;
+void *AGO_g_SuperObjectForAuras;
+extern void *AGO_g_SuperObjectForAGOs;
+
+/* 0x00513D40 */
+void FUN_00513d40(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    float a3_fPos[3];
+    float a3_fDir[3];
+    AGO_Part *p;
+
+    *(MTH3D_tdstVector *)a3_fPos = *p_stPosition;
+    *(MTH3D_tdstVector *)a3_fDir = *p_stDirection;
+    p = AGO_vCreatePart(0x7000F000, (MTH3D_tdstVector *)a3_fPos, (MTH3D_tdstVector *)a3_fDir, 2.0f, 0.7f, 0.7f, hVisualMaterial);
+    if (p)
+        p->Transparency = 400.0f;
+}
+
+/* 0x00513DB0 */
+void CreateType65AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	MTH_tdxReal scale;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	MTH3D_M_vSetVectorElements(&Direction, MTH_C_ZERO, MTH_C_ONE, MTH_C_ZERO);
+
+	scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.100f), MTH_M_xConstFloatToReal(0.150f));
+
+	AGO_vCreatePart(AGO_2DSPIRALE, &Pos, &Direction, MTH_M_xMul(MTH_M_xLongToReal(3), parameter), scale, scale, hVisualMaterial);
+}
+
+/* 0x00513E40 */
+void CreateType28AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                       void *hVisualMaterial, float parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	MTH_tdxReal scale;
+
+	LIMIT_AGO_TO_EVERY(MTH_M_xConstFloatToReal(0.05f));
+
+	Pos.xX = FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4) + (double)MTH_C_8 * p_stDirection->xX + p_stPosition->xX;
+	Pos.xY = FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4) + (double)MTH_C_8 * p_stDirection->xY + p_stPosition->xY;
+	Pos.xZ = FLOAT_RANGED_RANDOM(-MTH_C_5, -MTH_C_4) + (double)MTH_C_8 * p_stDirection->xZ + p_stPosition->xZ;
+	scale = MTH_M_xRandomOfValues(parameter * MTH_M_xConstFloatToReal(0.20f), (double)parameter * MTH_M_xConstFloatToReal(0.25f));
+	Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.5f), MTH_M_xConstFloatToReal(4.5f));
+	AGO_vCreatePart( AGO_ZELDA |  AGO_MOVINGSINXYUP |  AGO_APPEAR,  &Pos,  &Direction,  MTH_C_Inv2, scale, scale, hVisualMaterial );
+}
+
+/* 0x00514000 */
+void CreateType67AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                       void *hVisualMaterial, float parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	MTH_tdxReal scale;
+
+	LIMIT_AGO_TO_EVERY(MTH_M_xConstFloatToReal(0.05f));
+
+	Pos.xX = MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4) + (double)MTH_C_8 * p_stDirection->xX + p_stPosition->xX;
+	Pos.xY = MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4) + (double)MTH_C_8 * p_stDirection->xY + p_stPosition->xY;
+	Pos.xZ = MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_5, -MTH_C_4) + (double)MTH_C_8 * p_stDirection->xZ + p_stPosition->xZ;
+	scale = MTH_M_xRandomOfValues(MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.10f)), MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.15f)));
+	Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.5f), MTH_M_xConstFloatToReal(4.5f));
+	AGO_vCreatePart( AGO_ENDASPLOUF | AGO_ZELDA |  AGO_MOVINGSINXYUP |  AGO_APPEAR,  &Pos,  &Direction,  MTH_C_Inv2, scale, scale, hVisualMaterial );
+}
+
+/* 0x005141C0 */
+void CreateType83AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter)
+{
+    MTH3D_tdstVector Pos;
+    MTH3D_tdstVector Direction;
+    MTH_tdxReal scale;
+
+    LIMIT_AGO_TO_EVERY(MTH_M_xConstFloatToReal(0.05f));
+    Pos.xX = MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_2, MTH_C_2) + (double)MTH_C_5 * p_stDirection->xX + p_stPosition->xX;
+    Pos.xY = MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_2, MTH_C_2) + (double)MTH_C_5 * p_stDirection->xY + p_stPosition->xY;
+    Pos.xZ = p_stPosition->xZ + (double)MTH_C_5 * p_stDirection->xZ - MTH_M_xLongToReal(4);
+    scale = MTH_M_xRandomOfValues(MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.20f)), MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.25f)));
+    Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+    Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+    Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.5f), MTH_M_xConstFloatToReal(4.5f));
+
+    AGO_vCreatePart(AGO_ZELDA | AGO_MOVINGSINXY | AGO_APPEAR, &Pos, &Direction, MTH_C_Inv2, scale, scale, hVisualMaterial);
+}
+
+/* 0x00514370 */
+void CreateType104AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
+                      void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	MTH3D_tdstVector Pos;
+	MTH3D_tdstVector Direction;
+	int i;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	for (i = 0 ; i < 10 ; i++)
+	{
+		Direction.xX = FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
+		Direction.xY = FLOAT_RANGED_RANDOM(MTH_C_MinusONE, MTH_C_ONE);
+		Direction.xZ = MTH_C_ZERO;
+		AGO_vCreatePart( AGO_FALLING | AGO_TIMELIMITED,  &Pos,  &Direction,  FLOAT_RANGED_RANDOM(MTH_C_ONE, MTH_C_3), MTH_C_ZERO, MTH_C_ZERO, hVisualMaterial );
+	}
+}
+
+extern float AGO_gExtraParameter1[3];
+extern float AGO_gExtraParameter2[3];
+extern float AGO_gExtraFloatParameter;
+extern void *AGO_gExtraMaterial;
+/* 0x00514440 */
+void CreateType1202AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    int i;
+    AGO_Part * p;
+    float scaley;
+    float scalex;
+    float Pos[3];
+    float Direction[3];
+    for (i = 0; i < 2; i++)
+    {
+        Copy_a3f_Array(Pos, p_stPosition);
+        Pos[0] += FLOAT_RANGED_RANDOM(-20.0f, 20.0f);
+        Pos[1] += FLOAT_RANGED_RANDOM(-20.0f, 20.0f);
+        Pos[2] += FLOAT_RANGED_RANDOM(2.2f, 6.6f);
+        Direction[0] = -0.5f;
+        Direction[1] = 0.5f;
+        Direction[2] = 0.0f;
+        scalex = FLOAT_RANGED_RANDOM(25.0f, 45.0f);
+        scaley = FLOAT_RANGED_RANDOM(25.0f, 45.0f);
+        p = AGO_vCreatePart(0x17, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.5f, scalex, scaley, hVisualMaterial);
+        if (p)
+        {
+            p->AdditionnalMaterial = AGO_gExtraMaterial;
+            p->a3_fAdditionnalVector[0] = FLOAT_RANGED_RANDOM(120.0f, 200.0f);
+            p->a3_fAdditionnalVector[1] = 1.0f;
+            p->a3_fAdditionnalVector[2] = FLOAT_RANGED_RANDOM(50.0f, 150.0f);
+            p->Transparency = 5.0f;
+        }
+    }
+}
+
+/* 0x005145D0 */
+void CreateType1203AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    int i;
+    AGO_Part * p;
+    float scale;
+    float Pos[3];
+    float Direction[3];
+    p_stPosition->xX += FLOAT_RANGED_RANDOM(-8.0f, 2.0f);
+    p_stPosition->xY += FLOAT_RANGED_RANDOM(-2.0f, 8.0f);
+    for (i = 0; i < 1; i++)
+    {
+        Copy_a3f_Array(Pos, p_stPosition);
+        Pos[2] += FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
+        Direction[0] = FLOAT_RANGED_RANDOM(0.0f, 0.3f);
+        Direction[1] = FLOAT_RANGED_RANDOM(16.0f, 20.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(0.9f, 1.9f);
+        scale = FLOAT_RANGED_RANDOM(0.2f, 0.4f);
+        p = AGO_vCreatePart(0x4016, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.5f, scale, scale, hVisualMaterial);
+        if (p)
+        {
+            p->Transparency = 200.0f;
+            p->a2_fScaleSpeed[0] = 1.0f;
+            p->fAnimTimeScale = FLOAT_RANGED_RANDOM(50.0f, 130.0f);
+            p->a3_fAdditionnalVector[0] = Direction[0];
+            p->a3_fAdditionnalVector[1] = 20.0f;
+        }
+    }
+}
+
+/* 0x00514740 */
+void CreateType1204AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    AGO_Part *p;
+    int i;
+    float scale;
+    float Pos[3];
+    float Direction[3];
+
+    for (i = 0; i < 4; i++)
+    {
+        Copy_a3f_Array(Pos, p_stPosition);
+        Pos[2] += FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
+        Direction[0] = FLOAT_RANGED_RANDOM(0.0f, 0.3f);
+        Direction[1] = FLOAT_RANGED_RANDOM(16.0f, 20.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(0.4f, 0.6f);
+        scale = FLOAT_RANGED_RANDOM(0.4f, 0.6f);
+        p = AGO_vCreatePart(0x1014, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.5f, scale, scale, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = 0.5f;
+            p->AdditionnalMaterial = AGO_gExtraMaterial;
+            p->a3_fAdditionnalVector[0] = Direction[0];
+            p->a3_fAdditionnalVector[1] = 40.0f;
+        }
+    }
+}
+
+/* 0x00514870 */
+int __cdecl AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
+{
+	int i;
+
+	for (i = 0 ; i < 3 ; i++)
+		if ((&v1->xX)[i] != (&v2->xX)[i])
+			return 0;
+	return 1;
+}
+
+
+/* 0x005148A0 */
+void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
+{
+	MTH_tdxReal other[3];
+	Position[0] = Position[0] + (double)Direction[0] * MTH_M_xConstFloatToReal(0.13f);
+	Position[1] = Position[1] + (double)Direction[1] * MTH_M_xConstFloatToReal(0.13f);
+	Position[2] = Position[2] + (double)Direction[2] * MTH_M_xConstFloatToReal(0.1f) + MTH_M_xConstFloatToReal(0.2f);
+
+	other[0] = Direction[1];
+	other[1] = -Direction[0];
+	other[2] = MTH_C_ZERO;
+
+	Position[0] = Position[0] + (double)other[0] * MTH_M_xConstFloatToReal(0.3f);
+	Position[1] = Position[1] + (double)other[1] * MTH_M_xConstFloatToReal(0.3f);
+}
+
+
+
+
+
+/* 0x00514B80 */
+void FUN_00514b80(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    float a3_fSpeed[3];
+    float a3_fPos[3];
+    AGO_Part *p;
+
+    Copy_a3f_Array(a3_fPos, p_stPosition);
+    a3_fSpeed[0] = 0.0f;
+    a3_fSpeed[1] = 0.0f;
+    a3_fSpeed[2] = 0.0f;
+    g_AGO_AnimTimeScale = p_stDirection->xZ;
+    p = AGO_vCreatePart(0x100705, (MTH3D_tdstVector *)a3_fPos, (MTH3D_tdstVector *)a3_fSpeed, parameter, p_stDirection->xX, p_stDirection->xX, hVisualMaterial);
+    if (p)
+        p->a2_fScaleSpeed[0] = p->a2_fScaleSpeed[1] = p_stDirection->xY;
+}
+
+/* 0x00514900 */
+void CreateType3AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    AGO_Part * p;
+    unsigned int ulCpt;
+    float fScale;
+    float Pos[3];
+    float Direction[3];
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 0.3f;
+        AGO_gExtraParameter1[1] = 0.15f;
+        AGO_gExtraParameter1[2] = 50.0f;
+        AGO_gExtraParameter2[0] = 0.5f;
+        AGO_gExtraParameter2[1] = 0.2f;
+        AGO_gExtraParameter2[2] = 0.5f;
+        AGO_gExtraMaterial = NULL;
+        AGO_gExtraFloatParameter = 3.0f;
+    }
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        Copy_a3f_Array(Pos, p_stPosition);
+        Pos[0] += FLOAT_RANGED_RANDOM(-p_stDirection->xY, p_stDirection->xY);
+        Pos[1] += FLOAT_RANGED_RANDOM(-p_stDirection->xY, p_stDirection->xY);
+        Direction[0] = 0.0f;
+        Direction[1] = 0.0f;
+        Direction[2] = (double)rand() * p_stDirection->xZ * (float)(1.0f / RAND_MAX);
+        fScale = AGO_gExtraParameter1[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[1], AGO_gExtraParameter1[1]));
+        g_AGO_AnimTimeLag = 60.0f * FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], 0.0f);
+        g_AGO_AnimTimeScale = AGO_gExtraParameter2[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter2[1], AGO_gExtraParameter2[1]));
+        AGO_vCreatePart(0x04100001, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, p_stDirection->xX, fScale, fScale, hVisualMaterial);
+        if (AGO_gExtraMaterial)
+        {
+            g_AGO_AnimTimeScale = 1.0f;
+            g_AGO_AnimTimeLag = 0.0f;
+            Direction[0] = 0.0f;
+            Direction[1] = 0.0f;
+            Direction[2] = 0.0f;
+            fScale *= AGO_gExtraParameter2[2];
+            p = AGO_vCreatePart(0x100705, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, p_stDirection->xX, fScale, fScale, (void*)AGO_gExtraMaterial);
+            if (p)
+            {
+                p->a2_fScaleSpeed[0] = p->a2_fScaleSpeed[1] = fScale * AGO_gExtraFloatParameter;
+                p->Transparency = 128.0f;
+            }
+        }
+    }
+}
+
+/* 0x00514C00 */
+void CreateType6AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    float Pos[3];
+    float Direction[3];
+    double scale;
+    float fTime;
+    double fDist;
+    float fT;
+    MTH3D_tdstVector stHit;
+    AGO_Part * p;
+    unsigned int ulCpt;
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 5.0f;
+        AGO_gExtraParameter1[1] = 0.15f;
+        AGO_gExtraParameter1[2] = 0.75f;
+        AGO_gExtraParameter2[0] = 0.0f;
+        AGO_gExtraParameter2[1] = 5.0f;
+        AGO_gExtraParameter2[2] = 1.0f;
+    }
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        Direction[0] = p_stDirection->xX;
+        Direction[1] = p_stDirection->xY;
+        Direction[2] = p_stDirection->xZ;
+        fTime = AGO_gExtraParameter1[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter2[0], AGO_gExtraParameter2[0]));
+        scale = AGO_gExtraParameter1[1];
+        do
+        {
+            Pos[0] = p_stPosition->xX + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+            Pos[1] = p_stPosition->xY + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+            Pos[2] = p_stPosition->xZ + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+            fDist = MTH3D_M_xVectorGap((MTH3D_tdstVector *)Pos, p_stPosition);
+        } while (fDist > AGO_gExtraParameter1[2]);
+        {
+        double dDist = INT_fn_xDistancePointToLine((MTH3D_tdstVector *)Pos, p_stPosition, p_stDirection, &fT, &stHit);
+        fDist = (double)(dDist * dDist);
+        }
+        p = AGO_vCreatePart(0xb018, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, fTime / (1.0f + AGO_gExtraParameter2[1] * (fDist / ((double)AGO_gExtraParameter1[2] * AGO_gExtraParameter1[2]))), scale, scale, hVisualMaterial);
+        if (p)
+            p->a3_fAdditionnalVector[0] = AGO_gExtraParameter2[2];
+    }
+}
+
+/* 0x00514E20 */
+void CreateType13AGO(MTH3D_tdstVector* p_stPosition, MTH3D_tdstVector* p_stDirection, void* hVisualMaterial, float parameter)
+{
+    float* p1;
+    float* p2;
+    double fScaleX;
+    double fScaleY;
+    AGO_Part* p;
+    float Pos[3];
+    float Direction[3];
+
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.0f;
+        AGO_gExtraParameter1[1] = p_stDirection->xZ;
+    }
+
+    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+    p2 = Direction; p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = 0.0f;
+
+    fScaleX = p_stDirection->xZ;
+    fScaleY = AGO_gExtraParameter1[1];
+
+    p = AGO_vCreatePart(0x3000c703, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, 0.01f, 0.01f, hVisualMaterial);
+    if (p)
+    {
+        p->a2_fScaleSpeed[0] = fScaleX;
+        p->a2_fScaleSpeed[1] = fScaleY;
+        p->fShadeSpeed = 255.0f / AGO_gExtraParameter1[0];
+        p->Transparency = 255.0f + (double)parameter * p->fShadeSpeed;
+    }
+}
+
+float LUM_g_fSquaredDistance;
+unsigned long LUM_g_NumberOfActiveLums;
+unsigned long LUM_g_NumberOfLums;
+void *LUM_g_pMaterial;
+float LUM_g_LumPositions[150][4];
+unsigned char LUM_g_LumActivity[150];
+typedef struct tdstRibbon_
+{
+    float a_fPoint[100][3];
+    float a_fTime[100];
+    unsigned long ulNbPoints;
+    void *hMaterial;
+    float fSize;
+} tdstRibbon;
+tdstRibbon DAT_0079CD00[50];
+typedef struct tdstCirclingSprites_
+{
+    MTH3D_tdstVector stPosition;
+    long lNb;
+    void *hMaterial;
+} tdstCirclingSprites;
+tdstCirclingSprites DAT_0079CBC0[8];
+long DAT_006288C4 = 0;
+float DAT_005BBD80[16] =
+{
+    0.0f, 3.1415927f, 1.5707964f, 4.712389f, 0.7853982f, 3.926991f, 2.3561945f, 5.4977875f,
+    0.3926991f, 3.5342917f, 2.7488937f, 1.1780972f, 1.9634955f, 5.8904862f, 4.31969f, 5.105088f
+};
+float DAT_005BBDC0[16] =
+{
+    0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f,
+    0.125f, 0.135f, 0.115f, 0.145f, 0.125f, 0.133f, 0.115f, 0.115f
+};
+extern void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites *p_stGroup);
+
+int DAT_0062889C = 0;
+extern void *g_AGO_PloufMaterial;
+extern float AGO_gExtraParameter1[3];
+extern float AGO_gExtraParameter2[3];
+extern float AGO_gExtraFloatParameter;
+extern void *AGO_gExtraMaterial;
+extern void CreateType3AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void CreateType6AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void CreateType17AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void CreateType18AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void CreateType22AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void CreateType24AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void CreateType25AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void FUN_00514b80(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void FUN_00514ee0(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+extern void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
+
+/* 0x00514EE0 */
+void FUN_00514ee0(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    float a3_fSpeed[3];
+    float a3_fPos[3];
+
+    Copy_a3f_Array(a3_fPos, p_stPosition);
+    a3_fSpeed[0] = p_stDirection->xX;
+    a3_fSpeed[1] = p_stDirection->xY;
+    a3_fSpeed[2] = 0.0f;
+    AGO_vCreatePart(0x30200000, (MTH3D_tdstVector *)a3_fPos, (MTH3D_tdstVector *)a3_fSpeed, 1.0f, parameter, parameter, hVisualMaterial);
+}
+
+/* 0x00515670 */
+void CreateType25AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    unsigned int ulCpt;
+    AGO_Part * p;
+    float scale;
+    float Pos[3];
+    float Direction[3];
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.0f;
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO_gExtraParameter1[2] = 1.0f;
+        AGO_gExtraParameter2[0] = 2.0f;
+        AGO_gExtraParameter2[1] = 255.0f;
+        AGO_gExtraParameter2[2] = 0.5f;
+        AGO_gExtraMaterial = hVisualMaterial;
+        AGO_gExtraFloatParameter = 0.0f;
+    }
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        Copy_a3f_Array(Pos, p_stPosition);
+        Pos[2] += AGO_gExtraParameter1[1] * (FLOAT_RANGED_RANDOM(-0.2f, 0.2f));
+        Direction[0] = AGO_gExtraParameter1[2] * (FLOAT_RANGED_RANDOM(0.0f, 0.3f));
+        Direction[1] = AGO_gExtraParameter1[0] * (FLOAT_RANGED_RANDOM(16.0f, 20.0f));
+        Direction[2] = p_stDirection->xY * (FLOAT_RANGED_RANDOM(0.4f, 0.6f));
+        scale = p_stDirection->xX * (FLOAT_RANGED_RANDOM(0.4f, 0.6f));
+        p = AGO_vCreatePart(0xc014, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.5f, scale, p_stDirection->xZ, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = AGO_gExtraParameter2[2];
+            p->Transparency = AGO_gExtraParameter2[1];
+            p->fShadeSpeed = 255.0f / AGO_gExtraParameter2[0];
+            p->AdditionnalMaterial = AGO_gExtraMaterial;
+            p->a3_fAdditionnalVector[0] = Direction[0];
+            p->a3_fAdditionnalVector[1] = 40.0f + AGO_gExtraFloatParameter;
+            if (p->a3_fAdditionnalVector[1] < 0.0f)
+                p->a3_fAdditionnalVector[1] = 0.0f;
+        }
+    }
+}
+
+/* 0x00514F40 */
+void CreateType17AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    unsigned int ulCpt;
+    double fPosAlea;
+    float fScale;
+    AGO_Part * p;
+    float Pos[3];
+    float Direction[3];
+    MTH3D_tdstVector Direction2;
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.0f;
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO_gExtraParameter1[2] = 0.5f;
+        AGO_gExtraParameter2[0] = 4.0f;
+        AGO_gExtraParameter2[1] = 255.0f;
+        AGO_gExtraParameter2[2] = 1.0f;
+        AGO_gExtraFloatParameter = 0.0f;
+    }
+    Direction[0] = 0.0f;
+    Direction[1] = 0.0f;
+    Direction[2] = 2.0f * AGO_gExtraFloatParameter;
+    Direction2 = *p_stDirection;
+    MTH3D_M_vNormalizeVector(&Direction2, &Direction2);
+    g_AGO_AnimTimeScale = AGO_gExtraParameter2[2];
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        fPosAlea = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[0], AGO_gExtraParameter1[0]);
+        Pos[0] = p_stPosition->xX - fPosAlea * Direction2.xY;
+        Pos[1] = p_stPosition->xY + fPosAlea * Direction2.xX;
+        Pos[2] = p_stPosition->xZ;
+        fScale = AGO_gExtraParameter1[1] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+        p = AGO_vCreatePart(0xc703, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 2.0f, fScale, fScale, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = AGO_gExtraFloatParameter;
+            p->a2_fScaleSpeed[1] = AGO_gExtraFloatParameter;
+            p->fShadeSpeed = 255.0f / AGO_gExtraParameter2[0];
+            p->Transparency = AGO_gExtraParameter2[1];
+        }
+    }
+}
+
+/* 0x00515110 */
+void CreateType18AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    double angle;
+    int Number;
+    int i;
+    float cos1;
+    float sin1;
+    float scale;
+    double fRadius;
+    AGO_Part * p;
+    float Pos[3];
+    float Direction[3];
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.05f;
+        AGO_gExtraParameter1[1] = 0.25f;
+        AGO_gExtraParameter1[2] = 1.0f;
+        AGO_gExtraParameter2[0] = 100.0f;
+        AGO_gExtraParameter2[1] = 160.0f;
+        AGO_gExtraParameter2[2] = 1.53f;
+        AGO_gExtraFloatParameter = 0.0f;
+    }
+    fRadius = p_stDirection->xX;
+    Number = (int)parameter;
+    for (i = 0; i < Number; i++)
+    {
+        angle = 6.2832f * (double)i / (double)Number;
+        cos1 = cos(angle);
+        sin1 = sin(angle);
+        g_AGO_AnimTimeScale = AGO_gExtraParameter1[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[1], AGO_gExtraParameter1[1]));
+        Pos[0] = p_stPosition->xX + fRadius * cos1;
+        Pos[1] = p_stPosition->xY + fRadius * sin1;
+        Pos[2] = p_stPosition->xZ;
+        Direction[0] = (double)AGO_gExtraParameter1[2] * cos1 * fRadius;
+        Direction[1] = (double)AGO_gExtraParameter1[2] * sin1 * fRadius;
+        Direction[2] = AGO_gExtraParameter2[2];
+        scale = p_stDirection->xY + (FLOAT_RANGED_RANDOM(-p_stDirection->xZ, p_stDirection->xZ));
+        p = AGO_vCreatePart(0xc703, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = AGO_gExtraFloatParameter;
+            p->a2_fScaleSpeed[1] = AGO_gExtraFloatParameter;
+            p->Transparency = AGO_gExtraParameter2[1];
+            p->fShadeSpeed = 255.0f / AGO_gExtraParameter2[0];
+        }
+    }
+}
+
+/* 0x005152F0 */
+void CreateType22AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    AGO_Part * p;
+    unsigned int ulCpt;
+    float Pos[3];
+    float Direction[3];
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 6.0f;
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO_gExtraParameter1[2] = 0.2f;
+        AGO_gExtraParameter2[0] = 100.0f;
+        AGO_gExtraParameter2[1] = 255.0f;
+    }
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        Direction[0] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[0], AGO_gExtraParameter1[0]);
+        Direction[1] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[0], AGO_gExtraParameter1[0]);
+        Direction[2] = MTH_M_xRandomOfValues(AGO_gExtraParameter1[1], p_stDirection->xZ);
+        Pos[0] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]) + p_stPosition->xX;
+        Pos[1] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]) + p_stPosition->xY;
+        Pos[2] = p_stPosition->xZ;
+        p = AGO_vCreatePart(0x0401c010, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, p_stDirection->xY, p_stDirection->xX, p_stDirection->xX, hVisualMaterial);
+        if (p)
+        {
+            p->Transparency = AGO_gExtraParameter2[1];
+            p->fShadeSpeed = 255.0f / AGO_gExtraParameter2[0];
+        }
+    }
+}
+
+/* 0x005154A0 */
+void CreateType24AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    AGO_Part * p;
+    unsigned int ulCpt;
+    float Pos[3];
+    float Direction[3];
+    double fScale;
+    float fTime;
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 5.0f;
+        AGO_gExtraParameter1[1] = 8.0f;
+        AGO_gExtraParameter1[2] = 0.5f;
+        AGO_gExtraParameter2[0] = 0.5f;
+        AGO_gExtraParameter2[1] = 0.5f;
+        AGO_gExtraParameter2[2] = 0.5f;
+        AGO_gExtraFloatParameter = 1.0f;
+    }
+    g_AGO_AnimTimeScale = AGO_gExtraFloatParameter;
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        Copy_a3f_Array(Direction, p_stDirection);
+        fTime = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[1], AGO_gExtraParameter1[1]) + AGO_gExtraParameter1[0];
+        fScale = AGO_gExtraParameter2[0];
+        Pos[0] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]) + p_stPosition->xX;
+        Pos[1] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]) + p_stPosition->xY;
+        Pos[2] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]) + p_stPosition->xZ;
+        p = AGO_vCreatePart(0xb718, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, fTime, fScale, fScale, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = AGO_gExtraParameter2[2];
+            p->a2_fScaleSpeed[1] = AGO_gExtraParameter2[2];
+            p->a3_fAdditionnalVector[0] = AGO_gExtraParameter2[1];
+        }
+    }
+}
+
+/* 0x00515860 */
+void AGO_vAddParticle(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    double xZ;
+    float Pos[3];
+    float Direction[3];
+    int i;
+    float scale;
+    g_AGO_AnimTimeScale = 1.0f;
+    g_AGO_AnimTimeLag = 0;
+    if (!DAT_0062889C)
+    {
+        DAT_0062889C = 1;
+        AGO2_vFirstInitAndRegisterAGO2Types();
+    }
+    Copy_a3f_Array(Pos, p_stPosition);
+    Copy_a3f_Array(Direction, p_stDirection);
+    if (EngineIsFrozen() || fn_bIsEngineInPause())
+    {
+        if (PartType != 110 && PartType != 125 && PartType != 120 && PartType != 50 && PartType != 4600)
+            return;
+    }
+    switch (PartType)
+    {
+    case 1:
+        parameter += 1.0f;
+        AGO_vCreatePart(0x10000, (MTH3D_tdstVector *)Pos, NULL, 2.0f, parameter, parameter, hVisualMaterial);
+        break;
+    case 2:
+        parameter += 1.0f;
+        AGO_vCreatePart(0x10000, (MTH3D_tdstVector *)Pos, NULL, Direction[0], parameter, parameter, hVisualMaterial);
+        break;
+    case 3:
+        CreateType3AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 4:
+        FUN_00514b80(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 5:
+        CreateType5AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 6:
+        CreateType6AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 7:
+        g_AGO_PloufMaterial = hVisualMaterial;
+        g_ffFrameTime = AGO_fGetTimeInSeconds();
+        if (g_fNextPlouf == 0.0f)
+            g_fNextPlouf = g_ffFrameTime;
+        if (g_fNextPlouf > g_ffFrameTime)
+            return;
+        g_fNextPlouf = g_ffFrameTime + 0.2f;
+        if (Direction[0] > 300.0f)
+            Direction[0] = 250.0f;
+        if (g_DoSmallPlouf)
+        {
+            AGO_vCreatePart(0x10003100, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, Direction[0], Direction[2], Direction[2], hVisualMaterial);
+        }
+        else
+        {
+            AGO_vCreatePart(0x10003300, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, Direction[0], Direction[2], Direction[2], hVisualMaterial);
+        }
+        break;
+    case 8:
+        CreateType8AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 9:
+    {
+        scale = FLOAT_RANGED_RANDOM(0.5f, 0.8f);
+        AGO_vCreatePart(0x4500, (MTH3D_tdstVector *)Pos, NULL, parameter, scale, scale, hVisualMaterial);
+        for (i = 8; i; i--)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[1] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[2] = FLOAT_RANGED_RANDOM(-0.2f, 6.0f);
+            scale = FLOAT_RANGED_RANDOM(0.19f, 0.35f);
+            AGO_vCreatePart(0x3001, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 10:
+    {
+        LIMIT_AGO_TO_EVERY(0.1f);
+        Direction[0] = 0.0f; Direction[1] = 0.0f; Direction[2] = 0.0f;
+        scale = 0.4f;
+        AGO_vCreatePart(0x1605, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 11:
+    {
+        double fRadius = p_stDirection->xX;
+        float cos1, sin1;
+        int Number = (int)p_stDirection->xY;
+        for (i = 0; i < Number; i++)
+        {
+            double angle = 6.28f * (double)i / (double)Number;
+            cos1 = cos(angle);
+            sin1 = sin(angle);
+            g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(0.2f, 3.0f);
+            Pos[0] = p_stPosition->xX + fRadius * cos1; Pos[1] = p_stPosition->xY + fRadius * sin1; Pos[2] = p_stPosition->xZ;
+            Direction[0] = fRadius * cos1; Direction[1] = fRadius * sin1; Direction[2] = 1.53f;
+            scale = FLOAT_RANGED_RANDOM(0.2f, 1.2f);
+            AGO_vCreatePart(0x3303, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 12:
+        for (i = 8; i; i--)
+        {
+            Direction[0] = p_stDirection->xX * FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[1] = p_stDirection->xX * FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[2] = p_stDirection->xX * FLOAT_RANGED_RANDOM(-0.2f, 6.0f);
+            AGO_vCreatePart(0xb001, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, p_stDirection->xX, parameter, parameter, hVisualMaterial);
+        }
+        break;
+    case 13:
+        CreateType13AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 14:
+        FUN_00514ee0(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 15:
+        CreateType15AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 16:
+        break;
+    case 17:
+        CreateType17AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 18:
+        CreateType18AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 19:
+    {
+        double fNorm;
+        fNorm = (double)p_stDirection->xZ * p_stDirection->xZ + (double)p_stDirection->xY * p_stDirection->xY + (double)p_stDirection->xX * p_stDirection->xX;
+        if (fNorm <= 0.001f) return;
+        fNorm = 1.0f / MTH_M_xSqrt(fNorm);
+        p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+        Copy_a3f_Array(Direction, p_stDirection);
+        scale = 0.5f;
+        AGO_vCreatePart(0x20002100, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 20:
+    {
+        double fNorm;
+        fNorm = (double)p_stDirection->xZ * p_stDirection->xZ + (double)p_stDirection->xY * p_stDirection->xY + (double)p_stDirection->xX * p_stDirection->xX;
+        if (fNorm <= 0.001f) return;
+        fNorm = 1.0f / MTH_M_xSqrt(fNorm);
+        p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+        Copy_a3f_Array(Direction, p_stDirection);
+        scale = 0.5f;
+        AGO_vCreatePart(0x20005400, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 21:
+    {
+        CreateType21AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 22:
+        CreateType22AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 23:
+    {
+        AGO_vTransformHandVector(Pos, Direction);
+        Copy_a3f_Array(Direction, p_stPosition);
+        scale = FLOAT_RANGED_RANDOM(0.1f, 0.15f);
+        for (i = 0; i < 3; i++) Pos[i] = Direction[i] + FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        AGO_vCreatePart(0xe, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        break;
+    }
+    break;
+    case 24:
+        CreateType24AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 25:
+        CreateType25AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 26:
+    {
+        LIMIT_AGO_TO_EVERY(FLOAT_RANGED_RANDOM(0.0f, 0.5f));
+        if (Pos[2] > parameter) return;
+        scale = FLOAT_RANGED_RANDOM(0.02f, 0.1f);
+        Direction[0] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(1.0f, 4.0f);
+        AGO_vCreatePart(0x40807, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        Pos[1] += 0.2f; xZ = (double)Pos[2] + 0.2f; Pos[2] = xZ;
+        if (xZ < parameter)
+            AGO_vCreatePart(0x40807, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        Pos[1] -= 0.5f; xZ = (double)Pos[2] + 0.1f; Pos[2] = xZ;
+        if (xZ < parameter)
+            AGO_vCreatePart(0x40807, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 27:
+    {
+        LIMIT_AGO_TO_EVERY(FLOAT_RANGED_RANDOM(0.0f, 0.5f));
+        if (parameter > 7.0f) parameter = 7.0f;
+        scale = FLOAT_RANGED_RANDOM(0.02f, 0.1f);
+        Direction[0] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(2.0f, 4.0f);
+        AGO_vCreatePart(0x10807, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        Pos[1] += 0.2f; Pos[2] += 0.2f;
+        AGO_vCreatePart(0x10807, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        Pos[1] -= 0.5f; Pos[2] += 0.1f;
+        AGO_vCreatePart(0x10807, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 28:
+    {
+        CreateType28AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 29:
+    {
+        for (i = 0; i < 3; i++)
+        {
+            Pos[i] = FLOAT_RANGED_RANDOM(-4.0f, 4.0f) + 8.0 * ((float *)p_stDirection)[i] + ((float *)p_stPosition)[i];
+            Direction[i] = FLOAT_RANGED_RANDOM(-0.5f, 0.5f);
+        }
+        scale = FLOAT_RANGED_RANDOM(0.12f, 0.19f);
+        AGO_vCreatePart(0x87007, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.5f, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 30:
+    {
+        scale = FLOAT_RANGED_RANDOM(0.5f, 0.8f);
+        AGO_vCreatePart(0x4500, (MTH3D_tdstVector *)Pos, NULL, parameter, scale, scale, hVisualMaterial);
+        for (i = parameter; i; i--)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[1] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[2] = FLOAT_RANGED_RANDOM(-0.2f, 3.0f);
+            scale = FLOAT_RANGED_RANDOM(0.1f, 0.15f);
+            AGO_vCreatePart(0x3001, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 31:
+    {
+        LIMIT_AGO_TO_EVERY(0.5f);
+        Direction[0] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(0.0f, 6.0f);
+        scale = FLOAT_RANGED_RANDOM(0.35f, 0.65f);
+        AGO_vCreatePart(0x1008, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 33:
+    {
+        double xOffset = FLOAT_RANGED_RANDOM(-parameter, parameter);
+
+        Pos[0] -= xOffset * p_stDirection->xY;
+        Pos[1] += xOffset * p_stDirection->xX;
+        AGO_vCreatePart(0x3000, (MTH3D_tdstVector *)Pos, NULL, 2.0f, 2.0f, 2.0f, hVisualMaterial);
+    }
+    break;
+    case 35:
+    {
+        CreateType35AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 39:
+    {
+        scale = p_stDirection->xY * 0.5f;
+        AGO_vCreatePart(0x8001100, (MTH3D_tdstVector *)Pos, NULL, 0.01f, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 42:
+    {
+        g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(0.7f, 1.8f);
+        scale = FLOAT_RANGED_RANDOM(0.2f, 0.8f);
+        Pos[0] += FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Pos[1] += FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[0] = FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
+        Direction[2] = FLOAT_RANGED_RANDOM(1.0f, 2.0f);
+        AGO_vCreatePart(0x103, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.01f, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 45:
+    {
+        for (i = 9; i; i--)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-2.0 * parameter, 2.0 * parameter);
+            Direction[1] = FLOAT_RANGED_RANDOM(-2.0 * parameter, 2.0 * parameter);
+            Direction[2] = MTH_M_xRandomOfValues(-0.2f * parameter, 6.0 * parameter);
+            scale = MTH_M_xRandomOfValues(0.8f * parameter, (double)0.16f * parameter);
+            AGO_vCreatePart(0x2501, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 46:
+    {
+        g_AGO_AnimTimeScale = 0.7f;
+        AGO_vCreatePart(0x100, (MTH3D_tdstVector *)Pos, NULL, 0.01f, 0.5f * parameter, 0.5f * parameter, hVisualMaterial);
+        Pos[0] += FLOAT_RANGED_RANDOM(-2.0 * parameter, 2.0 * parameter);
+        Pos[1] += FLOAT_RANGED_RANDOM(-2.0 * parameter, 2.0 * parameter);
+        g_AGO_AnimTimeScale = 1.25f;
+        AGO_vCreatePart(0x100, (MTH3D_tdstVector *)Pos, NULL, 0.01f, 0.5f * parameter, 0.5f * parameter, hVisualMaterial);
+    }
+    break;
+    case 47:
+    {
+        AGO_vCreatePart(0x6400, (MTH3D_tdstVector *)Pos, NULL, 0.01f, parameter, parameter, hVisualMaterial);
+    }
+    break;
+    case 48:
+    {
+        if (parameter >= 9.0f)
+        {
+            AGO_vCreatePart(0x10002400, (MTH3D_tdstVector *)Pos, NULL, 0.1f, parameter * 0.7f, parameter * 0.7f, hVisualMaterial);
+        }
+        else
+        {
+            AGO_vCreatePart(0x10003400, (MTH3D_tdstVector *)Pos, NULL, 0.1f, 0.05f * parameter, 0.05f * parameter, hVisualMaterial);
+        }
+    }
+    break;
+    case 49:
+    {
+        AGO_Part * p;
+        p = AGO_vCreatePart(0x5a00, (MTH3D_tdstVector *)Pos, NULL, 255.0f, 0.7f * parameter, 0.7f * parameter, hVisualMaterial);
+        if (p) p->Transparency = 300.0f;
+    }
+    break;
+    case 50:
+    {
+        Copy_a3f_Array(AGO_gExtraParameter1, Pos);
+        Copy_a3f_Array(AGO_gExtraParameter2, Direction);
+        AGO_gExtraFloatParameter = parameter;
+        AGO_gExtraMaterial = hVisualMaterial;
+        AGO_bPrevAGOWasExtraParam = 1;
+    }
+    break;
+    case 51:
+    {
+        AGO_Part * p;
+        p = AGO_vCreatePart(0x50005000, (MTH3D_tdstVector *)Pos, NULL, 0.1f, 1.0f, 1.0f, hVisualMaterial);
+        if (p) for (i = 0; i < 3; i++) p->a3_fInitialPosition[i] = Direction[i];
+    }
+    break;
+    case 52:
+    {
+        CreateType52AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 55:
+    {
+        int j;
+        scale = Direction[0];
+        i = ((int)Direction[1]) + 1;
+        for (; i; i--)
+        {
+            for (j = 0; j < 3; j++) Direction[j] = FLOAT_RANGED_RANDOM(-parameter, parameter);
+            AGO_vCreatePart(0x3003, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 60:
+    {
+        CreateType60AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 62:
+    {
+        CreateType62AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 65:
+    {
+        CreateType65AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    case 67:
+    {
+        CreateType67AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+    }
+    break;
+    default:
+        AGO_vAddParticleContd(PartType, p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    }
+    if (PartType != 50)
+        AGO_bPrevAGOWasExtraParam = 0;
+}
+
+/* 0x00516E50 */
+void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    float Pos[3];
+    float Direction[3];
+    int i;
+    float scale;
+    g_AGO_AnimTimeScale = 1.0f;
+    Copy_a3f_Array(Pos, p_stPosition);
+    Copy_a3f_Array(Direction, p_stDirection);
+    switch (PartType)
+    {
+    case 68:
+    {
+        int j;
+        switch (GAM_MultiVP_fn_ucGetNumberOfPlayers())
+        {
+        case 1:
+            i = 6;
+            break;
+        case 2:
+            i = 3;
+            break;
+        default:
+            i = 1;
+            break;
+        }
+        for (j = i; j; j--)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+            Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+            Direction[2] = FLOAT_RANGED_RANDOM(-0.2f, 4.0f);
+            scale = FLOAT_RANGED_RANDOM(0.05f, 0.12f);
+            AGO_vCreatePart(0x3005, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 69:
+    {
+        AGO_Part * p;
+        int j;
+        AGO_vTransformHandVector(Pos, Direction);
+        for (j = 0; j < 3; j++)
+        {
+            for (i = 0; i < 3; i++) Direction[i] = Pos[i] + FLOAT_RANGED_RANDOM(-1.5f, 1.5f);
+            p = AGO_vCreatePart(0x50006000, (MTH3D_tdstVector *)Pos, NULL, 0.1f, 5.0f, 5.0f, hVisualMaterial);
+            if (p) for (i = 0; i < 3; i++) p->a3_fInitialPosition[i] = Direction[i];
+        }
+    }
+    break;
+    case 71:
+    {
+        AGO_Part * p;
+        AGO_vTransformHandVector(Pos, Direction);
+        scale = MTH_M_xRandomOfValues(0.3f * parameter, (double)0.3f * parameter);
+        p = AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos, NULL, 0.1f, scale, scale, hVisualMaterial);
+        if (p) p->Transparency = 500.0f;
+    }
+    break;
+    case 72:
+        CreateType72AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 83:
+        CreateType83AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 99:
+        scale = FLOAT_RANGED_RANDOM(0.5f, 0.8f);
+        AGO_vCreatePart(0x4500, (MTH3D_tdstVector *)Pos, NULL, parameter, scale, scale, hVisualMaterial);
+        for (i = (int)(4.0f * ((double)parameter + 1.0f)); i; i--)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[1] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+            Direction[2] = FLOAT_RANGED_RANDOM(-0.2f, 6.0f);
+            scale = FLOAT_RANGED_RANDOM(0.19f, 0.35f);
+            AGO_vCreatePart(0x3001, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        }
+        break;
+    case 100:
+        break;
+    case 101:
+        break;
+    case 102:
+        break;
+    case 103:
+        break;
+    case 104:
+        CreateType104AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 105:
+    {
+        int j;
+        scale = Direction[0];
+        i = ((int)Direction[1]) + 1;
+        for (; i; i--)
+        {
+            for (j = 0; j < 3; j++) Direction[j] = FLOAT_RANGED_RANDOM(-parameter, parameter);
+            AGO_vCreatePart(0x3E10, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 110:
+    {
+        AGO_Part * p;
+        p = AGO_vCreatePart(0x11, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, 1.0f, 1.0f, hVisualMaterial);
+        if (p) p->Transparency = parameter;
+    }
+    break;
+    case 120:
+        AddGauge(Pos, Direction, parameter, AGO_gExtraMaterial, hVisualMaterial);
+        break;
+    case 125:
+        if (AGO_bPrevAGOWasExtraParam)
+        {
+            AddIconeWithUVs(Pos, Direction, parameter, hVisualMaterial, AGO_gExtraParameter1, AGO_gExtraParameter2);
+        }
+        else
+        {
+            AddIcone(Pos, Direction, parameter, hVisualMaterial);
+        }
+        break;
+    case 132:
+    {
+        static float XAngle;
+        static float YAngle;
+        static float ZAngle;
+        float Norm;
+        double xNorm, xX;       /* retail: the X of the direction and its scale are not rounded, both are for Y and Z */
+        scale = MTH_M_xRandomOfValues(0.6f * parameter, (double)0.8f * parameter);
+        xX = 0.5773502691896f * cos(XAngle) - 0.5773502691896f * sin(YAngle);
+        Direction[1] = 0.5773502691896f * sin(XAngle) + 0.5773502691896f * cos(YAngle) + 0.5773502691896f * cos(ZAngle) - 0.5773502691896f * sin(XAngle);
+        Direction[2] = 0.5773502691896f * cos(XAngle) - 0.5773502691896f * cos(YAngle) + 0.5773502691896f * sin(ZAngle) - 0.5773502691896f * cos(YAngle);
+        XAngle += (double)g_fTimeDifference * 1.0f;
+        YAngle += (double)g_fTimeDifference * 6.9f;
+        ZAngle += (double)g_fTimeDifference * 3.1564f;
+        xNorm = (double)Direction[2] * Direction[2] + (double)Direction[1] * Direction[1] + xX * xX;
+        xNorm = 1.0f / MTH_M_xSqrt(xNorm);
+        Norm = xNorm;
+        Direction[0] = xX * xNorm;
+        Direction[1] *= Norm;
+        Direction[2] *= Norm;
+        AGO_vCreatePart(0x20004000, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.1f, scale, scale, hVisualMaterial);
+        Pos[0] += p_stDirection->xX;
+        Pos[1] += p_stDirection->xY;
+        Pos[2] += p_stDirection->xZ;
+        Norm = Direction[0];
+        Direction[0] = Direction[2];
+        Direction[2] = Norm;
+        AGO_vCreatePart(0x20004000, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.1f, scale, scale, hVisualMaterial);
+    }
+    break;
+    case 151:
+    {
+        AGO_Part * p;
+        scale = FLOAT_RANGED_RANDOM(0.1f, 0.5f);
+        p = AGO_vCreatePart(0x1A003, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, scale, scale, hVisualMaterial);
+        if (p) p->Transparency = 0.01f;
+    }
+    break;
+    case 155:
+    {
+        int j;
+        scale = Direction[0];
+        i = ((int)Direction[1]) + 1;
+        for (; i; i--)
+        {
+            for (j = 0; j < 3; j++) Direction[j] = FLOAT_RANGED_RANDOM(-parameter, parameter);
+            AGO_vCreatePart(0x5003, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, scale, scale, hVisualMaterial);
+        }
+    }
+    break;
+    case 156:
+        parameter += 1.0f;
+        g_AGO_AnimTimeScale = 0.3333333f;
+        AGO_vCreatePart(0x10000, (MTH3D_tdstVector *)Pos, NULL, 2.0f, parameter, parameter, hVisualMaterial);
+        break;
+    case 157:
+        AGO_vCreatePart(0x10006000, (MTH3D_tdstVector *)Pos, NULL, 2.0f, parameter, parameter, hVisualMaterial);
+        break;
+    case 158:
+        CreateType158AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 163:
+    {
+        AGO_Part * p;
+        unsigned int i;
+        for (i = 0; i < g_ulNumberOfAgos; i++)
+        {
+            p = &(g_AGO[i]);
+            if (p->ulType == 0x60000000)
+            {
+                if ((AGO_CompareVector((MTH3D_tdstVector *)p->a3_fInitialPosition, (MTH3D_tdstVector *)Pos)) &&
+                    (AGO_CompareVector((MTH3D_tdstVector *)p->a3_fPosition, (MTH3D_tdstVector *)Direction))) return;
+                if ((AGO_CompareVector((MTH3D_tdstVector *)p->a3_fInitialPosition, (MTH3D_tdstVector *)Direction)) &&
+                    (AGO_CompareVector((MTH3D_tdstVector *)p->a3_fPosition, (MTH3D_tdstVector *)Pos))) return;
+            }
+        }
+        p = &(g_AGO[g_ulNumberOfAgos]);
+        AGO_vCreatePart(0x60000000, (MTH3D_tdstVector *)Pos, NULL, 0.1f, 1.0f, 1.0f, hVisualMaterial);
+        for (i = 0; i < 3; i++)
+            p->a3_fInitialPosition[i] = Direction[i];
+        g_bUsingMapMondeAGOs = 1;
+    }
+    break;
+    case 167:
+        if (parameter <= 0.01f) g_DoSmallPlouf = 0;
+        else g_DoSmallPlouf = 1;
+        break;
+    case 170:
+        AGO_vAddLogoPart(parameter, hVisualMaterial);
+        break;
+    case 171:
+        AGO_vActivateLogoDisplay(p_stPosition, p_stDirection, parameter);
+        break;
+    case 175:
+    {
+        int j;
+        double fNorm1 = 0.0f;
+        MTH3D_tdstVector V1, V2;
+        float V3[3], V4[3];
+        if (parameter == 0.0f) return;
+        parameter *= 0.5f;
+        for (i = 0; i < 3; i++)
+        {
+            V4[i] = Direction[i];
+            Direction[i] -= Pos[i];
+            fNorm1 += (double)Direction[i] * Direction[i];
+        }
+        if (fNorm1 != 0.0f)
+        {
+            fNorm1 = 1.0f / MTH_M_xSqrt(fNorm1);
+            for (i = 0; i < 3; i++) Direction[i] *= fNorm1;
+            AGO_Define_OrthogonalVectors((MTH3D_tdstVector *)Direction, &V1, &V2);
+            for (j = 0; j < 12; j++)
+            {
+                fNorm1 = 0.0f;
+                for (i = 0; i < 3; i++)
+                {
+                    double x = ((float *)&V1)[i] * FLOAT_RANGED_RANDOM(-8.0f, 8.0f) + ((float *)&V2)[i] * FLOAT_RANGED_RANDOM(-8.0f, 8.0f);
+
+                    V3[i] = x;
+                    fNorm1 = (float)(fNorm1 + x * x);
+                }
+                if (fNorm1 != 0.0f)
+                {
+                    fNorm1 = parameter * (1.0f / MTH_M_xSqrt(fNorm1));
+                    for (i = 0; i < 3; i++) V3[i] = V4[i] + fNorm1 * V3[i];
+                }
+                scale = FLOAT_RANGED_RANDOM(0.05f, 0.3f);
+                AGO_vCreatePart(0x12, (MTH3D_tdstVector *)V3, (MTH3D_tdstVector *)Pos, 2.0f, scale, scale, hVisualMaterial);
+            }
+        }
+    }
+    break;
+    case 176:
+    {
+        float Pos2[3];
+        float sx;
+        float scale;
+        sx = 10.0f * g_ffFrameTime;
+        scale = parameter;
+        g_AGO_AnimTimeScale = 0.5f;
+        parameter *= 2.0f;
+        Pos2[0] = Pos[0];
+        Pos2[1] = Pos[1];
+        Pos2[2] = Pos[2] + 2.125f;
+        AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
+        parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+        Pos2[0] = Pos[0];
+        Pos2[1] = 1.0f + Pos[1];
+        Pos2[2] = MTH_M_xSin(45.654655f + (double)1.1654f * sx) + Pos[2] + 1.0f;
+        AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
+        parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+        Pos2[0] = Pos[0] + MTH_M_xSin(3.01321f + 2.0 * sx);
+        Pos2[1] = Pos[1] + MTH_M_xCos(3.01321f + 2.0 * sx);
+        Pos2[2] = MTH_M_xSin(2.0 * sx) * MTH_M_xCos(2.0 * sx) + Pos[2] + 2.564f;
+        AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
+        parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+        Pos2[0] = Pos[0] - MTH_M_xCos(10.0 + sx);
+        Pos2[1] = Pos[1] + MTH_M_xSin(10.0 + sx);
+        Pos2[2] = MTH_M_xSin((double)1.1231f * sx) + Pos[2] + 2.5f;
+        AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
+        parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+        Pos2[0] = Pos[0] + MTH_M_xSin((double)0.1546f * sx);
+        Pos2[1] = Pos[1] + MTH_M_xCos((double)0.1546f * sx);
+        Pos2[2] = MTH_M_xCos((double)1.65446f * sx) + Pos[2] + 2.0f;
+        AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
+    }
+    break;
+    case 177:
+    {
+        int j;
+        Pos[2] += 2.125f;
+        for (j = 0; j < 1; j++)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+            Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+            Direction[2] = FLOAT_RANGED_RANDOM(1.0f, 4.0f);
+            AGO_vCreatePart(0x4005, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, 0.1f, 0.1f, hVisualMaterial);
+        }
+    }
+    break;
+    case 178:
+    {
+        float Direction[4];
+        Pos[2] += 2.12f;
+        Direction[0] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+        parameter *= 3.0f;
+        AGO_vCreatePart(0x20006000, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, parameter, parameter, hVisualMaterial);
+    }
+    break;
+    case 260:
+        break;
+    case 261:
+        break;
+    case 300:
+        break;
+    case 500:
+    {
+        unsigned long IntParam = (unsigned long)parameter;
+        AGO_vCreateTriangle(
+            AGO_gExtraParameter1,
+            AGO_gExtraParameter2,
+            Pos,
+            AGO_gExtraMaterial,
+            0.0f, 0.0f,
+            1.0f, 0.0f,
+            1.0f, 1.0f,
+            AGO_gExtraFloatParameter,
+            IntParam);
+        if (IntParam & 1)
+        {
+            AGO_vCreateTriangle(
+                Direction,
+                AGO_gExtraParameter1,
+                Pos,
+                AGO_gExtraMaterial,
+                0.0f, 1.0f,
+                0.0f, 0.0f,
+                1.0f, 1.0f,
+                AGO_gExtraFloatParameter,
+                IntParam);
+        }
+    }
+    break;
+    case 1201:
+        AGO_vCreatePart(0x13, (MTH3D_tdstVector *)Pos, NULL, 0.5f, parameter, parameter, hVisualMaterial);
+        break;
+    case 1202:
+        CreateType1202AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 1203:
+        CreateType1203AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 1204:
+        CreateType1204AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 1205:
+        SND_fn_vSetNearestMicro((int)parameter);
+        break;
+    case 2021:
+        FUN_00513d40(p_stPosition, p_stDirection, hVisualMaterial, parameter);
+        break;
+    case 2022:
+    {
+        AGO_Part * p;
+        unsigned int Limit;
+        unsigned int i;
+        Limit = (unsigned int)Direction[0];
+        g_AGO_AnimTimeScale = 10.0f;
+        p = AGO_vCreatePart(0x4010000, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 0.15f, MTH_M_xRandomOfValues(parameter, 2.0 * parameter), MTH_M_xRandomOfValues(parameter, 2.0 * parameter), hVisualMaterial);
+        if (p)
+        {
+            p->Transparency = 50.0f;
+            p->Channel = Limit;
+        }
+        for (i = 0; i < g_ulNumberOfAgos; i++)
+        {
+            {
+                AGO_Part * q = &g_AGO[i];
+                if (q->Channel == Limit)
+                {
+                    g_AGO[i].a3_fPosition[0] = Pos[0];
+                    g_AGO[i].a3_fPosition[1] = Pos[1];
+                    g_AGO[i].a3_fPosition[2] = Pos[2];
+                }
+            }
+        }
+    }
+    break;
+    case 2023:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_Part * p;
+        unsigned int can;
+        can = (unsigned int)p_stDirection->xX;
+        p_stDirection->xX = 500.0f;
+        p_stDirection->xY = 1.0f;
+        p_stDirection->xZ = 10.0f;
+        AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO2_vClearParticlesOfThatTypeWithChannel(15, can);
+        p = AGO2_vCreatePart(15, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        if (p)
+        {
+            p->Channel = can;
+        }
+    }
+    break;
+    case 2024:
+        FUN_00519c20((int)parameter, Pos, hVisualMaterial, p_stDirection->xY, p_stDirection->xX);
+        break;
+    case 2025:
+        AGO_vCreatePart(0xF019, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, parameter, parameter, hVisualMaterial);
+        break;
+    case 2026:
+        AGO_vCreatePart(0xF020, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, 0.3f, 0.3f, hVisualMaterial);
+        break;
+    case 2027:
+        break;
+    case 2028:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_Part * p;
+        unsigned int can;
+        can = (unsigned int)p_stDirection->xX;
+        p_stDirection->xX = 500.0f;
+        p_stDirection->xY = 1.0f;
+        p_stDirection->xZ = 10.0f;
+        AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO2_vClearParticlesOfThatTypeWithChannel(16, can);
+        p = AGO2_vCreatePart(16, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        if (p)
+        {
+            p->Channel = can;
+        }
+    }
+    break;
+    case 2029:
+    {
+        MTH3D_tdstVector V1, V2;
+        float R1, R2;
+        float DIST;
+        double SPEED;
+        AGO_Define_OrthogonalVectors((MTH3D_tdstVector *)Direction, &V1, &V2);
+        R1 = FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
+        R2 = FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
+        DIST = FLOAT_RANGED_RANDOM(5.0f, 20.0f);
+        SPEED = FLOAT_RANGED_RANDOM(200.0f, 1000.0f);
+        Pos[0] += (double)R1 * V1.xX + (double)R2 * V2.xX + (double)DIST * Direction[0];
+        Pos[1] += (double)R1 * V1.xY + (double)R2 * V2.xY + (double)DIST * Direction[1];
+        Pos[2] += (double)R1 * V1.xZ + (double)R2 * V2.xZ + (double)DIST * Direction[2];
+        Direction[0] *= SPEED;
+        Direction[1] *= SPEED;
+        Direction[2] *= SPEED;
+        parameter *= FLOAT_RANGED_RANDOM(0.2f, 0.4f);
+        AGO_vCreatePart(0x85003, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, parameter, parameter, hVisualMaterial);
+    }
+    break;
+    case 2030:
+    {
+        AGO_Part * p;
+        double fNorm;
+        double b = 1.5f;
+        double a = 0.2f;
+        double c = 2.0f;
+        fNorm = (double)Direction[0] * Direction[0] + (double)Direction[1] * Direction[1];
+        if (fNorm > 0.0f)
+        {
+            fNorm = -1.0f / MTH_M_xSqrt(fNorm);
+            Direction[0] *= fNorm;
+            Direction[1] *= fNorm;
+            Direction[2] = 0.0f;
+            p = AGO_vCreatePart(0x30003000, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, c, a, b, hVisualMaterial);
+            if (p)
+            {
+                p->Transparency = 255.0f;
+            }
+        }
+    }
+    break;
+    case 2031:
+    {
+        float scale;
+        unsigned int i;
+        for (i = 0; i < 12; i++)
+        {
+            Direction[0] = 2.0f * cos((double)0.52333337f * i);
+            Direction[1] = 2.0f * sin((double)0.52333337f * i);
+            Direction[2] = FLOAT_RANGED_RANDOM(0.25f, 0.5f);
+            scale = FLOAT_RANGED_RANDOM(0.5f, 1.0f);
+            g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+            AGO_vCreatePart(0x80003803, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 2.0f, scale, scale, hVisualMaterial);
+        }
+        g_AGO_AnimTimeScale = 1.0f;
+        AGO_vCreatePart(0x80003800, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 2.0f, 1.0f, 1.0f, hVisualMaterial);
+    }
+    break;
+    case 2900:
+        if (parameter == 1.0f)
+        {
+            g_pHeatSFXMaterial = hVisualMaterial;
+        }
+        else
+        {
+            g_pHeatSFXMaterial = 0;
+        }
+        break;
+    case 2901:
+        break;
+    case 2902:
+        break;
+    case 3000:
+        AGO_g_VisualMaterialForAuras = hVisualMaterial;
+        AGO_g_SuperObjectForAuras = AGO_g_SuperObjectForAGOs;
+        break;
+    case 3001:
+    {
+        AGO_V4D NPosition, NDirection;
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        NPosition.xX = p_stPosition->xX;
+        NPosition.xY = p_stPosition->xY;
+        NPosition.xZ = p_stPosition->xZ;
+        NPosition.xW = 1.0f;
+        NDirection.xX = p_stDirection->xX;
+        NDirection.xY = p_stDirection->xY;
+        NDirection.xZ = p_stDirection->xZ;
+        NDirection.xW = 1.0f;
+        if (parameter == 0.0f)
+        {
+            AGO2_vClearParticlesOfThatType(2);
+            break;
+        }
+        AGO2_vCreatePart(2, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+    }
+    break;
+    case 3002:
+        g_AGO_PloufMaterial = hVisualMaterial;
+        break;
+    case 3003:
+    {
+        static AGO_V4D Pos;
+        static AGO_V4D Dest;
+        static int lCounter = 50;
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        if (lCounter <= 10)
+        {
+            if (lCounter == 0)
+            {
+                g_bForceWhiteFog = 1;
+                Pos.xX = p_stPosition->xX;
+                Pos.xY = p_stPosition->xY;
+                Pos.xZ = p_stPosition->xZ;
+                Dest.xX = p_stDirection->xX;
+                Dest.xY = p_stDirection->xY;
+                Dest.xZ = p_stDirection->xZ;
+            }
+            AGO2_vCreatePart(3, &Pos, &Dest, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, 0);
+        }
+        if (lCounter == 100)
+            lCounter = 0;
+        else
+            lCounter++;
+    }
+    break;
+    case 3004:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(4, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+    }
+    break;
+    case 3005:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(5, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+    }
+    break;
+    case 3006:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        if (parameter == 0.0f)
+        {
+            AGO2_vClearParticlesOfThatType(6);
+            break;
+        }
+        AGO2_vCreatePart(6, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+    }
+    break;
+    case 3007:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        if (parameter == 0.0f)
+        {
+            AGO2_vClearParticlesOfThatType(7);
+            break;
+        }
+        AGO2_vCreatePart(7, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+    }
+    break;
+    case 3100:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(10, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+    }
+    break;
+    case 3101:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(13, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+    }
+    break;
+    case 3102:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        unsigned int can;
+        if (AGO_bPrevAGOWasExtraParam)
+        {
+            p_stPosition->xZ += 3.0f;
+            p_stDirection->xX = 100.0f;
+            p_stDirection->xY = 2.5f;
+            p_stDirection->xZ = 15.0f;
+            AGO_gExtraParameter1[0] = 2.0f;
+            AGO_gExtraParameter1[1] = 1.5f;
+            p_stPosition->xZ += 1.0f;
+            p_stDirection->xX = 4000.0f;
+            p_stDirection->xY = 1.01f;
+            p_stDirection->xZ = 15.0f;
+            AGO_gExtraParameter1[0] = 255.0f;
+            AGO_gExtraParameter1[1] = 255.0f;
+            AGO_gExtraParameter1[2] = 5.0f;
+            if (!AGO2_bIsTypeAlreadyExists(15))
+            {
+                can = (unsigned int)p_stDirection->xX;
+                AGO2_vCreatePart(15, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 1.2f, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, can);
+            }
+        }
+    }
+    break;
+    case 3450:
+        if (AGO_bPrevAGOWasExtraParam)
+        {
+            AGO_vCreatePart(0x6000, (MTH3D_tdstVector *)Pos, NULL, 2.0f, parameter, parameter, hVisualMaterial);
+        }
+        break;
+    case 3400:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        if (AGO_bPrevAGOWasExtraParam)
+        {
+            AGO2_vCreatePart(15, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        }
+    }
+    break;
+    case 3500:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        if (AGO_bPrevAGOWasExtraParam)
+        {
+            if (AGO_gExtraMaterial != hVisualMaterial)
+                AGO_vCreatePart(0x10000, p_stPosition, NULL, 2.0f, 1.5f * parameter, 1.5f * parameter, AGO_gExtraMaterial);
+            AGO2_vCreatePart(14, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        }
+    }
+    break;
+    case 3200:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(11, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+    }
+    break;
+    case 3201:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(12, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+    }
+    break;
+    case 3008:
+        break;
+    case 3009:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(8, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, AGO_gExtraMaterial, 0.0f, 0.0f, 0.0f, 0.0f, NULL, 10);
+    }
+    break;
+    case 3010:
+        break;
+    case 3014:
+    {
+        float Color[4];
+        Color[0] = p_stDirection->xX;
+        Color[1] = p_stDirection->xY;
+        Color[2] = p_stDirection->xZ;
+        Color[3] = 0.0f;
+        TestAddAGOLight(NULL, p_stPosition, Color, parameter);
+    }
+    break;
+    case 3015:
+    {
+        float Color[4];
+        Color[0] = 50.0f;
+        Color[1] = 120.0f;
+        Color[2] = 255.0f;
+        Color[3] = 0.0f;
+        TestAddAGOLight(NULL, p_stPosition, Color, 500.0f);
+    }
+    break;
+    case 3016:
+    {
+        float Color[4];
+        Color[0] = 0.0f;
+        Color[1] = 255.0f;
+        Color[2] = 0.0f;
+        Color[3] = 0.0f;
+        TestAddAGOLight(NULL, p_stPosition, Color, 500.0f);
+    }
+    break;
+    case 3017:
+    {
+        float Color[4];
+        Color[0] = 0.0f;
+        Color[1] = 127.0f;
+        Color[2] = 255.0f;
+        Color[3] = 0.0f;
+        TestAddAGOLight(NULL, p_stPosition, Color, 500.0f);
+    }
+    break;
+    case 3018:
+    {
+        float Color[4];
+        Color[0] = 0.0f;
+        Color[1] = 255.0f;
+        Color[2] = 255.0f;
+        Color[3] = 0.0f;
+        TestAddAGOLight(NULL, p_stPosition, Color, 500.0f);
+    }
+    break;
+    case 3019:
+    {
+        float Color[4];
+        Color[0] = 0.0f;
+        Color[1] = 0.0f;
+        Color[2] = 255.0f;
+        Color[3] = 0.0f;
+        TestAddAGOLight(NULL, p_stPosition, Color, 500.0f);
+    }
+    break;
+    case 3020:
+        break;
+    case 3251:
+        break;
+    case 3252:
+    {
+        double fNorm;
+        fNorm = (double)p_stDirection->xZ * p_stDirection->xZ + (double)p_stDirection->xY * p_stDirection->xY + (double)p_stDirection->xX * p_stDirection->xX;
+        if (!(fNorm <= 0.001f))
+        {
+            fNorm = 1.0f / MTH_M_xSqrt(fNorm);
+            p_stDirection->xX *= fNorm; p_stDirection->xY *= fNorm; p_stDirection->xZ *= fNorm;
+            Copy_a3f_Array(Direction, p_stDirection);
+            AGO_vCreatePart(0x20003100, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, parameter, 0.01f, 0.01f, hVisualMaterial);
+        }
+    }
+    break;
+    case 4000:
+        LUM_vInit();
+        break;
+    case 4001:
+        LUM_vAddLum(Pos, hVisualMaterial, parameter);
+        break;
+    case 4002:
+        LUM_TestPosition(Pos);
+        break;
+    case 4003:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(17, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 20);
+    }
+    break;
+    case 4010:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(18, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 0);
+    }
+    break;
+    case 4011:
+    {
+        AGO_V4D Vector1, Vector2, Vector3, Vector4;
+        AGO2_vCreatePart(18, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 1.0f, 0.0f, 0.0f, NULL, 0);
+    }
+    break;
+    case 4012:
+        AGO_vCreatePart(0xF000, (MTH3D_tdstVector *)Pos, NULL, 1.0f, parameter, parameter, hVisualMaterial);
+        break;
+    case 4500:
+        break;
+    case 4600:
+        break;
+    case 4601:
+        break;
+    case 4602:
+        GLI_fn_vDoCompleteFadeOut(10);
+        break;
+    case 4603:
+        FUN_0051a060((MTH3D_tdstVector *)Pos, hVisualMaterial, (int)parameter);
+        break;
+    case 4604:
+        g_AGO_PloufMaterial = hVisualMaterial;
+        g_ffFrameTime = AGO_fGetTimeInSeconds();
+        if (g_fNextPlouf == 0.0f)
+            g_fNextPlouf = g_ffFrameTime;
+        if (g_fNextPlouf > g_ffFrameTime)
+            return;
+        g_fNextPlouf = g_ffFrameTime + 0.2f;
+        if (Direction[0] > 300.0f)
+            Direction[0] = 250.0f;
+        if (g_DoSmallPlouf)
+        {
+            AGO_vCreatePart(0x10003100, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, Direction[0], Direction[2], Direction[2], hVisualMaterial);
+        }
+        else
+        {
+            AGO_vCreatePart(0x10001100, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, Direction[0], Direction[2], Direction[2], hVisualMaterial);
+        }
+        break;
+    case 5000:
+        break;
+    default:
+        AGO_vCreatePart(0x4010000, (MTH3D_tdstVector *)Pos, NULL, 2.0f, 1.0f, 1.0f, hVisualMaterial);
+        break;
+    case 4605:
+    {
+        int j;
+        for (j = 0; j < 3; j++)
+        {
+            Direction[0] = FLOAT_RANGED_RANDOM(-p_stDirection->xZ, p_stDirection->xZ);
+            Direction[1] = FLOAT_RANGED_RANDOM(-p_stDirection->xZ, p_stDirection->xZ);
+            Direction[2] = MTH_M_xRandomOfValues(1.2f *p_stDirection->xZ, (double)1.8f *p_stDirection->xZ);
+            AGO_vCreatePart(0x3001, (MTH3D_tdstVector *)Pos, (MTH3D_tdstVector *)Direction, 1.0f, 0.5f *p_stDirection->xX, 0.5f *p_stDirection->xY, hVisualMaterial);
+        }
+    }
+    break;
+    }
+}
+
+/* 0x005196D0 */
+void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection, MTH3D_tdstVector *p_stV1, MTH3D_tdstVector *p_stV2)
+{
+	MTH3D_tdstVector stV1, stV2, stV3;
+	double xNorm1, xNorm3, xX, xY, xZ;
+	MTH_tdxReal xNorm2;
+
+	stV1.xX = (-(p_stDirection->xY)); stV1.xY = p_stDirection->xX; stV1.xZ = MTH_C_ZERO;
+	stV2.xX = (-(p_stDirection->xZ)); stV2.xY = MTH_C_ZERO; stV2.xZ = p_stDirection->xX;
+	stV3.xX = MTH_C_ZERO; stV3.xY = (-(p_stDirection->xZ)); stV3.xZ = p_stDirection->xY;
+
+	xNorm1 = (double)stV1.xX * stV1.xX + (double)stV1.xY * stV1.xY + (double)stV1.xZ * stV1.xZ;
+	xNorm2 = (double)stV2.xX * stV2.xX + (double)stV2.xY * stV2.xY + (double)stV2.xZ * stV2.xZ;
+	xNorm3 = (double)stV3.xX * stV3.xX + (double)stV3.xY * stV3.xY + (double)stV3.xZ * stV3.xZ;
+
+	if (MTH_M_bGreater(xNorm3, xNorm1))
+	{
+		stV1.xX = stV3.xX;
+		stV1.xY = stV3.xY;
+		stV1.xZ = stV3.xZ;
+		xNorm1 = (float)xNorm3;
+	}
+	if (MTH_M_bGreater(xNorm2, xNorm1))
+	{
+		stV1.xX = stV2.xX;
+		stV1.xY = stV2.xY;
+		stV1.xZ = stV2.xZ;
+		xNorm1 = xNorm2;
+	}
+
+	xNorm1 = MTH_C_ONE / MTH_M_xSqrt(xNorm1);
+	/* retail: the scale is rounded for Y and Z, the vector is not */
+	xX = stV1.xX * xNorm1;
+	xY = (double)stV1.xY * (float)xNorm1;
+	xZ = (double)stV1.xZ * (float)xNorm1;
+
+	p_stV2->xX = p_stDirection->xY * xZ - p_stDirection->xZ * xY;
+	p_stV2->xY = p_stDirection->xZ * xX - p_stDirection->xX * xZ;
+	p_stV2->xZ = p_stDirection->xX * xY - p_stDirection->xY * xX;
+
+	p_stV1->xX = xX;
+	p_stV1->xY = xY;
+	p_stV1->xZ = xZ;
+}
+
+/* 0x005197F0 */
+void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial)
+{
+    LogoMaterials[MTH_M_xRealToLong(parameter)] = hVisualMaterial;
+}
+
+/* 0x00519810 */
+void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal parameter)
+{
+    g_LogoPosition[0] = pPosition->xX;
+    g_LogoPosition[1] = pPosition->xY;
+    g_LogoPosition[2] = pDirection->xX;
+    g_LogoPosition[3] = pDirection->xY;
+    g_LogoTransparency = parameter;
+}
+
+
+
+
+#define BLUE_R 110
+#define BLUE_G 190
+#define BLUE_B 255
+
+#define RED_R  250
+#define RED_G	70
+#define RED_B	70
+
+#define YELLOW_R 255
+#define YELLOW_G 255
+#define YELLOW_B 120
+
+unsigned long   g_NbAGO_Triangles=0;
+unsigned long g_AGO_NbEngineFramesSinceStart=0;
+
+
+/* 0x00519850 */
+
+/* 0x005199B0 */
+
+/* 0x00519850 */
+void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt)
+{
+    int i, j;
+    MTH_tdxReal x, y, dx, dy, xNext, yNext;
+
+    if (g_stEngineStructure.bEngineFrozen)
+        return;
+
+    dx = floor(((double)g_LogoPosition[2] - g_LogoPosition[0])
+                            * p_stVpt->dwRightInPix * 0.00166666659f);
+    dy = floor(((double)g_LogoPosition[3] - g_LogoPosition[1])
+                            * p_stVpt->dwBottomInPix * 0.00333333318f);
+    GLI_vSetGlobalAlpha(g_LogoTransparency);
+    x = floor((double)p_stVpt->dwRightInPix * g_LogoPosition[0] * 0.01f);
+
+    for (i = 0 ; i < 6 ; i++)
+    {
+        y = floor((double)p_stVpt->dwBottomInPix * g_LogoPosition[1] * 0.01f);
+        xNext = x + dx;
+        for (j = 0 ; j < 3 ; j++)
+        {
+            yNext = y + dy;
+            GLI_vDraw2DSprite(p_stVpt, xNext, x, y, yNext, LogoMaterials[j + 3 * i]);
+            y = yNext;
+        }
+        x = xNext;
+    }
+}
+
+/* 0x005199B0 */
+void AGO_vTrianglesInit(void)
+{
+    g_NbAGO_Triangles = 0;
+}
+
+/* 0x005199C0 */
+void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
+                         float U1, float V1, float U2, float V2, float U3, float V3,
+                         float DelayTime, unsigned long Parameter)
+{
+    AGO_Triangles *p;
+    int            i;
+
+    if (g_NbAGO_Triangles == MAX_AGO_TRIANGLES)
+    {
+        unsigned long Least = g_pAGO_Triangles[0].CreationTime;
+        int           LeastIndex = 0;
+        for (i = 0; i < MAX_AGO_TRIANGLES; i++)
+            if (g_pAGO_Triangles[i].CreationTime < Least)
+            {
+                Least = g_pAGO_Triangles[i].CreationTime;
+                LeastIndex = i;
+            }
+        p = &g_pAGO_Triangles[LeastIndex];
+    }
+    else
+    {
+        p = &g_pAGO_Triangles[g_NbAGO_Triangles++];
+    }
+
+    p->CreationTime = g_AGO_NbEngineFramesSinceStart;
+    for (i = 0; i < 3; i++)
+    {
+        p->c[0][i] = c1[i];
+        p->c[1][i] = c2[i];
+        p->c[2][i] = c3[i];
+    }
+    p->uv[0][0] = U1; p->uv[0][1] = V1;
+    p->uv[1][0] = U2; p->uv[1][1] = V2;
+    p->uv[2][0] = U3; p->uv[2][1] = V3;
+    p->fTransparency  = 255.0f;
+    p->VisualMaterial = VisualMat;
+    p->DelayTime      = (unsigned long)DelayTime;
+    p->type           = 0;
+    if (Parameter & 0x02)
+        p->type |= AGO_TRI_FADE;
+}
+
+
+
+
+/* 0x00519AB0 */
+void AGO_vDisplayTriangles(GLD_tdstViewportAttributes *p_stVpt)
+{
+    AGO_Triangles *p;
+    int i;
+
+    g_AGO_NbEngineFramesSinceStart++;
+
+    for (i = 0; i < g_NbAGO_Triangles; i++)
+    {
+        p = &(g_pAGO_Triangles[i]);
+        if (p->type & AGO_TRI_FADE)
+        {
+            p->fTransparency=255.0f-255.0f*((double)(g_AGO_NbEngineFramesSinceStart-p->CreationTime-1))/((double)(p->DelayTime));
+        }
+
+        GLI_vSetGlobalAlpha(p->fTransparency);
+
+        GLI_vDisplayWorldTriangle(
+            p_stVpt,
+            p->c,
+            p->uv,
+            p->VisualMaterial);
+
+        if (g_AGO_NbEngineFramesSinceStart-p->CreationTime>=p->DelayTime)
+        {
+            p->type|=0x80000000;
+        }
+    }
+
+    i = 0;
+    while (i < g_NbAGO_Triangles)
+    {
+        p = &(g_pAGO_Triangles[i]);
+
+        if (p->type & 0x80000000)
+        {
+            int j;
+            AGO_Triangles *p1;
+            AGO_Triangles *p2;
+
+            for (j = i + 1; j < g_NbAGO_Triangles; j++)
+            {
+                p1 = &(g_pAGO_Triangles[j - 1]);
+                p2 = &(g_pAGO_Triangles[j]);
+                memcpy(p1, p2, sizeof(AGO_Triangles));
+            }
+
+            g_NbAGO_Triangles--;
+        }
+        else i++;
+    }
+}
+
+/* 0x00519BC0 */
+void AGO_vClearUnwanted110AGOsForDemos(void)
+{
+    unsigned long i;
+
+    for (i = 0; i < g_ulNumberOfAgos; i++)
+    {
+        if (((g_AGO[i].ulType & AGO_TYPEMASK) == 17) && ((g_AGO[i].ulType & AGO_MUSTDIE) != AGO_MUSTDIE))
+        {
+            g_AGO[i].ulType |= AGO_MUSTDIE;
+        }
+    }
+
+    AGO_vDestroyAllParts();
+}
+
+/* 0x00519C00 */
+void FUN_00519c00(void)
+{
+    unsigned long i;
+
+    for (i = 0; i < 50; i++)
+        DAT_0079CD00[i].ulNbPoints = 0;
+}
+
+/* 0x00519D10 */
+void FUN_00519d10(void)
+{
+    tdstRibbon *p_stRibbon;
+    unsigned long i;
+    unsigned long j;
+    unsigned long k;
+
+    for (i = 0; i < 50; i++)
+    {
+        p_stRibbon = &DAT_0079CD00[i];
+        if (p_stRibbon->ulNbPoints != 0)
+        {
+            j = 0;
+            while (j < p_stRibbon->ulNbPoints)
+            {
+                p_stRibbon->a_fTime[j] -= g_fTimeDifference;
+                if (p_stRibbon->a_fTime[j] > 0.0f)
+                {
+                    j++;
+                }
+                else
+                {
+                    for (k = j; k < p_stRibbon->ulNbPoints - 1; k++)
+                    {
+                        p_stRibbon->a_fTime[k] = p_stRibbon->a_fTime[k + 1];
+                        MTH3D_M_vCopyVector((MTH3D_tdstVector *)p_stRibbon->a_fPoint[k], (MTH3D_tdstVector *)p_stRibbon->a_fPoint[k + 1]);
+                    }
+                    p_stRibbon->ulNbPoints--;
+                }
+            }
+        }
+    }
+}
+
+/* 0x00519C20 */
+void FUN_00519c20(unsigned long ulRibbon, float *p_fPosition, void *hMaterial, float fTime, float fSize)
+{
+    tdstRibbon *p_stRibbon;
+    float *p_fPoint;
+    unsigned long i;
+
+    if (ulRibbon > 50)
+        return;
+
+    p_stRibbon = &DAT_0079CD00[ulRibbon];
+    p_stRibbon->hMaterial = hMaterial;
+    if ((p_stRibbon->ulNbPoints != 0)
+        && (p_stRibbon->a_fPoint[p_stRibbon->ulNbPoints - 1][0] == p_fPosition[0])
+        && (p_stRibbon->a_fPoint[p_stRibbon->ulNbPoints - 1][1] == p_fPosition[1])
+        && (p_stRibbon->a_fPoint[p_stRibbon->ulNbPoints - 1][2] == p_fPosition[2]))
+        return;
+
+    if (p_stRibbon->ulNbPoints < 100)
+    {
+        p_fPoint = p_stRibbon->a_fPoint[p_stRibbon->ulNbPoints];
+        p_stRibbon->a_fTime[p_stRibbon->ulNbPoints] = fTime;
+        p_stRibbon->ulNbPoints++;
+    }
+    else
+    {
+        for (i = 0; i < 99; i++)
+        {
+                float *p_fDest = p_stRibbon->a_fPoint[i];
+            float *p_fSrc = p_stRibbon->a_fPoint[i + 1];
+
+            p_fDest[0] = p_fSrc[0];
+            p_fDest[1] = p_fSrc[1];
+            p_fDest[2] = p_fSrc[2];
+            p_stRibbon->a_fTime[i] = p_stRibbon->a_fTime[i + 1];
+        }
+        p_fPoint = p_stRibbon->a_fPoint[99];
+        p_stRibbon->a_fTime[99] = fTime;
+    }
+    p_stRibbon->fSize = fSize;
+    p_fPoint[0] = p_fPosition[0];
+    p_fPoint[1] = p_fPosition[1];
+    p_fPoint[2] = p_fPosition[2];
+}
+
+/* 0x00519DC0 */
+void FUN_00519dc0(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    unsigned long i;
+    unsigned long j;
+    float fStep;
+
+    GLI_vEndWorldSprites();
+    for (i = 0; i < 50; i++)
+    {
+        if (DAT_0079CD00[i].ulNbPoints > 1)
+        {
+            fStep = 150.0f / (double)DAT_0079CD00[i].ulNbPoints;
+            GLI_vSetGlobalAlpha(200.0f);
+            for (j = 0; j < DAT_0079CD00[i].ulNbPoints - 1; j++)
+            {
+                if (j == DAT_0079CD00[i].ulNbPoints - 2)
+                    FUN_0041AA40((MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j], (MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j + 1], DAT_0079CD00[i].hMaterial, DAT_0079CD00[i].fSize, _p_stViewport, 1.0f, 0, (double)j * fStep, 0.0f);
+                else
+                    FUN_0041AA40((MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j], (MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j + 1], DAT_0079CD00[i].hMaterial, DAT_0079CD00[i].fSize, _p_stViewport, 1.0f, 0, (double)j * fStep, ((double)j + 1.0f) * fStep);
+            }
+        }
+    }
+    GLI_vEndWorldSprites();
+}
+
+/* 0x00519EB0 */
+void LUM_vInit(void)
+{
+    LUM_g_fSquaredDistance = 4.0f;
+    LUM_g_NumberOfActiveLums = 0;
+    LUM_g_NumberOfLums = 0;
+    LUM_g_pMaterial = 0;
+}
+
+/* 0x00519F40 */
+unsigned long FUN_00519f40(void)
+{
+    return LUM_g_NumberOfActiveLums;
+}
+
+/* 0x00519F50 */
+unsigned long LUM_TestPosition(float *pPosition)
+{
+    unsigned long i;
+    unsigned long ClosestIndex = 150;
+    double fMinSqDistance = 1e9f;
+    double fSquaredDistance;
+    double x;
+    double y;
+    double z;
+
+    for (i = 0; i < LUM_g_NumberOfLums; i++)
+    {
+        if (LUM_g_LumActivity[i] != 0)
+        {
+            x = (double)LUM_g_LumPositions[i][0] - pPosition[0];
+            y = (double)LUM_g_LumPositions[i][1] - pPosition[1];
+            z = (double)LUM_g_LumPositions[i][2] - pPosition[2];
+            fSquaredDistance = z * z + y * y + x * x;
+            if (fSquaredDistance < fMinSqDistance)
+            {
+                fMinSqDistance = (float)fSquaredDistance;
+                ClosestIndex = i;
+            }
+        }
+    }
+
+    if (fMinSqDistance <= LUM_g_fSquaredDistance)
+    {
+        LUM_g_NumberOfActiveLums--;
+        LUM_g_LumActivity[ClosestIndex] = 0;
+    }
+
+    return LUM_g_NumberOfActiveLums;
+}
+
+/* 0x00519FF0 */
+void FUN_00519ff0(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    unsigned long i;
+
+    GLI_vEndWorldSprites();
+    if (LUM_g_NumberOfLums != 0)
+    {
+        GLI_vSetGlobalAlpha(255.0f);
+        for (i = 0; i < LUM_g_NumberOfLums; i++)
+        {
+            if (LUM_g_LumActivity[i])
+                GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector *)LUM_g_LumPositions[i], LUM_g_pMaterial, 1.0f, 1.0f, _p_stViewport, 1);
+        }
+        GLI_vEndWorldSprites();
+    }
+}
+
+/* 0x0051A0C0 */
+void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites *p_stGroup)
+{
+    MTH3D_tdstVector stPosition;
+    double fAngle;
+    double fTime;
+    float fU;
+    float fV;
+    long lFrame;
+    long lRow;
+    long i;
+
+    for (i = 0; i < p_stGroup->lNb; i++)
+    {
+        fAngle = (double)g_ffFrameTime * 5.0f + DAT_005BBD80[i];
+        stPosition.xX = cos(fAngle) + p_stGroup->stPosition.xX;
+        stPosition.xY = sin(fAngle) + p_stGroup->stPosition.xY;
+        stPosition.xZ = p_stGroup->stPosition.xZ + 0.5f;
+        fTime = (double)i * 0.234f + g_ffFrameTime;
+        lFrame = (long)((fTime - (double)(long)fTime) * 16.0f);
+        if (lFrame == 16)
+            lFrame = 0;
+        lRow = lFrame >> 2;
+        fU = (double)(lFrame - lRow * 4) * 0.25f;
+        fV = (double)lRow * 0.25f;
+        GLI_vDrawWorldSpriteWithUVsOpt(&stPosition, p_stGroup->hMaterial, DAT_005BBDC0[i], DAT_005BBDC0[i], fU, fV, fU + 0.25f, fV + 0.25f, _p_stViewport, 1);
+    }
+}
+
+/* 0x0051A1E0 */
+void FUN_0051a1e0(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    long i;
+
+    GLI_vEndWorldSprites();
+    GLI_vSetGlobalAlpha(255.0f);
+    for (i = 0; i < DAT_006288C4; i++)
+        FUN_0051a0c0(_p_stViewport, &DAT_0079CBC0[i]);
+}
+
+/* 0x0051A230 */
+void FUN_0051a230(void)
+{
+    DAT_006288C4 = 0;
+}
+
+/* 0x00519ED0 */
+void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance)
+{
+    if (LUM_g_NumberOfLums < 150)
+    {
+        LUM_g_LumPositions[LUM_g_NumberOfLums][0] = pPosition[0];
+        LUM_g_LumPositions[LUM_g_NumberOfLums][1] = pPosition[1];
+        LUM_g_LumPositions[LUM_g_NumberOfLums][2] = pPosition[2];
+        LUM_g_LumPositions[LUM_g_NumberOfLums][3] = 1.0f;
+        LUM_g_LumActivity[LUM_g_NumberOfLums] = 1;
+        LUM_g_fSquaredDistance = fDistance * fDistance;
+        LUM_g_NumberOfLums++;
+        LUM_g_NumberOfActiveLums++;
+        LUM_g_pMaterial = hVisualMaterial;
+    }
+}
+
+/* 0x0051A060 */
+void FUN_0051a060(MTH3D_tdstVector *p_stPosition, void *hMaterial, long lNb)
+{
+    if ((DAT_006288C4 < 8) && (lNb > 0))
+    {
+        MTH3D_M_vCopyVector(&DAT_0079CBC0[DAT_006288C4].stPosition, p_stPosition);
+        if (lNb > 16)
+            lNb = 16;
+        DAT_0079CBC0[DAT_006288C4].lNb = lNb;
+        DAT_0079CBC0[DAT_006288C4].hMaterial = hMaterial;
+        DAT_006288C4++;
+    }
+}

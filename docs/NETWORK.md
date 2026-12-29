@@ -1,0 +1,192 @@
+# The network code
+
+Read from the source, not yet from a running game. Points marked (?) wait for the two-instance runs of Phase 2.
+Names are the decompilation's; `FUN_`/`CUnknown` stay until evidence names them. Bugs: `docs/BUGS.md`.
+
+## Layers
+
+| Layer | Files in `src/NET` | Task |
+|---|---|---|
+| Script and engine calls | `netsession`, `netmenu`, `netpersos`, `nettext` | what `AI`, `GAM/Engine.c` and the chat call |
+| Options | `netoptions` | kind of game (`m_iMode`), names, address, port; makes and deletes the session (`DAT_0062757C`) |
+| Session | `netserver`, `netclient`, `netlocal`, `netplayers`, `netconnection`, `netflags`, `netserverflags`, `nettextserver` | players, clock, reliable messages |
+| Shared objects | `netregistry`, `netobject`, `netsharedobj`, `netsharedvar`, `netvars`, `netvarlist`, `netsharedserver`, `netreckon` | persos and always objects with their variables |
+| Ways | `netserverway` (host), `netlanway` (client), `netlocalway` (the host's own client, in memory) | carry a session's packets |
+| Ubi library, game | `netgameplayers` (client), `netgamehost*` (host), `netgameconnect*`, `netgametcpudp`, `netgametcp`, `netgameudp`, `netgamesocket`, `netgamemsgqueue`, `netgamefifo`, `netgamegsmessage`, `netgamedata` | connections, login, messages |
+| Ubi library, LAN list | `netgamelanapi`, `netgamelan`, `netgamelansockets`; the engine's side is `netlanlist` | announce and find games |
+| Ubi library, online only | `netonline`, `netgamelogin*`, `netgamesession*`, `netgamelobby*`, `netgamearena`, `netgamedb*`, `netgameshare*`, `netgameping`, ... | Ubi's service; not used on a LAN |
+
+## Life cycle on a LAN
+
+1. Mode 3 (`RM757` -> `FUN_0049D0E0`): `WSAStartup`, LAN list on UDP port 41000 (0xA028, confirmed as the port). The own address is that of
+   the first interface, or of the second if the first is 127.0.0.1.
+2. `RM759` sets the player's name. `RM758` empties the list of games and broadcasts a request; only games whose session name
+   equals the given one are listed.
+3. Host: `RM418` announces the game, then `FUN_0049D210(1)` makes the server (way `CUnknown00598630`, "RAYMANMP",
+   "Session_RaymanMP"). Client: `RM419` makes the client session (way `CUnknown005984E8`) with the address and port of the
+   chosen game.
+4. Both wait in `FUN_0049D970`, a loop without a pause that ends when the session runs, fails, or Escape is pressed. States of
+   a session: 0 start, 1 connecting, 2 waiting for the player's number, 3 running.
+5. Every frame `FUN_0049B6A0` (from `fn_vOneTrame`, and from `PC_Vignette.c` while a level loads): LAN list, receive, send.
+6. `RM421` stops the announcement, `RM761` leaves (`FUN_0049DAC0`).
+
+Mode 1 starts from the command line (`-GSLaunch`): `FUN_0049CE10` waits for Ubi's client, which gives name, address and port through
+shared memory. The script nodes in the level files show the LAN commands (`RM417` to `RM421`, `RM757` to `RM759`) in
+all race levels (`TribeBin`) and none in `MenuBin`. The battle levels (`FishBin`) only have the commands for shared objects.
+
+### The LAN menu cannot be reached
+
+The LAN commands belong to an actor in every race level that holds the developers' own menu ("Network mode", "Create Game", "Join
+Game"; in `crypt1` the model at 0x29B768, comports 5 and 19 to 28). In the shipped game only its pause menu opens: no script
+found leads to comport 5. The shipped front end offers single player and split screen only.
+
+Its texts are in `TribeBin/fix.lvl` (0x9CEC, 0xAE78 to 0xAF5C, 0xCFFC to 0xD3BC), in English only and with spellings nobody corrected:
+"Internet / LAN", "Network mode", "Player NAme", "GAme Name", "Create Game", "join Game" ("- no game -"), "Kill Create Game",
+"UBI League" ("- no connection -"), "Network parameters", and while playing "Waiting for Connection ...", "Not connected !",
+"there is not enough connected player to play", "waiting for other players responses...", "is disconnected !!!", "Connection Lost !!!".
+
+What it does is all there and works. The menu hands a race its settings as named values (`SAV2_..InPipeline`), and
+`itribe_gamemode` 6 is the network race with `iplayernumber` players: the manager of the race (model 0xD94B4) then waits for the
+others, starts the countdown for all, shows who left, asks whether to go on, and ends the race when the connection is lost.
+The race ends for everybody when the first player has finished. The battle levels have no such mode: their manager knows only
+`ifish_gamemode`, so a LAN battle does not exist in the shipped data.
+
+A session opened from a level does not survive the change of level (`docs/BUGS.md`), so the menu may never have worked as shipped.
+
+## Threads and clocks
+
+A LAN game has no thread of its own: all sockets are non-blocking and are read from the engine's frame. Only the online ping
+(`netgameping`) starts one.
+
+| Clock | Used for |
+|---|---|
+| `clock()` (`FUN_005426A0`) | session time, resending, ping. The client adds an offset, so that both sides have the host's time |
+| `QueryPerformanceCounter`, ms (`FUN_0056C850`, `FUN_0056FD90`) | library: UDP hello, own time in UDP packets |
+| `time(NULL)`, seconds | announcement every 10 s, TCP silence |
+
+All three are virtual in the harness.
+
+## Ports
+
+| What | Port |
+|---|---|
+| LAN list | UDP 41000, bound to the own address with `SO_REUSEADDR`; a second socket broadcasts, a third answers |
+| Game | TCP from 41500 up, the first that can be bound (also with `SO_REUSEADDR`), and UDP on the TCP port + 1 |
+| Client | connects to both from any port |
+
+The host drops a player after 90 s without TCP data. The client sends a keep-alive after 30 s of silence.
+
+## LAN list messages
+
+A 3-byte size (big endian), then a list `["counter-address", [type, [values]]]` in the library's list form: `[` ... `]` list,
+`s` text with a final 0, `L` 32 bits in network order, `b` 32-bit size and bytes. Numbers are sent as text.
+
+- 4 and 5: request with address and port for the answer.
+- 6: a game: session name, second text, address, port, settings (`A=B|C=D|`), four numbers (0, 0, most players, 0).
+
+## Library messages
+
+| Bytes | Content |
+|---|---|
+| 0-2 | size with the head, big endian |
+| 3 | top two bits: 0 library message, 1 game message; bit 0x20: only the latest counts |
+| 4 | type |
+| 5 | library message: two numbers of 4 bits, data from byte 6 |
+| 5-6 | game message: sender, little endian; data from byte 7 |
+
+The data is scrambled by `FUN_0056FE40` (order and xor, no key). Over UDP the data of a game message starts with two more
+32-bit numbers: the sender's time and the last time it received.
+
+Game message types: 1 to the others, 2 to a group, 3 to one player, 4 to the server, 5 to all. The first data byte is the
+channel. The game uses channel 1. The library's own channels:
+
+| Channel | Meaning |
+|---|---|
+| 0xFA | login: name (16 bytes), for an invisible player one byte more |
+| 0xF9 | the player's id |
+| 0xF3, 0xF2 | player joined, player left |
+| 0xF1 | new master |
+| 0xF0 | the server's time |
+| 0xEF | scores |
+| 0xED | UDP hello, every 500 ms until it is answered |
+| 0xF4-0xF8 | groups |
+
+The game sends with mode 4: UDP, only the latest packet, no guarantee. Mode 1 (TCP) exists but the session does not use it.
+
+## Session packets
+
+`CUnknown005426B0` (`netconnection.cpp`) makes messages reliable by itself. Bits are written from the top bit down (`netbits.cpp`).
+"Pieces of n" is a number in groups of n bits, the lowest first, each with a bit that says whether another follows.
+
+| Field | Bits |
+|---|---|
+| own time; last time received | 32; 32 |
+| reliable messages received; number of the first one in this packet | 24; 24 |
+| how many reliable messages follow | pieces of 6 |
+| each reliable message: size, type, data | pieces of 8; 4; ... |
+| other messages until the end: type, data | 4; ... |
+
+Reliable messages are repeated in every packet until the other side has counted them. Both kinds together stay below 0x2000 bits.
+
+### Type 1: players and flags (first field 3 bits)
+
+| Kind | Direction | Content |
+|---|---|---|
+| 0 | both | keep-alive |
+| 1 | to server | own flags (32) |
+| 2 | to client | welcome |
+| 3 | to clients | a player's id (32) and number (32) |
+| 4 | to server | for player (32), own id (32), own number (32), length (32), name |
+| 4 | to client | id (32), number (32), length (32), name |
+
+Player numbers go from 1 to 4. The host has id 255; the others have the number of their connection.
+
+### Type 2: shared objects (first field 3 bits)
+
+| Kind | To the server | To a client |
+|---|---|---|
+| 0 | description of a type: type 8, count pieces of 5, 8, per variable: bits pieces of 6, flags 8, 2 | nothing |
+| 1 | new always object: time 32, local number 8, type 8, flags 8, groups 32, size pieces of 6, data, variables | new object: time 32, slot 16, kind 8, type 8, owner 8, data |
+| 2 | new object of the map, the same with a name | the slot for a local number: time 32, slot 16, local 8, owner 8 |
+| 3 | variable: slot 16, variable 5, bits | all variables: slot 16, count 5, bits |
+| 4 | delete: slot 16 | variable: slot 16, variable 5, bits |
+| 5 | take or give up: slot 16, 1 bit | delete: slot 16 |
+| 6 | | new owner: slot 16, owner 8 |
+
+State of an object: 0 not confirmed, 1 own, 2 another player's, 3 nobody's, 4 being deleted. Only the owner sends variables.
+
+### Type 3: chat
+
+To the server: text with an 8-bit length. To all: name and text, both with an 8-bit length.
+
+### How variables are packed
+
+| Variable | Form |
+|---|---|
+| vector, real | fixed point: 14:6 (positions), 4:10, 8:8 or as the script says |
+| matrix | 12:4 and 4:10 |
+| integer | size of the variable, or as many bits as the script says |
+| perso, boolean | reference, 1 bit |
+| dead reckoning (`RM753`, `netreckon`) | time 32, position 14:6, speed and one more vector 8:10 |
+
+A variable is sent when it differs by more than its precision or its time (50 ms unless given) is over; a "flag" variable only when it
+changes, but reliably.
+
+## Script commands
+
+| Command | Effect |
+|---|---|
+| `NetGetPersoRole`, `NetGetCreationTime`, `NetGetClientID`, `NetGetPlayerID`, `NetGetCurrentTime` | as named |
+| `RM411` / `RM413` / `RM416` | state of the session / average ping / kind of game |
+| `RM414` / `RM415` | name of a player / most players |
+| `RM417`, `RM420` | number of games found, a value of one of them |
+| `RM418`, `RM419`, `RM421` | host, join, stop announcing |
+| `RM422`, `RM423`, `RM424` | receive rate, percent of repeated bits, send rate |
+| `RM731`-`RM742` | describe a shared variable: vector, real, integer, with sizes, on and off, perso, boolean |
+| `RM743` | end of the description |
+| `RM744`, `RM745` | take an object, give it up |
+| `RM753`, `RM756` | dead reckoning and its kind |
+| `RM757`-`RM761` | kind of game, look for games, player name, setting of the own game, leave |
+| `NetNeedDataDescription`, `NetWas...Updated`, `NetIsPlayerConnected` | conditions, as named |
+
+`RM747` to `RM749`, `RM410` and `NetGetEvent` belong to the online service.

@@ -1,0 +1,17 @@
+# frames 4000 net 2
+540 548 ENTER          # title
+720 @103_247
+780 788 CLICK          # new game
+900 908 ENTER          # create a file: no
+1000 1008 LEFT
+1060 1068 ENTER        # go on without saving: yes
+1400 1408 ENTER        # single player
+1640 @194_177
+1760 1768 CLICK        # Rayman
+1900 1908 ENTER
+2160 2168 ENTER        # first ruins
+2230 2238 DOWN
+2290 2298 ENTER        # race
+2360 2368 ENTER
+2420 3900 UP
+1:3000 END           # the client is gone without a word

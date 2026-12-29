@@ -1,0 +1,168 @@
+#ifndef RAYMAN2_SCT_SECTEXT_H
+#define RAYMAN2_SCT_SECTEXT_H
+
+#ifdef WIN32
+#include <windows.h>
+#endif
+#include "cpa_expt.h"
+#include "SCT/Sector.h"
+#include "GLD/GLD_Pub.h"
+struct GLD_tdstViewportAttributes_;
+
+extern CPA_EXPORT HIE_tdstSuperObject *SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *_SECT_hFatherSector,
+																   MTH3D_tdstVector *_p_stAbsolutePosition);
+
+extern CPA_EXPORT BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector);
+
+extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewport(
+	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
+  struct GLD_tdstViewportAttributes_ *_p_stVpt,
+  HIE_tdstSuperObject *   _hSprObjSector ,
+  long _lDrawMask
+);
+
+extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
+	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
+	GLD_tdhDevice _hDevice,
+	GLD_tdhViewport _hViewport,
+	struct GLD_tdstViewportAttributes_ *_p_stVpt,
+	HIE_tdstSuperObject *_hSprObjSector ,
+	long _lDrawMask
+);
+
+extern void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
+	struct GLD_tdstViewportAttributes_ *_p_stVpt,
+	HIE_tdstSuperObject *_hSprObjSector
+);
+
+extern CPA_EXPORT void SCT_fn_vTestChangeSectorWithHistory(
+                                                            MTH3D_tdstVector *_p_stBeforeAbsolutePosition,
+                                                            MTH3D_tdstVector *_p_stAfterAbsolutePosition,
+                                                            HIE_tdstSuperObject **_p_hSectorSOWhereIWas
+                                                          );
+
+extern CPA_EXPORT void SCT_fn_vInitMaterialForGoThrough(void);
+
+extern CPA_EXPORT ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
+
+extern CPA_EXPORT void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter);
+extern CPA_EXPORT void SECT_fn_vAddTailCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
+extern CPA_EXPORT void SECT_fn_vAddHeadCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
+
+extern CPA_EXPORT void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights);
+extern CPA_EXPORT void SECT_fn_vAddTailDNMLightsListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstDNMLights);
+
+extern CPA_EXPORT SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void);
+
+extern CPA_EXPORT SECT_tdxHandleOfElementLstDNMLights SECT_fn_hCreateElementLstDNMLights(void);
+
+extern CPA_EXPORT void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject _hSector,
+													 MTH3D_tdstVector			 *_p_stMinPoint);
+
+extern CPA_EXPORT void SECT_fn_vGetMaxPointInBorder (SECT_tdxHandleOfSectorObject _hSector,
+													 MTH3D_tdstVector			 *_p_stMaxPoint);
+
+MTH3D_tdstVector *SECT_fn_p_stGetMinPointInBorder(SECT_tdxHandleOfSectorObject _hSector);
+MTH3D_tdstVector *SECT_fn_p_stGetMaxPointInBorder(SECT_tdxHandleOfSectorObject _hSector);
+
+extern CPA_EXPORT void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
+												   MTH3D_tdstVector			   *_p_stCenter);
+
+extern CPA_EXPORT char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector);
+
+extern CPA_EXPORT MTH_tdxReal fn_xGetSectorZFar(HIE_tdstSuperObject *_hSprObjSector);
+
+#ifndef CODEWARRIOR
+static
+#endif
+__inline int SECT_fn_iGetNumberOfNodesInCollisionList(HIE_tdxHandleToSuperObject hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInCollisionInteraction);
+}
+
+#ifndef CODEWARRIOR
+static
+#endif
+__inline int SECT_fn_iGetNumberOfNodesInActivityInteractionList(HIE_tdstSuperObject *hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInActivityInteraction);
+}
+
+#ifndef CODEWARRIOR
+static
+#endif
+__inline int SECT_fn_iGetNumberOfNodesInGraphicInteractionList(HIE_tdstSuperObject *hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInGraphicInteraction);
+}
+
+#ifndef CODEWARRIOR
+static
+#endif
+__inline int SECT_fn_iGetNumberOfNodesInSoundInteractionList(HIE_tdstSuperObject *hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInSoundInteraction);
+}
+
+#ifndef CODEWARRIOR
+static
+#endif
+__inline int SECT_fn_iGetNumberOfNodesInSoundEventList(HIE_tdxHandleToSuperObject hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSoundEvent);
+}
+
+#define SECT_M_ForEachCharListInSector(_hSector,_hCharList,_i) \
+for														\
+(														\
+	_i=0,(_hCharList)=SECT_fn_hGetFirstCharListInSector(_hSector);		\
+	_hCharList;									\
+	_i++,_hCharList=SECT_fn_hGetNextCharListInSector(_hCharList)			\
+)
+
+#define SECT_M_ForEachCollisionNodeInCollisionInteractionList(_hSector,_hCollList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInCollisionList(_hSector), \
+	(_hCollList)=SECT_fn_hGetFirstCollisionNodeInCollisionList(_hSector);		\
+	_i>0; \
+	_i--,(_hCollList)=SECT_fn_hGetNextCollisionNodeInCollisionList(_hCollList)			\
+)
+
+#define SECT_M_ForEachActivityNodeInActivityInteractionList(_hSector,_hActList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInActivityInteractionList(_hSector), \
+	(_hActList)=SECT_fn_hGetFirstActivityNodeInActivityList(_hSector);		\
+	_i>0; \
+	_i--,(_hActList)=SECT_fn_hGetNextActivityNodeInActivityList(_hActList)			\
+)
+
+#define SECT_M_ForEachGraphicNodeInGraphicInteractionList(_hSector,_hGraList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInGraphicInteractionList(_hSector), \
+	(_hGraList)=SECT_fn_hGetFirstGraphicNodeInGraphicList(_hSector);		\
+	_i>0; \
+	_i--,(_hGraList)=SECT_fn_hGetNextGraphicNodeInGraphicList(_hGraList)			\
+)
+
+#define SECT_M_ForEachSoundNodeInSoundInteractionList(_hSector,_hSoundList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInSoundInteractionList(_hSector), \
+	(_hSoundList)=SECT_fn_hGetFirstSoundNodeInSoundList(_hSector);		\
+	_i>0; \
+	_i--,(_hSoundList)=SECT_fn_hGetNextSoundNodeInSoundList(_hSoundList)			\
+)
+
+#define SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector,_hSoundEventList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInSoundEventList(_hSector), \
+	(_hSoundEventList)=SCT_fn_hGetFirstSoundEventNodeInSoundEventList(_hSector);		\
+	_i>0; \
+	_i--,(_hSoundEventList)=SCT_fn_hGetNextSoundEventNodeInSoundEventList(_hSoundEventList)			\
+)
+
+#endif

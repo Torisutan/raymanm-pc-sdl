@@ -1,0 +1,16 @@
+# game data, retail binaries, dumps and everything generated live in build/
+build/
+local.json
+__pycache__/
+*.pyc
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.map
+*.pdb
+*.sav
+*.bik
+*.cab
+*.dmp

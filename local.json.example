@@ -1,0 +1,7 @@
+{
+ "vc6": "C:\\path\\to\\msvc600_sp5_vcpp",
+ "stlport": "C:\\path\\to\\STLport-4.1b6\\stlport",
+ "jpeg6b": "C:\\path\\to\\jpeg-6b",
+ "dx8lib": "C:\\path\\to\\dx8sdk\\lib",
+ "game": "C:\\path\\to\\installed\\Rayman M"
+}

@@ -1,0 +1,59 @@
+#ifndef RAYMAN2_GAM_PLAYANIM_PLAYEVTS_H
+#define RAYMAN2_GAM_PLAYANIM_PLAYEVTS_H
+
+#define C_ucNormal  0
+#define C_ucReverse 1
+#define C_ucStopEvent 2
+
+#include "GAM/STRUCTUR/State.h"
+
+void fn_vInitAllEvents(struct HIE_tdstSuperObject_ * p_stSuperObject,unsigned short uwFirstFrame);
+void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ * p_stSuperObject,tdxHandleToState hNextState,int bStopEvents);
+void fn_vPlayEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_ * p_stSuperObject );
+void fn_vPlayLastEventsBeforeRestart(struct HIE_tdstSuperObject_ * p_stSuperObject );
+void fn_vPlayEvent( struct tdstEvent_ * p_stEvent, unsigned char ucMode ,struct HIE_tdstSuperObject_ * p_stSuperObject);
+
+unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObject_ * p_stSuperObject);
+
+unsigned char GAM_fn_ucGetTypeOfEvent(tdstEvent* _p_stEvent);
+tdstEvent *fn_p_GetEventsAddress(struct tdstAnim3d_ *_p_stAnim3d,
+								 unsigned long	_ulFrame,
+								 struct tdstObjectsTablesList_ * _h_ObjectsTablesListElement);
+void* GAM_fn_p_xGetEventOfEvent(tdstEvent* _p_stEvent);
+unsigned char GAM_fn_ucGetFirstCallOfEvent(tdstEvent* _p_stEvent);
+unsigned char GAM_fn_ucGetPeriodOfEvent(tdstEvent* _p_stEvent);
+
+typedef struct tdstSubAnim_
+{
+	LST2_M_StaticElementDeclaration(tdxHandleToSubAnim)
+	struct tdstAnim3d_ * p_stSubAnim;
+} tdstSubAnim;
+
+typedef struct tdstSubAnimInUse_
+{
+	struct tdstSubAnimInUse_ * hNextBrotherDyn;
+	struct tdstSubAnimInUse_ * hPrevBrotherDyn;
+	struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn * hFatherDyn;
+	struct tdstSubAnim_ * p_stTheSubAnim;
+	unsigned char * d_ucEventActivation;
+	unsigned long ulStartFrame;
+	unsigned long ulCustombit;
+	unsigned long ulLoop;
+	float xFrameNumber;
+	unsigned char ucNextEvent;
+	unsigned char bStop;
+	unsigned char bMerge;
+} tdstSubAnimInUse;
+
+struct HIE_tdstSuperObject_;
+struct tdstEvent_;
+struct tdstSubAnimInUse_;
+unsigned long GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_ *_p_stEvent);
+void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse);
+void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse);
+
+struct HIE_tdstSuperObject_;
+void fn_vPlaySubEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse);
+void fn_vPlayLastSubEventsBeforeRestart(struct HIE_tdstSuperObject_* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse);
+
+#endif

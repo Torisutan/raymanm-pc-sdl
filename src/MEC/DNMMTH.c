@@ -1,0 +1,103 @@
+#include <stdio.h>
+#include <math.h>
+#include "MEC/DNMMth.h"
+#include "MTH/MTH_flt.h"
+#include "MTH/MTH3D.h"
+
+/* 0x0052D570 */
+void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
+{
+	MTH3D_tdstVector a_stVector[1];
+	MTH3D_tdstVector *p_stTmp = a_stVector;
+
+	double xAlpha;
+	MTH_tdxReal xDotProduct;
+
+	if (_p_stProjDirection != _p_stPlaneNorm)
+		xDotProduct = MTH3D_M_xDotProductVector(_p_stProjDirection, _p_stPlaneNorm);
+	else
+		xDotProduct = MTH_C_ONE;
+
+	if (!MTH_M_bEqualZero(xDotProduct))
+	{
+		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
+
+		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
+
+		MTH3D_M_vCopyVector(p_stTmp, _p_stProjDirection);
+		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, p_stTmp);
+
+		if (_p_stResult != _p_stSource)
+			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
+
+		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
+	}
+}
+
+
+/* 0x0052D670 */
+MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)
+{
+	MTH3D_tdstVector *p_stAxis;
+	MTH_tdxReal xCos;
+	double xEpsilon = MTH_M_xConstFloatToReal(1.0e-5f);
+
+	p_stAxis = MTH_M_p_stRotationGetAxis(_p_stResult);
+	MTH3D_M_vCrossProductVector(p_stAxis, _p_stSrcUnitVector, _p_stImaUnitVector);
+
+	if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(p_stAxis), xEpsilon) &&
+	    MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(p_stAxis), xEpsilon) &&
+	    MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetZofVector(p_stAxis), xEpsilon))
+	{
+		if (MTH_M_bEqualWithEpsilon(MTH3D_M_xGetXofVector(_p_stSrcUnitVector), MTH3D_M_xGetXofVector(_p_stImaUnitVector), xEpsilon) &&
+		    MTH_M_bEqualWithEpsilon(MTH3D_M_xGetYofVector(_p_stSrcUnitVector), MTH3D_M_xGetYofVector(_p_stImaUnitVector), xEpsilon) &&
+		    MTH_M_bEqualWithEpsilon(MTH3D_M_xGetZofVector(_p_stSrcUnitVector), MTH3D_M_xGetZofVector(_p_stImaUnitVector), xEpsilon))
+			{ MTH_M_RotationSetNull(_p_stResult); }
+		else
+			MTH_M_xRotationSetAngle(_p_stResult, MTH_C_Pi);
+	}
+	else
+	{
+		MTH3D_M_vNormalizeVector(p_stAxis, p_stAxis);
+
+		xCos = MTH3D_M_xDotProductVector(_p_stSrcUnitVector, _p_stImaUnitVector);
+		if (MTH_M_bLessEqual(xCos, MTH_C_MinusONE))
+			MTH_M_xRotationSetAngle(_p_stResult, MTH_C_Pi);
+		else if (MTH_M_bGreaterEqual(xCos, MTH_C_ONE))
+			{ MTH_M_RotationSetNull(_p_stResult); }
+		else
+			MTH_M_xRotationSetAngle(_p_stResult, MTH_M_xACos(xCos));
+	}
+
+	return _p_stResult;
+}
+
+/* 0x0052D880 */
+MTH3D_tdstVector * __cdecl MTH_p_stRotationMulVector (MTH_tdstRotation *_p_stRotation, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stResult)
+{
+	MTH3D_tdstVector stTmp0, stTmp1;
+	MTH3D_tdstVector *p_stAxis;
+	double xSin, xValue, xAngle;
+	MTH_tdxReal xCos;
+
+	xAngle = MTH_M_xRotationGetAngle(_p_stRotation);
+	xCos = MTH_M_xCos(xAngle);
+	xSin = MTH_M_xSin(xAngle);
+	p_stAxis = MTH_M_p_stRotationGetAxis(_p_stRotation);
+
+	MTH3D_M_vCrossProductVector(&stTmp0, p_stAxis, _p_stSource);
+	MTH3D_M_vMulScalarVector(&stTmp0, xSin, &stTmp0);
+
+	xValue = MTH_M_xMul(MTH3D_M_xDotProductVector(p_stAxis, _p_stSource), MTH_M_xSub(MTH_C_ONE, xCos));
+	MTH3D_M_vCopyVector(&stTmp1, p_stAxis);
+	MTH3D_M_vMulScalarVector(&stTmp1, xValue, &stTmp1);
+
+	if(_p_stSource != _p_stResult)
+		MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
+	MTH3D_M_vMulScalarVector(_p_stResult, xCos, _p_stResult);
+
+	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp1);
+	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp0);
+
+	return _p_stResult;
+}

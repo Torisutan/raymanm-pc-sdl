@@ -1,0 +1,368 @@
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <unistd.h>
+#endif
+#include <SDL3/SDL.h>
+#include "acp_base.h"
+#include "app/regress.h"
+#include "GAM.h"
+#include "GAM/GameITF.h"
+#include "GAM/Initeng.h"
+#include "GAM/engine.h"
+#include "ERM/CpaError.h"
+#include "ERM/Specif/cpaer.h"
+#include "FIL/Specif/PC_Path.h"
+#include "INO/INO.h"
+#include "INO/Specif/PC_INO.h"
+#include "IPT/IPT_Main.h"
+#include "MMG/CpaMmg.h"
+#include "MMG/ErrMmg.h"
+#include "GLD/GLD_Pub.h"
+#include "GLD/Specif/DevVpt.h"
+#include "GLI.h"
+#include "GLI/Camera.h"
+#include "GLI/DevVpt.h"
+#include "GLI/GLD.h"
+#include "GLI/Init_Gli.h"
+#include "GLI/Tex.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Texture.h"
+#include "SHW/ShadDraw.h"
+#include "SHW/ShwFunct.h"
+#include "SND/SND.h"
+#include "SND/sndactor.h"
+#include "TMR/Specif/SDL_Timer.h"
+#include "VID/Specif/VID_Specif.h"
+#include "VIG/Specif/PC_Vignette.h"
+#include "r2common.h"
+
+#define GAM_C_szTitle       "Rayman M"
+#define GAM_C_ulNoPause     2000        /* ms after the focus came back in which its loss does not pause */
+
+GLI_tdstSpecificAttributesFor3D g_Attributes3D;
+GLD_tdhViewport                 g_hViewport;
+GLD_tdhDevice                   g_hDeviceHandle;
+
+static SDL_Window   *gs_p_stWindow = NULL;
+static char          gs_szCmdLine[256];
+static int           gs_bExit = 0;              /* the window was closed */
+static int           gs_bPaused = 0;            /* the window has lost the focus */
+static unsigned long gs_ulTimeOfReturn = 0;     /* when it got the focus back */
+static unsigned char DAT_005C0044 = 0;          /* 0x005C0044: the mouse belongs to the game (name not known) */
+
+/* 0x00401000 */
+static void GAM_PC_fn_vInitModulesWhenInitApplication(void)
+{
+    if (g_ucErmModuleId == C_ucModuleNotInitialized)
+        g_ucErmModuleId = Erm_fn_ucInitErrMsg();
+    if (g_ucMmgModuleId == C_ucModuleNotInitialized)
+        g_ucMmgModuleId = Erm_fn_ucInitErrMsg();
+    Mmg_fn_vFirstInitMmgModule(10);
+    GMT_fn_vInitFor3DOS();
+    fn_vInitEngineWhenInitApplication();
+}
+
+/* 0x00401160 */
+int GAM_PC_fn_bExitEventOrEndOfGame(void)
+{
+    return gs_bExit || fn_bEndOfGame();
+}
+
+/* 0x00401190 */
+static int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
+{
+    if (gs_bExit)
+    {
+        fn_vChangeEngineMode(EM_ModeStoppingProgram);
+        return 1;
+    }
+    return fn_bEndOfOneStep();
+}
+
+/* 0x004011F0. A fatal error: the program ends. */
+void GLI_FatalExitOrSleep(void)
+{
+    if (GLI_xIsGliInit() != 0)
+        GLI_vCloseGli();
+    SND_fn_iDesInitSound();
+    exit(-2);
+}
+
+/* a file of the game is missing: retail asked for the CD here */
+void fn_vFileNotFound(char *_szFileName)
+{
+    char szText[512];
+
+    sprintf(szText, "File not found: %s", _szFileName);
+    Erm_fn_iMessageBox(szText, GAM_C_szTitle, MB_ICONEXCLAMATION);
+    GLI_FatalExitOrSleep();
+}
+
+/* 0x00401240 */
+void fn_uiEngineMainLoop(void)
+{
+    while (GAM_PC_fn_bExitEventOrEndOfGame() == 0)
+    {
+        TMR_fn_ulGetTicks();    /* retail notes the time here and never uses it; a test run counts the reads of the clock */
+        fn_vChooseTheGoodInit();
+        while (GAM_PC_fn_bExitEventOrEndOfOneStep() == 0)
+        {
+            g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
+            FUN_004014A0();
+            fn_vOneTrame();
+        }
+        fn_vChooseTheGoodDesInit();
+    }
+}
+
+/* 0x00401370 */
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue)
+{
+    return g_hDeviceHandle;
+}
+
+/* 0x00401380 */
+char *GAM_PC_fn_szGetCmdLine(void)
+{
+    return gs_szCmdLine;
+}
+
+struct SDL_Window *GAM_fn_p_stGetWindow(void)
+{
+    return gs_p_stWindow;
+}
+
+/* 0x004013E0. The window for Direct3D. */
+void *FUN_004013E0(void)
+{
+    return SDL_GetPointerProperty(SDL_GetWindowProperties(gs_p_stWindow), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
+}
+
+/* 0x004013F0 */
+void FUN_004013F0(void)
+{
+    DAT_005C0044 = 1;
+}
+
+/* 0x00401400 */
+void FUN_00401400(void)
+{
+    if (DAT_005C0044)
+    {
+        SDL_SetWindowMouseGrab(gs_p_stWindow, true);
+        SDL_HideCursor();
+    }
+}
+
+/* 0x00401480 */
+static void FUN_00401480(void)
+{
+    SDL_SetWindowMouseGrab(gs_p_stWindow, false);
+    SDL_ShowCursor();
+}
+
+/* 0x004014E0 */
+void fn_vInitSoundStruct(SND_tdstInitStruct *p_stInit)
+{
+    p_stInit->hProcessInstance = NULL;
+    p_stInit->hMainWindow = FUN_004013E0();
+    p_stInit->hMutexDX = NULL;
+}
+
+/* 0x004017F0 */
+static void GAM_PC_fn_vEnterPauseOnDeactivate(void)
+{
+    if (gs_bPaused || TMR_fn_ulGetTicks() - gs_ulTimeOfReturn < GAM_C_ulNoPause)
+        return;
+    gs_bPaused = 1;
+    g_stEngineStructure.eInputMode = 1;
+    SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle " - pause");
+    VIDSPE_fn_vPause(TRUE);
+    if (GLI_fn_lIsFullScreenMode())
+        FUN_0040BFA0();
+    FUN_00401480();
+}
+
+/* 0x00401860. In full screen Direct3D has lost what was in the memory of the display. */
+static void GAM_PC_fn_vRestoreEngineOnActivate(void)
+{
+    if (!gs_bPaused)
+        return;
+    if (GLI_fn_lIsFullScreenMode())
+    {
+        SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle " - restoring data... please wait");
+        FUN_0040E4A0();
+        FUN_004083F0(g_stEngineStructure.hGLDDevice);
+        VIG_fn_vFreeVignette();
+        FUN_0040F560();
+        GLI_vCloseGli();
+        GLI_xInitGli();
+        SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);
+        FUN_0040BFD0();
+        FUN_0042B910(0);
+        FUN_0042BAC0(0);
+        FUN_0042B910((void *)1);
+        FUN_0042BAC0(1);
+        FUN_0040E460();
+        GLI_vReloadTextures();
+        switch (fn_eGetEngineMode())
+        {
+        case 1:
+        case 3:
+        case 5:
+            VIG_fn_vRefreshActualVignette();
+            break;
+        }
+    }
+    g_stEngineStructure.eInputMode = 0;
+    SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle);
+    FUN_00401400();
+    gs_bPaused = 0;
+    VIDSPE_fn_vPause(FALSE);
+    gs_ulTimeOfReturn = TMR_fn_ulGetTicks();
+}
+
+/* one event, as 0x004026E0 (GAM_fn_WndProc) treated it */
+static void fn_vWindowEvent(const SDL_Event *_p_stEvent)
+{
+    switch (_p_stEvent->type)
+    {
+    case SDL_EVENT_QUIT:
+        gs_bExit = 1;
+        break;
+    case SDL_EVENT_WINDOW_FOCUS_LOST:
+    case SDL_EVENT_WINDOW_MINIMIZED:
+        GAM_PC_fn_vEnterPauseOnDeactivate();
+        break;
+    case SDL_EVENT_WINDOW_RESTORED:
+    case SDL_EVENT_WINDOW_FOCUS_GAINED:
+        GAM_PC_fn_vRestoreEngineOnActivate();
+        break;
+    case SDL_EVENT_JOYSTICK_ADDED:
+        IPT_fn_vAddPads();
+        break;
+    case SDL_EVENT_MOUSE_WHEEL:
+        INO_fn_vAddWheel(_p_stEvent->wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -_p_stEvent->wheel.y : _p_stEvent->wheel.y);
+        break;
+    }
+}
+
+/* 0x004014A0. The window's events; without the focus the engine waits here (name not known). */
+void FUN_004014A0(void)
+{
+    SDL_Event stEvent;
+
+    while (SDL_PollEvent(&stEvent))
+        fn_vWindowEvent(&stEvent);
+    if (gs_bPaused && !gs_bExit)
+    {
+        fn_vSetEngineInPaused();
+        while (gs_bPaused && !gs_bExit)
+            if (SDL_WaitEvent(&stEvent))
+                fn_vWindowEvent(&stEvent);
+        fn_vResetEngineFromPaused();
+    }
+}
+
+/* 0x00402570 */
+BOOL fn_bCreateMainDisplayScreen(void)
+{
+    GLD_tdstDeviceAttributes stDevAttrib;
+    GLD_tdstViewportAttributes stVpAttrib;   /* only the listed fields are set, as in retail */
+
+    stDevAttrib.bFullScreen         = TRUE;
+    stDevAttrib.dwFullScreenModeX   = GLI_fn_lDisplayModeWidth();
+    stDevAttrib.dwFullScreenModeY   = GLI_fn_lDisplayModeHeight();
+    stDevAttrib.hFullScreenModeWnd  = FUN_004013E0();
+    stDevAttrib.hNormalModeWnd      = FUN_004013E0();
+    stDevAttrib.dwFullScreenModeBpp = C_dwScreenDepth;
+    stDevAttrib.uiTypeDriver        = 10;
+    if (GLD_bCreateDevice(&stDevAttrib, &g_hDeviceHandle) == 0)
+        return FALSE;
+
+    stVpAttrib.dwClipRightInPerMille  = 1000;
+    stVpAttrib.dwClipBottomInPerMille = 1000;
+    stVpAttrib.dwClipLeftInPerMille   = 0;
+    stVpAttrib.dwClipTopInPerMille    = 0;
+    stVpAttrib.dwWidthInPercent       = 100;
+    stVpAttrib.dwHeightInPercent      = 100;
+    stVpAttrib.iOffsetPosX            = 0;
+    stVpAttrib.iOffsetPosY            = 0;
+    if (GLD_bCreateViewport(g_hDeviceHandle, &stVpAttrib, &g_hViewport) == 0
+        || GLD_bGiveSpecificAttributesToViewport(g_hDeviceHandle, g_hViewport, (void *)&g_Attributes3D) == 0)
+        return FALSE;
+
+    if (g_Attributes3D.p_stCam != NULL)
+        GLI_xAdjustCameraToViewport(g_hDeviceHandle, g_hViewport, g_Attributes3D.p_stCam);
+    return TRUE;
+}
+
+/* 0x004023F0 */
+static int GAM_fn_bCreateMainWindow(void)
+{
+    SDL_WindowFlags ulFlags = 0;
+
+    if (GLI_fn_lIsFullScreenMode())
+        ulFlags |= SDL_WINDOW_BORDERLESS;
+    if (REGRESS_fn_bActive())   /* behind the other windows, never with the focus: tools/ref/hook.c */
+        ulFlags |= SDL_WINDOW_NOT_FOCUSABLE | SDL_WINDOW_UTILITY;
+    gs_p_stWindow = SDL_CreateWindow(GAM_C_szTitle, GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), ulFlags);
+    if (gs_p_stWindow == NULL)
+    {
+        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, MB_ICONEXCLAMATION);
+        return 0;
+    }
+    return fn_bCreateMainDisplayScreen();
+}
+
+/* the game's files are next to the program */
+static void fn_vGoToGameDirectory(void)
+{
+    extern char g_szTrueExePath[];      /* without a separator at the end */
+
+    SDL_strlcpy(g_szTrueExePath, SDL_GetBasePath(), 260);
+    chdir(g_szTrueExePath);
+    g_szTrueExePath[strlen(g_szTrueExePath) - 1] = 0;
+}
+
+/* 0x00401E90 (WinMain) */
+int GAM_fn_iMain(int argc, char **argv)
+{
+    int i;
+
+    for (i = 1; i < argc; i++)
+    {
+        SDL_strlcat(gs_szCmdLine, argv[i], sizeof(gs_szCmdLine));
+        SDL_strlcat(gs_szCmdLine, " ", sizeof(gs_szCmdLine));
+    }
+    fn_vGoToGameDirectory();
+    FIL_fn_vInitUserFolder();
+    if (!SDL_Init(SDL_INIT_VIDEO))
+    {
+        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, MB_ICONEXCLAMATION);
+        return -1;
+    }
+    GAM_PC_fn_vInitModulesWhenInitApplication();
+    if (!GAM_fn_bCreateMainWindow())
+        return -1;
+    GLI_xInitGli();
+    GLD_bClearDevice(g_hDeviceHandle);
+    GLD_bFlipDeviceWithSynchro(g_hDeviceHandle, C_NoSynchro);
+    SDL_HideCursor();
+    fn_uiEngineMainLoop();
+    FUN_00401480();
+    GLI_vCloseGli();
+    fn_vChangeEngineMode(EM_ModeStoppingProgram);
+    GLD_bReleaseViewportAndDevice(g_hDeviceHandle, g_hViewport);
+    fn_vDesinitEngineWhenLeaveApplication();
+    SDL_DestroyWindow(gs_p_stWindow);
+    SDL_Quit();
+    return 0;
+}

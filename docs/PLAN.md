@@ -1,0 +1,175 @@
+# raymanm-pc-sdl: plan
+
+A portable engine for Rayman M / Rayman Arena (PC), hard-forked from the byte-matching decompilation.
+Windows and Linux first, then 64-bit, macOS and ARM64. No game data in the repository.
+
+This file holds the decisions, the phases and the state.
+Boxes are ticked only when the item's proof has run. Findings and next steps go into **State** at the end.
+
+## Decisions (user, 2026-12-28)
+
+1. **Hard fork.** One import from the working tree of [raymanM-pc-decomp](https://github.com/Torisutan/raymanM-pc-decomp). No upstream remote, no merging.
+   A later decomp fix is ported by hand as a normal commit.
+2. **Retail network compatibility only where it is useful.** It is a test tool first (port against retail finds
+   bugs) and is kept while it costs nothing. If it blocks a fix, a security check or a better protocol, it goes.
+   Breaking it needs a protocol version check, so that mismatched games refuse each other cleanly, and a line
+   under State.
+3. **One renderer.** Written directly in `GLI` on SDL_GPU (confirmed "for now", 2026-12-29; the alternative was OpenGL 3.3). No driver interface, function table, backend switch or
+   renderer DLLs as in the Rayman 2 port. Its renderers are not a dependency (they are being rewritten).
+4. **LAN first, online later.** Online play is the last phase and does not block the others.
+5. **SSE arithmetic is bit-identical to retail**, as in the Rayman 2 port. The builds use SSE2; where VC6 kept a value on
+   the x87 stack (53 bits) the code computes in `double` and rounds to float exactly where the retail code stores it.
+   A float rounding difference against the reference is a bug, not an accepted deviation.
+6. **gcc, clang and MSVC (user, 2026-12-29).** The port builds with all three at their strictest warnings, and runs under
+   AddressSanitizer to find bugs.
+
+## Rules
+
+- Keep the engine's modules, file layout, data structures and naming style (CPA: `fn_v`, `p_st`, `ul`, `/* */`).
+- No layers the port does not need: no DLL export machinery, console or editor branches, or build option for
+  something that is always on. Removed code is deleted, not fenced; the decomp keeps the original.
+- Platform code calls SDL directly in the module that owns it. No emulation of Win32 APIs, no `#define` of Win32 names.
+- Never guess a name. `FUN_`/`DAT_` stay until evidence names them. Keep the retail address comments.
+- A departure from retail behaviour gets a row in `docs/DEVIATIONS.md`; every original bug found gets one in `docs/BUGS.md`,
+  every error of the decompilation one in `docs/DECOMP_ERRORS.md`, also when it is not fixed yet.
+- One concern per commit.
+
+## Measured (2026-12-28)
+
+- 7115 of 7151 functions byte-exact; the other 36 have inexact text with the same behaviour. 15 of them are in the
+  decomp's `tools/link/drafts`, placed by their addresses.
+- The decomp's VC6 link runs: menus, training, race start, a whole battle, clean exit.
+- clang-cl syntax check, samples only: C files 44 of 60 clean with relaxed flags, the rest nearly all conflicting
+  declarations. C++ files 0 of 64 clean, largely because of STLport's namespace `_STL`. Implicit declarations were
+  only warnings in the relaxed run; on 64-bit each one that returns a pointer is a bug.
+- 64-bit: 59 pointer/integer cast warnings in a quarter of the C files.
+- Direct3D 8 calls: `GLI`, mostly `GLI/Specif` (about 40 methods, fixed function, one vertex declaration).
+  Bink: `VID/Specif/VID_Specif.c`.
+  Sockets: `NET/netgamesocket.cpp`, `netgameudp.cpp` and a few small users. ICMP: `NET/netgameping.cpp`.
+- Level data: `.lvl` image plus `.ptr` pointer table, read by `MNC/load/loadarea.c` and `PLD/pld_call.c`.
+- Network: 77 files, about 20,000 lines. Bit-packed messages (`netbits`), shared variables (`netshared*`), dead
+  reckoning (`netreckon`), LAN list by UDP (`netlan*`, `netgamelan*`), Ubi.com service (`netgame*`, `netonline`).
+  The LAN list is constructed with 0xA028 (41000), which is its UDP port (`docs/NETWORK.md`).
+
+## Phases
+
+### Phase 0: import and reference
+- [x] git repository, `.gitignore` (game data, `build/`, `local.json`), `.gitattributes`, a short `CLAUDE.md`
+- [x] import `src/`, `include/` with the drafts merged in, as `tools/link/linkexe.py` does it. First commit is the
+      untouched import and names the decomp commit
+- [x] third-party notices; the licence of every imported or linked part recorded (STLport headers, IJG JPEG)
+- [x] frozen reference: the decomp's linked VC6 exe, copied with its map to `build/ref/`, hash recorded
+- [x] test harness: scripted input, virtual clock, fixed random seed, one state hash per frame, runs unattended
+      without taking focus. Scenarios: menu, training, race, battle
+- [x] proof: the reference gives identical hashes in two runs of every scenario
+
+### Phase 1: modern 32-bit build
+- [x] CMake with MSVC and clang-cl, Win32, Direct3D 8 still in place
+- [x] one declaration per function, in its module's header; implicit declarations and conflicting types are errors
+- [x] C++: standard containers in place of STLport `_STL`; the sound library's own containers out of namespace `std`
+- [x] third-party libraries from vcpkg (JPEG, PNG); D3DX8 use listed for Phase 4
+- [x] CD check, SafeDisc markers and the `maplay` decoder removed
+- [x] inline assembly replaced by portable C, each form checked against the assembly's results
+- [x] SSE arithmetic bit-identical (decision 5): functions checked against their VC6 build on seeded records, then the first
+      differing value of each scenario followed to its site until none is left
+- [x] a sweep that loads every level and runs it for a while, for the reference and the port
+- [x] proof: all scenarios and the level sweep equal the reference in every field, with MSVC and with clang-cl; only a
+      logged deviation (`docs/DEVIATIONS.md`) may differ
+
+### Phase 2: LAN baseline
+- [x] map of the network code: session life cycle, message types, ports, threads, clocks, script entry points
+      (`docs/NETWORK.md`)
+- [x] two instances on one machine: host, list, join, race to the end, leave, host quits (a LAN battle does not exist,
+      `docs/NETWORK.md`; leaving and restarting fail in the original, `docs/BUGS.md`)
+- [x] the port against the reference exe; packets recorded as test data
+- [x] encode/decode tests for `netbits` and every message type from the recordings (`tools/nettest.py`)
+- [x] proof: an unattended two-instance LAN scenario that later phases run as a gate (the four `lan` scenarios, also with
+      `--peer` both ways: `docs/TESTING.md`)
+
+### Phase 3: SDL3 platform
+- [x] window, events and main loop; timers and threads; keyboard, mouse, gamepads
+- [x] files, paths, settings and saves in a per-user folder; case-insensitive lookup for Linux
+- [x] sound output through SDL audio streams (`SND/sndoutput.cpp`) in place of `snddsound.cpp`
+- [x] videos: Bink through FFmpeg (LGPL parts only, `ports/ffmpeg`, linked statically); a missing or broken one is skipped
+- [x] proof: scenarios and LAN gate unchanged; sound level per second equal to the recording before the change
+
+### Phase 4: the renderer
+- [x] inventory of the D3D8 states, vertex formats, texture formats and blend modes actually used (`docs/RENDERER.md`)
+- [x] SDL_GPU written into `GLI` in place of the D3D8 calls, on a branch until complete; D3DX8 uses replaced
+- [x] compared by screenshot with the Phase 3 exe (kept as a binary, never as a run-time switch)
+- [x] D3D8 code deleted in the same merge
+- [x] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
+
+### Phase 5: Linux and robust LAN
+- [ ] Linux 32-bit build with clang and gcc; scenarios against the reference's baseline
+- [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
+- [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
+- [ ] sockets portable (Winsock / BSD), threads and shared-memory objects of the network code portable
+- [ ] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address
+- [ ] LAN entry in the main menu, in the front end's own style (see State)
+- [ ] ping without `ICMP.dll`
+- [ ] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
+- [ ] behaviour under delay, loss and disconnects measured
+- [ ] proof: Windows against Linux LAN game; fuzz run without findings; retail compatibility stated either way
+
+### Phase 6: 64-bit
+- [ ] pointer-in-integer sites fixed; warnings for them are errors
+- [ ] level loader that converts the 32-bit image to native structures, using the `.ptr` tables and typed layouts
+- [ ] Windows x64, Linux x86_64, then ARM64 and macOS
+- [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
+
+### Phase 7: player features
+- [ ] widescreen with 4:3 interface, high resolutions
+- [ ] rendering above 60 fps by interpolation; game logic and network clock untouched
+- [ ] gamepad hotplug, port settings
+- [ ] proof: scenarios unchanged with every feature off; LAN gate with mixed frame rates
+
+### Phase 8: online
+- [ ] map of the Ubi.com login, lobby and arena protocol
+- [ ] decision with the user: existing emulator (`ubi-gs`, `ubisoft_gameservice`), own small lobby/relay, or both
+- [ ] configurable server address; no default server without the user's decision
+- [ ] proof: a race between two networks
+
+## State
+
+- **Next:** Phase 5, first item (WSL has gcc, clang and the 32-bit libraries). Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+  (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
+  input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
+  `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
+  `docs/BUGS.md`: the host never hears that a player has left, a second race does not start.
+- **SSE bit-identical:** the precision stands in the source (`double` where the original kept a value on the FPU stack, a rounding where
+  it stored one), so no compiler option is needed. MSVC and clang give the reference's line in every frame of the 12 scenario runs
+  and the sweep of all 29 levels, and `tools/mathtest.py` compares 68 functions and tables with the original compiler's code, 20000 records
+  each: all equal. How to find a difference: `docs/TESTING.md`. gcc follows in Phase 5; the last digits of `sin`, `cos` and `acos`
+  belong to each system's C library, so Linux needs a look at them.
+- The game data has no JPG or PNG file; both readers were tested with made ones against another decoder.
+- **Test machine (user, 2026-12-29):** a Raspberry Pi 4 (64-bit, runs 32-bit ARM too) for LAN games between two machines and for ARM64.
+- **Started:** trial compile for 32-bit Linux: 54 of 464 files pass; nearly all errors are the types of `windows.h` (`BOOL`, `DWORD`,
+  `HWND`), `new.h` and missing C++ headers of the 32-bit gcc.
+- **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** The shipped game has no way to its LAN mode
+  (`docs/NETWORK.md`). So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
+  menu and its texts with the spelling corrected; the race itself through `itribe_gamemode` 6 as the original's scripts expect it.
+- **Public repository (user, 2026-12-29):** github.com/Torisutan/raymanm-pc-sdl. Its history begins with a cleaned state; comments name no
+  private paths or reference sources, and that stays a rule for every commit.
+- **Blocked:** nothing.
+- **Findings:**
+  - SDL_GPU against Direct3D 8 (the Phase 3 exe): all levels at five moments each and the scenarios, at most 0.15 % of the pixels of
+    a picture more than 24 of 255 apart; 42 made scenes (`tests/rendertest.c`). Fog is limited to 0..1 per pixel and counts the distance
+    behind the camera too, as Direct3D does today: seen in `bonus`. A frame of play takes 2.6 ms instead of 4.3 (race) and
+    2.0 instead of 4.4 (battle), one game at a time at 640 x 480. Not seen by a test: full screen. Vulkan
+    (`SDL_GPU_DRIVER=vulkan`) gives the same pictures to 0.01 of 255; without the variable SDL takes Direct3D 12 on Windows.
+  - Sound level before and after SDL (peak meter of the program, a value per frame at 60 frames a second, four scenarios, 223 s):
+    means within 0.06 dB, seconds 0.3 dB apart in the median and 1 dB at most, about as far as two runs of one build. That is against DirectSound
+    with one event for each half; as it was, it lost its place in the music in most runs (`docs/BUGS.md` 11), up to 2.3 dB in a second.
+    At the end of Phase 3 against the same recording: means within 0.11 dB, seconds 0.25 to 0.4 dB apart in the median and 1.4 dB
+    at most; two runs of the old build are 0.13 to 0.6 dB apart in the median and up to 3.2 dB. Equal within that, not exactly.
+  - Videos against retail's `binkw32.dll`: all 7666 pictures of the four files, 0.5 of 255 apart in the mean, 99.99 % within 4; the sound
+    equal to 16-bit rounding (a few overdriven peaks of the intro apart); a picture every 40 ms as with Bink; its volume is linear too.
+  - Before anything is given to others: FFmpeg is linked statically, so the LGPL asks for the means to link the game again with another
+    FFmpeg (the source of the port, or its object files) and for the licence text next to the game.
+  - How to test: `docs/TESTING.md`. The four scenarios are identical in repeated runs of the reference, under load too.
+  - The sound library's programs call `rand()` in the engine thread at times that depend on real playback, so they move the
+    engine's random numbers (effects only). Its draws need a stream of their own in the port as well.
+  - `clock()` in `NET` (session time) is processor time on Linux: Phase 5 has to replace it.
+  - AI scripts can ask whether a sound is playing (`src/AI/AiFuncSound.c`): real time can reach the game state there.
+  - The frame limiter `FUN_0040E3A0` waits in a loop on the clock; it is also the place of the present.

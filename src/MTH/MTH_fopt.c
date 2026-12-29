@@ -1,0 +1,68 @@
+#include <math.h>
+#include "acp_base.h"
+#include "MTH/MTH_flt.h"
+
+unsigned long MTH_g_a2048_fInvSquareRootTable[2048];
+unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
+unsigned long MTH_g_a1024_fInverse[1024];
+
+unsigned char MTH_g_bTablesInitialised = 0;
+
+
+/* 0x0053B340 */
+void MTH_PC_vBuildSquareRootTable(void)
+{
+    float xTmp;
+    int   i;
+    for (i = 0; i < 1024; i++) {
+        xTmp = sqrt(i * (1.0 / 1024.0f) + 1.0);
+        MTH_g_a2048_fSquareRootTable[i + 1024] = *(long *)&xTmp & 0x7FFFFF;
+        xTmp = (double)(sqrt(2.0) * sqrt(i * (1.0 / 1024.0f) + 1.0));
+        MTH_g_a2048_fSquareRootTable[i] = *(long *)&xTmp & 0x7FFFFF;
+    }
+}
+
+/* 0x0053B3B0 */
+void MTH_PC_vBuildInverseTable(void)
+{
+    long  i;
+    double xValue;
+    float xInverse;
+
+    for (i = 0; i < 1024; i++) {
+        xValue = (double)i / 1024.0f;
+        xInverse = 1.0f / (xValue + 1.0f);
+        MTH_g_a1024_fInverse[i] = *(unsigned long *)&xInverse & 0x7FFFFF;
+    }
+    MTH_g_a1024_fInverse[0] = 0x800000;
+}
+
+
+void MTH_PC_vBuildSquareRootTable(void);
+
+void MTH_PC_vBuildInvSquareRootTable(void);
+
+/* 0x0053B400 */
+void MTH_PC_vBuildInvSquareRootTable(void)
+{
+    float xTmp;
+    int   i;
+    for (i = 0; i < 1024; i++) {
+        xTmp = (double)(2.0 / sqrt(i * (1.0 / 1024.0f) + 1.0));
+        MTH_g_a2048_fInvSquareRootTable[i + 1024] = *(unsigned long *)&xTmp & 0x7FFFFF;
+        xTmp = (double)(sqrt(2.0) / sqrt(i * (1.0 / 1024.0f) + 1.0));
+        MTH_g_a2048_fInvSquareRootTable[i] = (*(unsigned long *)&xTmp & 0x7FFFFF) + 0x800000;
+    }
+    MTH_g_a2048_fInvSquareRootTable[1024] = 0x800000;
+}
+
+/* 0x0053B480 */
+void MTH_fn_vInit(void)
+{
+    if (MTH_g_bTablesInitialised == 0) {
+        MTH_PC_vBuildSquareRootTable();
+        MTH_PC_vBuildInverseTable();
+        MTH_PC_vBuildInvSquareRootTable();
+        MTH_g_bTablesInitialised = 1;
+    }
+}

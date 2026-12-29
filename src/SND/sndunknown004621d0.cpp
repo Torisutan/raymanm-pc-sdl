@@ -1,0 +1,125 @@
+#include "SND/sndcunknown0046db60.hpp"
+#include "SND/SND.h"
+#include "SND/sndfile.h"
+#include "SND/sndunknown004621d0.h"
+
+using namespace usnd;
+
+static CUnknown0046DB60 DAT_00626A70;
+
+/* 0x004622A0 */
+extern "C" SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir)
+{
+    SndBool bResult = 0;
+
+    if (DAT_00626A70.FUN_004622D0(czDir))
+        bResult = 1;
+    return bResult;
+}
+
+/* 0x004623C0 */
+extern "C" SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir)
+{
+    SndBool bResult = 0;
+
+    if (DAT_00626A70.FUN_004623F0(czDir))
+        bResult = 1;
+    return bResult;
+}
+
+/* 0x004624E0 */
+extern "C" SndBool SND_CALL SND_fn_bResolveFileName(const char *szName, char *szPath)
+{
+    SndBool bResult = 0;
+
+    if (DAT_00626A70.FUN_00462510(szPath, szName))
+        bResult = 1;
+    return bResult;
+}
+
+/* 0x00462800 */
+extern "C" SndBool SND_CALL SND_fn_vResolveFileName(char *RelativeName, char *AbsoluteName)
+{
+    return SND_fn_bResolveFileName(RelativeName, AbsoluteName);
+}
+
+/* 0x00462810 */
+extern "C" void SND_CALL SND_fn_vPurgeDataDirectory(void)
+{
+    char szDirectory[0x100];
+
+    DAT_00626A70.FUN_0046E000();
+    if (SND_fn_bGetCurrentDirectory(szDirectory, sizeof(szDirectory)))
+        DAT_00626A70.FUN_004622D0(szDirectory);
+}
+
+/* 0x00462850 */
+extern "C" SndBool SND_CALL SND_fn_bGetOneDataDirectory(int id, char *czDir, int iMaxChar)
+{
+    return 0;
+}
+
+/* 0x00462860 */
+extern "C" int SND_CALL SND_fn_iGetNumberOfDataDirectory(void)
+{
+    return DAT_00626A70.m_oDirectories.size();
+}
+
+/* 0x00462880 */
+extern "C" int SND_CALL SND_fn_iGetIdDataDirectory(const char *szDir)
+{
+    return -1;
+}
+
+/* 0x00462890 */
+extern "C" SndBool SND_CALL SND_fn_bIsDataDirectory(const char *szDir)
+{
+    SndBool bResult = 0;
+
+    if (DAT_00626A70.FUN_004628C0(szDir))
+        bResult = 1;
+    return bResult;
+}
+
+extern "C" SndBool SND_CALL SND_fn_bSetCurrentDirectory(char *czDir)
+{
+    return 0;
+}
+
+extern "C" void SND_CALL SND_fn_vSetSoftDirectory(char *czDir)
+{
+}
+
+extern "C" char * SND_CALL SND_fn_szGetSoftDirectory(void)
+{
+    return 0;
+}
+
+extern "C" tdhSndFile SND_CALL SND_fn_hOpenFileReadSnd(char *czFileName)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwReadFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwSeekFileSnd(tdhSndFile hSndFile, unsigned long dwOffset, unsigned long dwOrigin)
+{
+    return 0;
+}
+
+extern "C" void SND_CALL SND_fn_vCloseFileSnd(tdhSndFile hSndFile)
+{
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwFileSndLength(tdhSndFile hSndFile)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwWriteFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+{
+    return 0;
+}

@@ -1,0 +1,364 @@
+#include "CPA_std.h"
+#include <string.h>
+#include "IPT/IPT.h"
+#include "IPT/IPT_KDef.h"
+#include "IPT/IPT_Anal.h"
+#include "IPT/IPT_Cmd.h"
+#include "INO/INO.h"
+#include "INO/Specif/PC_INO.h"
+
+#define IPT_C_lCommandLineLength      78
+#define IPT_C_lCommandLineHistoric    10
+#define IPT_C_ucMaxCommandParameters  10
+
+char          DAT_007C7140[IPT_C_lCommandLineLength];
+char          DAT_007C718E[IPT_C_lCommandLineLength];
+char          DAT_007C71DC[IPT_C_ucMaxCommandParameters][IPT_C_lCommandLineLength];
+unsigned char DAT_007C74E8;
+
+static char *DAT_005ADFB8 = "";
+
+/* 0x00406820 */
+void IPT_fn_vClearCommandLines(void)
+{
+    unsigned long i;
+
+    for (i = 0; i < IPT_C_lCommandLineHistoric; i++)
+        IPT_g_hInputStructure.szLastLineCommand[i][0] = 0;
+}
+
+/* 0x00406840 */
+void IPT_fn_vInitCommandClearLines(struct IPT_tdstEntryElement_ *hClearCommandMode)
+{
+    IPT_g_hInputStructure.hClearCommandMode = hClearCommandMode;
+}
+
+/* 0x00406850 */
+void IPT_fn_vInitCommandLinesSwapper(struct IPT_tdstEntryElement_ *hSwapCommandMode)
+{
+    IPT_g_hInputStructure.hSwapCommandMode = hSwapCommandMode;
+}
+
+/* 0x00406860 */
+char *IPT_fn_szGetInternalCommandLine(void)
+{
+    return IPT_g_hInputStructure.szInternLineCommand;
+}
+
+/* 0x00406870 */
+char *IPT_fn_szGetCommandLine(void)
+{
+    return IPT_g_hInputStructure.szLineCommand;
+}
+
+/* 0x00406880 */
+void IPT_fn_vDecomposeCommandLine(void)
+{
+    char *szLine;
+    char *szSource;
+    char *szDest;
+    char c;
+    char (*d_szParameter)[IPT_C_lCommandLineLength] = DAT_007C71DC;
+
+    szLine = IPT_g_hInputStructure.szLineCommand;
+    IPT_fn_vCleanString(szLine);
+
+    strcpy(DAT_007C7140, IPT_g_hInputStructure.szLineCommand);
+    if (strchr(DAT_007C7140, ' '))
+        *strchr(DAT_007C7140, ' ') = 0;
+
+    if (strchr(IPT_g_hInputStructure.szLineCommand, ' '))
+        strcpy(DAT_007C718E, strchr(IPT_g_hInputStructure.szLineCommand, ' ') + 1);
+
+    for (DAT_007C74E8 = 0; DAT_007C74E8 < IPT_C_ucMaxCommandParameters; DAT_007C74E8++)
+    {
+        szLine = strchr(szLine, ' ');
+        if (szLine == NULL)
+            break;
+        szLine++;
+        szSource = szLine;
+        szDest = d_szParameter[DAT_007C74E8];
+        do
+        {
+            c = *szSource++;
+            *szDest++ = c;
+        } while (c);
+        if (strchr(DAT_007C71DC[DAT_007C74E8], ' '))
+            *strchr(DAT_007C71DC[DAT_007C74E8], ' ') = 0;
+    }
+}
+
+/* 0x00406990 */
+unsigned char IPT_fn_bIsCommandValid(struct IPT_tdstCommandElement_ *hCommand)
+{
+    unsigned char bReturn = 0;
+
+    if (hCommand != NULL && hCommand->ucState)
+        bReturn = 1;
+    return bReturn;
+}
+
+/* 0x004069B0 */
+char *IPT_fn_szCommandLineAction(void)
+{
+    return DAT_007C7140;
+}
+
+/* 0x004069C0 */
+char *IPT_fn_szCommandLineAllParameters(void)
+{
+    return DAT_007C718E;
+}
+
+/* 0x004069D0 */
+char *IPT_fn_szCommandLineAllParametersFrom(unsigned long ulParameter)
+{
+    char         *szParameters = DAT_007C718E;
+    unsigned long i;
+
+    for (i = 0; i < ulParameter; i++)
+        szParameters = strchr(szParameters, ' ') + 1;
+    return szParameters;
+}
+
+/* 0x00406A00 */
+char *IPT_fn_szCommandLineParameter(long lParameter)
+{
+    return DAT_007C71DC[lParameter];
+}
+
+/* 0x00406A20 */
+unsigned char IPT_fn_ucCommandLineNumberOfParameters(void)
+{
+    return DAT_007C74E8;
+}
+
+/* 0x00406A30 */
+void IPT_fn_vCleanString(char *szString)
+{
+    long i;
+
+    _strupr(szString);
+    while (szString[0] == ' ')
+        strcpy(szString, szString + 1);
+    while (szString[strlen(szString) - 1] == ' ')
+        szString[strlen(szString) - 1] = 0;
+    for (i = 0; i < (long)strlen(szString) - 1; i++)
+        if (szString[i] == ' ' && szString[i + 1] == ' ')
+        {
+            strcpy(&szString[i], &szString[i + 1]);
+            i--;
+        }
+}
+
+/* 0x00406AF0 */
+char IPT_fn_cSearchCommandInCommandList(void)
+{
+    char          cReturn = -1;
+    unsigned long i;
+
+    for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
+        if (strcmp(IPT_fn_szCommandLineAction(), IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommand) == 0)
+        {
+            if (DAT_007C74E8 >= IPT_g_hInputStructure.d_stCommandElementArray[i].ucNumberOfParamMin
+                && DAT_007C74E8 <= IPT_g_hInputStructure.d_stCommandElementArray[i].ucNumberOfParamMax)
+            {
+                cReturn = 1;
+                IPT_g_hInputStructure.d_stCommandElementArray[i].ucState = 1;
+            }
+            else
+                cReturn = -2;
+        }
+    return cReturn;
+}
+
+/* 0x00406BA0 */
+void IPT_fn_vSearchValidCommandByLetters(void)
+{
+    struct IPT_tdstCommandElement_ *hCommand;
+    unsigned char bBegin = 0;
+    unsigned char bFound = 0;
+    unsigned long i;
+
+    if (IPT_g_hInputStructure.hSearchedCommand == NULL)
+    {
+        IPT_g_hInputStructure.hSearchedCommand = IPT_g_hInputStructure.d_stCommandElementArray;
+        bBegin = 1;
+    }
+    for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
+    {
+        hCommand = &IPT_g_hInputStructure.d_stCommandElementArray[i];
+        if (bBegin && !bFound && strncmp(IPT_g_hInputStructure.szSearchedLineCommand, hCommand->p_szCommand, strlen(IPT_g_hInputStructure.szSearchedLineCommand)) == 0)
+        {
+            bFound = 1;
+            strcpy(IPT_g_hInputStructure.szInternLineCommand, hCommand->p_szCommand);
+            IPT_g_hInputStructure.hSearchedCommand = hCommand;
+        }
+        if (hCommand == IPT_g_hInputStructure.hSearchedCommand)
+            bBegin = 1;
+    }
+    if (!bFound)
+    {
+        IPT_g_hInputStructure.hSearchedCommand = NULL;
+        strcpy(IPT_g_hInputStructure.szInternLineCommand, IPT_g_hInputStructure.szSearchedLineCommand);
+    }
+}
+
+/* 0x00406DE0 */
+unsigned long IPT_fn_ulGetNumberOfCommand(void)
+{
+    return IPT_g_hInputStructure.ulNumberOfCommandElement;
+}
+
+/* 0x00406DF0 */
+void IPT_fn_vGetCommandeSyntaxe(unsigned long ulCommand, char **p_szCommand, long *p_lParamMin, long *p_lParamMax, char **p_szHelpLine)
+{
+    IPT_tdstCommandElement *hCommand = &IPT_g_hInputStructure.d_stCommandElementArray[ulCommand];
+
+    *p_szCommand = hCommand->p_szCommand;
+    *p_szHelpLine = hCommand->p_szHelpLine;
+    *p_lParamMin = hCommand->ucNumberOfParamMin;
+    *p_lParamMax = hCommand->ucNumberOfParamMax;
+}
+
+/* 0x004067E0 */
+void IPT_fn_vInitCommandLines(void)
+{
+    unsigned long i;
+
+    IPT_g_hInputStructure.szLineCommand[0] = 0;
+    IPT_g_hInputStructure.szInternLineCommand[0] = 0;
+    IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+    IPT_g_hInputStructure.hSearchedCommand = NULL;
+    IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
+    IPT_g_hInputStructure.hSwapCommandMode = NULL;
+    IPT_g_hInputStructure.hClearCommandMode = NULL;
+    for (i = 0; i < IPT_C_lCommandLineHistoric; i++)
+        IPT_g_hInputStructure.szLastLineCommand[i][0] = 0;
+}
+
+/* 0x00406CD0 */
+char *IPT_fn_szFindPreviousCommandInHistoric(void)
+{
+    char *szCommand = DAT_005ADFB8;
+
+    if (IPT_g_hInputStructure.lIndexInHistoricCommand == IPT_C_lCommandLineHistoric)
+        IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
+    else
+        IPT_g_hInputStructure.lIndexInHistoricCommand++;
+    if (IPT_g_hInputStructure.szLastLineCommand[IPT_g_hInputStructure.lIndexInHistoricCommand][0] == 0)
+        IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
+    else
+    {
+        szCommand = IPT_g_hInputStructure.szLastLineCommand[IPT_g_hInputStructure.lIndexInHistoricCommand];
+        if (IPT_g_hInputStructure.lIndexInHistoricCommand == IPT_C_lCommandLineHistoric - 1)
+            IPT_g_hInputStructure.lIndexInHistoricCommand = -1;
+    }
+    return szCommand;
+}
+
+/* 0x00406D30 */
+char *IPT_fn_szFindNextCommandInHistoric(void)
+{
+    char *szCommand = DAT_005ADFB8;
+
+    if (IPT_g_hInputStructure.lIndexInHistoricCommand == -1)
+        IPT_g_hInputStructure.lIndexInHistoricCommand = IPT_C_lCommandLineHistoric - 1;
+    else
+        IPT_g_hInputStructure.lIndexInHistoricCommand--;
+    if (IPT_g_hInputStructure.szLastLineCommand[IPT_g_hInputStructure.lIndexInHistoricCommand][0] == 0)
+    {
+        for (IPT_g_hInputStructure.lIndexInHistoricCommand = IPT_C_lCommandLineHistoric - 1;
+             IPT_g_hInputStructure.lIndexInHistoricCommand != 0 && IPT_g_hInputStructure.szLastLineCommand[IPT_g_hInputStructure.lIndexInHistoricCommand][0] == 0;
+             IPT_g_hInputStructure.lIndexInHistoricCommand--);
+        IPT_g_hInputStructure.lIndexInHistoricCommand++;
+    }
+    else
+    {
+        if (IPT_g_hInputStructure.lIndexInHistoricCommand != -1)
+            szCommand = IPT_g_hInputStructure.szLastLineCommand[IPT_g_hInputStructure.lIndexInHistoricCommand];
+        if (IPT_g_hInputStructure.lIndexInHistoricCommand == 0)
+        {
+            for (IPT_g_hInputStructure.lIndexInHistoricCommand = IPT_C_lCommandLineHistoric;
+                 IPT_g_hInputStructure.lIndexInHistoricCommand != 0 && IPT_g_hInputStructure.szLastLineCommand[IPT_g_hInputStructure.lIndexInHistoricCommand][0] == 0;
+                 IPT_g_hInputStructure.lIndexInHistoricCommand--);
+            IPT_g_hInputStructure.lIndexInHistoricCommand++;
+        }
+    }
+    return szCommand;
+}
+
+/* 0x00406C80 */
+void IPT_fn_vAddCommandLineInHistoric(char *szCommand)
+{
+    unsigned long i;
+
+    IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
+    for (i = IPT_C_lCommandLineHistoric - 2; i >= 1; i--)
+        strcpy(IPT_g_hInputStructure.szLastLineCommand[i + 1], IPT_g_hInputStructure.szLastLineCommand[i]);
+    strcpy(IPT_g_hInputStructure.szLastLineCommand[1], szCommand);
+}
+
+/* 0x004065D0 */
+char IPT_fn_cReadCommand(void)
+{
+    INO_tdhDevice         hDevice = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
+    INO_tdstKeyboardState *p_stState;
+    char                  cReturn = 0;
+    char                  cKey;
+    unsigned long         i;
+
+    if (IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice && INO_M_wReadDevice(hDevice))
+    {
+        for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
+            IPT_g_hInputStructure.d_stCommandElementArray[i].ucState = 0;
+
+        if (IPT_g_hInputStructure.hSwapCommandMode != NULL && (unsigned char)IPT_fn_bIsEntryActionValid(IPT_g_hInputStructure.hSwapCommandMode) == IPT_C_TRUE)
+            cReturn = 2;
+        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 28) || INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 156))
+        {
+            strcpy(IPT_g_hInputStructure.szLineCommand, IPT_g_hInputStructure.szInternLineCommand);
+            IPT_g_hInputStructure.szInternLineCommand[0] = 0;
+            IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+            IPT_g_hInputStructure.hSearchedCommand = NULL;
+            IPT_fn_vAddCommandLineInHistoric(IPT_g_hInputStructure.szLineCommand);
+            IPT_fn_vDecomposeCommandLine();
+            cReturn = IPT_fn_cSearchCommandInCommandList();
+        }
+        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 200))
+            strcpy(IPT_g_hInputStructure.szInternLineCommand, IPT_fn_szFindPreviousCommandInHistoric());
+        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 208))
+            strcpy(IPT_g_hInputStructure.szInternLineCommand, IPT_fn_szFindNextCommandInHistoric());
+        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 15))
+        {
+            if (IPT_g_hInputStructure.szSearchedLineCommand[0] == -1)
+                strcpy(IPT_g_hInputStructure.szSearchedLineCommand, IPT_g_hInputStructure.szInternLineCommand);
+            IPT_fn_vSearchValidCommandByLetters();
+        }
+        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 14))
+        {
+            IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+            IPT_g_hInputStructure.hSearchedCommand = NULL;
+            if (strlen(IPT_g_hInputStructure.szInternLineCommand))
+                IPT_g_hInputStructure.szInternLineCommand[strlen(IPT_g_hInputStructure.szInternLineCommand) - 1] = 0;
+        }
+        else
+        {
+            cKey = IPT_fn_cGetValidAsciiKey(" ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-+*/.=$^%!:_[]{}()");
+            if (cKey)
+            {
+                IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+                IPT_g_hInputStructure.hSearchedCommand = NULL;
+                i = strlen(IPT_g_hInputStructure.szInternLineCommand);
+                if (i < IPT_C_lCommandLineLength - 1)
+                {
+                    IPT_g_hInputStructure.szInternLineCommand[i] = cKey;
+                    IPT_g_hInputStructure.szInternLineCommand[i + 1] = 0;
+                    _strupr(IPT_g_hInputStructure.szInternLineCommand);
+                }
+            }
+        }
+    }
+    return cReturn;
+}
+

@@ -1,0 +1,655 @@
+/* Regression harness: same input, same engine state per frame, in any build.
+ *
+ *   RM_REGRESS_OUT=FILE     one line per frame: "FRAME HASH name=digest ..", the state the frame before left
+ *   RM_REGRESS_FRAMES=N     the run ends after N frames
+ *   RM_REGRESS_INPUT=FILE   the script, lines "FIRST LAST KEY[,KEY..]", "FIRST @X_Y" (cursor from there on), "FRAME =X_Y_Z"
+ *                           (the main player is placed there, as a script's FixePositionPerso does) or "FRAME END" (the
+ *                           program ends at once, as if it had crashed); "I:" before a line: only for instance I of a LAN
+ *                           game. Frames count from the start of the program; '#' starts a comment
+ *   RM_REGRESS_SHOTS=N,N..  frames whose picture is written
+ *   RM_REGRESS_LEVEL=A,B..  level A takes the place of the first one the game asks for (same data folder); the others
+ *                           follow, each after RM_REGRESS_STAY frames, and the script goes on from the first change again
+ *   RM_REGRESS_DUMP=N       that frame's line is followed by "# NUMBER TYPE FLOATS .." with the matrix of each actor, in hex,
+ *                           "#c NUMBER COMPORT COMPORT" (its normal and its reflex behaviour),
+ *                           "#v NUMBER VARIABLE TYPE BYTES" with each of its designer variables, and
+ *                           "#a NUMBER VARIABLE VALUE .." with each array of integers
+ *   RM_REGRESS_NET=I/N      a LAN game of N instances on this computer, this one is number I and has the address
+ *                           127.G.G.(I+2). At the first change of a level 0 opens a game and the others join it, then
+ *                           all start a network race. From there on they run one after the other, a frame each
+ *   RM_REGRESS_GROUP=G      1 to 65535, the same for the N instances and for no others
+ *   RM_REGRESS_PACKETS=FILE what the game sends and receives, a line each: "FRAME WHAT ADDRESS:PORT HEX", WHAT is
+ *                           sendto, recvfrom, send, recv or connect
+ *
+ * Time is virtual (1/60 s per frame), rand() has a fixed seed and its state is part of the hash. No pointers, handles
+ * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
+ */
+#include "acp_base.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "app/regress.h"
+#include "GAM.h"
+#include "GAM/GameEng.h"
+#include "GAM/Actions/StdGame.h"
+#include "HIE/HieSpObj.h"
+#include "POS/PosPubSt.h"
+#define D_RND_Input_StructureDefine /* the table and the indices are read */
+#include "RND/RND.h"
+#undef D_RND_Input_StructureDefine
+#include "AI.h"
+#include "AI/GSParam.h"
+#include "AI/AI_Struc.h"
+#include "AI/DsgMem.h"
+#include "GAM/GamSave2.h"
+#include "HMU/HMU_Priv.h"
+#include "MEC/MecBase.h"
+#include "MEC.h"
+#include "NET/netsession.h"
+
+#define REGRESS_C_lMaxLines 4096
+#define REGRESS_C_lMaxShots 32
+#define REGRESS_C_ulPolls   64            /* clock reads in one frame that cost no time */
+#define REGRESS_C_ulStart   100000        /* the clock's first value in ms */
+#define REGRESS_C_iMaxNet   4
+#define REGRESS_C_ulGather  30000         /* ms the start of a LAN game takes at most, and counts as */
+#define REGRESS_C_ulFnv     0x811C9DC5UL
+
+typedef struct REGRESS_tdstLine_
+{
+    unsigned long ulFirst, ulLast;
+    int           iNbKeys;                /* 0: the cursor, or one of the two below */
+    int           bPlace, bEnd;
+    MTH3D_tdstVector stPlace;
+    int           a_iKey[8];              /* scan code, 256 = left mouse button */
+    long          lX, lY;
+} REGRESS_tdstLine;
+
+static int              gs_iActive = -1;  /* -1: the environment is not read yet */
+static FILE            *gs_p_stOut;
+static REGRESS_tdstLine gs_a_stLine[REGRESS_C_lMaxLines];
+static int              gs_iNbLines;
+static unsigned long    gs_a_ulShot[REGRESS_C_lMaxShots];
+static int              gs_iNbShots;
+static unsigned long    gs_ulFrame, gs_ulNbFrames = 3600;
+static unsigned long    gs_ulPolls, gs_ulWaited;
+static unsigned long    gs_ulRand = 1;
+static unsigned long    gs_ulDump;
+static char            *gs_szLevel;                         /* the levels still to come */
+static unsigned long    gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
+
+static int              gs_iNet, gs_iNbNet;                 /* RM_REGRESS_NET; 0 instances: no LAN game */
+static unsigned long    gs_ulGroup;
+static int              gs_bSession;                        /* all instances are there */
+static HANDLE           gs_a_hTurn[REGRESS_C_iMaxNet];      /* a semaphore each: its turn */
+static long            *gs_p_lInTurn;                       /* shared: instances that take turns, a bit each */
+
+static const struct { const char *szName; int iCode; } gs_a_stKey[] = {
+    { "ENTER", 0x1C }, { "ESC", 0x01 }, { "SPACE", 0x39 }, { "UP", 0xC8 }, { "DOWN", 0xD0 }, { "LEFT", 0xCB },
+    { "RIGHT", 0xCD }, { "LCTRL", 0x1D }, { "LSHIFT", 0x2A }, { "A", 0x1E }, { "CLICK", 256 }
+};
+
+/* ---- environment and script ---- */
+
+static void fn_vReadLine(char *szLine)
+{
+    REGRESS_tdstLine *p_stLine = &gs_a_stLine[gs_iNbLines];
+    char  szKeys[200];
+    char *szTok;
+    int   i;
+
+    if ((szTok = strchr(szLine, '#')) != NULL)
+        *szTok = 0;
+    if (szLine[0] >= '0' && szLine[0] <= '9' && szLine[1] == ':')
+    {
+        if (szLine[0] - '0' != gs_iNet)
+            return;
+        szLine += 2;
+    }
+    memset(p_stLine, 0, sizeof(*p_stLine));
+    if (sscanf(szLine, "%lu =%f_%f_%f", &p_stLine->ulFirst, &p_stLine->stPlace.xX, &p_stLine->stPlace.xY, &p_stLine->stPlace.xZ) == 4)
+    {
+        p_stLine->bPlace = 1;
+        gs_iNbLines++;
+        return;
+    }
+    if (sscanf(szLine, "%lu %199s", &p_stLine->ulFirst, szKeys) == 2 && strcmp(szKeys, "END") == 0)
+    {
+        p_stLine->bEnd = 1;
+        gs_iNbLines++;
+        return;
+    }
+    if (sscanf(szLine, "%lu @%ld_%ld", &p_stLine->ulFirst, &p_stLine->lX, &p_stLine->lY) == 3)
+    {
+        gs_iNbLines++;
+        return;
+    }
+    if (sscanf(szLine, "%lu %lu %199s", &p_stLine->ulFirst, &p_stLine->ulLast, szKeys) != 3)
+        return;
+    for (szTok = strtok(szKeys, ","); szTok != NULL && p_stLine->iNbKeys < 8; szTok = strtok(NULL, ","))
+    {
+        for (i = 0; i < (int)(sizeof(gs_a_stKey) / sizeof(gs_a_stKey[0])) && strcmp(szTok, gs_a_stKey[i].szName) != 0; i++)
+            ;
+        if (i == (int)(sizeof(gs_a_stKey) / sizeof(gs_a_stKey[0])))
+        {
+            fprintf(gs_p_stOut, "# unknown key %s\n", szTok);
+            continue;
+        }
+        p_stLine->a_iKey[p_stLine->iNbKeys++] = gs_a_stKey[i].iCode;
+    }
+    gs_iNbLines++;
+}
+
+int REGRESS_fn_bActive(void)
+{
+    char *sz, szLine[256];
+    FILE *p_stFile;
+
+    if (gs_iActive >= 0)
+        return gs_iActive;
+    gs_iActive = 0;
+    if ((sz = getenv("RM_REGRESS_OUT")) == NULL || (gs_p_stOut = fopen(sz, "wt")) == NULL)
+        return 0;
+    if ((sz = getenv("RM_REGRESS_FRAMES")) != NULL)
+        gs_ulNbFrames = strtoul(sz, NULL, 10);
+    if ((sz = getenv("RM_REGRESS_DUMP")) != NULL)
+        gs_ulDump = strtoul(sz, NULL, 10);
+    if ((sz = getenv("RM_REGRESS_LEVEL")) != NULL && sz[0] != 0)
+        gs_szLevel = _strdup(sz);
+    if ((sz = getenv("RM_REGRESS_NET")) != NULL
+        && (sscanf(sz, "%d/%d", &gs_iNet, &gs_iNbNet) != 2 || gs_iNbNet > REGRESS_C_iMaxNet || gs_iNet >= gs_iNbNet))
+        gs_iNbNet = 0;
+    if ((sz = getenv("RM_REGRESS_GROUP")) != NULL)
+        gs_ulGroup = strtoul(sz, NULL, 10) & 0xFFFF;
+    if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
+        gs_ulStay = strtoul(sz, NULL, 10);
+    if ((sz = getenv("RM_REGRESS_SHOTS")) != NULL)
+        while (*sz != 0 && gs_iNbShots < REGRESS_C_lMaxShots)
+        {
+            gs_a_ulShot[gs_iNbShots++] = strtoul(sz, &sz, 10);
+            while (*sz != 0 && (*sz < '0' || *sz > '9'))
+                sz++;
+        }
+    if ((sz = getenv("RM_REGRESS_INPUT")) != NULL)
+    {
+        if ((p_stFile = fopen(sz, "rt")) == NULL)
+            fprintf(gs_p_stOut, "# no script %s\n", sz);
+        else
+        {
+            while (gs_iNbLines < REGRESS_C_lMaxLines && fgets(szLine, sizeof(szLine), p_stFile) != NULL)
+                fn_vReadLine(szLine);
+            fclose(p_stFile);
+        }
+    }
+    gs_iActive = 1;
+    return 1;
+}
+
+unsigned long REGRESS_fn_ulFrame(void)
+{
+    return gs_ulFrame;
+}
+
+void REGRESS_fn_vGetInput(REGRESS_tdstInput *p_stInput)
+{
+    REGRESS_tdstLine *p_stLine;
+    unsigned long ulFrame = gs_ulFrame - (gs_ulLastChange - gs_ulFirstChange);
+    int i;
+
+    memset(p_stInput, 0, sizeof(*p_stInput));
+    p_stInput->lMouseX = 320;
+    p_stInput->lMouseY = 240;
+    for (p_stLine = gs_a_stLine; p_stLine < gs_a_stLine + gs_iNbLines; p_stLine++)
+    {
+        if (ulFrame < p_stLine->ulFirst || p_stLine->bPlace || p_stLine->bEnd)
+            continue;
+        if (p_stLine->iNbKeys == 0)
+        {
+            p_stInput->lMouseX = p_stLine->lX;
+            p_stInput->lMouseY = p_stLine->lY;
+        }
+        else if (ulFrame <= p_stLine->ulLast)
+            for (i = 0; i < p_stLine->iNbKeys; i++)
+                if (p_stLine->a_iKey[i] == 256)
+                    p_stInput->bClick = 1;
+                else
+                    p_stInput->a_ucKey[p_stLine->a_iKey[i]] = 0x80;
+    }
+}
+
+int REGRESS_fn_bShot(void)
+{
+    int i;
+
+    for (i = 0; i < gs_iNbShots; i++)
+        if (gs_a_ulShot[i] == gs_ulFrame)
+            return 1;
+    return 0;
+}
+
+/* ---- clock and random numbers ---- */
+
+unsigned long REGRESS_fn_ulClock(int bPoll)
+{
+    if ((bPoll == 1 || (bPoll == 2 && !gs_bSession)) && ++gs_ulPolls > REGRESS_C_ulPolls)
+        gs_ulWaited++;
+    return REGRESS_C_ulStart + gs_ulFrame * 50 / 3 + gs_ulWaited; /* 1000 / REGRESS_C_ulFps */
+}
+
+int REGRESS_fn_iRand(void)
+{
+    gs_ulRand = (gs_ulRand * 214013UL + 2531011UL) & 0xFFFFFFFFUL;
+    return (int)((gs_ulRand >> 16) & 0x7FFF);
+}
+
+/* ---- state hash ---- */
+
+static unsigned long gs_ulHash;
+
+static void fn_vDigest(unsigned long *p_ulDigest, const void *p_vData, unsigned long ulSize)
+{
+    const unsigned char *p_ucData = (const unsigned char *)p_vData;
+
+    for (; ulSize != 0; ulSize--, p_ucData++)
+        *p_ulDigest = ((*p_ulDigest ^ *p_ucData) * 0x01000193UL) & 0xFFFFFFFFUL;
+}
+
+/* 32-bit integers of the engine: the same four bytes on every target */
+static void fn_vDigestLong(unsigned long *p_ulDigest, unsigned long ulValue)
+{
+    unsigned char a_ucValue[4];
+
+    a_ucValue[0] = (unsigned char)ulValue;
+    a_ucValue[1] = (unsigned char)(ulValue >> 8);
+    a_ucValue[2] = (unsigned char)(ulValue >> 16);
+    a_ucValue[3] = (unsigned char)(ulValue >> 24);
+    fn_vDigest(p_ulDigest, a_ucValue, 4);
+}
+
+static void fn_vAdd(const char *szName, unsigned long ulDigest)
+{
+    fn_vDigestLong(&gs_ulHash, ulDigest);
+    fprintf(gs_p_stOut, " %s=%08lx", szName, ulDigest);
+}
+
+static void fn_vDigestMatrix(unsigned long *p_ulDigest, const MAT_tdstTransformation *p_stMatrix)
+{
+    fn_vDigestLong(p_ulDigest, (unsigned long)p_stMatrix->eType);
+    fn_vDigest(p_ulDigest, &p_stMatrix->stTransformMatrix, sizeof(p_stMatrix->stTransformMatrix));
+}
+
+static AI_tdstMind *fn_p_stMindWithDsgVar(tdstEngineObject *p_stObject)
+{
+    AI_tdstMind *p_stMind = p_stObject->h_Brain != NULL ? ((MS_tdxHandleToBrain)p_stObject->h_Brain)->p_stMind : NULL;
+
+    if (p_stMind == NULL || M_GetDsgMem(p_stMind) == NULL || M_GetDsgMem(p_stMind)->p_p_stDsgVar == NULL
+        || M_GetDsgVar(p_stMind) == NULL || M_GetDsgMemBuffer(p_stMind) == NULL)
+        return NULL;
+    return p_stMind;
+}
+
+/* 0: a type that is not compared (pointers, arrays) */
+static unsigned long fn_ulDsgVarSize(AI_tdstMind *p_stMind, unsigned long ulVar)
+{
+    switch (M_GetDsgVarType(p_stMind, ulVar))
+    {
+    case eDsgVarType_Boolean:
+    case eDsgVarType__128To127:
+    case eDsgVarType_0To255:
+        return 1;
+    case eDsgVarType__32768To32767:
+    case eDsgVarType_0To65535:
+        return 2;
+    case eDsgVarType_Integer:
+    case eDsgVarType_PositiveInteger:
+    case eDsgVarType_Float:
+    case eDsgVarType_Caps:
+        return 4;
+    case eDsgVarType_Vector:
+        return 12;
+    default:
+        return 0;
+    }
+}
+
+/* standard game values and the scalar designer variables (no pointers, no arrays) of one actor */
+static void fn_vDigestActor(HIE_tdstSuperObject *p_stActor, unsigned long *p_ulGame, unsigned long *p_ulDsg)
+{
+    tdstEngineObject *p_stObject;
+    MS_tdxHandleToStandardGame h_StdGame;
+    AI_tdstMind *p_stMind;
+    unsigned long i;
+
+    if (p_stActor->ulTypeOfLinkedObject != HIE_C_ulActor || p_stActor->hLinkedObject.p_Void == NULL)
+        return;
+    p_stObject = (tdstEngineObject *)p_stActor->hLinkedObject.p_Void;
+    if ((h_StdGame = p_stObject->h_StandardGame) != NULL)
+    {
+        fn_vDigestLong(p_ulGame, (unsigned long)h_StdGame->otObjectPersonalType);
+        fn_vDigestLong(p_ulGame, h_StdGame->ubf32Capabilities);
+        fn_vDigestLong(p_ulGame, h_StdGame->ulCustomBits);
+        fn_vDigestLong(p_ulGame, h_StdGame->ulAICustomBits);
+        fn_vDigest(p_ulGame, &h_StdGame->ucHitPoints, 1);
+        fn_vDigest(p_ulGame, &h_StdGame->ucHitPointsMax, 1);
+        fn_vDigest(p_ulGame, &h_StdGame->ucMiscFlags, 1);
+        fn_vDigest(p_ulGame, h_StdGame->a_xCustomFloats, sizeof(h_StdGame->a_xCustomFloats));
+        fn_vDigestLong(p_ulGame, (unsigned long)h_StdGame->a_lCustomLongs[0]);
+        fn_vDigestLong(p_ulGame, (unsigned long)h_StdGame->a_lCustomLongs[1]);
+    }
+    if ((p_stMind = fn_p_stMindWithDsgVar(p_stObject)) != NULL)
+        for (i = 0; i < M_GetDsgVar(p_stMind)->ucNbDsgVar; i++)
+            fn_vDigest(p_ulDsg, M_GetDsgVarAddr(p_stMind, i), fn_ulDsgVarSize(p_stMind, i));
+}
+
+static void fn_vHashFrame(void)
+{
+    tdstEngineStructure *p_stEng = &g_stEngineStructure;
+    HIE_tdstSuperObject *p_stChild;
+    unsigned long i, ulNbActors = 0;
+    unsigned long ulEngine = REGRESS_C_ulFnv, ulTimer = REGRESS_C_ulFnv, ulCamera = REGRESS_C_ulFnv;
+    unsigned long ulMatrix = REGRESS_C_ulFnv, ulGame = REGRESS_C_ulFnv, ulDsg = REGRESS_C_ulFnv;
+    unsigned long ulPlayers = REGRESS_C_ulFnv, ulRandom = REGRESS_C_ulFnv;
+
+    gs_ulHash = REGRESS_C_ulFnv;
+    fprintf(gs_p_stOut, "%lu mode=%u lvl=%s", gs_ulFrame - 1, (unsigned)p_stEng->eEngineMode,
+            p_stEng->szLevelName[0] != 0 ? p_stEng->szLevelName : "-");
+    fn_vDigestLong(&ulEngine, (unsigned long)p_stEng->eEngineMode);
+    fn_vDigest(&ulEngine, p_stEng->szLevelName, strlen(p_stEng->szLevelName));
+    fn_vDigest(&ulEngine, p_stEng->szNextLevelName, strlen(p_stEng->szNextLevelName));
+    fn_vDigestLong(&ulEngine, (unsigned long)p_stEng->eInputMode);
+    fn_vDigestLong(&ulEngine, p_stEng->ulDisplayMode);
+    fn_vDigestLong(&ulEngine, (unsigned long)p_stEng->lSubMapNumber);
+    fn_vDigestLong(&ulEngine, p_stEng->ucNumberOfPlayersInMultiMode);
+    fn_vDigestLong(&ulEngine, p_stEng->bEngineIsInPaused);
+    fn_vDigestLong(&ulEngine, p_stEng->ucCurrentLevel);
+    fn_vDigestLong(&ulEngine, p_stEng->bEngineFrozen);
+    fn_vAdd("engine", ulEngine);
+
+    fn_vDigestLong(&ulTimer, p_stEng->stEngineTimer.ulTrameNumber);
+    fn_vDigestLong(&ulTimer, p_stEng->stEngineTimer.ulDeltaTimerCount);
+    fn_vDigestLong(&ulTimer, p_stEng->stEngineTimer.ulUsefulDeltaTime);
+    for (i = 0; i < C_NumberOfCounter; i++)
+        fn_vDigestLong(&ulTimer, p_stEng->stEngineTimer.a_ulCounter[i]);
+    fn_vAdd("timer", ulTimer);
+
+    for (i = 0; i < RND_C_MaxIndex; i++)
+        fn_vDigestLong(&ulRandom, RND_g_stRandomStructure.a_ulIndex[i]);
+    fn_vAdd("random", ulRandom);
+    fn_vAdd("rand", gs_ulRand);
+
+    /* while a level changes the tree is being rebuilt */
+    if (p_stEng->eEngineMode == EM_ModePlaying && gp_stDynamicWorld != NULL)
+    {
+        fn_vDigestMatrix(&ulCamera, &p_stEng->stMainCameraPosition);
+        for (i = 0; i < 4; i++)
+            if (p_stEng->a_hSO_CurrentMainPlayers[i] != NULL && p_stEng->a_hSO_CurrentMainPlayers[i]->hGlobalMatrix != NULL)
+                fn_vDigestMatrix(&ulPlayers, p_stEng->a_hSO_CurrentMainPlayers[i]->hGlobalMatrix);
+        for (p_stChild = gp_stDynamicWorld->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
+        {
+            ulNbActors++;
+            if (p_stChild->hGlobalMatrix != NULL)
+                fn_vDigestMatrix(&ulMatrix, p_stChild->hGlobalMatrix);
+            fn_vDigestActor(p_stChild, &ulGame, &ulDsg);
+        }
+        fn_vAdd("camera", ulCamera);
+        fn_vAdd("players", ulPlayers);
+        fn_vAdd("actors", ulNbActors);
+        fn_vAdd("matrix", ulMatrix);
+        fn_vAdd("game", ulGame);
+        fn_vAdd("dsg", ulDsg);
+    }
+    fprintf(gs_p_stOut, " hash=%08lx\n", gs_ulHash);
+}
+
+static long fn_lComport(struct tdstIntelligence_ *p_stIntelligence)
+{
+    if (p_stIntelligence == NULL || p_stIntelligence->p_stCurrentComport == NULL || p_stIntelligence->p_p_stScriptAI == NULL
+        || *p_stIntelligence->p_p_stScriptAI == NULL)
+        return -1;
+    return p_stIntelligence->p_stCurrentComport - (*p_stIntelligence->p_p_stScriptAI)->p_stComport;
+}
+
+/* to find the actor behind a "matrix" or "dsg" that differs */
+static void fn_vDumpFrame(void)
+{
+    HIE_tdstSuperObject *p_stChild;
+    tdstEngineObject    *p_stObject;
+    const unsigned long *p_ulValue;
+    AI_tdstMind         *p_stMind;
+    unsigned long        i, j, ulNumber = 0;
+
+    if (g_stEngineStructure.eEngineMode != EM_ModePlaying || gp_stDynamicWorld == NULL)
+        return;
+    for (p_stChild = gp_stDynamicWorld->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn, ulNumber++)
+    {
+        p_stObject = (tdstEngineObject *)p_stChild->hLinkedObject.p_Void;
+        if (p_stChild->ulTypeOfLinkedObject != HIE_C_ulActor || p_stObject == NULL || p_stChild->hGlobalMatrix == NULL)
+            continue;
+        fprintf(gs_p_stOut, "# %lu %ld", ulNumber, p_stObject->h_StandardGame != NULL ? (long)p_stObject->h_StandardGame->otObjectPersonalType : -1L);
+        p_ulValue = (const unsigned long *)&p_stChild->hGlobalMatrix->stTransformMatrix;
+        for (i = 0; i < sizeof(p_stChild->hGlobalMatrix->stTransformMatrix) / 4; i++)
+            fprintf(gs_p_stOut, " %08lx", p_ulValue[i]);
+        fprintf(gs_p_stOut, "\n");
+        if ((p_stMind = fn_p_stMindWithDsgVar(p_stObject)) == NULL)
+            continue;
+        fprintf(gs_p_stOut, "#c %lu %ld %ld\n", ulNumber, fn_lComport(p_stMind->p_stIntelligence), fn_lComport(p_stMind->p_stReflex));
+        for (i = 0; i < M_GetDsgVar(p_stMind)->ucNbDsgVar; i++)
+            if (fn_ulDsgVarSize(p_stMind, i) != 0)
+            {
+                fprintf(gs_p_stOut, "#v %lu %lu %lu ", ulNumber, i, (unsigned long)M_GetDsgVarType(p_stMind, i));
+                for (j = 0; j < fn_ulDsgVarSize(p_stMind, i); j++)
+                    fprintf(gs_p_stOut, "%02x", (unsigned char)M_GetDsgVarAddr(p_stMind, i)[j]);
+                fprintf(gs_p_stOut, "\n");
+            }
+            else if (M_GetDsgVarType(p_stMind, i) == eDsgVarType_IntegerArray)
+            {
+                tdstArray *p_stArray = (tdstArray *)M_GetDsgVarAddr(p_stMind, i);
+
+                fprintf(gs_p_stOut, "#a %lu %lu", ulNumber, i);
+                for (j = 0; j < M_ARRAY_SIZE(p_stArray); j++)
+                    fprintf(gs_p_stOut, " %ld", *(long *)M_ARRAY_ELEMENT(p_stArray, j));
+                fprintf(gs_p_stOut, "\n");
+            }
+    }
+}
+
+/* ---- level sweep ---- */
+
+/* called at the present: the engine presents once more after a level was asked for, and reads its name after that */
+static void fn_vNextLevel(void)
+{
+    char *szName = gs_szLevel, *szEnd;
+
+    if (gs_ulFirstChange == 0 ? g_stEngineStructure.eEngineMode != EM_ModeChangeLevel
+                              : g_stEngineStructure.eEngineMode != EM_ModePlaying || gs_ulFrame < gs_ulLastChange + gs_ulStay)
+        return;
+    gs_szLevel = NULL;
+    if ((szEnd = strchr(szName, ',')) != NULL)
+    {
+        *szEnd = 0;
+        gs_szLevel = szEnd + 1;
+    }
+    gs_ulLastChange = gs_ulFrame;
+    if (gs_ulFirstChange == 0)
+    {
+        gs_ulFirstChange = gs_ulFrame;
+        strcpy(g_stEngineStructure.szNextLevelName, szName);
+    }
+    else
+        GAM_fn_vAskToChangeLevel(szName, FALSE);
+}
+
+/* ---- LAN game ---- */
+
+unsigned long REGRESS_fn_ulNetAddress(void)
+{
+    return gs_iNbNet != 0 ? 0x7F | (gs_ulGroup >> 8 << 8) | ((gs_ulGroup & 0xFF) << 16) | ((unsigned long)(gs_iNet + 2) << 24) : 0;
+}
+
+static void fn_vNetFail(const char *szText)
+{
+    fprintf(gs_p_stOut, "# net: %s\n", szText);
+    fclose(gs_p_stOut);
+    ExitProcess(4);
+}
+
+/* gives the turn to the next instance that is still there */
+static void fn_vPassTurn(void)
+{
+    int i;
+
+    for (i = (gs_iNet + 1) % gs_iNbNet; i != gs_iNet && !(*gs_p_lInTurn & (1 << i)); i = (i + 1) % gs_iNbNet)
+        ;
+    ReleaseSemaphore(gs_a_hTurn[i], 1, NULL);
+}
+
+static void fn_vWaitTurn(void)
+{
+    if (WaitForSingleObject(gs_a_hTurn[gs_iNet], 20000) != WAIT_OBJECT_0)
+        fn_vNetFail("the turn did not come");
+}
+
+static void fn_vLeaveTurns(void)
+{
+    if (gs_p_lInTurn == NULL || !(*gs_p_lInTurn & (1 << gs_iNet)))
+        return;
+    *gs_p_lInTurn &= ~(1 << gs_iNet);
+    fn_vPassTurn();
+}
+
+static void fn_vPipelineInteger(char *szName, long lValue)
+{
+    tdstGetSetParam stParam;
+
+    memset(&stParam, 0, sizeof(stParam));
+    stParam.eType = E_vt_Integer;
+    stParam.uParam.lValue = lValue;
+    SAV2_fn_vSetValueInPipeline(szName, &stParam);
+}
+
+/* the steps of the developers' menu in the race levels: RM757, RM759, then RM418, or RM758, RM417 and RM419.
+ * In the memory that stays, as when the game connects before its first level (-GSLaunch) */
+static void fn_vStartNet(void)
+{
+    char   szName[40], szGame[40];
+    HANDLE hMap;
+    int    i, iWait;
+    unsigned char ucBlock = HMU_fn_ucGetActualTempMemoryBlockUsed();
+
+    for (i = 0; i < gs_iNbNet; i++)
+    {
+        sprintf(szName, "RM_REGRESS_%lu_%d", gs_ulGroup, i);
+        gs_a_hTurn[i] = CreateSemaphore(NULL, 0, 1000, szName);
+    }
+    sprintf(szName, "RM_REGRESS_%lu_M", gs_ulGroup);
+    hMap = CreateFileMapping(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, sizeof(long), szName);
+    if (hMap == NULL || (gs_p_lInTurn = (long *)MapViewOfFile(hMap, FILE_MAP_WRITE, 0, 0, sizeof(long))) == NULL)
+        fn_vNetFail("no shared memory");
+
+    HMU_fn_vSetActualTempMemoryBlock(E_ucHMUFixTempMemoryBlock);
+    FUN_0049B380(3);
+    sprintf(szGame, "Regress%lu", gs_ulGroup); /* a broadcast reaches the other groups too */
+    sprintf(szName, "Player%d", gs_iNet + 1);
+    FUN_0049B450(szName);
+    if (gs_iNet == 0)
+    {
+        if (!FUN_0049B500("Game", szGame, gs_iNbNet))
+            fn_vNetFail("no game opened");
+    }
+    else
+    {
+        for (iWait = 0; FUN_0049B430() == 0; iWait++)
+        {
+            if (iWait == 1500)
+                fn_vNetFail("no game found");
+            if (iWait % 100 == 0)
+                FUN_0049B3A0(szGame);
+            Sleep(10);
+            FUN_0049B6A0();
+        }
+        if (!FUN_0049B470(0))
+            fn_vNetFail("not joined");
+    }
+    /* the turns begin when everybody is there; until then each one goes on answering the others */
+    InterlockedExchangeAdd(gs_p_lInTurn, 1 << gs_iNet);
+    for (iWait = 0; *gs_p_lInTurn != (1 << gs_iNbNet) - 1; iWait++)
+    {
+        if (iWait == 2000)
+            fn_vNetFail("not everybody came");
+        Sleep(10);
+        FUN_0049B6A0();
+    }
+    fprintf(gs_p_stOut, "# net: player %ld at frame %lu, after %lu ms\n", FUN_0049B710(), gs_ulFrame, gs_ulWaited);
+    if (gs_ulWaited > REGRESS_C_ulGather)
+        fn_vNetFail("finding each other took too long");
+    /* that took a different time in every run and instance. From here on all have the same; a second of packets lets the
+     * session find its clock offset again */
+    gs_bSession = 1;
+    gs_ulWaited = REGRESS_C_ulGather;
+    if (gs_iNet != 0)
+        fn_vWaitTurn();
+    for (i = 0; i < REGRESS_C_ulFps; i++)
+    {
+        gs_ulWaited += 17;
+        gs_ulPolls = 0;
+        FUN_0049B6A0();
+        fn_vPassTurn();
+        fn_vWaitTurn();
+    }
+    HMU_fn_vSetActualTempMemoryBlock(ucBlock);
+    fn_vPipelineInteger("itribe_gamemode", 6);
+    fn_vPipelineInteger("iplayernumber", gs_iNbNet);
+}
+
+/* ---- per frame ---- */
+
+static void fn_vPlaceAndEnd(void)
+{
+    REGRESS_tdstLine    *p_stLine;
+    HIE_tdstSuperObject *p_stPlayer = g_stEngineStructure.a_hSO_CurrentMainPlayers[0];
+
+    for (p_stLine = gs_a_stLine; p_stLine < gs_a_stLine + gs_iNbLines; p_stLine++)
+    {
+        if (gs_ulFrame != p_stLine->ulFirst)
+            continue;
+        if (p_stLine->bPlace && g_stEngineStructure.eEngineMode == EM_ModePlaying && p_stPlayer != NULL)
+            MEC_vInitTranslation(fn_p_stDynamGetDynamics(M_GetMSHandle(p_stPlayer, Dynam)), p_stPlayer, &p_stLine->stPlace);
+        if (p_stLine->bEnd)
+        {
+            REGRESS_fn_vResetSockets(); /* as the system does, but before the next instance has its turn */
+            fn_vLeaveTurns();
+            fprintf(gs_p_stOut, "# end\n");
+            fclose(gs_p_stOut);
+            TerminateProcess(GetCurrentProcess(), 0); /* no goodbye to the other instances */
+        }
+    }
+}
+
+void REGRESS_fn_vFrame(void)
+{
+    if (gs_ulFrame > 0)
+        fn_vHashFrame();
+    if (gs_ulDump != 0 && gs_ulFrame == gs_ulDump + 1)
+        fn_vDumpFrame();
+    if (gs_p_lInTurn != NULL)
+    {
+        fn_vPassTurn();
+        fn_vWaitTurn();
+    }
+    else if (gs_iNbNet != 0 && g_stEngineStructure.eEngineMode == EM_ModeChangeLevel)
+        fn_vStartNet();
+    if (gs_szLevel != NULL)
+        fn_vNextLevel();
+    fn_vPlaceAndEnd();
+    if (gs_ulFrame >= gs_ulNbFrames)
+    {
+        fn_vLeaveTurns();
+        fprintf(gs_p_stOut, "# end\n");
+        fclose(gs_p_stOut);
+        ExitProcess(0);
+    }
+    if (gs_ulFrame % 64 == 0)
+        fflush(gs_p_stOut); /* a run that hangs or crashes keeps its lines */
+    gs_ulFrame++;
+    gs_ulPolls = 0;
+}

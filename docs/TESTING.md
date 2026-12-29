@@ -1,0 +1,137 @@
+# Tests
+
+## Scenarios
+
+    python -I tools/regress.py EXE [SCENARIO ..] [--runs 2] [--against tests/baseline/ref] [--shots 1300,2640]
+
+`menu`, `training`, `race`, `battle` (`tools/scenarios`): scripted input from the title screen on, about 30 s side by side.
+Each frame gives one line with digests of the engine state (engine, timer, random numbers, camera, players, and of all
+actors their matrices, game values and designer variables). Time is virtual, 1/60 s per frame. Windows stay behind the
+others and take neither focus nor mouse. The harness is `src/app/regress.c`; it does nothing without `RM_REGRESS_OUT`.
+Runs use a copy of the game data in `build/game` and a folder of their own in `build/run`, without the videos.
+
+Not covered: sound output (runs are silent but do play; how it was compared: State in `docs/PLAN.md`), the picture (look at `--shots`), saving. Sound plays in real time while the engine runs faster.
+The sound library's own random draws are therefore kept apart from the engine's (`tools/ref/hook.c`), and an AI script
+that asks whether a sound is still playing could make two runs differ. None of the four scenarios shows that.
+
+`levels` in the place of a scenario's name is the level sweep, a bit over a minute: eight runs go through the menus of `race`
+and `battle` and then visit all 16 levels of `TribeBin` and 13 of `FishBin`, 1000 frames each, without going back to the
+menu. `level-NAME` is one level alone. Not reached: the game modes other than race and battle, and more than one player.
+
+`lan` is a LAN race of two instances side by side (`lan-0` hosts, `lan-1` joins; "net 2" in the script's first line). Both go
+through the menus of `race`. At the change of level the harness does what the developers' menu does (`docs/NETWORK.md`): opens a
+game, finds it by broadcast, joins, and starts the level with `itribe_gamemode` 6. From there on the instances take turns, a
+frame each, so that a run gives the same lines every time. Each instance has its own loopback address, and each run its own
+group of them, so runs side by side do not meet. `build/run/BUILD.lan-N.K/packets.txt` holds every packet sent and received.
+
+| LAN scenario | What happens |
+|---|---|
+| `lan` | 28 s of a race with both players moving |
+| `lan-finish` | three laps by both, result, podium, then "Restart the level" on both |
+| `lan-lost` | the client's program ends without a word at frame 3000 |
+| `lan-nohost` | the same for the host |
+
+They record what the original does, its bugs included (`docs/BUGS.md`). Leaving by the pause menu has no scenario: the
+reference crashes there. For the laps the script places the players around the finish line (`FRAME =X_Y_Z`); `I:` before a line
+is for one instance only, and `FRAME END` ends an instance like a crash.
+
+`--peer EXE` runs another build as the client: the port and the reference play together and give the lines of the baseline,
+whichever of them is the host.
+
+    python -I tools/regress.py build/ref/RaymanM_h.exe --peer build/clang/RaymanM.exe --against tests/baseline/ref
+    python -I tools/regress.py build/clang/RaymanM.exe --peer build/ref/RaymanM_h.exe --against tests/baseline/ref
+
+`tests/packets` holds what the instances of the reference sent and received (`--packets DIR`; format: `RM_REGRESS_PACKETS` in
+`src/app/regress.c`), as data for tests of the decoders. The connections (frame 2291) differ from run to run in time and ports.
+
+    python -I tools/nettest.py [msvc|clang]
+
+runs `tests/nettest.cpp`, under a second: numbers, sections and texts of the bit buffers, then every packet of `tests/packets`
+taken apart by the game's own code and put together again, which must give the same bytes. Packets built by hand add what a race
+does not send: objects made while playing, deletion, chat, dead reckoning, small variables. Not checked there: what the game does
+with a message, and messages 2, 3 and 4 about players beyond the recordings.
+
+    python -I tools/wintest.py build/clang/RaymanM.exe
+
+about 45 seconds: a minimised game stands still and goes on with the same lines (but for the clock in the frame of the pause), a
+closed one ends by itself. Not checked: the real change of the focus, which would take it from the user, and full screen.
+
+    python -I tools/inputtest.py [msvc|clang]
+
+runs `tests/inputtest.c`, about a second, without a window or a real device: keys, typed text, mouse, gamepads and joysticks
+plugged in and out, rumble, on SDL's dummy video driver and virtual joysticks. Not checked: a real gamepad, other keyboard
+layouts than the English one. The scenarios do not pass SDL's input: a test run takes it from its script.
+
+    python -I tools/rendertest.py [msvc|clang]
+
+runs `tests/rendertest.c`, a few seconds, with hidden windows: 42 made scenes drawn by the renderer and by Direct3D 8 (Windows'
+own `d3d8.dll`, so 32-bit only) with the same state, vertices and textures. At most 0.6 % of the pixels may differ by more than 12 of
+255 (1.5 % where mip levels change). They have what no level shows: operator 0, "texture alone", chrome, spot lights, CCW, mirrored
+objects, drawing into a texture. The pictures are kept in `build/rendertest`, the renderer's on the left.
+
+    python -I tools/shotcmp.py A B [PICTURE]
+
+compares the pictures two builds have left in `build/run` after runs with the same `--shots`, worst first; with PICTURE it writes
+the worst six side by side with their difference.
+
+Too many games at once (more than about 12) can end a LAN run with "not everybody came": a limit of 20 s of the harness.
+
+Not covered: packet loss, delay and reordering, a third player.
+
+A crash prints its address and the return addresses on the stack, for the exe's `.map` file.
+
+## Videos
+
+No standing test: runs play none. Compared once, by programs written for it, with `binkw32.dll` (`BinkCopyToBuffer`,
+`BinkGetTrackData`, the volume Bink gives DirectSound): pictures, sound, volume, the time of every picture. In the game: missing
+and damaged files, ESC, SPACE and E-S-C (posted to the visible window; there can be a second one of class `SDL_app`), a loss of the
+focus for 3 s (as SDL events). Not checked: by eye and ear, full screen, a video started by a script.
+
+## Files, settings, first start
+
+    python -I tools/filetest.py [msvc|clang|linux]
+    python -I tools/firststart.py build/clang/RaymanM.exe build/ref/RaymanM_h.exe
+
+The first runs `tests/filetest.c`, about a second: names in the wrong case, lists, `Ubi.ini`, the user's folder and what is taken
+over from a retail game. `linux` builds it with the gcc and SDL3 of WSL, where case counts. The second starts the game without
+settings and with a retail save, in a folder with letters outside ASCII, and compares with the reference (about a minute).
+A test run keeps settings and saves in its own folder (`RAYMANM_USER_DIR`), never in the user's.
+
+## Reference
+
+`build/ref/RaymanM.exe` and `.map`: the decompilation's VC6 test link at `57c9495`, frozen.
+
+    7d9937423a06247805b93798c546b82bd433c968d78c14a897af5ada4b135154  RaymanM.exe
+    0027d2999f33ff60a0f6dafd7d04e835369fac5b416936e1fa1841226aa36c45  RaymanM.map
+
+It has no harness, so `python -I tools/ref/link.py` links `build/ref/RaymanM_h.exe`: the import commit compiled with VC6
+(464 objects, kept in `build/ref/obj`; that commit is older than the public history) plus the harness at the game's Win32 imports. Without the harness the same objects
+give an exe of the same size with the same 13503 symbols as the frozen one; only the place of functions differs, because
+two objects hold their sections in another order. `tests/baseline/ref` are its lines.
+`build/ref/lib` (import libraries, object order, export list) was copied from the decompilation's `build/link`.
+
+The reference can crash in the sound library, rarely (`docs/BUGS.md`): run the scenario again.
+
+## Arithmetic
+
+VC6 computed on the FPU stack with 53 bits and rounded to float only where it stored a value. The port does the same with
+`double` in the source (decision 5), without a compiler option:
+
+- an operation whose result is used further before retail stores it is calculated in `double`: `(double)a * b + c`. One that is
+  stored at once needs nothing, the result is the same;
+- a variable that retail never stores, or stores only now and then, is `double`; `(float)x` stands where retail reads the
+  stored copy, and plain `x` where it goes on with the unrounded value;
+- a function that returns an unrounded value returns `double`;
+- division by a constant is a multiplication by the rounded inverse: `x * (float)(1.0f / 140.0f)`;
+- the grouping of a sum is retail's, which can differ from one line to the next. Do not "tidy" such expressions.
+
+    python -I tools/mathtest.py [msvc|clang ..] [FUNCTION]
+
+compares 65 functions and the three tables of `MTH` with the code of the original's compiler, about 2 s: `tests/mathtest.c` calls each with the
+same 20000 made records, once linked with the VC6 objects of the reference and once with the port's. Every bit counts; what is
+left out stands at the top of that file. With FUNCTION: the first record that differs, before and after the call.
+
+To find a difference: the first line that differs names the part of the state; `RM_REGRESS_DUMP=N` adds the matrix and the
+script variables of every actor in frame N. Then link the port with some of its files compiled by VC6 (`/O2 /Gy /MD`): halving the set of files, and
+then of functions, gives the function. Its VC6 listing (`/FAs`) shows which values are stored (`fst`, `fstp`).
+Builds for processors with fused multiply-add need `-ffp-contract=off`.

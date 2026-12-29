@@ -1,0 +1,437 @@
+#include "GLI/Camera.h"
+#include "GLI/util.h"
+#include "MTH/MTH_flt.h"
+#include "GEO/GeoMem.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/GLD.h"
+
+
+#include "GLD/GLD_Pub.h"
+#include "GLI/Vpt3D.h"
+#include "GLI/watrplan.h"
+#include "GLI/Specif/PC_WatrPlan.h"
+#include "GLI/GLI_Defn.h"
+#include "GEO/GeoObj.h"
+#include "GLI/Specif/PC_BigGlobals.h"
+#include "GLI/Specif/PC_Quads.h"
+
+/* 0x0040FB50 */
+void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode)
+{
+	*h_stCam = (GLI_tdstCamera *)HMU_fn_p_vMalloc(sizeof(GLI_tdstCamera), 0);
+
+    if (*h_stCam != NULL) {
+
+        (*h_stCam)->lCameraMode = lCameraMode;
+        switch ((*h_stCam)->lCameraMode) {
+        case GLI_C_lIsoCamWithDistorsion :
+        case GLI_C_lIsoCamWithoutDistorsion :
+            (*h_stCam)->xAlphaX = GLI_M_LongToValue( 1 ) ;
+            (*h_stCam)->xAlphaY = GLI_M_LongToValue( 1 ) ;
+            break ;
+
+        case GLI_C_lPersCamWithDistorsion :
+        case GLI_C_lPersCamWithoutDistorsion :
+            (*h_stCam)->xAlphaX = GLI_M_PIO4 ;
+            (*h_stCam)->xAlphaY = GLI_M_PIO4 ;
+            break;
+        default:
+            break;
+        }
+
+        (*h_stCam)->xNear = 0.25f;
+
+        (*h_stCam)->xFar = 10000.0f;
+        (*h_stCam)->xRatio = GLI_M_Div((*h_stCam)->xAlphaY , (*h_stCam)->xAlphaX );
+    }
+}
+
+/* 0x0040FDC0 */
+void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
+                               GLD_tdstViewportAttributes *p_stVpt,
+                               struct GLI_tdstCamera_ *p_stCam )
+{
+    double xHeightForAlphaY;
+    double xVptWidthInPix;
+    MTH_tdxReal xVptHeightInPix;
+    double xVptHeightInMeters;
+    MTH_tdxReal xVptWidthInMeters;
+    MTH_tdxReal xVptRatio;
+
+    xVptWidthInPix = MTH_M_xLongToReal(p_stVpt->dwWidth);
+    xVptWidthInMeters = MTH_M_xMul(xVptWidthInPix, p_stDev->xInvPixelDimensionX);
+    xVptHeightInPix = MTH_M_xLongToReal(p_stVpt->dwHeight);
+    xVptHeightInMeters = MTH_M_xMul(xVptHeightInPix, p_stDev->xInvPixelDimensionY);
+
+    xVptRatio = MTH_M_xDiv(xVptHeightInMeters, xVptWidthInMeters);
+    p_stCam->stTrans.xX = MTH_M_xAdd(p_stVpt->iOffsetPosX, MTH_M_xMul(xVptWidthInPix, MTH_C_Inv2));
+    p_stCam->stTrans.xY = MTH_M_xAdd(p_stVpt->iOffsetPosY, MTH_M_xMul(xVptHeightInPix, MTH_C_Inv2));
+
+    switch (p_stCam->lCameraMode)
+    {
+        case GLI_C_lPersCamWithoutDistorsion :
+        {
+            double xDist, xNorm, xScreen;
+            MTH_tdxReal xPos;
+
+            if (xVptRatio >= 0.75f)
+            {
+                p_stCam->xXProjectionRatio = (1.0 / tan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)));
+                p_stCam->xYProjectionRatio = MTH_M_xMul((1.0 / tan(MTH_M_xMul(p_stCam->xAlphaY, MTH_C_Inv2))), MTH_M_xDiv(0.75f, xVptRatio));
+            }
+            else
+            {
+                p_stCam->xXProjectionRatio = MTH_M_xMul(MTH_M_xMul((1.0 / tan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2))), xVptRatio), (float)(4.0f / 3.0f));
+                p_stCam->xYProjectionRatio = (1.0 / tan(MTH_M_xMul(p_stCam->xAlphaY, MTH_C_Inv2)));
+            }
+
+            p_stCam->xScreen = xScreen = MTH_M_xMul(MTH_M_xMul(xVptWidthInMeters, MTH_C_Inv2), p_stCam->xXProjectionRatio);
+            p_stCam->stScale.xX = MTH_M_xNeg(MTH_M_xInv(p_stDev->xInvPixelDimensionX));
+            xHeightForAlphaY = MTH_M_xDiv(MTH_M_xMul(MTH_C_2, xScreen), p_stCam->xYProjectionRatio);
+            p_stCam->stScale.xY = MTH_M_xNeg(MTH_M_xDiv(xVptHeightInPix, xHeightForAlphaY));
+
+            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwClipRightInPix - p_stVpt->iOffsetPosX - p_stVpt->dwWidth / 2));
+            if (xVptRatio >= 0.75f)
+                xDist = (double)((double)(p_stVpt->dwWidth / 2) / tan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)));
+            else
+                xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwWidth / 2), tan(MTH_M_xMul(MTH_M_xMul(MTH_M_xDiv(0.75f, xVptRatio), p_stCam->xAlphaX), MTH_C_Inv2)));
+            xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
+            xNorm = MTH_M_xInvSqrt(xNorm);
+            p_stCam->stNormPlaneLeft.xX = -xDist * xNorm;
+            p_stCam->stNormPlaneLeft.xY = MTH_C_ZERO;
+            p_stCam->stNormPlaneLeft.xZ = -xPos * xNorm;
+
+            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwWidth / 2 - (p_stVpt->dwClipLeftInPix - p_stVpt->iOffsetPosX)));
+            xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
+            xNorm = MTH_M_xInvSqrt(xNorm);
+            p_stCam->stNormPlaneRight.xX = MTH_M_xMul(xDist, xNorm);
+            p_stCam->stNormPlaneRight.xY = MTH_C_ZERO;
+            p_stCam->stNormPlaneRight.xZ = -xPos * xNorm;
+
+            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwClipBottomInPix - p_stVpt->iOffsetPosY - p_stVpt->dwHeight / 2));
+            if (xVptRatio >= 0.75f)
+                xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwHeight / 2), tan(MTH_M_xMul((double)xVptRatio * p_stCam->xAlphaY * (float)(4.0f / 3.0f), MTH_C_Inv2)));
+            else
+                xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwHeight / 2), tan(MTH_M_xMul(p_stCam->xAlphaY, MTH_C_Inv2)));
+            xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
+            xNorm = MTH_M_xInvSqrt(xNorm);
+            p_stCam->stNormPlaneDown.xX = MTH_C_ZERO;
+            p_stCam->stNormPlaneDown.xY = -xDist * xNorm;
+            p_stCam->stNormPlaneDown.xZ = -xPos * xNorm;
+
+            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwHeight / 2 - (p_stVpt->dwClipTopInPix - p_stVpt->iOffsetPosY)));
+            xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
+            xNorm = MTH_M_xInvSqrt(xNorm);
+            p_stCam->stNormPlaneUp.xX = MTH_C_ZERO;
+            p_stCam->stNormPlaneUp.xY = MTH_M_xMul(xDist, xNorm);
+            p_stCam->stNormPlaneUp.xZ = -xPos * xNorm;
+
+            p_stCam->xDistPlaneUp = MTH_C_ZERO;
+            p_stCam->xDistPlaneDown = MTH_C_ZERO;
+            p_stCam->xDistPlaneRight = MTH_C_ZERO;
+            p_stCam->xDistPlaneLeft = MTH_C_ZERO;
+            break;
+        }
+    }
+}
+
+/* 0x004100F0 */
+ACP_tdxBool GLI_vAdjustCameraToMirror(
+                        ACP_tdxHandleOfObject hHandleOfGometricMirror,
+                        GEO_tdxHandleToMatrix hGlobalMatrixOfMirror,
+                        GEO_tdxHandleToMatrix hGlobalMatrixOfCamera,
+                        struct GLI_tdstCamera_ *pstCamera,
+                        GLD_tdstViewportAttributes *p_stVpt,
+                        long lDrawModeMask)
+{
+    MTH3D_tdstVector         a4_stPoint[4];
+    GLI_tdstAligned3DVector  a4_stCamPoint[4];
+    GLI_tdstAligned3DVector  a5_stClipPoint[5];
+    GLI_tdstAligned3DVector  a5_stProjPoint[5];
+    MAT_tdstTransformation   stMatrix;
+    char                     a4_cIsBehind[4];
+    ACP_tdxBool              bAllInFront;
+    double xClipTop;
+    MTH_tdxReal xClipLeft, xClipRight, xClipBottom;
+    double                   xMinX, xMaxX, xMinY, xMaxY;
+    double xRatio;
+    MTH_tdxReal xZMin, xNear;
+    short                    xPointIndex, xNbPoints, i, j;
+
+    bAllInFront = TRUE;
+    xClipLeft   = (double)p_stVpt->dwClipLeftInPix;
+    xClipRight  = (double)p_stVpt->dwClipRightInPix;
+    xClipTop    = (double)p_stVpt->dwClipTopInPix;
+    xClipBottom = (double)p_stVpt->dwClipBottomInPix;
+
+    xPointIndex = hHandleOfGometricMirror->xNbPoints;
+    for ( i = 0 ; i < 4 ; i++ )
+    {
+        xPointIndex--;
+        GEO_vGetPointOfObject(hHandleOfGometricMirror, &a4_stPoint[i], xPointIndex);
+    }
+    MAT_fn_vCompose(&stMatrix, hGlobalMatrixOfCamera, hGlobalMatrixOfMirror);
+    FUN_00424ED0(4, a4_stPoint, a4_stCamPoint, &stMatrix);
+
+    xZMin = pstCamera->xFar;
+    for ( i = 0 ; i < 4 ; i++ )
+    {
+        if ( ( (g_cSinusEffectState == 1) && !(lDrawModeMask & GLI_C_lHasNotSinusEffect) ) ||
+             ( (g_cSinusEffectState == 2) && (lDrawModeMask & GLI_C_lHasNotSinusEffect) ) ||
+             (g_cSinusEffectState == 3) )
+            GLI_vSinusEffetOn3DVertex(&a4_stCamPoint[i].xX);
+        xZMin = MTH_M_xMin(xZMin, a4_stCamPoint[i].xZ);
+        if ( MTH_M_bLess(a4_stCamPoint[i].xZ, pstCamera->xNear) )
+            a4_cIsBehind[i] = 1;
+        else
+            a4_cIsBehind[i] = 0;
+    }
+    pstCamera->xNear = MTH_M_xMax(xZMin, pstCamera->xNear);
+    xNear = pstCamera->xNear;
+
+    if ( a4_cIsBehind[0] || a4_cIsBehind[1] || a4_cIsBehind[2] || a4_cIsBehind[3] )
+        bAllInFront = FALSE;
+
+    if ( bAllInFront )
+    {
+        FUN_00424DD0(pstCamera, 4, a4_stCamPoint, a5_stProjPoint);
+        xMinX = xClipRight;
+        xMaxX = xClipLeft;
+        xMinY = xClipBottom;
+        xMaxY = xClipLeft;
+        for ( i = 0 ; i < 4 ; i++ )
+        {
+            if ( MTH_M_bLess(a5_stProjPoint[i].xX, xMinX) )    xMinX = a5_stProjPoint[i].xX;
+            if ( MTH_M_bGreater(a5_stProjPoint[i].xX, xMaxX) ) xMaxX = a5_stProjPoint[i].xX;
+            if ( MTH_M_bLess(a5_stProjPoint[i].xY, xMinY) )    xMinY = a5_stProjPoint[i].xY;
+            if ( MTH_M_bGreater(a5_stProjPoint[i].xY, xMaxY) ) xMaxY = a5_stProjPoint[i].xY;
+        }
+    }
+    else
+    {
+        if ( a4_cIsBehind[0] && a4_cIsBehind[1] && a4_cIsBehind[2] && a4_cIsBehind[3] )
+            return FALSE;
+
+        xNbPoints = 0;
+        for ( i = 0 ; i < 4 ; i++ )
+        {
+            if ( !a4_cIsBehind[i] )
+            {
+                a5_stClipPoint[xNbPoints].xX = a4_stCamPoint[i].xX;
+                a5_stClipPoint[xNbPoints].xY = a4_stCamPoint[i].xY;
+                a5_stClipPoint[xNbPoints].xZ = a4_stCamPoint[i].xZ;
+                xNbPoints++;
+            }
+            else
+            {
+                j = (short)((i + 1) % 4);
+                if ( !a4_cIsBehind[j] )
+                {
+                    xRatio = MTH_M_xDiv(MTH_M_xSub(xNear, a4_stCamPoint[i].xZ), a4_stCamPoint[j].xZ);
+                    a5_stClipPoint[xNbPoints].xX = MTH_M_xAdd(MTH_M_xMul(a4_stCamPoint[j].xX, xRatio), a4_stCamPoint[i].xX);
+                    a5_stClipPoint[xNbPoints].xY = MTH_M_xAdd(MTH_M_xMul(a4_stCamPoint[j].xY, xRatio), a4_stCamPoint[i].xY);
+                    a5_stClipPoint[xNbPoints].xZ = xNear;
+                    xNbPoints++;
+                }
+                j = (short)((i + 3) % 4);
+                if ( !a4_cIsBehind[j] )
+                {
+                    xRatio = MTH_M_xDiv(MTH_M_xSub(xNear, a4_stCamPoint[i].xZ), a4_stCamPoint[j].xZ);
+                    a5_stClipPoint[xNbPoints].xX = MTH_M_xAdd(MTH_M_xMul(a4_stCamPoint[j].xX, xRatio), a4_stCamPoint[i].xX);
+                    a5_stClipPoint[xNbPoints].xY = MTH_M_xAdd(MTH_M_xMul(a4_stCamPoint[j].xY, xRatio), a4_stCamPoint[i].xY);
+                    a5_stClipPoint[xNbPoints].xZ = xNear;
+                    xNbPoints++;
+                }
+            }
+        }
+        FUN_00424DD0(pstCamera, xNbPoints, a5_stClipPoint, a5_stProjPoint);
+        xMinX = xClipRight;
+        xMaxX = xClipLeft;
+        xMinY = xClipBottom;
+        xMaxY = xClipLeft;
+        for ( i = 0 ; i < xNbPoints ; i++ )
+        {
+            if ( MTH_M_bLess(a5_stProjPoint[i].xX, xMinX) )    xMinX = a5_stProjPoint[i].xX;
+            if ( MTH_M_bGreater(a5_stProjPoint[i].xX, xMaxX) ) xMaxX = a5_stProjPoint[i].xX;
+            if ( MTH_M_bLess(a5_stProjPoint[i].xY, xMinY) )    xMinY = a5_stProjPoint[i].xY;
+            if ( MTH_M_bGreater(a5_stProjPoint[i].xY, xMaxY) ) xMaxY = a5_stProjPoint[i].xY;
+        }
+    }
+    if ( MTH_M_bGreater(xMinX, xMaxX) )
+        return FALSE;
+    if ( MTH_M_bGreater(xMinY, xMaxY) )
+        return FALSE;
+    return TRUE;
+}
+
+/* 0x00410510 */
+void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
+{
+    memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
+}
+
+/* 0x00410530 */
+void GLI_xSetCameraNearFar(GLI_tdstCamera* p_stCam, float xNear, float xFar)
+{
+    p_stCam->xNear = 0.25f;
+    if (xFar == 0.0f)
+        p_stCam->xFar = 100000.0f;
+    else
+        p_stCam->xFar = xFar;
+}
+
+/* 0x00410560 */
+void __cdecl GLI_xGetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
+{
+    *p_stMatrix = p_stCam -> stMatrix ;
+}
+
+/* 0x00410580 */
+void __cdecl GLI_xSetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
+{
+    p_stCam -> stMatrix = *p_stMatrix ;
+}
+
+/* 0x004105A0 */
+void GLI_xSetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float xAlphaX, float xRatio)
+{
+    p_stCam->xAlphaX = xAlphaX;
+    p_stCam->xRatio = xRatio;
+    p_stCam->xAlphaY = xAlphaX * xRatio;
+}
+
+/* 0x004105D0 */
+void GLI_xGetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float* p_xAlphaX, float* p_xRatio)
+{
+    *p_xAlphaX = p_stCam->xAlphaX;
+    *p_xRatio = p_stCam->xRatio;
+}
+
+/* 0x004105F0 */
+void __cdecl GLI_xSetCameraRatio(GLI_tdstCamera *p_stCam, float xRatio)
+{
+    p_stCam->xRatio  = xRatio ;
+    p_stCam->xAlphaY = MTH_M_xMul ( p_stCam->xAlphaX , xRatio ) ;
+}
+
+/* 0x00410610 */
+void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, GLI_tdstCamera *p_stCam )
+{
+    GLD_tdstViewportAttributes      stViewAttrib;
+    GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
+
+    if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+        return;
+    p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)stViewAttrib.p_vSpecificToXD;
+
+    if ( p_stCam != p_stSpecAttrib3D->p_stCam )
+    {
+        p_stSpecAttrib3D->p_stCam = p_stCam;
+        GLI_xAdjustCameraToViewport ( hDevice, hViewport, p_stCam );
+    }
+}
+
+/* 0x00410660 */
+void __cdecl GLI_xGetViewportCamera(short hDevice, short hViewport, struct GLI_tdstCamera_ **p_stCam)
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
+
+    if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+      return ;
+
+    p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)stViewAttrib.p_vSpecificToXD;
+    (*p_stCam) = p_stSpecAttrib3D->p_stCam ;
+}
+
+
+
+static struct GLI_tdstCamera_ *p_stCamAntiBug;
+
+
+/* 0x0040FBD0 */
+void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
+{
+	GLD_tdstDeviceAttributes        stDevAttrib;
+	struct GLD_tdstViewportAttributes_ stViewAttrib;
+
+	if ( !GLD_bGetDeviceAttributes( hDevice, &stDevAttrib ) )
+		return;
+
+	if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+		return;
+
+	if( p_stCam == NULL )
+		p_stCam = p_stCamAntiBug;
+	else
+		p_stCamAntiBug = p_stCam;
+
+	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
+}
+
+
+#include "GEO/GeoObj.h"
+#include "GLI/Object.h"
+#include "GLI/mater_st.h"
+#include "GLI/u_Draw.h"
+#include "SCT/Sector.h"
+#include "GLI/Proj.h"
+#include "GLI/Specif/PC_Proj.h"
+#include "GLI/GLI_BigGlobals.h"
+
+
+/* 0x0040FC40 */
+void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes *p_stVpt, MTH3D_tdstVector *p_stPos3D, MTH_tdxReal xRatioX, MTH_tdxReal xRatioY, MTH_tdxReal xSize)
+{
+    GLI_tdst2DVertex stPos2D, stTrans;
+    GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
+    GLI_tdstCamera *p_stCam;
+    double xScreen;
+    MTH_tdxReal xWidth, xRatio;
+    MTH3D_tdstVector stTemp;
+    MAT_tdstTransformation stMatrix, stInvMatrix;
+
+    xWidth = MTH_M_xLongToReal(p_stVpt->dwWidth);
+    xRatio = xWidth * (float)(1.0f / 640.0f);
+    stPos2D.xX = xRatioX * 640.0f;
+    stPos2D.xY = xRatioY * 480.0f;
+    p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)p_stVpt->p_vSpecificToXD;
+    p_stCam = p_stSpecAttrib3D->p_stCam;
+    switch (p_stCam->lCameraMode)
+    {
+        case GLI_C_lIsoCamWithDistorsion:
+        case GLI_C_lIsoCamWithoutDistorsion:
+            xScreen = 0.1f;
+            break;
+        case GLI_C_lPersCamWithDistorsion:
+        case GLI_C_lPersCamWithoutDistorsion:
+            xScreen = (double)xWidth * p_stCam->xScreen * (float)(1.0f / 640.0f);
+            break;
+        default:
+            p_stPos3D->xX = p_stPos3D->xY = p_stPos3D->xZ = MTH_C_ZERO;
+            return;
+    }
+    if (xSize != 0.0)
+    {
+        double xInv = 1.0 / xSize;
+
+        stTemp.xX = ((double)stPos2D.xX - 320.0f) / p_stCam->stScale.xX * xInv;
+        stTemp.xY = ((double)stPos2D.xY - 240.0f) / p_stCam->stScale.xY * xInv;
+        stTemp.xZ = ((double)xSize + 1.0f) * xInv * xScreen / ((double)xRatio * xRatio);
+    }
+    else
+    {
+        stTemp.xX = ((double)stPos2D.xX - 320.0f) / p_stCam->stScale.xX;
+        stTemp.xY = ((double)stPos2D.xY - 240.0f) / p_stCam->stScale.xY;
+        stTemp.xZ = MTH_C_ZERO;
+    }
+    GLI_xGetCameraMatrix(p_stCam, &stMatrix);
+    MAT_fn_vInvert(&stInvMatrix, &stMatrix);
+    MAT_fn_vApplyOnVertex(p_stPos3D, &stInvMatrix, &stTemp);
+}
+
+/* 0x00410690 */
+void GLI_fn_vSetCameraMirrorMode(GLI_tdstCamera* p_stCam, unsigned char _bMirrorMode)
+{
+    p_stCam->bCameraIsMirrored = _bMirrorMode;
+}

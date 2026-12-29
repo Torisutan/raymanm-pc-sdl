@@ -1,0 +1,216 @@
+"""regress.py EXE [SCENARIO ..] [--runs N] [--save DIR] [--against DIR] [--shots N,N] [--peer EXE] [--packets DIR]
+
+Runs the scenarios of tools/scenarios (all of them without a name; "levels": the level sweep) with an exe that has the harness of
+src/app/regress.c, side by side, each in a folder of its own under build/run. No run takes the focus or the mouse.
+
+  --runs N       every scenario N times; the runs must give the same lines
+  --save DIR     keep each scenario's lines as DIR/NAME.txt.gz (a baseline)
+  --against DIR  compare with the lines kept there
+  --peer EXE     only LAN scenarios: every instance but the host (number 0) runs this exe
+  --packets DIR  keep the packets of the first run of each LAN instance as DIR/NAME.txt.gz
+  --shots N,N    pictures of these frames: build/run/BUILD.NAME.0/shotNNNNN.png (BUILD: the folder of the exe)
+
+A scenario is a script (see src/app/regress.c) whose first line is "# frames N", or "# frames N net M" for a LAN game of
+M instances, which are compared as NAME-0, NAME-1 ..  "levels" takes the menus of
+"race" (levels of TribeBin) and "battle" (FishBin) and visits every level of the game in eight runs; level-NAME is one level alone. Exit code 1: a run
+crashed, hung or differs."""
+import argparse
+import concurrent.futures as cf
+import glob
+import gzip
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+import _winapi
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lowprio  # noqa: E402,F401
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUN = os.path.join(ROOT, "build", "run")
+GAME = os.path.join(ROOT, "build", "game")  # a copy of the installed game: runs never see the original
+SCEN = os.path.join(ROOT, "tools", "scenarios")
+DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll")
+WALL = 120  # seconds a run may take
+ENTER = 2292  # level sweep: the frame at which "race" and "battle" load their level
+GROUP = random.randrange(1, 60000)  # LAN games of this call: their addresses
+STAY = 1000  # and how long each level runs; the players are free after 300 frames
+
+UBI = """[RaymanM]
+Directory=%s
+Language=English
+Adapter=0
+Identifier=00000000-0000-0000-0000-000000000000
+Gli_Mode=0 - 640 x 480 x 32
+TexturesFile=tex32.cnt
+VignettesFile=vignette.cnt
+TexturesMem=Agp
+TexturesCompressed=0
+TnL=1
+TriLinear=1
+DynamicShadows=1
+StaticShadows=1
+Outline=0
+SoundOnHD=0
+Complete=1
+YamakasiVideo=0
+Video_BPP=32
+Video_WantedQuality=0
+Video_RealQuality=0
+Video_AutoAdjustQuality=0
+"""
+
+
+def folder(name, exe):
+    d = os.path.join(RUN, name)
+    if os.path.isdir(d):  # only what a run made: links are removed as links
+        for f in os.listdir(d):
+            p = os.path.join(d, f)
+            if os.path.isjunction(p):
+                os.rmdir(p)
+            elif os.path.isdir(p):
+                shutil.rmtree(p)
+            else:
+                os.remove(p)
+    os.makedirs(os.path.join(d, "UbiSoft"), exist_ok=True)
+    for f in os.listdir(GAME):
+        if os.path.isdir(os.path.join(GAME, f)) and f not in ("Videos", "DX8_LOC"):
+            _winapi.CreateJunction(os.path.join(GAME, f), os.path.join(d, f))
+    for f in DLLS:
+        shutil.copy(os.path.join(GAME, f), d)
+    shutil.copy(exe, os.path.join(d, "RaymanM.exe"))
+    open(os.path.join(d, "UbiSoft", "Ubi.ini"), "w").write(UBI % d)
+    return d
+
+
+def levels():
+    """[scenario whose menus lead to the data folder, its levels]"""
+    return [(s, [d.lower() for d in sorted(os.listdir(os.path.join(GAME, f)))
+                 if os.path.exists(os.path.join(GAME, f, d, d + ".lvl"))])
+            for f, s in (("TribeBin", "race"), ("FishBin", "battle"))]
+
+
+def sweep():
+    """levels-SCENARIO-N -> its levels, one after the other: the menus are gone through once for all of them"""
+    return {"levels-%s-%d" % (s, k): names[k::4] for s, names in levels() for k in range(4)}
+
+
+def head(scen):
+    return open(os.path.join(SCEN, scen + ".txt")).readline()
+
+
+def lan(scen):
+    """the instances of a LAN scenario, [] for the others"""
+    m = re.search(r" net (\d)", head(scen)) if os.path.exists(os.path.join(SCEN, scen + ".txt")) else None
+    return ["%s-%d" % (scen, i) for i in range(int(m[1]))] if m else []
+
+
+def group(scen, k):
+    return GROUP + 32 * k + sorted(os.listdir(SCEN)).index(scen + ".txt")
+
+
+def run(exe, scen, k, shots, frames=0):
+    net = re.fullmatch(r"(.+)-(\d)", scen)
+    net = net if net and scen in lan(net[1]) else None
+    names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
+    script = os.path.join(SCEN, ([s for s, n in levels() if names[0] in n][0] if names else net[1] if net else scen) + ".txt")
+    frames = frames or (ENTER + len(names) * STAY if names else int(re.search(r"frames (\d+)", open(script).readline())[1]))
+    d = folder("%s.%s.%d" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), scen, k), exe)
+    out = os.path.join(d, "out.txt")
+    e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=script, RM_REGRESS_FRAMES=str(frames),
+             RM_REGRESS_SHOTS=shots, RM_REGRESS_LEVEL=",".join(names), RM_REGRESS_STAY=str(STAY))
+    if net:
+        e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d" % (net[2], len(lan(net[1]))), RM_REGRESS_GROUP=str(group(net[1], k)))
+    t = time.time()
+    p = subprocess.Popen([os.path.join(d, "RaymanM.exe")], cwd=d, env=e, stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "err.txt"), "w"))
+    try:
+        code = p.wait(WALL)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        p.wait()
+        code = "hung"
+    lines = open(out).read().split("\n") if os.path.exists(out) else []
+    ok = code == 0 and "# end" in lines
+    note = open(os.path.join(d, "err.txt")).read().strip()
+    print("%-16s run %d: %s, %d of %d frames, %.0f s %s" % (scen, k, "ok" if ok else "FAILED (%s)" % code,
+          sum(1 for x in lines if x[:1].isdigit()), frames, time.time() - t, note), flush=True)
+    for f in glob.glob(os.path.join(d, "shot*.bmp")):
+        from PIL import Image
+        Image.open(f).convert("RGB").save(f[:-3] + "png")
+        os.remove(f)
+    return ok, lines
+
+
+def packets(d, group):
+    """an instance's packets, without the broadcasts of LAN games that ran next to it"""
+    own = "127.%d.%d." % (group >> 8, group & 255)
+    return [x for x in open(os.path.join(d, "packets.txt")).read().split("\n")
+            if x and (re.match(r"-|127\.0\.0\.1:|127\.255\.255\.255:", x.split()[2]) or x.split()[2].startswith(own))]
+
+
+def compare(name, a, b):
+    """the first line that differs, and which fields"""
+    a, b = ([x for x in y if x[:1].isdigit()] for y in (a, b))
+    n = sum(1 for x, y in zip(a, b) if x != y)
+    if n == 0 and len(a) == len(b):
+        print("%-24s same, %d frames, last %s" % (name, len(a), a[-1].split("hash=")[-1] if a else "-"))
+        return True
+    for x, y in zip(a, b):
+        if x != y:
+            f = [p.split("=")[0] for p, q in zip(x.split(), y.split()) if p != q]
+            print("%-24s DIFFERENT: %d of %d/%d frames, first %s: %s" % (name, n, len(a), len(b), x.split()[0], f))
+            return False
+    print("%-24s DIFFERENT length: %d and %d frames" % (name, len(a), len(b)))
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("exe")
+    ap.add_argument("scenario", nargs="*")
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--save")
+    ap.add_argument("--against")
+    ap.add_argument("--shots", default="")
+    ap.add_argument("--peer")
+    ap.add_argument("--packets")
+    o = ap.parse_args()
+    if not os.path.isdir(GAME):
+        shutil.copytree(json.load(open(os.path.join(ROOT, "local.json")))["game"], GAME)
+    names = o.scenario or sorted(os.path.splitext(f)[0] for f in os.listdir(SCEN) if f.endswith(".txt"))
+    if o.peer:
+        names = [n for n in names if lan(n)]
+    if "levels" in names:
+        names = [n for n in names if n != "levels"] + list(sweep())
+    names = [i for n in names for i in lan(n)] + [n for n in names if not lan(n)]  # those of one game start together
+    good = True
+    with cf.ThreadPoolExecutor(12) as ex:
+        res = {(s, k): ex.submit(run, o.peer if o.peer and not s.endswith("-0") else o.exe, s, k, o.shots) for k in range(o.runs) for s in names}
+        res = {k: v.result() for k, v in res.items()}
+    for s in names:
+        good &= all(res[s, k][0] for k in range(o.runs))
+        for k in range(1, o.runs):
+            good &= compare("%s run 0 / %d" % (s, k), res[s, 0][1], res[s, k][1])
+        if o.against:
+            good &= compare(s + " / baseline", res[s, 0][1], gzip.open(os.path.join(o.against, s + ".txt.gz"), "rt").read().split("\n"))
+        if o.packets and lan(s[:-2]):
+            exe = o.peer if o.peer and not s.endswith("-0") else o.exe
+            d = os.path.join(RUN, "%s.%s.0" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), s))
+            os.makedirs(o.packets, exist_ok=True)
+            with gzip.GzipFile(os.path.join(o.packets, s + ".txt.gz"), "wb", mtime=0) as f:
+                f.write(("\n".join(packets(d, group(s[:-2], 0))) + "\n").encode())
+        if o.save and good:
+            os.makedirs(o.save, exist_ok=True)
+            with gzip.GzipFile(os.path.join(o.save, s + ".txt.gz"), "wb", mtime=0) as f:
+                f.write("\n".join(res[s, 0][1]).encode())
+    sys.exit(0 if good else 1)
+
+
+if __name__ == "__main__":
+    main()

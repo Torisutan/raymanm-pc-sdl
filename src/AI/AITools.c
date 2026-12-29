@@ -1,0 +1,351 @@
+#include <stddef.h>
+#include "acp_base.h"
+#include "MTH/MTH_flt.h"
+
+#include "AI.h"
+#include "FON/fontext.h"
+#include "GAM.h"
+#include "MEC.h"
+#include "MEC/MecBase.h"
+
+#include "AI/AITools.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH3D.h"
+#include "MTH/MTH2D.h"
+#include "GEO.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
+#include "POS.h"
+#include "PRT/PrtSrc.h"
+#include "PRT/PrtSyst.h"
+#include "PRT/PointPrt.h"
+#include "PRT/SegmtPrt.h"
+#include "PRT/SprtPrt.h"
+#include "Mat/matsprot.h"
+
+#define _WP_D_WAYPOINT_FRIEND_
+#include "AI/WPWayPt.h"
+#undef _WP_D_WAYPOINT_FRIEND_
+
+#include "GAM/Actions/cineinfo.h"
+#include "GAM/Collisio.h"
+#include "MTH/MTH_Real.h"
+
+
+/* 0x004E7E10 */
+char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
+{
+  char *pszString = NULL;
+
+  if ( M_GetSetParam_Type(p_stValue) == E_vt_String )
+  {
+  	pszString = M_GetSetParam_szString(p_stValue);
+  }
+  else if ( M_GetSetParam_Type(p_stValue) == E_vt_Text )
+  {
+
+  	pszString = FON_fn_szGetTextPointerForHandle(M_GetSetParam_hText(p_stValue));
+
+  }
+  return pszString;
+}
+
+
+/* 0x004E7E40 */
+void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector* p_stVertex)
+{
+    COL_tdstBoundingSphere* hBoundingSphere;
+    hBoundingSphere = (COL_tdstBoundingSphere*)hPerso->hCollideBoundingVolume;
+    if (hBoundingSphere) {
+        MAT_fn_vApplyOnVertex(p_stVertex, hPerso->hGlobalMatrix, (MTH3D_tdstVector*)&hBoundingSphere->stCenterPoint);
+    } else {
+        unsigned int* p_ulPos = (unsigned int*)&hPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+        ((unsigned int*)p_stVertex)[0] = p_ulPos[0];
+        ((unsigned int*)p_stVertex)[1] = p_ulPos[1];
+        ((unsigned int*)p_stVertex)[2] = p_ulPos[2];
+    }
+}
+
+/* 0x004E7E80 */
+double __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperObjPerso, WP_tdhWayPoint hWP)
+{
+    MTH3D_tdstVector stVertex1, stVertex2;
+    MTH3D_tdstVector *p_stTranslation;
+
+    p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso));
+    MTH3D_M_vCopyVector(&stVertex1, p_stTranslation);
+    WP_fnv_WayPoint_ComputeLocation(hWP, &stVertex2);
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+    return (MTH3D_M_xNormVector(&stVertex1));
+}
+
+/* 0x004E7F20 */
+double fn_xInternalDistance(MTH3D_tdstVector *p_stVector, unsigned char ucFlags)
+{
+    double xX, xY, xZ;
+
+    xX = MTH3D_M_xGetXofVector(p_stVector);
+    xY = MTH3D_M_xGetYofVector(p_stVector);
+    xZ = MTH3D_M_xGetZofVector(p_stVector);
+
+    switch (ucFlags)
+    {
+        case C_DISTANCE_X:
+            return (xX);
+        case C_DISTANCE_Y:
+            return (xY);
+        case C_DISTANCE_Z:
+            return (xZ);
+        case C_DISTANCE_XY:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)));
+        case C_DISTANCE_XZ:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_YZ:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xY), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_XYZ:
+            return (MTH3D_M_xNormVector(p_stVector));
+        default:
+            return 0;
+            break;
+    }
+}
+
+/* 0x004E8010 */
+double fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject *p_SuperObjPerso1, HIE_tdstSuperObject *p_SuperObjPerso2, unsigned char ucFlags)
+{
+    MTH3D_tdstVector stVertex1, stVertex2;
+    POS_tdstCompletePosition stMatrix;
+
+    if (ucFlags & DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME)
+    {
+        fn_vGetCenterOfBoundingVolume(p_SuperObjPerso1, &stVertex1);
+        fn_vGetCenterOfBoundingVolume(p_SuperObjPerso2, &stVertex2);
+    }
+    else
+    {
+            {
+        MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&p_SuperObjPerso1->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex1, p_stTrans);
+    }
+            {
+        MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex2, p_stTrans);
+    }
+    }
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+
+    ucFlags &= C_DISTANCE_MASK;
+    if (ucFlags != C_DISTANCE_MASK)
+    {
+        MAT_fn_vInvertRotation(&stMatrix, HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso2));
+        MAT_fn_vApplyOnVector(&stVertex1, &stMatrix, &stVertex1);
+    }
+    return (fn_xInternalDistance(&stVertex1, ucFlags));
+}
+
+/* 0x004E8120 */
+double __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
+{
+    double xRealX, xRealY, xAngle;
+
+    xRealX = MTH3D_M_xGetXofVector(p_stVector);
+    xRealY = MTH3D_M_xGetYofVector(p_stVector);
+
+    if (xRealX) xAngle = MTH_M_xATan(MTH_M_xDiv(xRealY, xRealX));
+    else if (MTH_M_bLess(xRealY, MTH_C_ZERO)) xAngle = MTH_M_xNeg(MTH_C_PiBy2);
+    else xAngle = MTH_C_PiBy2;
+
+    if (MTH_M_bLess(xRealX, MTH_C_ZERO)) xAngle = MTH_M_xAdd(xAngle, MTH_C_Pi);
+    if (MTH_M_bLess(xAngle, MTH_C_ZERO))  xAngle = MTH_M_xAdd(xAngle, MTH_C_2Pi);
+
+    xAngle = MTH_M_xAdd(xAngle, MTH_C_PiBy2);
+    if (MTH_M_bGreater(xAngle, MTH_C_2Pi)) xAngle = MTH_M_xSub(xAngle, MTH_C_2Pi);
+
+    return (xAngle);
+}
+
+
+/* 0x004E81C0 */
+double __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
+{
+    double xDeltaAngle = MTH_M_xSub(xAngleToFollow, xAngleFollowed);
+
+    if (MTH_M_bGreater(xDeltaAngle, MTH_C_ZERO))
+    {
+        if (MTH_M_bGreater(xDeltaAngle, MTH_C_Pi))
+        {
+            xDeltaAngle = MTH_M_xSub(xDeltaAngle, MTH_C_2Pi);
+        }
+    }
+    else
+    {
+        if (MTH_M_bLess(xDeltaAngle, MTH_M_xNeg(MTH_C_Pi)))
+        {
+            xDeltaAngle = MTH_M_xAdd(xDeltaAngle, MTH_C_2Pi);
+        }
+    }
+    return (xDeltaAngle);
+}
+
+
+/* 0x004E8220 */
+DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+{
+    MS_tdxHandleToDynam h_Dynam;
+    DNM_tdstDynamics   *p_stDynamics;
+
+    if ((h_Dynam = M_GetMSHandle(p_SuperObjPerso, Dynam)) == NULL)
+        return NULL;
+    if ((p_stDynamics = (DNM_tdstDynamics *)fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return NULL;
+    return DNM_M_p_stDynamicsGetReport(p_stDynamics);
+}
+
+
+/* 0x004E8250 */
+double fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxReal xValue)
+{
+	double xResult;	/* retail keeps the value on the FPU stack */
+
+	xResult=MTH_M_xSub(xValue,xFrom);
+
+	while (MTH_M_bLess(xResult,MTH_C_ZERO))
+	{
+  		xResult=MTH_M_xAdd(xResult,xModulus);
+	}
+
+	while (MTH_M_bGreaterEqual(xResult,xModulus))
+	{
+		xResult=MTH_M_xSub(xResult,xModulus);
+	}
+
+	xResult=MTH_M_xAdd(xResult,xFrom);
+
+	return(xResult);
+}
+
+
+/* 0x004E82A0 */
+unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stParam)
+{
+	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam);
+
+	if (ucIsThereFloat)
+	{
+		long lValue;
+
+		if (((double)M_GetSetParam_xValue(p_stParam) < MTH_C_MAX_LONG) &&
+			((double)M_GetSetParam_xValue(p_stParam) > (-MTH_C_MAX_LONG)))
+			lValue = MTH_M_xRealToLong(M_GetSetParam_xValue(p_stParam));
+		else if (M_GetSetParam_xValue(p_stParam) > 0)
+			lValue = MTH_C_MAX_LONG;
+		else
+			lValue =- MTH_C_MAX_LONG;
+
+		M_Full_GetSetParam_Integer(p_stParam, lValue);
+	}
+	return(ucIsThereFloat);
+}
+
+/* 0x004E8310 */
+unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
+                                                         tdstGetSetParam *p_stParam2)
+{
+	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam1);
+	if (ucIsThereFloat)
+	{
+		if (!M_IsFloatType(p_stParam2))
+		{
+			M_GetSetParam_xValue(p_stParam2) = MTH_M_xLongToReal(M_GetSetParam_lValue(p_stParam2)) ;
+		}
+	}
+	else
+	{
+		ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam2);
+		if (ucIsThereFloat)
+		{
+			M_GetSetParam_xValue(p_stParam1) = MTH_M_xLongToReal(M_GetSetParam_lValue(p_stParam1));
+		}
+	}
+	return(ucIsThereFloat);
+}
+
+
+/* 0x004E8340 */
+unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
+{
+    struct DNM_stDynamics* pstDynamic;
+    MS_tdxHandleToDynam h_Dynam;
+
+    h_Dynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
+
+    if (h_Dynam)
+    {
+        pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+
+        if (pstDynamic)
+        {
+            MEC_vTurnAroundZAxis ( pstDynamic, xAngle );
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+
+/* 0x004E8370 */
+void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor)
+{
+	double fValue, fFactor = MTH_M_xConstFloatToReal(0.01f);
+	MTH_tdxReal lValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_RedValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xR = fValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_GreenValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xG = fValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_BlueValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xB = fValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_AlphaValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xA = fValue;
+}
+
+
+/* 0x004E84B0 */
+void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetParam_ *p_stParam)
+{
+	M_GetSetParam_RedValue(p_stParam)	=(unsigned char) ((double)100*p_stColor->xR);
+	M_GetSetParam_GreenValue(p_stParam)	=(unsigned char) ((double)100*p_stColor->xG);
+	M_GetSetParam_BlueValue(p_stParam)	=(unsigned char) ((double)100*p_stColor->xB);
+	M_GetSetParam_AlphaValue(p_stParam)	=(unsigned char) ((double)100*p_stColor->xA);
+	M_GetSetParam_Type(p_stParam)=E_vt_Color;
+}

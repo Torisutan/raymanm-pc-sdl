@@ -1,0 +1,74 @@
+#include "CPA_std.h"
+#include "POS.h"
+#include "MTH/MTH_flt.h"
+#include "POS/PosProto.h"
+#include "GAM/ToolMatr.h"
+
+#define CAM_C_xAngleEpsilon  ((MTH_tdxReal)1.0e-4f)
+
+/* 0x00445720 */
+void fn_vTurnMatrixX(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
+{
+    POS_tdstCompletePosition TmpMatrix;
+    MTH3D_tdstVector I, J, K;
+    double xSin;
+    MTH_tdxReal xCos;
+
+    MAT_fn_vSetIdentity(&TmpMatrix);
+    xCos = MTH_M_xCos(_xAngle);
+    xSin = MTH_M_xSin(_xAngle);
+    if (MTH_M_bIsNullWithEpsilon(xCos, CAM_C_xAngleEpsilon))
+        xCos = MTH_C_ZERO;
+    if (MTH_M_bIsNullWithEpsilon(xSin, CAM_C_xAngleEpsilon))
+        xSin = MTH_C_ZERO;
+    MTH3D_M_vSetBaseIVector(&I);
+    MTH3D_M_vSetVectorElements(&J, MTH_C_ZERO, xCos, xSin);
+    MTH3D_M_vSetVectorElements(&K, MTH_C_ZERO, MTH_M_xNeg(xSin), xCos);
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+}
+
+/* 0x00445830 */
+void fn_vTurnMatrixY(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
+{
+    POS_tdstCompletePosition TmpMatrix;
+    MTH3D_tdstVector I, J, K;
+    double xSin;
+    MTH_tdxReal xCos;
+
+    MAT_fn_vSetIdentity(&TmpMatrix);
+    xCos = MTH_M_xCos(_xAngle);
+    xSin = MTH_M_xSin(_xAngle);
+    if (MTH_M_bIsNullWithEpsilon(xCos, CAM_C_xAngleEpsilon))
+        xCos = MTH_C_ZERO;
+    if (MTH_M_bIsNullWithEpsilon(xSin, CAM_C_xAngleEpsilon))
+        xSin = MTH_C_ZERO;
+    MTH3D_M_vSetVectorElements(&I, xCos, MTH_C_ZERO, MTH_M_xNeg(xSin));
+    MTH3D_M_vSetBaseJVector(&J);
+    MTH3D_M_vSetVectorElements(&K, xSin, MTH_C_ZERO, xCos);
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+}
+
+/* 0x00445940 */
+void fn_vTurnMatrixZ(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
+{
+    POS_tdstCompletePosition TmpMatrix;
+    MTH3D_tdstVector I, J, K;
+    double xSin;
+    MTH_tdxReal xCos;
+
+    MAT_fn_vSetIdentity(&TmpMatrix);
+    xCos = MTH_M_xCos(_xAngle);
+    xSin = MTH_M_xSin(_xAngle);
+    if (MTH_M_bIsNullWithEpsilon(xCos, CAM_C_xAngleEpsilon))
+        xCos = MTH_C_ZERO;
+    if (MTH_M_bIsNullWithEpsilon(xSin, CAM_C_xAngleEpsilon))
+        xSin = MTH_C_ZERO;
+    MTH3D_M_vSetVectorElements(&I, xCos, xSin, MTH_C_ZERO);
+    MTH3D_M_vSetVectorElements(&J, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
+    MTH3D_M_vSetBaseKVector(&K);
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+}
+
