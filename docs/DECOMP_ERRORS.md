@@ -19,6 +19,8 @@ Corrected here; the decompilation itself is not touched. Errors of the original 
 | 12 | `VID/Specif/VID_Specif.c`, `DAT_0080F03C` (place of the video) | `RECT`, so the fields had wrong names | top, bottom, left, right in this order |
 | 13 | `NET/netlanlist.cpp`, `FUN_0049F030` | parameters `szAddress` and `szName` | the other way round: the first is the session name, the third the address (not corrected yet) |
 | 14 | `NET/netsession.cpp`, `FUN_0049B500` | port of the own game read through a stand-in class, `CUnknown0049B500::m_iUnknown3C`; right only with the string class of VC6 | `CUnknown00598630::m_iPort`; the stand-in is gone. (The port announced no game.) |
+| 15 | `AI/StrIntel.h`, `ulNoComportInitDefault` and `ulNoComportInit` | `unsigned long`, cast to a pointer where used | `struct tdstComport_ *`: the level files hold an address there. The name is the engine's own and stays |
+| 16 | `GEO/GeoObj.h`, `d_dfVertexTransparency`; `FUN_004205E0` | `int` and `long *`, cast to `float **` where used | `float **`: eight lists, one for each function of a material |
 
 ## Calls with more arguments than the function takes
 

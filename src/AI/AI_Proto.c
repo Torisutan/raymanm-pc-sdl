@@ -494,13 +494,13 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         p_stIntelligenceOrReflex = (tdstIntelligence *)p_stLoadedMind->p_stIntelligence;
         if (p_stIntelligenceOrReflex)
         {
-            p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
+            p_stIntelligenceOrReflex->p_stCurrentComport = p_stIntelligenceOrReflex->ulNoComportInit;
             p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
         }
         p_stIntelligenceOrReflex = (tdstIntelligence *)p_stLoadedMind->p_stReflex;
         if (p_stIntelligenceOrReflex)
         {
-            p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
+            p_stIntelligenceOrReflex->p_stCurrentComport = p_stIntelligenceOrReflex->ulNoComportInit;
             p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
         }
         if (p_stLoadedMind->p_stDsgMem != NULL)

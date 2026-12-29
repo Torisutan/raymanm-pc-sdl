@@ -138,7 +138,7 @@ void FUN_004158A0(ACP_tdxHandleOfObject hObject)
                 GEO_vGetGameMaterialOfIndexedTriangles(hObject, xElement, &hMaterial);
                 for (lStage = 0; lStage < 1; lStage++)
                     ulFunction = ((struct GLI_tdstMaterial_ *)hMaterial)->a_stMultiMaterial[lStage].ulSetMaterialFunction;
-                p_fAlpha = ((float **)hObject->d_dfVertexTransparency)[ulFunction];
+                p_fAlpha = hObject->d_dfVertexTransparency[ulFunction];
                 if (p_fAlpha)
                 {
                     for (xFace = 0; xFace < p_stElement->xNbFaces; xFace++)

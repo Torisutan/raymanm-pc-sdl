@@ -188,7 +188,7 @@ typedef struct tdstScriptAI_
 {
   struct tdstComport_         *p_stComport;
   unsigned long               ulNbComport;
-  unsigned long               ulNoComportInitDefault;
+  struct tdstComport_         *ulNoComportInitDefault;
   unsigned char               ucActionTableNbEntry;
 } tdstScriptAI;
 
@@ -199,7 +199,7 @@ typedef struct tdstIntelligence_
 	struct tdstComport_       *p_stCurrentComport;
 	struct tdstComport_       *p_stPrevComport;
 	struct tdstActionTable_   *p_stActionTable;
-    unsigned long             ulNoComportInit;
+    struct tdstComport_       *ulNoComportInit;
 } tdstIntelligence;
 
 void fn_vReinitComport(tdstIntelligence *p_stIntelligence);

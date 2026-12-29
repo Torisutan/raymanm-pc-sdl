@@ -236,7 +236,7 @@ void GEO_vInitGeometricObject(ACP_tdxHandleOfObject p_stObjectToCreate, ACP_tdxI
     p_stObjectToCreate->xNbParallelBoxes = 0;
     p_stObjectToCreate->d_stListOfParallelBoxes = NULL;
     p_stObjectToCreate->ulType = 0;
-    p_stObjectToCreate->d_dfVertexTransparency = 0;
+    p_stObjectToCreate->d_dfVertexTransparency = NULL;
     p_stObjectToCreate->bUsedForShadowDrawing = 1;
     p_stObjectToCreate->bUsedForShadowCreating = 1;
 }
@@ -499,7 +499,7 @@ ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(
     memset(p_stObjectToCreate->d_stListOfPoints, 0, sizeof(MTH3D_tdstVector) * xNbPoints);
     memset(p_stObjectToCreate->d_stListOfPointsNormals, 0, sizeof(MTH3D_tdstVector) * xNbPoints);
 
-    p_stObjectToCreate->d_dfVertexTransparency = 0;
+    p_stObjectToCreate->d_dfVertexTransparency = NULL;
     p_stObjectToCreate->d_stListOfEdges        = NULL;
     p_stObjectToCreate->bIsStatic              = FALSE;
 

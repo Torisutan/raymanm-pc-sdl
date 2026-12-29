@@ -21,7 +21,7 @@ void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg)
 /* 0x004E8670 */
 void fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 {
-    (void) fn_ucChangeComportIntell(p_stIntelligence, (tdstComport *)M_GetNoComportInit(p_stIntelligence));
+    (void) fn_ucChangeComportIntell(p_stIntelligence, M_GetNoComportInit(p_stIntelligence));
     M_GetPrevComport(p_stIntelligence) = M_GetCurrentComport(p_stIntelligence);
 }
 

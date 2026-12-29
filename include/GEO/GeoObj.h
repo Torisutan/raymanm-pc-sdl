@@ -54,7 +54,7 @@ typedef struct GEO_tdstGeometricObject_
 {
     MTH3D_tdstVector                *d_stListOfPoints;
     MTH3D_tdstVector                *d_stListOfPointsNormals;
-    int                             d_dfVertexTransparency;
+    float                           **d_dfVertexTransparency;
 
     ACP_tdxIndex                    *d_xListOfElementsTypes;
     void                            **d_stListOfElements;

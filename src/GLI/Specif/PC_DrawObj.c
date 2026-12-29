@@ -198,7 +198,7 @@ void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
 
 /* 0x004109A0 */
 extern unsigned char DAT_00879BF4;                       /* 0x00879BF4 */
-void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, long *d_lUnknown);
+void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, float **d_dfVertexTransparency);
 
 long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass)
 {
@@ -242,7 +242,7 @@ long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void
                         if (!FUN_00415530(p_stElement->hVisualMaterial))
                         {
                             if (hRLI)
-                                FUN_004205E0(p_stElement, (long *)hObject->d_dfVertexTransparency);
+                                FUN_004205E0(p_stElement, hObject->d_dfVertexTransparency);
                             else
                                 p_stElement->ulUnknown48 = 0;
                             l = -1;
@@ -409,7 +409,7 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
         p_xColor = (short *)ISI_fn_dGetVertexRLI(hRLI);
         d_xLightMapU = ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
-            && (p_stElement->ucUnknown31 || !hObject->d_dfVertexTransparency || !((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
+            && (p_stElement->ucUnknown31 || !hObject->d_dfVertexTransparency || !hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
         {
             if (p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6)
             {
@@ -485,8 +485,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint];
-                            if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
-                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                            if (hObject->d_dfVertexTransparency && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         }
                         else
                         {
@@ -494,8 +494,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
-                            if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
-                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                            if (hObject->d_dfVertexTransparency && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         }
                         a5_p_ulColor[l]++;
                     }
@@ -522,8 +522,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                             else
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
                         }
-                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
-                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         a5_p_ulColor[l]++;
                     }
                 }
@@ -548,8 +548,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                             *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                         else
                             *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
-                        if (hObject->d_dfVertexTransparency && l < 4 && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
-                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && l < 4 && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         a5_p_ulColor[l]++;
                     }
                 }
@@ -601,8 +601,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]];
-                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
-                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
+                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
                     }
                     else
                     {
@@ -610,8 +610,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
-                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
-                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
+                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
                     }
                     a5_p_ulColor[j]++;
                 }
@@ -638,8 +638,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                         else
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
                     }
-                    if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
-                        *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)((double)((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                    if (hObject->d_dfVertexTransparency && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
+                        *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)((double)hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
                     a5_p_ulColor[j]++;
                 }
             }
@@ -801,7 +801,7 @@ long FUN_00412020(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, sho
         if (ucParam)
             d_xLightMapU = ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
-            && (!hObject->d_dfVertexTransparency || !((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
+            && (!hObject->d_dfVertexTransparency || !hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
             FUN_00521C00(d_ulColor, p_xColor, FUN_00522480(hRLI), d_xLightMapU);
         else
             FUN_00521EC0(d_ulColor, p_xColor, FUN_00522480(hRLI), GLI_g_a512_fUnknown84B720);
@@ -1649,7 +1649,7 @@ void FUN_00413AB0(void *p_vElement)
     }
     if (DAT_007D1168 && (AGO_g_ulNbLights || (p_stBuffers->ulUnknown34 & 2)))
     {
-        FUN_00429700(GLI_BIG_GLOBALS->p_stObj, p_stElement, IPO_fn_hGetRadiosity(DAT_007D1168), (float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency, GLI_BIG_GLOBALS->p_stObj->xNbPoints);
+        FUN_00429700(GLI_BIG_GLOBALS->p_stObj, p_stElement, IPO_fn_hGetRadiosity(DAT_007D1168), GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency, GLI_BIG_GLOBALS->p_stObj->xNbPoints);
         p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->ulUnknown2C;
     }
     do
@@ -3379,7 +3379,7 @@ void FUN_0041D400(void)
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if ((p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && ((void **)p_stGlobals->p_stObj->d_dfVertexTransparency)[DAT_008473D0->ulSetMaterialFunction]
+    if ((p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && p_stGlobals->p_stObj->d_dfVertexTransparency[DAT_008473D0->ulSetMaterialFunction]
             && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles && !((GEO_tdstElementIndexedTriangles *)p_stGlobals->p_stObj->d_stListOfElements[p_stGlobals->wUnknown_5A6D0])->ucUnknown31))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
@@ -3511,7 +3511,7 @@ void FUN_0041D400(void)
             DAT_008473A0.lZWriteEnable = 1;
             break;
         }
-        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !((GEO_tdstElementIndexedTriangles *)p_stGlobals->p_stObj->d_stListOfElements[p_stGlobals->wUnknown_5A6D0])->ucUnknown31 && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[DAT_008473D0->ulSetMaterialFunction])
+        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !((GEO_tdstElementIndexedTriangles *)p_stGlobals->p_stObj->d_stListOfElements[p_stGlobals->wUnknown_5A6D0])->ucUnknown31 && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_008473D0->ulSetMaterialFunction])
         {
             DAT_008473A0.lZWriteEnable = 0;
             DAT_008473A0.lAlphaTest = 0;
@@ -3666,7 +3666,7 @@ void FUN_0041E8E0(void)
             }
             GLI_M_vSetTextureAddress(0);
             GLI_vSetTextureMatrix(0);
-            if (ucAdditive && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[DAT_008473D0->ulSetMaterialFunction])
+            if (ucAdditive && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_008473D0->ulSetMaterialFunction])
             {
                 DAT_008473A0.lAlphaTest = 0;
                 DAT_008473A0.lAlphaBlend = 1;
@@ -3803,26 +3803,26 @@ extern void FUN_0050F710(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_td
 extern long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass);
 
 /* 0x004205E0 */
-void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, long *d_lUnknown)
+void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, float **d_dfVertexTransparency)
 {
     struct GLI_tdstMaterial_ *hMaterial = p_stElement->hVisualMaterial;
 
     if (hMaterial->ulNbTextureStages < 2)
     {
-        if ((d_lUnknown == NULL || p_stElement->ucUnknown31 || !d_lUnknown[hMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]) && hMaterial->a_stMultiMaterial[0].c_Operator != 3 && hMaterial->a_stMultiMaterial[0].c_Operator != 8 && hMaterial->a_stMultiMaterial[0].pst_Texture != NULL)
+        if ((d_dfVertexTransparency == NULL || p_stElement->ucUnknown31 || !d_dfVertexTransparency[hMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]) && hMaterial->a_stMultiMaterial[0].c_Operator != 3 && hMaterial->a_stMultiMaterial[0].c_Operator != 8 && hMaterial->a_stMultiMaterial[0].pst_Texture != NULL)
         {
             p_stElement->ulUnknown48 = 6;
             return;
         }
     }
-    else if (d_lUnknown != NULL)
+    else if (d_dfVertexTransparency != NULL)
     {
-        if (hMaterial->a_stMultiMaterial[0].c_Operator == 2 && !d_lUnknown[hMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] && hMaterial->a_stMultiMaterial[1].c_Operator == 2 && d_lUnknown[hMaterial->a_stMultiMaterial[1].ulSetMaterialFunction])
+        if (hMaterial->a_stMultiMaterial[0].c_Operator == 2 && !d_dfVertexTransparency[hMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] && hMaterial->a_stMultiMaterial[1].c_Operator == 2 && d_dfVertexTransparency[hMaterial->a_stMultiMaterial[1].ulSetMaterialFunction])
         {
             p_stElement->ulUnknown48 = 3;
             return;
         }
-        if (hMaterial->a_stMultiMaterial[0].c_Operator == 2 && !d_lUnknown[hMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] && hMaterial->a_stMultiMaterial[1].c_Operator == 3)
+        if (hMaterial->a_stMultiMaterial[0].c_Operator == 2 && !d_dfVertexTransparency[hMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] && hMaterial->a_stMultiMaterial[1].c_Operator == 3)
         {
             p_stElement->ulUnknown48 = 3;
             return;
@@ -3926,7 +3926,7 @@ void FUN_004223A0(unsigned long ulParam)
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if ((p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && ((void **)p_stGlobals->p_stObj->d_dfVertexTransparency)[DAT_008473D0->ulSetMaterialFunction]
+    if ((p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && p_stGlobals->p_stObj->d_dfVertexTransparency[DAT_008473D0->ulSetMaterialFunction]
             && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles && !((GEO_tdstElementIndexedTriangles *)p_stGlobals->p_stObj->d_stListOfElements[p_stGlobals->wUnknown_5A6D0])->ucUnknown31))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
@@ -4136,7 +4136,7 @@ long FUN_00422960(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, unsigned l
                 DAT_008473A0.lSrcBlend = GLI_C_lBlendOne;
                 DAT_008473A0.lDstBlend = GLI_C_lBlendZero;
             }
-            if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[DAT_008473D0->ulSetMaterialFunction])
+            if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_008473D0->ulSetMaterialFunction])
             {
                 if (ulParam)
                 {
