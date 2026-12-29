@@ -142,7 +142,7 @@ void FUN_004403d0(char *_szName, char *_szText)
     }
     if (!bFound)
     {
-        memcpy(&DAT_00852780[0], &DAT_00852780[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
+        memmove(&DAT_00852780[0], &DAT_00852780[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
         cLine = CHAT_C_NbLines - 1;
     }
     strcpy(DAT_00852780[cLine].szText, _szText);
