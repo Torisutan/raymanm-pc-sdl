@@ -29,6 +29,7 @@
 | 25 | `AI/List.c` `fn_p_stListSelect`, `fn_p_stListSort`: script commands that filter and sort a list | The filter collects into a list that was never set up and writes through its pointer. The sort takes memory for a quarter of its values, and finds only the first element, as the best value is not reset. With an empty list the script goes on inside the condition. No script of the game uses them. | The filter works in the list itself; the sort has its memory and starts anew for each place; an empty list skips the condition. |
 | 26 | `AI/Fields.c` `fn_ucGetFieldAbsoluteAxisX`, `Y`, `Z`; `AI/CAM_Fnct.c` `CAM_fn_p_stComputeTargetWithTgtPerso` | The axes are asked for with three NULL addresses, and all three functions return the first one; and a camera without a target copies its result from address 0: crashes. No script of the game uses them. | The axes have their memory, each function returns its own; without a target the result is the null vector. |
 | 27 | `SCT/Sectdraw.c` `SCT_fn_vSendSectorWhereIAmToViewport`, actors behind the menu in the game | The result of the visibility test of each sector is used without having been set, as the sectors themselves are not drawn then: whether an actor is tested depends on what lies on the stack. | "Partly visible": each actor is tested on its own. |
+| 28 | `IPT/IPT_Main.c`, start of the input | The loop that marks the 16 pads as absent runs over 18 devices: the mouse, set up only afterwards, and one behind the table. | 16 pads. |
 
 # Original bugs still open
 

@@ -406,7 +406,7 @@ void FUN_00403A50(struct SDL_Window *_p_stWindow, long lParam)
             IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_PC_M_pKeyboardCaps(hDevice)->wIsAzerty ? 1 : 2);
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
-        for (i = 0; i < IPT_E_MouseDeviceEvent; i++)
+        for (i = 0; i < IPT_E_MouseDeviceEvent - IPT_E_Pad00DeviceEvent; i++)
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = 0;
         for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
             FUN_00403980(i);
