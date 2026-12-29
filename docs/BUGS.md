@@ -39,6 +39,7 @@
 | 35 | `GLI/DevVpt.c` `GLD_bClearDevice` | The device's number of 16 bits is read as one of 32. | Read as what it is. |
 | 36 | `NET/netflags.cpp` `CUnknown00598620::fv_vUnknown4`, `NET/netserverflags.cpp` `CUnknown005956A0::fv_vUnknown4`, a player's name for one who joins | The length is multiplied by 8 for functions that count in bytes. The sender adds what lies in memory behind the name; the receiver, which does not check the length, writes a name of more than 32 letters, or whatever a changed message holds, over its stack. | As many bytes as before, so that both programs still understand each other, but zero behind the name; the receiver takes what fits. |
 | 37 | `NET/netbits.cpp` `FUN_005449C0`, `GAM/Chat.c` `FUN_004403d0`, a line of the chat | The length in the message (up to 255) is not compared with the buffer: a name of more than 31 letters is written over the stack of every player, one of more than 15 or a text of more than 31 over the next line of the chat. | Cut to the buffers; the chat has room for the 32 letters that can be typed. |
+| 38 | `GAM/Chat.c` `FUN_004402b0`, typing in the chat | The line takes 32 letters and has no byte for its end; the letter is added as if a text began at the parameter's address. | A byte more; the letter is set into the line. |
 
 # Original bugs still open
 

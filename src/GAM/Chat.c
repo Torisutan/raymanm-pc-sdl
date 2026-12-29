@@ -15,7 +15,7 @@ typedef struct tdstChatLine_
 } tdstChatLine;
 
 tdstChatLine DAT_00852780[CHAT_C_NbLines];
-char DAT_008528A0[0x20];
+char DAT_008528A0[0x20 + 1];
 unsigned char DAT_00626480 = 0;
 unsigned char DAT_00626481 = 0;
 
@@ -72,6 +72,8 @@ void FUN_004402a0(void)
 /* 0x004402B0 */
 unsigned char FUN_004402b0(char _cKey)
 {
+    unsigned long ulLength;
+
     if (DAT_00626481)
     {
         DAT_00626481 = 0;
@@ -99,9 +101,11 @@ unsigned char FUN_004402b0(char _cKey)
         FUN_00440370();
         return 1;
     }
-    if (strlen(DAT_008528A0) >= 0x20)
+    ulLength = strlen(DAT_008528A0);
+    if (ulLength >= 0x20)
         return 0;
-    strcat(DAT_008528A0, &_cKey);
+    DAT_008528A0[ulLength] = _cKey;
+    DAT_008528A0[ulLength + 1] = 0;
     return 1;
 }
 
