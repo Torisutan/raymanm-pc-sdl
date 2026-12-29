@@ -79,6 +79,40 @@ void fn_v_QuatToMatrix(tdxMatrix33 _a3a3_xMtx, tdxQuater4 _a4_xQuat)
     _a3a3_xMtx[2][2]=   r_xOne - ((double)xXX + xYY);
 }
 
+/* Rayman Arena 0x0044C0D0: without the table of sines */
+void	fn_v_InterpolQuat(	tdxQuater4				_a4_xQuatD,
+							tdxQuater4				_a4_xQuatS1,
+							tdxQuater4				_a4_xQuatS2,
+							register SEB_xReal		_xT )
+{	double		xCosOmega, xOmega, xSinOmega, xCoef1, xCoef2, xSign;
+
+	xCosOmega=	(double)_a4_xQuatS1[eQX] * _a4_xQuatS2[eQX] + (double)_a4_xQuatS1[eQZ] * _a4_xQuatS2[eQZ]
+				+ (double)_a4_xQuatS1[eQY] * _a4_xQuatS2[eQY] + (double)_a4_xQuatS1[eQW] * _a4_xQuatS2[eQW];
+	xSign=		1.0;
+
+	if	( xCosOmega < 0.0 )
+	{	xCosOmega=	-xCosOmega;
+		xSign=		-1.0;
+	}
+
+	xCoef1=		(double)xOne - _xT;
+	xCoef2=		_xT;
+	if	( xCosOmega < 0.999f )
+	{	xOmega=		MTH_M_xACos(xCosOmega);
+		xSinOmega=	MTH_M_xSin(xOmega);
+		if	( xSinOmega != 0.0 )
+		{	xCoef1=		MTH_M_xSin(xOmega - _xT * xOmega) / xSinOmega;
+			xCoef2=		MTH_M_xSin(_xT * xOmega) / xSinOmega;
+		}
+	}
+	xCoef2*=	xSign;
+
+	_a4_xQuatD[eQX] = xCoef1 * _a4_xQuatS1[eQX] + xCoef2 * _a4_xQuatS2[eQX];
+	_a4_xQuatD[eQY] = xCoef1 * _a4_xQuatS1[eQY] + xCoef2 * _a4_xQuatS2[eQY];
+	_a4_xQuatD[eQZ] = xCoef1 * _a4_xQuatS1[eQZ] + xCoef2 * _a4_xQuatS2[eQZ];
+	_a4_xQuatD[eQW] = xCoef1 * _a4_xQuatS1[eQW] + xCoef2 * _a4_xQuatS2[eQW];
+}
+
 /* 0x00448D50 */
 void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,
 									tdxQuater4				_a4_xQuatS1,

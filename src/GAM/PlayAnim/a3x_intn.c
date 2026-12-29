@@ -8,6 +8,7 @@
 #include "HMU.h"
 #include "GAM/PlayAnim/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
+#include "GAM/Edition.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "Mat/MatPriv.h"
@@ -20,6 +21,64 @@ extern void fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel
 extern void fn_vUpdateFrameMatrixForInterAnim(void *, tdstFrame3d *, tdstAnim3d *, float, unsigned char, tdstAChannel *);
 extern SEB_xReal xEps;
 extern signed short ax_SinTab[];
+
+/* Rayman Arena 0x00448260 and 0x00449FC0, for one pose: the key frames as tdstFileKeyFrame has them */
+static void fn_v_InterpolBetweenFileKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, tdstChannel *_p_stChannel, POS_tdxHandleToPosition _p_stCompletePosition, float _xT)
+{
+    MTH3D_tdstVector stPosition;
+    MTH3D_tdstVector stScale;
+    MTH3D_tdstVector stPivot;
+    MTH3D_tdstVector *p_stLocalPivot = &gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos];
+    tdxQuater4 a4_xQuatI;
+    tdxQuater4 a4_xQuatS1;
+    tdxQuater4 a4_xQuatS2;
+    MAT_tdstTransformation stScaleTransform;
+
+    if (_xT != xZero)
+    {
+        fn_v_ExpandQuat(a4_xQuatS1, gp_a4_xQuaternions[_p_stKey1->uwNumOfQuatOri]);
+        fn_v_ExpandQuat(a4_xQuatS2, gp_a4_xQuaternions[_p_stKey2->uwNumOfQuatOri]);
+        fn_v_InterpolQuat(a4_xQuatI, a4_xQuatS1, a4_xQuatS2, _xT);
+    }
+    else if ((_p_stKey1->uwMask & SEB_xMaskIdQuatOri) == 0x0000)
+        fn_v_ExpandQuat(a4_xQuatI, gp_a4_xQuaternions[_p_stKey1->uwNumOfQuatOri]);
+    else
+        memcpy(a4_xQuatI, a4_xQuater1, sizeof(a4_xQuatI));
+    MAT_fn_vInitTransformationWithNormQuaternion(_p_stCompletePosition, (MTH4D_tdstVector *)a4_xQuatI);
+
+    if (_xT != xZero && (_p_stKey1->uwMask & SEB_xMaskQuatSca) == 0x0000)
+    {
+        fn_v_ExpandQuat(a4_xQuatS1, gp_a4_xQuaternions[_p_stKey1->uwNumOfQuatSca]);
+        fn_v_ExpandQuat(a4_xQuatS2, gp_a4_xQuaternions[_p_stKey2->uwNumOfQuatSca]);
+        fn_v_InterpolQuat(a4_xQuatI, a4_xQuatS1, a4_xQuatS2, _xT);
+    }
+    else if ((_xT == xZero && (_p_stKey1->uwMask & SEB_xMaskIdScaleValues) != 0x0000) || (_p_stKey1->uwMask & SEB_xMaskIdQuatSca) != 0x0000)
+        memcpy(a4_xQuatI, a4_xQuater1, sizeof(a4_xQuatI));
+    else
+        fn_v_ExpandQuat(a4_xQuatI, gp_a4_xQuaternions[_p_stKey1->uwNumOfQuatSca]);
+    MTH3D_M_vLinearInterpolVector(&stScale, &gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues], &gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues], _xT);
+
+    /* the original leaves the scale out as soon as one of its three values is 1 */
+    if (!MTH_M_bEqualWithEpsilon(stScale.xX, 1.0f, 0.005f) && !MTH_M_bEqualWithEpsilon(stScale.xY, 1.0f, 0.005f) && !MTH_M_bEqualWithEpsilon(stScale.xZ, 1.0f, 0.005f))
+    {
+        if (MTH_M_bEqualWithEpsilon(stScale.xX, stScale.xY, 0.005f) && MTH_M_bEqualWithEpsilon(stScale.xX, stScale.xZ, 0.005f))
+            MAT_fn_vZoom(_p_stCompletePosition, stScale.xX);
+        else if (MTH_M_bEqualWithEpsilon(a4_xQuatI[0], 0.0f, 0.005f) && MTH_M_bEqualWithEpsilon(a4_xQuatI[1], 0.0f, 0.005f)
+            && MTH_M_bEqualWithEpsilon(a4_xQuatI[2], 0.0f, 0.005f) && MTH_M_bEqualWithEpsilon(a4_xQuatI[3], 1.0f, 0.005f))
+            MAT_fn_vSetScale(_p_stCompletePosition, &stScale);
+        else
+        {
+            MAT_fn_vInitTransformationWithNonDiagonalScale(&stScaleTransform, &stScale, (MTH4D_tdstVector *)a4_xQuatI);
+            MAT_fn_vCompose(_p_stCompletePosition, _p_stCompletePosition, &stScaleTransform);
+        }
+    }
+
+    MTH3D_M_vLinearInterpolVector(&stPosition, &gp_a3_xVectors[_p_stKey1->uwNumOfPosition], &gp_a3_xVectors[_p_stKey2->uwNumOfPosition], _xT);
+    MTH3D_M_vAddVector(&stPosition, &stPosition, p_stLocalPivot);
+    MAT_fn_vApplyOnVector(&stPivot, _p_stCompletePosition, p_stLocalPivot);
+    MTH3D_M_vSubVector(&stPosition, &stPosition, &stPivot);
+    POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stPosition);
+}
 
 /* 0x00445A70 */
 void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, tdstChannel *_p_stChannel, POS_tdxHandleToPosition _p_stCompletePosition, unsigned short _uwInterpolated, float _xT)
@@ -38,6 +97,12 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, 
     signed short swOmega;
     signed short swCosOmega;
     signed short swTbyOmega;
+
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+    {
+        fn_v_InterpolBetweenFileKeys(_p_stKey1, _p_stKey2, _p_stChannel, _p_stCompletePosition, _xT);
+        return;
+    }
 
     if (_xT == xZero)
     {

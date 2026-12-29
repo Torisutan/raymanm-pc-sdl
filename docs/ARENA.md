@@ -88,11 +88,16 @@ same length in Arena, and four sizes differ:
 | 0x08 | 0x158 | 0x15C | 3D data of an actor |
 | 0x29 | 0x54 | 0x58 | geometric object |
 | 0x95 | 0x4C | 0x48 | element of triangles (`GEO_tdstElementIndexedTriangles`): the last word is missing, how Rayman M draws its light map |
-| 0xBE | 0x24 | 0x0E | key frame of an animation: `tdstFileKeyFrame`. What can be calculated is missing (position, distance, angles); the position is the vector itself, in Rayman M a direction of length 1 and a distance. The 866 keys of Lagoon 1 are otherwise the same. `fn_v_InterpolBetweenKeys` is another function there |
+| 0xBE | 0x24 | 0x0E | key frame of an animation: `tdstFileKeyFrame`. What can be calculated is missing (position, distance, angles); the position is the vector itself, in Rayman M a direction of length 1 and a distance. The 866 keys of Lagoon 1 are otherwise the same. `fn_v_InterpolBetweenKeys` is another function there (below) |
 
 Each level of Arena also has a manager of the cutscenes (`CINE_Manager`, 0x64 bytes) at 0xAC of the head.
 
 `tools/loadtest.py arena` checks all of this: 30 of 30 levels, 1,155,630 of 1,155,630 pointers.
+
+**Between two key frames** (`fn_v_InterpolBetweenFileKeys`, 0x00448260 and 0x00449FC0) Arena interpolates the two quaternions with sines and
+arc cosines instead of a table, and position and scale in a straight line; it leaves the scale out as soon as one of its three values is 1 (within
+0.005). It can weigh up to four such poses, which is how it passes from one animation to the next. The port calculates one pose and still
+passes over with Rayman M's intermediate animations (step 2).
 
 Open: what the bits of the new byte mean, and types of the same size without pointers whose fields differ (those with pointers are the same: `LEVELDATA.md`). Other
 shifts belong to objects of the network and the sound library, which are not in the files.
