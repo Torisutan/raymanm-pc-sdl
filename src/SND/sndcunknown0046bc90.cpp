@@ -20,8 +20,8 @@ bool usnd::CUnknown0046BC90::FUN_0046BD50(char *p_cBlock)
 {
     bool bFull = false;
 
-    if (m_p_stFile)
-        bFull = fread(p_cBlock, 1, E_BlockSize, m_p_stFile) == E_BlockSize;
+    if (m_stFile.p_stFile)
+        bFull = FUN_004854A0(p_cBlock, 1, E_BlockSize, &m_stFile) == E_BlockSize;
     return bFull;
 }
 
@@ -51,7 +51,7 @@ bool usnd::CUnknown0046BC90::FUN_0046BDE0(sstring &ro_Line)
 {
     bool bAnswer = false;
 
-    if (m_p_stFile)
+    if (m_stFile.p_stFile)
     {
         ro_Line = "";
         while (!bAnswer && m_uiPos < f_uiGetSize())

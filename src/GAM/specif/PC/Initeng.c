@@ -60,10 +60,12 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "ERM/Specif/cpaer.h"
 #include "NET/netmenu.h"
+#include "GAM/Edition.h"
 #include "SND/snd3d.h"
 #include "SND/sndactor.h"
 #include "SND/sndunknown00460430.h"
 #include "SND/sndunknown004621d0.h"
+#include "SND/sndstdio.h"
 
 extern void FUN_0056FD50(void *);
 extern void FUN_0042BFD0(void);
@@ -92,6 +94,11 @@ void FUN_0042BFD0(void)
     char szSound[2 * FIL_PATH_BUFFER_SIZE];
     char szPath[3 * FIL_PATH_BUFFER_SIZE];
 
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+    {
+        sprintf(szSound, "%sBIN\\Sound.cnt", FIL_PATH_BUFFER(0));
+        SND_fn_vOpenConcatFile(szSound);
+    }
     sprintf(szSound, "%s%s\\World\\Sound", FIL_PATH_BUFFER(0), "BIN");
     SND_fn_bAddDataDirectory(g_szTrueExePath);
     strcat(szSound, "\\");

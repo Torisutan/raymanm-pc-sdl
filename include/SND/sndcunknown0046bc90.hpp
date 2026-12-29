@@ -1,7 +1,7 @@
 #ifndef SND_SNDCUNKNOWN0046BC90_HPP
 #define SND_SNDCUNKNOWN0046BC90_HPP
 
-#include "FIL/Specif/PC_Path.h"
+#include "SND/sndstdio.h"
 #include "SND/sstring.hpp"
 
 namespace usnd
@@ -9,32 +9,32 @@ namespace usnd
 class CUnknown00460530
 {
 public:
-    CUnknown00460530(const char *szFileName) : m_oFileName(szFileName), m_p_stFile(NULL)
+    CUnknown00460530(const char *szFileName) : m_oFileName(szFileName)
     {
+        m_stFile.p_stFile = NULL;
         if (m_oFileName.size() != 0)
-            m_p_stFile = FIL_fn_p_stOpenFile(m_oFileName.c_str(), "rb");
+            FUN_00485450(&m_stFile, m_oFileName.c_str(), "rb");
     }
     ~CUnknown00460530()
     {
-        if (m_p_stFile)
-            fclose(m_p_stFile);
+        if (m_stFile.p_stFile)
+            FUN_00485460(&m_stFile);
     }
-    unsigned int f_uiGetSize(void) const
+    unsigned int f_uiGetSize(void)
     {
         unsigned int uiSize = -1;
 
-        if (m_p_stFile)
+        if (m_stFile.p_stFile)
         {
-            long lPos = ftell(m_p_stFile);
+            long lPos = FUN_00485490(&m_stFile);
 
-            fseek(m_p_stFile, 0, SEEK_END);
-            uiSize = ftell(m_p_stFile);
-            fseek(m_p_stFile, lPos, SEEK_SET);
+            uiSize = FUN_00485470(&m_stFile, 0, SEEK_END);
+            FUN_00485470(&m_stFile, lPos, SEEK_SET);
         }
         return uiSize;
     }
     sstring m_oFileName;
-    FILE   *m_p_stFile;
+    tdstStdFile m_stFile;
 };
 
 class CUnknown0046BC90 : public CUnknown00460530

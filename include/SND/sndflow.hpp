@@ -3,14 +3,8 @@
 
 #include <stdio.h>
 #include "SND/sndcflowcontext.hpp"
+#include "SND/sndstdio.h"
 
-extern "C" FILE *FUN_00485450(const char *czName, const char *czMode);
-extern "C" int FUN_00485460(FILE *p_File);
-extern "C" int FUN_00485470(FILE *p_File, long lOffset, int iFrom);
-extern "C" int FUN_00485490(FILE *p_File);
-extern "C" unsigned int FUN_004854A0(void *pv_Data, unsigned int uiSize, unsigned int uiCount, FILE *p_File);
-extern "C" unsigned int FUN_004854B0(const void *pv_Data, unsigned int uiSize, unsigned int uiCount, FILE *p_File);
-extern "C" int FUN_004854C0(FILE *p_File);
 extern "C" void *FUN_00468070(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
 
 namespace usnd
@@ -54,7 +48,7 @@ public:
     virtual unsigned int fv_uiSetPos(int iOffset, ESEEKMODE e_Mode);
     virtual bool fv_bIsEnd(void);
     virtual unsigned int fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount);
-    FILE *m_pFile;
+    tdstStdFile m_stFile;
 };
 
 class CStdFileDestFlow : public virtual CDestFlow
@@ -65,16 +59,13 @@ public:
     virtual ~CStdFileDestFlow();
     void f_vClose(void)
     {
-        if (m_pFile)
-        {
-            FUN_00485460(m_pFile);
-            m_pFile = NULL;
-        }
+        if (m_stFile.p_stFile)
+            FUN_00485460(&m_stFile);
     }
     virtual unsigned int fv_uiGetPos(void);
     virtual unsigned int fv_uiSetPos(int iOffset, ESEEKMODE e_Mode);
     virtual unsigned int fv_uiWrite(const void *pv_Data, unsigned int uiSize, unsigned int uiCount);
-    FILE *m_pFile;
+    tdstStdFile m_stFile;
 };
 
 class CConfinedSrcFlow : public CSrcFlow

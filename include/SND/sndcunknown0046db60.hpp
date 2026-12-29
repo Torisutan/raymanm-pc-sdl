@@ -2,11 +2,11 @@
 #define SND_SNDCUNKNOWN0046DB60_HPP
 
 #include <string.h>
-#include "FIL/Specif/PC_Path.h"
 #include "SND/sndcflowcontext.hpp"
 #include "SND/slist.hpp"
 #include "SND/sstring.hpp"
 #include "SND/sndfile.h"
+#include "SND/sndstdio.h"
 
 namespace usnd
 {
@@ -19,7 +19,7 @@ public:
     {
         const char *szName = ro_Name.c_str();
         bool        bAbsolute = szName[0] == '\\' || szName[0] == '/' || (szName[0] && szName[1] == ':');
-        bool        bFound = FIL_fn_bIsPathExist(bAbsolute ? szName : (*this + ro_Name).c_str());
+        bool        bFound = SND_fn_bIsFileExist(bAbsolute ? szName : (*this + ro_Name).c_str());
 
         if (bFound)
         {

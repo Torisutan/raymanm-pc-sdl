@@ -36,7 +36,7 @@ numbers in the data are shifted. That is why neither engine can run the other's 
 | Battle scripts | about 17 % more scripts, 21 % larger |
 | Menu scripts | about 23 % more scripts, 47 % larger |
 | Textures | 2270 of 2285 pictures have the same pixels; a few redrawn (birds, fonts, title), 37 new: icons for the network, Polish letters |
-| Sounds | the same names; music and most effects equal, 122 files differ (not looked into) |
+| Sounds | the same names, in one `Sound.cnt` for each of the three folders instead of loose files under `World\Sound` (`SND/sndstdio.c`); music and most effects equal, 122 files differ (not looked into) |
 | Videos | another `Intro.bik` and `Outro.bik`; `Yamakasi.bik` is missing |
 | Texts | the network texts, also in French and Spanish; corrected spelling; "2, 4, 6, 8 seconds" where Rayman M has "5, 10, 15, 20 seconds" |
 
