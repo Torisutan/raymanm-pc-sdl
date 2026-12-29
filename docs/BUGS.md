@@ -25,6 +25,7 @@
 
 | Where | What happens | Known |
 |---|---|---|
+| Sound library, end of the program: destructors of `CUnknown0046A600` and `CUnknown0046BF00` | Crash after the last frame: one looks for its object in a list whose objects are gone already (`CIdObjPtrMgr::f_poGetIdObj`, `CUUID::operator==`). | Seen once, in the reference (`lan-finish`), after all frames were equal. |
 | Sound library, `sndcactorprogramcontext.cpp` `fv_vAddRunningObjRef` (and `fv_vReleaseRunningObjRef`) | Crash: the sound object is no longer in the actor's list of running objects, and the function does not expect that. | Seen once, in the reference (battle, frame 2816); not in eight more runs. Timer threads remove ended objects while others use them. Which caller lost its object is not known: a delay of 60 ms before the callback of `mfn_bPlay` did not provoke it. |
 | Sound library, end of the program | A static object is destroyed after the table of ids (`CUUID` map) it still searches: freed memory is read. | In every run of the reference under a debugger, whose heap overwrites freed memory; without one nothing is seen. |
 | `AI/FuncGS.c`, `RM417` (number of games found) | No `break`: the result is overwritten with the receive rate, which is 0 without a session. A script would never see a game. | Read in the source; effect not seen in a run yet. |
