@@ -10,6 +10,9 @@ actors their matrices, game values and designer variables). Time is virtual, 1/6
 others and take neither focus nor mouse. The harness is `src/app/regress.c`; it does nothing without `RM_REGRESS_OUT`.
 Runs use a copy of the game data in `build/game` and a folder of their own in `build/run`, without the videos.
 
+Rayman Arena: `--arena` takes the data in `build/arena` and the scenarios `race` and `battle` of `tools/scenarios/arena`; `levels` visits
+its 29 levels. There are no lines of the original program yet: one compiler's (`--save DIR`) are compared with the others' (`--against DIR`).
+
 Not covered: sound output (runs are silent but do play; how it was compared: State in `docs/PLAN.md`), the picture (look at `--shots`), saving. Sound plays in real time while the engine runs faster.
 The sound library's own random draws are therefore kept apart from the engine's (`tools/ref/hook.c`), and an AI script
 that asks whether a sound is still playing could make two runs differ. None of the four scenarios shows that.
@@ -110,7 +113,7 @@ A test run keeps settings and saves in its own folder (`RAYMANM_USER_DIR`), neve
 
 ## Loaders of the level data
 
-    python -I tools/loadtest.py [msvc|clang|gcc] [LEVEL ..]
+    python -I tools/loadtest.py [arena] [msvc|clang|gcc] [LEVEL ..]
 
 `tests/loadtest.c` loads the fixed area and a level with the loaders of the modules, without the game, and compares every object with
 its place in the file: values equal, every pointer leads to what was loaded from the place it names, nothing loaded twice. It names

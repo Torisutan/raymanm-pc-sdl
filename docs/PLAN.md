@@ -151,8 +151,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] the menu appears and leads through its pages (new game, network, characters); the new commands it uses are all of its network pages: step 3
 - [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
   - [x] a race starts from the menu: the animation files of the families, whose areas have other numbers; the loader test reads them too
-  - [ ] every level loads and runs for a while, without a crash and under the sanitizers; scenarios for Arena in `tools/scenarios`
-  - [ ] the new commands the levels use: conditions 183, 184, function 443, procedures 639, 751, 769-771
+  - [x] every level loads and runs for a while, without a crash and under the sanitizers; scenarios for Arena in `tools/scenarios/arena`
+  - [x] the new commands the levels use, without a session: conditions 183, 184, function 443, procedures 639, 751, 769-771
   - [ ] the original program under the test harness as the reference, the same frames compared
   - [ ] the commands both have, but which do something else in Arena; differences found by comparing the programs
   - [ ] passing from one animation to the next with up to four poses; the new byte of the geometric object; the forced frame
@@ -199,7 +199,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 2: the first race starts from its menu; every level next. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 2: all 29 levels run; the original program as the reference next. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in

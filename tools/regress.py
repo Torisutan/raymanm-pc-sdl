@@ -6,6 +6,7 @@ src/app/regress.c, side by side, each in a folder of its own under build/run. No
   --runs N       every scenario N times; the runs must give the same lines
   --save DIR     keep each scenario's lines as DIR/NAME.txt.gz (a baseline)
   --against DIR  compare with the lines kept there
+  --arena        Rayman Arena: the data in build/arena, the scenarios of tools/scenarios/arena
   --peer EXE     only LAN scenarios: every instance but the host (number 0) runs this exe
   --packets DIR  keep the packets of the first run of each LAN instance as DIR/NAME.txt.gz
   --shots N,N    pictures of these frames: build/run/BUILD.NAME.0/shotNNNNN.png (BUILD: the folder of the exe)
@@ -38,6 +39,7 @@ WINDOWS = os.name == "nt"
 DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll") if WINDOWS else ()  # of the reference
 WALL = 120  # seconds a run may take
 ENTER = 2292  # level sweep: the frame at which "race" and "battle" load their level
+PREFIX = ""  # of the folders of the runs, by edition
 GROUP = random.randrange(1, 60000)  # LAN games of this call: their addresses
 STAY = 1000  # and how long each level runs; the players are free after 300 frames
 
@@ -64,6 +66,12 @@ Video_WantedQuality=0
 Video_RealQuality=0
 Video_AutoAdjustQuality=0
 """
+
+
+def arena():
+    global GAME, SCEN, DLLS, ENTER, STAY, PREFIX
+    GAME, SCEN, DLLS, ENTER, PREFIX = os.path.join(ROOT, "build", "arena"), os.path.join(SCEN, "arena"), (), 2302, "arena-"
+    STAY = 900  # bonus2 is lost by then, and a later key of the script would lead back to the menu
 
 
 def link(source, name):
@@ -132,7 +140,7 @@ def run(exe, scen, k, shots, frames=0):
     names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
     script = os.path.join(SCEN, ([s for s, n in levels() if names[0] in n][0] if names else net[1] if net else scen) + ".txt")
     frames = frames or (ENTER + len(names) * STAY if names else int(re.search(r"frames (\d+)", open(script).readline())[1]))
-    d = folder("%s.%s.%d" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), scen, k), exe)
+    d = folder("%s.%s%s.%d" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), PREFIX, scen, k), exe)
     out = os.path.join(d, "out.txt")
     e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=script, RM_REGRESS_FRAMES=str(frames),
              RM_REGRESS_SHOTS=shots, RM_REGRESS_LEVEL=",".join(names), RM_REGRESS_STAY=str(STAY))
@@ -195,7 +203,10 @@ def main():
     ap.add_argument("--shots", default="")
     ap.add_argument("--peer")
     ap.add_argument("--packets")
+    ap.add_argument("--arena", action="store_true")
     o = ap.parse_args()
+    if o.arena:
+        arena()
     if not os.path.isdir(GAME):
         shutil.copytree(json.load(open(os.path.join(ROOT, "local.json")))["game"], GAME)
     names = o.scenario or sorted(os.path.splitext(f)[0] for f in os.listdir(SCEN) if f.endswith(".txt"))
