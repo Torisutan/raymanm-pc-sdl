@@ -412,6 +412,8 @@ void HIE_fn_vSendCharacterToViewport
         {
             SPO_M_UpdateLightsAfterSending(_hSprObj , hLight , _hVpt);
         }
+        if (_hSprObj->lIL_Status == 2)
+            GLI_xSetViewportLightsOnOff(1);
 
         HIE_vSetCharactereRLI ( 0, 0, 0, 0 ) ;
         fn_vPutBackOldGeometricObjectsBeforeAnimPlayer();

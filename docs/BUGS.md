@@ -56,6 +56,7 @@
 | 52 | `AI/Procedur.c` `fn_p_stChangeComportIntelligenceProcedure`, `fn_p_stCollideCommunicationProc` | A script that names no actor ("nobody") makes the game read address 4: it crashes. Rayman Arena tests it (0x004E5E34, 0x004E6984). | As in Rayman Arena: nothing is changed; no collider. |
 | 53 | `GAM/SOL.c` `GAM_fn_vAddMovedOneToTable` | The table of the objects moved in a frame has 50 places, and nobody looks whether they are used up: the 51st overwrites what lies behind. Rayman Arena has 150 and tests it (0x0044C1E6). | 150 places, tested. |
 | 54 | `GAM/Actions/3dData.c` `fn_vRemoveSubAnimation`, `fn_bTestSubAnim` | A number of a sub-animation the family has not leads past the end of its list, to address 0. Rayman Arena tests it when one is removed (0x004382C2). | Tested in both. |
+| 55 | `HIE/HieDraw.c` `HIE_fn_vSendCharacterToViewport` | A character lit by its own light only (`lIL_Status` 2) turns the lights of the viewport off, and nobody turns them on again: the characters drawn after it are dark. Rayman Arena turns them on for each character (0x00409AF8). | They are turned on again after such a character. |
 
 # Original bugs still open
 
