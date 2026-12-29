@@ -975,7 +975,7 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject *hSO)
     wSO_Number = 0;
     Demo_Flag = 0;
     MAT_fn_vSetIdentity(&p_stPosMatrix);
-    printf("DEMO_fn_vReadAlwaysActivationDesactivation(0x%08x)\n", hSO);
+    printf("DEMO_fn_vReadAlwaysActivationDesactivation(%p)\n", (void *)hSO);
     if (g_DEMO_KeybTest == 2)
     {
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);

@@ -4,7 +4,7 @@ using namespace usnd;
 
 /* 0x00484EB0 */
 usnd::CObjectVarType::CObjectVarType(const sstring &ro_ObjectTypeName)
-    : CSndVarType((tdeType)3, "Object"), m_oObjectTypeName(ro_ObjectTypeName)
+    : CSndVarType(eObjectType, "Object"), m_oObjectTypeName(ro_ObjectTypeName)
 {
 }
 

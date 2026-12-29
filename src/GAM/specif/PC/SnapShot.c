@@ -37,16 +37,16 @@ void FUN_00449F40(void)
     while (!bFree && g_ulUnknown006264F4 < 10000)
     {
         bFree = TRUE;
-        sprintf(szFileName, "%sSnapShot/Snap%04d.bmp", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.bmp", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        sprintf(szFileName, "%sSnapShot/Snap%04d.jpg", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.jpg", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        sprintf(szFileName, "%sSnapShot/Snap%04d.png", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.png", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        sprintf(szFileName, "%sSnapShot/Snap%04d.gf", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.gf", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
         g_ulUnknown006264F4++;
@@ -54,7 +54,7 @@ void FUN_00449F40(void)
     g_ulUnknown006264F4--;
     strcpy(szFormat, "Bmp");
     FUN_0042DA30("RaymanM", "SnapShotFormat", 4, szFormat);
-    sprintf(szFileName, "%sSnapShot/Snap%04d.%s", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4, szFormat);
+    sprintf(szFileName, "%sSnapShot/Snap%04lu.%s", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4, szFormat);
     if (!SDL_strcasecmp(szFormat, "Bmp"))
         FUN_0044B760(szFileName, &stGF);
     else if (!SDL_strcasecmp(szFormat, "Jpg"))

@@ -12,7 +12,7 @@
 #define C_lMobile                           2
 #define C_lMorphable                        4
 
-#define C_lMaxVertexPerObject               2500
+#define C_lMaxVertexPerObject               5000
 
 #define GEO_C_lDuplicateVertices            1
 #define GEO_C_lDuplicateVerticesNormals     2

@@ -20,6 +20,7 @@ void GLI_vUnregisterLensFlare(void *p_vRef) ;
 long GLI_lLensFlareExist(void *p_vRef) ;
 void GLI_vInitLensFlare (void) ;
 
+struct GEO_tdstIndexedSprite_;
 void
 GLI_vDrawIndexedSprite ( struct GLD_tdstViewportAttributes_ *p_stVpt ,
                          struct GEO_tdstGeometricObject_ *p_stObj ,

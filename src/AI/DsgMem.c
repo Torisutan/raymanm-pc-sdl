@@ -1,5 +1,4 @@
 #include <string.h>
-#pragma intrinsic(memcpy)
 #include "AI.h"
 #include "AI/AI_Struc.h"
 #include "AI/ConvVar.h"
@@ -53,7 +52,7 @@ unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, tdstG
 
     *(IPT_tdstEntryElement**)&p_stGetSetParam->uParam = hEntryElement; p_stGetSetParam->eType = E_vt_Button;
 
-    if (hEntryElement == NULL) return 0; return 1;
+    return hEntryElement != NULL;
 }
 
 /* 0x004EB6E0 */

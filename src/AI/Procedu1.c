@@ -308,7 +308,7 @@ tdstNodeInterpret *fn_p_stCreateTextWithFormat(HIE_tdstSuperObject *p_SuperObjPe
 		switch (M_GetSetParam_Type(&stParam))
 		{
 		case E_vt_Integer:
-			sprintf(szNumTmp, "%d", M_GetSetParam_lValue(&stParam));
+			sprintf(szNumTmp, "%ld", M_GetSetParam_lValue(&stParam));
 			strcat(szFormatedText, szNumTmp);
 			break;
 		case E_vt_Float:
@@ -388,7 +388,7 @@ tdstNodeInterpret *fn_p_stRealToText(HIE_tdstSuperObject *p_SuperObjPerso, tdstN
 	xValue = M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (double)M_GetSetParam_lValue(&stParam);
 	M_EvalNextParameter(&stParam);
 	lPrecision = M_GetSetParam_Type(&stParam) == E_vt_Float ? (long)M_GetSetParam_xValue(&stParam) : M_GetSetParam_lValue(&stParam);
-	sprintf(cFormater, "%%.%uf", lPrecision);
+	sprintf(cFormater, "%%.%ldf", lPrecision);
 	sprintf(pszString, cFormater, xValue);
 	return p_stTree;
 }

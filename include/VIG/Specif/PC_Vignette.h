@@ -44,6 +44,7 @@ void VIG_fn_vLoadBMPVignette(char *p_szName);
 
 void VIG_fn_vFreeVignette(void);
 
+struct GLI_PC_stProgressUi;
 void VIG_fn_vPreLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, long lMode);
 
 void VIG_fn_vLoadVignetteInStructure(char *p_szName);

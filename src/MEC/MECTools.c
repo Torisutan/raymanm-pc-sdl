@@ -181,7 +181,7 @@ void MEC_fn_vDeleteWallEdge ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle,
 		{
 			if (MEC_fn_bWallObstacle(p_stDynamic,p_stTmpObstacle))
 			{
-				if ( (DNM_M_xObstacleGetCollidedEntity(p_stTmpObstacle)==COL_C_xLowEdgeEntity) )
+				if (DNM_M_xObstacleGetCollidedEntity(p_stTmpObstacle)==COL_C_xLowEdgeEntity)
 				{
 					if (!MEC_fn_bIsDoubleEdge(p_stTmpObstacle))
 					{

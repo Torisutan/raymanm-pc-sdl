@@ -209,11 +209,13 @@ void REGRESS_fn_vGetInput(REGRESS_tdstInput *p_stInput)
             p_stInput->lMouseY = p_stLine->lY;
         }
         else if (ulFrame <= p_stLine->ulLast)
+        {
             for (i = 0; i < p_stLine->iNbKeys; i++)
                 if (p_stLine->a_iKey[i] == 256)
                     p_stInput->bClick = 1;
                 else
                     p_stInput->a_ucKey[p_stLine->a_iKey[i]] = 0x80;
+        }
     }
 }
 

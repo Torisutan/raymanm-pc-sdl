@@ -277,7 +277,6 @@ void COL_fn_vAddObjectToSphere(
     }
 }
 
-#pragma intrinsic(memcpy)
 
 /* 0x0050A250 */
 COL_tdstCollideObject* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdstCollideObject* _hGeoObj, COL_tdstCollideObject** a_hTableOfGeoObj, short xNbOfObjects)

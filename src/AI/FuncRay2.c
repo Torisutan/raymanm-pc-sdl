@@ -380,7 +380,6 @@ tdstNodeInterpret *fn_p_stGetCloserNetwork(HIE_tdstSuperObject *p_SuperObjPerso,
 		M_AIFatalError(E_uwAIFatalNotValidFunction);
 		return p_stTree;
 	}
-	return p_stTree;
 }
 
 

@@ -361,9 +361,9 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
             MTH3D_M_vSubVector(&stTempDistance, &p_stGV->stDinST0Point, &stTempHit);
             MTH3D_M_vNormalizeVector(&stNormalizedDistance, &stTempDistance);
             if (MTH_M_bLess(MTH3D_M_xDotProductVector(&stNormalizedDistance, p_stNormal), COL_g_xEdgeCoeffForNewComputations))
-                MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, COL_g_p_stEdgeNormalForNewComputations);
-            else
-                MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, &stNormalizedDistance);
+                    MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, COL_g_p_stEdgeNormalForNewComputations);
+                else
+                    MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, &stNormalizedDistance);
             MAT_fn_vApplyOnVector(&stTempDistance, p_stGV->p_stStaticGeomObjMatrix, &stTempDistance);
 
             xDotProduct = MTH_M_xSub(MTH_M_xMul(p_stGV->xDynamicRadius, p_stGV->xStaticScale),
@@ -414,9 +414,9 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
                 MTH3D_M_vDivScalarVector(&stTempVector, &stTempVector, p_stGV->xDynamicRadius);
                 
                 if (MTH_M_bLess(MTH3D_M_xDotProductVector(&stTempVector, p_stNormal), COL_g_xEdgeCoeffForNewComputations))
-                MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, COL_g_p_stEdgeNormalForNewComputations);
-            else
-                MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, &stTempVector);
+                    MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, COL_g_p_stEdgeNormalForNewComputations);
+                else
+                    MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, &stTempVector);
 
                 MTH3D_M_vNullVector(&stTempDistance);
 

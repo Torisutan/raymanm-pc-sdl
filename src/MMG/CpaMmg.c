@@ -251,7 +251,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 				p_stMyBlockInfo->p_cMaxMem = (char*)lTemporaryValue;
 
 				p_stMyBlockInfo->p_cMaxMem-=1;
-#else D_CheckSystemForBlockWithoutFree
+#else
 				p_stMyBlockInfo->p_cMaxMem = p_cBegin-1;
 #endif
 
@@ -375,7 +375,7 @@ void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
 			Mmg_M_UpdateLastErrorWithCurrentModeInfo(E_uwMmgPbAccessMemoryDenied, "Dynamic Allocation : -> denied <-", ucChannel);
 		}
 #endif
-#endif _DEBUG
+#endif
 
         if (ulSize == 0){
                 return NULL;

@@ -171,7 +171,8 @@ class CSndVarType
 public:
     enum tdeType
     {
-        eBaseType = 0
+        eBaseType = 0,
+        eObjectType = 3
     };
     CSndVarType(tdeType eType, const sstring &ro_Name);
     tdeType f_eGetType(void) const;

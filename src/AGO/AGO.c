@@ -439,10 +439,10 @@ AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition
     p->AnimTime        = (unsigned long)((double)(long)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
     p->fAnimTimeScale  = g_AGO_AnimTimeScale;
     p->Transparency    = MTH_M_xLongToReal(255);
-    if ((parm_ulType == AGO_RAYMAN_PLOUF) && (pDirection != NULL))
-        p->Transparency = pDirection->xX;
-    if ((parm_ulType & AGO_SHADEMASK) == AGO_APPEAR)
-        p->Transparency = MTH_M_xLongToReal(5);
+	if ((parm_ulType == AGO_RAYMAN_PLOUF) && (pDirection != NULL))
+		p->Transparency = pDirection->xX;
+	if ((parm_ulType & AGO_SHADEMASK) == AGO_APPEAR)
+		p->Transparency = MTH_M_xLongToReal(5);
 
 	if ((parm_ulType & AGO_TYPEMASK) == AGO_ROTATING_SLOW)
 	{

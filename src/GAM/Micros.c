@@ -155,13 +155,13 @@ int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
     s32_Answer = 0;
     if (s32_InfoId != -1 && fn_hGetSuperObjectActorHandle(s32_ObjectId))
     {
-        if (h_Sound = M_GetMSHandle(((HIE_tdstSuperObject *)s32_ObjectId), MSSound))
+        if ((h_Sound = M_GetMSHandle(((HIE_tdstSuperObject *)s32_ObjectId), MSSound)) != NULL)
         {
             h_Micro = fn_hMSSoundGetMechaCharacter(h_Sound);
             if (h_Micro)
                 s32_ObjectId = (int)h_Micro;
         }
-        if (h_Dynam = M_GetMSHandle(((HIE_tdstSuperObject *)s32_ObjectId), Dynam))
+        if ((h_Dynam = M_GetMSHandle(((HIE_tdstSuperObject *)s32_ObjectId), Dynam)) != NULL)
         {
             pst_Dynamics = fn_p_stDynamGetDynamics(h_Dynam);
             if (pst_Dynamics)

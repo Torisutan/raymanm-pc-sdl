@@ -343,7 +343,9 @@ float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex)
 
     { p_stObject = _hSO->hLinkedObject.p_stCharacter; p_stStandardGame = p_stObject->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; xValue = *p_xCustomFloat; }
 
-    else xValue = 0.0f; return xValue;
+    else
+        xValue = 0.0f;
+    return xValue;
 }
 
 /* 0x0042FA20 */

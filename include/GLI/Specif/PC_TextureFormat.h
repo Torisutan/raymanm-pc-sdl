@@ -7,6 +7,7 @@ void GLI_vUnCompressExistantTexture(void);
 
 unsigned long GLI_lGetBigestSizeOfTexture(void);
 
+struct GLI_tdstTexture_;
 unsigned long GLI_vVerifyTextureIsRealyAlpha(struct GLI_tdstTexture_ *p_stTexture);
 
 void GLI_vCompressTex565(struct GLI_tdstTexture_ *p_stTexture, unsigned long *pulOut);
@@ -18,7 +19,6 @@ void GLI_vCompressTex4444(struct GLI_tdstTexture_ *p_stTexture, unsigned long *p
 void GLI_vCompressTex1555(struct GLI_tdstTexture_ *p_stTexture, unsigned long *pulOut);
 
 struct GLI_tdstMaterial_;
-struct GLI_tdstTexture_;
 long TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture);
 long TEX_fn_lGetTextureRealWidth(struct GLI_tdstTexture_ *p_stTexture);
 void FUN_00424CC0(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);

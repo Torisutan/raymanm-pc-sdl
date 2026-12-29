@@ -240,7 +240,7 @@ bool CUnknown006275C0::FUN_0049D970(int iUnknown)
         iState = DAT_0062757C->fv_iUnknown2C();
         if (iState == 0)
         {
-            sprintf(szText, "[NETSER] Connect with ID %d", FUN_0049B710());
+            sprintf(szText, "[NETSER] Connect with ID %ld", FUN_0049B710());
             FUN_00402EA0(szText);
             if (m_iMode != 3)
                 FUN_0049CFD0()->FUN_0049D070(DAT_0062757C->fv_bUnknown24());

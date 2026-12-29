@@ -605,7 +605,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
 }
 
 /* 0x0043E2E0 */
-void fn_vDesinitInactivePerso()
+void fn_vDesinitInactivePerso(void)
 {
 	HIE_tdxHandleToSuperObject hCharacter,hChild;
 
@@ -746,7 +746,6 @@ void FUN_0043E6A0(HIE_tdstSuperObject* hSectorSO)
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
-void fn_vDesinitInactivePerso(void);
 void FUN_0043E700(unsigned char _bIsAnInit)
 {
     GAM_fn_vRemoveActorsFromNewlyInactiveSectors();

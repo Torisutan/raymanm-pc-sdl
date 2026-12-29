@@ -4,7 +4,7 @@ using namespace usnd;
 
 /* 0x00477CB0 */
 usnd::CClassInfo::CClassInfo(const sstring &ro_Name, unsigned int uiObjectSize, unsigned int uiVersion, const CClassInfo *po_Base, tdfnCreate fn_poCreate, tdfnRead fn_poRead)
-    : m_oName(ro_Name), m_uiObjectSize(uiObjectSize), m_uiVersion(uiVersion), m_poBase(po_Base), m_fnpoCreate(fn_poCreate), m_fnpoRead(fn_poRead)
+    : m_oName(ro_Name), m_uiObjectSize(uiObjectSize), m_uiVersion(uiVersion), m_fnpoCreate(fn_poCreate), m_fnpoRead(fn_poRead), m_poBase(po_Base)
 {
 }
 

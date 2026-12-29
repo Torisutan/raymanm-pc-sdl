@@ -98,7 +98,7 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 			{
 				if (((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y')) && ((p_szStringModif[2] == 'y') || (p_szStringModif[2] == 'Y')) && ((p_szStringModif[3] == 'y') || (p_szStringModif[3] == 'Y')))
 				{
-					sprintf(szTempString, "%04d", ulYear);
+					sprintf(szTempString, "%04lu", ulYear);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 					p_szStringModif[2] = szTempString[2];
@@ -106,37 +106,37 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 				}
 				if ((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y'))
 				{
-					sprintf(szTempString, "%04d", ulYear);
+					sprintf(szTempString, "%04lu", ulYear);
 					p_szStringModif[0] = szTempString[2];
 					p_szStringModif[1] = szTempString[3];
 				}
 				else if ((p_szStringModif[1] == 'n') || (p_szStringModif[1] == 'N'))
 				{
-					sprintf(szTempString, "%02d", ulMounth);
+					sprintf(szTempString, "%02lu", ulMounth);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'd') || (p_szStringModif[1] == 'D'))
 				{
-					sprintf(szTempString, "%02d", ulDay);
+					sprintf(szTempString, "%02lu", ulDay);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'h') || (p_szStringModif[1] == 'H'))
 				{
-					sprintf(szTempString, "%02d", ulHour);
+					sprintf(szTempString, "%02lu", ulHour);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'm') || (p_szStringModif[1] == 'M'))
 				{
-					sprintf(szTempString, "%02d", ulMinute);
+					sprintf(szTempString, "%02lu", ulMinute);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 's') || (p_szStringModif[1] == 'S'))
 				{
-					sprintf(szTempString, "%02d", ulSecond);
+					sprintf(szTempString, "%02lu", ulSecond);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
@@ -144,14 +144,14 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 				{
 					if (((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I')) && ((p_szStringModif[2] == 'i') || (p_szStringModif[2] == 'I')))
 					{
-						sprintf(szTempString, "%03d", ulMilliSecond);
+						sprintf(szTempString, "%03lu", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 						p_szStringModif[2] = szTempString[2];
 					}
 					else if ((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I'))
 					{
-						sprintf(szTempString, "%02d", ulMilliSecond);
+						sprintf(szTempString, "%02lu", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 					}
@@ -747,7 +747,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 		if ((p_cDelimiter == NULL) || (p_cDelimiter[1] == '*'))
 		{
 			if (lCurrentSubMapNumber != 0)
-				sprintf(szNextMapName, "%s$%02d", fn_p_szGetLevelName(), lCurrentSubMapNumber);
+				sprintf(szNextMapName, "%s$%02ld", fn_p_szGetLevelName(), lCurrentSubMapNumber);
 			else
 				strcpy(szNextMapName, fn_p_szGetLevelName());
 		}
@@ -761,7 +761,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 		if ((p_cDelimiter != NULL) && (p_cDelimiter[1] == '*'))
 		{
 			if (lCurrentSubMapNumber != 0)
-				sprintf(p_cDelimiter + 1, "%02d", lCurrentSubMapNumber);
+				sprintf(p_cDelimiter + 1, "%02ld", lCurrentSubMapNumber);
 			else
 				*p_cDelimiter = 0;
 		}
@@ -769,7 +769,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	if ((SDL_strcasecmp(szMapName, fn_p_szGetLevelName()) != 0) || (lSubMapNumber != lCurrentSubMapNumber))
 	{
 		if (lSubMapNumber != 0)
-			sprintf(szName, "%s$%02d", szMapName, lSubMapNumber);
+			sprintf(szName, "%s$%02ld", szMapName, lSubMapNumber);
 		else
 			strcpy(szName, szMapName);
 		GAM_fn_vAskToChangeLevel(szName, 1);
@@ -777,7 +777,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	if (lSubMapNumber == 0)
 		sprintf(szDemoCompleteFileName, "Demos\\%s\\%s", szMapName, szDemoFileName);
 	else
-		sprintf(szDemoCompleteFileName, "Demos\\%s\\%02d\\%s", szMapName, lSubMapNumber, szDemoFileName);
+		sprintf(szDemoCompleteFileName, "Demos\\%s\\%02ld\\%s", szMapName, lSubMapNumber, szDemoFileName);
 	DEMO_fn_vAllocateMemory();
 	DEMO_fn_vAskToLoadDemo(szDemoCompleteFileName);
 	DEMO_fn_vSetTestInputDuringDemo(bTestInput);

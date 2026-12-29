@@ -125,13 +125,6 @@
 #endif
 
 
-#if !defined(GAMECONSOLE)  || defined(GENERIC)
-
-#if (defined(_MSC_VER) && !defined(VISUAL))     || (defined(__WACTOMC__) && !defined(WATCOM))
-#pragma message("Macros definitions are not homogenious")
-#endif
-#endif
-
 #if defined(GAMECONSOLE)
 #undef M_SET_ALIGNMENT
 #else

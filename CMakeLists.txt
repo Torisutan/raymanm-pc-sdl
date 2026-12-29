@@ -38,11 +38,11 @@ if(WIN32)
 endif()
 # clang and gcc: every warning is an error, but for the kinds that are the style of the original: names not used, types mixed, switches
 # that name only some values or run on into the next one
-set(RM_WARNINGS -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-function
+set(RM_WARNINGS $<IF:$<BOOL:${MSVC}>,/W4,-Wall> -Wextra -Werror -Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-function
   -Wno-unused-value -Wno-switch -Wno-implicit-fallthrough -Wno-missing-braces -Wno-sign-compare -Wno-char-subscripts -Wno-multichar
-  -Wno-type-limits -Wno-write-strings -Wno-deprecated-copy -Wno-non-virtual-dtor $<$<COMPILE_LANGUAGE:C>:-Wno-pointer-sign>)
+  -Wno-type-limits -Wno-write-strings $<IF:$<COMPILE_LANGUAGE:C>,-Wno-pointer-sign,-Wno-deprecated-copy>)
 if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
-  list(APPEND RM_WARNINGS -Wno-self-assign -Wno-visibility -Wno-deprecated-non-prototype -Wno-writable-strings
+  list(APPEND RM_WARNINGS -Wno-self-assign -Wno-bitwise-instead-of-logical -Wno-microsoft-enum-forward-reference -Wno-deprecated-non-prototype -Wno-writable-strings
     -Wno-tautological-unsigned-zero-compare -Wno-four-char-constants -Wno-unused-const-variable)
 else()
   list(APPEND RM_WARNINGS -Wno-sequence-point -Wno-maybe-uninitialized -Wno-unused-result -Wno-stringop-truncation

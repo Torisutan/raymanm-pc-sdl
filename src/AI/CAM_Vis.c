@@ -933,12 +933,13 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera	*_p_stStruct)
     ||	(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
     ||	(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
     )
-    return;
+        return;
+
     if(!CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &_p_stStruct->stWantedCameraPos, C_mode_MUSTGO|C_mode_MUSTSEE))
         return;
 
-        _p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
-        _p_stStruct->hCineinfo->xCounter3 = MTH_C_ZERO;
+    _p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+    _p_stStruct->hCineinfo->xCounter3 = MTH_C_ZERO;
 
     if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, C_mode_MUSTGO|C_mode_MUSTSEE))
         CAM_fn_vForceFailureVisibility(_p_stStruct);

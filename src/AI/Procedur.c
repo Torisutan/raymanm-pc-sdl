@@ -1581,7 +1581,7 @@ tdstNodeInterpret* fn_p_stTraceProcedure(HIE_tdstSuperObject* p_SuperObjPerso, t
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
 
     if (s_iActivated)
-        printf("trace %d\n", (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uParam.xValue) : stValue.uParam.lValue);
+        printf("trace %ld\n", (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uParam.xValue) : stValue.uParam.lValue);
 
     return p_stTree;
 }

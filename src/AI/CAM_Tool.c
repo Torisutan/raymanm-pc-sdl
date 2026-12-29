@@ -305,9 +305,9 @@ double CAM_fn_xComputeRotation(
 	}
 
 	if (MTH_M_bLess(xCos,MTH_C_MinusONE))
-        xCos = MTH_C_MinusONE;
-    else if (MTH_M_bGreater(xCos,MTH_C_ONE))
-        xCos =MTH_C_ONE;
+		xCos = MTH_C_MinusONE;
+	else if (MTH_M_bGreater(xCos,MTH_C_ONE))
+		xCos =MTH_C_ONE;
 
 	return (MTH_M_xACos(xCos));
 #endif

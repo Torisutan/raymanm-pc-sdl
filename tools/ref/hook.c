@@ -458,7 +458,6 @@ static int WINAPI fn_MessageBox(HWND h, LPCSTR szText, LPCSTR szTitle, UINT f)
     fprintf(stderr, "message box: %s: %s\n", szTitle, szText);
     fflush(stderr);
     ExitProcess(3);
-    return 0;
 }
 
 /* ---- named objects: more than one game at a time ---- */
@@ -640,42 +639,42 @@ static struct hostent *WINAPI fn_GetHostByName(const char *sz)
 
 static const struct { const char *szName; void *pfn; void *d_pfnReal; } gs_a_stHook[] =
 {
-    {"GetWindowsDirectoryA", (void *)fn_GetWindowsDirectory},
-    {"GetDriveTypeA", (void *)fn_GetDriveType},
-    {"GetVolumeInformationA", (void *)fn_GetVolumeInformation},
+    {"GetWindowsDirectoryA", (void *)fn_GetWindowsDirectory, NULL},
+    {"GetDriveTypeA", (void *)fn_GetDriveType, NULL},
+    {"GetVolumeInformationA", (void *)fn_GetVolumeInformation, NULL},
 #if _MSC_VER < 1300
-    {"GetTickCount", (void *)fn_GetTickCount},
-    {"timeGetTime", (void *)fn_timeGetTime},
-    {"QueryPerformanceFrequency", (void *)fn_QueryPerformanceFrequency},
-    {"QueryPerformanceCounter", (void *)fn_QueryPerformanceCounter},
-    {"GetLocalTime", (void *)fn_GetLocalTime},
-    {"CreateThread", (void *)fn_CreateThread},
+    {"GetTickCount", (void *)fn_GetTickCount, NULL},
+    {"timeGetTime", (void *)fn_timeGetTime, NULL},
+    {"QueryPerformanceFrequency", (void *)fn_QueryPerformanceFrequency, NULL},
+    {"QueryPerformanceCounter", (void *)fn_QueryPerformanceCounter, NULL},
+    {"GetLocalTime", (void *)fn_GetLocalTime, NULL},
+    {"CreateThread", (void *)fn_CreateThread, NULL},
     {"rand", (void *)fn_rand, &gs_pfnRand},
     {"clock", (void *)fn_clock, &gs_pfnClock},
-    {"DirectInput8Create", (void *)fn_DirectInput8Create},
-    {"Direct3DCreate8", (void *)fn_Direct3DCreate8},
+    {"DirectInput8Create", (void *)fn_DirectInput8Create, NULL},
+    {"Direct3DCreate8", (void *)fn_Direct3DCreate8, NULL},
 #endif
-    {"ClipCursor", (void *)fn_ClipCursor},
-    {"GetClipCursor", (void *)fn_GetClipCursor},
-    {"GetCursorPos", (void *)fn_GetCursorPos},
-    {"SetCursorPos", (void *)fn_SetCursorPos},
-    {"GetAsyncKeyState", (void *)fn_GetAsyncKeyState},
-    {"CreateWindowExA", (void *)fn_CreateWindowEx},
-    {"ShowWindow", (void *)fn_ShowWindow},
-    {"SetWindowPos", (void *)fn_SetWindowPos},
-    {"MoveWindow", (void *)fn_MoveWindow},
-    {"SetFocus", (void *)fn_SetFocus},
-    {"GetFocus", (void *)fn_GetFocus},
-    {"SetForegroundWindow", (void *)fn_SetForegroundWindow},
-    {"MessageBoxA", (void *)fn_MessageBox},
-    {"SystemParametersInfoA", (void *)fn_SystemParametersInfo},
-    {"CreateMutexA", (void *)fn_CreateMutex},
-    {"CreateSemaphoreA", (void *)fn_CreateSemaphore},
-    {"CreateEventA", (void *)fn_CreateEvent},
-    {"OpenEventA", (void *)fn_OpenEvent},
+    {"ClipCursor", (void *)fn_ClipCursor, NULL},
+    {"GetClipCursor", (void *)fn_GetClipCursor, NULL},
+    {"GetCursorPos", (void *)fn_GetCursorPos, NULL},
+    {"SetCursorPos", (void *)fn_SetCursorPos, NULL},
+    {"GetAsyncKeyState", (void *)fn_GetAsyncKeyState, NULL},
+    {"CreateWindowExA", (void *)fn_CreateWindowEx, NULL},
+    {"ShowWindow", (void *)fn_ShowWindow, NULL},
+    {"SetWindowPos", (void *)fn_SetWindowPos, NULL},
+    {"MoveWindow", (void *)fn_MoveWindow, NULL},
+    {"SetFocus", (void *)fn_SetFocus, NULL},
+    {"GetFocus", (void *)fn_GetFocus, NULL},
+    {"SetForegroundWindow", (void *)fn_SetForegroundWindow, NULL},
+    {"MessageBoxA", (void *)fn_MessageBox, NULL},
+    {"SystemParametersInfoA", (void *)fn_SystemParametersInfo, NULL},
+    {"CreateMutexA", (void *)fn_CreateMutex, NULL},
+    {"CreateSemaphoreA", (void *)fn_CreateSemaphore, NULL},
+    {"CreateEventA", (void *)fn_CreateEvent, NULL},
+    {"OpenEventA", (void *)fn_OpenEvent, NULL},
     {"time", (void *)fn_time, &gs_pfnTime},
     {"_time64", (void *)fn_time, &gs_pfnTime},
-    {"WSAIoctl", (void *)fn_WSAIoctl},
+    {"WSAIoctl", (void *)fn_WSAIoctl, NULL},
 };
 
 /* the socket functions are imported by number */

@@ -449,7 +449,7 @@ public:
     bool                      m_bUnknown28;
 };
 
-class CUnknown004A2F40 : public CUnknown004A2C40
+struct CUnknown004A2F40 : public CUnknown004A2C40
 {
 public:
     CUnknown004A2F40(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSuperObject hPerso);

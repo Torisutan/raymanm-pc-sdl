@@ -68,6 +68,7 @@ typedef struct tdstZoneSetEncapsulation_
 #define C_ucTypeZde                          (unsigned char)2
 #define C_ucTypeZdr                          (unsigned char)3
 
+struct HIE_tdstSuperObject_;
 long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
 
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
@@ -76,7 +77,6 @@ extern ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char 
 
 extern struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
-struct HIE_tdstSuperObject_;
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_ * _hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,struct HIE_tdstSuperObject_ * * _hSuperObjTable,unsigned short * _p_wNumber,GMT_tdxMask _wMaterialMask);
 
 struct GMT_tdstGameMaterial_ * fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObject_ *_hGeoObj,GMT_tdxMask _wMaterialMask);

@@ -8,6 +8,7 @@ class CUnknown00595640
 {
 public:
     NET_M_UnknownNewDelete
+    virtual ~CUnknown00595640() {}
     virtual int  fv_iUnknown0(void);
     virtual bool fv_bUnknown4(void);
     virtual void fv_vUnknown8(CUnknown00544A40 *po_Bits);

@@ -609,7 +609,7 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
             const char *czName = ro_Context.m_czStrings + iOffset;
             CObjectVar *poVar = (CObjectVar *)poAccess->fv_poGetVar(czName);
 
-            if (poVar && poVar->m_poType->f_eGetType() == 3)
+            if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eObjectType)
             {
                 rpo_Value = poVar->f_poGetValue();
                 bOk = true;
@@ -632,7 +632,7 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
             const char *czName = ro_Context.m_czStrings + iOffset;
             CObjectVar *poVar = (CObjectVar *)poAccess->fv_poGetVar(czName);
 
-            if (poVar && poVar->m_poType->f_eGetType() == 3)
+            if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eObjectType)
             {
                 rpo_Value = poVar->f_poGetValue();
                 bOk = true;

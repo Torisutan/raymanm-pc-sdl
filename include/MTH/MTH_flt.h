@@ -6,7 +6,6 @@
 #include <math.h>
 #include "MTH/MTH_Real.h"
 
-#pragma intrinsic(sqrt, cos, sin, tan, atan)
 
 #include "MTH/MTH_fopt.h"
  

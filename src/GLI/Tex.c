@@ -402,7 +402,7 @@ void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
 {
     char szMessage[128];
 
-    sprintf(szMessage, "texture.c :%s : %X -> ", szText, lError);
+    sprintf(szMessage, "texture.c :%s : %lX -> ", szText, lError);
     if (p_stTexture)
         FUN_00402EA0(szMessage, p_stTexture->szFileName);
     else

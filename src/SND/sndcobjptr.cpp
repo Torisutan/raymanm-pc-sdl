@@ -43,7 +43,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
                     break;
                 case 2:
                     m_poVar = (CVar *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
-                    if (m_poVar && m_poVar->m_poType->f_eGetType() == 3)
+                    if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eObjectType)
                     {
                         m_bIsObjVar = true;
                         bResult = true;
@@ -85,7 +85,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
                 bResult = false;
                 break;
             }
-            if (m_poVar->m_poType->f_eGetType() != 3)
+            if (m_poVar->m_poType->f_eGetType() != CSndVarType::eObjectType)
             {
                 m_ppoValue = 0;
                 m_bIsObjVar = false;
@@ -119,7 +119,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
                 bResult = false;
                 break;
             }
-            if (m_poVar->m_poType->f_eGetType() != 3)
+            if (m_poVar->m_poType->f_eGetType() != CSndVarType::eObjectType)
             {
                 m_ppoValue = 0;
                 m_bIsObjVar = false;

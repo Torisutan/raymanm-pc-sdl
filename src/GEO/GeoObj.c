@@ -8,11 +8,9 @@
 #include "GMT/GmtFunct.h"
 #include <string.h>
 #include "GEO/GeoBdVol.h"
-#pragma intrinsic(memcpy)
 
 #include <stdio.h>
 #include "ERM/CpaError.h"
-#define C_lMaxVertexPerObject 5000
 #include "GEO/Fmd.h"
 #include "Mat/matsprot.h"
 

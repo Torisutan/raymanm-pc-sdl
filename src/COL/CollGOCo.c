@@ -83,8 +83,9 @@ COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
                 COL_tdstCollisionCase *p   = p_stCollisionCase;
                 COL_tdstCollisionCase *end = COL_g_stCollisionCaseReal + COL_g_lNbElementsInTable;
 
-                while (p++ < end) iNumberOfElementToCopy++;
-                if (p == (COL_g_stCollisionCase + (COL_C_xMaxNumberOfCollisions + 1)))
+                while (p++ < end)
+                    iNumberOfElementToCopy++;
+                if (COL_g_lNbElementsInTable == COL_C_xMaxNumberOfCollisions)
                     iNumberOfElementToCopy--;
                 if (iNumberOfElementToCopy)
                     memmove(p_stCollisionCase + 1, p_stCollisionCase,
@@ -98,8 +99,9 @@ COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
             COL_tdstCollisionCase *p   = p_stCollisionCase;
             COL_tdstCollisionCase *end = COL_g_stCollisionCaseReal + COL_g_lNbElementsInTable;
 
-            while (p++ < end) iNumberOfElementToCopy++;
-            if (p == (COL_g_stCollisionCase + (COL_C_xMaxNumberOfCollisions + 1)))
+            while (p++ < end)
+                    iNumberOfElementToCopy++;
+            if (COL_g_lNbElementsInTable == COL_C_xMaxNumberOfCollisions)
                 iNumberOfElementToCopy--;
             if (iNumberOfElementToCopy)
                 memmove(p_stCollisionCase + 1, p_stCollisionCase,

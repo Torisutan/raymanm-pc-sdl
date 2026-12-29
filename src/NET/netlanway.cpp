@@ -24,9 +24,9 @@ CUnknown005984E8::~CUnknown005984E8()
 }
 
 /* 0x005488A0 */
-void FUN_005488A0(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown)
+void FUN_005488A0(unsigned short uwPlayer, unsigned short uwUnknown1, unsigned short uwUnknown2)
 {
-    DAT_007661E8->fv_vUnknown30(uwPlayer, ucUnknown, bUnknown);
+    DAT_007661E8->fv_vUnknown30(uwPlayer, (unsigned char)uwUnknown1, (unsigned char)uwUnknown2 != 0);
 }
 
 /* 0x005488D0 */
@@ -48,9 +48,9 @@ void FUN_00548910(void)
 }
 
 /* 0x00548920 */
-void FUN_00548920(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
+void FUN_00548920(unsigned short uwPlayer, void *p_vData, int iSize)
 {
-    DAT_007661E8->fv_vUnknown40(uwPlayer, p_ucData, ulNbBytes);
+    DAT_007661E8->fv_vUnknown40(uwPlayer, (unsigned char *)p_vData, iSize);
 }
 
 /* 0x005487D0 */
@@ -59,7 +59,7 @@ void CUnknown005984E8::fv_vUnknown4(CUnknown00598678 *po_Session)
     CUnknown0059852C::fv_vUnknown4(po_Session);
     if (FUN_0055A020() != 1)
         FUN_00548500(6);
-    if (FUN_0055A200((tdfnConnected)FUN_005488A0) != 1 || FUN_0055A210(FUN_005488D0) != 1 || FUN_0055A220(FUN_005488F0) != 1 || FUN_0055A230(FUN_00548910) != 1 || FUN_0055A240((tdfnData)FUN_00548920, 1) != 1)
+    if (FUN_0055A200(FUN_005488A0) != 1 || FUN_0055A210(FUN_005488D0) != 1 || FUN_0055A220(FUN_005488F0) != 1 || FUN_0055A230(FUN_00548910) != 1 || FUN_0055A240(FUN_00548920, 1) != 1)
         FUN_00548500(6);
 }
 

@@ -829,7 +829,7 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d* _p_stFrame, 
                 else
                 {
                     p_stCurrentElement3d = &p_stCurrentElement3d[uwCnt2];
-                    p_stCurrentElement3d->wElement = 0xFFFF;
+                    p_stCurrentElement3d->wElement = 0x7FFF;
                     p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
                     p_stCurrentElement3d->bf1ActiveStatus = 1;
                     p_stCurrentElement3d->eTypeOfElement = 2;

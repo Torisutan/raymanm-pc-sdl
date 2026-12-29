@@ -53,8 +53,6 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
             h_CineInfo = p_stNodeCamera->p_stSuperObjectCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
             if (CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
                 j++;
-            if (j == g_ucDebugCamera && CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
-                ;
         }
     }
     if (g_ucDebugCamera)

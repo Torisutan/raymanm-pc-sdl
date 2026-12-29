@@ -167,6 +167,7 @@ typedef SND_tdxHandleToSoundInfo (*td_pfn_lRetSoundSwitch)(long obj,long type_sw
 typedef SndBool (*td_pfn_bRetSoundLink)(long obj,long micro);
 typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
 typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
+struct _stVector;
 typedef SndBool (*td_pfn_bRetSoundVector)(long obj,struct _stVector* p_stVector);
 
 struct _tdstAllRetObjectSound{

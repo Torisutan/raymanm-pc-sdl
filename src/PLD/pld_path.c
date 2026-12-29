@@ -5,7 +5,7 @@
 #include "GAM.h"
 #include "PLD/pld_path.h"
 
-char PLD_g_szAreaFileName[256];
+char PLD_g_szAreaFileName[4 * FIL_PATH_BUFFER_SIZE];
 unsigned char bUseMultiPath = 1;
 extern char *PLD_szFixName(char *szName);
 extern char *PLD_szLevelName(char *szName);
@@ -76,7 +76,7 @@ char *FUN_0042B740(long lType, char *szName)
 /* 0x0042B760 */
 char *MNC_fn_pcGetCurrentDirectory(void)
 {
-    static char str[256];
+    static char str[FIL_PATH_BUFFER_SIZE + 8];
 
     sprintf(str, "%s%s", bUseMultiPath ? FIL_PATH_BUFFER(0) : "GAMEDATA", "BIN");
     return str;
@@ -85,7 +85,7 @@ char *MNC_fn_pcGetCurrentDirectory(void)
 /* 0x0042B7A0 */
 char *PLD_szPrependGamedataName(char *szName)
 {
-    char szFile[256];
+    char szFile[2 * FIL_PATH_BUFFER_SIZE];
 
     strcpy(szFile, szName);
     sprintf(PLD_g_szAreaFileName, "%s\\%s", MNC_fn_pcGetCurrentDirectory(), szFile);

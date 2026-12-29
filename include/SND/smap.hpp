@@ -201,18 +201,20 @@ _Rb_tree_rebalance_for_erase(sTreeLink* __z,
         __z->m_poParent->m_poLeft = __x;
       else
         __z->m_poParent->m_poRight = __x;
-    if (__leftmost == __z)
+    if (__leftmost == __z) {
       if (__z->m_poRight == 0)
         __leftmost = __z->m_poParent;
 
       else
         __leftmost = _S_minimum(__x);
-    if (__rightmost == __z)
+    }
+    if (__rightmost == __z) {
       if (__z->m_poLeft == 0)
         __rightmost = __z->m_poParent;
 
       else
         __rightmost = _S_maximum(__x);
+    }
   }
   if (__y->m_eColor != _Red) {
     while (__x != __root && (__x == 0 || __x->m_eColor == _Black))
@@ -707,10 +709,12 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         }
         iterator o_It = iterator(po_Up);
         if (bLess)
+        {
             if (o_It == begin())
                 return spair<iterator, bool>(_Insert(po_Node, po_Up, ro_Value), true);
             else
                 --o_It;
+        }
         if (key_compare(_S_key(o_It._Ptr), KFN::_Get(ro_Value)))
             return spair<iterator, bool>(_Insert(po_Node, po_Up, ro_Value), true);
         return spair<iterator, bool>(o_It, false);

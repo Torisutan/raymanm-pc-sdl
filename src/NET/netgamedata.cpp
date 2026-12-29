@@ -98,7 +98,7 @@ void clDataBin::fv_vPrint(void)
         break;
     case 4:
         std::copy(begin(), begin() + sizeof(lValue), (char *)&lValue);
-        printf(" b%d ", lValue);
+        printf(" b%ld ", lValue);
         break;
     default:
         printf("... %d ...", size());

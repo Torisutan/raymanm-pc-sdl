@@ -48,7 +48,6 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 #include "SCT/Sector.h"
 
-#pragma intrinsic(memcpy)
 
 #include "SCT/SectExt.h"
 

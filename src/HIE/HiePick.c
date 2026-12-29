@@ -277,7 +277,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector* p_stVer
         if (ulSpoFlags & g_ulSpoMask)
             return *p_xNbPickInfo;
     } else {
-        if (!fn_ulStandardGameGetCustomBitsSO(_hSprObj) & 0x200)
+        if ((!fn_ulStandardGameGetCustomBitsSO(_hSprObj)) & 0x200)
             return *p_xNbPickInfo;
     }
 

@@ -104,6 +104,7 @@ extern void GLI_vSendObjectToLights
 
 extern void GLI_vSpecularOff();
 
+struct ISI_tdstColor_;
 void          GLI_vCopyRLI2ComputeBufferISI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
                                                 struct ISI_tdstColor_ *d_stColor, long lIndex, long lCount);
 

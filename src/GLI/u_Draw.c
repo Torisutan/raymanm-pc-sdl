@@ -31,7 +31,6 @@ unsigned char g_GLI_ForcedAAAColor[3];
 
 #include "GLI/GLI_BigGlobals.h"
 
-#pragma intrinsic(memcpy)
 
 #include "GLI/VisuS_st.h"
 
