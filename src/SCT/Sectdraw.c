@@ -308,6 +308,11 @@ long _lDrawMask
     {
         a_lCullingResultArray[0] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera,_p_stVpt,_hSprObjSector,_lDrawMask);
     }
+    else
+    {
+        for (xI = 0; xI <= LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)); xI++)
+            a_lCullingResultArray[xI] = GEO_C_lCullingIntersect;
+    }
 
     if (!g_bInGameMenu)
     {
