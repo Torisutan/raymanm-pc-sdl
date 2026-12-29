@@ -1,4 +1,5 @@
 #include <SDL3/SDL_misc.h>
+#include "GAM/Edition.h"
 #include "COL/COL.h"
 #include <string.h>
 #include "AI.h"
@@ -6431,8 +6432,8 @@ tdstNodeInterpret *fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject *p_SuperObjPerso
 		ucType = SAV2_fn_eGiveElementTypeFromAIType(stParam.eType);
 		if (eProcedureId == eProc_SAV2_AddArrayForSave)
 			SAV2_fn_vDeclareAField(p_szElementName, ucType, ulMyVarSize, 1, 1);
-		else
-			SAV2_fn_vDeclareAField(p_szElementName, ucType, ulMyVarSize, 0, 0);
+		else    /* Arena (0x004F68CF) keeps the values when they have been read */
+			SAV2_fn_vDeclareAField(p_szElementName, ucType, ulMyVarSize, GAM_g_eEdition == GAM_eRaymanArena, 0);
 		for (i = 0; i < ulMyVarSize; i++)
 		{
 			fn_ucGetDsgVar(ucArrayId, i, p_stMind, &stParam);

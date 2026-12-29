@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include "GAM/Edition.h"
 #include "TMR/Specif/SDL_Timer.h"
 #include "cpa_std.h"
 #include <stdio.h>
@@ -537,7 +538,8 @@ void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam);
 /* 0x00441200 */
 void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
 {
-    SAV2_fn_vDeclareAField(p_szElementName, (unsigned char)SAV2_fn_eGiveElementTypeFromAIType(((tdstGetSetParam*)p_stParam)->eType), 1, 0, 0);
+    /* Arena (0x00443AC0) keeps the value when it has been read */
+    SAV2_fn_vDeclareAField(p_szElementName, (unsigned char)SAV2_fn_eGiveElementTypeFromAIType(((tdstGetSetParam*)p_stParam)->eType), 1, GAM_g_eEdition == GAM_eRaymanArena, 0);
     SAV2_fn_vSetASingleValue(p_szElementName, p_stParam);
 }
 
