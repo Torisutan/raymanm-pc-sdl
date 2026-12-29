@@ -37,8 +37,15 @@ all race levels (`TribeBin`) and none in `MenuBin`. The battle levels (`FishBin`
 ### The LAN menu cannot be reached in Rayman M
 
 This is about the data of the European Rayman M. The PC version of Rayman Arena (North America) did have a LAN menu, by a review of its
-time and by players' guides: a name, a character, "Create" or "Join", up to four players. Its data was not at hand here. In Rayman M the texts of
-the main menu still hold "??ONLINE??" and "??OFFLINE??" (`MenuBin/fix.lvl` 0xCED4, 0xCEC0); what uses them was not followed.
+time and by players' guides: a name, a character, "Create" or "Join", up to four players. Its data was not at hand here.
+
+In Rayman M the texts of the main menu still hold "??OFFLINE??" (number 70) and "??ONLINE??" (72), on both sides of "OPTIONS" (71): it
+looks like an earlier main menu with these three entries. Nothing uses them any more: no script of `MenuBin` names 70 or 72, no text number is
+calculated, and the main menu's page (`menu.lvl` 0x18C998) makes its buttons from 73 "NEW GAME", 75 "LOAD GAME", 71 "OPTIONS" and 441.
+
+The Xbox version of Rayman Arena (USA) has no LAN menu either: no such text in its `MENUbin`. Its race and its battle levels both have
+the texts of a network game ("there is not enough connected player to play", "some players could not join the Game") and of a
+developers' menu with "Multi ( network )", so battles over a network were at least begun there. In Rayman M only the races have them.
 
 The LAN commands belong to an actor in every race level that holds the developers' own menu ("Network mode", "Create Game", "Join
 Game"; in `crypt1` the model at 0x29B768, comports 5 and 19 to 28). In the shipped game only its pause menu opens: no script
