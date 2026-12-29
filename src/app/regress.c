@@ -23,15 +23,14 @@
  * Time is virtual (1/60 s per frame), rand() has a fixed seed and its state is part of the hash. No pointers, handles
  * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
  */
-#ifdef _WIN32
-#include <windows.h>
-#endif
+#include <SDL3/SDL.h>
 #include "acp_base.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "app/regress.h"
+#include "app/Specif/turns.h"
 #include "GAM.h"
 #include "GAM/GameEng.h"
 #include "GAM/Actions/StdGame.h"
@@ -54,7 +53,6 @@
 #define REGRESS_C_lMaxShots 32
 #define REGRESS_C_ulPolls   64            /* clock reads in one frame that cost no time */
 #define REGRESS_C_ulStart   100000        /* the clock's first value in ms */
-#define REGRESS_C_iMaxNet   4
 #define REGRESS_C_ulGather  30000         /* ms the start of a LAN game takes at most, and counts as */
 #define REGRESS_C_ulFnv     0x811C9DC5UL
 
@@ -84,8 +82,7 @@ static unsigned long    gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
 static int              gs_iNet, gs_iNbNet;                 /* RM_REGRESS_NET; 0 instances: no LAN game */
 static unsigned long    gs_ulGroup;
 static int              gs_bSession;                        /* all instances are there */
-static HANDLE           gs_a_hTurn[REGRESS_C_iMaxNet];      /* a semaphore each: its turn */
-static long            *gs_p_lInTurn;                       /* shared: instances that take turns, a bit each */
+static SDL_AtomicInt   *gs_p_stInTurn;                      /* shared: instances that take turns, a bit each */
 
 static const struct { const char *szName; int iCode; } gs_a_stKey[] = {
     { "ENTER", 0x1C }, { "ESC", 0x01 }, { "SPACE", 0x39 }, { "UP", 0xC8 }, { "DOWN", 0xD0 }, { "LEFT", 0xCB },
@@ -493,7 +490,7 @@ static void fn_vNetFail(const char *szText)
 {
     fprintf(gs_p_stOut, "# net: %s\n", szText);
     fclose(gs_p_stOut);
-    ExitProcess(4);
+    _Exit(4);
 }
 
 /* gives the turn to the next instance that is still there */
@@ -501,22 +498,22 @@ static void fn_vPassTurn(void)
 {
     int i;
 
-    for (i = (gs_iNet + 1) % gs_iNbNet; i != gs_iNet && !(*gs_p_lInTurn & (1 << i)); i = (i + 1) % gs_iNbNet)
+    for (i = (gs_iNet + 1) % gs_iNbNet; i != gs_iNet && !(SDL_GetAtomicInt(gs_p_stInTurn) & (1 << i)); i = (i + 1) % gs_iNbNet)
         ;
-    ReleaseSemaphore(gs_a_hTurn[i], 1, NULL);
+    REGRESS_fn_vGiveTurn(i);
 }
 
 static void fn_vWaitTurn(void)
 {
-    if (WaitForSingleObject(gs_a_hTurn[gs_iNet], 20000) != WAIT_OBJECT_0)
+    if (!REGRESS_fn_bWaitTurn(gs_iNet, 20000))
         fn_vNetFail("the turn did not come");
 }
 
 static void fn_vLeaveTurns(void)
 {
-    if (gs_p_lInTurn == NULL || !(*gs_p_lInTurn & (1 << gs_iNet)))
+    if (gs_p_stInTurn == NULL || !(SDL_GetAtomicInt(gs_p_stInTurn) & (1 << gs_iNet)))
         return;
-    *gs_p_lInTurn &= ~(1 << gs_iNet);
+    SDL_AddAtomicInt(gs_p_stInTurn, -(1 << gs_iNet));
     fn_vPassTurn();
 }
 
@@ -535,18 +532,11 @@ static void fn_vPipelineInteger(char *szName, long lValue)
 static void fn_vStartNet(void)
 {
     char   szName[40], szGame[40];
-    HANDLE hMap;
     int    i, iWait;
     unsigned char ucBlock = HMU_fn_ucGetActualTempMemoryBlockUsed();
 
-    for (i = 0; i < gs_iNbNet; i++)
-    {
-        sprintf(szName, "RM_REGRESS_%lu_%d", gs_ulGroup, i);
-        gs_a_hTurn[i] = CreateSemaphore(NULL, 0, 1000, szName);
-    }
-    sprintf(szName, "RM_REGRESS_%lu_M", gs_ulGroup);
-    hMap = CreateFileMapping(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, sizeof(long), szName);
-    if (hMap == NULL || (gs_p_lInTurn = (long *)MapViewOfFile(hMap, FILE_MAP_WRITE, 0, 0, sizeof(long))) == NULL)
+    gs_p_stInTurn = REGRESS_fn_p_stOpenTurns(gs_ulGroup, gs_iNbNet);
+    if (gs_p_stInTurn == NULL)
         fn_vNetFail("no shared memory");
 
     HMU_fn_vSetActualTempMemoryBlock(E_ucHMUFixTempMemoryBlock);
@@ -567,19 +557,19 @@ static void fn_vStartNet(void)
                 fn_vNetFail("no game found");
             if (iWait % 100 == 0)
                 FUN_0049B3A0(szGame);
-            Sleep(10);
+            SDL_Delay(10);
             FUN_0049B6A0();
         }
         if (!FUN_0049B470(0))
             fn_vNetFail("not joined");
     }
     /* the turns begin when everybody is there; until then each one goes on answering the others */
-    InterlockedExchangeAdd(gs_p_lInTurn, 1 << gs_iNet);
-    for (iWait = 0; *gs_p_lInTurn != (1 << gs_iNbNet) - 1; iWait++)
+    SDL_AddAtomicInt(gs_p_stInTurn, 1 << gs_iNet);
+    for (iWait = 0; SDL_GetAtomicInt(gs_p_stInTurn) != (1 << gs_iNbNet) - 1; iWait++)
     {
         if (iWait == 2000)
             fn_vNetFail("not everybody came");
-        Sleep(10);
+        SDL_Delay(10);
         FUN_0049B6A0();
     }
     fprintf(gs_p_stOut, "# net: player %ld at frame %lu, after %lu ms\n", FUN_0049B710(), gs_ulFrame, gs_ulWaited);
@@ -623,7 +613,7 @@ static void fn_vPlaceAndEnd(void)
             fn_vLeaveTurns();
             fprintf(gs_p_stOut, "# end\n");
             fclose(gs_p_stOut);
-            TerminateProcess(GetCurrentProcess(), 0); /* no goodbye to the other instances */
+            REGRESS_fn_vDie();
         }
     }
 }
@@ -634,7 +624,7 @@ void REGRESS_fn_vFrame(void)
         fn_vHashFrame();
     if (gs_ulDump != 0 && gs_ulFrame == gs_ulDump + 1)
         fn_vDumpFrame();
-    if (gs_p_lInTurn != NULL)
+    if (gs_p_stInTurn != NULL)
     {
         fn_vPassTurn();
         fn_vWaitTurn();
@@ -649,7 +639,7 @@ void REGRESS_fn_vFrame(void)
         fn_vLeaveTurns();
         fprintf(gs_p_stOut, "# end\n");
         fclose(gs_p_stOut);
-        ExitProcess(0);
+        _Exit(0);
     }
     if (gs_ulFrame % 64 == 0)
         fflush(gs_p_stOut); /* a run that hangs or crashes keeps its lines */
