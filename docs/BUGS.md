@@ -30,6 +30,7 @@
 | 26 | `AI/Fields.c` `fn_ucGetFieldAbsoluteAxisX`, `Y`, `Z`; `AI/CAM_Fnct.c` `CAM_fn_p_stComputeTargetWithTgtPerso` | The axes are asked for with three NULL addresses, and all three functions return the first one; and a camera without a target copies its result from address 0: crashes. No script of the game uses them. | The axes have their memory, each function returns its own; without a target the result is the null vector. |
 | 27 | `SCT/Sectdraw.c` `SCT_fn_vSendSectorWhereIAmToViewport`, actors behind the menu in the game | The result of the visibility test of each sector is used without having been set, as the sectors themselves are not drawn then: whether an actor is tested depends on what lies on the stack. | "Partly visible": each actor is tested on its own. |
 | 28 | `IPT/IPT_Main.c`, start of the input | The loop that marks the 16 pads as absent runs over 18 devices: the mouse, set up only afterwards, and one behind the table. | 16 pads. |
+| 29 | `SND/sndcproginstrs.cpp`, a sound program turns a number into text | 10 bytes for it: a number of ten digits, or one from 100000 with its three decimals, is written past them. | As many bytes as the longest number needs. |
 
 # Original bugs still open
 

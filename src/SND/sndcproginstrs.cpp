@@ -713,7 +713,7 @@ void usnd::CProgInstrs::fs_vFloat2String(CProgExecContext &ro_Context)
     fs_vReadFloat(ro_Context, fValue);
     if (bAccess)
     {
-        char szText[10];
+        char szText[48];
 
         sprintf(szText, "%.3f", fValue);
         o_Dest.f_vWrite(szText);
@@ -976,7 +976,7 @@ void usnd::CProgInstrs::fs_vInt2String(CProgExecContext &ro_Context)
     fs_vReadInt(ro_Context, iValue);
     if (bAccess)
     {
-        char szText[10];
+        char szText[12];
 
         sprintf(szText, "%d", iValue);
         oText = szText;
