@@ -184,11 +184,45 @@ static void fn_vTestData(void)
         M_CHECK(!memcmp(a_ucRead, a_ucData, uiNb / 8), uiNb, 0);
         if (uiNb & 7)           /* the last bits are read to the bottom of the byte and written from its top */
             M_CHECK(a_ucRead[uiNb / 8] == a_ucData[uiNb / 8] >> (8 - (uiNb & 7)), uiNb, 0);
-        M_CHECK(FUN_005449C0(&oRead, a256_cText, 8) == uiNb && oText == a256_cText, uiNb, 0);
+        M_CHECK(FUN_005449C0(&oRead, a256_cText, sizeof(a256_cText), 8) == uiNb && oText == a256_cText, uiNb, 0);
         M_CHECK(FUN_005448A0(&oRead, 1) == 1, uiNb, 0);
         FUN_005449F0(&oSkip, 4 + uiNb);
         M_CHECK(FUN_005448A0(&oSkip, 8) == uiNb, uiNb, 0);
         fn_vCount("bits: data and text");
+    }
+
+    /* texts longer than the buffer are cut, and what follows them is still found */
+    for (unsigned int uiNb = 0; uiNb < 256; uiNb++)
+    {
+        CUnknown005451A0 oWrite(8);
+        std::string      oText(uiNb, 'x');
+        std::string      oCut(uiNb < 16 ? uiNb : 15, 'x');
+        char             a17_cText[17];
+
+        a17_cText[16] = 'e';
+        FUN_00544D20(&oWrite, oText.c_str(), 8);
+        fn_vWriteLongText(&oWrite, oText.c_str());
+        FUN_00544B60(&oWrite, 5, 3);
+
+        tdBytes          oData = fn_oBytes(&oWrite);
+        CUnknown00544800 oRead(oData.data(), oData.size());
+
+        M_CHECK(oData.size() == 1 + uiNb + 4 + uiNb * 8 + 1, uiNb, 0);
+        M_CHECK(FUN_005449C0(&oRead, a17_cText, 16, 8) == oCut.size() && oCut == a17_cText, uiNb, 0);
+        fn_vReadLongText(&oRead, a17_cText, 16);
+        M_CHECK(oCut == a17_cText && a17_cText[16] == 'e', uiNb, 0);
+        M_CHECK(FUN_005448A0(&oRead, 3) == 5, uiNb, 0);
+        if (uiNb)               /* a message that is shorter than it says */
+        {
+            CUnknown00544800 oShort(oData.data(), uiNb);
+            CUnknown00544800 oShortLong(oData.data() + 1 + uiNb, 4 + uiNb * 8 - 1);
+
+            M_CHECK(FUN_005449C0(&oShort, a17_cText, 16, 8) == 0 && !a17_cText[0], uiNb, 0);
+            a17_cText[0] = 'x';
+            fn_vReadLongText(&oShortLong, a17_cText, 16);
+            M_CHECK(!a17_cText[0] && oShortLong.m_iNbBits == 0, uiNb, 0);
+        }
+        fn_vCount("bits: texts cut to their buffer");
     }
 
     /* the end: nothing is read behind it */
@@ -465,7 +499,7 @@ CUnknown005451A0 *tdConnection::fn_po_ToServer(CUnknown00544800 *po_Bits, unsign
         }
         else
         {
-            FUN_005449C0(po_Bits, a256_cName, 8);
+            FUN_005449C0(po_Bits, a256_cName, sizeof(a256_cName), 8);
             FUN_00544D20(po_New, a256_cName, 8);
         }
         fn_vVariables(po_Bits, p_stType, po_New);
@@ -591,7 +625,7 @@ void tdConnection::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
         po_New = new CUnknown005451A0(64);
         for (int i = m_bToServer; i < 2; i++)
         {
-            FUN_005449C0(po_Bits, a256_cText, 8);
+            FUN_005449C0(po_Bits, a256_cText, sizeof(a256_cText), 8);
             FUN_00544D20(po_New, a256_cText, 8);
         }
     }
