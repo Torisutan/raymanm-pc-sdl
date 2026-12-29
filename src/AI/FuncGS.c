@@ -87,6 +87,7 @@ tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 		{
 			M_Full_GetSetParam_Integer(p_stValue, 0);
 		}
+		break;
 
 	case eFunc_RM422:
 		M_Full_GetSetParam_Float(p_stValue, FUN_0049CAD0());

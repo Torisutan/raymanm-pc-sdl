@@ -25,6 +25,7 @@
 | 21 | `AI/Procedu1.c` `fn_p_stReadAnalogJoystickMario`, cheat "inverted pad" (`RM662`) | Calls the function of the cheat "random pad"; the one that inverts is never called. No script of the game uses these cheats. | Calls its own function. The table is declared in one place, `GAM/Input.h`. |
 | 22 | `GAM/specif/PC/Demos.c`, playing a demo | The number of each frame is written as text into 8 bytes and takes 9: one byte of the stack is overwritten. Nothing reads the text. | This text and two others that nothing reads are gone. |
 | 23 | `NET/netgamedata.cpp` `FUN_00558ED0`, a block of bytes in a message | Asks for two bytes and reads four, the length: a message cut short is read past its end. | Asks for four, as the function for numbers does. |
+| 24 | `AI/FuncGS.c`, `RM417` (number of games found) | No `break`: the result is overwritten with the receive rate, which is 0 without a session. The scripts of the races compare it with 0 and never see a game. | The `break` is there. |
 
 # Original bugs still open
 
@@ -32,7 +33,6 @@
 |---|---|---|
 | Sound library, `sndcactorprogramcontext.cpp` `fv_vAddRunningObjRef` (and `fv_vReleaseRunningObjRef`) | Crash: the sound object is no longer in the actor's list of running objects, and the function does not expect that. | Seen once, in the reference (battle, frame 2816); not in eight more runs. Timer threads remove ended objects while others use them. Which caller lost its object is not known: a delay of 60 ms before the callback of `mfn_bPlay` did not provoke it. |
 | Sound library, end of the program | A static object is destroyed after the table of ids (`CUUID` map) it still searches: freed memory is read. | In every run of the reference under a debugger, whose heap overwrites freed memory; without one nothing is seen. Crashed once there in the reference (`lan-finish`, after its last frame). |
-| `AI/FuncGS.c`, `RM417` (number of games found) | No `break`: the result is overwritten with the receive rate, which is 0 without a session. A script would never see a game. | Read in the source; effect not seen in a run yet. |
 | `NET/netflags.cpp` `FUN_0054D0A0`, `netserverflags.cpp` `FUN_005474C0`: a player's name | The length is multiplied by 8 where bytes are expected: the sender reads far past the name. The receivers take the length from the packet into 256 bytes on the stack: a packet with a length over 32 writes past them. | Read in the source. Reachable from the network. |
 | `NET/netsharedobj.cpp` `FUN_004A34C0`: chat | The name's length (up to 255) comes from the packet, the buffer has 32 bytes. | Read in the source. Reachable from the network. |
 | `NET/netbits.cpp` `FUN_005449C0` | If the packet is shorter than the text it announces, nothing is copied and the buffer is used as it was. | Read in the source. |
