@@ -26,6 +26,7 @@
 | 22 | `GAM/specif/PC/Demos.c`, playing a demo | The number of each frame is written as text into 8 bytes and takes 9: one byte of the stack is overwritten. Nothing reads the text. | This text and two others that nothing reads are gone. |
 | 23 | `NET/netgamedata.cpp` `FUN_00558ED0`, a block of bytes in a message | Asks for two bytes and reads four, the length: a message cut short is read past its end. | Asks for four, as the function for numbers does. |
 | 24 | `AI/FuncGS.c`, `RM417` (number of games found) | No `break`: the result is overwritten with the receive rate, which is 0 without a session. The scripts of the races compare it with 0 and never see a game. | The `break` is there. |
+| 25 | `AI/List.c` `fn_p_stListSelect`, `fn_p_stListSort`: script commands that filter and sort a list | The filter collects into a list that was never set up and writes through its pointer. The sort takes memory for a quarter of its values, and finds only the first element, as the best value is not reset. With an empty list the script goes on inside the condition. No script of the game uses them. | The filter works in the list itself; the sort has its memory and starts anew for each place; an empty list skips the condition. |
 
 # Original bugs still open
 

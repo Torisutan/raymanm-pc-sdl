@@ -403,24 +403,25 @@ HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPos
 /* 0x004ED6E0 */
 struct tdstNodeInterpret_ * fn_p_stListSelect(tdstList * p_List, char b_cInverse, struct tdstNodeInterpret_ *p_stTree)
 {
-    HIE_tdxHandleToSuperObject *p_p_stPerso;
-    tdstList stWorkList;
+    HIE_tdxHandleToSuperObject hPerso;
+    unsigned char ucI, ucNbSelected = 0;
     char b_cCondResult;
     struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
     tdstGetSetParam stParam;
 
-    p_p_stPerso = p_List->p_hTabElt;
-    stWorkList.ucNbElt = 0;
-    while (p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt){
-        p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
+    if (p_List->ucNbElt == 0)
+        return fn_p_stSwapNextParameter(p_stTree);
+
+    for (ucI = 0; ucI < p_List->ucNbElt; ucI++)
+    {
+        hPerso = p_List->p_hTabElt[ucI];
+        p_stTree = fn_p_stEvalTree(hPerso, p_stTreeSv, &stParam);
         b_cCondResult = (char) stParam.uParam.lValue;
 
         if (b_cCondResult ^ b_cInverse)
-            fn_vPutInList (&stWorkList, *p_p_stPerso);
-
-        p_p_stPerso++;
+            p_List->p_hTabElt[ucNbSelected++] = hPerso;
     }
-    memcpy (p_List, &stWorkList, sizeof (tdstList) + stWorkList.ucNbElt * sizeof(HIE_tdxHandleToSuperObject));
+    p_List->ucNbElt = ucNbSelected;
     return (p_stTree);
 }
 
@@ -438,10 +439,12 @@ tdstNodeInterpret* fn_p_stListSort(tdstList* p_List, unsigned char ucWantedNbElt
     tdstNodeInterpret* p_stTreeSv;
     tdstGetSetParam stParam;
 
-    ucId = 0;
+    if (p_List->ucNbElt == 0)
+        return fn_p_stSwapNextParameter(p_stTree);
+
     p_stTreeSv = p_stTree;
     p_p_stPerso = p_List->p_hTabElt;
-    a_xCriteraResult = (float*)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+    a_xCriteraResult = (float*)HMU_fn_p_vMalloc(p_List->ucNbElt * sizeof(float), 1);
     for (p_xCriteraResult = a_xCriteraResult; p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt; p_p_stPerso++, p_xCriteraResult++)
     {
         p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
@@ -450,9 +453,10 @@ tdstNodeInterpret* fn_p_stListSort(tdstList* p_List, unsigned char ucWantedNbElt
 
     if (b_cIncrease == 0)
     {
-        xValue = -3.402822e38f;
         for (ucI = 0; (ucI < p_List->ucNbElt - 1) && (ucI < ucWantedNbElt); ucI++)
         {
+            xValue = -3.402822e38f;
+            ucId = ucI;
             for (ucJ = ucI; ucJ < p_List->ucNbElt; ucJ++)
             {
                 if (a_xCriteraResult[ucJ] > xValue)
@@ -469,9 +473,10 @@ tdstNodeInterpret* fn_p_stListSort(tdstList* p_List, unsigned char ucWantedNbElt
     }
     else
     {
-        xValue = 3.402822e38f;
         for (ucI = 0; (ucI < p_List->ucNbElt - 1) && (ucI < ucWantedNbElt); ucI++)
         {
+            xValue = 3.402822e38f;
+            ucId = ucI;
             for (ucJ = ucI; ucJ < p_List->ucNbElt; ucJ++)
             {
                 if (a_xCriteraResult[ucJ] < xValue)
