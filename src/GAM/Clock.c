@@ -1,4 +1,5 @@
 #define D_SectInfo_StructureDefine
+#include "GAM/Edition.h"
 #include "GAM.h"
 #include "SCT/Sector.h"
 #include "GAM/Actions/SectInfo.h"
@@ -218,7 +219,11 @@ void fn_vSaveEngineClock(void)
     }
     g_stEngineStructure.stEngineTimer.stPauseTime.m_ulLowPart  = stCurrent.m_ulLowPart;
     g_stEngineStructure.stEngineTimer.stPauseTime.m_ulHighPart = stCurrent.m_ulHighPart;
-    g_stEngineStructure.stEngineTimer.ulPauseTime = ulDelta / g_stEngineStructure.stEngineTimer.ulTickPerMS + g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    /* Arena (0x00439780) leaves out the time since the last frame */
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+        g_stEngineStructure.stEngineTimer.ulPauseTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    else
+        g_stEngineStructure.stEngineTimer.ulPauseTime = ulDelta / g_stEngineStructure.stEngineTimer.ulTickPerMS + g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 }
 
 /* 0x00437DE0 */
