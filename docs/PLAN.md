@@ -181,8 +181,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   menu and its texts with the spelling corrected; the race itself through `itribe_gamemode` 6 as the original's scripts expect it.
 - **Public repository (user, 2026-12-29):** github.com/Torisutan/raymanm-pc-sdl. Its history begins with a cleaned state; comments name no
   private paths or reference sources, and that stays a rule for every commit.
-- **Question to the user (2026-12-29):** should the port run the data of Rayman Arena (PC, USA) too? Its LAN menu and LAN battles are in
-  that data and need the 42 procedures and 27 functions Rayman M's engine lacks. Without it: pages after Arena's model for Rayman M, races only.
+- **Question to the user (2026-12-29):** should the port run the data of Rayman Arena (PC, USA) too? Comparison: `docs/ARENA.md`. Proposal: yes,
+  beside Rayman M, before the LAN menu: first the numbering of the commands and the loader, then the new commands, then the network.
 - **Blocked:** nothing.
 - **Findings:**
   - SDL_GPU against Direct3D 8 (the Phase 3 exe): all levels at five moments each and the scenarios, at most 0.15 % of the pixels of
