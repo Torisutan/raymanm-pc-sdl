@@ -85,6 +85,7 @@ void	fn_v_InterpolQuat(	tdxQuater4				_a4_xQuatD,
 							tdxQuater4				_a4_xQuatS2,
 							register SEB_xReal		_xT )
 {	double		xCosOmega, xOmega, xSinOmega, xCoef1, xCoef2, xSign;
+	SEB_xReal	xInvSinOmega, xTbyOmega;
 
 	xCosOmega=	(double)_a4_xQuatS1[eQX] * _a4_xQuatS2[eQX] + (double)_a4_xQuatS1[eQZ] * _a4_xQuatS2[eQZ]
 				+ (double)_a4_xQuatS1[eQY] * _a4_xQuatS2[eQY] + (double)_a4_xQuatS1[eQW] * _a4_xQuatS2[eQW];
@@ -98,11 +99,13 @@ void	fn_v_InterpolQuat(	tdxQuater4				_a4_xQuatD,
 	xCoef1=		(double)xOne - _xT;
 	xCoef2=		_xT;
 	if	( xCosOmega < 0.999f )
-	{	xOmega=		MTH_M_xACos(xCosOmega);
+	{	xOmega=		MTH_M_xACos((SEB_xReal)xCosOmega);
 		xSinOmega=	MTH_M_xSin(xOmega);
 		if	( xSinOmega != 0.0 )
-		{	xCoef1=		MTH_M_xSin(xOmega - _xT * xOmega) / xSinOmega;
-			xCoef2=		MTH_M_xSin(_xT * xOmega) / xSinOmega;
+		{	xInvSinOmega=	1.0 / xSinOmega;
+			xTbyOmega=		_xT * xOmega;
+			xCoef1=		MTH_M_xSin(xOmega - xTbyOmega) * xInvSinOmega;
+			xCoef2=		MTH_M_xSin(xTbyOmega) * xInvSinOmega;
 		}
 	}
 	xCoef2*=	xSign;
