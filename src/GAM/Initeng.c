@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "GAM/Edition.h"
 #include <string.h>
 #include <malloc.h>
 #include "GAM/GameEng.h"
@@ -225,7 +226,11 @@ void fn_vReinitTheMap(void)
 
     GLI_vInitWaterplaneModule();
     if (g_bBeginMapSoundEventFlag)
+    {
         GAM_fn_vSaveBlockEventSlotMemory(g_stBeginMapSoundEvent.pstPtr, 0);
+        if (GAM_g_eEdition == GAM_eRaymanArena)
+            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, 0, NULL);
+    }
 
     MOR_fn_vRemoveAllMorphedObjects();
     GLI_cGlobalFogIsOn = 0;
