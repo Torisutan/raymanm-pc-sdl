@@ -124,7 +124,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] CMake, libraries and link for Linux; the test harness there by the linker
   - [x] scenarios and levels against the baseline
 - [x] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
-- [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
+- [x] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
 - [ ] Rayman Arena, step 1: the edition recognised from the data, its table of commands, its data loaded until the menu appears.
   Then stop and show the user before step 2
 - [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
@@ -187,8 +187,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   included. Run in WSL without a graphics card.
   20 pictures of four scenarios, drawn by Mesa on the processor, against Windows: mean difference below 0.9 of 255, no pixel more than 24
   apart. Not tried: a real graphics card, a window, sound, videos and input there.
-- **Open, found by the runs on Linux (gcc):** about one run of 12 scenarios in three ends in the sound thread, `SND/sndcpcstreamwavresobj.cpp`
-  `FUN_0047C920`: the stream that should follow (`m_poNext`) is no longer there. To be traced with AddressSanitizer.
+- **Sanitizers (gcc, 32-bit Linux):** no findings in the 12 scenarios with LAN, 8 level runs and the network test over all recordings.
+  The crash of the sound thread seen on Linux was never caught again: two faults were found where it happened and repaired (`docs/BUGS.md`),
+  and 36 of 36 runs passed after that. If it comes back, it had another cause.
 - Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
   the PC version of Rayman Arena had a LAN menu, its pages are described in `docs/NETWORK.md`. The Xbox version
