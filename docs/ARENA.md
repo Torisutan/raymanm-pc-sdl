@@ -66,3 +66,17 @@ Not certain: of procedures 750 and 751 one is Rayman M's 735 and the other new; 
 variables, step 3).
 
 The levels use only these of the new ones: conditions 183-185, functions 428, 430, 437, 441-443, procedures 639, 751, 769-771, 781-784.
+
+## Structures in the level files
+
+The engine loads Arena's files for the menu and stops at the first object it initialises (`fn_v3dDataInit`): its data have another layout. The field
+offsets of 757 functions that both programs have, but not with the same bytes, show these shifts (Rayman M > Arena):
+
+| structure | shift | seen in |
+|---|---|---|
+| 3D data of an actor (`GAM/Actions/3dData.h`) | 0x8E > 0x90, from 0x90 on 4 bytes more | 24 functions at 0x90 alone |
+| geometric object (`GEO/GeoObj.h`) | from 0x0C on 4 bytes more: a field before `d_xListOfElementsTypes` | 11 functions at 0x0C, 16 at 0x20 |
+| camera (`AI/CAM_Shooter.c`) | 0x10 more from 0x2C or 0x84 on, 0x1C more from 0x1A0 on | 12 functions at 0x1A0 |
+
+Open: whether the camera's structure is in the files or only in memory, and structures whose functions were changed too much to be compared. Other
+shifts belong to objects of the network and the sound library, which are not in the files.
