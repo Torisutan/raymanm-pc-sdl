@@ -60,6 +60,7 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
                 bResult = false;
                 break;
             }
+            bResult = true;
             break;
         }
         case eOperandOutParam:
@@ -75,7 +76,7 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
                 case 2:
                     m_poVar = (TTypedVar<bool> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_roContext.m_uiCodePos += 6;
-                    if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eChar)
+                    if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eBool)
                     {
                         m_bIsVar = true;
                         bResult = true;
