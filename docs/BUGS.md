@@ -53,6 +53,7 @@
 | 49 | `AI/CAM_Shooter.c` `fn_p_RemoveMainActor`, Rayman Arena only (0x00516CE9) | The skins of the main actors move up one place even before the actor that is removed, and if it is not in the list at all: shots then count for another player or for none. (Read in the code.) | They move together with the actors. |
 | 50 | `COL/CsSphElt.c` `COL_fn_vCollideStaticSphereWithStaticSphere`, sphere against sphere | With both centres in the same place there is no direction to push to: the zero vector is divided by its length, and the object that moves gets a position that is no number. | No collision for that frame, as in Rayman Arena, where it is repaired. |
 | 51 | `AI/Procedur.c` `fn_p_stStartCine`, `GAM/CineDef.c` `CINE_CheckEndCineActor`, Rayman M only: sound requests at the start and end of a cutscene | The request for the ambiance sends the request of the ordinary sound a second time, as an ordinary sound. Rayman Arena has it right (0x00444DF0, 0x00444EB0). | The ambiance's own request, as an ambiance. |
+| 52 | `AI/Procedur.c` `fn_p_stChangeComportIntelligenceProcedure`, `fn_p_stCollideCommunicationProc` | A script that names no actor ("nobody") makes the game read address 4: it crashes. Rayman Arena tests it (0x004E5E34, 0x004E6984). | As in Rayman Arena: nothing is changed; no collider. |
 
 # Original bugs still open
 

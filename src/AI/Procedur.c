@@ -1598,10 +1598,12 @@ tdstNodeInterpret *fn_p_stChangeComportIntelligenceProcedure(
 
 	M_EvalNextParameter(&stParam);
 	p_stAimedObject=M_GetSetParam_p_stSupObjValue(&stParam);
-	p_stMind = AI_M_stGetMindOfSuperObj(p_stAimedObject) ;
 
 	M_EvalNextParameter(&stParam);
+	if ( p_stAimedObject == NULL )
+		return(p_stTree);
 
+	p_stMind = AI_M_stGetMindOfSuperObj(p_stAimedObject) ;
 	bTest = (p_stAimedObject != p_SuperObjPerso) || !AI_M_bGetDoingIntel(p_stMind);
 
 
@@ -1772,6 +1774,7 @@ tdstNodeInterpret *fn_p_stCollideCommunicationProc(
 {
     tdstGetSetParam    stParam;
     HIE_tdstSuperObject  *hNewSuperObjPerso = p_SuperObjPerso;
+    tdstEngineObject     *p_stCollider;
     void                 *hCollSet;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     unsigned char         ucPriority;
@@ -1810,7 +1813,8 @@ tdstNodeInterpret *fn_p_stCollideCommunicationProc(
             break;
 
         case eProc_SetColliderActor:
-            fn_vCollSetSetColliderActor(hCollSet, wIndex, fn_h_StandardGameGetSuperObject(((tdstEngineObject *)M_GetSetParam_p_stEngineObjValue(&stParam))->h_StandardGame));
+            p_stCollider = (tdstEngineObject *)M_GetSetParam_p_stEngineObjValue(&stParam);
+            fn_vCollSetSetColliderActor(hCollSet, wIndex, p_stCollider ? fn_h_StandardGameGetSuperObject(p_stCollider->h_StandardGame) : NULL);
             break;
         case eProc_SetColliderVector:
             fn_vCollSetSetColliderVector(hCollSet, wIndex,
