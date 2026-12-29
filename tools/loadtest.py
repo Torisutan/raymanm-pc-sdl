@@ -4,6 +4,7 @@ import concurrent.futures
 import glob
 import os
 import re
+import struct
 import subprocess
 import sys
 
@@ -13,9 +14,18 @@ import lowprio  # noqa: E402,F401
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def animations(folder):
+    """the files of the families: bank and name. The last pointer leads to the file itself, Arena's banks begin at area 0x66"""
+    for f in sorted(glob.glob(os.path.join(folder, "Anim", "*.ptr"))):
+        table = open(f, "rb").read()
+        area = struct.unpack_from("<I", table, 8 * struct.unpack_from("<I", table)[0] - 4)[0]
+        yield from (str(area - 0x66 if area >= 0x66 else area), f[:-4])
+
+
 def test(exe, level):
-    fix = os.path.join(os.path.dirname(os.path.dirname(level)), "fix")
-    p = subprocess.run([exe, fix, level[:-4]], capture_output=True, text=True, timeout=100,
+    folder = os.path.dirname(os.path.dirname(level))
+    fix = os.path.join(folder, "fix")
+    p = subprocess.run([exe, fix, level[:-4], *animations(folder)], capture_output=True, text=True, timeout=100,
                        cwd=os.path.dirname(os.path.dirname(fix)))
     return p.returncode, p.stdout
 

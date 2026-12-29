@@ -35,8 +35,8 @@ void *g_ax_pA3dGENERAL[100], *g_ax_pVectors[100], *g_ax_pQuaternions[100], *g_ax
     *g_ax_pChannels[100], *g_ax_pFramesNumOfNTTO[100], *g_ax_pFramesKFIndex[100], *g_ax_pKeyFrames[100], *g_ax_pEvents[100], *g_ax_pMorphData[100],
     *g_ax_pDeformations[100];
 
-static unsigned char *gs_a_ucReached[2];
-static MNC_tdstObject **gs_a_p_stOwner[2];
+static unsigned char *gs_a_ucReached[MNC_C_lNbAreas];
+static MNC_tdstObject **gs_a_p_stOwner[MNC_C_lNbAreas];
 static unsigned long gs_ulErrors;
 static unsigned long gs_ulNbObjectsInFix;
 static MNC_tdxAddress gs_a_xEvents[2];
@@ -266,10 +266,9 @@ static void fn_vLoadKeys(MNC_tdxAddress xAddress)
     fn_vLoadList(xAddress, &IPT_g_stLoadKeyAndPadDefine, lNumber);
 }
 
-/* the banks behind the pointer that ends a head */
-static void fn_vLoadBanks(MNC_tdxAddress xAddress, int iStartBank, int iNumberOfBanks)
+/* the banks: in the areas behind the pointer that ends their head, in the file of a family behind its first */
+static void fn_vLoadBanks(MNC_tdxAddress xBanks, int iStartBank, int iNumberOfBanks)
 {
-    MNC_tdxAddress xBanks = fn_xFollow(xAddress);
     int i;
 
     GAM_fn_vLoadAnimationsBanks(xBanks, iStartBank, iNumberOfBanks);
@@ -339,7 +338,7 @@ static void fn_vLoadFix(MNC_tdxAddress xAddress)
         fn_vLoadRoot(xAddress + 4 * i, &GLI_g_stLoadTexture);
     xAddress += 4 * ucNbFontBitmap;
     fn_vLoadInside(xAddress, &VID_g_stLoadGeneral);
-    fn_vLoadBanks(xAddress + 0x18, 0, 1);
+    fn_vLoadBanks(fn_xFollow(xAddress + 0x18), 0, 1);
 }
 
 /* the head of a level in the order of PLD_fn_vLoadLevel */
@@ -379,7 +378,7 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
     fn_vLoadInside(xAddress + 0x34, &GAM_g_stLoadObjectType);
     fn_vLoadRoot(xAddress + 0xEC, &GAM_g_stLoadDemoList);
     /* behind the matrices of the actors in the fixed area */
-    fn_vLoadBanks(xAddress + 0xF0 + 0x54 * gs_ulNbObjectsInFix, 1, 4);
+    fn_vLoadBanks(fn_xFollow(xAddress + 0xF0 + 0x54 * gs_ulNbObjectsInFix), 1, 4);
     /* the last is filled first: the always objects are lists, and others point to single ones of them */
     fn_vLoadInside(xAddress + 0x18, &GAM_g_stLoadAlways);
 }
@@ -403,22 +402,29 @@ int main(int argc, char **argv)
 {
     unsigned long i, ulReached, ulPointers, ulNbInFix = 0, ulSum = 0;
     MNC_tdxAddress xArea;
-    long lArea;
+    long lArea, a_lArea[MNC_C_lNbAreas], lNbAreas, lRank;
 
-    if (argc != 3)
+    /* the fixed area, the level, then the animations of families: bank and file */
+    if (argc < 3 || argc % 2 == 0 || argc > 2 * MNC_C_lNbAreas - 1)
         return 2;
+    lNbAreas = 2 + (argc - 3) / 2;
+    for (lRank = 0; lRank < lNbAreas; lRank++)
+        a_lArea[lRank] = lRank < 2 ? lRank : atol(argv[2 * lRank - 1]);
     GAM_fn_vInitEdition();
-    for (lArea = 0; lArea < 2; lArea++)
+    for (lRank = 0; lRank < lNbAreas; lRank++)
     {
-        xArea = MNC_fn_xOpenImage(argv[1 + lArea], lArea);
+        lArea = a_lArea[lRank];
+        xArea = MNC_fn_xOpenImage(argv[lRank < 2 ? 1 + lRank : 2 * lRank], lArea);
         if (xArea == 0)
             return 2;
         gs_a_p_stOwner[lArea] = (MNC_tdstObject **)calloc(gs_a_stImage[lArea].ulSize / 4 + 1, sizeof(MNC_tdstObject *));
         gs_a_ucReached[lArea] = (unsigned char *)calloc(1, gs_a_stImage[lArea].ulSize / 4 + 1);
         if (lArea == 0)
             fn_vLoadFix(xArea);
-        else
+        else if (lArea == 1)
             fn_vLoadLevel(xArea);
+        else
+            fn_vLoadBanks(fn_xFollow(xArea), lArea, 1);
         MNC_fn_vFinishLoad();
         if (lArea == 0)
         {
@@ -426,9 +432,11 @@ int main(int argc, char **argv)
             ulSum = fn_ulSumOfFix(ulNbInFix);
         }
     }
-    for (lArea = 0; lArea < 2; lArea++)
+    for (lRank = 0; lRank < lNbAreas; lRank++)
     {
-        fn_vCheckEvents(gs_a_xEvents[lArea]);
+        lArea = a_lArea[lRank];
+        if (lArea < 2)
+            fn_vCheckEvents(gs_a_xEvents[lArea]);
         for (i = 1; i < gs_a_stImage[lArea].ulNbObjects; i++)
         {
             fn_vCheckPlace(&gs_a_stImage[lArea].d_stObject[i]);
@@ -448,8 +456,9 @@ int main(int argc, char **argv)
         }
         printf("area %ld: %lu objects, %lu of %lu pointers\n", lArea, gs_a_stImage[lArea].ulNbObjects, ulReached, ulPointers);
     }
-    for (lArea = 1; lArea >= 0; lArea--)
+    for (lRank = lNbAreas - 1; lRank >= 0; lRank--)
     {
+        lArea = a_lArea[lRank];
         MNC_fn_vCloseImage(lArea);
         if (lArea == 1 && fn_ulSumOfFix(ulNbInFix) != ulSum && gs_ulErrors++ < 20)
             printf("the level leaves the fixed area changed\n");

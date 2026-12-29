@@ -110,6 +110,9 @@ Each level of Arena also has a manager of the cutscenes (`CINE_Manager`, 0x64 by
 
 `tools/loadtest.py arena` checks all of this: 30 of 30 levels, 1,155,630 of 1,155,630 pointers.
 
+**Animation files** (`Anim/aniN`, one for each family): their pointers name the area 0x66 + storage bank (0x0042C470), in Rayman M the bank itself.
+`tools/loadtest.py` reads them with every level.
+
 **Between two key frames** (`fn_v_InterpolBetweenFileKeys`, 0x00448260 and 0x00449FC0) Arena interpolates the two quaternions with sines and
 arc cosines instead of a table, and position and scale in a straight line; it leaves the scale out as soon as one of its three values is 1 (within
 0.005). It can weigh up to four such poses, which is how it passes from one animation to the next. The port calculates one pose and still

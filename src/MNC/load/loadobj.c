@@ -7,11 +7,13 @@
 #include "ERM/CpaError.h"
 #include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_Path.h"
+#include "GAM/Edition.h"
 #include "GAM/GameITF.h"
 #include "MNC/load/loadobj.h"
 
 #define MNC_C_lNbAreas          20              /* the fixed one, the level, the storage banks of the families */
 #define MNC_C_ulAreaSize        0x4000000       /* an address is (area + 1) * this + offset */
+#define MNC_C_ulArenaBanks      0x66
 #define MNC_C_ulBlockSize       0x40000
 
 /* an object that is loaded, or a list of plain values */
@@ -131,6 +133,16 @@ static unsigned long fn_ulGet(const unsigned char *p_ucData)
     return p_ucData[0] | (unsigned long)p_ucData[1] << 8 | (unsigned long)p_ucData[2] << 16 | (unsigned long)p_ucData[3] << 24;
 }
 
+/* the area of a pointer in a file: the banks of the families have in Rayman M the numbers of the banks, in Arena they begin at 0x66 */
+static unsigned long fn_ulGetArea(const unsigned char *p_ucData)
+{
+    unsigned long ulArea = fn_ulGet(p_ucData);
+
+    if (GAM_g_eEdition == GAM_eRaymanArena && ulArea >= MNC_C_ulArenaBanks)
+        ulArea -= MNC_C_ulArenaBanks;
+    return ulArea;
+}
+
 static void fn_vPutAddress(MNC_tdxAddress xPlace, unsigned long ulArea, unsigned long ulOffset)
 {
     unsigned char *p_ucData = fn_p_ucData(xPlace);
@@ -187,15 +199,15 @@ MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, long _lAreaId)
     ulNbPointers = fn_ulGet(d_ucFile);
     p_ucTable = d_ucFile + 4;
     for (i = 0; i < ulNbPointers; i++, p_ucTable += 8)
-        fn_vPutAddress(xStart + fn_ulGet(p_ucTable + 4), fn_ulGet(p_ucTable), fn_ulGet(fn_p_ucData(xStart + fn_ulGet(p_ucTable + 4))));
+        fn_vPutAddress(xStart + fn_ulGet(p_ucTable + 4), fn_ulGetArea(p_ucTable), fn_ulGet(fn_p_ucData(xStart + fn_ulGet(p_ucTable + 4))));
     if (ulNbLinks != 0)
         p_stImage->d_stLink = (MNC_tdstLink *)fn_p_vAllocZero(ulNbLinks * sizeof(MNC_tdstLink));
     p_stImage->ulNbLinks = ulNbLinks;
     p_stImage->bLinksToSet = 1;
     for (i = 0; i < ulNbLinks; i++, p_ucTable += 16)
     {
-        p_stImage->d_stLink[i].xPlace = (fn_ulGet(p_ucTable + 4) + 1) * MNC_C_ulAreaSize + fn_ulGet(p_ucTable);
-        fn_vPutAddress(p_stImage->d_stLink[i].xPlace, fn_ulGet(p_ucTable + 12), fn_ulGet(p_ucTable + 8));
+        p_stImage->d_stLink[i].xPlace = (fn_ulGetArea(p_ucTable + 4) + 1) * MNC_C_ulAreaSize + fn_ulGet(p_ucTable);
+        fn_vPutAddress(p_stImage->d_stLink[i].xPlace, fn_ulGetArea(p_ucTable + 12), fn_ulGet(p_ucTable + 8));
     }
     HMU_fn_vFree(&d_ucFile, 0);
     return xStart;
