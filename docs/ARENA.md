@@ -47,3 +47,22 @@ was found there. Battles could not be compared this way for certain, their scrip
 
 Arena has the LAN menu (`docs/NETWORK.md`) and network texts for battles. A third of the network code of Rayman M is not found in it, so
 that the two may not understand each other's packets.
+
+## Numbers of the script commands
+
+The commands of Rayman M are all there and in the same order, with the same mark for commands of another actor. Arena's new ones, by Arena's
+numbers; every other number is the next one of Rayman M:
+
+| | Arena | Rayman M | new in Arena |
+|---|---|---|---|
+| conditions | 186 | 182 | 141, 183-185 |
+| functions | 517 | 490 | 19, 129-133, 231, 232, 367-370, 419, 428, 430, 437, 441-444, 510-516 |
+| procedures | 908 | 866 | 109, 153, 221, 237, 548-550, 562-564, 639, 640, 691-693, 751, 769-771, 781-784, 889-907 |
+
+Found with the handlers of both tables and their branches, then checked with the scripts that have the same form in both releases: 445 different
+commands in about 116,000 places, none against the table. Keywords and operators have the same numbers.
+
+Not certain: of procedures 750 and 751 one is Rayman M's 735 and the other new; their code is the same but for a table of virtual functions (network
+variables, step 3).
+
+The levels use only these of the new ones: conditions 183-185, functions 428, 430, 437, 441-443, procedures 639, 751, 769-771, 781-784.

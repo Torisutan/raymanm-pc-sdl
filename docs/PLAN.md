@@ -127,6 +127,11 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
 - [ ] Rayman Arena, step 1: the edition recognised from the data, its table of commands, its data loaded until the menu appears.
   Then stop and show the user before step 2
+  - [x] the numbers of its script commands paired with those of Rayman M (`docs/ARENA.md`)
+  - [ ] the edition recognised at the start; numbers read from the scripts go through the edition's table; Rayman M unchanged
+  - [ ] structures in the level files that differ from Rayman M's, found by comparing the two programs' loaders and data
+  - [ ] its sounds, which stand in `Sound.cnt` instead of loose files
+  - [ ] the new commands its menu uses; the menu appears
 - [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
