@@ -26,4 +26,7 @@ void FUN_00424CD0(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 char *FUN_00424CE0(void);
 struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
 
+extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;
+extern unsigned long GLI_g_ulNumberOfVisualMaterials;
+
 #endif

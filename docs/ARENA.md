@@ -99,5 +99,9 @@ arc cosines instead of a table, and position and scale in a straight line; it le
 0.005). It can weigh up to four such poses, which is how it passes from one animation to the next. The port calculates one pose and still
 passes over with Rayman M's intermediate animations (step 2).
 
+**Pictures:** those with an alpha of only on or off have a format of their own, 1888 (0x760): 32 bits, always one size. 686 of the 1000 pictures
+with alpha are such. After loading, Arena switches the materials of one such picture from blending (operator 3) to the alpha test (operator 8),
+also for 1555.
+
 Open: what the bits of the new byte mean, and types of the same size without pointers whose fields differ (those with pointers are the same: `LEVELDATA.md`). Other
 shifts belong to objects of the network and the sound library, which are not in the files.

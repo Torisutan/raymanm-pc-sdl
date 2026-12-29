@@ -43,6 +43,7 @@
 #include "GAM/Specif/LoadObj.h"
 #include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
 #include "IPT/Specif/LoadIPT.h"
@@ -134,8 +135,6 @@ extern long COL_g_lMaxNumberOfTaggedFaces;
 extern unsigned long GLI_g_ulNbUnknown6152A0;
 extern void **GLI_g_d_vUnknown61529C;
 extern void **GLI_g_d_vUnknown6152A4;
-extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;
-extern unsigned long GLI_g_ulNumberOfVisualMaterials;
 extern void *g_hDemoSOList;
 extern unsigned char g_bBeginMapSoundEventFlag;
 extern void FUN_0042ACF0(char *, unsigned char);

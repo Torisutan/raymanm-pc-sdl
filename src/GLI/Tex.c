@@ -36,6 +36,7 @@ long g_lTextureMode = 6;
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
 #include "GLI/Specif/SDL_Render.h"
+#include "GAM/Edition.h"
 
 #define GLI_HALF_SUM_MASK_32 0x7f7f7f7fu
 
@@ -294,6 +295,9 @@ long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
     case 0x613:
         p_stTexture->ulTextureCaps |= 0x100;
         break;
+    case 0x760: /* 1888, only Rayman Arena has it: 32 bits, of which the alpha is on or off */
+        p_stTexture->ulTextureCaps = (p_stTexture->ulTextureCaps & ~8UL) | 0x100;
+        break;
     }
     lFormat = stGF.lUnknown10;
     FUN_0044AD70(&stGF);
@@ -411,6 +415,24 @@ void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
 
 long gs_lNumberOfTextureToCreate;     /* 0x00845224 */
 
+/* Rayman Arena, end of 0x0040EBF0: a picture with alpha on or off is tested, not blended */
+static void GLI_fn_vSetAlphaTestOfMaterials(void)
+{
+    struct GLI_tdstMaterial_ *p_stMaterial;
+    GLI_tdstTexture *p_stTexture;
+    unsigned long i;
+
+    for (i = 0; i < GLI_g_ulNumberOfVisualMaterials; i++)
+    {
+        p_stMaterial = GLI_g_pArrayOfVisualMaterial[i];
+        p_stTexture = p_stMaterial->a_stMultiMaterial[0].pst_Texture;
+        if (p_stMaterial->ulNbTextureStages <= 1 && p_stTexture != NULL
+            && (p_stTexture->bIsAvailable == 0x613 || p_stTexture->bIsAvailable == 0x760)
+            && p_stMaterial->a_stMultiMaterial[0].c_Operator == 3)
+            p_stMaterial->a_stMultiMaterial[0].c_Operator = 8;
+    }
+}
+
 /* loads all textures of the table and gives them to the card */
 /* 0x0040F250 */
 void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
@@ -432,7 +454,8 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
             switch (p_stTexture->bIsAvailable)
             {
             case 0x378:  eFormat = SDL_PIXELFORMAT_BGR24;    break;
-            case 0x22B8: eFormat = SDL_PIXELFORMAT_ARGB8888; break;
+            case 0x22B8:
+            case 0x760:  eFormat = SDL_PIXELFORMAT_ARGB8888; break;
             case 0x235:  eFormat = SDL_PIXELFORMAT_RGB565;   break;
             case 0x613:  eFormat = SDL_PIXELFORMAT_ARGB1555; break;
             case 0x115C: eFormat = SDL_PIXELFORMAT_ARGB4444; break;
@@ -446,6 +469,8 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
             p_stTexture->ucIsLoaded = 1;
         }
     }
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+        GLI_fn_vSetAlphaTestOfMaterials();
 }
 
 /* 0x0040F560 */
