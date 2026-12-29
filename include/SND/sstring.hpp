@@ -135,6 +135,16 @@ template <class T, class A> struct sstring_base
 
 template <class T, class A> struct sbasic_string : public sstring_base<T, A>
 {
+    using sstring_base<T, A>::_M_start;
+    using sstring_base<T, A>::_M_finish;
+    using sstring_base<T, A>::_M_end_of_storage;
+    using sstring_base<T, A>::_M_allocate;
+    using sstring_base<T, A>::_M_deallocate;
+    using sstring_base<T, A>::_M_allocate_block;
+    using sstring_base<T, A>::_M_throw_out_of_range;
+    using sstring_base<T, A>::_M_throw_length_error;
+    using sstring_base<T, A>::_M_deallocate_block;
+    using sstring_base<T, A>::max_size;
     explicit sbasic_string(const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc, 8) { _M_terminate_string(); }
     sbasic_string(const T *czString, const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc) { _M_range_initialize(czString, czString + schar_traits<T>::length(czString)); }
     sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String.begin(), ro_String.end()); }

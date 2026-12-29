@@ -15,4 +15,14 @@ typedef unsigned char ACP_tdxBool;
 
 #include "HDL/HDL.h"
 
+#ifndef __cplusplus
+#ifndef max
+#define max(a,b)            (((a) > (b)) ? (a) : (b))
+#endif
+
+#ifndef min
+#define min(a,b)            (((a) < (b)) ? (a) : (b))
+#endif
+#endif
+
 #endif

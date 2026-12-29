@@ -401,6 +401,9 @@ template <class V> struct stree_base
 template <class K, class V, class KFN, class CMP> struct stree : protected stree_base<V>
 {
     typedef sTreeNode<V> Node;
+    using stree_base<V>::_HeadLink;
+    using stree_base<V>::_M_get_node;
+    using stree_base<V>::_M_put_node;
     struct iterator : public iterator_base
     {
         iterator(void) {}
@@ -841,7 +844,7 @@ template <class K, class CMP> struct set
     unsigned int size(void) const { return _Tr.size(); }
     spair<iterator, bool> insert(const K &ro_Value)
     {
-        spair<_Imp::iterator, bool> o_Pair = _Tr.insert(ro_Value);
+        spair<typename _Imp::iterator, bool> o_Pair = _Tr.insert(ro_Value);
 
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }

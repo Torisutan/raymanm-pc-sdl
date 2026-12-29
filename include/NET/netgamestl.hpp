@@ -78,6 +78,10 @@ public:
     typedef std::list<T, ExtAlloc::Allocator<T> > tList;
     typedef typename tList::iterator iterator;
     typedef typename tList::reverse_iterator reverse_iterator;
+    using tList::begin;
+    using tList::end;
+    using tList::rend;
+    using tList::empty;
     virtual ~clPointerList() { clear(); }
     virtual void clear(void) { erase(begin(), end()); }
     virtual void pop_front(void)
@@ -131,6 +135,8 @@ template <class K, class T> class clPointerMap : public ExtAlloc::map<K, T>
 public:
     typedef std::map<K, T, std::less<K>, ExtAlloc::Allocator<std::pair<const K, T> > > tMap;
     typedef typename tMap::iterator iterator;
+    using tMap::begin;
+    using tMap::end;
     clPointerMap(void) {}
     clPointerMap(const std::less<K> &r_o) : ExtAlloc::map<K, T>(r_o) {}
     virtual ~clPointerMap() { clear(); }

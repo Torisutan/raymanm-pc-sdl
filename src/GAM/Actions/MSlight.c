@@ -331,7 +331,7 @@ void fn_vLightFreeInitValueSAI(MS_tdxHandleToMSLight _h_MSLight)
 }
 
 /* 0x00431A80 */
-void fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
+void fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
     {

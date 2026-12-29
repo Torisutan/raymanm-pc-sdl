@@ -168,7 +168,7 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 		pszStringDestination = fn_szGetStringFromTextOrStringParam(&stParam);
 		strcpy(szTmpString, pszStringSource);
-		if (_strcmpi(pszStringFormat, "\\0") != 0)
+		if (SDL_strcasecmp(pszStringFormat, "\\0") != 0)
 			strcat(szTmpString, pszStringFormat);
 		strcpy(pszStringDestination, szTmpString);
 		break;

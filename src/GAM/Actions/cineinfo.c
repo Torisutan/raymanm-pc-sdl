@@ -245,7 +245,7 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera);
 
 
 /* 0x00443070 */
-void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, int _eObjectInit)
+void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectTreeInit_ _eObjectInit)
 {
 	if (_p_stObject==NULL)
 		M_GameFatalError(E_uwGameMiniStructObjectNull);

@@ -255,8 +255,8 @@ FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
         memcpy(szExtension, ".CNT", 5);
     }
 
-    _strupr(szSection);
-    _strupr(szExtension);
+    SDL_strupr(szSection);
+    SDL_strupr(szExtension);
 
     pFile = FIL_fn_p_stOpenFile(szFilePath, "rb");
     if (pFile != NULL) {

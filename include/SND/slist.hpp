@@ -1,6 +1,7 @@
 #ifndef SND_SLIST_HPP
 #define SND_SLIST_HPP
 
+#include <stddef.h>
 #include "SND/smap.hpp"
 
 namespace usnd
@@ -69,6 +70,9 @@ template <class I> inline void sdistance(I o_First, I o_Last, size_t &ro_Count)
 template <class T> struct slist : public slist_base<T>
 {
     typedef sListNode<T> Node;
+    using slist_base<T>::_Head;
+    using slist_base<T>::_M_get_node;
+    using slist_base<T>::_M_put_node;
     struct iterator
     {
         iterator(void) {}

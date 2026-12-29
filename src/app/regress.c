@@ -158,7 +158,7 @@ int REGRESS_fn_bActive(void)
     if ((sz = getenv("RM_REGRESS_DUMP")) != NULL)
         gs_ulDump = strtoul(sz, NULL, 10);
     if ((sz = getenv("RM_REGRESS_LEVEL")) != NULL && sz[0] != 0)
-        gs_szLevel = _strdup(sz);
+        gs_szLevel = SDL_strdup(sz);
     if ((sz = getenv("RM_REGRESS_NET")) != NULL
         && (sscanf(sz, "%d/%d", &gs_iNet, &gs_iNbNet) != 2 || gs_iNbNet > REGRESS_C_iMaxNet || gs_iNet >= gs_iNbNet))
         gs_iNbNet = 0;

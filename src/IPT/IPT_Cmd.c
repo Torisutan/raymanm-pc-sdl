@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "CPA_std.h"
 #include <string.h>
 #include "IPT/IPT.h"
@@ -138,7 +139,7 @@ void IPT_fn_vCleanString(char *szString)
 {
     long i;
 
-    _strupr(szString);
+    SDL_strupr(szString);
     while (szString[0] == ' ')
         strcpy(szString, szString + 1);
     while (szString[strlen(szString) - 1] == ' ')
@@ -354,7 +355,7 @@ char IPT_fn_cReadCommand(void)
                 {
                     IPT_g_hInputStructure.szInternLineCommand[i] = cKey;
                     IPT_g_hInputStructure.szInternLineCommand[i + 1] = 0;
-                    _strupr(IPT_g_hInputStructure.szInternLineCommand);
+                    SDL_strupr(IPT_g_hInputStructure.szInternLineCommand);
                 }
             }
         }

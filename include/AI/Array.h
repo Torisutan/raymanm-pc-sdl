@@ -1,6 +1,8 @@
 #if !defined(__ARRAY_H__)
 #define __ARRAY_H__
 
+#include "AI/EnumVar.h"
+
 #define C_ucSizeOfMinimalArray 2
 #define C_ucSizeOfMaximalArray 255
 
