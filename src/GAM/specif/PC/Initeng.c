@@ -89,8 +89,8 @@ extern struct GLI_tdstMaterial_ *DAT_006152DC;
 /* 0x0042BFD0 */
 void FUN_0042BFD0(void)
 {
-    char szSound[260];
-    char szPath[260];
+    char szSound[2 * FIL_PATH_BUFFER_SIZE];
+    char szPath[3 * FIL_PATH_BUFFER_SIZE];
 
     sprintf(szSound, "%s%s\\World\\Sound", FIL_PATH_BUFFER(0), "BIN");
     SND_fn_bAddDataDirectory(g_szTrueExePath);
@@ -130,7 +130,7 @@ void FUN_0042C180(void)
 /* 0x0042C1C0 */
 void FUN_0042C1C0(void)
 {
-    char szPath[256];
+    char szPath[2 * FIL_PATH_BUFFER_SIZE];
 
     fn_vSetEngineDLLPath("DLL");
     strcpy(szPath, fn_szGetGameDataPath());

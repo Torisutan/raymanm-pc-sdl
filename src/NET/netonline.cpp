@@ -11,7 +11,7 @@ CUnknown005956FC *DAT_006276AC = NULL;
 /* 0x0049DC80 */
 tdstUnknown0049DC80 *FUN_0049DC80(int iError)
 {
-    char                 szError[16];
+    char                 szError[24];
     tdstUnknown0049DC80 *p_stEvent = new tdstUnknown0049DC80(-1, 0);
 
     sprintf(szError, "NETERR_%02ld", iError);

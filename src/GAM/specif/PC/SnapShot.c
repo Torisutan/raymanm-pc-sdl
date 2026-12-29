@@ -23,7 +23,7 @@ void FUN_00449F40(void)
 {
     char szFormat[4];
     FIL_tdstGF stGF;
-    char szFileName[260];
+    char szFileName[2 * FIL_PATH_BUFFER_SIZE];
     unsigned char bFree;
 
     stGF.lWidth = (long)g_stEngineStructure.a_stViewportAttr[4].dwWidth;

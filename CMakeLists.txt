@@ -36,25 +36,44 @@ if(WIN32)
   add_executable(rendertest tests/rendertest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)
   list(APPEND RM_TARGETS inputtest rendertest)
 endif()
+# clang and gcc: every warning is an error, but for the kinds that are the style of the original: names not used, types mixed, switches
+# that name only some values or run on into the next one
+set(RM_WARNINGS -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-function
+  -Wno-unused-value -Wno-switch -Wno-implicit-fallthrough -Wno-missing-braces -Wno-sign-compare -Wno-char-subscripts -Wno-multichar
+  -Wno-type-limits -Wno-write-strings -Wno-deprecated-copy -Wno-non-virtual-dtor $<$<COMPILE_LANGUAGE:C>:-Wno-pointer-sign>)
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+  list(APPEND RM_WARNINGS -Wno-self-assign -Wno-visibility -Wno-deprecated-non-prototype -Wno-writable-strings
+    -Wno-tautological-unsigned-zero-compare -Wno-four-char-constants -Wno-unused-const-variable)
+else()
+  list(APPEND RM_WARNINGS -Wno-sequence-point -Wno-maybe-uninitialized -Wno-unused-result -Wno-stringop-truncation
+    -Wno-unused-const-variable -Wno-cast-function-type $<$<COMPILE_LANGUAGE:C>:-Wno-old-style-declaration>)
+endif()
 foreach(target ${RM_TARGETS})
   target_include_directories(${target} PRIVATE include)
   target_compile_definitions(${target} PRIVATE _DLL_COMPILATION_MODE D_USE_LIPSYNC)
+  if(NOT MSVC OR CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    target_compile_options(${target} PRIVATE ${RM_WARNINGS})
+  endif()
   if(WIN32)
     target_sources(${target} PRIVATE src/app/RaymanM.manifest)
     target_compile_definitions(${target} PRIVATE WIN32 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
     # the sound library asks for a singleton while that is being constructed: with the locks of C++11 it would wait for itself
     target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/Zc:threadSafeInit->)
-    target_compile_options(${target} PRIVATE /W0 /Gy)
+    target_compile_options(${target} PRIVATE /Gy)
     # a call without a declaration, or against its declaration, is an error (clang's own defaults)
-    target_compile_options(${target} PRIVATE $<$<AND:$<COMPILE_LANGUAGE:C>,$<C_COMPILER_ID:MSVC>>:/we4013 /we4020 /we4024 /we4028
-      /we4029 /we4047 /we4133>)
+    if(MSVC AND NOT CMAKE_C_COMPILER_ID STREQUAL "Clang")
+      target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:C>:/we4013 /we4020 /we4024 /we4028 /we4029 /we4047 /we4133>)
+      # every warning is an error, but for the kinds that are the style of the original: names not used or used twice, types mixed
+      target_compile_options(${target} PRIVATE /W4 /WX /wd4018 /wd4057 /wd4100 /wd4101 /wd4113 /wd4115 /wd4152 /wd4189 /wd4201 /wd4206
+        /wd4244 /wd4245 /wd4267 /wd4310 /wd4389 /wd4456 /wd4457 /wd4459 /wd4701 /wd4805)
+    endif()
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3-static winmm ws2_32 iphlpapi
       ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt legacy_stdio_definitions)
     target_link_options(${target} PRIVATE /DEBUG /OPT:REF /MAP /SAFESEH:NO)
   else()
     # as the code expects it from Microsoft's compiler: SSE2 and nothing kept in more digits, any type at any address, numbers that
     # wrap around; singletons as above
-    target_compile_options(${target} PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -fwrapv -w -g
+    target_compile_options(${target} PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -fwrapv -g
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
     if(NOT target STREQUAL "filetest")

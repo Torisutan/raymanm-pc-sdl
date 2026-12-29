@@ -14,9 +14,9 @@ CUnknown0056EDA0 *g_poUnknown0076621C = NULL;
 CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int iId, const char *szArenaAddress, int iArenaPort, bool bMessages, const char *szConfig, int iUnknown7)
 {
     char          szText[4096];
-    char          szDBText[256];
+    char          szDBText[1024];
     char          szDBName[256];
-    char          szFile[129];
+    char          szFile[512];
     char          szAddress[129];
     char          szGetInfo[30];
     char          szUpdate[30];
@@ -53,7 +53,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
     oConfig.FUN_005735E0("TRACES", "Enable", "no", szText, 4);
     if (strcmp(szText, "yes") == 0)
     {
-        oConfig.FUN_005735E0("TRACES", "Directory", ".", m_a128_cDirectory, 129);
+        oConfig.FUN_005735E0("TRACES", "Directory", ".", m_a128_cDirectory, sizeof(m_a128_cDirectory));
 
         int iLevel = oConfig.FUN_005736E0("TRACES", "Level", 0);
 

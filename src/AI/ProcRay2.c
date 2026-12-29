@@ -56,7 +56,7 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 	char *p_szStringFormat;
 	char *p_szStringDestination;
 	char *p_szStringModif;
-	char szTempString[5];
+	char szTempString[12];
 	unsigned long ulTimeInMilli;
 	unsigned long ulTimeInSec;
 	unsigned long ulHour;

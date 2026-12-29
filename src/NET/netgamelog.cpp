@@ -243,7 +243,7 @@ void CUnknown0056EDA0::FUN_0056FBF0(void)
 /* 0x0056FC90 */
 void CUnknown0056EDA0::FUN_0056FC90(void)
 {
-    char a256_cOldName[256];
+    char a256_cOldName[256 + 4];
 
     if (time(NULL) - m_iTime > 86400)
     {

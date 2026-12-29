@@ -109,7 +109,7 @@ void (*p_fn_vDisplayAll)(unsigned char) = (void (*)(unsigned char))FUN_00402EA0;
 void (*p_fn_vReadInput)(void) = fn_vEngineReadInput;
 extern unsigned char g_bFrozenWhenStart;
 int bChangedGamedataDirectory = 0;
-extern char szLastFixLoaded[];
+extern char szLastFixLoaded[2 * FIL_PATH_BUFFER_SIZE];
 extern unsigned char fn_bEndOfGame(void);
 unsigned char g_bSectorDisplayPriorityFixed = 0;
 unsigned char g_a4_ucSectorDisplayPriority[4];
@@ -118,8 +118,8 @@ unsigned char g_ucCurrentViewport = 0;
 /* 0x0042CCF0 */
 void fn_vChooseTheGoodInit(void)
 {
-    char szFixName[256];
-    char szPath[256];
+    char szFixName[2 * FIL_PATH_BUFFER_SIZE];
+    char szPath[2 * FIL_PATH_BUFFER_SIZE];
     unsigned char bGSClient = 0;
 
     g_stEngineStructure.ucCurrentImportance = 10;

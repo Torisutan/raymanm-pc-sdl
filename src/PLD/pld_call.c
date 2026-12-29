@@ -76,7 +76,7 @@ unsigned short DAT_005AF158[241] =
 };
 char DAT_006152F8[8] = {0};
 char DAT_005AF33C[8] = "I";
-char szLastFixLoaded[256];
+char szLastFixLoaded[2 * FIL_PATH_BUFFER_SIZE];
 typedef struct PLD_tdstLinksOfSuperObject_
 {
     HIE_tdstSuperObject *a6_hLinks[6];
