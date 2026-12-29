@@ -4,22 +4,28 @@
 #define D_MainChar_StructureDefine
 #include "GAM.h"
 #include "GAM/STRUCTUR/Engmode.h"
+#include "GAM/STRUCTUR/Input_s.h"
 #include "GAM/Always.h"
 #include "GAM/AlwAct.h"
 #include "GAM/Family.h"
 #include "GAM/MainChar.h"
 #include "GAM/ObjType.h"
 #include "GAM/ToolCam.h"
+#include "GAM/Specif/PC/Demos.h"
 #include "GAM/Specif/LoadFam.h"
 #include "GAM/Specif/LoadGam.h"
 #include "GAM/Specif/LoadObj.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
+#include "IPT/Specif/LoadIPT.h"
 
 static MNC_tdfnLoad fn_vLoadCameraList;
 static MNC_tdfnLoad fn_vLoadFamilyList;
 static MNC_tdfnLoad fn_vLoadAlwaysActiveList;
 static MNC_tdfnLoad fn_vLoadMainCharacterList;
+static MNC_tdfnLoad fn_vLoadDemoList;
+static MNC_tdfnLoad fn_vLoadDemoSO;
+static MNC_tdfnLoad fn_vLoadEntryActions;
 static MNC_tdfnLoad fn_vLoadNodeCamera;
 static MNC_tdfnLoad fn_vLoadAlwaysActiveCharacter;
 static MNC_tdfnLoad fn_vLoadNodeMainCharacter;
@@ -35,6 +41,9 @@ const MNC_tdstLoader GAM_g_stLoadCameraList = { "LST2_tdstAnchorTotdxHandleToNod
 const MNC_tdstLoader GAM_g_stLoadFamilyList = { "LST2_tdstAnchorTotdxHandleToFamilyListDyn", fn_vLoadFamilyList, 0xC, sizeof(struct LST2_tdstAnchorTotdxHandleToFamilyListDyn) };
 const MNC_tdstLoader GAM_g_stLoadAlwaysActiveList = { "LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn", fn_vLoadAlwaysActiveList, 0xC, sizeof(struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn) };
 const MNC_tdstLoader GAM_g_stLoadMainCharacterList = { "LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn", fn_vLoadMainCharacterList, 0xC, sizeof(struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn) };
+const MNC_tdstLoader GAM_g_stLoadDemoList = { "LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementSLk", fn_vLoadDemoList, 0xC, sizeof(struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementSLk) };
+static const MNC_tdstLoader gs_stLoadDemoSO = { "tdstDemoSOList", fn_vLoadDemoSO, 0x48, sizeof(struct tdstDemoSOList_) };
+const MNC_tdstLoader GAM_g_stLoadEntryActions = { "tdst_EntryActions", fn_vLoadEntryActions, 0xDC, sizeof(struct tdst_EntryActions_) };
 static const MNC_tdstLoader gs_stLoadNodeCamera = { "tdstNodeCamera", fn_vLoadNodeCamera, 0x10, sizeof(struct tdstNodeCamera_) };
 static const MNC_tdstLoader gs_stLoadAlwaysActiveCharacter = { "tdstAlwaysActiveCharacter", fn_vLoadAlwaysActiveCharacter, 0x14, sizeof(struct tdstAlwaysActiveCharacter_) };
 static const MNC_tdstLoader gs_stLoadNodeMainCharacter = { "tdstNodeMainCharacter", fn_vLoadNodeMainCharacter, 0x14, sizeof(struct tdstNodeMainCharacter_) };
@@ -86,6 +95,98 @@ static void fn_vLoadMainCharacterList(void *_p_vObject, MNC_tdxAddress _xAddress
     p_stMainCharacterList->lNumberOfElementsDyn = MNC_fn_lRead(_xAddress + 0x08);
 }
 
+/* LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementSLk, 0xC bytes */
+static void fn_vLoadDemoList(void *_p_vObject, MNC_tdxAddress _xAddress)
+{
+    struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementSLk *p_stDemoList = (struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementSLk *)_p_vObject;
+
+    MNC_fn_vLoad(&p_stDemoList->hFirstElementSLk, _xAddress + 0x00, &gs_stLoadDemoSO, 1);
+    MNC_fn_vLoad(&p_stDemoList->hLastElementSLk, _xAddress + 0x04, &gs_stLoadDemoSO, 1);
+    p_stDemoList->lNumberOfElementsSLk = MNC_fn_lRead(_xAddress + 0x08);
+}
+
+/* tdstDemoSOList, 0x48 bytes */
+static void fn_vLoadDemoSO(void *_p_vObject, MNC_tdxAddress _xAddress)
+{
+    struct tdstDemoSOList_ *p_stDemoSO = (struct tdstDemoSOList_ *)_p_vObject;
+    long i;
+
+    MNC_fn_vLoad(&p_stDemoSO->hNextBrotherSLk, _xAddress + 0x00, &gs_stLoadDemoSO, 1);
+    MNC_fn_vLoad(&p_stDemoSO->hCharacterSupObject, _xAddress + 0x04, &HIE_g_stLoadSuperObject, 1);
+    p_stDemoSO->ucReInit = MNC_fn_ucRead(_xAddress + 0x08);
+    p_stDemoSO->ucDeltaCounter = MNC_fn_ucRead(_xAddress + 0x09);
+    MNC_fn_vReadFloats(&p_stDemoSO->_stTrs, _xAddress + 0x0C, 3);
+    p_stDemoSO->stCompressedTransform.uwType = MNC_fn_uwRead(_xAddress + 0x18);
+    for (i = 0; i < 20; i++)
+        p_stDemoSO->stCompressedTransform.a_sCoef[i] = (short)MNC_fn_uwRead(_xAddress + i * 0x02 + 0x1A);
+    p_stDemoSO->wStateNumber = (short)MNC_fn_uwRead(_xAddress + 0x42);
+    p_stDemoSO->uwCurrentFrame = MNC_fn_uwRead(_xAddress + 0x44);
+    p_stDemoSO->ucActivate = MNC_fn_ucRead(_xAddress + 0x46);
+    p_stDemoSO->ucTransparence = MNC_fn_ucRead(_xAddress + 0x47);
+}
+
+/* tdst_EntryActions, 0xDC bytes */
+static void fn_vLoadEntryActions(void *_p_vObject, MNC_tdxAddress _xAddress)
+{
+    struct tdst_EntryActions_ *p_stEntryActions = (struct tdst_EntryActions_ *)_p_vObject;
+
+    MNC_fn_vLoadReference(&p_stEntryActions->hScreenSnapShot, _xAddress + 0x00, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayModeToggle, _xAddress + 0x04, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayRaster, _xAddress + 0x08, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayRasterMode, _xAddress + 0x0C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayRasterPCU64, _xAddress + 0x10, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hReinitTheMap, _xAddress + 0x14, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayOnlyStatic, _xAddress + 0x18, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayLight, _xAddress + 0x1C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayZDC, _xAddress + 0x20, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplaySectorInfos, _xAddress + 0x24, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayWaypoints, _xAddress + 0x28, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayBoundingVolumes, _xAddress + 0x2C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayRayTraceSegments, _xAddress + 0x30, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayActivatedGendoors, _xAddress + 0x34, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hClearOptionsDisplayed, _xAddress + 0x38, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hChooseLevel, _xAddress + 0x3C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hChooseLevelUp, _xAddress + 0x40, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hChooseLevelDown, _xAddress + 0x44, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hChooseLevelValidate, _xAddress + 0x48, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hChooseLevelInvalidate, _xAddress + 0x4C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingMode, _xAddress + 0x50, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeForward, _xAddress + 0x54, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeBackward, _xAddress + 0x58, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeUp, _xAddress + 0x5C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeDown, _xAddress + 0x60, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeLeft, _xAddress + 0x64, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeRight, _xAddress + 0x68, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeLookUp, _xAddress + 0x6C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeLookDown, _xAddress + 0x70, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeStrafeLeft, _xAddress + 0x74, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeStrafeRight, _xAddress + 0x78, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeDoubleSpeed, _xAddress + 0x7C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hFlyingModeHalfSpeed, _xAddress + 0x80, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hMemoryStackLog, _xAddress + 0x84, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDisplayTextOverScanLimit, _xAddress + 0x88, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hAltDisplayTextOverScanLimit, _xAddress + 0x8C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Display, _xAddress + 0x90, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Enter, _xAddress + 0x94, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Up, _xAddress + 0x98, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Down, _xAddress + 0x9C, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Left, _xAddress + 0xA0, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Right, _xAddress + 0xA4, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_NextPage, _xAddress + 0xA8, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_PrevPage, _xAddress + 0xAC, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Shortcut1, _xAddress + 0xB0, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Shortcut2, _xAddress + 0xB4, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_CloseSubMenu, _xAddress + 0xB8, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Plus, _xAddress + 0xBC, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Less, _xAddress + 0xC0, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Help, _xAddress + 0xC4, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hStartStopStep, _xAddress + 0xC8, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hPulseStep, _xAddress + 0xCC, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hUnknownD0, _xAddress + 0xD0, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hDebugCamera, _xAddress + 0xD4, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hUnknownD8, _xAddress + 0xD8, &IPT_g_stLoadEntryElement);
+}
+
 /* tdstNodeCamera, 0x10 bytes */
 static void fn_vLoadNodeCamera(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
@@ -120,6 +221,8 @@ static void fn_vLoadNodeMainCharacter(void *_p_vObject, MNC_tdxAddress _xAddress
     MNC_fn_vLoad(&p_stNodeMainCharacter->hNextBrotherDyn, _xAddress + 0x08, &gs_stLoadNodeMainCharacter, 1);
     MNC_fn_vLoad(&p_stNodeMainCharacter->hPrevBrotherDyn, _xAddress + 0x0C, &gs_stLoadNodeMainCharacter, 1);
     MNC_fn_vLoadReference(&p_stNodeMainCharacter->hFatherDyn, _xAddress + 0x10, &GAM_g_stLoadMainCharacterList);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stNodeMainCharacter->hCharacter, _xAddress + 0x04);
 }
 
 /* tdstViewportManagement, 0x10 bytes */

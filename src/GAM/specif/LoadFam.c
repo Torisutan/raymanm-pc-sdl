@@ -9,6 +9,7 @@
 #include "GAM/Specif/LoadGam.h"
 #include "MEC/Specif/LoadMec.h"
 #include "PO/Specif/LoadPO.h"
+#include "SND/Specif/LoadSnd.h"
 
 static MNC_tdfnLoad fn_vLoadFamily;
 static MNC_tdfnLoad fn_vLoadState;
@@ -131,9 +132,11 @@ static void fn_vLoadEventInTable(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstEventInTable_ *p_stEventInTable = (struct tdstEventInTable_ *)_p_vObject;
 
-    /* a number, the sound module gives the event */
-    p_stEventInTable->p_xEvent = (void *)MNC_fn_ulRead(_xAddress + 0x00);
     p_stEventInTable->ucTypeOfEvent = MNC_fn_ucRead(_xAddress + 0x04);
+    if (p_stEventInTable->ucTypeOfEvent == C_ucSOUND_EVENT)
+        MNC_fn_vLoadInside(&p_stEventInTable->p_xEvent, _xAddress + 0x00, &SND_g_stLoadBlockEvent, 1);
+    else
+        p_stEventInTable->p_xEvent = (void *)MNC_fn_ulRead(_xAddress + 0x00);
     p_stEventInTable->ucPriority = MNC_fn_ucRead(_xAddress + 0x05);
     p_stEventInTable->ucFirstCall = MNC_fn_ucRead(_xAddress + 0x06);
     p_stEventInTable->ucPeriod = MNC_fn_ucRead(_xAddress + 0x07);

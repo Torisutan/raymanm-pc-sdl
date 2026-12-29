@@ -146,6 +146,22 @@ static void fn_vLoadLight(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stLight->xIntensity_Max = MNC_fn_xRead(_xAddress + 0xF8);
     MNC_fn_vReadFloats(&p_stLight->stBackgroundColor, _xAddress + 0xFC, 4);
     p_stLight->bCreatesShadows = MNC_fn_lRead(_xAddress + 0x10C);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stLight->xFar, _xAddress + 0x0C);
+    MNC_fn_vLoadPlace(&p_stLight->xNear, _xAddress + 0x10);
+    MNC_fn_vLoadPlace(&p_stLight->xLittleAlpha, _xAddress + 0x14);
+    MNC_fn_vLoadPlace(&p_stLight->xBigAlpha, _xAddress + 0x18);
+    MNC_fn_vLoadPlace(&p_stLight->stColor, _xAddress + 0x9C);
+    MNC_fn_vLoadPlace(&p_stLight->stColor.xG, _xAddress + 0xA0);
+    MNC_fn_vLoadPlace(&p_stLight->stColor.xB, _xAddress + 0xA4);
+    MNC_fn_vLoadPlace(&p_stLight->stColor.xA, _xAddress + 0xA8);
+    MNC_fn_vLoadPlace(&p_stLight->ucObjectLighted, _xAddress + 0xB1);
+    MNC_fn_vLoadPlace(&p_stLight->xInter_Min_Pos, _xAddress + 0xB4);
+    MNC_fn_vLoadPlace(&p_stLight->xExter_Min_Pos, _xAddress + 0xC0);
+    MNC_fn_vLoadPlace(&p_stLight->xInter_Max_Pos, _xAddress + 0xCC);
+    MNC_fn_vLoadPlace(&p_stLight->xExter_Max_Pos, _xAddress + 0xD8);
+    MNC_fn_vLoadPlace(&p_stLight->xIntensity_Min, _xAddress + 0xF4);
+    MNC_fn_vLoadPlace(&p_stLight->xIntensity_Max, _xAddress + 0xF8);
 }
 
 /* GLI_tdstCamera, 0xDC bytes */

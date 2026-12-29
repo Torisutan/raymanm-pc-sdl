@@ -14,6 +14,7 @@
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
 #include "IPT/Specif/LoadIPT.h"
+#include "SND/Specif/LoadSnd.h"
 
 static MNC_tdfnLoad fn_vLoadMind;
 static MNC_tdfnLoad fn_vLoadAIModel;
@@ -176,7 +177,7 @@ static void fn_vLoadNodeInterpret(void *_p_vObject, MNC_tdxAddress _xAddress)
     switch (p_stNodeInterpret->eType)
     {
     case E_ti_Button:
-        MNC_fn_vLoad(&p_stNodeInterpret->uParam, _xAddress + 0x00, &IPT_g_stLoadEntryElement, 1);
+        MNC_fn_vLoadReference(&p_stNodeInterpret->uParam, _xAddress + 0x00, &IPT_g_stLoadEntryElement);
         break;
     case E_ti_String:
         MNC_fn_vLoadString(&p_stNodeInterpret->uParam, _xAddress + 0x00);
@@ -210,6 +211,9 @@ static void fn_vLoadNodeInterpret(void *_p_vObject, MNC_tdxAddress _xAddress)
         break;
     case E_ti_MacroRef:
         MNC_fn_vLoadReference(&p_stNodeInterpret->uParam, _xAddress + 0x00, &gs_stLoadMacro);
+        break;
+    case E_ti_SoundEventRef:
+        MNC_fn_vLoadInside(&p_stNodeInterpret->uParam, _xAddress + 0x00, &SND_g_stLoadBlockEvent, 1);
         break;
     default:
         p_stNodeInterpret->uParam.lValue = MNC_fn_lRead(_xAddress + 0x00);
@@ -261,6 +265,9 @@ static void fn_vLoadVariable(char *p_cVariable, MNC_tdxAddress xAddress, tdeDsgV
         break;
     case eDsgVarType_Comport:
         MNC_fn_vLoadReference(p_cVariable, xAddress, &gs_stLoadComport);
+        break;
+    case eDsgVarType_SoundEvent:
+        MNC_fn_vLoadInside(p_cVariable, xAddress, &SND_g_stLoadBlockEvent, 1);
         break;
     case eDsgVarType_Action:
         MNC_fn_vLoad(p_cVariable, xAddress, &GAM_g_stLoadState, 1);

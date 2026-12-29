@@ -52,8 +52,13 @@ By number the script nodes are the most (2.5 million in all levels), then vector
 
 Places that a loader must treat apart:
 
-- **Saved values** (`SAI_tdstListEntry`): `p_vDataPointer` points into the middle of another structure, mostly a script variable. It has to be found
-  again in the loaded one. 19,821 of them.
-- **Sound events**: numbers in the file, turned into pointers after loading, at the places the sound event table names (offsets in the image).
+- **Saved values** (`SAI_tdstListEntry`): `p_vDataPointer` points into the middle of another structure. It is a fixed set of fields, the same in both
+  editions: of lights, `tdstMSLight`, `tdstMSSound`, `tdstMSUnk2C`, `tdstCollSet`, `tdstStandardGame`, the main character's node and matrices; never a
+  script variable. Their loaders name them (`MNC_fn_vLoadPlace`).
+- **Sound events**: numbers in the file, turned into pointers when the banks are loaded. The sound event table names their places as offsets in the
+  image: exactly the events in tables of type 0, the script nodes and variables of the type sound event and the elements of such arrays. The loaders
+  know them (`SND_g_stLoadBlockEvent`), the table is not needed.
+- **Banks of the animations**: 13 lists; `tdstStackInfos.ulStackPos` is the number of elements, `ulMaxPos` only says that the list is there. The list
+  of events may lead into other data; nothing reads it.
 - `hLastCollidedGoThroughMaterial` holds 0xCDCDCDCD (memory never set) and some `hCollideMaterial` -1: no addresses.
 - Levels point into the fixed area; the fixed area points into a level only through the links behind the level's `.ptr` table.

@@ -264,6 +264,7 @@ static void fn_vLoadNothing(void *p_vObject, MNC_tdxAddress xAddress)
 }
 
 const MNC_tdstLoader MNC_g_stLoadPointers = { "pointer", fn_vLoadNothing, 4, sizeof(void *) };
+static const MNC_tdstLoader gs_stLoadPlace = { "place", fn_vLoadNothing, 1, 1 };
 
 static MNC_tdstObject *fn_p_stFind(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader)
 {
@@ -272,7 +273,7 @@ static MNC_tdstObject *fn_p_stFind(MNC_tdxAddress xAddress, const MNC_tdstLoader
 
     for (i = p_stImage->d_ulFirst[xAddress % MNC_C_ulAreaSize / 4]; i != 0; i = p_stImage->d_stObject[i].ulNext)
     {
-        if (p_stImage->d_stObject[i].xAddress == xAddress && p_stImage->d_stObject[i].p_stLoader == p_stLoader)
+        if (p_stImage->d_stObject[i].xAddress == xAddress && (p_stLoader == NULL || p_stImage->d_stObject[i].p_stLoader == p_stLoader))
             return &p_stImage->d_stObject[i];
     }
     return NULL;
@@ -386,6 +387,11 @@ void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_td
     fn_vAddObject(_xAddress, _p_stLoader, (char *)_p_vObject, _lNumber);
 }
 
+void MNC_fn_vLoadPlace(void *_p_vField, MNC_tdxAddress _xAddress)
+{
+    fn_vAddObject(_xAddress, &gs_stLoadPlace, (char *)_p_vField, 1);
+}
+
 void MNC_fn_vLoadReference(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader)
 {
     MNC_tdxAddress xObject = MNC_fn_xReadPointer(_xAddress);
@@ -396,6 +402,18 @@ void MNC_fn_vLoadReference(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC
     gs_d_stReference[gs_ulNbReferences].p_cField = (char *)_pp_vField;
     gs_d_stReference[gs_ulNbReferences].xAddress = xObject;
     gs_d_stReference[gs_ulNbReferences++].p_stLoader = _p_stLoader;
+}
+
+void MNC_fn_vForEachObject(long _lAreaId, const MNC_tdstLoader *_p_stLoader, void (*_p_fn_vDo)(void *_p_vObject))
+{
+    MNC_tdstImage *p_stImage = &gs_a_stImage[_lAreaId];
+    unsigned long i;
+
+    for (i = 1; i < p_stImage->ulNbObjects; i++)
+    {
+        if (p_stImage->d_stObject[i].p_stLoader == _p_stLoader)
+            _p_fn_vDo(p_stImage->d_stObject[i].p_cObject);
+    }
 }
 
 void MNC_fn_vFinishLoad(void)

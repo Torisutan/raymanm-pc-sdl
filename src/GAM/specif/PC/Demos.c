@@ -29,28 +29,6 @@ unsigned short g_DEMO_AutoPlay = 0;
 int g_bTestInputDuringDemo = 0;
 char g_szMapNameToLoadWhenDemoFinished[20];
 
-typedef struct tdstDemoCompressedTransform_
-{
-    unsigned short uwType;
-    short a_sCoef[20];
-} tdstDemoCompressedTransform;
-
-typedef struct tdstDemoSOList_ *DEMO_tdxHandleToDemoSOElement;
-LST2_M_StaticUseListOf(DEMO_tdxHandleToDemoSOElement);
-typedef struct tdstDemoSOList_
-{
-    LST2_M_StaticElementDeclaration(DEMO_tdxHandleToDemoSOElement)
-    HIE_tdstSuperObject *hCharacterSupObject;
-    unsigned char ucReInit;
-    unsigned char ucDeltaCounter;
-    MTH3D_tdstVector _stTrs;
-    tdstDemoCompressedTransform stCompressedTransform;
-    short wStateNumber;
-    unsigned short uwCurrentFrame;
-    unsigned char ucActivate;
-    unsigned char ucTransparence;
-} tdstDemoSOList;
-
 LST2_M_StaticAnchorDeclaration(DEMO_tdxHandleToDemoSOElement) *g_hDemoSOList = NULL;
 
 

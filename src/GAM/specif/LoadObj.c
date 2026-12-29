@@ -202,6 +202,8 @@ static void fn_vLoadStandardGame(void *_p_vObject, MNC_tdxAddress _xAddress)
     for (i = 0; i < 2; i++)
         p_stStandardGame->a_lCustomLongs[i] = MNC_fn_lRead(_xAddress + i * 0x04 + 0x44);
     MNC_fn_vReadFloats(&p_stStandardGame->a_stCustomVectors, _xAddress + 0x4C, 6);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stStandardGame->ucMiscFlags, _xAddress + 0x29);
 }
 
 /* tdstDynam, 0xC bytes */
@@ -303,6 +305,9 @@ static void fn_vLoadCollSet(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stCollSet->stColliderInfo.ucColliderType = MNC_fn_ucRead(_xAddress + 0x6C);
     p_stCollSet->stColliderInfo.ucColliderPriority = MNC_fn_ucRead(_xAddress + 0x6D);
     MNC_fn_vReadBytes(p_stCollSet->stColliderInfo.a2_ucUnused, _xAddress + 0x6E, 2);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stCollSet->ucCollComputeFrequency, _xAddress + 0x40);
+    MNC_fn_vLoadPlace(&p_stCollSet->ucCollisionFlag, _xAddress + 0x42);
 }
 
 /* tdstMSWay, 0xC bytes */
@@ -337,6 +342,16 @@ static void fn_vLoadMSLight(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stMSLight->ucFirstRLI = MNC_fn_ucRead(_xAddress + 0x39);
     p_stMSLight->ucSecondRLI = MNC_fn_ucRead(_xAddress + 0x3A);
     p_stMSLight->ucBlendPercent = MNC_fn_xRead(_xAddress + 0x3C);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stMSLight->bOnlyLocalLight, _xAddress + 0x01);
+    MNC_fn_vLoadPlace(&p_stMSLight->bGiroPhare, _xAddress + 0x02);
+    MNC_fn_vLoadPlace(&p_stMSLight->bPulsing, _xAddress + 0x03);
+    MNC_fn_vLoadPlace(&p_stMSLight->stOffsetVect, _xAddress + 0x04);
+    MNC_fn_vLoadPlace(&p_stMSLight->stAngle, _xAddress + 0x10);
+    MNC_fn_vLoadPlace(&p_stMSLight->xStepGiro, _xAddress + 0x1C);
+    MNC_fn_vLoadPlace(&p_stMSLight->xStepPulse, _xAddress + 0x20);
+    MNC_fn_vLoadPlace(&p_stMSLight->xMaxRangePulse, _xAddress + 0x24);
+    MNC_fn_vLoadPlace(&p_stMSLight->xGiroAngle, _xAddress + 0x28);
 }
 
 /* tdstSectInfo, 0x18 bytes */
@@ -366,6 +381,8 @@ static void fn_vLoadMSSound(void *_p_vObject, MNC_tdxAddress _xAddress)
     /* never in the files: hMechaCharacter */
     p_stMSSound->stRollOff.rDistSatur = MNC_fn_lRead(_xAddress + 0x00);
     p_stMSSound->stRollOff.rDistBackGround = MNC_fn_lRead(_xAddress + 0x04);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stMSSound->stRollOff.rDistBackGround, _xAddress + 0x04);
 }
 
 /* tdstMSUnk2C, 0xF0 bytes */
@@ -395,6 +412,14 @@ static void fn_vLoadMSUnk2C(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stMSUnk2C->lUnknownD4 = MNC_fn_lRead(_xAddress + 0xD4);
     for (i = 0; i < 6; i++)
         p_stMSUnk2C->a_lUnknownD8[i] = MNC_fn_lRead(_xAddress + i * 0x04 + 0xD8);
+    /* the list of the saved values leads to these */
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown04, _xAddress + 0x04);
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown05, _xAddress + 0x05);
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown06, _xAddress + 0x06);
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown07, _xAddress + 0x07);
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown08, _xAddress + 0x08);
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->xUnknown0C, _xAddress + 0x0C);
+    MNC_fn_vLoadPlace(&p_stMSUnk2C->xUnknown10, _xAddress + 0x10);
 }
 
 /* tdstInternalStructurCineinfo, 0x7C bytes */

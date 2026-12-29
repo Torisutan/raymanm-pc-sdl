@@ -114,7 +114,8 @@ A test run keeps settings and saves in its own folder (`RAYMANM_USER_DIR`), neve
 
 `tests/loadtest.c` loads the fixed area and a level with the loaders of the modules, without the game, and compares every object with
 its place in the file: values equal, every pointer leads to what was loaded from the place it names, nothing loaded twice. It names
-bytes that no loader reads. All 30 levels take about a second.
+bytes that no loader reads and pointers that nobody follows, and compares the sound events with the table of the file. All 30 levels take
+about two seconds.
 
 ## Reference
 

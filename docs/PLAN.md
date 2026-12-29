@@ -141,7 +141,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       what is loaded with the file, byte for byte
     - [x] sectors, graphs, actors, families, mechanics (`SCT`, `WP`, `GAM`, `MEC`)
     - [x] scripts (`AI`)
-    - [ ] what is left: cutscenes, saved values, input, texts, videos; the heads of the files (`PLD`)
+    - [x] what is left: saved values, demo, input, texts, videos, random numbers, sound events, banks of the animations; the test follows every
+      pointer of the levels and the fixed areas (the manager of the cutscenes is in Arena's files only)
+    - [ ] the heads of the files read through the core (`PLD`); the links behind the `.ptr` table on the loaded objects of the fixed area
   - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
   - [ ] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
   - [ ] its sounds, which stand in `Sound.cnt` instead of loose files

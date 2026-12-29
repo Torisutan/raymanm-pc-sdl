@@ -37,19 +37,19 @@
 #include "SND/sndunknown00460430.h"
 
 extern tdstStackInfos g_tdstStackInfos[100][13];
-extern long g_ax_pA3dGENERAL[100];
-extern long g_ax_pVectors[100];
-extern long g_ax_pQuaternions[100];
-extern long g_ax_pHierarchies[100];
-extern long g_ax_pNTTO[100];
-extern long g_ax_pOnlyFrames[100];
-extern long g_ax_pChannels[100];
-extern long g_ax_pFramesNumOfNTTO[100];
-extern long g_ax_pFramesKFIndex[100];
-extern long g_ax_pKeyFrames[100];
-extern long g_ax_pEvents[100];
-extern long g_ax_pMorphData[100];
-extern long g_ax_pDeformations[100];
+extern void *g_ax_pA3dGENERAL[100];
+extern void *g_ax_pVectors[100];
+extern void *g_ax_pQuaternions[100];
+extern void *g_ax_pHierarchies[100];
+extern void *g_ax_pNTTO[100];
+extern void *g_ax_pOnlyFrames[100];
+extern void *g_ax_pChannels[100];
+extern void *g_ax_pFramesNumOfNTTO[100];
+extern void *g_ax_pFramesKFIndex[100];
+extern void *g_ax_pKeyFrames[100];
+extern void *g_ax_pEvents[100];
+extern void *g_ax_pMorphData[100];
+extern void *g_ax_pDeformations[100];
 unsigned short DAT_005AF158[241] =
 {
     0x1, 0x1, 0x80, 0xC, 0x30, 0x9C, 0x10, 0x18, 0x158, 0x190, 0xC, 0xC,
@@ -286,10 +286,10 @@ void PLD_fn_vLoadFix(void)
     SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 1);
 }
 
-#define PLD_M_vReadBank(_a_lTable, _iStack) \
+#define PLD_M_vReadBank(_a_p_vTable, _iStack) \
     if (g_tdstStackInfos[i][_iStack].ulMaxPos > 0) \
     { \
-        _a_lTable[i] = *(long *)*_ppcCMBAddress; \
+        _a_p_vTable[i] = *(void **)*_ppcCMBAddress; \
         *_ppcCMBAddress += 4; \
     }
 
@@ -327,31 +327,31 @@ void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
     for (i = iStartBank; i < iEndBank; i++)
     {
         g_tdstStackInfos[i][0].ulMaxPos = 0;
-        g_ax_pA3dGENERAL[i] = 0;
+        g_ax_pA3dGENERAL[i] = NULL;
         g_tdstStackInfos[i][1].ulMaxPos = 0;
-        g_ax_pVectors[i] = 0;
+        g_ax_pVectors[i] = NULL;
         g_tdstStackInfos[i][2].ulMaxPos = 0;
-        g_ax_pQuaternions[i] = 0;
+        g_ax_pQuaternions[i] = NULL;
         g_tdstStackInfos[i][3].ulMaxPos = 0;
-        g_ax_pHierarchies[i] = 0;
+        g_ax_pHierarchies[i] = NULL;
         g_tdstStackInfos[i][4].ulMaxPos = 0;
-        g_ax_pNTTO[i] = 0;
+        g_ax_pNTTO[i] = NULL;
         g_tdstStackInfos[i][5].ulMaxPos = 0;
-        g_ax_pOnlyFrames[i] = 0;
+        g_ax_pOnlyFrames[i] = NULL;
         g_tdstStackInfos[i][6].ulMaxPos = 0;
-        g_ax_pChannels[i] = 0;
+        g_ax_pChannels[i] = NULL;
         g_tdstStackInfos[i][7].ulMaxPos = 0;
-        g_ax_pFramesNumOfNTTO[i] = 0;
+        g_ax_pFramesNumOfNTTO[i] = NULL;
         g_tdstStackInfos[i][8].ulMaxPos = 0;
-        g_ax_pFramesKFIndex[i] = 0;
+        g_ax_pFramesKFIndex[i] = NULL;
         g_tdstStackInfos[i][9].ulMaxPos = 0;
-        g_ax_pKeyFrames[i] = 0;
+        g_ax_pKeyFrames[i] = NULL;
         g_tdstStackInfos[i][10].ulMaxPos = 0;
-        g_ax_pEvents[i] = 0;
+        g_ax_pEvents[i] = NULL;
         g_tdstStackInfos[i][11].ulMaxPos = 0;
-        g_ax_pMorphData[i] = 0;
+        g_ax_pMorphData[i] = NULL;
         g_tdstStackInfos[i][12].ulMaxPos = 0;
-        g_ax_pDeformations[i] = 0;
+        g_ax_pDeformations[i] = NULL;
     }
 }
 

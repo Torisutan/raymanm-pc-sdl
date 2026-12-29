@@ -8,17 +8,35 @@
 #include <stdlib.h>
 #include "../src/MNC/load/loadobj.c"
 #include "COL/Specif/LoadCol.h"
+#include "FON/Specif/LoadFon.h"
+#include "GAM/Specif/LoadAnim.h"
 #include "GAM/Specif/LoadGam.h"
+#include "GAM/Specif/LoadObj.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
+#include "IPT/Specif/LoadIPT.h"
 #include "ISI/Specif/LoadISI.h"
+#include "RND/Specif/LoadRnd.h"
+#include "SAI/Specif/LoadSAI.h"
+#include "SND/Specif/LoadSnd.h"
+#include "VID/Specif/LoadVid.h"
+#include "GAM/PlayAnim/Interpol/a3x_glob.h"
 
 unsigned char IPO_g_ucNumberOfRLITables;
+tdstStackInfos g_tdstStackInfos[100][13];
+void *g_ax_pA3dGENERAL[100], *g_ax_pVectors[100], *g_ax_pQuaternions[100], *g_ax_pHierarchies[100], *g_ax_pNTTO[100], *g_ax_pOnlyFrames[100],
+    *g_ax_pChannels[100], *g_ax_pFramesNumOfNTTO[100], *g_ax_pFramesKFIndex[100], *g_ax_pKeyFrames[100], *g_ax_pEvents[100], *g_ax_pMorphData[100],
+    *g_ax_pDeformations[100];
 
 static unsigned char *gs_a_ucReached[2];
 static MNC_tdstObject **gs_a_p_stOwner[2];
 static unsigned long gs_ulErrors;
+static unsigned long gs_ulNbObjectsInFix;
+static MNC_tdxAddress gs_a_xEvents[2];
+
+/* no sound: the numbers of the events stay */
+void *SND_fn_pstGetBlockEventFromId(unsigned int uiId) { return (void *)(unsigned long)uiId; }
 
 /* the memory of the engine */
 void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc) { return malloc(ulSize); }
@@ -149,16 +167,29 @@ static void fn_vCheckObject(MNC_tdstObject *p_stObject)
     }
 }
 
-static void fn_vLoadRoot(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader)
+/* a pointer of the head: the game has what it leads to in a variable of its own */
+static MNC_tdxAddress fn_xFollow(MNC_tdxAddress xAddress)
+{
+    gs_a_ucReached[xAddress / MNC_C_ulAreaSize - 1][xAddress % MNC_C_ulAreaSize / 4] = 1;
+    return MNC_fn_xReadPointer(xAddress);
+}
+
+static void fn_vLoadList(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, long lNumber)
 {
     void *p_vObject;
 
-    MNC_fn_vLoad(&p_vObject, xAddress, p_stLoader, 1);
+    if (fn_xFollow(xAddress) != 0)
+        MNC_fn_vLoad(&p_vObject, xAddress, p_stLoader, lNumber);
+}
+
+static void fn_vLoadRoot(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader)
+{
+    fn_vLoadList(xAddress, p_stLoader, 1);
 }
 
 static void fn_vLoadRoots(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, unsigned long ulNumber)
 {
-    MNC_tdxAddress xList = MNC_fn_xReadPointer(xAddress);
+    MNC_tdxAddress xList = fn_xFollow(xAddress);
     unsigned long i;
 
     for (i = 0; xList != 0 && i < ulNumber; i++)
@@ -171,11 +202,97 @@ static void fn_vLoadInside(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLo
     MNC_fn_vLoadInside(calloc(1, p_stLoader->ulSize), xAddress, p_stLoader, 1);
 }
 
-/* the head of a level in the order of PLD_fn_vLoadLevel, what belongs to the modules above */
+/* the last key has the number 0xFFFF */
+static void fn_vLoadKeys(MNC_tdxAddress xAddress)
+{
+    MNC_tdxAddress xKey = MNC_fn_xReadPointer(xAddress);
+    long lNumber = 0;
+
+    while (xKey != 0 && MNC_fn_uwRead(xKey + 12 * lNumber++) != 0xFFFF)
+        ;
+    fn_vLoadList(xAddress, &IPT_g_stLoadKeyAndPadDefine, lNumber);
+}
+
+/* the banks behind the pointer that ends a head */
+static void fn_vLoadBanks(MNC_tdxAddress xAddress, int iStartBank, int iNumberOfBanks)
+{
+    MNC_tdxAddress xBanks = fn_xFollow(xAddress);
+    int i;
+
+    GAM_fn_vLoadAnimationsBanks(xBanks, iStartBank, iNumberOfBanks);
+    /* the pointers to the lists stand behind the table */
+    for (i = 0; i < 13 * iNumberOfBanks; i++)
+        fn_xFollow(xBanks + 0x104 * iNumberOfBanks + 4 * i);
+}
+
+/* the table with the places of the sound events: the loaders have to know them all without it, and no other */
+static void fn_vCheckEvents(MNC_tdxAddress xAddress)
+{
+    MNC_tdxAddress xArea = xAddress - xAddress % MNC_C_ulAreaSize;
+    MNC_tdxAddress xTable = fn_xFollow(xAddress + 4);
+    unsigned long ulNumber = xTable != 0 ? MNC_fn_ulRead(xAddress) : 0;
+    MNC_tdstImage *p_stImage = fn_p_stImage(xAddress);
+    unsigned long i, ulLoaded = 0;
+
+    for (i = 0; i < ulNumber; i++)
+    {
+        if (fn_p_stFind(xArea + MNC_fn_ulRead(xTable + 4 * i), &SND_g_stLoadBlockEvent) == NULL && gs_ulErrors++ < 20)
+            printf("not known as a sound event: 0x%lx\n", xArea + MNC_fn_ulRead(xTable + 4 * i));
+    }
+    for (i = 1; i < p_stImage->ulNbObjects; i++)
+        ulLoaded += p_stImage->d_stObject[i].p_stLoader == &SND_g_stLoadBlockEvent;
+    if (ulLoaded != ulNumber && gs_ulErrors++ < 20)
+        printf("%lu sound events, %lu in the table\n", ulLoaded, ulNumber);
+}
+
+/* the head of the fixed area in the order of PLD_fn_vLoadFix */
+static void fn_vLoadFix(MNC_tdxAddress xAddress)
+{
+    unsigned long i, ulNumber;
+    unsigned char ucNbFontBitmap, ucNbFont;
+
+    /* the game does not use this one */
+    fn_xFollow(xAddress + 0x18);
+    xAddress += 0x1C;
+    fn_vLoadInside(xAddress, &FON_g_stLoadGeneral);
+    xAddress += 0x14;
+    /* names of the levels and demos */
+    xAddress += 8 + 24 * MNC_fn_ucRead(xAddress + 4) + 30 * MNC_fn_ucRead(xAddress) + 90;
+    xAddress += 4 - (xAddress & 3);
+    fn_vLoadList(xAddress + 4, &MNC_g_stLoadBytes, 40 * MNC_fn_ucRead(xAddress));
+    xAddress += 8;
+    ulNumber = MNC_fn_ulRead(xAddress);
+    for (i = 0; i < ulNumber; i++)
+        fn_vLoadRoot(xAddress + 4 + 4 * i, &GLI_g_stLoadTexture);
+    xAddress += 4 + 8 * ulNumber;
+    fn_vLoadInside(xAddress, &IPT_g_stLoadInput);
+    xAddress += 0x1ADC;
+    fn_vLoadKeys(xAddress);
+    xAddress += 4;
+    fn_vLoadInside(xAddress, &GAM_g_stLoadEntryActions);
+    xAddress += 0xDC;
+    gs_ulNbObjectsInFix = MNC_fn_ulRead(xAddress);
+    for (i = 0; i < gs_ulNbObjectsInFix; i++)
+        fn_vLoadRoot(xAddress + 4 + 4 * i, &GAM_g_stLoadEngineObject);
+    xAddress += 4 + 4 * gs_ulNbObjectsInFix;
+    fn_vLoadInside(xAddress, &RND_g_stLoadRandom);
+    xAddress += 0xDC;
+    gs_a_xEvents[0] = xAddress;
+    xAddress += 8;
+    ucNbFontBitmap = MNC_fn_ucRead(xAddress);
+    ucNbFont = MNC_fn_ucRead(xAddress + 1);
+    xAddress = (xAddress + 2 + 0x12B2 * ucNbFont + 3) & ~3UL;
+    for (i = 0; i < ucNbFontBitmap; i++)
+        fn_vLoadRoot(xAddress + 4 * i, &GLI_g_stLoadTexture);
+    xAddress += 4 * ucNbFontBitmap;
+    fn_vLoadInside(xAddress, &VID_g_stLoadGeneral);
+    fn_vLoadBanks(xAddress + 0x18, 0, 1);
+}
+
+/* the head of a level in the order of PLD_fn_vLoadLevel */
 static void fn_vLoadLevel(MNC_tdxAddress xAddress)
 {
     unsigned long i, ulNumber;
-    void *p_vViewports;
 
     xAddress += 0x120;
     ulNumber = 1024 - MNC_fn_ulRead(xAddress);
@@ -190,7 +307,7 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
     fn_vLoadRoot(xAddress + 0x5C, &HIE_g_stLoadSuperObject);
     fn_vLoadRoot(xAddress + 0x60, &COL_g_stLoadCollideObject);
     fn_vLoadRoot(xAddress + 0x64, &COL_g_stLoadCollideObject);
-    MNC_fn_vLoad(&p_vViewports, xAddress + 0x68, &GAM_g_stLoadViewport, 5);
+    fn_vLoadList(xAddress + 0x68, &GAM_g_stLoadViewport, 5);
     fn_vLoadInside(xAddress + 0x6C, &GAM_g_stLoadCameraList);
     fn_vLoadInside(xAddress + 0x78, &GAM_g_stLoadFamilyList);
     fn_vLoadInside(xAddress + 0x84, &GAM_g_stLoadAlwaysActiveList);
@@ -199,10 +316,16 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
     fn_vLoadRoot(xAddress + 0xBC, &COL_g_stLoadCollideObject);
     fn_vLoadRoot(xAddress + 0xC0, &COL_g_stLoadCollideObject);
     ulNumber = MNC_fn_ulRead(xAddress + 0xD8);
+    fn_vLoadList(xAddress + 0xB4, &MNC_g_stLoadFloats, MNC_fn_lRead(xAddress + 0xB8));
+    gs_a_xEvents[1] = xAddress + 0xC8;
+    fn_vLoadInside(xAddress + 0xD0, &SAI_g_stLoadInternalStructure);
     fn_vLoadRoots(xAddress + 0xDC, &GEO_g_stLoadGeometricObject, ulNumber);
     fn_vLoadRoots(xAddress + 0xE0, &ISI_g_stLoadISI, ulNumber);
     fn_vLoadRoots(xAddress + 0xE8, &GLI_g_stLoadMaterial, MNC_fn_ulRead(xAddress + 0xE4));
     fn_vLoadInside(xAddress + 0x34, &GAM_g_stLoadObjectType);
+    fn_vLoadRoot(xAddress + 0xEC, &GAM_g_stLoadDemoList);
+    /* behind the matrices of the actors in the fixed area */
+    fn_vLoadBanks(xAddress + 0xF0 + 0x54 * gs_ulNbObjectsInFix, 1, 4);
     /* the last is filled first: the always objects are lists, and others point to single ones of them */
     fn_vLoadInside(xAddress + 0x18, &GAM_g_stLoadAlways);
 }
@@ -210,29 +333,44 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
 int main(int argc, char **argv)
 {
     unsigned long i, ulReached, ulPointers;
+    MNC_tdxAddress xArea;
     long lArea;
 
     if (argc != 3)
         return 2;
     for (lArea = 0; lArea < 2; lArea++)
     {
-        if (MNC_fn_xOpenImage(argv[1 + lArea], lArea) == 0)
+        xArea = MNC_fn_xOpenImage(argv[1 + lArea], lArea);
+        if (xArea == 0)
             return 2;
         gs_a_p_stOwner[lArea] = (MNC_tdstObject **)calloc(gs_a_stImage[lArea].ulSize / 4 + 1, sizeof(MNC_tdstObject *));
         gs_a_ucReached[lArea] = (unsigned char *)calloc(1, gs_a_stImage[lArea].ulSize / 4 + 1);
+        if (lArea == 0)
+            fn_vLoadFix(xArea);
+        else
+            fn_vLoadLevel(xArea);
     }
-    fn_vLoadLevel(2 * MNC_C_ulAreaSize);
     MNC_fn_vFinishLoad();
     for (lArea = 0; lArea < 2; lArea++)
     {
+        fn_vCheckEvents(gs_a_xEvents[lArea]);
         for (i = 1; i < gs_a_stImage[lArea].ulNbObjects; i++)
         {
             fn_vCheckPlace(&gs_a_stImage[lArea].d_stObject[i]);
-            fn_vCheckObject(&gs_a_stImage[lArea].d_stObject[i]);
+            if (gs_a_stImage[lArea].d_stObject[i].p_stLoader != &gs_stLoadPlace)
+                fn_vCheckObject(&gs_a_stImage[lArea].d_stObject[i]);
         }
         ulReached = ulPointers = 0;
         for (i = 0; i <= gs_a_stImage[lArea].ulSize / 4; i++)
-            ulReached += gs_a_ucReached[lArea][i], ulPointers += gs_a_stImage[lArea].d_ucIsPointer[i];
+        {
+            if (!gs_a_stImage[lArea].d_ucIsPointer[i])
+                continue;
+            ulPointers++;
+            if (gs_a_ucReached[lArea][i])
+                ulReached++;
+            else if (gs_ulErrors++ < 20)
+                printf("nobody follows the pointer at 0x%lx\n", (lArea + 1) * MNC_C_ulAreaSize + 4 * i);
+        }
         printf("area %ld: %lu objects, %lu of %lu pointers\n", lArea, gs_a_stImage[lArea].ulNbObjects, ulReached, ulPointers);
     }
     for (lArea = 0; lArea < 2; lArea++)

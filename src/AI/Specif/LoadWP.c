@@ -6,6 +6,7 @@
 #include "AI/WPgraphe.h"
 #include "AI/Specif/LoadWP.h"
 #include "HIE/Specif/LoadHie.h"
+#include "IPT/Specif/LoadIPT.h"
 
 static MNC_tdfnLoad fn_vLoadWayPoint;
 static MNC_tdfnLoad fn_vLoadGraph;
