@@ -18,6 +18,7 @@
 | 14 | `GLI/Specif/PC_Quads.c`, the particle functions `GLI_vDisplaySerial..` | The buffer is locked once for a type of particles, but every group of the type draws and unlocks it. The second group is written on behind the first, into the unlocked buffer, and drawn from the start: the first group's quads again. (Read in the code.) | Every group starts at the front. |
 | 15 | `GLI/Specif/PC_DrawObj.c` `GLI_vEndWorldSprites` | One batch of sprites can hold 1000, the index buffer is made for 500: more read past its end. (Read in the code.) | No limit but the batch's. |
 | 16 | `GLI/Specif/PC_DrawObj.c` `FUN_00413AB0`, wave effect | Moves the first vertices of the buffer that all elements of a level share, not the element's own: with the effect on, 36399 of 42967 draws of `race` would wave the wrong part. None of the 155911 script commands found in the level files uses the effect, so the finished game never shows it. | The element's own vertices. |
+| 17 | `NET/netgamestl.hpp` `clPointerList::pop_back` | Deletes what lies behind the list's ends (`rend()`) in place of the last entry. Nothing calls it. | The last entry. |
 
 # Original bugs still open
 

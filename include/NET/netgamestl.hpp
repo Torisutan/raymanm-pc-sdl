@@ -80,7 +80,7 @@ public:
     typedef typename tList::reverse_iterator reverse_iterator;
     using tList::begin;
     using tList::end;
-    using tList::rend;
+    using tList::rbegin;
     using tList::empty;
     virtual ~clPointerList() { clear(); }
     virtual void clear(void) { erase(begin(), end()); }
@@ -99,7 +99,7 @@ public:
     {
         if (!empty())
         {
-            reverse_iterator oIt = rend();
+            reverse_iterator oIt = rbegin();   /* retail: rend(), which is no entry */
 
             delete *oIt;
             *oIt = NULL;
