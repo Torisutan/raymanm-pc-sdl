@@ -5867,7 +5867,9 @@ tdstNodeInterpret* fn_p_stMultiPlayerProcedure(HIE_tdstSuperObject* p_SuperObjPe
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         ucVpNum = stParam.uParam.ucValue;
         ucVpNum--;
-        if (ucVpNum >= 4)
+        if (ucVpNum == 0xFF && GAM_g_eEdition == GAM_eRaymanArena)
+            ucVpNum = 4;
+        else if (ucVpNum >= 4)
             ucVpNum = 0;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         a2_ulSize[0] = (unsigned int)stParam.uParam.stVectorValue.xX;
