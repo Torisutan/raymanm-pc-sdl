@@ -51,6 +51,7 @@
 | 47 | `AI/Function.c` `fn_p_stMathFunctionReal`, the scripts' `Modulo` | With the upper bound below the lower one it never ends: the game hangs. No level of Rayman M was seen to do that, two of Rayman Arena do (`factory1`, `pirate3`). | The bounds are exchanged, as in Rayman Arena (0x00505066). |
 | 48 | `NET/netsession.cpp` `FUN_0049C900`, the scripts' `NetGetCurrentTime` without a session | `clock()`: it runs on in a pause and while a level loads, and is no time at all on other systems (used processor time on Linux). | The engine's clock, as in Rayman Arena (0x004B4000). Its battles count down with it. |
 | 49 | `AI/CAM_Shooter.c` `fn_p_RemoveMainActor`, Rayman Arena only (0x00516CE9) | The skins of the main actors move up one place even before the actor that is removed, and if it is not in the list at all: shots then count for another player or for none. (Read in the code.) | They move together with the actors. |
+| 50 | `COL/CsSphElt.c` `COL_fn_vCollideStaticSphereWithStaticSphere`, sphere against sphere | With both centres in the same place there is no direction to push to: the zero vector is divided by its length, and the object that moves gets a position that is no number. | No collision for that frame, as in Rayman Arena, where it is repaired. |
 
 # Original bugs still open
 

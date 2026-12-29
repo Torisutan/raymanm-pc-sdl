@@ -670,6 +670,8 @@ void COL_fn_vCollideStaticSphereWithStaticSphere(COL_tdstGVForCollision *p_stGV)
             MTH3D_tdstVector stEndPosition;
 
             MTH3D_M_vSubVector(&stCenterToCenter, &p_stGV->stDinST0Point, p_stGV->p_stStaticCenter);
+            if (MTH3D_M_bIsNullVector(&stCenterToCenter)) /* no direction to push to; as Rayman Arena, 0x00599790 */
+                return;
             MAT_fn_vApplyOnVector(&stCenterToCenter, p_stGV->p_stStaticGeomObjMatrix, &stCenterToCenter);
             MTH3D_M_vNormalizeVector(&stTempNormal, &stCenterToCenter);
 
