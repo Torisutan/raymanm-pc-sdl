@@ -23,7 +23,8 @@ EXTERN long g_lSoundObjectTypeAnim,
 			g_lSoundObjectTypeVoice,
 #endif
 			g_lSoundObjectTypeMenu,
-			g_lSoundObjectTypeMusic;
+			g_lSoundObjectTypeMusic,
+			g_lSoundObjectTypeAmbiance;
 
 EXTERN long
 #ifdef D_USE_LIPSYNC

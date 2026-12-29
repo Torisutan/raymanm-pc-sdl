@@ -146,8 +146,8 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
         }
         if (h_Current3dData->h_CurrentCineActor->bUseAmbianceRequestEnd && h_Current3dData->h_CurrentCineActor->pAmbianceRequestEnd != NULL)
         {
-            stEvt.pstPtr = (SND_tdstBlockEvent *)h_Current3dData->h_CurrentCineActor->pSoundRequestEnd;
-            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
+            stEvt.pstPtr = (SND_tdstBlockEvent *)h_Current3dData->h_CurrentCineActor->pAmbianceRequestEnd;
+            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAmbiance, stEvt, 0, 0);
         }
     }
 }

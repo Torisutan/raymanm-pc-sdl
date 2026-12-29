@@ -6142,8 +6142,8 @@ tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNo
 						}
 						if (hElement->bUseAmbianceRequestEnd && hElement->pAmbianceRequestEnd != NULL)
 						{
-							stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pSoundRequestEnd;
-							SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
+							stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pAmbianceRequestEnd;
+							SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAmbiance, stEvt, 0, 0);
 						}
 						hStdGame->ulAICustomBits &= ~0x800000;
 					}
@@ -6249,8 +6249,8 @@ tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNo
 					}
 					if (hElement->bUseAmbianceRequestBegin && hElement->pAmbianceRequestBegin != NULL)
 					{
-						stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pSoundRequestBegin;
-						SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
+						stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pAmbianceRequestBegin;
+						SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAmbiance, stEvt, 0, 0);
 					}
 					hStdGame->ulAICustomBits |= 0x400000;
 				}
