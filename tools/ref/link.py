@@ -1,10 +1,11 @@
 """link.py : the reference exe with the test harness -> build/ref/RaymanM_h.exe and .map
 
 The reference is the untouched import (commit IMPORT) built with VC6 as the decompilation builds it. Its objects are
-compiled once into build/ref/obj and kept; only the harness (src/app/regress.c, tools/ref/*) is compiled again.
+compiled once into build/ref/obj and kept; only the harness (src/app/regress.c, tools/ref/* of commit HARNESS) is
+compiled again.
 build/ref/lib holds the import libraries, the object order and the export list of the decompilation's own test link,
 build/ref/RaymanM.exe and .map that link itself (docs/TESTING.md has the hashes). One field the original does not
-initialize is set (DEFINED)."""
+initialize is set, and an element outside of an array is zero (DEFINED)."""
 import concurrent.futures as cf
 import io
 import json
@@ -17,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lowprio  # noqa: E402,F401
 
 IMPORT = "6ff7757"
+HARNESS = "9601166"  # later the harness uses SDL, which VC6 cannot read
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REF = os.path.join(ROOT, "build", "ref")
 SRC = os.path.join(REF, "import")
@@ -28,7 +30,10 @@ DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DD_USE_LIPS
 NO_EH = {"netgame.cpp", "netgamehostapi.cpp", "netgameshareapi.cpp", "netgamelanapi.cpp"}
 VC6_STL = {"netgameshare.cpp", "netgameshareapi.cpp"}
 # What the original leaves undefined and a LAN run would depend on: whatever was in memory (docs/BUGS.md)
-DEFINED = [("src/NET/netsharedvar.cpp", "m_iUnknown1C(0), m_bUnknown21(true)", "m_iUnknown1C(0), m_bUnknown20(false), m_bUnknown21(true)")]
+DEFINED = [("src/NET/netsharedvar.cpp", "m_iUnknown1C(0), m_bUnknown21(true)", "m_iUnknown1C(0), m_bUnknown20(false), m_bUnknown21(true)"),
+           ("src/AI/DsgMem.c", "ret=p_fn_ucGetDsgVar((void *) M_ARRAY_ELEMENT(p_stArray,ucIndex),0,p_stGetSetParam);",
+            "{ static C_TypeOfVector stNoElement; ret=p_fn_ucGetDsgVar(ucIndex < M_ARRAY_SIZE(p_stArray) ? "
+            "(void *) M_ARRAY_ELEMENT(p_stArray,ucIndex) : (void *) &stNoElement,0,p_stGetSetParam); }")]
 SYSLIBS = ("msvcrt kernel32 user32 gdi32 shell32 shlwapi winmm ws2_32 dsound dinput8 dinput d3dx8 dxguid advapi32 "
            "ole32 uuid msvcprt").split()
 
@@ -85,7 +90,7 @@ def main():
         if new not in s:
             assert s.count(old) == 1, f
             open(p, "w", encoding="latin1", newline="").write(s.replace(old, new))
-            o = os.path.join(OBJ, f[4:].replace("/", "_"), os.path.basename(f)[:-4] + ".obj")
+            o = os.path.join(OBJ, f[4:].replace("/", "_"), os.path.splitext(os.path.basename(f))[0] + ".obj")
             if os.path.exists(o):
                 os.remove(o)
     order = [line.strip('"').replace("\\", "/").split("/obj/")[1]
@@ -101,10 +106,13 @@ def main():
     with cf.ThreadPoolExecutor(4) as ex:
         list(ex.map(job, todo))
     # the harness is compiled against the headers of the import: it uses only what both sides have
+    har = os.path.join(REF, "harness", "src")
+    tar = subprocess.run(["git", "-C", ROOT, "archive", HARNESS, "src/app", "include", "tools/ref"], capture_output=True, check=True)
+    tarfile.open(fileobj=io.BytesIO(tar.stdout)).extractall(har, filter="data")
     harness = []
     for s in ("src/app/regress.c", "tools/ref/hook.c", "tools/ref/hook_snd.cpp", "tools/ref/mpeg.cpp"):
-        o = compile_(os.path.join(ROOT, s), os.path.join(REF, "harness"),
-                     [os.path.join(SRC, "include"), os.path.join(ROOT, "include")])
+        o = compile_(os.path.join(har, s), os.path.join(REF, "harness"),
+                     [os.path.join(SRC, "include"), os.path.join(har, "include")])
         harness.append(o)
     p = link("RaymanM_h", [os.path.join(OBJ, o) for o in order] + harness, "windows")
     print("%d objects compiled, link exit %d" % (len(todo), p.returncode))

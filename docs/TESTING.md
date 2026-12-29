@@ -128,6 +128,8 @@ It has no harness, so `python -I tools/ref/link.py` links `build/ref/RaymanM_h.e
 (464 objects, kept in `build/ref/obj`; that commit is older than the public history) plus the harness at the game's Win32 imports. Without the harness the same objects
 give an exe of the same size with the same 13503 symbols as the frozen one; only the place of functions differs, because
 two objects hold their sections in another order. `tests/baseline/ref` are its lines.
+What the original leaves to chance is defined in it (`DEFINED` in `link.py`, `docs/BUGS.md` rows 6 and 41). The harness is the one of commit `9601166`:
+later it uses SDL, which VC6 cannot read.
 `build/ref/lib` (import libraries, object order, export list) was copied from the decompilation's `build/link`.
 
 The reference can crash in the sound library, rarely (`docs/BUGS.md`): run the scenario again.

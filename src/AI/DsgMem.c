@@ -286,8 +286,10 @@ unsigned char fn_ucGetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 	tdstArray *p_stArray=(tdstArray*) pMyVarAddr;
 	tdeDsgVarTypeId eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
 	{
+		/* what a script reads outside of the array: a script of the end of a race asks for the place of nobody */
+		static C_TypeOfVector stNoElement;
 		tdp_fn_ucGetDsgVarFunctionPtr p_fn_ucGetDsgVar=fn_p_fn_pGetDsgVarGetFunctionPtr(eDsgVarTypeId);
-		ret=p_fn_ucGetDsgVar((void *) M_ARRAY_ELEMENT(p_stArray,ucIndex),0,p_stGetSetParam);
+		ret=p_fn_ucGetDsgVar(ucIndex < M_ARRAY_SIZE(p_stArray) ? (void *) M_ARRAY_ELEMENT(p_stArray,ucIndex) : (void *) &stNoElement,0,p_stGetSetParam);
 	}
 	return(ret);
 }
@@ -504,6 +506,7 @@ unsigned char fn_ucSetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 	tdstArray *p_stArray=(tdstArray*) pMyVarAddr;
 	tdeDsgVarTypeId eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
 
+		if (ucIndex < M_ARRAY_SIZE(p_stArray))
 		{
 			tdp_fn_ucSetDsgVarFunctionPtr p_fn_ucSetDsgVar=fn_p_fn_pGetDsgVarSetFunctionPtr(eDsgVarTypeId);
 			ret=p_fn_ucSetDsgVar((void *) M_ARRAY_ELEMENT(p_stArray,ucIndex),0,p_stGetSetParam);

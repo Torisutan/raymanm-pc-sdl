@@ -42,6 +42,7 @@
 | 38 | `GAM/Chat.c` `FUN_004402b0`, typing in the chat | The line takes 32 letters and has no byte for its end; the letter is added as if a text began at the parameter's address. | A byte more; the letter is set into the line. |
 | 39 | `SND/sndcpcstreamwavresobj.cpp`, `sndcpcstreamsample.cpp`, music that is paused or stopped while one piece passes to the next | The game's thread holds the lock of the stream and waits for the one of its buffer, the sound's thread holds that one and waits for the first: the game stands still for good. The programs and the actors' lists have locks of their own that can be taken in both orders too. | One lock for all four. |
 | 40 | `SND/sndcpcstreamwavresobj.cpp`, the piece that follows (`m_poNext`) | It can be deleted while the piece before it still points to it; the sound's thread then passes the buffer to freed memory. | A stream that goes is taken out of the others' `m_poNext`. |
+| 41 | `AI/DsgMem.c`, element of an array of a script | The number of the element is not checked. After a LAN race a script asks for the position of place - 1 while the place is still 0: element 255 of 4, so for 7 frames an actor stands at what lies 3060 bytes behind the array (numbers next to 0). | An element that does not exist is 0; nothing is written outside of the array. The reference build has the same for reading (`tools/ref/link.py`): its lines of `lan-finish` showed that memory. |
 
 # Original bugs still open
 
