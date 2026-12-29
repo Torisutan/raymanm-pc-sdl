@@ -90,6 +90,40 @@ Of the session's commands only what they do without a session is written.
 **Aiming** (0x005189C0, 0x00518CD0, 0x0051BE60): the actor aimed at is the main actor whose skin the line hits; in the first and the
 third function it is none if the line hits no actor, where Rayman M keeps the last one.
 
+## Engine
+
+What the ten recorded runs of the original program (two tournaments, eight levels, `tests/baseline/arena`) showed to be different, with
+all matrices and script variables compared frame by frame. The port matches them in every value.
+
+| where | Rayman M | Arena |
+|---|---|---|
+| `CAM_fn_p_stUpdatePosition` (0x0051D240) | the target's position is renewed only when the camera got another target | with every call |
+| start of a level (0x00441F00) | tests whether an always active character is marked as such, nothing sets the mark | marks all of them |
+| time at the start of a pause (0x00439780) | with the time since the last frame | without it |
+| values handed from level to level (0x00443AC0, 0x004F68CF) | gone once read | stay |
+| size of a text (0x00565405) | with the font the text before ended with | with font 0, as it is drawn |
+| two spheres with the same centre (0x00599790) | divides by a length of 0 | no collision |
+
+The port takes the last row for both editions (`BUGS.md`). The texts of Arena's program know three more codes, `\h`, `\w` and `\s`
+(height, width, spacing); no text of either edition has one, so the port does not.
+
+**Camera** (`AI/CAM_Shooter.c`): Arena's new command, procedure 640, sets a kind of its own (`DAT_0065C48C`). With it the camera goes behind
+the actor after 0.5 s in place of 2 s, no longer turns with the actor's side steps, is faster when it follows a target (60), and aims with
+lines of kind 1. For all of Arena:
+
+| function | difference |
+|---|---|
+| 0x005180E0 fast alignment | behind the actor at once, all three speeds 180 |
+| 0x00519300 | moved up only in front of a surface that points upwards |
+| 0x00519E40 race | the angular speed stays as it is during the fast alignment; the actor counts as "coming towards" from 112.5 degrees on, in Rayman M from 90 |
+| 0x0051A400 | the speed proposed to the collision is the turn of the view, not the way of the camera |
+| 0x0051AA50, new | the target moves to the side, the more the actor turns away from the view |
+| 0x0051ACA0 collision | the two lines start at the moved target, 36.87 degrees to each side in place of 45, higher with two players; the distance is measured along the view |
+
+**The FPU's precision:** Direct3D sets the thread that creates the device to 24 bits. In Rayman M this is not the engine's thread, in Arena it
+is, so the finished Arena calculates everything with 24 bits. The port calculates both editions with 53, and the harness keeps the original at 53
+for the comparison (`tools/ref/arena.c`): what is compared is the code.
+
 ## Structures in the level files
 
 The loaders read Arena's structures into the engine's own (`GAM_g_eEdition`). The field
@@ -99,7 +133,7 @@ offsets of 757 functions that both programs have, but not with the same bytes, s
 |---|---|---|
 | 3D data of an actor (`GAM/Actions/3dData.h`) | 0x8E > 0x90, from 0x90 on 4 bytes more: the forced frame at 0x8C is a `float`, in Rayman M an `unsigned short` | 24 functions at 0x90 alone |
 | geometric object (`GEO/GeoObj.h`) | from 0x0C on 4 bytes more: a new byte at 0x0C, 0 in a new object, read by the drawing functions; 0x58 bytes in all, in Rayman M 0x54 | 11 functions at 0x0C, 16 at 0x20 |
-| camera (`AI/CAM_Shooter.c`) | 0x10 more from 0x2C or 0x84 on, 0x1C more from 0x1A0 on | 12 functions at 0x1A0 |
+| camera (`AI/CAM_Shooter.c`) | 0x10 more from 0x2C or 0x84 on, 0x1C more from 0x1A0 on (the view of the frame before, 12 bytes at 0x1A8), 0x20 more from 0x1D8 on | 12 functions at 0x1A0 |
 
 The camera's structure is not in the files: the engine has four of them in its own memory (`a_stCamShooter`).
 
