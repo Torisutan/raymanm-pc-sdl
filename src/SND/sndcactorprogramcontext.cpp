@@ -53,10 +53,14 @@ void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, const sstrin
     if (bProgram)
         ro_Obj.fv_vExecCmd(0x3E8, this);
 
+    /* in the list and counted in one go: the update removes what has no reference and does not play yet */
+    g_oPlayCritSect.f_vEnter();
+
     CResObjState *po_State = FUN_00474B40(ro_Obj, ro_Name, po_Parent);
 
     if (bResident)
         po_State->m_iNbRefs++;
+    g_oPlayCritSect.f_vLeave();
     if (ms_poNotifTarget)
         ms_poNotifTarget->fv_vUnknown0(m_poActor, &ro_Obj);
     if (bProgram)
@@ -83,12 +87,12 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
     unsigned int ui;
     CResObjState *po_State;
 
+    g_oPlayCritSect.f_vEnter();
     for (po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
     {
         if (po_State->m_iNbRefs == 0 && !po_State->FUN_00482290())
             DAT_00626D48[uiNb++] = po_State;
     }
-    g_oPlayCritSect.f_vEnter();
 
     CResObjState *po_Last = 0;
 
