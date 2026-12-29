@@ -11,9 +11,11 @@
 #include "AI/WPWayPt.h"
 #include "Mat/MatPriv.h"
 
+#define SOL_C_ucMaxNbMovedOnes 150
+
 unsigned char GAM_g_ucNbMovedOnes;
-int GAM_a_hSolTableOfMovedOnesInTrame[50];
-MTH3D_tdstVector GAM_a_stSolTableOfMoves[50];
+int GAM_a_hSolTableOfMovedOnesInTrame[SOL_C_ucMaxNbMovedOnes];
+MTH3D_tdstVector GAM_a_stSolTableOfMoves[SOL_C_ucMaxNbMovedOnes];
 extern void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL);
 extern void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL);
 
@@ -27,6 +29,8 @@ void GAM_fn_vInitTableOfMovedOnes(void)
 /* 0x00448F00 */
 void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stMove)
 {
+        if (GAM_g_ucNbMovedOnes >= SOL_C_ucMaxNbMovedOnes)
+            return;
         GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = (int)_hSpo;
         MTH3D_M_vCopyVector(&GAM_a_stSolTableOfMoves[GAM_g_ucNbMovedOnes], _p_stMove);
         GAM_g_ucNbMovedOnes++;
