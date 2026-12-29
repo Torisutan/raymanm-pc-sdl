@@ -43,5 +43,6 @@ for														\
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdxHandleToSuperObject hCharacter);
 void fn_vChangeDynamicAlwaysActiveState(HIE_tdxHandleToSuperObject hCharacter, unsigned char bNewState);
 void fn_vReInitAllDynamicAlwaysActiveState(void);
+void FUN_00441F00(void);
 
 #endif

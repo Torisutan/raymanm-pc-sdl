@@ -77,6 +77,15 @@ void fn_vReInitAllDynamicAlwaysActiveState(void)
         hCharNode->bDynamicAlwaysActive = 1;
 }
 
+/* Rayman Arena 0x00441F00: marks the characters of the list. Rayman M tests the mark and never sets it. */
+void FUN_00441F00(void)
+{
+    tdstAlwaysActiveCharacter* hCharNode;
+
+    for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
+        fn_vStandardGameSetAlwaysActive(M_GetMSHandle(hCharNode->hAlwActSuperObject,StandardGame), TRUE);
+}
+
 HIE_tdxHandleToSuperObject fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode)
 {
     tdstAlwaysActiveCharacter *p_stCharNode;

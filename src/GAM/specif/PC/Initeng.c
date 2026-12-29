@@ -60,6 +60,7 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "ERM/Specif/cpaer.h"
 #include "NET/netmenu.h"
+#include "GAM/AlwAct.h"
 #include "GAM/Edition.h"
 #include "SND/snd3d.h"
 #include "SND/sndactor.h"
@@ -347,6 +348,8 @@ void fn_vInitLevelLoop(void)
     FUN_0053DE90();
     SECT_fnvInitGlobalsForActivity();
     FUN_0042C860();
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+        FUN_00441F00();
     GAM_fn_vInitFamiliesToLoad();
     GAM_fn_vInitActorsToLoad();
     GLI_g_bSaveFog = 0;
