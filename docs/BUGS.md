@@ -55,6 +55,7 @@
 | 51 | `AI/Procedur.c` `fn_p_stStartCine`, `GAM/CineDef.c` `CINE_CheckEndCineActor`, Rayman M only: sound requests at the start and end of a cutscene | The request for the ambiance sends the request of the ordinary sound a second time, as an ordinary sound. Rayman Arena has it right (0x00444DF0, 0x00444EB0). | The ambiance's own request, as an ambiance. |
 | 52 | `AI/Procedur.c` `fn_p_stChangeComportIntelligenceProcedure`, `fn_p_stCollideCommunicationProc` | A script that names no actor ("nobody") makes the game read address 4: it crashes. Rayman Arena tests it (0x004E5E34, 0x004E6984). | As in Rayman Arena: nothing is changed; no collider. |
 | 53 | `GAM/SOL.c` `GAM_fn_vAddMovedOneToTable` | The table of the objects moved in a frame has 50 places, and nobody looks whether they are used up: the 51st overwrites what lies behind. Rayman Arena has 150 and tests it (0x0044C1E6). | 150 places, tested. |
+| 54 | `GAM/Actions/3dData.c` `fn_vRemoveSubAnimation`, `fn_bTestSubAnim` | A number of a sub-animation the family has not leads past the end of its list, to address 0. Rayman Arena tests it when one is removed (0x004382C2). | Tested in both. |
 
 # Original bugs still open
 

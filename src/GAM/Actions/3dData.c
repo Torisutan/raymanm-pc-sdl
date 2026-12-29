@@ -467,6 +467,8 @@ void fn_vRemoveSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNu
 	tdxHandleToSubAnimInUse hSubAnimInUse, hNextSubAnimInUse;
 	long i;
 
+	if (ulNumberOfSubAnim >= (unsigned long)LST2_M_StaticGetNumberOfElements(&h3dData->h_Family->hForSubAnimArray))
+		return;
 	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachMovingElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, hNextSubAnimInUse, i)
 	{
@@ -505,6 +507,8 @@ long fn_bTestSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfS
 	tdxHandleToSubAnimInUse hSubAnimInUse;
 	long i;
 
+	if (ulNumberOfSubAnim >= (unsigned long)LST2_M_StaticGetNumberOfElements(&h3dData->h_Family->hForSubAnimArray))
+		return FALSE;
 	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, i)
 	{
