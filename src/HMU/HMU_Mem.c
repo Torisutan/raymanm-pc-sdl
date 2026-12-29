@@ -65,7 +65,10 @@ void HMU_fn_vFree(void *p_vVariable, unsigned char bTempMalloc)
 
 	HMU_fn_vEnterCriticalSection();
 	if (!HMU_fn_bIsInitialized())
+	{
+		HMU_fn_vLeaveCriticalSection();
 		return;
+	}
 	Mmg_fn_vWhereIs(*p_vPointer, &uwBlocId, &p_vBeginBloc);
 	if (uwBlocId == 0xFFFF)
 	{
@@ -79,7 +82,10 @@ void HMU_fn_vFree(void *p_vVariable, unsigned char bTempMalloc)
 	{
 		eMemoryBlockUse = (unsigned char)uwBlocId;
 		if (!HMU_g_stMemoryStructure.bIsInitialized[eMemoryBlockUse])
+		{
+			HMU_fn_vLeaveCriticalSection();
 			return;
+		}
 		Mmg_M_SetModeAlloc4Ch(HMU, (unsigned char)eMemoryBlockUse, C_ucMmgDefaultChannel);
 	}
 	HMU_g_stMemoryStructure.u32NumberOfAllocation[eMemoryBlockUse]--;
@@ -96,6 +102,8 @@ void *HMU_fn_pvSndMalloc(unsigned long ulSize)
 	unsigned char ucOldHMUTempBloc;
 	void *p_vReturn;
 
+	/* the sound's thread allocates too: nobody may see the block in use while it is another one */
+	HMU_fn_vEnterCriticalSection();
 	if (bFirstTime)
 	{
 		memset(HMU_g_p_vSndDirectSoundAlloc, 0, sizeof(HMU_g_p_vSndDirectSoundAlloc));
@@ -124,6 +132,7 @@ void *HMU_fn_pvSndMalloc(unsigned long ulSize)
 		p_vReturn = HMU_fn_p_vMalloc(ulSize, 1);
 		HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
 	}
+	HMU_fn_vLeaveCriticalSection();
 	return p_vReturn;
 }
 
@@ -135,6 +144,7 @@ void HMU_fn_vSndFree(void **p_vPointer)
 	void *p_vBeginBloc;
 	unsigned short uwBlocId;
 
+	HMU_fn_vEnterCriticalSection();
 	Mmg_fn_vWhereIs(*p_vPointer, &uwBlocId, &p_vBeginBloc);
 	if (!HMU_fn_bIsInitialized() || uwBlocId == 0xFFFF)
 	{
@@ -145,6 +155,7 @@ void HMU_fn_vSndFree(void **p_vPointer)
 				free(*p_vPointer);
 				*p_vPointer = NULL;
 				HMU_g_p_vSndDirectSoundAlloc[i] = NULL;
+				HMU_fn_vLeaveCriticalSection();
 				return;
 			}
 		}
@@ -156,4 +167,5 @@ void HMU_fn_vSndFree(void **p_vPointer)
 		HMU_fn_vFree(p_vPointer, 1);
 		HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
 	}
+	HMU_fn_vLeaveCriticalSection();
 }
