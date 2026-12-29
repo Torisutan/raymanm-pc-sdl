@@ -14,7 +14,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
    bugs) and is kept while it costs nothing. If it blocks a fix, a security check or a better protocol, it goes.
    Breaking it needs a protocol version check, so that mismatched games refuse each other cleanly, and a line
    under State.
-3. **One renderer.** Written directly in `GLI` on SDL_GPU (confirmed "for now", 2026-12-29; the alternative was OpenGL 3.3). No driver interface, function table, backend switch or
+3. **One renderer** for each system (steps agreed with the user, 2026-12-29: Phases 5, 7 and 9). Written directly in `GLI` on SDL_GPU (confirmed "for now", 2026-12-29; the alternative was OpenGL 3.3). No driver interface, function table, backend switch or
    renderer DLLs as in the Rayman 2 port. Its renderers are not a dependency (they are being rewritten).
 4. **LAN first, online later.** Online play is the last phase and does not block the others.
 5. **SSE arithmetic is bit-identical to retail**, as in the Rayman 2 port. The builds use SSE2; where VC6 kept a value on
@@ -117,6 +117,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
 - [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
+- [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
+      renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
+- [ ] renderer, step 3 (early, before Phase 6): does SDL_GPU run on the Raspberry Pi 4? An OpenGL renderer only if it does not
 - [ ] sockets portable (Winsock / BSD, in `NET/Specif`), threads and shared-memory objects of the network code portable
 - [ ] LAN packets the same on every system: byte order, sizes and layout fixed, for big-endian systems (Wii) too
 - [ ] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address
@@ -134,11 +137,13 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] the loader and the save files also convert the byte order (Wii)
 
 ### Phase 7: player features
+- [ ] renderer, step 2 (before the consoles): the elements' vertices stay on the graphics card in place of a copy every frame; same pictures
 - [ ] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5)
 - [ ] widescreen with 4:3 interface, high resolutions
 - [ ] rendering above 60 fps by interpolation; game logic and network clock untouched
 - [ ] gamepad hotplug, port settings
 - [ ] proof: scenarios unchanged with every feature off; LAN gate with mixed frame rates
+- [ ] renderer, step 4 (last): a modern renderer as a module of its own beside the original look, never mixed into it
 
 ### Phase 8: online
 - [ ] map of the Ubi.com login, lobby and arena protocol
