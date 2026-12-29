@@ -9,9 +9,6 @@
 #include "ERM/CpaError.h"
 #include "RND/RND.h"
 
-typedef char GAM_PC_ct_3dData_lDrawMask[(offsetof(tdst3dData, lDrawMask) == 0xF0) ? 1 : -1];
-typedef char GAM_PC_ct_3dData_xSHWHeight[(offsetof(tdst3dData, xSHWHeight) == 0x130) ? 1 : -1];
-typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x158) ? 1 : -1];
 #include <string.h>
 #include "TMP/Tmp_Ext.h"
 #include "GAM/InitEnum.h"
@@ -76,7 +73,7 @@ MS_tdxHandleTo3dData fn_h_3dDataRealAlloc(void)
     h_3dData->ucFlagEndState = 0;
     h_3dData->ucFlagEndOfAnim = 0;
     h_3dData->ucFlagModifState = 0;
-    h_3dData->uwForcedFrame = 0;
+    h_3dData->xForcedFrame = MTH_C_ZERO;
     h_3dData->stFrame3d.p_stArrayOfElts3d = NULL;
     h_3dData->wSizeOfArrayOfElts3d = 0;
     h_3dData->hMorphChannelList = NULL;

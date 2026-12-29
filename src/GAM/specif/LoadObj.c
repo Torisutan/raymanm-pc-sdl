@@ -124,15 +124,14 @@ static void fn_vLoad3dData(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_st3dData->h_WantedState, _xAddress + 0x88, &GAM_g_stLoadState, 1);
     if (GAM_g_eEdition == GAM_eRaymanArena)
     {
-        /* the forced frame is a float there */
-        p_st3dData->uwForcedFrame = (unsigned short)MNC_fn_xRead(_xAddress + 0x8C);
+        p_st3dData->xForcedFrame = MNC_fn_xRead(_xAddress + 0x8C);
         p_st3dData->ucFlagEndState = MNC_fn_ucRead(_xAddress + 0x90);
         p_st3dData->ucFlagEndOfAnim = MNC_fn_ucRead(_xAddress + 0x91);
         _xAddress += 4;
     }
     else
     {
-        p_st3dData->uwForcedFrame = MNC_fn_uwRead(_xAddress + 0x8C);
+        p_st3dData->xForcedFrame = MNC_fn_uwRead(_xAddress + 0x8C);
         p_st3dData->ucFlagEndState = MNC_fn_ucRead(_xAddress + 0x8E);
         p_st3dData->ucFlagEndOfAnim = MNC_fn_ucRead(_xAddress + 0x8F);
     }

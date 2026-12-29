@@ -3,6 +3,7 @@
 
 #include "GAM/PlayAnim/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
+#include "GAM/Edition.h"
 
 unsigned long ulFreePlaceInMergeStack = 0;
 tdstA3dGENERAL_ForTransitions a32_stA3dGENERALTransitionArray[32];
@@ -106,12 +107,17 @@ tdstA3dGENERAL_ForTransitions *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_
     ulTest = 1;
     i = 0;
     while ((ulTest & ulFreePlaceInMergeStack) && (i < 32))
+    {
         i++;
+        /* Rayman M looks at the first place only */
+        if (GAM_g_eEdition == GAM_eRaymanArena)
+            ulTest <<= 1;
+    }
     if (i < 32)
     {
         ulFreePlaceInMergeStack |= ulTest;
-        *p_uwIndex = 0;
-        return a32_stA3dGENERALTransitionArray;
+        *p_uwIndex = (unsigned short)i;
+        return &a32_stA3dGENERALTransitionArray[i];
     }
     return NULL;
 }

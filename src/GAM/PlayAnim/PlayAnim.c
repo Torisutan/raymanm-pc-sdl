@@ -104,6 +104,7 @@ static HIE_tdxHandleToSuperObject PLA_g_d_stSupObjHeap;
 #include "GAM/Actions/3dData.h"
 
 #include "GAM/Family.h"
+#include "GAM/Edition.h"
 
 #define PLA_M_pFamilyStateFirstOf3dData(_h3d) \
     LST2_M_StaticGetFirstElement(&(((tdxHandleToFamilyList)((MS_tdxHandleTo3dData)(_h3d))->h_Family)->hForStateArray))
@@ -838,10 +839,10 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
             if (bDidChangeState)
                 h_Current3dData->bStateJustModified = TRUE;
 
-            if (h_Current3dData->uwForcedFrame != 0)
+            if (h_Current3dData->xForcedFrame != MTH_C_ZERO)
             {
-                h_Current3dData->xCurrentFrame = (double)h_Current3dData->uwForcedFrame;
-                h_Current3dData->uwForcedFrame = 0;
+                h_Current3dData->xCurrentFrame = h_Current3dData->xForcedFrame;
+                h_Current3dData->xForcedFrame = MTH_C_ZERO;
             }
             else
             {
@@ -1447,6 +1448,8 @@ ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleT
     tdxHandleToState h_ResultState;
     tdxHandleToTransition h_Transition;
     unsigned long ulForcedFrame;
+    double xForcedFrame;
+    MTH_tdxReal xForcedTime;
     long lNewStartTime;
 
     if ((h_WantedState == fn_h3dDataGetFirstStateOfAction(h_Current3dData)) && !_bForce)
@@ -1499,9 +1502,23 @@ ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleT
         if (lNewStartTime < 0)
             lNewStartTime = 0;
         fn_v3dDataSetStartTime(h_Current3dData, lNewStartTime);
-        fn_v3dDataSetForcedFrame(h_Current3dData, (unsigned short)ulForcedFrame);
-        fn_v3dDataSetLastFrame(h_Current3dData, (unsigned short)ulForcedFrame);
-        fn_v3dDataSetTimePreviousFrame(h_Current3dData, fn_ul3dDataGetStartTime(h_Current3dData) + ulForcedFrame * 1000 / fn_scGetSpeedInState(h_ResultState));
+        if (GAM_g_eEdition == GAM_eRaymanArena)
+        {
+            /* the part of a frame is kept there */
+            xForcedFrame = (double)h_Current3dData->xCurrentFrame * h_ResultState->p_stAnim->uwNumberOfFrames / fn_h3dDataGetCurrentState(h_Current3dData)->p_stAnim->uwNumberOfFrames;
+            if (MTH_M_xRealToLong(xForcedFrame) >= h_ResultState->p_stAnim->uwNumberOfFrames)
+                xForcedFrame = h_ResultState->p_stAnim->uwNumberOfFrames - 1;
+            fn_v3dDataSetForcedFrame(h_Current3dData, xForcedFrame);
+            fn_v3dDataSetLastFrame(h_Current3dData, (unsigned short)MTH_M_xRealToLong(xForcedFrame));
+            xForcedTime = xForcedFrame * 1000.0f;
+            fn_v3dDataSetTimePreviousFrame(h_Current3dData, MTH_M_xRealToLong((double)xForcedTime / fn_scGetSpeedInState(h_ResultState) + (double)fn_ul3dDataGetStartTime(h_Current3dData)));
+        }
+        else
+        {
+            fn_v3dDataSetForcedFrame(h_Current3dData, (unsigned short)ulForcedFrame);
+            fn_v3dDataSetLastFrame(h_Current3dData, (unsigned short)ulForcedFrame);
+            fn_v3dDataSetTimePreviousFrame(h_Current3dData, fn_ul3dDataGetStartTime(h_Current3dData) + ulForcedFrame * 1000 / fn_scGetSpeedInState(h_ResultState));
+        }
     }
     else
     {
@@ -1596,7 +1613,7 @@ void PLA_fn_vSetCurrFrame(HIE_tdstSuperObject* p_stSuperObject, short _wFrame)
         _wFrame = uwMaxFrame - 1;
     }
 
-    h_Current3dData->uwForcedFrame = (double)_wFrame;
+    h_Current3dData->xForcedFrame = _wFrame;
     h_Current3dData->sLastFrame = (double)(_wFrame - 1);
     h_Current3dData->ucFlagModifState = 1;
     h_Current3dData->h_WantedState = h_Current3dData->h_CurrentState;

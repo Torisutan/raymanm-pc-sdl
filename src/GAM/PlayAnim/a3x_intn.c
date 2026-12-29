@@ -22,8 +22,9 @@ extern void fn_vUpdateFrameMatrixForInterAnim(void *, tdstFrame3d *, tdstAnim3d 
 extern SEB_xReal xEps;
 extern signed short ax_SinTab[];
 
-/* Rayman Arena 0x00448260 and 0x00449FC0, for one pose: the key frames as tdstFileKeyFrame has them */
-static void fn_v_InterpolBetweenFileKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, tdstChannel *_p_stChannel, POS_tdxHandleToPosition _p_stCompletePosition, float _xT)
+/* Rayman Arena 0x00448260 and 0x00449FC0, for one pose: the key frames as tdstFileKeyFrame has them. The pivot taken away is the one of the
+   main animation, for a sub-animation too */
+static void fn_v_InterpolBetweenFileKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, tdstChannel *_p_stChannel, tdstChannel *_p_stMainChannel, POS_tdxHandleToPosition _p_stCompletePosition, float _xT)
 {
     MTH3D_tdstVector stPosition;
     MTH3D_tdstVector stScale;
@@ -75,7 +76,7 @@ static void fn_v_InterpolBetweenFileKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *
 
     MTH3D_M_vLinearInterpolVector(&stPosition, &gp_a3_xVectors[_p_stKey1->uwNumOfPosition], &gp_a3_xVectors[_p_stKey2->uwNumOfPosition], _xT);
     MTH3D_M_vAddVector(&stPosition, &stPosition, p_stLocalPivot);
-    MAT_fn_vApplyOnVector(&stPivot, _p_stCompletePosition, p_stLocalPivot);
+    MAT_fn_vApplyOnVector(&stPivot, _p_stCompletePosition, &gp_a3_xVectors[_p_stMainChannel->uwNumOfLocalPivotPos]);
     MTH3D_M_vSubVector(&stPosition, &stPosition, &stPivot);
     POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stPosition);
 }
@@ -100,7 +101,7 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, 
 
     if (GAM_g_eEdition == GAM_eRaymanArena)
     {
-        fn_v_InterpolBetweenFileKeys(_p_stKey1, _p_stKey2, _p_stChannel, _p_stCompletePosition, _xT);
+        fn_v_InterpolBetweenFileKeys(_p_stKey1, _p_stKey2, _p_stChannel, _p_stChannel, _p_stCompletePosition, _xT);
         return;
     }
 
@@ -907,11 +908,35 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d* _p_stFrame, 
     }
 }
 
+/* the channel with this number in the animation shown */
+static tdstChannel *fn_p_stGetChannelOfFrame(tdstFrame3d *_p_stFrame, unsigned short _uwChannelNumber)
+{
+    tdstA3dGENERAL_ForTransitions *p_stTransition;
+    tdstA3dGENERAL *p_stA3dGENERAL;
+    tdstChannel *p_stChannel;
+    unsigned short uwCnt1;
+
+    if (_p_stFrame->p_stAnim->ucFlagMergeAnim)
+    {
+        p_stTransition = fn_p_GetA3dGENERALForTransitions(_p_stFrame->p_stAnim->uwNumOfA3dGENERAL);
+        p_stA3dGENERAL = fn_p_GetA3dGENERAL(p_stTransition->uwPrevious, p_stTransition->uwPreviousFrame);
+    }
+    else
+        p_stA3dGENERAL = fn_p_GetA3dGENERAL(_p_stFrame->p_stAnim->uwNumOfA3dGENERAL, _p_stFrame->uwFrameNumber);
+
+    p_stChannel = &gp_stChannels[p_stA3dGENERAL->uwNumOfFirstChannel];
+    for (uwCnt1 = 0; uwCnt1 < p_stA3dGENERAL->uwNumberOfChannels; uwCnt1++, p_stChannel++)
+        if (p_stChannel->uwChannelNumber == _uwChannelNumber)
+            return p_stChannel;
+    return NULL;
+}
+
 /* 0x00447410 */
 void fn_vUpdateFrameMatrixForSubAnim(void *_p_stSuperObject, tdstFrame3d *_p_stFrame, tdstAnim3d *_p_stAnim3d, float _xFrame, tdstAChannel *d_stChannelArray, unsigned char _ucAnimLevel)
 {
     tdstA3dGENERAL *p_stCurrentA3dGENERAL;
     tdstChannel *p_stCurrentChannel;
+    tdstChannel *p_stMainChannel;
     unsigned short uwNumOfSavedFrame;
     unsigned short uwFrame;
     unsigned short uwCnt1;
@@ -972,7 +997,15 @@ void fn_vUpdateFrameMatrixForSubAnim(void *_p_stSuperObject, tdstFrame3d *_p_stF
             if (!PLA_bCheckDistForInterpol(_p_stSuperObject))
                 xDT = 0.0f;
 
-            fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, d_stChannelArray[p_stCurrentChannel->uwChannelNumber].hSupObject->hLocalMatrix, bHierarchized, xDT);
+            if (GAM_g_eEdition == GAM_eRaymanArena)
+            {
+                /* there the matrices are made for the channels of the main animation only */
+                p_stMainChannel = fn_p_stGetChannelOfFrame(_p_stFrame, p_stCurrentChannel->uwChannelNumber);
+                if (p_stMainChannel != NULL)
+                    fn_v_InterpolBetweenFileKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, p_stMainChannel, d_stChannelArray[p_stCurrentChannel->uwChannelNumber].hSupObject->hLocalMatrix, xDT);
+            }
+            else
+                fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, d_stChannelArray[p_stCurrentChannel->uwChannelNumber].hSupObject->hLocalMatrix, bHierarchized, xDT);
         }
         p_stCurrentChannel++;
     }

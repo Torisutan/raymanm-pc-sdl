@@ -81,7 +81,7 @@ typedef struct tdst3dData_
 
     tdxHandleToState            h_StateInLastFrame;
     tdxHandleToState            h_WantedState;
-    unsigned short              uwForcedFrame;
+    MTH_tdxReal                 xForcedFrame;           /* whole in Rayman M */
     unsigned char               ucFlagEndState;
     unsigned char               ucFlagEndOfAnim;
 
@@ -514,12 +514,12 @@ void fn_v3dDataSetFlagEndOfAnim(MS_tdxHandleTo3dData h_3dData,unsigned char ucFl
 static __inline
 unsigned short fn_uw3dDataGetForcedFrame(MS_tdxHandleTo3dData h_3dData)
 {
-	return(h_3dData->uwForcedFrame);
+	return((unsigned short)h_3dData->xForcedFrame);
 }
 static __inline
-void fn_v3dDataSetForcedFrame(MS_tdxHandleTo3dData h_3dData,unsigned short uwForcedFrame)
+void fn_v3dDataSetForcedFrame(MS_tdxHandleTo3dData h_3dData,MTH_tdxReal xForcedFrame)
 {
-	h_3dData->uwForcedFrame = uwForcedFrame;
+	h_3dData->xForcedFrame = xForcedFrame;
 }
 static __inline
 unsigned char fn_uc3dDataGetFlagEndState(MS_tdxHandleTo3dData h_3dData)

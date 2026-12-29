@@ -18,6 +18,7 @@
 #include "GAM/Specif/LoadGam.h"
 #include "GAM/Specif/LoadObj.h"
 #include "GAM/Edition.h"
+#include "GAM/Actions/3dData.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
@@ -121,13 +122,17 @@ static long fn_lPlaceInObject(const MNC_tdstLoader *p_stLoader, long lOffset)
     long lElement = lOffset / p_stLoader->ulSizeInFile;
     static const char a_cKeyFrame[] = { 0x10, 0x12, 0x14, 0x16, 0x18, 0x1A, 0x22 };
 
-    if (GAM_g_eEdition != GAM_eRaymanArena)
-        return lOffset;
     lOffset %= p_stLoader->ulSizeInFile;
-    if (strcmp(p_stLoader->szName, "GEO_tdstGeometricObject") == 0 && lOffset >= 0x0C)
+    if (GAM_g_eEdition != GAM_eRaymanArena)
+    {
+        /* the forced frame is whole there: fn_bSameForcedFrame */
+        if (strcmp(p_stLoader->szName, "tdst3dData") == 0 && lOffset >= 0x8C)
+            lOffset = lOffset < 0x8E ? -1 : lOffset < 0x90 ? lOffset + 2 : lOffset + 4;
+    }
+    else if (strcmp(p_stLoader->szName, "GEO_tdstGeometricObject") == 0 && lOffset >= 0x0C)
         lOffset = lOffset < 0x10 ? -1 : lOffset - 4;
-    else if (strcmp(p_stLoader->szName, "tdst3dData") == 0 && lOffset >= 0x8C)
-        lOffset = lOffset < 0x90 ? -1 : lOffset < 0x92 ? lOffset - 2 : lOffset < 0x94 ? -1 : lOffset - 4;
+    else if (strcmp(p_stLoader->szName, "tdst3dData") == 0 && lOffset >= 0x92 && lOffset < 0x94)
+        lOffset = -1;
     else if (strcmp(p_stLoader->szName, "tdstFileKeyFrame") == 0)
         lOffset = a_cKeyFrame[lOffset / 2] + lOffset % 2;
     return lOffset < 0 ? -1 : lElement * p_stLoader->ulSize + lOffset;
@@ -175,6 +180,12 @@ static int fn_bSameNumber(tdstNodeInterpret *p_stNode, MNC_tdxAddress xAddress)
     }
 }
 
+/* the forced frame of Rayman M is whole in the file, in the object a real number */
+static int fn_bSameForcedFrame(struct tdst3dData_ *p_st3dData, MNC_tdxAddress xAddress)
+{
+    return p_st3dData->xForcedFrame == MNC_fn_uwRead(xAddress + 0x8C);
+}
+
 static void fn_vCheckObject(MNC_tdstObject *p_stObject)
 {
     long lPlace;
@@ -184,6 +195,9 @@ static void fn_vCheckObject(MNC_tdstObject *p_stObject)
     unsigned long i;
     char *p_cTarget;
 
+    if (GAM_g_eEdition != GAM_eRaymanArena && strcmp(p_stObject->p_stLoader->szName, "tdst3dData") == 0
+        && !fn_bSameForcedFrame((struct tdst3dData_ *)p_stObject->p_cObject, p_stObject->xAddress))
+        fn_vError("forced frame", p_stObject, 0x8C);
     for (i = 0; i < ulSize; i++)
     {
         lPlace = fn_lPlaceInObject(p_stObject->p_stLoader, i);
