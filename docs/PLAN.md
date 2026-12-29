@@ -133,6 +133,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   Then stop and show the user before step 2
   - [x] the numbers of its script commands paired with those of Rayman M (`docs/ARENA.md`)
   - [x] the edition recognised at the start; numbers read from the scripts go through the edition's table; Rayman M unchanged
+  - [ ] what the files hold: a walk from the engine's roots along the typed pointers reaches every pointer of the `.ptr` tables of all
+    levels of Rayman M (rules for lists with a count, unions and untyped pointers)
   - [ ] loaders for each module (decision 9; the item of Phase 6 done early): Rayman M first, on 32-bit, beside the relocated image
     until every pointer of the `.ptr` tables is reached
   - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted

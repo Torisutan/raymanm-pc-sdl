@@ -80,5 +80,15 @@ offsets of 757 functions that both programs have, but not with the same bytes, s
 
 The camera's structure is not in the files: the engine has four of them in its own memory (`a_stCamShooter`).
 
-Open: what the bits of the new byte mean, and structures whose functions were changed too much to be compared. Other
+Both programs hold a table with the size of each of the 241 types of structures in the files (Rayman M: `DAT_005AF158` in `PLD/pld_call.c`). It has the
+same length in Arena, and four sizes differ:
+
+| type | Rayman M | Arena | |
+|---|---|---|---|
+| 0x08 | 0x158 | 0x15C | 3D data of an actor |
+| 0x29 | 0x54 | 0x58 | geometric object |
+| 0x95 | 0x4C | 0x48 | not named yet |
+| 0xBE | 0x24 | 0x0E | by its place and size the key frame of an animation (`tdstKeyFrame_`): stored more tightly in Arena |
+
+Open: what the bits of the new byte mean, the two types at the end of the table, and types of the same size whose fields differ. Other
 shifts belong to objects of the network and the sound library, which are not in the files.
