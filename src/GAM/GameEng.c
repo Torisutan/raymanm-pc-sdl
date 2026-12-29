@@ -63,7 +63,7 @@ char gc_EraseBackground=1;
 #include "GAM/CineDef.h"
 #include "GAM/GameITF.h"
 #include "GAM/SOL.h"
-#include "GAM/specif/PC/Demos.h"
+#include "GAM/Specif/PC/Demos.h"
 #include "MOR/u_morph.h"
 
 

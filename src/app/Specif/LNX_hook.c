@@ -1,0 +1,87 @@
+/* app/Specif/LNX_hook.c -- test only: the harness (app/regress.c) at the C library's functions of the game, for Linux. The game's
+ * code stays as it is: the linker sends its calls of these functions here (--wrap in CMakeLists.txt). Windows: tools/ref/hook.c */
+#ifdef __linux__
+
+#include <ifaddrs.h>
+#include <net/if.h>
+#include <netdb.h>
+#include <netinet/in.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <time.h>
+#include <unistd.h>
+#include <SDL3/SDL_init.h>
+#include <SDL3/SDL_timer.h>
+#include "app/regress.h"
+
+int REGRESS_fn_bEngine(void)
+{
+    return SDL_IsMainThread();
+}
+
+time_t __real_time(time_t *p);
+time_t __wrap_time(time_t *p)
+{
+    time_t t = REGRESS_fn_bActive() ? (time_t)(1007121600 + REGRESS_fn_ulClock(0) / 1000) : __real_time(NULL);
+
+    if (p != NULL)
+        *p = t;
+    return t;
+}
+
+/* ---- network: each instance has an address of its own on the loopback; a broadcast reaches them all ---- */
+
+int __real_getifaddrs(struct ifaddrs **d_st);
+int __wrap_getifaddrs(struct ifaddrs **d_st)
+{
+    struct ifaddrs *p_st;
+    int             iResult = __real_getifaddrs(d_st);
+
+    if (iResult != 0 || REGRESS_fn_ulNetAddress() == 0)
+        return iResult;
+    for (p_st = *d_st; p_st != NULL; p_st = p_st->ifa_next)
+        if (p_st->ifa_addr != NULL && p_st->ifa_addr->sa_family == AF_INET && (p_st->ifa_flags & IFF_LOOPBACK))
+        {
+            ((struct sockaddr_in *)p_st->ifa_addr)->sin_addr.s_addr = REGRESS_fn_ulNetAddress();
+            ((struct sockaddr_in *)p_st->ifa_netmask)->sin_addr.s_addr = htonl(0xFF000000);
+            p_st->ifa_flags &= ~IFF_LOOPBACK;
+        }
+        else
+            p_st->ifa_flags &= ~IFF_UP;
+    return iResult;
+}
+
+/* the game asks for the address of the computer's own name */
+struct hostent *__real_gethostbyname(const char *sz);
+struct hostent *__wrap_gethostbyname(const char *sz)
+{
+    struct hostent *p_st = __real_gethostbyname(sz);
+    in_addr_t       ulAddress = REGRESS_fn_ulNetAddress();
+
+    if (p_st != NULL && ulAddress != 0)
+    {
+        memcpy(p_st->h_addr_list[0], &ulAddress, sizeof(ulAddress));
+        p_st->h_addr_list[1] = NULL;
+    }
+    return p_st;
+}
+
+/* what the end of the process does to its connections: the other side gets a reset */
+void REGRESS_fn_vResetSockets(void)
+{
+    struct linger stLinger = { 1, 0 };
+    int           i, iType;
+    socklen_t     ulSize;
+
+    for (i = 3; i < 1024; i++)
+    {
+        ulSize = sizeof(iType);
+        if (getsockopt(i, SOL_SOCKET, SO_TYPE, &iType, &ulSize) != 0)
+            continue;
+        setsockopt(i, SOL_SOCKET, SO_LINGER, &stLinger, sizeof(stLinger));
+        close(i);
+    }
+    SDL_Delay(50); /* until it has arrived */
+}
+
+#endif

@@ -1,5 +1,5 @@
-#include "CPA_std.h"
-#include "gam/actions/3ddata.h"
+#include "cpa_std.h"
+#include "GAM/Actions/3dData.h"
 #include "GAM/ToolCam.h"
 #include "GAM/ErrGame.h"
 #include "AGO/AGO_pub.h"

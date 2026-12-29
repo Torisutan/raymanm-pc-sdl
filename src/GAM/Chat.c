@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <string.h>
 #include "GAM/Chat.h"
 #include "IPT/IPT_Main.h"

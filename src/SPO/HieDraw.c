@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "GEO/color.h"
 #include "GEO/GeoObj.h"
 #include "GLI/Material.h"

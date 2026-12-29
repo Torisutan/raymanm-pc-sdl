@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,7 +7,7 @@
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/GameITF.h"
 #include "GAM/GameITF.h"
-#include "GAM/specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Texture.h"
 #include "ERM/Specif/cpaer.h"

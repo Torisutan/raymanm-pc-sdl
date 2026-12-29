@@ -35,7 +35,7 @@ unsigned char g_stInternalGeneral;
 unsigned char g_ucFILModuleId = 0xFF;
 
 #include "FIL/Specif/PC_Path.h"
-#include "GAM/specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/LoadGame.h"
 
 
 #pragma pack(push, 1)

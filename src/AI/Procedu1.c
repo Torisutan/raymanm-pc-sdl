@@ -136,7 +136,7 @@
 #include "COL/CollObj.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/GameDisp.h"
-#include "GAM/specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/LoadGame.h"
 #include "IPT/IPT_Pad.h"
 #include "Mat/matsp.h"
 #include "Mat/matsprot.h"

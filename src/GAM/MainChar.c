@@ -1,5 +1,5 @@
 #define D_MainChar_StructureDefine
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "GAM.h"
 #include "GAM/GameEng.h"
 #include "GAM/STRUCTUR/Engmode.h"

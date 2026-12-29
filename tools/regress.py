@@ -26,7 +26,6 @@ import shutil
 import subprocess
 import sys
 import time
-import _winapi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lowprio  # noqa: E402,F401
@@ -35,7 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUN = os.path.join(ROOT, "build", "run")
 GAME = os.path.join(ROOT, "build", "game")  # a copy of the installed game: runs never see the original
 SCEN = os.path.join(ROOT, "tools", "scenarios")
-DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll")
+WINDOWS = os.name == "nt"
+DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll") if WINDOWS else ()  # of the reference
 WALL = 120  # seconds a run may take
 ENTER = 2292  # level sweep: the frame at which "race" and "battle" load their level
 GROUP = random.randrange(1, 60000)  # LAN games of this call: their addresses
@@ -66,6 +66,14 @@ Video_AutoAdjustQuality=0
 """
 
 
+def link(source, name):
+    if WINDOWS:
+        import _winapi
+        _winapi.CreateJunction(source, name)
+    else:
+        os.symlink(source, name)
+
+
 def folder(name, exe):
     d = os.path.join(RUN, name)
     if os.path.isdir(d):  # only what a run made: links are removed as links
@@ -73,14 +81,14 @@ def folder(name, exe):
             p = os.path.join(d, f)
             if os.path.isjunction(p):
                 os.rmdir(p)
-            elif os.path.isdir(p):
+            elif os.path.isdir(p) and not os.path.islink(p):
                 shutil.rmtree(p)
             else:
                 os.remove(p)
     os.makedirs(os.path.join(d, "UbiSoft"), exist_ok=True)
     for f in os.listdir(GAME):
         if os.path.isdir(os.path.join(GAME, f)) and f not in ("Videos", "DX8_LOC"):
-            _winapi.CreateJunction(os.path.join(GAME, f), os.path.join(d, f))
+            link(os.path.join(GAME, f), os.path.join(d, f))
     for f in DLLS:
         shutil.copy(os.path.join(GAME, f), d)
     shutil.copy(exe, os.path.join(d, "RaymanM.exe"))

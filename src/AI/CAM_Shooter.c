@@ -231,13 +231,13 @@ tdstNodeInterpret* fn_p_StrafeLockMode(HIE_tdstSuperObject* hCamera, tdstNodeInt
     p_stValue->eType = 6;
     return p_stTree;
 }
-__inline void CSH_vCheckRestart(struct CAM_Shooter_* pcs);
-__inline void CSH_vUpdateMouseAlpha(struct CAM_Shooter_* pcs);
+static __inline void CSH_vCheckRestart(struct CAM_Shooter_* pcs);
+static __inline void CSH_vUpdateMouseAlpha(struct CAM_Shooter_* pcs);
 void FUN_004F9A60(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stMin, MTH3D_tdstVector* p_stMax);
 void FUN_004F9B30(struct CAM_Shooter_* pcs, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stVector);
 int FUN_004F9BA0(HIE_tdstSuperObject* hPerso, tdstComport* p_stComport);
 void FUN_004F9BD0(struct tdstCineinfo_* hCineInfo, HIE_tdstSuperObject* hTarget);
-__inline void fn_InitBackMode(struct CAM_Shooter_* pcs);
+static __inline void fn_InitBackMode(struct CAM_Shooter_* pcs);
 void FUN_004FA4E0(struct CAM_Shooter_* pcs);
 void FUN_004FA6A0(struct CAM_Shooter_* pcs);
 void FUN_004FA760(struct CAM_Shooter_* pcs);
@@ -247,8 +247,8 @@ void FUN_004FB0A0(struct CAM_Shooter_* pcs);
 void FUN_004FB390(struct CAM_Shooter_* pcs);
 void FUN_004FB9B0(struct CAM_Shooter_* pcs);
 void FUN_004FBA20(MTH3D_tdstVector* p_vPos, struct CAM_Shooter_* pcs);
-__inline void fn_InitMarioMode(struct CAM_Shooter_* pcs);
-__inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs);
+static __inline void fn_InitMarioMode(struct CAM_Shooter_* pcs);
+static __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs);
 
 /* 0x004F8490 */
 tdstNodeInterpret* fn_p_InitCamShooter(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
@@ -750,7 +750,7 @@ void FUN_004F9BD0(struct tdstCineinfo_* hCineInfo, HIE_tdstSuperObject* hTarget)
     CAM_fn_vUpdateTargetPosition(hCineInfo);
 }
 
-__inline void CSH_vCheckRestart(struct CAM_Shooter_* pcs)
+static __inline void CSH_vCheckRestart(struct CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector vDistance;
 
@@ -781,7 +781,7 @@ __inline void CSH_vCheckRestart(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
+void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
 {
     lInputAxisX = *(int*)pcs->aiExternDsgVarInt[0];
     lInputAxisY = *(int*)pcs->aiExternDsgVarInt[1];
@@ -801,7 +801,7 @@ __inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void CSH_vUpdateMouseAlpha(struct CAM_Shooter_* pcs)
+static __inline void CSH_vUpdateMouseAlpha(struct CAM_Shooter_* pcs)
 {
     float xDelta;
 
@@ -926,7 +926,7 @@ unsigned char fn_BackMode(struct CAM_Shooter_* pcs)
 }
 
 /* 0x004FA260 */
-__inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
+static __inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector vShiftPos;
 
@@ -1373,7 +1373,7 @@ void FUN_004FBA20(MTH3D_tdstVector* p_vPos, struct CAM_Shooter_* pcs)
 }
 
 /* 0x004FBB10 */
-__inline void fn_InitMarioMode(struct CAM_Shooter_* pcs)
+static __inline void fn_InitMarioMode(struct CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector vShiftPos;
 
@@ -1557,7 +1557,7 @@ void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, MTH3D_tdstVector* vRayC
     }
 }
 
-__inline void CSH_vCheckClimb(struct CAM_Shooter_* pcs)
+static __inline void CSH_vCheckClimb(struct CAM_Shooter_* pcs)
 {
     float xSpeed;
 
@@ -1593,7 +1593,7 @@ __inline void CSH_vCheckClimb(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void CSH_vComputeTargetAngle(struct CAM_Shooter_* pcs)
+static __inline void CSH_vComputeTargetAngle(struct CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector vSighting;
 
@@ -1601,7 +1601,7 @@ __inline void CSH_vComputeTargetAngle(struct CAM_Shooter_* pcs)
     pcs->xTargetAngle = fn_xAngleVectorXOY(&pcs->vCameraSighting, &vSighting);
 }
 
-__inline void CSH_vLimitDistance(struct CAM_Shooter_* pcs)
+static __inline void CSH_vLimitDistance(struct CAM_Shooter_* pcs)
 {
     float xDist;
 
@@ -2102,7 +2102,7 @@ void FUN_004FE1E0(struct CAM_Shooter_* pcs)
 }
 
 /* 0x004FE580 */
-__inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
+static __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector vShiftPos;
     MTH3D_tdstVector vTemp1;
@@ -2162,7 +2162,7 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
     pcs->bFastAlign = 1;
 }
 
-__inline void CSH_vUpdateViewFinder(struct CAM_Shooter_* pcs)
+static __inline void CSH_vUpdateViewFinder(struct CAM_Shooter_* pcs)
 {
     MTH3D_tdstVector vDir;
     MTH3D_tdstVector vPos;
@@ -2239,7 +2239,7 @@ __inline void CSH_vUpdateViewFinder(struct CAM_Shooter_* pcs)
     AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon2.xX, &vIcon1.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_red);
 }
 
-__inline void CSH_vUpdateLockAngles(struct CAM_Shooter_* pcs)
+static __inline void CSH_vUpdateLockAngles(struct CAM_Shooter_* pcs)
 {
     float xSpeed;
     float xTheta;

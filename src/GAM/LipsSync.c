@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "GAM/Options/Options.h"
 #include "GAM/Macros.h"
 #include "GAM/STRUCTUR/MemGame.h"

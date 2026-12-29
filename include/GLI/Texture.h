@@ -22,6 +22,6 @@ extern void GLI_fn_vCloseBigFileTextures(void);
 
 void GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoefOfMultiplication);
 
-#include "TEX.H"
+#include "Tex.h"
 
 void GLI_xLoadTextureInTexelField(struct GLI_tdstTexture_ *p_stTexture, void *pBuffer, int bHideProgress);

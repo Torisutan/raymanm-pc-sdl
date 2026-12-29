@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "GLI/Camera.h"
 #include "GLI/Vpt3D.h"
 #include "GLI/Object.h"
@@ -28,7 +28,7 @@
 #include "SPO/HieDrw.h"
 #include "GLI/u_Draw.h"
 #include "GLI/Specif/PC_Object.h"
-#include "GLI/object.h"
+#include "GLI/Object.h"
 
 struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 

@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "COL/CsSphElt.h"
 #include "COL/CsEltEdg.h"
 #include "COL/OctreeGO.h"

@@ -1,5 +1,5 @@
 #include "FIL/Specif/PC_Path.h"
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <stdio.h>
 #include <string.h>
 #include "GAM.h"
@@ -13,7 +13,7 @@
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/SOL.h"
 #include "GAM/GameITF.h"
-#include "GAM/specif/PC/Demos.h"
+#include "GAM/Specif/PC/Demos.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "IPT/IPT_Anal.h"
 #include "IPT/IPT_Main.h"
@@ -77,10 +77,10 @@ tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO);
 #include "SCT/SectExt.h"
 #include "SND/snd3d.h"
 #include "SND/sndunknown00460430.h"
-__inline float fn_fUncompressNumber(short sValue);
+static __inline float fn_fUncompressNumber(short sValue);
 
 /* 0x00438D40 */
-__inline short fn_sCompressNumber(float xValue)
+static __inline short fn_sCompressNumber(float xValue)
 {
     char szBuffer[80];
     unsigned int ulValue;
@@ -145,7 +145,7 @@ void fn_vDecompressTransform(MAT_tdstTransformation *_p_stMatrix, tdstDemoCompre
 }
 
 /* 0x004390D0 */
-__inline float fn_fUncompressNumber(short sValue)
+static __inline float fn_fUncompressNumber(short sValue)
 {
     unsigned int ulValue;
     unsigned int sign_bit;
@@ -1166,7 +1166,7 @@ tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO)
     return NULL;
 }
 
-__inline void DEMO_fn_vMoveModuleDelayedHandling(void)
+static __inline void DEMO_fn_vMoveModuleDelayedHandling(void)
 {
     unsigned short Demo_Flag;
     unsigned short wSO_Number;

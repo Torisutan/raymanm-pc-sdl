@@ -1,7 +1,7 @@
 /* The input devices (src/INO/INO.c) on SDL's own keyboard, mouse and joystick state: keys, text, mouse, gamepads plugged in
  * and out, rumble. Runs on SDL's dummy video driver with virtual joysticks: no window, no real device. */
 #define SDL_MAIN_HANDLED
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <stdio.h>

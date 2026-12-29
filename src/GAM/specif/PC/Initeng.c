@@ -1,5 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <stdio.h>
 #include <string.h>
 #include "GAM.h"
@@ -30,9 +30,9 @@
 #include "GAM/TextFrmt.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/ZeMem.h"
-#include "GAM/specif/PC/Demos.h"
-#include "GAM/specif/PC/Initeng.h"
-#include "GAM/specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/Demos.h"
+#include "GAM/Specif/PC/Initeng.h"
+#include "GAM/Specif/PC/LoadGame.h"
 #include "GEO/Culling.h"
 #include "GEO/GeoMem.h"
 #include "GLI/Init_Gli.h"

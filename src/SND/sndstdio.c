@@ -1,6 +1,6 @@
 #define _CRTIMP
 #include <stdio.h>
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "SND/SND.h"
 #include "SND/sndfile.h"
 #include "FIL/Specif/PC_Path.h"

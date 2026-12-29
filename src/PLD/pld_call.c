@@ -1,5 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <stdio.h>
 #include <string.h>
 #include "GAM.h"

@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <SDL3/SDL.h>
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
@@ -17,7 +17,7 @@
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/GameITF.h"
-#include "GAM/specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/SDL_Render.h"
 #include "SND/sndactor.h"

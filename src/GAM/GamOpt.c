@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "GAM/GamOpt.h"
 #include "VID/VID_Pub.h"
 #include "SND/sndslider.h"

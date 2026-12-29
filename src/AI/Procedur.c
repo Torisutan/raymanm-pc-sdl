@@ -89,7 +89,7 @@
 #include "GAM/MultiVP.h"
 #include "GAM/Specif/PC/DspFix.h"
 #include "GAM/State.h"
-#include "GAM/specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/LoadGame.h"
 #include "IPO/IPO_RLI.h"
 #include "VID/VID_Pub.h"
 

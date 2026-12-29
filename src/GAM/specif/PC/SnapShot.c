@@ -1,5 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <stdio.h>
 #include <string.h>
 #include "GAM.h"
@@ -11,8 +11,8 @@
 #include "FIL/Specif/PC_PicGF.h"
 #include "FIL/Specif/PC_PicJPG.h"
 #include "FIL/Specif/PC_PicPNG.h"
-#include "GAM/specif/PC/LoadGame.h"
-#include "GAM/specif/PC/SnapShot.h"
+#include "GAM/Specif/PC/LoadGame.h"
+#include "GAM/Specif/PC/SnapShot.h"
 #include "GLI/Specif/PC_Surface.h"
 
 unsigned long g_ulUnknown006264F4 = 0;   /* 0x006264F4 */

@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <string.h>
-#include "MEC/MBase.h"
+#include "MEC/mbase.h"
 #include "COL/Futil.h"
 #include "COL/Box.h"
 #include "COL/Inters.h"

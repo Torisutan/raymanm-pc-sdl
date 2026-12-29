@@ -57,7 +57,7 @@ void FUN_00414B70(void);
 void FUN_00414BB0(void);
 void FUN_00417B50(void);
 long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, short xElement, void *p_vUnknown);
-__inline unsigned char GLI_fn_bIsScaledMatrix(MAT_tdstTransformation *p)
+static __inline unsigned char GLI_fn_bIsScaledMatrix(MAT_tdstTransformation *p)
 {
     return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);
 }
@@ -1936,7 +1936,7 @@ extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */
 extern float g_BaseTimeForParticleAnimation;                      /* 0x0084B590 */
-__inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
+static __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
 {
     GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals = GLI_BIG_GLOBALS;
     MTH3D_tdstVector stVector;

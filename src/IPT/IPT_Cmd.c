@@ -1,5 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <string.h>
 #include "IPT/IPT.h"
 #include "IPT/IPT_KDef.h"

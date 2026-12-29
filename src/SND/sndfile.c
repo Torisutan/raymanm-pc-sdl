@@ -1,5 +1,5 @@
 #include <SDL3/SDL.h>
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "SND/SND.h"
 #include "SND/snderr.h"
 #include "SND/sndfile.h"

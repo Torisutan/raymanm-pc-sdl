@@ -8,6 +8,7 @@
 #include "NET/netshared.hpp"
 #include "NET/netgamesocket.hpp"
 #include "NET/netsession.h"
+#include <stdlib.h>
 #include <map>
 #include <string>
 #include <vector>
@@ -948,6 +949,6 @@ int main(void)
     printf("%d errors\n", gs_iErrors);
     fflush(stdout);
     /* without the destructors: the game's global objects expect a game that has run */
-    TerminateProcess(GetCurrentProcess(), gs_iErrors > 100 ? 100 : gs_iErrors);
+    _Exit(gs_iErrors > 100 ? 100 : gs_iErrors);
     return 0;
 }

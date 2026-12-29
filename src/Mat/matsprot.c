@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "Mat/MatPriv.h"
 #include "Mat/matsprot.h"
 #include "POS/PosProto.h"
@@ -9,12 +9,12 @@ static __inline unsigned char MAT_bIsScaled(MAT_tdstTransformation* _hTransform)
 }
 
 /* 0x005224A0 */
-__inline double MTH4D_xInvN(MTH4D_tdstVector *_p_stVector) { return MTH_M_xInvSqrt(MTH4D_fn_xSqrVector(_p_stVector)); }
-__inline void MTH4D_vNorm(MTH4D_tdstVector *_p_stVector)
+static __inline double MTH4D_xInvN(MTH4D_tdstVector *_p_stVector) { return MTH_M_xInvSqrt(MTH4D_fn_xSqrVector(_p_stVector)); }
+static __inline void MTH4D_vNorm(MTH4D_tdstVector *_p_stVector)
 {
     FUN_00524F30(_p_stVector, (float)MTH4D_xInvN(_p_stVector), _p_stVector);
 }
-__inline void MTH4D_vOne(MTH4D_tdstVector* v) { v->xW = v->xZ = v->xY = v->xX = 1.0f; }
+static __inline void MTH4D_vOne(MTH4D_tdstVector* v) { v->xW = v->xZ = v->xY = v->xX = 1.0f; }
 void MAT_fn_vNormalize(MAT_tdstTransformation* _hTransform)
 {
     MTH4D_tdstMatrix* p_stMatrix;

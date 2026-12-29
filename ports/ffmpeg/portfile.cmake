@@ -26,6 +26,8 @@ if(VCPKG_TARGET_IS_WINDOWS)
         set(CRT -MT)
     endif()
     list(APPEND OPTIONS --toolchain=msvc --target-os=win32 --arch=${VCPKG_TARGET_ARCHITECTURE} --extra-cflags=${CRT})
+elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL "x86")
+    list(APPEND OPTIONS --arch=x86 --enable-cross-compile --target-os=linux --extra-cflags=-m32 --extra-ldflags=-m32)
 endif()
 
 set(BUILD "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-rel")

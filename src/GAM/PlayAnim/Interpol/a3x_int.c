@@ -1,4 +1,4 @@
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 

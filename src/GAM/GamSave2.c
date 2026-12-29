@@ -1,6 +1,6 @@
 #include <SDL3/SDL_stdinc.h>
 #include "TMR/Specif/SDL_Timer.h"
-#include "CPA_std.h"
+#include "cpa_std.h"
 #include <stdio.h>
 #include <string.h>
 #include "AI/GSParam.h"
