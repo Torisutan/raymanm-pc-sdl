@@ -482,7 +482,8 @@ tdstNodeInterpret *CAM_fn_p_stComputeTargetWithTgtPerso(
 
     if (stStruct.hCineinfoCurrent->hSuperObjectTargeted == NULL)
     {
-        M_Full_GetSetParam_p_stVertex(p_stValue, NULL);
+        MTH3D_M_vNullVector(&M_GetSetParam_stVertexValue(p_stValue));
+        M_GetSetParam_Type(p_stValue) = E_vt_Vector;
         return p_stTree;
     }
 

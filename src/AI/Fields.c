@@ -179,11 +179,11 @@ unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
-	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
+	MTH3D_tdstVector stI,stJ,stK;
 
 	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
-	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
-	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
+	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,&stI,&stJ,&stK);
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,&stI);
 
     return(C_VALID_GET);
 }
@@ -192,11 +192,11 @@ unsigned char fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSuperObjPer
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
-	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
+	MTH3D_tdstVector stI,stJ,stK;
 
 	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
-	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
-	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
+	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,&stI,&stJ,&stK);
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,&stJ);
 
     return(C_VALID_GET);
 }
@@ -205,11 +205,11 @@ unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSuperObjPer
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
-	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
+	MTH3D_tdstVector stI,stJ,stK;
 
 	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
-	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
-	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
+	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,&stI,&stJ,&stK);
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,&stK);
 
     return(C_VALID_GET);
 }

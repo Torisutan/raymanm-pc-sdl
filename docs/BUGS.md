@@ -27,6 +27,7 @@
 | 23 | `NET/netgamedata.cpp` `FUN_00558ED0`, a block of bytes in a message | Asks for two bytes and reads four, the length: a message cut short is read past its end. | Asks for four, as the function for numbers does. |
 | 24 | `AI/FuncGS.c`, `RM417` (number of games found) | No `break`: the result is overwritten with the receive rate, which is 0 without a session. The scripts of the races compare it with 0 and never see a game. | The `break` is there. |
 | 25 | `AI/List.c` `fn_p_stListSelect`, `fn_p_stListSort`: script commands that filter and sort a list | The filter collects into a list that was never set up and writes through its pointer. The sort takes memory for a quarter of its values, and finds only the first element, as the best value is not reset. With an empty list the script goes on inside the condition. No script of the game uses them. | The filter works in the list itself; the sort has its memory and starts anew for each place; an empty list skips the condition. |
+| 26 | `AI/Fields.c` `fn_ucGetFieldAbsoluteAxisX`, `Y`, `Z`; `AI/CAM_Fnct.c` `CAM_fn_p_stComputeTargetWithTgtPerso` | The axes are asked for with three NULL addresses, and all three functions return the first one; and a camera without a target copies its result from address 0: crashes. No script of the game uses them. | The axes have their memory, each function returns its own; without a target the result is the null vector. |
 
 # Original bugs still open
 
