@@ -1057,7 +1057,7 @@ tdstNodeInterpret *fn_p_stCode4TextAffiche(
     {
         char	*psz_Temp, *psz_Copy;
         int		i_Num;
-        char	asz_Num[20];
+        char	asz_Num[48];
 
         psz_Copy = szCopy;
         psz_Temp = p_szString;

@@ -280,7 +280,7 @@ tdstNodeInterpret *fn_p_stCreateTextWithFormat(HIE_tdstSuperObject *p_SuperObjPe
 	tdstGetSetParam stParam;
 	char *szStringFormat, *szStringDest, *szTmp;
 	char szFormatedText[200];
-	char szNumTmp[20];
+	char szNumTmp[48];
 	unsigned char ucNbParam = 0;
 	unsigned char i;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
