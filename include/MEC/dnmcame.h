@@ -3,6 +3,7 @@
 
 #include "MTH/MTH3D.h"
 #include "SPO/HieHand.h"
+#include "MEC/dnmmecid.h"
 
 #define	DNM_CAM_C_NoLinearParsing				0x0001
 #define DNM_CAM_C_NoLinearInertia				0x0002
@@ -13,6 +14,14 @@
 #define	DNM_CAM_C_NoObstacle					0x0040
 #define DNM_CAM_C_FixedOrientation				0x0080
 #define DNM_CAM_C_NoCollisionWhenNotMoving		0x0100
+
+typedef struct DNM_stMecCameraIdCard
+{
+	DNM_tdeMechanicsID	m_eIdentity;
+	MTH_tdxReal m_xLinearSpeed;
+	MTH_tdxReal m_xAngularSpeed;
+	MTH_tdxReal m_xSpeedingUp;
+} DNM_tdstMecCameraIdCard;
 
 void CAM_fn_vComputeCameraSystemAxis
 (

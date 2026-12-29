@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "../src/MNC/load/loadobj.c"
 #include "COL/Specif/LoadCol.h"
+#include "GAM/Specif/LoadGam.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
@@ -164,10 +165,17 @@ static void fn_vLoadRoots(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoa
         fn_vLoadRoot(xList + 4 * i, p_stLoader);
 }
 
+/* what the game has in its own variables */
+static void fn_vLoadInside(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader)
+{
+    MNC_fn_vLoadInside(calloc(1, p_stLoader->ulSize), xAddress, p_stLoader, 1);
+}
+
 /* the head of a level in the order of PLD_fn_vLoadLevel, what belongs to the modules above */
 static void fn_vLoadLevel(MNC_tdxAddress xAddress)
 {
     unsigned long i, ulNumber;
+    void *p_vViewports;
 
     xAddress += 0x120;
     ulNumber = 1024 - MNC_fn_ulRead(xAddress);
@@ -179,14 +187,24 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
     for (i = 0; i < 4; i++)
         fn_vLoadRoot(xAddress + 4 + 4 * i, &HIE_g_stLoadSuperObject);
     fn_vLoadRoot(xAddress + 0x58, &GLI_g_stLoadLight);
+    fn_vLoadRoot(xAddress + 0x5C, &HIE_g_stLoadSuperObject);
     fn_vLoadRoot(xAddress + 0x60, &COL_g_stLoadCollideObject);
     fn_vLoadRoot(xAddress + 0x64, &COL_g_stLoadCollideObject);
+    MNC_fn_vLoad(&p_vViewports, xAddress + 0x68, &GAM_g_stLoadViewport, 5);
+    fn_vLoadInside(xAddress + 0x6C, &GAM_g_stLoadCameraList);
+    fn_vLoadInside(xAddress + 0x78, &GAM_g_stLoadFamilyList);
+    fn_vLoadInside(xAddress + 0x84, &GAM_g_stLoadAlwaysActiveList);
+    fn_vLoadInside(xAddress + 0x90, &GAM_g_stLoadMainCharacterList);
+    fn_vLoadRoot(xAddress + 0x9C, &HIE_g_stLoadSuperObject);
     fn_vLoadRoot(xAddress + 0xBC, &COL_g_stLoadCollideObject);
     fn_vLoadRoot(xAddress + 0xC0, &COL_g_stLoadCollideObject);
     ulNumber = MNC_fn_ulRead(xAddress + 0xD8);
     fn_vLoadRoots(xAddress + 0xDC, &GEO_g_stLoadGeometricObject, ulNumber);
     fn_vLoadRoots(xAddress + 0xE0, &ISI_g_stLoadISI, ulNumber);
     fn_vLoadRoots(xAddress + 0xE8, &GLI_g_stLoadMaterial, MNC_fn_ulRead(xAddress + 0xE4));
+    fn_vLoadInside(xAddress + 0x34, &GAM_g_stLoadObjectType);
+    /* the last is filled first: the always objects are lists, and others point to single ones of them */
+    fn_vLoadInside(xAddress + 0x18, &GAM_g_stLoadAlways);
 }
 
 int main(int argc, char **argv)

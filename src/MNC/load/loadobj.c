@@ -371,9 +371,19 @@ MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, 
     return _lNumber > 0 ? MNC_fn_xReadPointer(_xAddress) : 0;
 }
 
-void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader)
+void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress)
 {
-    fn_vAddObject(_xAddress, _p_stLoader, (char *)_p_vObject, 1);
+    MNC_tdxAddress xText = MNC_fn_xReadPointer(_xAddress);
+    long lNumber = 0;
+
+    while (xText != 0 && MNC_fn_ucRead(xText + lNumber++) != 0)
+        ;
+    MNC_fn_vLoad(_pp_vField, _xAddress, &MNC_g_stLoadBytes, lNumber);
+}
+
+void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
+{
+    fn_vAddObject(_xAddress, _p_stLoader, (char *)_p_vObject, _lNumber);
 }
 
 void MNC_fn_vLoadReference(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader)

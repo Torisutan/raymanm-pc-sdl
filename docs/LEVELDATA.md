@@ -35,6 +35,10 @@ By number the script nodes are the most (2.5 million in all levels), then vector
 | triangles of `COL`, `d_stListOfFacesEdges` | as many entries as edges, though the game reads one for each face (`BUGS.md`) |
 | indexed sphere of `GEO`, `hMaterial` | declared as a game material, a visual one in the files: only the picture of a light has such spheres |
 | instance: `hReceivedLightIntensity`, `a_hRadiosity`; visual set: `d_hRLI` | `ISI_tdstISI`; a list of pointers to it |
+| super object of an actor, `hLocalMatrix` | leads to `stGLIObjectMatrix` inside its 3D data; all others have a matrix of their own |
+| `tdstDynam.p_stDynamics` | 0x14C, 0x1D4 or 0x328 bytes, by the size flags in `ulEndFlags` |
+| `tdstState.h_LinkedMechanicsIdCard` | by its first number: 0 the card of the camera (0x10 bytes: linear speed, angular speed, speeding up), 1 the base card |
+| family in the fixed area, `hFatherDyn` | a list in the fixed area to which nothing else leads, not the one of the level |
 | table element, `h_Target` | by its type: 0 and 4 physical object, 5 event |
 | light of an actor: `p_stVisuLight`, `hLightInSector` | geometric object, node of the sector's list of lights |
 | script node, value | pointer by the type: 14 entry action, 20 text, 21 lips table, 22 family, 23 actor, 24 state, 25 super object, 27 way point, 29 behaviour, 32 table of objects, 33 game material, 34 visual material, 35 particle generator, 37 model, 38 light, 40 graph, 41 macro |

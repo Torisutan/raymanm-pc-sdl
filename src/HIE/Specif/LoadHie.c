@@ -2,8 +2,10 @@
 #include "cpa_std.h"
 #include "HIE/HieSpObj.h"
 #include "SPO/HieConst.h"
+#include "GAM/Specif/LoadObj.h"
 #include "HIE/Specif/LoadHie.h"
 #include "IPO/Specif/LoadIPO.h"
+#include "SCT/Specif/LoadSct.h"
 
 static MNC_tdfnLoad fn_vLoadSuperObject;
 
@@ -17,6 +19,12 @@ static void fn_vLoadSuperObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stSuperObject->ulTypeOfLinkedObject = MNC_fn_ulRead(_xAddress + 0x00);
     switch (p_stSuperObject->ulTypeOfLinkedObject)
     {
+    case HIE_C_ulActor:
+        MNC_fn_vLoad(&p_stSuperObject->hLinkedObject, _xAddress + 0x04, &GAM_g_stLoadEngineObject, 1);
+        break;
+    case HIE_C_ulSector:
+        MNC_fn_vLoad(&p_stSuperObject->hLinkedObject, _xAddress + 0x04, &SECT_g_stLoadSector, 1);
+        break;
     case HIE_C_ulIPO:
     case HIE_C_ulIPO_Mirror:
         MNC_fn_vLoad(&p_stSuperObject->hLinkedObject, _xAddress + 0x04, &IPO_g_stLoadInstanciatedPhysicalObject, 1);
@@ -28,7 +36,11 @@ static void fn_vLoadSuperObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_stSuperObject->hNextBrotherDyn, _xAddress + 0x14, &HIE_g_stLoadSuperObject, 1);
     MNC_fn_vLoad(&p_stSuperObject->hPrevBrotherDyn, _xAddress + 0x18, &HIE_g_stLoadSuperObject, 1);
     MNC_fn_vLoad(&p_stSuperObject->hFatherDyn, _xAddress + 0x1C, &HIE_g_stLoadSuperObject, 1);
-    MNC_fn_vLoad(&p_stSuperObject->hLocalMatrix, _xAddress + 0x20, &MNC_g_stLoadFloats, 21);
+    /* the matrix of an actor stands in its 3D data */
+    if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
+        MNC_fn_vLoadReference(&p_stSuperObject->hLocalMatrix, _xAddress + 0x20, &MNC_g_stLoadFloats);
+    else
+        MNC_fn_vLoad(&p_stSuperObject->hLocalMatrix, _xAddress + 0x20, &MNC_g_stLoadFloats, 21);
     MNC_fn_vLoad(&p_stSuperObject->hGlobalMatrix, _xAddress + 0x24, &MNC_g_stLoadFloats, 21);
     p_stSuperObject->lLastComputeFrame = MNC_fn_lRead(_xAddress + 0x28);
     p_stSuperObject->lDrawModeMask = MNC_fn_lRead(_xAddress + 0x2C);

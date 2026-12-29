@@ -7,6 +7,7 @@
 extern const MNC_tdstLoader GLI_g_stLoadTexture;
 extern const MNC_tdstLoader GLI_g_stLoadMaterial;
 extern const MNC_tdstLoader GLI_g_stLoadLight;
+extern const MNC_tdstLoader GLI_g_stLoadCamera;
 extern const MNC_tdstLoader GLI_g_stLoadVisualSet;
 
 #endif

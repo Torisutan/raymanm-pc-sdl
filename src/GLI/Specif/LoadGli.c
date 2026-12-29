@@ -2,6 +2,7 @@
 #include "cpa_std.h"
 #include "GEO.h"
 #include "GEO/GeoObj.h"
+#include "GLI/Camera.h"
 #include "GLI/light_st.h"
 #include "GLI/mater_st.h"
 #include "GLI/VisuS_st.h"
@@ -15,12 +16,14 @@ static MNC_tdfnLoad fn_vLoadTexture;
 static MNC_tdfnLoad fn_vLoadAnimatedTextureNode;
 static MNC_tdfnLoad fn_vLoadMaterial;
 static MNC_tdfnLoad fn_vLoadLight;
+static MNC_tdfnLoad fn_vLoadCamera;
 static MNC_tdfnLoad fn_vLoadVisualSet;
 
 const MNC_tdstLoader GLI_g_stLoadTexture = { "GLI_tdstTexture", fn_vLoadTexture, 0xCC, sizeof(struct GLI_tdstTexture_) };
 static const MNC_tdstLoader gs_stLoadAnimatedTextureNode = { "GLI_tdstAnimatedTextureNode", fn_vLoadAnimatedTextureNode, 0xC, sizeof(struct GLI_tdstAnimatedTextureNode) };
 const MNC_tdstLoader GLI_g_stLoadMaterial = { "GLI_tdstMaterial", fn_vLoadMaterial, 0x188, sizeof(struct GLI_tdstMaterial_) };
 const MNC_tdstLoader GLI_g_stLoadLight = { "GLI_tdstLight", fn_vLoadLight, 0x110, sizeof(struct GLI_tdstLight_) };
+const MNC_tdstLoader GLI_g_stLoadCamera = { "GLI_tdstCamera", fn_vLoadCamera, 0xDC, sizeof(struct GLI_tdstCamera_) };
 const MNC_tdstLoader GLI_g_stLoadVisualSet = { "GEO_tdstVisualSet", fn_vLoadVisualSet, 0x18, sizeof(struct GEO_tdstVisualSet_) };
 
 /* GLI_tdstTexture, 0xCC bytes */
@@ -143,6 +146,38 @@ static void fn_vLoadLight(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stLight->xIntensity_Max = MNC_fn_xRead(_xAddress + 0xF8);
     MNC_fn_vReadFloats(&p_stLight->stBackgroundColor, _xAddress + 0xFC, 4);
     p_stLight->bCreatesShadows = MNC_fn_lRead(_xAddress + 0x10C);
+}
+
+/* GLI_tdstCamera, 0xDC bytes */
+static void fn_vLoadCamera(void *_p_vObject, MNC_tdxAddress _xAddress)
+{
+    struct GLI_tdstCamera_ *p_stCamera = (struct GLI_tdstCamera_ *)_p_vObject;
+
+    p_stCamera->lCameraMode = MNC_fn_lRead(_xAddress + 0x00);
+    p_stCamera->stMatrix.eType = (enum MAT_tdeTranformationType_)MNC_fn_lRead(_xAddress + 0x04);
+    MNC_fn_vReadFloats(&p_stCamera->stMatrix.stTransformMatrix, _xAddress + 0x08, 16);
+    MNC_fn_vReadFloats(&p_stCamera->stMatrix.stScaleVector, _xAddress + 0x48, 4);
+    p_stCamera->xAlphaX = MNC_fn_xRead(_xAddress + 0x58);
+    p_stCamera->xAlphaY = MNC_fn_xRead(_xAddress + 0x5C);
+    p_stCamera->xNear = MNC_fn_xRead(_xAddress + 0x60);
+    p_stCamera->xFar = MNC_fn_xRead(_xAddress + 0x64);
+    p_stCamera->xScreen = MNC_fn_xRead(_xAddress + 0x68);
+    MNC_fn_vReadFloats(&p_stCamera->stScale, _xAddress + 0x6C, 3);
+    MNC_fn_vReadFloats(&p_stCamera->stTrans, _xAddress + 0x78, 3);
+    p_stCamera->xXProjectionRatio = MNC_fn_xRead(_xAddress + 0x84);
+    p_stCamera->xYProjectionRatio = MNC_fn_xRead(_xAddress + 0x88);
+    MNC_fn_vReadFloats(&p_stCamera->stNormPlaneLeft, _xAddress + 0x8C, 3);
+    p_stCamera->xDistPlaneLeft = MNC_fn_xRead(_xAddress + 0x98);
+    MNC_fn_vReadFloats(&p_stCamera->stNormPlaneRight, _xAddress + 0x9C, 3);
+    p_stCamera->xDistPlaneRight = MNC_fn_xRead(_xAddress + 0xA8);
+    MNC_fn_vReadFloats(&p_stCamera->stNormPlaneUp, _xAddress + 0xAC, 3);
+    p_stCamera->xDistPlaneUp = MNC_fn_xRead(_xAddress + 0xB8);
+    MNC_fn_vReadFloats(&p_stCamera->stNormPlaneDown, _xAddress + 0xBC, 3);
+    p_stCamera->xDistPlaneDown = MNC_fn_xRead(_xAddress + 0xC8);
+    p_stCamera->xRatio = MNC_fn_xRead(_xAddress + 0xCC);
+    p_stCamera->ucCameraTransparency = MNC_fn_ucRead(_xAddress + 0xD0);
+    p_stCamera->xTranspDist = MNC_fn_xRead(_xAddress + 0xD4);
+    p_stCamera->bCameraIsMirrored = MNC_fn_ucRead(_xAddress + 0xD8);
 }
 
 /* GEO_tdstVisualSet, 0x18 bytes */

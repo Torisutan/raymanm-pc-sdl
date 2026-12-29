@@ -46,8 +46,10 @@ MNC_tdxAddress MNC_fn_xReadPointer(MNC_tdxAddress _xAddress);
 void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber);
 /* _pp_vField gets a list of _lNumber pointers; the caller loads each of them from the address returned, 0: no list */
 MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, long _lNumber);
-/* a structure inside the one being filled, to which pointers lead (the anchor of a list) */
-void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader);
+/* a text with its closing 0 */
+void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress);
+/* what stands inside the structure being filled and has pointers leading to it (the anchor of a list, a matrix) */
+void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber);
 /* as MNC_fn_vLoad for an object that belongs to a list or another structure: found when everything is loaded */
 void MNC_fn_vLoadReference(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader);
 /* fills all that was asked for */
