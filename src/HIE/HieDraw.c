@@ -1,4 +1,5 @@
 #include "SPO.h"
+#include "GAM/Edition.h"
 #include "HIE/Specif/PC_HiePick.h"
 #include "HIE/Specif/PC_HieDraw.h"
 #include "HIE/HieSpObj.h"
@@ -381,8 +382,12 @@ void HIE_fn_vSendCharacterToViewport
         {
             if (_hSprObj->lIL_Status == 2)
                 GLI_xSetViewportLightsOnOff(0);
+            else if (GAM_g_eEdition == GAM_eRaymanArena)
+                GLI_xSetViewportLightsOnOff(1);
             FUN_004176E0(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
         }
+        else if ((GAM_g_eEdition == GAM_eRaymanArena) && (ucNbRLIUse == 0))
+            GLI_xSetViewportLightsOnOff(1);
         if (_hSprObj->lIL_Status != 2)
         {
         if (hBoundingSphere) {
