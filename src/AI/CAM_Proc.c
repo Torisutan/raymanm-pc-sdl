@@ -13,6 +13,7 @@
 #include "MEC/MecBase.h"
 #include "GAM/STRUCTUR/Engmode.h"
 #include "GAM/Macros.h"
+#include "GAM/Edition.h"
 #include "Mat/matsprot.h"
 
 HIE_tdstSuperObject *g_hOldTargetedPerso = NULL;
@@ -41,7 +42,9 @@ tdstNodeInterpret *CAM_fn_p_stUpdatePosition(
     CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
     CAM_fn_vInitCameraStructure(hNewSuperObjPerso,&stStruct);
 
-    if ((g_hOldTargetedPerso) && (g_hOldTargetedPerso != hCineinfo->hWork->hSuperObjectTargeted))
+    /* Rayman Arena, 0x0051D240: with every call */
+    if (GAM_g_eEdition == GAM_eRaymanArena
+        || ((g_hOldTargetedPerso) && (g_hOldTargetedPerso != hCineinfo->hWork->hSuperObjectTargeted)))
             CAM_fn_vUpdateTargetPosition(hCineinfo);
 
 
