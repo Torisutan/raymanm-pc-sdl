@@ -6,6 +6,7 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 typedef SOCKET NET_tdhSocket;
+#define NET_C_bBroadcastSocket  false   /* a socket with an address of the computer gets broadcasts too */
 #else
 #include <arpa/inet.h>
 #include <netdb.h>
@@ -17,6 +18,7 @@ typedef SOCKET NET_tdhSocket;
 #include <sys/time.h>
 #include <unistd.h>
 typedef int NET_tdhSocket;
+#define NET_C_bBroadcastSocket  true    /* only a socket with the address of the broadcast gets them */
 #endif
 
 #define NET_C_hNoSocket     ((NET_tdhSocket)-1)

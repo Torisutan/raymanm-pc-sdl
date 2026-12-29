@@ -8,6 +8,7 @@ CUnknown004B0B90::CUnknown004B0B90(void)
     memset(m_a129_cBroadcast, 0, sizeof(m_a129_cBroadcast));
     memset(m_a129_cAddress, 0, sizeof(m_a129_cAddress));
     m_poReceive = new CUnknown005545F0;
+    m_poReceiveBroadcast = new CUnknown005545F0;
     m_poBroadcast = new CUnknown005545F0;
     m_poSend = new CUnknown005545F0;
     m_uwPort = 0;
@@ -20,6 +21,11 @@ CUnknown004B0B90::~CUnknown004B0B90()
     {
         delete m_poReceive;
         m_poReceive = NULL;
+    }
+    if (m_poReceiveBroadcast != NULL)
+    {
+        delete m_poReceiveBroadcast;
+        m_poReceiveBroadcast = NULL;
     }
     if (m_poBroadcast != NULL)
     {
@@ -47,6 +53,10 @@ int CUnknown004B0B90::FUN_004B0D50(unsigned short uwPort)
 {
     if (m_poReceive->m_iState != 0)
         m_poReceive->FUN_00554F10();
+    if (m_poReceiveBroadcast->m_iState != 0)
+        m_poReceiveBroadcast->FUN_00554F10();
+    if (NET_C_bBroadcastSocket && !m_poReceiveBroadcast->FUN_00554970(uwPort, m_a129_cBroadcast))
+        return 0;
     if (m_poBroadcast->m_iState != 0)
         m_poBroadcast->FUN_00554F10();
     if (m_poReceive->FUN_00554970(uwPort, m_a129_cAddress) && m_poBroadcast->FUN_00554D00(m_a129_cBroadcast, uwPort))
@@ -66,6 +76,8 @@ char *CUnknown004B0B90::FUN_004B0DC0(void)
         char          *p_cData;
 
         p_cReceived = m_poReceive->FUN_00555050(&ulAddress, &uwPort, &iSize);
+        if (p_cReceived == NULL)
+            p_cReceived = m_poReceiveBroadcast->FUN_00555050(&ulAddress, &uwPort, &iSize);
         if (p_cReceived != NULL)
         {
             p_cData = (char *)FUN_0049CB30(iSize);

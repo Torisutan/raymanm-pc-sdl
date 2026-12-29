@@ -1,6 +1,22 @@
 #include "NET/netgamelan.hpp"
 #include "NET/Specif/Socket.h"
 #include <string.h>
+#include "NET/netsession.h"
+
+extern char *DAT_006276C8;
+
+/* the address of the sockets, if the options gave none: that of the network. An empty one, or 0.0.0.0 without a network, is all */
+void NET_fn_vInitLocalAddress(void)
+{
+    unsigned long ulAddress = 0;
+    unsigned long ulMask;
+
+    if (DAT_006276C8 != NULL)
+        return;
+    FUN_005542A0(&ulAddress, &ulMask);
+    DAT_006276C8 = (char *)FUN_0049CB30(129);
+    strncpy(DAT_006276C8, inet_ntoa(*(struct in_addr *)&ulAddress), 129);
+}
 
 /* 0x00554380 */
 bool FUN_00554380(char *p_cAddress, char *p_cMask)

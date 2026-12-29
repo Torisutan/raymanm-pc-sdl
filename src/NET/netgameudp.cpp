@@ -1,8 +1,9 @@
-#include "NET/netgamesocket.hpp"
+#include "NET/netgamelan.hpp"
 #include "NET/netgamesocket.h"
 #include "NET/netsession.h"
 
 extern char *DAT_006276C8;
+void NET_fn_vInitLocalAddress(void);
 
 /* 0x005545F0 */
 CUnknown005545F0::CUnknown005545F0(void)
@@ -19,13 +20,8 @@ CUnknown005545F0::~CUnknown005545F0()
 /* 0x005546B0 */
 bool CUnknown005545F0::FUN_005546B0(unsigned short uwPort)
 {
-    unsigned long   ulNonBlocking;
-    unsigned long   ulAddress;
-    unsigned long   ulLocal;
-    char            a16_cAddress[16];
-    char            a256_cHost[256];
-    struct hostent *p_stHost;
-    int             i;
+    unsigned long ulNonBlocking;
+    unsigned long ulLocal;
 
     if (m_iState == 2)
         return false;
@@ -35,27 +31,7 @@ bool CUnknown005545F0::FUN_005546B0(unsigned short uwPort)
 
     tString oAddress;
 
-    if (DAT_006276C8 == NULL)
-    {
-        DAT_006276C8 = (char *)FUN_0049CB30(0x81);
-        if (gethostname(a256_cHost, 255) == 0)
-        {
-            if (strcmp(a256_cHost, "") != 0)
-            {
-                p_stHost = gethostbyname(a256_cHost);
-                if (p_stHost)
-                {
-                    for (i = 0; p_stHost->h_addr_list[i]; i++)
-                        ;
-                    ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
-                    sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
-                    if (i > 1)
-                        FUN_00576520("\n\n ** Beware: multiple local IP addresses were found but none was specified. Using: %s ** \n\n", a16_cAddress);
-                    sprintf(DAT_006276C8, "%s", a16_cAddress);
-                }
-            }
-        }
-    }
+    NET_fn_vInitLocalAddress();
     oAddress = DAT_006276C8;
     ulLocal = inet_addr(DAT_006276C8);
     if (ulLocal == INADDR_NONE)
@@ -110,7 +86,6 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
     unsigned long   ulAddress;
     unsigned long   ulLocal;
     char            a16_cAddress[16];
-    char            a256_cName[256];
     struct hostent *p_stHost;
     int             i;
 
@@ -139,23 +114,7 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
     m_stRemote.sin_family = AF_INET;
     m_stRemote.sin_addr.s_addr = ulAddress;
     m_stRemote.sin_port = htons(uwPort);
-    if (!DAT_006276C8)
-    {
-        DAT_006276C8 = (char *)FUN_0049CB30(129);
-        if (gethostname(a256_cName, 255) == 0 && strcmp(a256_cName, "") != 0)
-        {
-            p_stHost = gethostbyname(a256_cName);
-            if (p_stHost)
-            {
-                for (i = 0; p_stHost->h_addr_list[i]; i++)
-                    ;
-                ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
-                sprintf(DAT_006276C8, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
-                if (i > 1)
-                    FUN_00576520("\n\n ** Beware: multiple local IP addresses were found but none was specified. Using: %s ** \n\n", DAT_006276C8);
-            }
-        }
-    }
+    NET_fn_vInitLocalAddress();
     ulLocal = inet_addr(DAT_006276C8);
     if (ulLocal == INADDR_NONE)
         ulLocal = 0;
@@ -180,10 +139,7 @@ bool CUnknown005545F0::FUN_00554D00(const char *szAddress, unsigned short uwPort
     int             iBroadcast;
     unsigned long   ulAddress;
     unsigned long   ulLocal;
-    char            a16_cAddress[16];
-    char            a256_cName[256];
-    struct hostent *p_stHost;
-    int             i;
+    unsigned long   ulMask;
 
     if (m_iState == 1)
         return false;
@@ -199,22 +155,12 @@ bool CUnknown005545F0::FUN_00554D00(const char *szAddress, unsigned short uwPort
     m_stRemote.sin_family = AF_INET;
     m_stRemote.sin_addr.s_addr = ulAddress;
     m_stRemote.sin_port = htons(uwPort);
-    if (gethostname(a256_cName, 255) == 0 && strcmp(a256_cName, "") != 0)
-    {
-        p_stHost = gethostbyname(a256_cName);
-        if (p_stHost)
-        {
-            for (i = 0; p_stHost->h_addr_list[i]; i++)
-                ;
-            ulLocal = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
-            sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulLocal)[3], ((unsigned char *)&ulLocal)[2], ((unsigned char *)&ulLocal)[1], ((unsigned char *)&ulLocal)[0]);
-            if (i > 1)
-                FUN_00576520("\n\n ** Beware: multiple local IP addresses were found but none was specified. Using: %s ** \n\n", a16_cAddress);
-        }
-    }
+    /* the network that the broadcast belongs to. Retail: the first address of the computer's own name, or no value at all */
+    ulLocal = 0;
+    FUN_005542A0(&ulLocal, &ulMask);
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
-    m_stLocal.sin_addr.s_addr = htonl(ulLocal);
+    m_stLocal.sin_addr.s_addr = ulLocal;
     m_stLocal.sin_port = htons(0);
     if (!m_oSocket.FUN_005554E0((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
     {

@@ -3,6 +3,7 @@
 #include "NET/netsession.h"
 
 extern char *DAT_006276C8;
+void NET_fn_vInitLocalAddress(void);
 
 /* 0x00575750 */
 clTCPProtocol::clTCPProtocol(void)
@@ -176,14 +177,9 @@ bool clTCPServer::FUN_00575E50(unsigned short uwPort)
 {
     bool            bError = false;
     int             iValue = 0;
-    int             i;
     unsigned long   ulNonBlocking;
-    unsigned long   ulAddress;
     tString         oUnused;
     tString         oAddress;
-    struct hostent *p_stHost;
-    char            a16_cAddress[16];
-    char            a256_cHost[256];
     bool            bOk = true;
 
     m_oSocket.FUN_00555430(SOCK_STREAM, 0, AF_INET);
@@ -195,25 +191,7 @@ bool clTCPServer::FUN_00575E50(unsigned short uwPort)
     if (bOk)
         m_oSocket.FUN_005562D0(SOL_SOCKET, SO_REUSEADDR, (const char *)&iValue, sizeof(iValue));
     iValue = 0;
-    if (bOk && DAT_006276C8 == NULL)
-    {
-        DAT_006276C8 = (char *)FUN_0049CB30(0x81);
-        if (gethostname(a256_cHost, 255) == 0)
-        {
-            if (strcmp(a256_cHost, "") != 0)
-            {
-                p_stHost = gethostbyname(a256_cHost);
-                if (p_stHost)
-                {
-                    for (i = 0; p_stHost->h_addr_list[i]; i++)
-                        ;
-                    ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
-                    sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
-                    sprintf(DAT_006276C8, "%s", a16_cAddress);
-                }
-            }
-        }
-    }
+    NET_fn_vInitLocalAddress();
     oAddress = DAT_006276C8;
     if (bOk)
         bOk &= m_oSocket.FUN_00555520(uwPort, oAddress);

@@ -25,6 +25,7 @@ public:
     unsigned short    m_uwPort;
     int               m_iUnknown108;
     CUnknown005545F0 *m_poReceive;
+    CUnknown005545F0 *m_poReceiveBroadcast;     /* if NET_C_bBroadcastSocket */
     CUnknown005545F0 *m_poBroadcast;
     CUnknown005545F0 *m_poSend;
 };
