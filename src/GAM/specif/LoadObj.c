@@ -21,6 +21,7 @@
 #include "GAM/Actions/MSSound.h"
 #include "GAM/Actions/MSUnk2C.h"
 #include "GMT/GmtProto.h"
+#include "AI/Specif/LoadAI.h"
 #include "AI/Specif/LoadWP.h"
 #include "COL/Specif/LoadCol.h"
 #include "GAM/Specif/LoadFam.h"
@@ -218,7 +219,7 @@ static void fn_vLoadBrain(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstBrain_ *p_stBrain = (struct tdstBrain_ *)_p_vObject;
 
-    /* 0x00: p_stMind */
+    MNC_fn_vLoad(&p_stBrain->p_stMind, _xAddress + 0x00, &AI_g_stLoadMind, 1);
     /* the files hold the value for none */
     p_stBrain->hLastCollidedGoThroughMaterial = GMT_C_ulInvalidHandle;
     p_stBrain->bWarnMechanicsFlag = MNC_fn_ucRead(_xAddress + 0x08);

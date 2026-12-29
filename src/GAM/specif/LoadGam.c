@@ -104,7 +104,8 @@ static void fn_vLoadAlwaysActiveCharacter(void *_p_vObject, MNC_tdxAddress _xAdd
 
     MNC_fn_vLoad(&p_stAlwaysActiveCharacter->hNextBrotherDyn, _xAddress + 0x00, &gs_stLoadAlwaysActiveCharacter, 1);
     MNC_fn_vLoad(&p_stAlwaysActiveCharacter->hPrevBrotherDyn, _xAddress + 0x04, &gs_stLoadAlwaysActiveCharacter, 1);
-    MNC_fn_vLoadReference(&p_stAlwaysActiveCharacter->hFatherDyn, _xAddress + 0x08, &GAM_g_stLoadAlwaysActiveList);
+    /* besides the list of the engine there is one to which only its elements lead */
+    MNC_fn_vLoad(&p_stAlwaysActiveCharacter->hFatherDyn, _xAddress + 0x08, &GAM_g_stLoadAlwaysActiveList, 1);
     MNC_fn_vLoad(&p_stAlwaysActiveCharacter->hAlwActSuperObject, _xAddress + 0x0C, &HIE_g_stLoadSuperObject, 1);
     p_stAlwaysActiveCharacter->bDynamicAlwaysActive = MNC_fn_ucRead(_xAddress + 0x10);
 }

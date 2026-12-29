@@ -25,6 +25,8 @@ typedef struct MNC_tdstLoader_
 extern const MNC_tdstLoader MNC_g_stLoadBytes;
 extern const MNC_tdstLoader MNC_g_stLoadWords;
 extern const MNC_tdstLoader MNC_g_stLoadFloats;
+/* places that hold a pointer, filled by who asks for them */
+extern const MNC_tdstLoader MNC_g_stLoadPointers;
 
 /* the area's .lvl and .ptr (name without extension); returns the address of its first byte, 0: no file. The area before is freed */
 MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, long _lAreaId);

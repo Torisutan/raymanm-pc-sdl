@@ -171,7 +171,6 @@ void DNM_fn_vLoadDynamics(DNM_tdstDynamics **_pp_stDynamics, MNC_tdxAddress _xAd
         MNC_fn_vLoad(_pp_stDynamics, _xAddress, &gs_stLoadBaseDynamics, 1);
 }
 
-
 /* DNM_stParsingDatas, 0x1C bytes */
 static void fn_vLoadParsingDatas(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
@@ -222,4 +221,3 @@ void DNM_fn_vLoadIdentityCard(void **_pp_vIdentityCard, MNC_tdxAddress _xAddress
     else
         MNC_fn_vLoad(_pp_vIdentityCard, _xAddress, &gs_stLoadBaseIdCard, 1);
 }
-

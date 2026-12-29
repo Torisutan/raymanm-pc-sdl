@@ -140,7 +140,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     - [x] the core (`MNC/load/loadobj.c`) and the scene: `HIE`, `PO`, `PCS`, `IPO`, `ISI`, `GEO`, `GLI`, `GMT`, `COL`; `tests/loadtest.c` compares
       what is loaded with the file, byte for byte
     - [x] sectors, graphs, actors, families, mechanics (`SCT`, `WP`, `GAM`, `MEC`)
-    - [ ] scripts (`AI`)
+    - [x] scripts (`AI`)
     - [ ] what is left: cutscenes, saved values, input, texts, videos; the heads of the files (`PLD`)
   - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
   - [ ] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run

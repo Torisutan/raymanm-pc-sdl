@@ -258,12 +258,12 @@ const MNC_tdstLoader MNC_g_stLoadBytes = { "byte", fn_vLoadByte, 1, 1 };
 const MNC_tdstLoader MNC_g_stLoadWords = { "word", fn_vLoadWord, 2, 2 };
 const MNC_tdstLoader MNC_g_stLoadFloats = { "float", fn_vLoadFloat, 4, 4 };
 
-/* the caller of MNC_fn_xLoadPointers fills the list */
+/* the caller fills them */
 static void fn_vLoadNothing(void *p_vObject, MNC_tdxAddress xAddress)
 {
 }
 
-static const MNC_tdstLoader gs_stLoadPointers = { "pointer", fn_vLoadNothing, 4, sizeof(void *) };
+const MNC_tdstLoader MNC_g_stLoadPointers = { "pointer", fn_vLoadNothing, 4, sizeof(void *) };
 
 static MNC_tdstObject *fn_p_stFind(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader)
 {
@@ -367,7 +367,7 @@ void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoad
 
 MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, long _lNumber)
 {
-    MNC_fn_vLoad(_pp_vField, _xAddress, &gs_stLoadPointers, _lNumber);
+    MNC_fn_vLoad(_pp_vField, _xAddress, &MNC_g_stLoadPointers, _lNumber);
     return _lNumber > 0 ? MNC_fn_xReadPointer(_xAddress) : 0;
 }
 

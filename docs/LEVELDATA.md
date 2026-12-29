@@ -42,7 +42,9 @@ By number the script nodes are the most (2.5 million in all levels), then vector
 | table element, `h_Target` | by its type: 0 and 4 physical object, 5 event |
 | light of an actor: `p_stVisuLight`, `hLightInSector` | geometric object, node of the sector's list of lights |
 | script node, value | pointer by the type: 14 entry action, 20 text, 21 lips table, 22 family, 23 actor, 24 state, 25 super object, 27 way point, 29 behaviour, 32 table of objects, 33 game material, 34 visual material, 35 particle generator, 37 model, 38 light, 40 graph, 41 macro |
-| script variables | at the offsets of the model's list, by their type; an actor is a pointer to its super object, not to the engine object; a list has old pointers behind its count |
+| script variables | at the offsets of the model's list, by their type; an actor is a pointer to its super object, not to the engine object. A list is two numbers and a pointer to its table (`tdstList`); in the files every list is empty, and all actors of a model have the same table. Outside its variables a memory is 0 |
+| `tdstIntelligence.p_p_stScriptAI`, `tdstDsgMem.p_p_stDsgVar` | lead to the pointers inside the actor's model (`AI_tdstAIModel`), not to pointers of their own |
+| list of always active characters | besides the one in the head of the level a second one to which only its elements lead |
 | script tree | nodes until depth 0 |
 | key word of an entry action | the value may be a pointer to an entry action |
 | `GLI_g_d_vUnknown61529C`, `GLI_g_d_vUnknown6152A4` | lists of geometric objects and of their `ISI_tdstISI` |
