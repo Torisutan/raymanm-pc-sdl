@@ -176,11 +176,13 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   apart. Not tried: a real graphics card, a window, sound, videos and input there.
 - Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
-  the PC version of Rayman Arena had a LAN menu, its data is not at hand. The Xbox version
+  the PC version of Rayman Arena had a LAN menu, its pages are described in `docs/NETWORK.md`. The Xbox version
   of Arena has none. An earlier main menu of Rayman M had "OFFLINE", "OPTIONS" and "ONLINE" (`docs/NETWORK.md`): the entry goes there. So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
   menu and its texts with the spelling corrected; the race itself through `itribe_gamemode` 6 as the original's scripts expect it.
 - **Public repository (user, 2026-12-29):** github.com/Torisutan/raymanm-pc-sdl. Its history begins with a cleaned state; comments name no
   private paths or reference sources, and that stays a rule for every commit.
+- **Question to the user (2026-12-29):** should the port run the data of Rayman Arena (PC, USA) too? Its LAN menu and LAN battles are in
+  that data and need the 42 procedures and 27 functions Rayman M's engine lacks. Without it: pages after Arena's model for Rayman M, races only.
 - **Blocked:** nothing.
 - **Findings:**
   - SDL_GPU against Direct3D 8 (the Phase 3 exe): all levels at five moments each and the scenarios, at most 0.15 % of the pixels of

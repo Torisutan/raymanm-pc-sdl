@@ -36,8 +36,8 @@ all race levels (`TribeBin`) and none in `MenuBin`. The battle levels (`FishBin`
 
 ### The LAN menu cannot be reached in Rayman M
 
-This is about the data of the European Rayman M. The PC version of Rayman Arena (North America) did have a LAN menu, by a review of its
-time and by players' guides: a name, a character, "Create" or "Join", up to four players. Its data was not at hand here.
+This is about the data of the European Rayman M (November 2001). The PC version of Rayman Arena (USA, July 2002) has the menu:
+"The LAN menu of Rayman Arena" below.
 
 In Rayman M the texts of the main menu still hold "??OFFLINE??" (number 70) and "??ONLINE??" (72), on both sides of "OPTIONS" (71): it
 looks like an earlier main menu with these three entries. Nothing uses them any more: no script of `MenuBin` names 70 or 72, no text number is
@@ -63,6 +63,21 @@ The race ends for everybody when the first player has finished. The battle level
 `ifish_gamemode`, so a LAN battle does not exist in the shipped data.
 
 A session opened from a level does not survive the change of level (`docs/BUGS.md`), so the menu may never have worked as shipped.
+
+### The LAN menu of Rayman Arena (USA)
+
+Read in its data (`MenuBin/fix.lvl` for the texts, `menu.lvl` for the scripts); not yet seen running. The main menu has one more entry:
+
+- "NEW GAME", "OPTIONS", "LAN GAME" (icon `icona_lan.tga`). A page with "LAN GAME" and "ONLINE" ("UBI.COM is not installed") exists too.
+- "Player Name :".
+- "Create or join session": a list with "Session", "Map name", "Mode", "Nb players", and "Create", "Join", "Refresh".
+- "Create": "Enter Session Name", then mode, level and settings, then "Launch". The settings go to the others as named values:
+  `MapName`, `GameMode`, `ModeOfPlay`, `MatchTime`, `MatchPoints`, `MatchWeapons`, `LapNumber`, `BonusMode`, `KillTime`, `NbPlayer`, `Start`.
+- "Waiting for other players": four players, each "Loading ...", "Ready to play" or "Not connected !". "ESC = Cancel & Back".
+
+All 16 race and all 13 battle levels have network commands; in Rayman M only the races do. The data asks for a newer engine: its header
+names 908 procedures, 517 functions and 186 of a third kind where Rayman M has 866, 490 and 182, and the numbers of the network
+commands are others. The engine of Rayman M cannot run it as it is.
 
 ## Threads and clocks
 
