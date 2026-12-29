@@ -171,7 +171,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [ ] settings and saves of each edition apart
 - [ ] names and traces of byte matching (decision 10), module by module. At the start: 1754 `FUN_`, 180 `DAT_`, 218 other globals named by address,
       503 `Unknown_xx`, 138 `CUnknown`, 26 files named by address, 30 `..Inlined` copies, 26 `goto`
-  - [ ] a tool that renames from a list and compares the compiled code before and after
+  - [x] a tool that renames from a list and compares the compiled code before and after (`tools/rename.py`, `docs/NAMES.md`)
   - [ ] what can be named mechanically: script commands, tables of functions, names the program itself holds, the same functions in the Rayman 2 port
   - [ ] `NET` (965 functions; before step 3, which works on it), then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, `ORB` 149, the small ones
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
