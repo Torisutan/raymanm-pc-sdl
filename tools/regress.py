@@ -91,7 +91,10 @@ def folder(name, exe):
             link(os.path.join(GAME, f), os.path.join(d, f))
     for f in DLLS:
         shutil.copy(os.path.join(GAME, f), d)
-    shutil.copy(exe, os.path.join(d, "RaymanM.exe"))
+    if WINDOWS:
+        shutil.copy(exe, os.path.join(d, "RaymanM.exe"))
+    else:  # a copy could still be open for writing in a process that another thread starts
+        os.link(exe, os.path.join(d, "RaymanM.exe"))
     open(os.path.join(d, "UbiSoft", "Ubi.ini"), "w").write(UBI % d)
     return d
 
@@ -99,7 +102,8 @@ def folder(name, exe):
 def levels():
     """[scenario whose menus lead to the data folder, its levels]"""
     return [(s, [d.lower() for d in sorted(os.listdir(os.path.join(GAME, f)))
-                 if os.path.exists(os.path.join(GAME, f, d, d + ".lvl"))])
+                 if os.path.isdir(os.path.join(GAME, f, d))
+                 and d.lower() + ".lvl" in (x.lower() for x in os.listdir(os.path.join(GAME, f, d)))])
             for f, s in (("TribeBin", "race"), ("FishBin", "battle"))]
 
 

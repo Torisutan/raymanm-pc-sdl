@@ -58,7 +58,7 @@ foreach(target ${RM_TARGETS})
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
     if(NOT target STREQUAL "filetest")
-      target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs,--wrap=gethostbyname)   # src/app/Specif/LNX_hook.c
+      target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs)   # src/app/Specif/LNX_hook.c
     endif()
   endif()
 endforeach()

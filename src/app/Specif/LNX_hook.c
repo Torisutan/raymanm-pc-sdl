@@ -4,9 +4,7 @@
 
 #include <ifaddrs.h>
 #include <net/if.h>
-#include <netdb.h>
 #include <netinet/in.h>
-#include <string.h>
 #include <sys/socket.h>
 #include <time.h>
 #include <unistd.h>
@@ -49,21 +47,6 @@ int __wrap_getifaddrs(struct ifaddrs **d_st)
         else
             p_st->ifa_flags &= ~IFF_UP;
     return iResult;
-}
-
-/* the game asks for the address of the computer's own name */
-struct hostent *__real_gethostbyname(const char *sz);
-struct hostent *__wrap_gethostbyname(const char *sz)
-{
-    struct hostent *p_st = __real_gethostbyname(sz);
-    in_addr_t       ulAddress = REGRESS_fn_ulNetAddress();
-
-    if (p_st != NULL && ulAddress != 0)
-    {
-        memcpy(p_st->h_addr_list[0], &ulAddress, sizeof(ulAddress));
-        p_st->h_addr_list[1] = NULL;
-    }
-    return p_st;
 }
 
 /* what the end of the process does to its connections: the other side gets a reset */

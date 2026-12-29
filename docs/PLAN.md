@@ -111,7 +111,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 ### Phase 5: Linux and robust LAN
 - [ ] Linux 32-bit build with clang and gcc; scenarios against the reference's baseline
   - [x] Windows' types, words and headers only in the files that call Windows; nothing changes in the checks
-  - [ ] the sources compile for 32-bit Linux with clang and gcc
+  - [x] the sources compile for 32-bit Linux with clang and gcc
   - [ ] CMake, libraries and link for Linux; the test harness without an import table
   - [ ] scenarios and levels against the baseline
 - [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
@@ -169,8 +169,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   belong to each system's C library, so Linux needs a look at them.
 - The game data has no JPG or PNG file; both readers were tested with made ones against another decoder.
 - **Test machine (user, 2026-12-29):** a Raspberry Pi 4 (64-bit, runs 32-bit ARM too) for LAN games between two machines and for ARM64.
-- **Started:** compile check for 32-bit Linux with clang: 266 of 463 files pass. Left: names of template base classes in the sound
-  library's containers (`SND/slist.hpp`, `smap.hpp`, `NET/netgamestl.hpp`), sockets, `min`/`max`, a few functions of Microsoft's C library.
+- **Linux (32-bit, clang and gcc):** all 12 scenario runs, both sides of the LAN games too, and the sweep of the 29 levels give the
+  reference's line in every frame; the 68 functions give the bits of the original compiler's code, `sin`, `cos` and `acos` of glibc
+  included. Run in WSL without a graphics card: state compared without draw calls (`tools/ref/nodraw.c`), pictures not looked at yet.
 - Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** The shipped game has no way to its LAN mode
   (`docs/NETWORK.md`). So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
