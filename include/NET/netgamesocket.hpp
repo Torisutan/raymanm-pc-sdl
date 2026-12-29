@@ -44,19 +44,19 @@ public:
     virtual bool FUN_005563A0(void);
     virtual bool FUN_00556560(int iHow);
     virtual int  FUN_00555300(void) { return m_iError; }
-    bool FUN_00555480(SOCKET hSocket);
+    bool FUN_00555480(NET_tdhSocket hSocket);
     bool FUN_00556590(unsigned int uiSeconds, int iWhat);
-    SOCKET fn_hGetSocketInlined(void) { return m_hSocket; }
+    NET_tdhSocket fn_hGetSocketInlined(void) { return m_hSocket; }
     static bool FUN_00556630(const char *szAddress, unsigned short uwPort, struct sockaddr_in *p_stAddress);
     static bool FUN_005566D0(const struct sockaddr_in *p_stAddress, char *szAddress, unsigned int uiSize, unsigned short *p_uwPort);
     static bool FUN_00555370(void);
-    SOCKET m_hSocket;
+    NET_tdhSocket m_hSocket;
     int    m_iError;
 };
 
 struct tdSocketClosed
 {
-    SOCKET m_hSocket;
+    NET_tdhSocket m_hSocket;
     int    m_iTime;
 };
 

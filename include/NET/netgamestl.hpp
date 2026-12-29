@@ -164,7 +164,7 @@ public:
         tMap::erase(oFirst, oLast);
         return iNb;
     }
-    virtual void erase(K oKey) { erase(find(oKey)); }
+    virtual void erase(K oKey) { erase(this->find(oKey)); }
 };
 
 #endif

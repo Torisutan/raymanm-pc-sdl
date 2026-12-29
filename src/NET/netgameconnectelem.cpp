@@ -1,4 +1,3 @@
-#include <winsock2.h>
 #include "NET/netgamesocket.hpp"
 #include "TMR/Specif/SDL_Timer.h"
 

@@ -1,52 +1,6 @@
 #include "NET/netgamelan.hpp"
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "NET/Specif/Socket.h"
 #include <string.h>
-
-/* 0x005542A0 */
-bool FUN_005542A0(unsigned long *p_ulAddress, unsigned long *p_ulMask)
-{
-    SOCKET          hSocket;
-    INTERFACE_INFO *a_stInterfaces;
-    int             iNb;
-    int             iResult;
-    int             iError;
-    unsigned long   ulSize;
-    bool            bFound;
-
-    hSocket = socket(AF_INET, SOCK_DGRAM, 0);
-    if (hSocket == INVALID_SOCKET)
-        return false;
-    iNb = 2;
-    a_stInterfaces = NULL;
-    do
-    {
-        if (a_stInterfaces != NULL)
-            delete [] a_stInterfaces;
-        iNb *= 2;
-        a_stInterfaces = new INTERFACE_INFO[iNb];
-        iResult = WSAIoctl(hSocket, SIO_GET_INTERFACE_LIST, NULL, 0, a_stInterfaces, iNb * sizeof(INTERFACE_INFO), &ulSize, NULL, NULL);
-        iError = WSAGetLastError();
-    } while (iError == WSAENOBUFS);
-    if (iError == 0 && iResult == 0)
-    {
-        *p_ulAddress = a_stInterfaces[0].iiAddress.AddressIn.sin_addr.s_addr;
-        if (*p_ulAddress == 0x0100007F)
-        {
-            *p_ulAddress = a_stInterfaces[1].iiAddress.AddressIn.sin_addr.s_addr;
-            *p_ulMask = a_stInterfaces[1].iiNetmask.AddressIn.sin_addr.s_addr;
-        }
-        else
-            *p_ulMask = a_stInterfaces[0].iiNetmask.AddressIn.sin_addr.s_addr;
-        bFound = true;
-    }
-    else
-        bFound = false;
-    if (a_stInterfaces != NULL)
-        delete [] a_stInterfaces;
-    closesocket(hSocket);
-    return bFound;
-}
 
 /* 0x00554380 */
 bool FUN_00554380(char *p_cAddress, char *p_cMask)

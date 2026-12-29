@@ -1,4 +1,3 @@
-#include <winsock2.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -441,7 +440,7 @@ bool clDataList::FUN_00558830(void *p_vValue, int iIndex, unsigned int uiSize)
     if (bOk)
         bOk &= oData.size() <= uiSize;
 
-    unsigned int uiCount = min(uiSize, oData.size());
+    unsigned int uiCount = uiSize < oData.size() ? uiSize : oData.size();
 
     memset(p_vValue, 0, uiSize);
     if (bOk)

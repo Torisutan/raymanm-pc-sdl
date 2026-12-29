@@ -1,4 +1,3 @@
-#include <winsock2.h>
 #include "NET/netgamelobby.hpp"
 #include <string.h>
 #include <iostream>

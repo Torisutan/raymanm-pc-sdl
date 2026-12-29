@@ -1,6 +1,5 @@
 #include "NET/netbits.hpp"
 #include "NET/netsession.hpp"
-#include <windows.h>
 #include <time.h>
 
 #undef min

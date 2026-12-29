@@ -1,4 +1,3 @@
-#include <winsock2.h>
 #include "NET/netgamedb.hpp"
 #include <stdio.h>
 #include <string.h>

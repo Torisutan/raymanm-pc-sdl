@@ -3,7 +3,7 @@
  * of a recording (tests/packets) is taken apart and put together again and must give the same bytes. Linked with all objects
  * of the game; tools/nettest.py runs it. Usage: nettest < RECORDING; the exit code is the number of errors (at most 100).
  */
-#include <winsock2.h>
+#include <SDL3/SDL_timer.h>
 #include "NET/netsharedserver.hpp"
 #include "NET/netshared.hpp"
 #include "NET/netgamesocket.hpp"
@@ -105,6 +105,23 @@ static void fn_vTestNumbers(void)
 }
 
 /* bits uiFirst to uiFirst + uiNb of a buffer to a message and back; the bits behind them must not move */
+/* the ping of the servers: five threads that ask this computer */
+static void fn_vTestPing(void)
+{
+    CUnknown005663E0 oServer(5, "127.0.0.1", "local", 1);
+    int              iPing;
+    int              iWait;
+
+    for (iPing = 0; iPing < 5; iPing++)
+        oServer.FUN_005663E0();
+    for (iPing = 0; iPing < 5; iPing++)
+    {
+        for (iWait = 0; iWait < 500 && oServer.m_p_iResults[iPing] == -1; iWait++)
+            SDL_Delay(10);
+        M_CHECK(oServer.m_p_iResults[iPing] >= 0 && oServer.m_p_iResults[iPing] < 2000, iPing, oServer.m_p_iResults[iPing]);
+    }
+}
+
 static void fn_vTestSections(void)
 {
     unsigned char a_ucSource[16];
@@ -866,6 +883,7 @@ int main(void)
 
     fn_vTestNumbers();
     fn_vTestSections();
+    fn_vTestPing();
     fn_vTestData();
     fn_vTestMessages();
 

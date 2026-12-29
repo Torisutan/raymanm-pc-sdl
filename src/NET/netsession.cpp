@@ -1,6 +1,5 @@
 #include "NET/netshared.hpp"
 #include "NET/netserverway.hpp"
-#include <windows.h>
 #include <malloc.h>
 #include <time.h>
 #include "GAM/GameITF.h"

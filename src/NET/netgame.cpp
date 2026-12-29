@@ -1,5 +1,4 @@
 #include "NET/netgame.hpp"
-#include <winsock2.h>
 #include "NET/netsession.h"
 
 char             *DAT_006276C8 = NULL;
@@ -8,16 +7,12 @@ CUnknown00595908 *DAT_006276CC = NULL;
 /* 0x004A3E60 */
 bool FUN_004A3E60(char *szText)
 {
-    WSADATA stData;
-
     if (szText)
     {
         DAT_006276C8 = (char *)FUN_0049CB30(129);
         strncpy(DAT_006276C8, szText, 129);
     }
-    if (WSAStartup(2, &stData))
-        return false;
-    return true;
+    return NET_fn_bStartSockets();
 }
 
 /* 0x004A3EB0 */
@@ -25,9 +20,7 @@ bool FUN_004A3EB0(void)
 {
     FUN_0049CB70(DAT_006276C8);
     DAT_006276C8 = NULL;
-    if (WSACleanup())
-        return false;
-    return true;
+    return NET_fn_bStopSockets();
 }
 
 /* 0x004A3EE0 */

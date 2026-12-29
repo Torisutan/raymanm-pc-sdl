@@ -2,7 +2,9 @@
 #define NET_NETGAME_HPP
 
 #include "NET/netgamestl.hpp"
-#include <winsock2.h>
+#include <SDL3/SDL_mutex.h>
+#include <SDL3/SDL_thread.h>
+#include "NET/Specif/Socket.h"
 #include <stdio.h>
 #include "NET/netgameapi.hpp"
 
@@ -412,7 +414,7 @@ public:
     CCurMessage *FUN_00564D90(unsigned char ucType);
     unsigned char FUN_00564FD0(void);
     ExtAlloc::list<CCurMessage *> m_oMessages;
-    HANDLE                        m_hMutex;
+    SDL_Mutex                    *m_hMutex;
 };
 
 class clMessage : public virtual ExtAlloc::OverrideAllocOperators
@@ -673,8 +675,7 @@ class CServerPingEx : public virtual ExtAlloc::OverrideAllocOperators
 public:
     CServerPingEx(void);
     virtual ~CServerPingEx();
-    static void FUN_00565D60(void);
-    int FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout, HANDLE hStop);
+    int FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout, SDL_Semaphore *hStop);
 };
 
 class CUnknown00565ED0 : public virtual ExtAlloc::OverrideAllocOperators
@@ -688,13 +689,13 @@ public:
     bool FUN_00566050(const char *szAddress);
     bool FUN_00566090(int iResult);
     bool FUN_005660D0(void);
-    bool          m_bStarted;
-    HANDLE        m_hMutex;
-    HANDLE        m_hStop;
-    HANDLE        m_hStopped;
-    int          *m_p_iResult;
-    unsigned long m_ulAddress;
-    HANDLE        m_hThread;
+    bool           m_bStarted;
+    SDL_Semaphore *m_hMutex;    /* of 1: a mutex that can be waited for with a time limit */
+    SDL_Semaphore *m_hStop;
+    SDL_Semaphore *m_hStopped;
+    int           *m_p_iResult;
+    unsigned long  m_ulAddress;
+    SDL_Thread    *m_hThread;
 };
 
 class CUnknown005663E0 : public virtual ExtAlloc::OverrideAllocOperators

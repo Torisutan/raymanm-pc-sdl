@@ -1,4 +1,3 @@
-#include <winsock2.h>
 #include "NET/netgamesocket.hpp"
 #include "NET/netgamesocket.h"
 #include "NET/netsession.h"

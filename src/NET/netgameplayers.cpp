@@ -9,10 +9,8 @@ CUnknown0055A290 *DAT_00766210;
 /* 0x0055A020 */
 int FUN_0055A020(void)
 {
-    WSADATA stData;
-
     DAT_00766210 = NULL;
-    if (WSAStartup(2, &stData) != 0)
+    if (!NET_fn_bStartSockets())
         return -1;
     DAT_00766210 = new CUnknown0055A290;
     return 1;
@@ -23,7 +21,7 @@ int FUN_0055A0C0(void)
 {
     delete DAT_00766210;
     DAT_00766210 = NULL;
-    WSACleanup();
+    NET_fn_bStopSockets();
     return 1;
 }
 

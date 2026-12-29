@@ -1,4 +1,3 @@
-#include <winsock2.h>
 #include "NET/netgame.hpp"
 
 /* 0x00565210 */
