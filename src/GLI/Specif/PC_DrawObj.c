@@ -1640,7 +1640,7 @@ void FUN_00413AB0(void *p_vElement)
             ucSinusSize += (unsigned char)((p_stBuffers->ulVertexFormat & 0xF00) >> 7);
         if (p_stBuffers->ulVertexFormat & 0x40)
             ucSinusSize++;
-        p_xSinusVertex = p_stBuffers->d_xVertex;
+        p_xSinusVertex = p_stBuffers->d_xVertex + p_stBuffers->lFirstVertex * ucSinusSize;    /* retail: the first ones of the buffer */
         for (i = 0; i < (short)p_stBuffers->lNbVertices; i++)
         {
             GLI_vSinusEffetOn3DVertex(p_xSinusVertex);
