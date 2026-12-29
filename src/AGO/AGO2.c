@@ -135,10 +135,10 @@ AGO2_Part *AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D *Position, AGO_
     p->AnimTime = (long)g_ffFrameTime;
     p->fAnimTimeScale = 1.0f;
     p->ulBaseID = ulParticleType;
-    p1 = (float *)&p->Position; p2 = (float *)Position;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    p1 = (float *)&p->Position; p2 = (float *)Position;     /* most callers have vectors of three */
+    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = 1.0f;
     p1 = (float *)&p->Direction; p2 = (float *)Direction;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = 1.0f;
     p->pMaterial1 = (long)pMaterial1;
     p->pMaterial2 = (long)pMaterial2;
     p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;

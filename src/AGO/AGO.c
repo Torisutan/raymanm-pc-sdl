@@ -3349,14 +3349,9 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
     float Direction[3];
     int i;
     float scale;
-    AGO_V4D stPosition, stDirection;
     g_AGO_AnimTimeScale = 1.0f;
     Copy_a3f_Array(Pos, p_stPosition);
     Copy_a3f_Array(Direction, p_stDirection);
-    *(MTH3D_tdstVector *)&stPosition = *p_stPosition;
-    stPosition.xW = 1.0f;
-    *(MTH3D_tdstVector *)&stDirection = *p_stDirection;
-    stDirection.xW = 1.0f;
     switch (PartType)
     {
     case 68:
@@ -3750,7 +3745,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
         AGO_gExtraParameter1[1] = 1.0f;
         AGO2_vClearParticlesOfThatTypeWithChannel(15, can);
-        p = AGO2_vCreatePart(15, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        p = AGO2_vCreatePart(15, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
         if (p)
         {
             p->Channel = can;
@@ -3780,7 +3775,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
         AGO_gExtraParameter1[1] = 1.0f;
         AGO2_vClearParticlesOfThatTypeWithChannel(16, can);
-        p = AGO2_vCreatePart(16, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        p = AGO2_vCreatePart(16, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
         if (p)
         {
             p->Channel = can;
@@ -3917,13 +3912,13 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
     case 3004:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(4, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(4, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
     case 3005:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(5, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(5, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
     case 3006:
@@ -3934,7 +3929,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
             AGO2_vClearParticlesOfThatType(6);
             break;
         }
-        AGO2_vCreatePart(6, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(6, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
     case 3007:
@@ -3945,19 +3940,19 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
             AGO2_vClearParticlesOfThatType(7);
             break;
         }
-        AGO2_vCreatePart(7, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(7, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
     }
     break;
     case 3100:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(10, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(10, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
     case 3101:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(13, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(13, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
     case 3102:
@@ -3982,7 +3977,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
             if (!AGO2_bIsTypeAlreadyExists(15))
             {
                 can = (unsigned int)p_stDirection->xX;
-                AGO2_vCreatePart(15, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 1.2f, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, can);
+                AGO2_vCreatePart(15, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 1.2f, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, can);
             }
         }
     }
@@ -3998,7 +3993,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
         if (AGO_bPrevAGOWasExtraParam)
         {
-            AGO2_vCreatePart(15, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+            AGO2_vCreatePart(15, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
         }
     }
     break;
@@ -4009,20 +4004,20 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         {
             if (AGO_gExtraMaterial != hVisualMaterial)
                 AGO_vCreatePart(0x10000, p_stPosition, NULL, 2.0f, 1.5f * parameter, 1.5f * parameter, AGO_gExtraMaterial);
-            AGO2_vCreatePart(14, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+            AGO2_vCreatePart(14, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
         }
     }
     break;
     case 3200:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(11, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(11, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
     case 3201:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(12, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
+        AGO2_vCreatePart(12, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 1);
     }
     break;
     case 3008:
@@ -4030,7 +4025,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
     case 3009:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(8, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, AGO_gExtraMaterial, 0.0f, 0.0f, 0.0f, 0.0f, NULL, 10);
+        AGO2_vCreatePart(8, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, AGO_gExtraMaterial, 0.0f, 0.0f, 0.0f, 0.0f, NULL, 10);
     }
     break;
     case 3010:
@@ -4124,19 +4119,19 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
     case 4003:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(17, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 20);
+        AGO2_vCreatePart(17, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 20);
     }
     break;
     case 4010:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(18, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 0);
+        AGO2_vCreatePart(18, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 0.0f, 0.0f, 0.0f, NULL, 0);
     }
     break;
     case 4011:
     {
         AGO_V4D Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(18, &stPosition, &stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 1.0f, 0.0f, 0.0f, NULL, 0);
+        AGO2_vCreatePart(18, (AGO_V4D*)p_stPosition, (AGO_V4D*)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, 1.0f, 0.0f, 0.0f, NULL, 0);
     }
     break;
     case 4012:
