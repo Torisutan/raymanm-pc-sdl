@@ -30,17 +30,15 @@ void CUnknown005956A0::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po
             unsigned long     ulTarget = FUN_00544830(po_Bits);
             unsigned long     ulUnknown1 = FUN_00544830(po_Bits);
             unsigned long     ulUnknown2 = FUN_00544830(po_Bits);
-            unsigned long     ulLength = FUN_00544830(po_Bits);
             char              a256_cText[256];
             CUnknown005451A0 *po_New;
 
-            FUN_00544920(po_Bits, (unsigned char *)a256_cText, ulLength * 8);
+            fn_vReadLongText(po_Bits, a256_cText, sizeof(a256_cText));
             po_New = new CUnknown005451A0(72);
             po_New->FUN_00542290(4, 3);
             po_New->FUN_00542290(ulUnknown1, 32);
             po_New->FUN_00542290(ulUnknown2, 32);
-            po_New->FUN_00542290(strlen(a256_cText), 32);
-            FUN_00544C90(po_New, (unsigned char *)a256_cText, strlen(a256_cText) * 8);
+            fn_vWriteLongText(po_New, a256_cText);
             fn_vUnknownInlinedSendTo(ulTarget, po_New);
             break;
         }

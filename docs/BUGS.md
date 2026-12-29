@@ -37,6 +37,7 @@
 | 33 | `GAM/Basic.c` `fn_lAToI`, the number behind the name of a level | The test for a wrong text can never be true (`< '0'` and `> '9'`), so the error is never reported. | `or`. |
 | 34 | `AGO/AGO.c` `AGO_vAddParticleContd`, particles of the second kind | They take a position and a direction of four numbers and get vectors of three: the fourth is read from behind the variable. Nothing uses it. | Vectors of four numbers, the last one 1 as in the original's other call. |
 | 35 | `GLI/DevVpt.c` `GLD_bClearDevice` | The device's number of 16 bits is read as one of 32. | Read as what it is. |
+| 36 | `NET/netflags.cpp` `CUnknown00598620::fv_vUnknown4`, `NET/netserverflags.cpp` `CUnknown005956A0::fv_vUnknown4`, a player's name for one who joins | The length is multiplied by 8 for functions that count in bytes. The sender adds what lies in memory behind the name; the receiver, which does not check the length, writes a name of more than 32 letters, or whatever a changed message holds, over its stack. | As many bytes as before, so that both programs still understand each other, but zero behind the name; the receiver takes what fits. |
 
 # Original bugs still open
 

@@ -101,6 +101,23 @@ unsigned int FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, int iNbBits)
     return uiLength;
 }
 
+/* a text as fn_vWriteLongText writes it, cut to its buffer; nothing if the message is shorter than it says */
+void fn_vReadLongText(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSize)
+{
+    unsigned long ulLength = FUN_00544830(po_Bits);
+    unsigned int  uiNb = ulLength < uiSize ? ulLength : uiSize - 1;
+
+    szText[0] = 0;
+    if (po_Bits->m_iNbBits < 0 || ulLength > (unsigned int)po_Bits->m_iNbBits / 64)
+    {
+        po_Bits->m_iNbBits = 0;
+        return;
+    }
+    FUN_00544920(po_Bits, (unsigned char *)szText, uiNb);
+    szText[uiNb] = 0;
+    FUN_005449F0(po_Bits, (ulLength * 8 - uiNb) * 8);
+}
+
 /* 0x005449F0 */
 void FUN_005449F0(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
 {
@@ -176,6 +193,17 @@ void FUN_00544CC0(CUnknown00544A40 *po_Bits, const unsigned char *p_ucData, unsi
         FUN_00544B60(po_Bits, *p_ucData++, 8);
     if (uiRest)
         FUN_00544B60(po_Bits, *p_ucData >> (8 - uiRest), uiRest);
+}
+
+/* a text with its length in 32 bits; eight bytes for each letter as in the original, which took bits for bytes: zero behind the text */
+void fn_vWriteLongText(CUnknown00544A40 *po_Bits, const char *szText)
+{
+    unsigned int uiLength = strlen(szText);
+
+    FUN_00544B00(po_Bits, uiLength);
+    FUN_00544C90(po_Bits, (const unsigned char *)szText, uiLength);
+    for (uiLength *= 7; uiLength != 0; uiLength--)
+        FUN_00544B60(po_Bits, 0, 8);
 }
 
 /* 0x00544D20 */

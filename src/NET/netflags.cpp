@@ -99,8 +99,7 @@ void CUnknown00598620::fv_vUnknown4(CUnknown00544800 *po_Bits)
                 FUN_00544B00(po_New, lOther);
                 FUN_00544B00(po_New, lPlayer);
                 FUN_00544B00(po_New, lOwn);
-                FUN_00544B00(po_New, strlen(szName));
-                FUN_00544C90(po_New, (const unsigned char *)szName, strlen(szName) * 8);
+                fn_vWriteLongText(po_New, szName);
                 FUN_00548080(po_New);
             }
             else
@@ -112,9 +111,8 @@ void CUnknown00598620::fv_vUnknown4(CUnknown00544800 *po_Bits)
             char a256_cName[256];
             long lPlayer = FUN_00544830(po_Bits);
             long lUnknown = FUN_00544830(po_Bits);
-            long lLength = FUN_00544830(po_Bits);
 
-            FUN_00544920(po_Bits, (unsigned char *)a256_cName, lLength * 8);
+            fn_vReadLongText(po_Bits, a256_cName, sizeof(a256_cName));
             if (lPlayer != 0xFF)
             {
                 CUnknown005984E0 *po_Player = DAT_007661E4->fv_poUnknown8(lPlayer);
