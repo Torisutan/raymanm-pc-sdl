@@ -524,7 +524,7 @@ public:
 class clResult
 {
 public:
-    virtual ~clResult();
+    virtual ~clResult() {}
 };
 
 class clPlayerResult : public virtual ExtAlloc::OverrideAllocOperators
