@@ -170,7 +170,7 @@ void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po
     char          a256_cName[260];
 
     FUN_0054CEB0(po_Bits, oFlags);
-    FUN_005449C0(po_Bits, a256_cName, 8);
+    FUN_005449C0(po_Bits, a256_cName, sizeof(a256_cName), 8);
 
     CUnknownMap<unsigned long, tdstUnknown00548C80 *>::iterator oIt = m_oTypes.find(oType.m_ulFlag);
 

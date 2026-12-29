@@ -9,7 +9,7 @@
 
 typedef struct tdstChatLine_
 {
-    char szText[0x20];
+    char szText[0x20 + 1];
     char szName[0x10];
     float xTime;
 } tdstChatLine;
@@ -145,7 +145,7 @@ void FUN_004403d0(char *_szName, char *_szText)
         memmove(&DAT_00852780[0], &DAT_00852780[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
         cLine = CHAT_C_NbLines - 1;
     }
-    strcpy(DAT_00852780[cLine].szText, _szText);
-    strcpy(DAT_00852780[cLine].szName, _szName);
+    sprintf(DAT_00852780[cLine].szText, "%.32s", _szText);
+    sprintf(DAT_00852780[cLine].szName, "%.15s", _szName);
     DAT_00852780[cLine].xTime = CHAT_C_xLineDuration;
 }

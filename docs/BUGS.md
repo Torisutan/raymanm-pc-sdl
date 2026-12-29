@@ -38,6 +38,7 @@
 | 34 | `AGO/AGO.c` `AGO_vAddParticleContd`, particles of the second kind | They take a position and a direction of four numbers and get vectors of three: the fourth is read from behind the variable. Nothing uses it. | Vectors of four numbers, the last one 1 as in the original's other call. |
 | 35 | `GLI/DevVpt.c` `GLD_bClearDevice` | The device's number of 16 bits is read as one of 32. | Read as what it is. |
 | 36 | `NET/netflags.cpp` `CUnknown00598620::fv_vUnknown4`, `NET/netserverflags.cpp` `CUnknown005956A0::fv_vUnknown4`, a player's name for one who joins | The length is multiplied by 8 for functions that count in bytes. The sender adds what lies in memory behind the name; the receiver, which does not check the length, writes a name of more than 32 letters, or whatever a changed message holds, over its stack. | As many bytes as before, so that both programs still understand each other, but zero behind the name; the receiver takes what fits. |
+| 37 | `NET/netbits.cpp` `FUN_005449C0`, `GAM/Chat.c` `FUN_004403d0`, a line of the chat | The length in the message (up to 255) is not compared with the buffer: a name of more than 31 letters is written over the stack of every player, one of more than 15 or a text of more than 31 over the next line of the chat. | Cut to the buffers; the chat has room for the 32 letters that can be typed. |
 
 # Original bugs still open
 

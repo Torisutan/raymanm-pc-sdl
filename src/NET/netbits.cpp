@@ -92,13 +92,21 @@ void FUN_00544970(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned i
 }
 
 /* 0x005449C0 */
-unsigned int FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, int iNbBits)
+unsigned int FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSize, int iNbBits)
 {
     unsigned int uiLength = FUN_005448A0(po_Bits, iNbBits);
+    unsigned int uiNb = uiLength < uiSize ? uiLength : uiSize - 1;
 
-    FUN_00544920(po_Bits, (unsigned char *)szText, uiLength);
-    szText[uiLength] = 0;
-    return uiLength;
+    szText[0] = 0;
+    if (po_Bits->m_iNbBits < (int)(uiLength * 8))
+    {
+        po_Bits->m_iNbBits = 0;
+        return 0;
+    }
+    FUN_00544920(po_Bits, (unsigned char *)szText, uiNb);
+    szText[uiNb] = 0;
+    FUN_005449F0(po_Bits, (uiLength - uiNb) * 8);
+    return uiNb;
 }
 
 /* a text as fn_vWriteLongText writes it, cut to its buffer; nothing if the message is shorter than it says */

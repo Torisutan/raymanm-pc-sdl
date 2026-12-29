@@ -57,7 +57,7 @@ long          FUN_00544870(CUnknown00544800 *po_Bits, unsigned int uiNbBits);
 unsigned long FUN_005448A0(CUnknown00544800 *po_Bits, int iNbBits);
 void          FUN_00544920(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned int uiNbBytes);
 void          FUN_00544970(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned int uiNbBits);
-unsigned int  FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, int iNbBits);
+unsigned int  FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSize, int iNbBits);
 void          fn_vReadLongText(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSize);
 void          FUN_005449F0(CUnknown00544800 *po_Bits, unsigned int uiNbBits);
 void          FUN_00544B00(CUnknown00544A40 *po_Bits, unsigned long ulValue);

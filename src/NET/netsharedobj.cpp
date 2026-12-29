@@ -404,8 +404,8 @@ void CUnknown006276B4::fv_vUnknown4(CUnknown00544800 *po_Bits)
     char szName[32];
     char szText[256];
 
-    FUN_005449C0(po_Bits, szName, 8);
-    FUN_005449C0(po_Bits, szText, 8);
+    FUN_005449C0(po_Bits, szName, sizeof(szName), 8);
+    FUN_005449C0(po_Bits, szText, sizeof(szText), 8);
     FUN_004403d0(szName, szText);
 }
 
