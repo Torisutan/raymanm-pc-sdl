@@ -75,9 +75,10 @@ Read in its data (`MenuBin/fix.lvl` for the texts, `menu.lvl` for the scripts); 
   `MapName`, `GameMode`, `ModeOfPlay`, `MatchTime`, `MatchPoints`, `MatchWeapons`, `LapNumber`, `BonusMode`, `KillTime`, `NbPlayer`, `Start`.
 - "Waiting for other players": four players, each "Loading ...", "Ready to play" or "Not connected !". "ESC = Cancel & Back".
 
-All 16 race and all 13 battle levels have network commands; in Rayman M only the races do. The data asks for a newer engine: its header
-names 908 procedures, 517 functions and 186 of a third kind where Rayman M has 866, 490 and 182, and the numbers of the network
-commands are others. The engine of Rayman M cannot run it as it is.
+The battle levels have the texts of a network game too ("Waiting for Connection ...", "There are not enough connected players to play",
+"Waiting for Server response"), which Rayman M has for races only. Which commands their scripts call was not found out: the data asks
+for a newer engine, whose commands have other numbers. Its header names 908 procedures, 517 functions and 186 of a third kind where
+Rayman M has 866, 490 and 182. The engine of Rayman M cannot run it as it is.
 
 ## Threads and clocks
 
