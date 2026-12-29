@@ -400,24 +400,24 @@ public:
     bool FUN_0048F2E0(unsigned int uiSize);
     bool f_bStart(CUnknown0048EB10 *po_Stream)
     {
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         m_poStream = po_Stream;
         m_bSecondHalf = true;
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         m_bUnknown2C = true;
         return FUN_0047DD40(ms_iUnknown005843B0, ms_iUnknown0058439C);
     }
     void f_vSetStream(CUnknown0048EB10 *po_Stream)
     {
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         m_poStream = po_Stream;
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
     }
     void f_vSetSilent(bool bSilent)
     {
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         m_bSilent = bSilent;
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
     }
     float             m_fPan;
     CUnknown0048EB10 *m_poStream;
@@ -425,7 +425,6 @@ public:
     int               m_iNbBytes;       /* given to the buffer and not yet played */
     bool              m_bSecondHalf;
     bool              m_bSilent;
-    CCritSect         m_oCritSect;
 };
 
 class CUnknown0048EB10 : public CUnknown0046FD30
@@ -584,7 +583,6 @@ public:
     void FUN_0047C920(CPCStreamWavResObj *po_Other);
     void FUN_0047D050(const sstring *po_Name, CNotifTarget *po_Target);
     CSrcFlow         *m_poFlow;
-    CCritSect         m_oCritSect;
     CSrcFlow         *m_poFile;
     CUnknown00584770 *m_poSource;
     CPCStreamWavResObj *m_poNext;
@@ -597,6 +595,8 @@ public:
     CNotifTarget     *m_poNameTarget;
     const sstring    *m_poName;
     int               m_iPos;
+    CPCStreamWavResObj *m_poNextStream;
+    static CPCStreamWavResObj *ms_poFirstStream;   /* all of them: one that goes is taken out of the others' m_poNext */
 };
 }
 

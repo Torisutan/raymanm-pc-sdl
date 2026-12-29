@@ -54,7 +54,6 @@ public:
     CActorObj   *m_poActor;
     typedef CActorVarPtrMap tdoVars;
     tdoVars      m_oVars;
-    CCritSect    m_oCritSect;
 };
 }
 

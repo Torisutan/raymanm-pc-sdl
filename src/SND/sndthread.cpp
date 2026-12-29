@@ -2,6 +2,8 @@
 #include "SND/smap.hpp"
 #include "SND/sndthread.hpp"
 
+usnd::CCritSect usnd::g_oPlayCritSect;
+
 struct tdstCritSect
 {
     SDL_Mutex *m_p_stMutex;

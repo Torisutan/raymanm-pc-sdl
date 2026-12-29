@@ -25,7 +25,7 @@ usnd::CActorProgramContext::~CActorProgramContext()
 /* 0x00474250 */
 void usnd::CActorProgramContext::fv_uiGetAllRunningObjs(slist<CResObj *> &ro_Objs)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
 
     for (CResObjState *po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
         ro_Objs.push_back(po_State->m_poObj);
@@ -34,7 +34,7 @@ void usnd::CActorProgramContext::fv_uiGetAllRunningObjs(slist<CResObj *> &ro_Obj
 /* 0x00474310 */
 bool usnd::CActorProgramContext::fv_bGetRunningObjUserData(CResObj &ro_Obj, sstring &ro_Name, unsigned int &rui_Id)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
     CResObjState *po_State = FUN_00474BF0(ro_Obj);
 
     if (!po_State)
@@ -67,7 +67,7 @@ void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, const sstrin
 /* 0x00474530 */
 void usnd::CActorProgramContext::fv_vUnknown2(const sstring &ro_Name, slist<CResObj *> &ro_Objs)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
 
     for (CResObjState *po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
     {
@@ -88,7 +88,7 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
         if (po_State->m_iNbRefs == 0 && !po_State->FUN_00482290())
             DAT_00626D48[uiNb++] = po_State;
     }
-    m_oCritSect.f_vEnter();
+    g_oPlayCritSect.f_vEnter();
 
     CResObjState *po_Last = 0;
 
@@ -106,7 +106,7 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
         if (ms_poNotifTarget)
             ms_poNotifTarget->fv_vUnknown1(m_poActor, po_State->m_poObj);
     }
-    m_oCritSect.f_vLeave();
+    g_oPlayCritSect.f_vLeave();
     for (ui = 0; ui < uiNb; ui++)
     {
         po_State = DAT_00626D48[ui];
@@ -157,7 +157,7 @@ void usnd::CActorProgramContext::fv_vCallHandler(const sstring &ro_Name, void *p
 /* 0x004749E0 */
 void usnd::CActorProgramContext::fv_vAddRunningObjRef(CResObj &ro_Obj)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
     CResObjState *po_State = FUN_00474BF0(ro_Obj);
 
     po_State->m_iNbRefs++;
@@ -166,7 +166,7 @@ void usnd::CActorProgramContext::fv_vAddRunningObjRef(CResObj &ro_Obj)
 /* 0x00474A50 */
 void usnd::CActorProgramContext::fv_vReleaseRunningObjRef(CResObj &ro_Obj)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
     CResObjState *po_State = FUN_00474BF0(ro_Obj);
 
     po_State->m_iNbRefs--;
@@ -175,7 +175,7 @@ void usnd::CActorProgramContext::fv_vReleaseRunningObjRef(CResObj &ro_Obj)
 /* 0x00474AC0 */
 void usnd::CActorProgramContext::f_vRefresh(void)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
 
     for (CResObjState *po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
         m_poActor->f_vRefreshObjState(*po_State, false);
@@ -184,7 +184,7 @@ void usnd::CActorProgramContext::f_vRefresh(void)
 /* 0x00474B40 */
 CResObjState *usnd::CActorProgramContext::FUN_00474B40(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent)
 {
-    CCritSectUser oUser(m_oCritSect);
+    CCritSectUser oUser(g_oPlayCritSect);
     CResObjState *po_State = CResObjStatePool::fs_roGetInst().f_poGetAState();
 
     po_State->f_vSetValue(ro_Obj, ro_Name, po_Parent);

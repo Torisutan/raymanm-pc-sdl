@@ -96,9 +96,9 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             ((CBoolRefParam *)pv_Param)->f_vSetValue(true);
         break;
     case 5:
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         FUN_004813A0(*((tdstHandlerCall *)pv_Param)->m_poName, ((tdstHandlerCall *)pv_Param)->m_pvParams);
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         break;
     case 14:
         po_Handler = FUN_00481CA0().f_roGetHdlrMgr().f_poGetCmdHdlr(14);
@@ -130,14 +130,14 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             f_vInterpretHdlr(*po_Handler, pv_Param, so_Name);
         break;
     case 0x3E8:
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         FUN_00481370((CProgramContext *)pv_Param);
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         break;
     case 0x3E9:
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         FUN_00481890(m_poContext, ro_Data.m_oHdr);
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         break;
     case 0x3EA:
         {
@@ -151,18 +151,18 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         FUN_004813A0(*((tdstHandlerCall *)pv_Param)->m_poName, ((tdstHandlerCall *)pv_Param)->m_pvParams);
         break;
     case 0x3EC:
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         m_poContext->fv_vReleaseRunningObjRef(*this);
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         break;
     case 0x3EF:
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         FUN_00481B70(m_poContext, ro_Data.m_oHdr);
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         break;
     case 0x3ED:
         {
-            m_oCritSect.f_vEnter();
+            g_oPlayCritSect.f_vEnter();
 
             tdstStartTimer *p_stStart = (tdstStartTimer *)pv_Param;
             unsigned int uiIdType = p_stStart->m_uiIdType;
@@ -173,17 +173,17 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 
             if (uiIdType == 1 && p_uiId)
                 *p_uiId = uiId;
-            m_oCritSect.f_vLeave();
+            g_oPlayCritSect.f_vLeave();
         }
         break;
     case 0x3EE:
-        m_oCritSect.f_vEnter();
+        g_oPlayCritSect.f_vEnter();
         {
             unsigned int uiId = *(unsigned int *)pv_Param;
 
             m_oTimers.FUN_00480F60(uiId);
         }
-        m_oCritSect.f_vLeave();
+        g_oPlayCritSect.f_vLeave();
         break;
     }
 }

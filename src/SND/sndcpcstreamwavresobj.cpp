@@ -3,6 +3,8 @@
 
 using namespace usnd;
 
+CPCStreamWavResObj *usnd::CPCStreamWavResObj::ms_poFirstStream;
+
 /* 0x0047C4A0 */
 usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
     : CUnknown00486020(ro_ResData), m_poSource(NULL), m_poNext(NULL), m_poEndTarget(NULL), m_poLoopTarget(NULL), m_poAllTarget(NULL),
@@ -25,11 +27,27 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
 
     if (po_Edi->m_p_stFormat->m_uwFormat == sUnknown0047DA30::ms_iUnknown00583F74)
         m_poSource = new CUnknown0047D990(m_poFlow);
+
+    CCritSectUser oUser(g_oPlayCritSect);
+
+    m_poNextStream = ms_poFirstStream;
+    ms_poFirstStream = this;
 }
 
 /* 0x0047C780 */
 usnd::CPCStreamWavResObj::~CPCStreamWavResObj()
 {
+    CCritSectUser oUser(g_oPlayCritSect);
+
+    for (CPCStreamWavResObj **ppo_Stream = &ms_poFirstStream; *ppo_Stream;)
+    {
+        if ((*ppo_Stream)->m_poNext == this)
+            (*ppo_Stream)->m_poNext = NULL;
+        if (*ppo_Stream == this)
+            *ppo_Stream = m_poNextStream;
+        else
+            ppo_Stream = &(*ppo_Stream)->m_poNextStream;
+    }
     if (m_pvHandle)
     {
         m_poSample->fv_vUnknownC(m_pvHandle);
@@ -77,19 +95,16 @@ void usnd::CPCStreamWavResObj::FUN_0047C920(CPCStreamWavResObj *po_Other)
 /* 0x0047CB10 */
 void usnd::CPCStreamWavResObj::fv_vNotify(void *pv_Sender, void *pv_Param)
 {
+    CCritSectUser oUser(g_oPlayCritSect);
+
     if (m_poNext)
     {
-        m_oCritSect.f_vEnter();
         if (!m_pvHandle)
-        {
-            m_oCritSect.f_vLeave();
             return;
-        }
         ((CUnknown00486E80 *)m_poSample)->m_oMarkers.FUN_00486880();
         m_poNext->FUN_0047C920(this);
         m_poSample = NULL;
         m_pvHandle = NULL;
-        m_oCritSect.f_vLeave();
         if (m_poEndTarget)
         {
             m_poEndTarget->fv_vNotify(pv_Sender, pv_Param);
@@ -113,7 +128,7 @@ void usnd::CPCStreamWavResObj::fv_vNotify(void *pv_Sender, void *pv_Param)
 /* 0x0047CC20 */
 void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 {
-    m_oCritSect.f_vEnter();
+    g_oPlayCritSect.f_vEnter();
     switch (uiCmd)
     {
     case 0:
@@ -247,7 +262,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
         break;
     }
-    m_oCritSect.f_vLeave();
+    g_oPlayCritSect.f_vLeave();
 }
 
 /* 0x0047D050 */
@@ -269,7 +284,7 @@ void usnd::CPCStreamWavResObj::FUN_0047D050(const sstring *po_Name, CNotifTarget
 /* 0x0047D110 */
 void usnd::CPCStreamWavResObj::fv_vPlay(void)
 {
-    m_oCritSect.f_vEnter();
+    g_oPlayCritSect.f_vEnter();
 
     CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
 
@@ -301,5 +316,5 @@ void usnd::CPCStreamWavResObj::fv_vPlay(void)
     FUN_00486DB0(m_o2DParams.m_fVol);
     if (!m_poSample->fv_bUnknown14(m_pvHandle))
         m_pvHandle = NULL;
-    m_oCritSect.f_vLeave();
+    g_oPlayCritSect.f_vLeave();
 }

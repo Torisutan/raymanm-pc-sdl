@@ -142,7 +142,6 @@ public:
     tdpfn_poGetFn    m_pfnGetFn;
     bool             m_bUnknown34;
     bool             m_bInitialised;
-    CCritSect        m_oCritSect;
     CProgramContext *m_poContext;
 };
 

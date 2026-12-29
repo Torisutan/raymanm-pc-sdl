@@ -26,6 +26,10 @@ public:
     unsigned int m_uiCritSect;
 };
 
+/* One for the programs, the actors' lists, the streams and their buffers: the game's thread goes through them
+   from the program to the buffer, the sound's thread from the buffer to the program. */
+extern CCritSect g_oPlayCritSect;
+
 class CCritSectUser
 {
 public:
