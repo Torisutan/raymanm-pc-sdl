@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include "GAM/Edition.h"
 #include "FON/FonPub.h"
 #include "COL/COL.h"
 #include <string.h>
@@ -354,7 +355,12 @@ tdstNodeInterpret *fn_p_stStringProc(HIE_tdstSuperObject *p_SuperObjPerso, tdstN
 		break;
 	case eProc_StringAddChar:
 	case eProc_StringReplaceChar:
-		if (wAffectedPos >= 0 && wAffectedPos < wStringLength)
+		/* Rayman Arena writes at the end of the text too: the text grows, whichever of the two it is */
+		if (GAM_g_eEdition == GAM_eRaymanArena && pszString != NULL && wAffectedPos == wStringLength)
+			eProcedureId = eProc_StringAddChar;
+		else if (wAffectedPos >= wStringLength)
+			wAffectedPos = -1;
+		if (wAffectedPos >= 0)
 		{
 			M_EvalNextParameter(&stParam);
 			wNewCharacter = (short)M_GetSetParam_lValue(&stParam);
