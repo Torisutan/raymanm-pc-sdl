@@ -90,5 +90,5 @@ same length in Arena, and four sizes differ:
 | 0x95 | 0x4C | 0x48 | not named yet |
 | 0xBE | 0x24 | 0x0E | by its place and size the key frame of an animation (`tdstKeyFrame_`): stored more tightly in Arena |
 
-Open: what the bits of the new byte mean, the two types at the end of the table, and types of the same size whose fields differ. Other
+Open: what the bits of the new byte mean, the two types at the end of the table, and types of the same size without pointers whose fields differ (those with pointers are the same: `LEVELDATA.md`). Other
 shifts belong to objects of the network and the sound library, which are not in the files.

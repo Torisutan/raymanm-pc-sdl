@@ -133,8 +133,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   Then stop and show the user before step 2
   - [x] the numbers of its script commands paired with those of Rayman M (`docs/ARENA.md`)
   - [x] the edition recognised at the start; numbers read from the scripts go through the edition's table; Rayman M unchanged
-  - [ ] what the files hold: a walk from the engine's roots along the typed pointers reaches every pointer of the `.ptr` tables of all
-    levels of Rayman M (rules for lists with a count, unions and untyped pointers)
+  - [x] what the files hold: a walk from the engine's roots along the typed pointers reaches every pointer of all levels, both
+    editions; the structures by module and what their declarations do not say (`docs/LEVELDATA.md`)
   - [ ] loaders for each module (decision 9; the item of Phase 6 done early): Rayman M first, on 32-bit, beside the relocated image
     until every pointer of the `.ptr` tables is reached
   - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
@@ -184,7 +184,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 1: the module loaders (decision 9), Rayman M first. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 1: the module loaders (decision 9), Rayman M first, after `docs/LEVELDATA.md`; before them the two wrongly typed pointers named there. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
