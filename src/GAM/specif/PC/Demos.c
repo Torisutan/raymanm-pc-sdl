@@ -419,11 +419,6 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
     gp_DEMO_CurrentPosInMemory += 2;
     Demo_Flag &= 0x7FFF;
-    {
-        char szOutputMsg[8];
-
-        sprintf(szOutputMsg, "%2d\n", Demo_Flag);
-    }
     switch (Demo_Flag)
     {
     case 4:
@@ -1048,13 +1043,10 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         }
         if ((Demo_Flag & 1) == 1)
         {
-            char szOutputMsg[8];
-
             memcpy(&uwDelta, gp_DEMO_CurrentPosInMemory, 2);
             gp_DEMO_CurrentPosInMemory += 2;
             g_ulDEMO_ElapsedDemoTimerCount += uwDelta;
             gl_DEMO_CurrentFrame++;
-            sprintf(szOutputMsg, "CF:%4d\n", gl_DEMO_CurrentFrame);
         }
         if ((Demo_Flag & 0x10) == 0x10)
         {
@@ -1099,11 +1091,8 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
             wStateNumber = p_stListElement->wStateNumber;
         if ((Demo_Flag & 4) == 4)
         {
-            char szOutputMsg[8];
-
             memcpy(&uwForcedFrame, gp_DEMO_CurrentPosInMemory, 2);
             gp_DEMO_CurrentPosInMemory += 2;
-            sprintf(szOutputMsg, "%4d\n", uwForcedFrame);
             p_stListElement->uwCurrentFrame = uwForcedFrame;
         }
         else
