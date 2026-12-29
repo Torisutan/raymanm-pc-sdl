@@ -40,7 +40,10 @@ bool clInternetSocket::FUN_00555370(void)
         }
     }
     if (g_poSocketsClosed->empty())
+    {
         delete g_poSocketsClosed;
+        g_poSocketsClosed = NULL;
+    }
     return bWaiting;
 }
 
@@ -601,7 +604,7 @@ bool clInternetSocket::FUN_005563A0(void)
         stLinger.l_onoff = 1;
         stLinger.l_linger = 0;
         FUN_005562D0(SOL_SOCKET, SO_LINGER, (const char *)&stLinger, sizeof(stLinger));
-        m_hSocket = NET_C_hNoSocket;
+        FUN_00556360();
         return false;
     }
 }
@@ -627,11 +630,8 @@ bool clInternetSocket::FUN_00556590(unsigned int uiSeconds, int iWhat)
     fd_set         stSet;
     int            iNb;
 
-    if (uiSeconds > 0)
-    {
-        stTime.tv_sec = 0;
-        stTime.tv_usec = uiSeconds * 1000;
-    }
+    stTime.tv_sec = uiSeconds / 1000;   /* they are milliseconds */
+    stTime.tv_usec = uiSeconds % 1000 * 1000;
     FD_ZERO(&stSet);
     FD_SET(m_hSocket, &stSet);
     if (iWhat == 1)

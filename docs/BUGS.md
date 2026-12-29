@@ -19,6 +19,7 @@
 | 15 | `GLI/Specif/PC_DrawObj.c` `GLI_vEndWorldSprites` | One batch of sprites can hold 1000, the index buffer is made for 500: more read past its end. (Read in the code.) | No limit but the batch's. |
 | 16 | `GLI/Specif/PC_DrawObj.c` `FUN_00413AB0`, wave effect | Moves the first vertices of the buffer that all elements of a level share, not the element's own: with the effect on, 36399 of 42967 draws of `race` would wave the wrong part. None of the 155911 script commands found in the level files uses the effect, so the finished game never shows it. | The element's own vertices. |
 | 17 | `NET/netgamestl.hpp` `clPointerList::pop_back` | Deletes what lies behind the list's ends (`rend()`) in place of the last entry. Nothing calls it. | The last entry. |
+| 18 | `NET/netgamesocket.cpp` `FUN_00555370`, `FUN_00556590`, `FUN_005563A0` | The list of closing connections is deleted but its pointer stays, so the next look at it uses freed memory; a wait of 0 ms takes a time limit that was never set; a connection that cannot be shut down is forgotten and never closed. Read in the source: nothing calls these ways now. | The pointer is cleared, 0 ms is no wait, the connection is closed. |
 
 # Original bugs still open
 
