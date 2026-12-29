@@ -7,6 +7,7 @@
 #include "AI/DsgMem.h"
 #include "AI/List.h"
 #include "AI/Array.h"
+#include "AI/Specif/ConvEdit.h"
 #include "AI/Specif/LoadAI.h"
 #include "AI/Specif/LoadWP.h"
 #include "GAM/Specif/LoadFam.h"
@@ -176,6 +177,15 @@ static void fn_vLoadNodeInterpret(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stNodeInterpret->eType = MNC_fn_ucRead(_xAddress + 0x07);
     switch (p_stNodeInterpret->eType)
     {
+    case E_ti_Condition:
+        p_stNodeInterpret->uId.eCondId = fn_eGetConditionOfEdition(MNC_fn_ulRead(_xAddress + 0x00));
+        break;
+    case E_ti_Function:
+        p_stNodeInterpret->uId.eFuncId = fn_eGetFunctionOfEdition(MNC_fn_ulRead(_xAddress + 0x00));
+        break;
+    case E_ti_Procedure:
+        p_stNodeInterpret->uId.eProcedureId = fn_eGetProcedureOfEdition(MNC_fn_ulRead(_xAddress + 0x00));
+        break;
     case E_ti_Button:
         MNC_fn_vLoadReference(&p_stNodeInterpret->uParam, _xAddress + 0x00, &IPT_g_stLoadEntryElement);
         break;

@@ -5,6 +5,7 @@
 #include "GEO/Element.h"
 #include "GEO/GeoSprit.h"
 #include "GEO/Specif/LoadGeo.h"
+#include "GAM/Edition.h"
 #include "GLI/Specif/LoadGli.h"
 #include "GMT/Specif/LoadGmt.h"
 
@@ -22,7 +23,12 @@ static MNC_tdfnLoad fn_vLoadDeformationBorder;
 static MNC_tdfnLoad fn_vLoadElementDeformationSetInfo;
 static MNC_tdfnLoad fn_vLoadGeometricObject;
 
-const MNC_tdstLoader GEO_g_stLoadElementIndexedTriangles = { "GEO_tdstElementIndexedTriangles", fn_vLoadElementIndexedTriangles, 0x4C, sizeof(struct GEO_tdstElementIndexedTriangles_) };
+/* two: of Rayman M and of Rayman Arena */
+const MNC_tdstLoader GEO_g_a_stLoadElementIndexedTriangles[2] =
+{
+    { "GEO_tdstElementIndexedTriangles", fn_vLoadElementIndexedTriangles, 0x4C, sizeof(struct GEO_tdstElementIndexedTriangles_) },
+    { "GEO_tdstElementIndexedTriangles", fn_vLoadElementIndexedTriangles, 0x48, sizeof(struct GEO_tdstElementIndexedTriangles_) }
+};
 static const MNC_tdstLoader gs_stLoadSprite = { "GEO_tdstSprite", fn_vLoadSprite, 0x18, sizeof(struct GEO_tdstSprite_) };
 static const MNC_tdstLoader gs_stLoadIndexedSprite = { "GEO_tdstIndexedSprite", fn_vLoadIndexedSprite, 0x2C, sizeof(struct GEO_tdstIndexedSprite_) };
 static const MNC_tdstLoader gs_stLoadElementSprite = { "GEO_tdstElementSprite", fn_vLoadElementSprite, 0x10, sizeof(struct GEO_tdstElementSprite_) };
@@ -34,7 +40,11 @@ static const MNC_tdstLoader gs_stLoadDeformationInfluence = { "GEO_tdstDeformati
 static const MNC_tdstLoader gs_stLoadDeformationVertex = { "GEO_tdstDeformationVertex", fn_vLoadDeformationVertex, 0x8, sizeof(struct GEO_tdstDeformationVertex_) };
 static const MNC_tdstLoader gs_stLoadDeformationBorder = { "GEO_tdstDeformationBorder", fn_vLoadDeformationBorder, 0x38, sizeof(struct GEO_tdstDeformationBorder_) };
 static const MNC_tdstLoader gs_stLoadElementDeformationSetInfo = { "GEO_tdstElementDeformationSetInfo", fn_vLoadElementDeformationSetInfo, 0xC, sizeof(struct GEO_tdstElementDeformationSetInfo_) };
-const MNC_tdstLoader GEO_g_stLoadGeometricObject = { "GEO_tdstGeometricObject", fn_vLoadGeometricObject, 0x54, sizeof(struct GEO_tdstGeometricObject_) };
+const MNC_tdstLoader GEO_g_a_stLoadGeometricObject[2] =
+{
+    { "GEO_tdstGeometricObject", fn_vLoadGeometricObject, 0x54, sizeof(struct GEO_tdstGeometricObject_) },
+    { "GEO_tdstGeometricObject", fn_vLoadGeometricObject, 0x58, sizeof(struct GEO_tdstGeometricObject_) }
+};
 
 /* GEO_tdstElementIndexedTriangles, 0x4C bytes */
 static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xAddress)
@@ -64,7 +74,8 @@ static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xA
     p_stElementIndexedTriangles->xNbListIndices = (short)MNC_fn_uwRead(_xAddress + 0x3E);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xUnknown40[0], _xAddress + 0x40, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNbStripIndices);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xUnknown40[1], _xAddress + 0x44, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbListIndices);
-    p_stElementIndexedTriangles->ulUnknown48 = MNC_fn_ulRead(_xAddress + 0x48);
+    if (GAM_g_eEdition == GAM_eRaymanM)
+        p_stElementIndexedTriangles->ulUnknown48 = MNC_fn_ulRead(_xAddress + 0x48);
 }
 
 /* GEO_tdstSprite, 0x18 bytes */
@@ -106,7 +117,7 @@ static void fn_vLoadElementSprite(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_stElementSprite->d_stListOfSprites, _xAddress + 0x00, &gs_stLoadIndexedSprite, p_stElementSprite->xNbSprites);
     p_stElementSprite->xIndexOfParallelBox = (short)MNC_fn_uwRead(_xAddress + 0x06);
     p_stElementSprite->cFastDraw = (char)MNC_fn_ucRead(_xAddress + 0x08);
-    MNC_fn_vLoad(&p_stElementSprite->p_stOwnerObject, _xAddress + 0x0C, &GEO_g_stLoadGeometricObject, 1);
+    MNC_fn_vLoad(&p_stElementSprite->p_stOwnerObject, _xAddress + 0x0C, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], 1);
 }
 
 /* GEO_tdstIndexedSphere, 0xC bytes */
@@ -203,12 +214,15 @@ static void fn_vLoadGeometricObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_tdxAddress xTypes, xList;
     long i;
 
-    p_stGeometricObject->xNbPoints = (short)MNC_fn_uwRead(_xAddress + 0x20);
+    p_stGeometricObject->xNbPoints = (short)MNC_fn_uwRead(_xAddress + (GAM_g_eEdition == GAM_eRaymanArena ? 0x24 : 0x20));
     MNC_fn_vLoad(&p_stGeometricObject->d_stListOfPoints, _xAddress + 0x00, &MNC_g_stLoadFloats, 3 * p_stGeometricObject->xNbPoints);
     MNC_fn_vLoad(&p_stGeometricObject->d_stListOfPointsNormals, _xAddress + 0x04, &MNC_g_stLoadFloats, 3 * p_stGeometricObject->xNbPoints);
     xList = MNC_fn_xLoadPointers(&p_stGeometricObject->d_dfVertexTransparency, _xAddress + 0x08, 8);
     for (i = 0; xList != 0 && i < 8; i++)
         MNC_fn_vLoad(&p_stGeometricObject->d_dfVertexTransparency[i], xList + 4 * i, &MNC_g_stLoadFloats, p_stGeometricObject->xNbPoints);
+    /* Rayman Arena has a byte more at 0x0C */
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+        _xAddress += 4;
     p_stGeometricObject->xNbElements = (short)MNC_fn_uwRead(_xAddress + 0x22);
     MNC_fn_vLoad(&p_stGeometricObject->d_xListOfElementsTypes, _xAddress + 0x0C, &MNC_g_stLoadWords, p_stGeometricObject->xNbElements);
     xTypes = MNC_fn_xReadPointer(_xAddress + 0x0C);
@@ -218,7 +232,7 @@ static void fn_vLoadGeometricObject(void *_p_vObject, MNC_tdxAddress _xAddress)
         switch (MNC_fn_uwRead(xTypes + 2 * i))
         {
         case GEO_C_xElementIndexedTriangles:
-            MNC_fn_vLoad(&p_stGeometricObject->d_stListOfElements[i], xList + 4 * i, &GEO_g_stLoadElementIndexedTriangles, 1);
+            MNC_fn_vLoad(&p_stGeometricObject->d_stListOfElements[i], xList + 4 * i, &GEO_g_a_stLoadElementIndexedTriangles[GAM_g_eEdition], 1);
             break;
         case GEO_C_xElementSprites:
             MNC_fn_vLoad(&p_stGeometricObject->d_stListOfElements[i], xList + 4 * i, &gs_stLoadElementSprite, 1);

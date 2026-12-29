@@ -4,7 +4,7 @@
 
 #include "MNC/load/loadobj.h"
 
-extern const MNC_tdstLoader GEO_g_stLoadElementIndexedTriangles;
-extern const MNC_tdstLoader GEO_g_stLoadGeometricObject;
+extern const MNC_tdstLoader GEO_g_a_stLoadElementIndexedTriangles[2];
+extern const MNC_tdstLoader GEO_g_a_stLoadGeometricObject[2];
 
 #endif

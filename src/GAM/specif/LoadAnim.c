@@ -2,6 +2,7 @@
 #include "cpa_std.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "GAM/STRUCTUR/Anim_s.h"
+#include "GAM/Edition.h"
 #include "GAM/Specif/LoadAnim.h"
 
 extern tdstStackInfos g_tdstStackInfos[100][13];
@@ -24,6 +25,7 @@ static MNC_tdfnLoad fn_vLoadNTTO;
 static MNC_tdfnLoad fn_vLoadOnlyFrame;
 static MNC_tdfnLoad fn_vLoadChannel;
 static MNC_tdfnLoad fn_vLoadKeyFrame;
+static MNC_tdfnLoad fn_vLoadFileKeyFrame;
 static MNC_tdfnLoad fn_vLoadMorphData;
 static MNC_tdfnLoad fn_vLoadDeformationLink;
 static MNC_tdfnLoad fn_vLoadStackInfos;
@@ -33,6 +35,7 @@ static const MNC_tdstLoader gs_stLoadNTTO = { "tdstNTTO", fn_vLoadNTTO, 0x6, siz
 static const MNC_tdstLoader gs_stLoadOnlyFrame = { "tdstOnlyFrame", fn_vLoadOnlyFrame, 0xE, sizeof(struct tdstOnlyFrame_) };
 static const MNC_tdstLoader gs_stLoadChannel = { "tdstChannel", fn_vLoadChannel, 0x10, sizeof(struct tdstChannel_) };
 static const MNC_tdstLoader gs_stLoadKeyFrame = { "tdstKeyFrame", fn_vLoadKeyFrame, 0x24, sizeof(struct tdstKeyFrame_) };
+static const MNC_tdstLoader gs_stLoadFileKeyFrame = { "tdstFileKeyFrame", fn_vLoadFileKeyFrame, 0xE, sizeof(struct tdstKeyFrame_) };
 static const MNC_tdstLoader gs_stLoadMorphData = { "stMorphData", fn_vLoadMorphData, 0x26, sizeof(struct stMorphData) };
 static const MNC_tdstLoader gs_stLoadDeformationLink = { "tdstPLA_DeformationLink", fn_vLoadDeformationLink, 0x8, sizeof(struct tdstPLA_DeformationLink_) };
 static const MNC_tdstLoader gs_stLoadStackInfos = { "tdstStackInfos", fn_vLoadStackInfos, 0x14, sizeof(struct tdstStackInfos_) };
@@ -129,6 +132,21 @@ static void fn_vLoadKeyFrame(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stKeyFrame->swInterpolationParameter = (short)MNC_fn_uwRead(_xAddress + 0x22);
 }
 
+/* tdstFileKeyFrame, 0xE bytes: the key frame of Rayman Arena, without what can be calculated from it. Its position is the vector itself, in
+   Rayman M a direction of length 1 and xDistMaster */
+static void fn_vLoadFileKeyFrame(void *_p_vObject, MNC_tdxAddress _xAddress)
+{
+    struct tdstKeyFrame_ *p_stKeyFrame = (struct tdstKeyFrame_ *)_p_vObject;
+
+    p_stKeyFrame->uwFrameNumber = MNC_fn_uwRead(_xAddress + 0x00);
+    p_stKeyFrame->uwMask = MNC_fn_uwRead(_xAddress + 0x02);
+    p_stKeyFrame->uwNumOfQuatOri = MNC_fn_uwRead(_xAddress + 0x04);
+    p_stKeyFrame->uwNumOfQuatSca = MNC_fn_uwRead(_xAddress + 0x06);
+    p_stKeyFrame->uwNumOfScaleValues = MNC_fn_uwRead(_xAddress + 0x08);
+    p_stKeyFrame->uwNumOfPosition = MNC_fn_uwRead(_xAddress + 0x0A);
+    p_stKeyFrame->swInterpolationParameter = (short)MNC_fn_uwRead(_xAddress + 0x0C);
+}
+
 /* stMorphData, 0x26 bytes */
 static void fn_vLoadMorphData(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
@@ -194,6 +212,7 @@ void GAM_fn_vLoadAnimationsBanks(MNC_tdxAddress _xAddress, int _iStartBank, int 
 {
     MNC_tdxAddress xBank = _xAddress + _iNumberOfBanks * 13 * 0x14;
     MNC_tdxAddress xInfos;
+    const MNC_tdstLoader *p_stLoader;
     int i, j;
 
     for (i = 0; i < _iNumberOfBanks; i++)
@@ -205,7 +224,10 @@ void GAM_fn_vLoadAnimationsBanks(MNC_tdxAddress _xAddress, int _iStartBank, int 
             /* ulMaxPos: the bank has this list; ulStackPos: the elements it holds */
             if (MNC_fn_ulRead(xInfos + 0x08) > 0)
             {
-                MNC_fn_vLoad(&gs_a_stBank[j].p_p_vBank[_iStartBank + i], xBank, gs_a_stBank[j].p_stLoader, MNC_fn_ulRead(xInfos + 0x04) * gs_a_stBank[j].lNumber);
+                p_stLoader = gs_a_stBank[j].p_stLoader;
+                if (p_stLoader == &gs_stLoadKeyFrame && GAM_g_eEdition == GAM_eRaymanArena)
+                    p_stLoader = &gs_stLoadFileKeyFrame;
+                MNC_fn_vLoad(&gs_a_stBank[j].p_p_vBank[_iStartBank + i], xBank, p_stLoader, MNC_fn_ulRead(xInfos + 0x04) * gs_a_stBank[j].lNumber);
                 xBank += 4;
             }
         }

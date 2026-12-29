@@ -38,8 +38,10 @@
 #include "COL/Specif/LoadCol.h"
 #include "FON/Specif/LoadFon.h"
 #include "GAM/Specif/LoadAnim.h"
+#include "GAM/Specif/LoadCine.h"
 #include "GAM/Specif/LoadGam.h"
 #include "GAM/Specif/LoadObj.h"
+#include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
@@ -489,8 +491,8 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     PLD_M_ulRead(g_stEngineStructure.ulNumberOfSOLLoaded);
     /* never in the files */
     g_stEngineStructure.p_hSOL = NULL;
-    g_stEngineStructure.stCineManager = NULL;
-    xAddress += 8;
+    xAddress += 4;
+    PLD_M_vLoad(g_stEngineStructure.stCineManager, &GAM_g_stLoadCineManager, 1);
     g_stEngineStructure.ucCurrentLevel = MNC_fn_ucRead(xAddress);
     IPO_g_ucNumberOfRLITables = MNC_fn_ucRead(xAddress + 1);
     xAddress += 4;
@@ -504,7 +506,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     xAddress += 8;
     PLD_M_vLoadInside(SAI_g_stInternalStructure, SAI_g_stLoadInternalStructure);
     PLD_M_ulRead(GLI_g_ulNbUnknown6152A0);
-    PLD_fn_vLoadPointers(&GLI_g_d_vUnknown61529C, xAddress, &GEO_g_stLoadGeometricObject, GLI_g_ulNbUnknown6152A0);
+    PLD_fn_vLoadPointers(&GLI_g_d_vUnknown61529C, xAddress, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], GLI_g_ulNbUnknown6152A0);
     PLD_fn_vLoadPointers(&GLI_g_d_vUnknown6152A4, xAddress + 4, &ISI_g_stLoadISI, GLI_g_ulNbUnknown6152A0);
     xAddress += 8;
     PLD_M_ulRead(GLI_g_ulNumberOfVisualMaterials);

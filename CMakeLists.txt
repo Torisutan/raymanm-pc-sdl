@@ -31,7 +31,7 @@ add_executable(nettest tests/nettest.cpp $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCL
 add_executable(mathtest tests/mathtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)
 add_executable(filetest tests/filetest.c src/FIL/Specif/PC_Path.c src/FIL/Specif/PC_Directory.c)
 file(GLOB RM_LOADERS CONFIGURE_DEPENDS src/*/[Ss]pecif/Load*.c)
-add_executable(loadtest tests/loadtest.c ${RM_LOADERS} src/FIL/Specif/PC_Path.c)
+add_executable(loadtest tests/loadtest.c ${RM_LOADERS} src/AI/Specif/ConvEdit.c src/GAM/Edition.c src/FIL/Specif/PC_Path.c)
 set(RM_TARGETS RaymanM nettest mathtest filetest loadtest)
 if(WIN32)
   add_executable(inputtest tests/inputtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)

@@ -8,6 +8,7 @@
 #include "GLI/VisuS_st.h"
 #include "GLI/Specif/PC_Material.h"
 #include "GLI/Specif/textu_st.h"
+#include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "ISI/Specif/LoadISI.h"
@@ -209,7 +210,7 @@ static void fn_vLoadVisualSet(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_stVisualSet->d_xThresholdsTable, _xAddress + 0x08, &MNC_g_stLoadFloats, p_stVisualSet->xNbLodDefinitions);
     xList = MNC_fn_xLoadPointers(&p_stVisualSet->d_p_stLodDefinitions, _xAddress + 0x0C, p_stVisualSet->xNbLodDefinitions);
     for (i = 0; xList != 0 && i < p_stVisualSet->xNbLodDefinitions; i++)
-        MNC_fn_vLoad(&p_stVisualSet->d_p_stLodDefinitions[i], xList + 4 * i, &GEO_g_stLoadGeometricObject, 1);
+        MNC_fn_vLoad(&p_stVisualSet->d_p_stLodDefinitions[i], xList + 4 * i, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], 1);
     p_stVisualSet->lNumberOfRLI = MNC_fn_lRead(_xAddress + 0x14);
     xList = MNC_fn_xLoadPointers(&p_stVisualSet->d_hRLI, _xAddress + 0x10, p_stVisualSet->lNumberOfRLI);
     for (i = 0; xList != 0 && i < p_stVisualSet->lNumberOfRLI; i++)

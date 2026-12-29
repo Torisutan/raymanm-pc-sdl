@@ -24,7 +24,6 @@ EXTERN_AI_DLL enum tdeProcedureId_ fn_eFindProcedureIdFromScriptName(char *szFun
 EXTERN_AI_DLL enum tdeProcedureId_ fn_eGetNbProcedure();
 #define M_IsProcedureIdValid(eProcId) ((eProcId) < fn_eGetNbProcedure())
 EXTERN_AI_DLL unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
-enum tdeProcedureId_ fn_eGetProcedureOfEdition(enum tdeProcedureId_ eProcId);
 
 	tdp_fn_p_stProcedureFunctionPtr fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
 

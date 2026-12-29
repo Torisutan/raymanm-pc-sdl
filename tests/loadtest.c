@@ -1,17 +1,23 @@
 /*
  * tests/loadtest.c -- the loaders of the modules without the game: loadtest FIX LEVEL (names without extension). In 32 bits a loaded
- * object equals its place in the file but for the pointers, which must lead to what was loaded from the place they name. Prints what
+ * object equals its place in the file but for the pointers, which must lead to what was loaded from the place they name, and for what
+ * Rayman Arena stores in another way (the edition is that of the data in the working directory). Prints what
  * differs and how many pointers were followed. tools/loadtest.py runs it over all levels. The exit code is 1 if something differs.
  */
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL.h>
 #include <stdlib.h>
 #include "../src/MNC/load/loadobj.c"
+#include "AI.h"
+#include "AI/StrIntel.h"
+#include "AI/Specif/ConvEdit.h"
 #include "COL/Specif/LoadCol.h"
 #include "FON/Specif/LoadFon.h"
 #include "GAM/Specif/LoadAnim.h"
+#include "GAM/Specif/LoadCine.h"
 #include "GAM/Specif/LoadGam.h"
 #include "GAM/Specif/LoadObj.h"
+#include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
@@ -109,6 +115,24 @@ static int fn_bLoadedFrom(char *p_cObject, MNC_tdxAddress xAddress)
     return 0;
 }
 
+/* where a byte of the file stands in the object; -1: nowhere, the object has nothing or something else for it */
+static long fn_lPlaceInObject(const MNC_tdstLoader *p_stLoader, long lOffset)
+{
+    long lElement = lOffset / p_stLoader->ulSizeInFile;
+    static const char a_cKeyFrame[] = { 0x10, 0x12, 0x14, 0x16, 0x18, 0x1A, 0x22 };
+
+    if (GAM_g_eEdition != GAM_eRaymanArena)
+        return lOffset;
+    lOffset %= p_stLoader->ulSizeInFile;
+    if (strcmp(p_stLoader->szName, "GEO_tdstGeometricObject") == 0 && lOffset >= 0x0C)
+        lOffset = lOffset < 0x10 ? -1 : lOffset - 4;
+    else if (strcmp(p_stLoader->szName, "tdst3dData") == 0 && lOffset >= 0x8C)
+        lOffset = lOffset < 0x90 ? -1 : lOffset < 0x92 ? lOffset - 2 : lOffset < 0x94 ? -1 : lOffset - 4;
+    else if (strcmp(p_stLoader->szName, "tdstFileKeyFrame") == 0)
+        lOffset = a_cKeyFrame[lOffset / 2] + lOffset % 2;
+    return lOffset < 0 ? -1 : lElement * p_stLoader->ulSize + lOffset;
+}
+
 /* memory of the file that is loaded twice at different places: one structure, or a pointer into another one, taken for two */
 static void fn_vCheckPlace(MNC_tdstObject *p_stObject)
 {
@@ -124,7 +148,8 @@ static void fn_vCheckPlace(MNC_tdstObject *p_stObject)
         p_stOwner = *p_p_stOwner;
         if (p_stOwner == NULL)
             *p_p_stOwner = p_stObject;
-        else if (p_stOwner->p_cObject + (p_stObject->xAddress + i - p_stOwner->xAddress) != p_stObject->p_cObject + i)
+        else if (fn_lPlaceInObject(p_stObject->p_stLoader, i) >= 0
+            && p_stOwner->p_cObject + fn_lPlaceInObject(p_stOwner->p_stLoader, p_stObject->xAddress + i - p_stOwner->xAddress) != p_stObject->p_cObject + fn_lPlaceInObject(p_stObject->p_stLoader, i))
         {
             if (gs_ulErrors++ < 20)
                 printf("loaded twice: 0x%lx of %s and 0x%lx of %s, 0x%lx\n", i, p_stObject->p_stLoader->szName, p_stObject->xAddress + i - p_stOwner->xAddress,
@@ -134,8 +159,25 @@ static void fn_vCheckPlace(MNC_tdstObject *p_stObject)
     }
 }
 
+/* the number of a command is the edition's, in the object the engine's */
+static int fn_bSameNumber(tdstNodeInterpret *p_stNode, MNC_tdxAddress xAddress)
+{
+    switch (p_stNode->eType)
+    {
+    case E_ti_Condition:
+        return p_stNode->uId.eCondId == fn_eGetConditionOfEdition(MNC_fn_ulRead(xAddress));
+    case E_ti_Function:
+        return p_stNode->uId.eFuncId == fn_eGetFunctionOfEdition(MNC_fn_ulRead(xAddress));
+    case E_ti_Procedure:
+        return p_stNode->uId.eProcedureId == fn_eGetProcedureOfEdition(MNC_fn_ulRead(xAddress));
+    default:
+        return p_stNode->uParam.lValue == MNC_fn_lRead(xAddress);
+    }
+}
+
 static void fn_vCheckObject(MNC_tdstObject *p_stObject)
 {
+    long lPlace;
     MNC_tdstImage *p_stImage = fn_p_stImage(p_stObject->xAddress);
     unsigned long ulStart = p_stObject->xAddress % MNC_C_ulAreaSize;
     unsigned long ulSize = p_stObject->lNumber * p_stObject->p_stLoader->ulSizeInFile;
@@ -144,11 +186,20 @@ static void fn_vCheckObject(MNC_tdstObject *p_stObject)
 
     for (i = 0; i < ulSize; i++)
     {
+        lPlace = fn_lPlaceInObject(p_stObject->p_stLoader, i);
+        if (lPlace == -1)
+            continue;
+        if (strcmp(p_stObject->p_stLoader->szName, "tdstNodeInterpret") == 0 && i % 8 < 4 && !p_stImage->d_ucIsPointer[(ulStart + i) / 4])
+        {
+            if (i % 8 == 0 && !fn_bSameNumber((tdstNodeInterpret *)(p_stObject->p_cObject + i), p_stObject->xAddress + i))
+                fn_vError("number of a command", p_stObject, i);
+            continue;
+        }
         if (!p_stImage->d_ucIsPointer[(ulStart + i) / 4])
         {
-            if (p_stObject->p_cObject[i] == (char)p_stImage->d_ucData[ulStart + i])
+            if (p_stObject->p_cObject[lPlace] == (char)p_stImage->d_ucData[ulStart + i])
                 continue;
-            if (p_stObject->p_cObject[i] == 0)
+            if (p_stObject->p_cObject[lPlace] == 0)
                 fn_vNotRead(p_stObject->p_stLoader, i % p_stObject->p_stLoader->ulSizeInFile);
             else
                 fn_vError("value", p_stObject, i);
@@ -157,7 +208,7 @@ static void fn_vCheckObject(MNC_tdstObject *p_stObject)
             fn_vError("pointer among values", p_stObject, i);
         else
         {
-            memcpy(&p_cTarget, p_stObject->p_cObject + i, sizeof(p_cTarget));
+            memcpy(&p_cTarget, p_stObject->p_cObject + lPlace, sizeof(p_cTarget));
             if (p_cTarget == NULL)
                 fn_vError("pointer not loaded", p_stObject, i);
             else if (!fn_bLoadedFrom(p_cTarget, fn_ulGet(&p_stImage->d_ucData[ulStart + i])))
@@ -315,13 +366,14 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
     fn_vLoadInside(xAddress + 0x84, &GAM_g_stLoadAlwaysActiveList);
     fn_vLoadInside(xAddress + 0x90, &GAM_g_stLoadMainCharacterList);
     fn_vLoadRoot(xAddress + 0x9C, &HIE_g_stLoadSuperObject);
+    fn_vLoadRoot(xAddress + 0xAC, &GAM_g_stLoadCineManager);
     fn_vLoadRoot(xAddress + 0xBC, &COL_g_stLoadCollideObject);
     fn_vLoadRoot(xAddress + 0xC0, &COL_g_stLoadCollideObject);
     ulNumber = MNC_fn_ulRead(xAddress + 0xD8);
     fn_vLoadList(xAddress + 0xB4, &MNC_g_stLoadFloats, MNC_fn_lRead(xAddress + 0xB8));
     gs_a_xEvents[1] = xAddress + 0xC8;
     fn_vLoadInside(xAddress + 0xD0, &SAI_g_stLoadInternalStructure);
-    fn_vLoadRoots(xAddress + 0xDC, &GEO_g_stLoadGeometricObject, ulNumber);
+    fn_vLoadRoots(xAddress + 0xDC, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], ulNumber);
     fn_vLoadRoots(xAddress + 0xE0, &ISI_g_stLoadISI, ulNumber);
     fn_vLoadRoots(xAddress + 0xE8, &GLI_g_stLoadMaterial, MNC_fn_ulRead(xAddress + 0xE4));
     fn_vLoadInside(xAddress + 0x34, &GAM_g_stLoadObjectType);
@@ -355,6 +407,7 @@ int main(int argc, char **argv)
 
     if (argc != 3)
         return 2;
+    GAM_fn_vInitEdition();
     for (lArea = 0; lArea < 2; lArea++)
     {
         xArea = MNC_fn_xOpenImage(argv[1 + lArea], lArea);

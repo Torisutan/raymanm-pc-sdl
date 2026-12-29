@@ -2,8 +2,7 @@
 
 Basis of the module loaders (decision 9 in `PLAN.md`). Found by a walk from the engine's roots (`PLD_fn_vLoadFix`, `PLD_fn_vLoadLevel`) along the
 typed pointers. It reaches every pointer of the `.ptr` tables: Rayman M 1,129,885 in 30 levels, 14,123 in the three fixed areas, 208 in the 16 family
-files. Rayman Arena: every pointer of its 30 levels and fixed areas too, with two changes only, the 3D data and the geometric object of `ARENA.md`.
-No other structure with pointers has another layout there.
+files. Rayman Arena: every pointer of its 30 levels and fixed areas too, with the changes of `ARENA.md` only.
 
 A file is an image of memory: numbers, then the structures one after another. A structure without pointers is the same on a 64-bit system and only
 needs its bytes turned on a big-endian one.

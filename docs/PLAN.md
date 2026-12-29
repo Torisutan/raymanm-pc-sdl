@@ -145,7 +145,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       pointer of the levels and the fixed areas (the manager of the cutscenes is in Arena's files only)
     - [x] the heads of the files read through the core (`PLD`); the links behind the `.ptr` table on the loaded objects of the fixed area
   - [x] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
-  - [ ] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
+  - [x] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
   - [ ] its sounds, which stand in `Sound.cnt` instead of loose files
   - [ ] the new commands its menu uses; the menu appears
 - [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
@@ -191,7 +191,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 1: Arena's layouts and command numbers in the loaders. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 1: its menu loads and is drawn, with white squares and without its own interpolation of key frames. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in

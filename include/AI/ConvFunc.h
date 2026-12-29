@@ -24,7 +24,6 @@ EXTERN_AI_DLL enum tdeFuncId_ fn_eGetNbFunc();
 EXTERN_AI_DLL enum tdeFuncId_ fn_eFindFunctionIdFromScriptName(char *szFunction);
 #define M_IsFuncIdValid(eFuncId) ((eFuncId)<fn_eGetNbFunc())
 EXTERN_AI_DLL unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
-enum tdeFuncId_ fn_eGetFunctionOfEdition(enum tdeFuncId_ eFuncId);
 
 	tdp_fn_p_stFunctionFunctionPtr fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId);
 

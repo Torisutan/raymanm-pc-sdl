@@ -26,6 +26,7 @@
 #include "COL/Specif/LoadCol.h"
 #include "GAM/Specif/LoadFam.h"
 #include "GAM/Specif/LoadObj.h"
+#include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"
@@ -54,7 +55,11 @@ static MNC_tdfnLoad fn_vLoadZoneSetList;
 static MNC_tdfnLoad fn_vLoadZdxIndexList;
 
 const MNC_tdstLoader GAM_g_stLoadEngineObject = { "tdstEngineObject", fn_vLoadEngineObject, 0x30, sizeof(struct tdstEngineObject_) };
-static const MNC_tdstLoader gs_stLoad3dData = { "tdst3dData", fn_vLoad3dData, 0x158, sizeof(struct tdst3dData_) };
+static const MNC_tdstLoader gs_a_stLoad3dData[2] =
+{
+    { "tdst3dData", fn_vLoad3dData, 0x158, sizeof(struct tdst3dData_) },
+    { "tdst3dData", fn_vLoad3dData, 0x15C, sizeof(struct tdst3dData_) }
+};
 static const MNC_tdstLoader gs_stLoadStandardGame = { "tdstStandardGame", fn_vLoadStandardGame, 0x64, sizeof(struct tdstStandardGame_) };
 static const MNC_tdstLoader gs_stLoadDynam = { "tdstDynam", fn_vLoadDynam, 0xC, sizeof(struct tdstDynam_) };
 static const MNC_tdstLoader gs_stLoadBrain = { "tdstBrain", fn_vLoadBrain, 0xC, sizeof(struct tdstBrain_) };
@@ -79,7 +84,7 @@ static void fn_vLoadEngineObject(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstEngineObject_ *p_stEngineObject = (struct tdstEngineObject_ *)_p_vObject;
 
-    MNC_fn_vLoad(&p_stEngineObject->h_3dData, _xAddress + 0x00, &gs_stLoad3dData, 1);
+    MNC_fn_vLoad(&p_stEngineObject->h_3dData, _xAddress + 0x00, &gs_a_stLoad3dData[GAM_g_eEdition], 1);
     MNC_fn_vLoad(&p_stEngineObject->h_StandardGame, _xAddress + 0x04, &gs_stLoadStandardGame, 1);
     MNC_fn_vLoad(&p_stEngineObject->h_Dynam, _xAddress + 0x08, &gs_stLoadDynam, 1);
     MNC_fn_vLoad(&p_stEngineObject->h_Brain, _xAddress + 0x0C, &gs_stLoadBrain, 1);
@@ -93,7 +98,7 @@ static void fn_vLoadEngineObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_stEngineObject->h_Unknown_2C, _xAddress + 0x2C, &gs_stLoadMSUnk2C, 1);
 }
 
-/* tdst3dData, 0x158 bytes */
+/* tdst3dData, 0x158 bytes, in Rayman Arena 0x15C */
 static void fn_vLoad3dData(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdst3dData_ *p_st3dData = (struct tdst3dData_ *)_p_vObject;
@@ -117,9 +122,20 @@ static void fn_vLoad3dData(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_st3dData->wCurrentHieNbCouples = MNC_fn_uwRead(_xAddress + 0x80);
     p_st3dData->wSizeOfArrayOfElts3d = MNC_fn_uwRead(_xAddress + 0x82);
     MNC_fn_vLoad(&p_st3dData->h_WantedState, _xAddress + 0x88, &GAM_g_stLoadState, 1);
-    p_st3dData->uwForcedFrame = MNC_fn_uwRead(_xAddress + 0x8C);
-    p_st3dData->ucFlagEndState = MNC_fn_ucRead(_xAddress + 0x8E);
-    p_st3dData->ucFlagEndOfAnim = MNC_fn_ucRead(_xAddress + 0x8F);
+    if (GAM_g_eEdition == GAM_eRaymanArena)
+    {
+        /* the forced frame is a float there */
+        p_st3dData->uwForcedFrame = (unsigned short)MNC_fn_xRead(_xAddress + 0x8C);
+        p_st3dData->ucFlagEndState = MNC_fn_ucRead(_xAddress + 0x90);
+        p_st3dData->ucFlagEndOfAnim = MNC_fn_ucRead(_xAddress + 0x91);
+        _xAddress += 4;
+    }
+    else
+    {
+        p_st3dData->uwForcedFrame = MNC_fn_uwRead(_xAddress + 0x8C);
+        p_st3dData->ucFlagEndState = MNC_fn_ucRead(_xAddress + 0x8E);
+        p_st3dData->ucFlagEndOfAnim = MNC_fn_ucRead(_xAddress + 0x8F);
+    }
     p_st3dData->ulNumberOfChannels = MNC_fn_ulRead(_xAddress + 0x94);
     p_st3dData->stFrame3d.stHierarchy.ulNbOfCouples = MNC_fn_ulRead(_xAddress + 0xA8);
     p_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks = MNC_fn_ulRead(_xAddress + 0xB0);
@@ -336,7 +352,7 @@ static void fn_vLoadMSLight(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stMSLight->xMaxRangePulse = MNC_fn_xRead(_xAddress + 0x24);
     p_stMSLight->xGiroAngle = MNC_fn_xRead(_xAddress + 0x28);
     MNC_fn_vLoad(&p_stMSLight->p_stLight, _xAddress + 0x2C, &GLI_g_stLoadLight, 1);
-    MNC_fn_vLoad(&p_stMSLight->p_stVisuLight, _xAddress + 0x30, &GEO_g_stLoadGeometricObject, 1);
+    MNC_fn_vLoad(&p_stMSLight->p_stVisuLight, _xAddress + 0x30, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], 1);
     MNC_fn_vLoad(&p_stMSLight->hLightInSector, _xAddress + 0x34, &SECT_g_stLoadDNMLightInList, 1);
     p_stMSLight->ucNbRLIUse = MNC_fn_ucRead(_xAddress + 0x38);
     p_stMSLight->ucFirstRLI = MNC_fn_ucRead(_xAddress + 0x39);

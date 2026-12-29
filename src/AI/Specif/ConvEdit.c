@@ -2,9 +2,7 @@
 #include "AI/EnumCond.h"
 #include "AI/EnumFunc.h"
 #include "AI/EnumProc.h"
-#include "AI/ConvCond.h"
-#include "AI/ConvFunc.h"
-#include "AI/ConvProc.h"
+#include "AI/Specif/ConvEdit.h"
 #include "GAM/Edition.h"
 
 /* The scripts of Rayman Arena number the commands differently: its new ones stand between the others. */
@@ -1632,23 +1630,23 @@ static const tdeProcedureId a_eArenaProcedure[908] =
     /* 907 */ eProc_RA907,
 };
 
-tdeCondId fn_eGetConditionOfEdition(tdeCondId eCondId)
+tdeCondId fn_eGetConditionOfEdition(unsigned long _ulNumber)
 {
     if (GAM_g_eEdition == GAM_eRaymanArena)
-        return a_eArenaCondition[eCondId];
-    return eCondId;
+        return a_eArenaCondition[_ulNumber];
+    return (tdeCondId)_ulNumber;
 }
 
-tdeFuncId fn_eGetFunctionOfEdition(tdeFuncId eFuncId)
+tdeFuncId fn_eGetFunctionOfEdition(unsigned long _ulNumber)
 {
     if (GAM_g_eEdition == GAM_eRaymanArena)
-        return a_eArenaFunction[eFuncId];
-    return eFuncId;
+        return a_eArenaFunction[_ulNumber];
+    return (tdeFuncId)_ulNumber;
 }
 
-tdeProcedureId fn_eGetProcedureOfEdition(tdeProcedureId eProcedureId)
+tdeProcedureId fn_eGetProcedureOfEdition(unsigned long _ulNumber)
 {
     if (GAM_g_eEdition == GAM_eRaymanArena)
-        return a_eArenaProcedure[eProcedureId];
-    return eProcedureId;
+        return a_eArenaProcedure[_ulNumber];
+    return (tdeProcedureId)_ulNumber;
 }

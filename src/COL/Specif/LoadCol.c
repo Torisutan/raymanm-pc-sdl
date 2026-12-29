@@ -4,6 +4,7 @@
 #include "COL/CollObj.h"
 #include "COL/OctreeGO.h"
 #include "COL/Specif/LoadCol.h"
+#include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GMT/Specif/LoadGmt.h"
 
@@ -75,7 +76,7 @@ static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xA
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfFacesTripled, _xAddress + 0x04, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbFaces);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfFacesNormals, _xAddress + 0x08, &MNC_g_stLoadFloats, 3 * p_stElementIndexedTriangles->xNbFaces);
     p_stElementIndexedTriangles->xIndexOfParallelBox = (short)MNC_fn_uwRead(_xAddress + 0x0E);
-    MNC_fn_vLoad(&p_stElementIndexedTriangles->p_stGeometricElementForVisualisation, _xAddress + 0x10, &GEO_g_stLoadElementIndexedTriangles, 1);
+    MNC_fn_vLoad(&p_stElementIndexedTriangles->p_stGeometricElementForVisualisation, _xAddress + 0x10, &GEO_g_a_stLoadElementIndexedTriangles[GAM_g_eEdition], 1);
     /* the files hold one for each edge, not for each face: too few where a mesh has more faces */
     p_stElementIndexedTriangles->xNbEdges = (short)MNC_fn_uwRead(_xAddress + 0x20);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfFacesEdges, _xAddress + 0x14, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbEdges);
