@@ -291,6 +291,7 @@ unsigned char PLA_fn_bSkipCurrentFrame(HIE_tdstSuperObject* p_stSuperObject)
     {
         if (h_Current3dData->bDiscreetSpeed == 0)
         {
+            fn_vChangeStorageBank(h_Current3dData->h_Family->ucStorageBank);
             if (fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame)) != NULL)
             {
                 fn_vTransferSpeedInformationPLA_DNM(p_stSuperObject, h_Current3dData->sLastFrame);
@@ -2125,6 +2126,7 @@ tdxHandleToState fn_hMergeAnimForInterpolation(tdstAnim3d *p_stPreviousAnim, uns
 
     h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
     p_stCurrentCouples = h_Current3dData->p_stCurrentHieCouples;
+    fn_vChangeStorageBank(h_Current3dData->h_Family->ucStorageBank);
     p_stNewCouples = fn_p_stGetHierarchy(p_stNextAnim, 0, &ulNewNbCouples);
 
     if (p_stCurrentCouples && !p_stNewCouples)
