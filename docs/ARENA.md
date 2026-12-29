@@ -102,9 +102,25 @@ all matrices and script variables compared frame by frame. The port matches them
 | time at the start of a pause (0x00439780) | with the time since the last frame | without it |
 | values handed from level to level (0x00443AC0, 0x004F68CF) | gone once read | stay |
 | size of a text (0x00565405) | with the font the text before ended with | with font 0, as it is drawn |
+| smooth passage to another animation (0x004399B0) | one at a time in the whole game: the search looks at the first of 32 places only | up to 32 |
+| proportional transition (0x00436000) | goes on at a whole frame | keeps the part of a frame |
+| sub-animation (0x00449B00, 0x00449FC0) | a bone turns around the pivot it has in the sub-animation | around the one it has in the main animation; a bone the main animation has not is left alone |
+| level started again (0x0042D580) | its music goes on | the music is requested again |
+| lights of a character (0x00409710) | off if it excludes the others, also with a light of its own | turned on again before it is drawn, unless its own light is the only one |
+| character written into a text (procedures `StringAddChar`, `StringReplaceChar`, 0x004E66CF) | inside the text only | at its end too |
+| viewport 0 of `MP_SetViewportSizeAndPos` (0x004F59B4) | the first one | the fifth, the one of the whole screen |
 | two spheres with the same centre (0x00599790) | divides by a length of 0 | no collision |
 
-The port takes the last row for both editions (`BUGS.md`). The texts of Arena's program know three more codes, `\h`, `\w` and `\s`
+**Up to four poses for a bone** (0x00448260 to 0x0044A980): Arena's program can mix a sub-animation into the main one over the first or the last
+four frames, start one at a later frame, and end a passage at a later frame of the next animation. Only procedures 548 to 550 and 907 ask
+for it, and no level uses them: the port has none of it. The proportional transition is in one state of 13 levels, a different pivot in 422 of
+875,091 pairs of a sub-animation's bone and an animation.
+
+**Effects** (`AGO`): the scripts of the levels ask for 45 effects, the same ones in both editions (Rayman M one more, 151), and their code
+does the same; so do the 18 kinds of `AGO2`. Only in Arena, asked for by no level: the effects 32, 4607 and 4608, one more kind of `AGO2`, and
+from number 10000 on a system of its own with up to 2048 objects (0x00543B40). The port has none of these.
+
+The port takes the last row of the table for both editions (`BUGS.md`). The texts of Arena's program know three more codes, `\h`, `\w` and `\s`
 (height, width, spacing); no text of either edition has one, so the port does not.
 
 **Camera** (`AI/CAM_Shooter.c`): Arena's new command, procedure 640, sets a kind of its own (`DAT_0065C48C`). With it the camera goes behind
@@ -132,7 +148,7 @@ offsets of 757 functions that both programs have, but not with the same bytes, s
 | structure | shift | seen in |
 |---|---|---|
 | 3D data of an actor (`GAM/Actions/3dData.h`) | 0x8E > 0x90, from 0x90 on 4 bytes more: the forced frame at 0x8C is a `float`, in Rayman M an `unsigned short` | 24 functions at 0x90 alone |
-| geometric object (`GEO/GeoObj.h`) | from 0x0C on 4 bytes more: a new byte at 0x0C, 0 in a new object, read by the drawing functions; 0x58 bytes in all, in Rayman M 0x54 | 11 functions at 0x0C, 16 at 0x20 |
+| geometric object (`GEO/GeoObj.h`) | from 0x0C on 4 bytes more: a new byte at 0x0C: not 0 = the vertex transparency is not used for drawing. 0 in all 30 files and in every new object, so the loader leaves it out; 0x58 bytes in all, in Rayman M 0x54 | 11 functions at 0x0C, 16 at 0x20 |
 | camera (`AI/CAM_Shooter.c`) | 0x10 more from 0x2C or 0x84 on, 0x1C more from 0x1A0 on (the view of the frame before, 12 bytes at 0x1A8), 0x20 more from 0x1D8 on | 12 functions at 0x1A0 |
 
 The camera's structure is not in the files: the engine has four of them in its own memory (`a_stCamShooter`).
