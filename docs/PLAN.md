@@ -43,6 +43,16 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
      for 64-bit and turn the byte order for the Wii.
    - Saves are kept apart. A LAN game is only for players of the same edition; the others are refused with a message.
    - A repair of an oversight (decision 7) is checked in each edition on its own.
+10. **No traces of byte matching, no generic names (user, 2026-12-30).** The code looks and behaves as if Ubisoft had written it.
+   - What stands there only to make the old compiler produce the same bytes goes: copies of functions made to be inlined, needless
+     temporaries, casts and jumps, one name for several unrelated functions. Results stay the same, rounding (decision 5) included.
+   - `FUN_`, `DAT_`, `CUnknown`, `Unknown_xx` get names, in this order: CPA's own name, where the program itself shows it (texts, script command
+     tables, names kept in the files) or the same function has it in the Rayman 2 port; else a name made mechanically (from the
+     command, table or structure that uses it); else one inferred from what the code does, in CPA's form. What nobody understands
+     yet is read first, not named at random. No leaked source.
+   - The retail address stays in the comment. `docs/NAMES.md` lists old name, new name and where the name comes from, so that an
+     inferred one can be told from a known one.
+   - A commit that only renames proves itself: the compiled code is the same, byte for byte. Any other clean-up runs the full proof.
 
 ## Rules
 
@@ -50,7 +60,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - No layers the port does not need: no DLL export machinery, editor branches, branches for systems that are not planned, or build
   option for something that is always on. Removed code is deleted, not fenced; the decomp keeps the original.
 - Platform code calls SDL directly in the `Specif` files of the module that owns it (decision 8). No emulation of Win32 APIs, no `#define` of Win32 names.
-- Never guess a name. `FUN_`/`DAT_` stay until evidence names them. Keep the retail address comments.
+- Generic names are replaced (decision 10), an inferred name is marked as such in `docs/NAMES.md`. Keep the retail address comments.
+- A module that is worked on is cleaned at the same time (decision 10), in commits of its own.
 - A departure from retail behaviour gets a row in `docs/DEVIATIONS.md`; every original bug found gets one in `docs/BUGS.md`,
   every error of the decompilation one in `docs/DECOMP_ERRORS.md`, also when it is not fixed yet.
 - One concern per commit.
@@ -153,10 +164,16 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] a race starts from the menu: the animation files of the families, whose areas have other numbers; the loader test reads them too
   - [x] every level loads and runs for a while, without a crash and under the sanitizers; scenarios for Arena in `tools/scenarios/arena`
   - [x] the new commands the levels use, without a session: conditions 183, 184, function 443, procedures 639, 751, 769-771
-  - [ ] the original program under the test harness as the reference, the same frames compared
+  - [x] the original program under the test harness as the reference, the same frames compared: ten runs of races, battles and levels, all equal
   - [ ] the commands both have, but which do something else in Arena; differences found by comparing the programs
-  - [ ] passing from one animation to the next with up to four poses; the new byte of the geometric object; the forced frame
+    (all read but the network's, which are step 3, the counterpart of `fn_p_SetMechanicOption` and a new record in demo files)
+  - [x] passing from one animation to the next with up to four poses; the new byte of the geometric object; the forced frame (four poses and the byte: asked for by no level, `docs/ARENA.md`)
   - [ ] settings and saves of each edition apart
+- [ ] names and traces of byte matching (decision 10), module by module. At the start: 1754 `FUN_`, 180 `DAT_`, 218 other globals named by address,
+      503 `Unknown_xx`, 138 `CUnknown`, 26 files named by address, 30 `..Inlined` copies, 26 `goto`
+  - [ ] a tool that renames from a list and compares the compiled code before and after
+  - [ ] what can be named mechanically: script commands, tables of functions, names the program itself holds, the same functions in the Rayman 2 port
+  - [ ] `NET` (965 functions; before step 3, which works on it), then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, `ORB` 149, the small ones
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
@@ -199,7 +216,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 2: all 29 levels run; the original program as the reference next. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 2: all 29 levels run; ten runs equal the original program's in every frame. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in

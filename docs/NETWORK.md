@@ -1,7 +1,7 @@
 # The network code
 
 Read from the source, not yet from a running game. Points marked (?) wait for the two-instance runs of Phase 2.
-Names are the decompilation's; `FUN_`/`CUnknown` stay until evidence names them. Bugs: `docs/BUGS.md`.
+Names are the decompilation's; `FUN_`/`CUnknown` are being replaced (PLAN, decision 10). Bugs: `docs/BUGS.md`.
 
 ## Layers
 
