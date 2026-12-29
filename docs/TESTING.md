@@ -80,6 +80,17 @@ Not covered: packet loss, delay and reordering, a third player.
 
 A crash prints its address and the return addresses on the stack, for the exe's `.map` file.
 
+## Linux
+
+`regress.py`, `nettest.py` and `filetest.py` run there as on Windows, against the same baseline. Without a display and a graphics card,
+as in WSL: `SDL_VIDEODRIVER=offscreen` and Mesa's `lavapipe` for 32-bit x86. That draws with the processor and is far too slow for 12
+games at once, so `tools/ref/nodraw.c` goes in front of SDL: draw calls get through only in the frames of `--shots`.
+
+    gcc -m32 -shared -fPIC -o build/nodraw.so tools/ref/nodraw.c
+    LD_PRELOAD=$PWD/build/nodraw.so SDL_VIDEODRIVER=offscreen python3 -I tools/regress.py build/gcc/RaymanM --against tests/baseline/ref
+
+The harness is at the same calls as on Windows, by the linker's `--wrap` (`src/app/Specif/LNX_hook.c`) in place of the import table.
+
 ## Videos
 
 No standing test: runs play none. Compared once, by programs written for it, with `binkw32.dll` (`BinkCopyToBuffer`,

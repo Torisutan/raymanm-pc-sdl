@@ -109,18 +109,18 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
 
 ### Phase 5: Linux and robust LAN
-- [ ] Linux 32-bit build with clang and gcc; scenarios against the reference's baseline
+- [x] Linux 32-bit build with clang and gcc; scenarios against the reference's baseline
   - [x] Windows' types, words and headers only in the files that call Windows; nothing changes in the checks
   - [x] the sources compile for 32-bit Linux with clang and gcc
-  - [ ] CMake, libraries and link for Linux; the test harness without an import table
-  - [ ] scenarios and levels against the baseline
+  - [x] CMake, libraries and link for Linux; the test harness there by the linker
+  - [x] scenarios and levels against the baseline
 - [ ] strictest warnings of gcc, clang and MSVC: each kind looked through for bugs, fixed, then an error in the build
 - [ ] scenarios, level sweep and LAN under AddressSanitizer and UBSan without findings; original bugs found go into `docs/BUGS.md`
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
       renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
 - [ ] renderer, step 3 (early, before Phase 6): does SDL_GPU run on the Raspberry Pi 4? An OpenGL renderer only if it does not
-- [ ] sockets portable (Winsock / BSD, in `NET/Specif`), threads and shared-memory objects of the network code portable
+- [x] sockets portable (Winsock / BSD, in `NET/Specif`), threads and shared-memory objects of the network code portable
 - [ ] LAN packets the same on every system: byte order, sizes and layout fixed, for big-endian systems (Wii) too
 - [ ] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address
 - [ ] LAN entry in the main menu, in the front end's own style (see State)
@@ -157,7 +157,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, first item (WSL has gcc, clang and the 32-bit libraries). Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, strictest warnings. Its first item, Linux, is done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
@@ -165,16 +165,19 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - **SSE bit-identical:** the precision stands in the source (`double` where the original kept a value on the FPU stack, a rounding where
   it stored one), so no compiler option is needed. MSVC and clang give the reference's line in every frame of the 12 scenario runs
   and the sweep of all 29 levels, and `tools/mathtest.py` compares 68 functions and tables with the original compiler's code, 20000 records
-  each: all equal. How to find a difference: `docs/TESTING.md`. gcc follows in Phase 5; the last digits of `sin`, `cos` and `acos`
-  belong to each system's C library, so Linux needs a look at them.
+  each: all equal. How to find a difference: `docs/TESTING.md`. On another system or C library, look at the last digits of `sin`,
+  `cos` and `acos` first.
 - The game data has no JPG or PNG file; both readers were tested with made ones against another decoder.
 - **Test machine (user, 2026-12-29):** a Raspberry Pi 4 (64-bit, runs 32-bit ARM too) for LAN games between two machines and for ARM64.
 - **Linux (32-bit, clang and gcc):** all 12 scenario runs, both sides of the LAN games too, and the sweep of the 29 levels give the
   reference's line in every frame; the 68 functions give the bits of the original compiler's code, `sin`, `cos` and `acos` of glibc
-  included. Run in WSL without a graphics card: state compared without draw calls (`tools/ref/nodraw.c`), pictures not looked at yet.
+  included. Run in WSL without a graphics card.
+  20 pictures of four scenarios, drawn by Mesa on the processor, against Windows: mean difference below 0.9 of 255, no pixel more than 24
+  apart. Not tried: a real graphics card, a window, sound, videos and input there.
 - Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.
-- **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** The shipped game has no way to its LAN mode
-  (`docs/NETWORK.md`). So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
+- **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
+  the PC version of Rayman Arena had a LAN menu, its data is not at hand. The Xbox version
+  of Arena has none. An earlier main menu of Rayman M had "OFFLINE", "OPTIONS" and "ONLINE" (`docs/NETWORK.md`): the entry goes there. So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
   menu and its texts with the spelling corrected; the race itself through `itribe_gamemode` 6 as the original's scripts expect it.
 - **Public repository (user, 2026-12-29):** github.com/Torisutan/raymanm-pc-sdl. Its history begins with a cleaned state; comments name no
   private paths or reference sources, and that stays a rule for every commit.

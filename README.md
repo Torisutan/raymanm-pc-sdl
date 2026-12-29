@@ -15,14 +15,15 @@ You need your own copy of the game. This repository contains no game data and no
 
 ## Status
 
-Work in progress: there is no release yet. It runs on Windows, 32-bit.
+Work in progress: there is no release yet. It runs on Windows and Linux, 32-bit x86.
 
 **Done:**
 
-- Builds with current MSVC and clang; CD check and copy protection removed
+- Builds with current MSVC, clang and gcc; CD check and copy protection removed
 - Same game to the last bit: engine state compared with the original's code in every frame of the test runs, on all 29 race
   and battle levels
 - Window, input, gamepads (also plugged in later), force feedback, files and sound through SDL3
+- Linux: the same game to the last bit there too; not yet tried with a graphics card and sound
 - One renderer on SDL_GPU (Direct3D 12 or Vulkan) in place of Direct3D 8
 - Videos through FFmpeg, without `binkw32.dll`
 - Settings and saves in the user's folder; no setup program needed
@@ -30,9 +31,8 @@ Work in progress: there is no release yet. It runs on Windows, 32-bit.
 
 **Next:**
 
-- Linux
-- LAN play: the network code of the original is there and tested between two games, but the shipped game has no menu for
-  it; the port will get one
+- LAN play: the network code of the original is there and tested between two games, but Rayman M, unlike
+  Rayman Arena, shows no menu for it; the port will get one
 - 64-bit, ARM64, macOS
 - Widescreen, high frame rates
 - Online play
@@ -49,7 +49,15 @@ python -I tools/build.py msvc        # build/msvc/RaymanM.exe
 python -I tools/build.py clang       # build/clang/RaymanM.exe
 ```
 
-Back up the `RaymanM.exe` of your installed game and put the new one in its place. Settings and saves go to `%APPDATA%\RaymanM`; the first start
+Linux: clang or gcc with the 32-bit C and C++ libraries (`gcc-multilib`, `g++-multilib`), SDL3 for 32-bit x86, CMake, Ninja, nasm,
+Python 3 and [vcpkg](https://github.com/microsoft/vcpkg), which builds the other libraries.
+
+```
+VCPKG_ROOT=/path/to/vcpkg python3 -I tools/build.py gcc        # build/gcc/RaymanM
+VCPKG_ROOT=/path/to/vcpkg python3 -I tools/build.py clang      # build/clang/RaymanM
+```
+
+On Windows, back up the `RaymanM.exe` of your installed game and put the new one in its place. Settings and saves go to `%APPDATA%\RaymanM`; the first start
 takes over those of the original game.
 
 ## Tests

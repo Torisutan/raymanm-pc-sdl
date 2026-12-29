@@ -153,7 +153,10 @@ def run(exe, scen, k, shots, frames=0):
     print("%-16s run %d: %s, %d of %d frames, %.0f s %s" % (scen, k, "ok" if ok else "FAILED (%s)" % code,
           sum(1 for x in lines if x[:1].isdigit()), frames, time.time() - t, note), flush=True)
     for f in glob.glob(os.path.join(d, "shot*.bmp")):
-        from PIL import Image
+        try:
+            from PIL import Image
+        except ImportError:  # the pictures stay as they are
+            break
         Image.open(f).convert("RGB").save(f[:-3] + "png")
         os.remove(f)
     return ok, lines

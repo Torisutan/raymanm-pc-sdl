@@ -1,4 +1,4 @@
-"""nettest.py [msvc|clang] : the tests of the network code's readers and writers (tests/nettest.cpp) in build/NAME, over every
+"""nettest.py [msvc|clang|gcc] : the tests of the network code's readers and writers (tests/nettest.cpp) in build/NAME, over every
 recording of tests/packets. Prints what was checked, added up; the exit code is 0 if all is right."""
 import collections
 import concurrent.futures
@@ -19,7 +19,7 @@ def run(exe, f):
 
 
 def main():
-    exe = os.path.join(ROOT, "build", (sys.argv[1:] or ["clang"])[0], "nettest.exe")
+    exe = os.path.join(ROOT, "build", (sys.argv[1:] or ["clang"])[0], "nettest" + (".exe" if os.name == "nt" else ""))
     files = sorted(glob.glob(os.path.join(ROOT, "tests", "packets", "*.txt.gz")))
     good, total = bool(files), collections.Counter()
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as ex:
