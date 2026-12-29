@@ -621,7 +621,7 @@ bool clDataSerialize::FUN_00558ED0(const clDataBin *po_Source, const char *&r_p_
     const char *p_cEnd = po_Source->data() + po_Source->size();
     clDataBin  *po_New = new clDataBin;
 
-    if (p_cPos != p_cEnd && p_cPos + 1 != p_cEnd)
+    if (p_cEnd - p_cPos >= sizeof(unsigned long))
     {
         unsigned long ulSize;
         char         *p_cSize = (char *)&ulSize;

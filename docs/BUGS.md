@@ -24,6 +24,7 @@
 | 20 | `SND/sndcboolptr.cpp` `CBoolPtr::f_bWriteAccess`, a sound program writes a yes/no variable | For a variable found by its name the result is never set: what lies on the stack is returned (0 in the program as shipped, so nothing is written). For one passed as a parameter the type asked for is that of a character. The classes for the other types have both right. | The result is true, the type asked for is yes/no. |
 | 21 | `AI/Procedu1.c` `fn_p_stReadAnalogJoystickMario`, cheat "inverted pad" (`RM662`) | Calls the function of the cheat "random pad"; the one that inverts is never called. No script of the game uses these cheats. | Calls its own function. The table is declared in one place, `GAM/Input.h`. |
 | 22 | `GAM/specif/PC/Demos.c`, playing a demo | The number of each frame is written as text into 8 bytes and takes 9: one byte of the stack is overwritten. Nothing reads the text. | This text and two others that nothing reads are gone. |
+| 23 | `NET/netgamedata.cpp` `FUN_00558ED0`, a block of bytes in a message | Asks for two bytes and reads four, the length: a message cut short is read past its end. | Asks for four, as the function for numbers does. |
 
 # Original bugs still open
 
