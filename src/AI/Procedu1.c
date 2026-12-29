@@ -1386,11 +1386,16 @@ tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(
             {
                 MTH3D_tdstVector stV1, stV2;
                 MTH_tdxReal xDotX, xDotZ;
+                double xScaleZ; /* retail: not rounded, as the X of the normalized vector */
                 MTH3D_tdstVector stCamV0, stCamV1, stCamV2;
                 if ( ! MTH3D_M_bIsNullVector(&stJoyVector) )
                 {
-                    MTH3D_M_vNormalizeVector(&stJoyVector, &stJoyVector);
-                    MTH3D_M_vMulScalarVector(&stJoyVector, (float)xAnalogForce, &stJoyVector);
+                    xTmp = MTH3D_M_xInvNormVector(&stJoyVector);
+                    stJoyVector.xX = MTH_M_xMul(MTH_M_xMul(stJoyVector.xX, xTmp), (float)xAnalogForce);
+                    stJoyVector.xY = MTH_M_xMul(stJoyVector.xY, xTmp);
+                    stJoyVector.xY = MTH_M_xMul(stJoyVector.xY, (float)xAnalogForce);
+                    stJoyVector.xZ = MTH_M_xMul(stJoyVector.xZ, xTmp);
+                    stJoyVector.xZ = MTH_M_xMul(stJoyVector.xZ, (float)xAnalogForce);
                 }
                 MAT_fn_vGetRotationVectors(p_SuperObjPerso->hGlobalMatrix, &stTmpV0, &stTmpV1, &stTmpV2);
                 MAT_fn_vGetRotationVectors(hCamera->hGlobalMatrix, &stCamV0, &stCamV1, &stCamV2);
@@ -1409,7 +1414,7 @@ tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(
                     )
                 ));
                 xDotZ = MTH3D_M_xDotProductVector(&stTmpV2, &stCamV2);
-                xDotZ = MTH_M_xMul(
+                xScaleZ = MTH_M_xMul(
                     MTH_M_xSign(xDotZ),
                     MTH_M_xMin(
                         MTH_C_ONE,
@@ -1423,7 +1428,7 @@ tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(
                     )
                 ));
                 MTH3D_M_vMulScalarVector(&stV1, MTH_M_xMul(xDotX, stJoyVector.xX), &stTmpV0);
-                MTH3D_M_vMulScalarVector(&stV2, MTH_M_xMul(xDotZ, stJoyVector.xZ), &stTmpV2);
+                MTH3D_M_vMulScalarVector(&stV2, MTH_M_xMul(xScaleZ, stJoyVector.xZ), &stTmpV2);
                 MTH3D_M_vAddVector(&stJoyVector, &stV1, &stV2);
                 xAngleRotation = MTH_C_ZERO ;
             }

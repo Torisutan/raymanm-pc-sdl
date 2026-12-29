@@ -1054,7 +1054,7 @@ INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector *p_stVertex1,
     MTH3D_tdstVector stVectP;
     MTH3D_tdstVector stVectQ;
 
-    double      xTLine;
+    MTH_tdxReal      xTLine;
     MTH_tdxReal      xK;
     MTH_tdxReal      xL;
     MTH_tdxReal      xM;
@@ -1153,12 +1153,12 @@ INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector *p_stVertex1,
 
         MTH3D_M_vMulAddVector ( p_stHitSegment, *p_xTSegment, p_stVect12, p_stVertex1 );
 
-        xTLine = MTH_M_xAdd ( MTH_M_xMul ( xK, *p_xTSegment ), xL );
-        xTLine = MTH_M_xMul ( xTLine, xM );
+        xTmp = MTH_M_xAdd ( MTH_M_xMul ( xK, *p_xTSegment ), xL );
+        xTLine = MTH_M_xMul ( xTmp, xM ); /* rounded before it is compared */
 
         if ( MTH_M_bInUnitEqual ( xTLine ) )
         {
-            MTH3D_M_vMulAddVector ( p_stHitLine, (float)xTLine, p_stVectAB, p_stVertexA );
+            MTH3D_M_vMulAddVector ( p_stHitLine, xTLine, p_stVectAB, p_stVertexA );
 
             return TRUE;
         }
