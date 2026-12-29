@@ -881,7 +881,7 @@ M_DEFINE_PROCEDURE(eProc_RA562, "", "", "Proc_RA562", fn_p_stNoneProcedure, C_NO
 M_DEFINE_PROCEDURE(eProc_RA563, "", "", "Proc_RA563", fn_p_stNoneProcedure, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_RA564, "", "", "Proc_RA564", fn_p_stNoneProcedure, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_RA639, "", "", "Proc_RA639", fn_p_SetMainActorSkin, C_NO_PARAM, 0)
-M_DEFINE_PROCEDURE(eProc_RA640, "", "", "Proc_RA640", fn_p_stNoneProcedure, C_NO_PARAM, 0)
+M_DEFINE_PROCEDURE(eProc_RA640, "", "", "Proc_RA640", FUN_00516DC0, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_RA691, "", "", "Proc_RA691", fn_p_stNoneProcedure, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_RA692, "", "", "Proc_RA692", fn_p_stNoneProcedure, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_RA693, "", "", "Proc_RA693", fn_p_stNoneProcedure, C_NO_PARAM, 0)

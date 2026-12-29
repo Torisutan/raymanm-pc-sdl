@@ -65,6 +65,7 @@ typedef struct CAM_Shooter_
 	MTH3D_tdstVector vRayCastOrigin;
 	MTH3D_tdstVector vRayCastDirection;
 	MTH3D_tdstVector vCameraSighting;
+	MTH3D_tdstVector vUnknown1A8;	/* Rayman Arena: vCameraSighting of the frame before */
 	MTH3D_tdstVector* vCameraPosition;
 	long iIndexSector;
 	float xTheta_Default;
