@@ -100,7 +100,7 @@ typedef struct tdst3dData_
     unsigned char               bSkipCurrentFrame;
 
 #if !defined(U64) && !defined(NITRO)
-	GMT_tdxHandleToGameMaterial  p_stShadowMaterial;
+	ACP_tdxHandleOfMaterial  p_stShadowMaterial;
 	GLI_tdstTexture              *p_stShadowTexture;
 #endif
 
@@ -211,7 +211,7 @@ extern void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData,unsigned lon
 
 
 #if defined (ACTIVE_EDITOR)
-extern GMT_tdxHandleToGameMaterial  fn_p_st3dDataGetShadowMaterial(MS_tdxHandleTo3dData _h3dData);
+extern ACP_tdxHandleOfMaterial  fn_p_st3dDataGetShadowMaterial(MS_tdxHandleTo3dData _h3dData);
 #endif
 
 
@@ -707,7 +707,7 @@ void fn_v3dDataSetShadowTexture(MS_tdxHandleTo3dData _h3dData,GLI_tdstTexture * 
 }
 
 static __inline
-void fn_v3dDataSetShadowMaterial(MS_tdxHandleTo3dData _h3dData,GMT_tdxHandleToGameMaterial _p_stShadowMaterial)
+void fn_v3dDataSetShadowMaterial(MS_tdxHandleTo3dData _h3dData,ACP_tdxHandleOfMaterial _p_stShadowMaterial)
 {
 	_h3dData->p_stShadowMaterial = _p_stShadowMaterial;
 }
@@ -743,7 +743,7 @@ short fn_x3dDataGetShadowQualityFromSO(HIE_tdxHandleToSuperObject _hSO)
 }
 
 static __inline
-GMT_tdxHandleToGameMaterial fn_x3dDataGetShadowMaterialFromSO(HIE_tdxHandleToSuperObject _hSO)
+ACP_tdxHandleOfMaterial fn_x3dDataGetShadowMaterialFromSO(HIE_tdxHandleToSuperObject _hSO)
 {
 	return M_GetMSHandle(_hSO,3dData)->p_stShadowMaterial;
 }

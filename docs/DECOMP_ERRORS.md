@@ -21,6 +21,7 @@ Corrected here; the decompilation itself is not touched. Errors of the original 
 | 14 | `NET/netsession.cpp`, `FUN_0049B500` | port of the own game read through a stand-in class, `CUnknown0049B500::m_iUnknown3C`; right only with the string class of VC6 | `CUnknown00598630::m_iPort`; the stand-in is gone. (The port announced no game.) |
 | 15 | `AI/StrIntel.h`, `ulNoComportInitDefault` and `ulNoComportInit` | `unsigned long`, cast to a pointer where used | `struct tdstComport_ *`: the level files hold an address there. The name is the engine's own and stays |
 | 16 | `GEO/GeoObj.h`, `d_dfVertexTransparency`; `FUN_004205E0` | `int` and `long *`, cast to `float **` where used | `float **`: eight lists, one for each function of a material |
+| 17 | `GEO/GeoSprit.h`, `d_hMaterial`; `GAM/Actions/3dData.h`, `p_stShadowMaterial` and its functions | handles of game materials, the second cast where used | `ACP_tdxHandleOfMaterial`: in every level both lead to visual materials |
 
 ## Calls with more arguments than the function takes
 

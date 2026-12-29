@@ -85,7 +85,7 @@ void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	register long							lAdditionnalDrawMask = 0;
 	MTH_tdxReal					fGlobalAlphaTemp;
     MTH_tdxReal xTransparence;   
-    g_hShadowPolygonVisualMaterial = (ACP_tdxHandleOfMaterial)fn_x3dDataGetShadowMaterialFromSO(_hHandleOfCharacter);
+    g_hShadowPolygonVisualMaterial = fn_x3dDataGetShadowMaterialFromSO(_hHandleOfCharacter);
     GEO_vSetVisualMaterialOfIndexedTriangles(_hHandleOfGeometricShadowObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonVisualMaterial);
     HIE_fn_bLoadIdentity();
 

@@ -22,7 +22,7 @@ typedef struct GEO_tdstSprite_
   MTH_tdxReal *d_xThresholds;
   MTH2D_tdstVector *d_xSizeOfSprite;
   MTH2D_tdstVector *d_xDisplacementOfSprite;
-  GMT_tdxHandleToGameMaterial *d_hMaterial;
+  ACP_tdxHandleOfMaterial *d_hMaterial;
 
 } GEO_tdstSprite ;
 
