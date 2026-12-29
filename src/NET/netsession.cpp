@@ -1,7 +1,6 @@
 #include "NET/netshared.hpp"
 #include "NET/netserverway.hpp"
 #include <malloc.h>
-#include <time.h>
 #include "GAM/GameITF.h"
 #include "NET/netmenu.h"
 #include "NET/netsession.h"
@@ -330,7 +329,8 @@ extern "C" long FUN_0049C900(void)
 {
     if (DAT_0062757C)
         return DAT_0062757C->fv_lUnknown38();
-    return clock();
+    /* as Rayman Arena: Rayman M took clock(), which runs on in a pause */
+    return g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 }
 
 /* 0x0049C920 */
