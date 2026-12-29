@@ -23,15 +23,15 @@ void usnd::CUUID::f_vGenerate(void)
 {
     static bool  bFirst = true;
     static unsigned int uiNbCalls = 0;
-    stTimerCount stCounter;
+    unsigned int uiCounter;
     SDL_Time     llTime = 0;
     Uint32       ulLow, ulHigh;
 
-    fn_vTimerGetCounter(C_wTimerFrequencyMedium, &stCounter);
-    m_uiLowWord = stCounter.m_ulLowPart + uiNbCalls++;
+    uiCounter = (unsigned int)SDL_GetPerformanceCounter();
+    m_uiLowWord = uiCounter + uiNbCalls++;
     if (bFirst)
     {
-        RND_fn_vSetRandSeed(stCounter.m_ulLowPart);
+        RND_fn_vSetRandSeed(uiCounter);
         bFirst = false;
     }
 
