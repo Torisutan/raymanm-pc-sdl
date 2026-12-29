@@ -26,11 +26,13 @@ find_library(AVFORMAT avformat REQUIRED)   # ports/ffmpeg
 find_library(AVCODEC avcodec REQUIRED)
 find_library(AVUTIL avutil REQUIRED)
 # the tests of the network code and of the arithmetic, on Windows also of the input devices (they reach into a static SDL) and of the
-# renderer (against Direct3D 8): all objects of the game with another main; the one of the files needs two
+# renderer (against Direct3D 8): all objects of the game with another main; those of the files and of the loaders need few
 add_executable(nettest tests/nettest.cpp $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)
 add_executable(mathtest tests/mathtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)
 add_executable(filetest tests/filetest.c src/FIL/Specif/PC_Path.c src/FIL/Specif/PC_Directory.c)
-set(RM_TARGETS RaymanM nettest mathtest filetest)
+file(GLOB RM_LOADERS CONFIGURE_DEPENDS src/*/Specif/Load*.c)
+add_executable(loadtest tests/loadtest.c ${RM_LOADERS} src/FIL/Specif/PC_Path.c)
+set(RM_TARGETS RaymanM nettest mathtest filetest loadtest)
 if(WIN32)
   add_executable(inputtest tests/inputtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)
   add_executable(rendertest tests/rendertest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/main>)
@@ -76,7 +78,7 @@ foreach(target ${RM_TARGETS})
     target_compile_options(${target} PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -fwrapv -g
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
-    if(NOT target STREQUAL "filetest")
+    if(NOT target MATCHES "filetest|loadtest")
       target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs   # src/app/Specif/LNX_hook.c
         LINKER:--export-dynamic-symbol=REGRESS_fn_bShot)   # tools/ref/nodraw.c
     endif()

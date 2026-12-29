@@ -32,6 +32,8 @@ By number the script nodes are the most (2.5 million in all levels), then vector
 | super object, bounding volumes | visual: `GEO_tdstBoundingSphere`; collision: `COL_tdstBoundingSphere` |
 | `tdstIntelligence.ulNoComportInit`, `tdstScriptAI.ulNoComportInitDefault` | not numbers, as the name says: pointers to a behaviour (`tdstComport`) |
 | geometric object, `d_dfVertexTransparency` | eight pointers to lists of `float`, one value for each point |
+| triangles of `COL`, `d_stListOfFacesEdges` | as many entries as edges, though the game reads one for each face (`BUGS.md`) |
+| indexed sphere of `GEO`, `hMaterial` | declared as a game material, a visual one in the files: only the picture of a light has such spheres |
 | instance: `hReceivedLightIntensity`, `a_hRadiosity`; visual set: `d_hRLI` | `ISI_tdstISI`; a list of pointers to it |
 | table element, `h_Target` | by its type: 0 and 4 physical object, 5 event |
 | light of an actor: `p_stVisuLight`, `hLightInSector` | geometric object, node of the sector's list of lights |

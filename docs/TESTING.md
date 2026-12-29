@@ -108,6 +108,14 @@ over from a retail game. `linux` builds it with the gcc and SDL3 of WSL, where c
 settings and with a retail save, in a folder with letters outside ASCII, and compares with the reference (about a minute).
 A test run keeps settings and saves in its own folder (`RAYMANM_USER_DIR`), never in the user's.
 
+## Loaders of the level data
+
+    python -I tools/loadtest.py [msvc|clang|gcc] [LEVEL ..]
+
+`tests/loadtest.c` loads the fixed area and a level with the loaders of the modules, without the game, and compares every object with
+its place in the file: values equal, every pointer leads to what was loaded from the place it names, nothing loaded twice. It names
+bytes that no loader reads. All 30 levels take about a second.
+
 ## Reference
 
 `build/ref/RaymanM.exe` and `.map`: the decompilation's VC6 test link at `57c9495`, frozen.

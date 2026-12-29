@@ -137,6 +137,11 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     editions; the structures by module and what their declarations do not say (`docs/LEVELDATA.md`)
   - [ ] loaders for each module (decision 9; the item of Phase 6 done early): Rayman M first, on 32-bit, beside the relocated image
     until every pointer of the `.ptr` tables is reached
+    - [x] the core (`MNC/load/loadobj.c`) and the scene: `HIE`, `PO`, `PCS`, `IPO`, `ISI`, `GEO`, `GLI`, `GMT`, `COL`; `tests/loadtest.c` compares
+      what is loaded with the file, byte for byte
+    - [ ] sectors, graphs, actors, families, mechanics (`SCT`, `WP`, `GAM`, `MEC`)
+    - [ ] scripts (`AI`)
+    - [ ] what is left: cutscenes, saved values, input, texts, videos; the heads of the files (`PLD`)
   - [ ] Rayman M runs on the loaded structures alone: all scenarios and levels against the baseline; the old way deleted
   - [ ] Arena's layouts and command numbers in the loaders; the numbers' table is no longer asked while the scripts run
   - [ ] its sounds, which stand in `Sound.cnt` instead of loose files

@@ -135,6 +135,40 @@ typedef struct GEO_tdstIndexedSphere_
         ACP_tdxIndex				xCenterPoint;
 } GEO_tdstIndexedSphere;
 
+typedef struct GEO_tdstDeformationInfluence_
+{
+    unsigned short uwInfluence;
+    unsigned char ucLinkNumber;
+    unsigned char Align;
+} GEO_tdstDeformationInfluence;
+
+typedef struct GEO_tdstDeformationVertex_
+{
+    GEO_tdstDeformationInfluence *p_stInfluenceTable;
+    short xVertexIndex;
+    unsigned char ucNumberOfInfluences;
+    unsigned char Align;
+} GEO_tdstDeformationVertex;
+
+typedef struct GEO_tdstDeformationBorder_
+{
+    MTH3D_tdstVector stLinkNeutralPosition;
+    MTH3D_tdstMatrix stLinkNeutralOrientation;
+    int p_xVertexTable;
+    unsigned short uwNumberOfVertices;
+    unsigned char ucLinkIndex;
+    unsigned char Align;
+} GEO_tdstDeformationBorder;
+
+typedef struct GEO_tdstElementDeformationSetInfo_
+{
+    GEO_tdstDeformationVertex *p_stDeformationVertexTable;
+    GEO_tdstDeformationBorder *p_stBorderTable;
+    short xNumberOfDeformationVertex;
+    unsigned char ucNumberOfLinks;
+    unsigned char Align;
+} GEO_tdstElementDeformationSetInfo;
+
 typedef struct GEO_tdstElementSpheres_
 {
         GEO_tdstIndexedSphere   *d_stListOfSpheres;
