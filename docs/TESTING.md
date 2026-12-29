@@ -135,6 +135,12 @@ What the original leaves to chance is defined in it (`DEFINED` in `link.py`, `do
 later it uses SDL, which VC6 cannot read.
 `build/ref/lib` (import libraries, object order, export list) was copied from the decompilation's `build/link`.
 
+For Rayman Arena the reference is its original program, `build/arena/R_Arena.exe`, unchanged: `python -I tools/ref/arena.py` makes the
+harness a `dinput8.dll`, a library the program loads by itself, which `regress.py` puts beside it. The harness reads the engine at the
+addresses in `tools/ref/arena.h`; no LAN games yet. `tests/baseline/arena` are its lines.
+
+    python -I tools/regress.py build/arena/R_Arena.exe --arena race battle levels --against tests/baseline/arena
+
 The reference can crash in the sound library, rarely (`docs/BUGS.md`): run the scenario again.
 
 ## Arithmetic

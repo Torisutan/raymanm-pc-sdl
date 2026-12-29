@@ -70,7 +70,7 @@ Video_AutoAdjustQuality=0
 
 def arena():
     global GAME, SCEN, DLLS, ENTER, STAY, PREFIX
-    GAME, SCEN, DLLS, ENTER, PREFIX = os.path.join(ROOT, "build", "arena"), os.path.join(SCEN, "arena"), (), 2302, "arena-"
+    GAME, SCEN, DLLS, ENTER, PREFIX = os.path.join(ROOT, "build", "arena"), os.path.join(SCEN, "arena"), DLLS[1:], 2302, "arena-"
     STAY = 900  # bonus2 is lost by then, and a later key of the script would lead back to the menu
 
 
@@ -99,11 +99,13 @@ def folder(name, exe):
             link(os.path.join(GAME, f), os.path.join(d, f))
     for f in DLLS:
         shutil.copy(os.path.join(GAME, f), d)
+    if os.path.basename(exe) == "R_Arena.exe":  # the original program, with the harness as one of its libraries
+        shutil.copy(os.path.join(ROOT, "build", "ref", "arena", "dinput8.dll"), d)
     if WINDOWS:
         shutil.copy(exe, os.path.join(d, "RaymanM.exe"))
     else:  # a copy could still be open for writing in a process that another thread starts
         os.link(exe, os.path.join(d, "RaymanM.exe"))
-    open(os.path.join(d, "UbiSoft", "Ubi.ini"), "w").write(UBI % d)
+    open(os.path.join(d, "UbiSoft", "Ubi.ini"), "w").write(UBI % d + UBI.replace("[RaymanM]", "[Rayman Arena]") % d)
     return d
 
 
@@ -231,7 +233,7 @@ def main():
             os.makedirs(o.packets, exist_ok=True)
             with gzip.GzipFile(os.path.join(o.packets, s + ".txt.gz"), "wb", mtime=0) as f:
                 f.write(("\n".join(packets(d, group(s[:-2], 0))) + "\n").encode())
-        if o.save and good:
+        if o.save and all(res[s, k][0] for k in range(o.runs)):
             os.makedirs(o.save, exist_ok=True)
             with gzip.GzipFile(os.path.join(o.save, s + ".txt.gz"), "wb", mtime=0) as f:
                 f.write("\n".join(res[s, 0][1]).encode())

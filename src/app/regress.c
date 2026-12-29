@@ -432,6 +432,13 @@ static void fn_vDumpFrame(void)
         for (i = 0; i < sizeof(p_stChild->hGlobalMatrix->stTransformMatrix) / 4; i++)
             fprintf(gs_p_stOut, " %08lx", p_ulValue[i]);
         fprintf(gs_p_stOut, "\n");
+        if (p_stObject->h_StandardGame != NULL)
+            fprintf(gs_p_stOut, "#g %lu %08lx %08lx %08lx %u %u %02x %08lx %08lx\n", ulNumber,
+                    (unsigned long)p_stObject->h_StandardGame->ubf32Capabilities, (unsigned long)p_stObject->h_StandardGame->ulCustomBits,
+                    (unsigned long)p_stObject->h_StandardGame->ulAICustomBits,
+                    p_stObject->h_StandardGame->ucHitPoints, p_stObject->h_StandardGame->ucHitPointsMax,
+                    p_stObject->h_StandardGame->ucMiscFlags, (unsigned long)p_stObject->h_StandardGame->a_lCustomLongs[0],
+                    (unsigned long)p_stObject->h_StandardGame->a_lCustomLongs[1]);
         if ((p_stMind = fn_p_stMindWithDsgVar(p_stObject)) == NULL)
             continue;
         fprintf(gs_p_stOut, "#c %lu %ld %ld\n", ulNumber, fn_lComport(p_stMind->p_stIntelligence), fn_lComport(p_stMind->p_stReflex));
