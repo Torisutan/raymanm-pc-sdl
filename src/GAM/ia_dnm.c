@@ -250,7 +250,7 @@ void fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
     fn_v3dDataUpdateMainBrainCounter(M_GetMSHandle(p_stSuperObj, 3dData));
     gcGlobAleat = (char)fn_uw3dDataGetMainBrainCounter(M_GetMSHandle(p_stSuperObj, 3dData));
 
-    FUN_004E8510();
+    fn_vInitDistanceWaypoint();
     fn_vInitDistanceAct();
     fn_vInitRecherchePerso();
 

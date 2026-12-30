@@ -530,7 +530,8 @@ unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex,
 	return(p_fn_ucSetDsgVar(pMyVarAddr,ucIndex,p_stGetSetParam));
 }
 
-unsigned char FUN_004EBA60(void* pMyVarAddr, unsigned char ucValue, tdstGetSetParam* p_stGetSetParam)
+/* 0x004EBA60 */
+unsigned char fn_ucSetDsgVarSOLinks(void* pMyVarAddr, unsigned char ucValue, tdstGetSetParam* p_stGetSetParam)
 {
     *(struct tdstSuperObjectLinks_**)pMyVarAddr = p_stGetSetParam->uParam.hSOLinks;
     return 1;

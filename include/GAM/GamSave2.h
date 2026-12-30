@@ -86,7 +86,7 @@ void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam);
 void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam);
 unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
 unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName);
-unsigned char FUN_00441660(char* p_szSaveName, SAV2_tdstHeader* p_stHeader);
+unsigned char SAV2_fn_bReadHeader(char* p_szSaveName, SAV2_tdstHeader* p_stHeader);
 unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName);
 unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName);
 void FUN_00441a90(void);

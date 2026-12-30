@@ -4549,7 +4549,7 @@ void LUM_vInit(void)
 }
 
 /* 0x00519F40 */
-unsigned long FUN_00519f40(void)
+unsigned long LUM_GetNumberOfActiveLums(void)
 {
     return LUM_g_NumberOfActiveLums;
 }

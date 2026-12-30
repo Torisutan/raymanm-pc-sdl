@@ -654,7 +654,7 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 }
 
 /* 0x00441660 */
-unsigned char FUN_00441660(char* p_szSaveName, SAV2_tdstHeader* p_stHeader)
+unsigned char SAV2_fn_bReadHeader(char* p_szSaveName, SAV2_tdstHeader* p_stHeader)
 {
     char szPath[260];
     FILE* hFile;

@@ -57,7 +57,7 @@ WP_tdHandleOfGraph  WPG_fn_lShortestPath (WP_tdHandleOfGraph hGraph,
                                           WP_tdhWayPoint hSrcWayPoint,
                                           WP_tdhWayPoint hDstWayPoint,
                                           unsigned long ulCapability) ;
-WP_tdHandleOfGraph WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hStartWP, long bIsCircular, long lUnknown);
+WP_tdHandleOfGraph WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hStartWP, long bIsCircular, long bIsRandom);
 WP_tdHandleOfGraph WPG_fn_lBuildRandomPath(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hStartWP, long bIsCircular);
 
 WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph (WP_tdHandleOfGraph hGraph,

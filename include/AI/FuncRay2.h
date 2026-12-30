@@ -102,9 +102,9 @@ struct HIE_tdstSuperObject_;
 void fn_vInitDistanceAct(void);
 void fn_vSetDistanceActMin(float xDistACT);
 void fn_vSetDistanceActMax(float xDistACT);
-float FUN_004dc6e0(void);
-float FUN_004dc6f0(void);
+float fn_xGetDistanceActMin(void);
+float fn_xGetDistanceActMax(void);
 void fn_vInitRecherchePerso(void);
-long FUN_004dd420(struct HIE_tdstSuperObject_ *hCharacter);
+long fn_lIsCharacterMaskedForResearch(struct HIE_tdstSuperObject_ *hCharacter);
 
 #endif

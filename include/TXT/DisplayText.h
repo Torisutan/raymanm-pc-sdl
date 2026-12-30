@@ -63,7 +63,7 @@ void TXT_GetBoundingBox(int Index, int *x1, int *y1, int *x2, int *y2);
 struct GLD_tdstViewportAttributes_;
 void TXT_ChangeDefaultColor(float xR, float xG, float xB);
 void TXT_vInit(void);
-void FUN_0053F420(int _iStringNumber);
+void TXT_PauseIWantToDrawThisStringNumber(int _iStringNumber);
 void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber);
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, MTH3D_tdstVector* p_stPosition, char* pszString, float xParameter);
 void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, MTH3D_tdstVector* p_stPosition, float xSize, char* pszString, float xParameter);

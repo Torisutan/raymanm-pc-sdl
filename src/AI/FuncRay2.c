@@ -62,13 +62,13 @@ void fn_vSetDistanceActMax(float xDistACT)
 }
 
 /* 0x004DC6E0 */
-float FUN_004dc6e0(void)
+float fn_xGetDistanceActMin(void)
 {
     return g_DistanceActMin;
 }
 
 /* 0x004DC6F0 */
-float FUN_004dc6f0(void)
+float fn_xGetDistanceActMax(void)
 {
     return g_DistanceActMax;
 }
@@ -87,7 +87,7 @@ void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject* hCharacter)
 
 
 /* 0x004DD420 */
-long FUN_004dd420(HIE_tdstSuperObject *hCharacter)
+long fn_lIsCharacterMaskedForResearch(HIE_tdstSuperObject *hCharacter)
 {
     return g_hCharacterMaskedForResearch == hCharacter;
 }
@@ -118,7 +118,7 @@ HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
 	{
 		hCharacterSO = SECT_GetCharacterInList(hCharacterElement);
 
-		if ((hCharacterSO != _hMe) && (!_hFamily || (_hFamily == M_GetMSHandle(hCharacterSO, 3dData)->h_Family)) && !FUN_004dd420(hCharacterSO))
+		if ((hCharacterSO != _hMe) && (!_hFamily || (_hFamily == M_GetMSHandle(hCharacterSO, 3dData)->h_Family)) && !fn_lIsCharacterMaskedForResearch(hCharacterSO))
 		{
 #ifdef ONLY4DEBUG
 			hBrain = M_GetMSHandle(hCharacterSO, Brain);
@@ -152,7 +152,7 @@ HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
 					if ((_eFuncId == eFunc_PersoLePlusProche) || (_eFuncId == eFunc_PersoLePlusProcheExtended))
 					{
 						xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
-						if (MTH_M_bLess(xTmp, *_p_xBestDist) && (MTH_M_bGreater((float)xTmp, FUN_004dc6e0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6e0(), 0.001f)) && (MTH_M_bLess((float)xTmp, FUN_004dc6f0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6f0(), 0.001f)))
+						if (MTH_M_bLess(xTmp, *_p_xBestDist) && (MTH_M_bGreater((float)xTmp, fn_xGetDistanceActMin()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMin(), 0.001f)) && (MTH_M_bLess((float)xTmp, fn_xGetDistanceActMax()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMax(), 0.001f)))
 						{
 							*_p_xBestDist = (float)xTmp;
 							_hCloserSO = hCharacterSO;
@@ -171,7 +171,7 @@ HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
 						if (MTH_M_bGreater(xTmp, MTH_C_Inv2))
 						{
 							xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
-							if (MTH_M_bLess(xTmp, *_p_xBestDist) && (MTH_M_bGreater((float)xTmp, FUN_004dc6e0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6e0(), 0.001f)) && (MTH_M_bLess((float)xTmp, FUN_004dc6f0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6f0(), 0.001f)))
+							if (MTH_M_bLess(xTmp, *_p_xBestDist) && (MTH_M_bGreater((float)xTmp, fn_xGetDistanceActMin()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMin(), 0.001f)) && (MTH_M_bLess((float)xTmp, fn_xGetDistanceActMax()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMax(), 0.001f)))
 							{
 								*_p_xBestDist = (float)xTmp;
 								_hCloserSO = hCharacterSO;
@@ -209,7 +209,7 @@ HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
 								xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x2DWeight, MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)))));
 								xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x3DWeight, xNorm));
 							}
-							if (MTH_M_bGreater(xWeight, *_p_xPrevWeight) && (MTH_M_bGreater(xNorm, FUN_004dc6e0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6e0(), 0.001f)) && (MTH_M_bLess(xNorm, FUN_004dc6f0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6f0(), 0.001f)))
+							if (MTH_M_bGreater(xWeight, *_p_xPrevWeight) && (MTH_M_bGreater(xNorm, fn_xGetDistanceActMin()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMin(), 0.001f)) && (MTH_M_bLess(xNorm, fn_xGetDistanceActMax()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMax(), 0.001f)))
 							{
 								*_p_xPrevWeight = xWeight;
 								_hCloserSO = hCharacterSO;
@@ -885,9 +885,9 @@ tdstNodeInterpret* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject* p_SuperObjPe
 /* 0x004E0960 */
 static unsigned long g_ul1 = 50;
 static unsigned long g_ul2;
-extern HIE_tdstSuperObject *DAT_006286B8;
+extern HIE_tdstSuperObject *g_hMagicBoxPerso;
 
-tdstNodeInterpret *FUN_004E0960(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stPS2Function(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	unsigned long Val1;
 	unsigned long Val2;
@@ -920,10 +920,10 @@ tdstNodeInterpret *FUN_004E0960(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 			case 1000:
 			case 8000:
 			case 9000:
-				ulValue = SHW_bDidCharacterHaveAShadowLastFrame(DAT_006286B8);
+				ulValue = SHW_bDidCharacterHaveAShadowLastFrame(g_hMagicBoxPerso);
 				break;
 			case 4002:
-				ulValue = FUN_00519f40();
+				ulValue = LUM_GetNumberOfActiveLums();
 				break;
 			case 4003:
 				ulValue = g_ul2;

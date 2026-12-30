@@ -65,7 +65,7 @@ typedef struct CAM_Shooter_
 	MTH3D_tdstVector vRayCastOrigin;
 	MTH3D_tdstVector vRayCastDirection;
 	MTH3D_tdstVector vCameraSighting;
-	MTH3D_tdstVector vUnknown1A8;	/* Rayman Arena: vCameraSighting of the frame before */
+	MTH3D_tdstVector vOldCameraSighting;	/* Rayman Arena: vCameraSighting of the frame before */
 	MTH3D_tdstVector* vCameraPosition;
 	long iIndexSector;
 	float xTheta_Default;
@@ -120,7 +120,7 @@ typedef struct CAM_Shooter_
 	MTH3D_tdstVector vCeilingCollisionPoint;
 	long iOldInputAxisZ;
 	unsigned long m_ulOldButtons;
-	long lUnknown278;
+	long lInputState;
 	unsigned long m_ulJustPressedButtons;
 	struct GMT_tdstGameMaterial_ * hWaterGMT;
 	float xViewFinderWidth_2;

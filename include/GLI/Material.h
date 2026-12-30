@@ -52,7 +52,7 @@ long GLI_Material_fn_lSetTextureOp(struct GLI_tdstMaterial_ *_hVisualMat, long _
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 struct tdstEngineObject_;
-void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial);
+void GLI_fn_vDoNotLoadMaterialTextures(struct GLI_tdstMaterial_ *p_stMaterial);
 void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso);
 void FUN_004158A0(ACP_tdxHandleOfObject hObject);
 void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial);

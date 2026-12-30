@@ -58,7 +58,7 @@ void fn_vInitFont(void)
 }
 
 /* 0x0053F420 */
-void FUN_0053F420(int _iStringNumber)
+void TXT_PauseIWantToDrawThisStringNumber(int _iStringNumber)
 {
     _JFFTXT_* p;
     if (_iStringNumber < 0 || _iStringNumber >= 200)

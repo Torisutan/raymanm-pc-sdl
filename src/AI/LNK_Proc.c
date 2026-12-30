@@ -158,20 +158,20 @@ float agoXParam;
 void *hVisualMaterial[3];
 extern MTH3D_tdstVector g_stCollideResultPoint;
 extern MTH3D_tdstVector g_stCollideResultVector;
-extern void FUN_004F5710(LinkActorType* p_link, LinkState eState, int bInit);
+extern void fn_ChangeLinkState(LinkActorType* p_link, LinkState eState, int bInit);
 extern LinkActorType* fn_p_NewLink(HIE_tdstSuperObject* hSPO);
-extern float FUN_004F57B0(LinkActorType* p_link, unsigned char ucFirst, unsigned char ucLast);
-extern void FUN_004F5860(LinkActorType* p_link);
+extern float fn_GetLinkLength(LinkActorType* p_link, unsigned char ucFirst, unsigned char ucLast);
+extern void fn_CheckStraightLink(LinkActorType* p_link);
 extern void fn_CheckNewCutPoint(LinkActorType* p_link, unsigned short k);
 extern int fn_CheckDeletedCutPoint(LinkActorType* p_link, int k);
-extern void FUN_004F67B0(LinkActorType* p_link);
-extern void FUN_004F67F0(LinkActorType* p_link);
-extern void FUN_004F7520(LinkActorType* p_link);
+extern void fn_CheckNewCutPoints(LinkActorType* p_link);
+extern void fn_CheckDeletedCutPoints(LinkActorType* p_link);
+extern void fn_SaveCutPointPositions(LinkActorType* p_link);
 extern int fn_DeleteLoops(LinkActorType* p_link);
 extern unsigned char fn_Launch(LinkActorType* p_link);
 extern int fn_CrunchLink(LinkActorType* p_link);
 extern void fn_NetReceiveEvents(LinkActorType* p_link);
-extern int FUN_004F8230(LinkActorType* p_link);
+extern int fn_IsCircularLink(LinkActorType* p_link);
 extern void fn_DisplayLink(LinkActorType* p_link, int displayMode);
 extern void fn_DeleteCutPoint(LinkActorType* p_link, unsigned char uiStart, unsigned char uiEnd);
 extern void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode);
@@ -260,7 +260,7 @@ MTH3D_M_vCopyVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hG
         p_link->ulAvailableBand = 0;
         p_link->ulPrevFrameTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
         p_link->ulInitTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-        FUN_004F5710(p_link, LS_Launch, 0);
+        fn_ChangeLinkState(p_link, LS_Launch, 0);
         for (k = 0; k < 50; k++)
             MTH3D_M_vNullVector(&p_link->a_Cutpoint[k].prevPosition);
         MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].prevPosition, &p_link->a_Cutpoint[0].Position);
@@ -343,18 +343,18 @@ tdstNodeInterpret* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject* p_SuperObjPerso, td
             if (!p_link->bIsGhost)
             {
                 if (p_link->bStraightLink)
-                    FUN_004F5860(p_link);
+                    fn_CheckStraightLink(p_link);
                 else
                 {
                     fn_DeleteLoops(p_link);
-                    FUN_004F67B0(p_link);
-                    FUN_004F67F0(p_link);
+                    fn_CheckNewCutPoints(p_link);
+                    fn_CheckDeletedCutPoints(p_link);
                     fn_Mechanics(p_link);
                 }
             }
             else
                 fn_NetReceiveEvents(p_link);
-            FUN_004F7520(p_link);
+            fn_SaveCutPointPositions(p_link);
             fn_DisplayLink(p_link, 1);
             break;
         case LS_Launch:
@@ -368,13 +368,13 @@ tdstNodeInterpret* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject* p_SuperObjPerso, td
                 fn_DisplayLink(p_link, 0);
                 break;
             case 1:
-                if (!FUN_004F8230(p_link))
-                    FUN_004F5710(p_link, LS_CheckCollision, 1);
+                if (!fn_IsCircularLink(p_link))
+                    fn_ChangeLinkState(p_link, LS_CheckCollision, 1);
                 else
-                    FUN_004F5710(p_link, LS_Destroying, 1);
+                    fn_ChangeLinkState(p_link, LS_Destroying, 1);
                 break;
             case 2:
-                FUN_004F5710(p_link, LS_Destroying, 1);
+                fn_ChangeLinkState(p_link, LS_Destroying, 1);
                 break;
             }
             fn_DisplayLink(p_link, 0);
@@ -385,7 +385,7 @@ tdstNodeInterpret* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject* p_SuperObjPerso, td
             if (fn_CrunchLink(p_link))
             {
                 p_link->ui_CutPointNb = 0;
-                FUN_004F5710(p_link, LS_Sleep, 1);
+                fn_ChangeLinkState(p_link, LS_Sleep, 1);
             }
             else
                 fn_DisplayLink(p_link, 2);
@@ -396,7 +396,7 @@ tdstNodeInterpret* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject* p_SuperObjPerso, td
             if (fn_CrunchLink(p_link))
             {
                 p_link->ui_CutPointNb = 0;
-                FUN_004F5710(p_link, LS_Sleep, 1);
+                fn_ChangeLinkState(p_link, LS_Sleep, 1);
             }
             else
                 fn_DisplayLink(p_link, 3);
@@ -451,7 +451,7 @@ tdstNodeInterpret* LNK_fn_p_Kill(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeI
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
     {
-        FUN_004F5710(p_link, LS_Sleep, 1);
+        fn_ChangeLinkState(p_link, LS_Sleep, 1);
         p_stValue->uParam.lValue = 1;
         p_stValue->eType = (tdeVariableType)6;
         return p_stTree;
@@ -589,7 +589,7 @@ tdstNodeInterpret* LNK_fn_SetUnlaunch(HIE_tdstSuperObject* p_SuperObjPerso, tdst
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
-        FUN_004F5710(p_link, LS_Unlaunch, 1);
+        fn_ChangeLinkState(p_link, LS_Unlaunch, 1);
     return p_stTree;
 }
 
@@ -644,7 +644,7 @@ tdstNodeInterpret* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject* p_SuperObjP
         }
         else
         {
-            FUN_004F5710(p_link, LS_Unlaunch, 1);
+            fn_ChangeLinkState(p_link, LS_Unlaunch, 1);
         }
     }
     MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &vDirection);
@@ -750,7 +750,7 @@ void fn_StateDestructor(LinkActorType* p_link)
 }
 
 /* 0x004F5710 */
-void FUN_004F5710(LinkActorType* p_link, LinkState eState, int bInit)
+void fn_ChangeLinkState(LinkActorType* p_link, LinkState eState, int bInit)
 {
     if (bInit)
         fn_StateDestructor(p_link);
@@ -770,7 +770,7 @@ void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoin
 }
 
 /* 0x004F57B0 */
-float FUN_004F57B0(LinkActorType* p_link, unsigned char ucFirst, unsigned char ucLast)
+float fn_GetLinkLength(LinkActorType* p_link, unsigned char ucFirst, unsigned char ucLast)
 {
     MTH3D_tdstVector vGap;
     float xLength;
@@ -786,7 +786,7 @@ float FUN_004F57B0(LinkActorType* p_link, unsigned char ucFirst, unsigned char u
 }
 
 /* 0x004F5860 */
-void FUN_004F5860(LinkActorType* p_link)
+void fn_CheckStraightLink(LinkActorType* p_link)
 {
     MTH3D_tdstVector vDirection;
 
@@ -795,7 +795,7 @@ void FUN_004F5860(LinkActorType* p_link)
     if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
         AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 4.0f);
-        FUN_004F5710(p_link, LS_Destroying, 1);
+        fn_ChangeLinkState(p_link, LS_Destroying, 1);
     }
 }
 
@@ -890,7 +890,7 @@ void fn_CheckNewCutPoint(LinkActorType* p_link, unsigned short k)
         if (p_link->bStraightLink)
         {
             AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 4.0f);
-            FUN_004F5710(p_link, LS_Destroying, 1);
+            fn_ChangeLinkState(p_link, LS_Destroying, 1);
             return;
         }
         MTH3D_M_vCopyVector(&p_stCollidedPoint1, &g_stCollideResultPoint);
@@ -994,7 +994,7 @@ int fn_CheckDeletedCutPoint(LinkActorType* p_link, int k)
 }
 
 /* 0x004F67B0 */
-void FUN_004F67B0(LinkActorType* p_link)
+void fn_CheckNewCutPoints(LinkActorType* p_link)
 {
     unsigned short n;
     unsigned short k;
@@ -1005,7 +1005,7 @@ void FUN_004F67B0(LinkActorType* p_link)
 }
 
 /* 0x004F67F0 */
-void FUN_004F67F0(LinkActorType* p_link)
+void fn_CheckDeletedCutPoints(LinkActorType* p_link)
 {
     unsigned short k;
 
@@ -1213,7 +1213,7 @@ int fn_DeleteLoops(LinkActorType* p_link)
 }
 
 /* 0x004F7520 */
-void FUN_004F7520(LinkActorType* p_link)
+void fn_SaveCutPointPositions(LinkActorType* p_link)
 {
     unsigned short n;
     unsigned short k;
@@ -1276,7 +1276,7 @@ int fn_CrunchLink(LinkActorType* p_link)
     MTH3D_M_vNullVector(&stSegment);
     if (cp > 1)
     {
-        xTempLength = FUN_004F57B0(p_link, 0, (unsigned char)(cp - 1)) - xScale;
+        xTempLength = fn_GetLinkLength(p_link, 0, (unsigned char)(cp - 1)) - xScale;
         for (k = 0; k < cp - 1 && xCurrentLength < xTempLength; k++)
         {
             MTH3D_M_vSubVector(&stSegment, &p_link->a_Cutpoint[k + 1].Position, &p_link->a_Cutpoint[k].Position);
@@ -1347,7 +1347,7 @@ tdstNodeInterpret* LNK_fn_SetSendStatusPeriod(HIE_tdstSuperObject* p_SuperObjPer
 }
 
 /* 0x004F7B60 */
-void FUN_004F7B60(LinkActorType* p_link)
+void fn_MoveGhostLink(LinkActorType* p_link)
 {
     fn_Mechanics(p_link);
 }
@@ -1362,7 +1362,7 @@ void fn_NetReceiveEvents(LinkActorType* p_link)
 
     iAnotherLinkEventIndex = 1000;
     p_link->ui_BCPTimeRead++;
-    FUN_004F7B60(p_link);
+    fn_MoveGhostLink(p_link);
     if (!p_link->uiLag)
     {
         p_link->ulLastSendDataTime = p_link->ulCurrentTime;
@@ -1411,7 +1411,7 @@ void fn_NetReceiveEvents(LinkActorType* p_link)
                     p_link->xEnergy = a_NetBuffer[ui_BCPindexRead].fValue;
                     break;
                 case LNE_Kill:
-                    FUN_004F5710(p_link, LS_Sleep, 1);
+                    fn_ChangeLinkState(p_link, LS_Sleep, 1);
                     break;
                 }
                 a_NetBuffer[ui_BCPindexRead].iLinkID = -1;
@@ -1501,7 +1501,7 @@ HIE_tdstSuperObject* fn_p_Fisher2Fish(HIE_tdstSuperObject* p_Fisher)
 }
 
 /* 0x004F8230 */
-int FUN_004F8230(LinkActorType* p_link)
+int fn_IsCircularLink(LinkActorType* p_link)
 {
     HIE_tdstSuperObject* p_Fisher;
     HIE_tdstSuperObject* p_Fish;
@@ -1514,7 +1514,7 @@ int FUN_004F8230(LinkActorType* p_link)
 }
 
 /* 0x004F8270 */
-void FUN_004F8270(LinkActorType* p_link, unsigned short a, unsigned short b)
+void fn_DisplaySegment(LinkActorType* p_link, unsigned short a, unsigned short b)
 {
     float xParam;
 
@@ -1544,15 +1544,15 @@ void fn_DisplayLink(LinkActorType* p_link, int displayMode)
     {
     case 1:
         for (k = 0; k < cp - 1; k++)
-            FUN_004F8270(p_link, (unsigned char)k, (unsigned char)(k + 1));
+            fn_DisplaySegment(p_link, (unsigned char)k, (unsigned char)(k + 1));
         break;
     case 0:
-        FUN_004F8270(p_link, 0, 2);
+        fn_DisplaySegment(p_link, 0, 2);
         break;
     case 2:
     case 3:
         for (k = 0; k < cp - 1; k++)
-            FUN_004F8270(p_link, (unsigned char)k, (unsigned char)(k + 1));
+            fn_DisplaySegment(p_link, (unsigned char)k, (unsigned char)(k + 1));
         break;
     }
 }

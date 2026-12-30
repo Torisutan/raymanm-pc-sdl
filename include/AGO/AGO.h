@@ -48,6 +48,6 @@ void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparen
 void FUN_00510a20(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, void *p_vSurface, unsigned long ulWidth, unsigned long ulHeight);
 void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void AGO_vClearUnwanted110AGOsForDemos(void);
-unsigned long FUN_00519f40(void);
+unsigned long LUM_GetNumberOfActiveLums(void);
 
 #endif

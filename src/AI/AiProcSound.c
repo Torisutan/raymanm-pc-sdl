@@ -145,9 +145,9 @@ extern int g_lSoundVolumeLineAmbiance;
 extern int g_lSoundVolumeLineMenu;
 
 extern long g_lSoundObjectTypeMenu;
-SND_tduRefEvt DAT_006286E0 = {0};                  /* 0x006286E0 */
-SND_tduRefEvt DAT_006286E4 = {0};                 /* 0x006286E4 */
-int DAT_006286E8 = 0;                           /* 0x006286E8 */
+SND_tduRefEvt gs_uMenuEvent = {0};                  /* 0x006286E0 */
+SND_tduRefEvt gs_uSavedTheme = {0};                 /* 0x006286E4 */
+int gs_lThemeSaved = 0;                           /* 0x006286E8 */
 
 extern long g_lSoundObjectTypeMenu;
 
@@ -207,7 +207,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureSendRequest(HIE_tdstSuperObject* p_Super
     case eProc_SND_SendMenuSndRequestSemaphore:
     case eProc_SND_SendMenuSndRequest:
         s32_TypeId = g_lSoundObjectTypeMenu;
-        DAT_006286E0 = u_RefEvt;
+        gs_uMenuEvent = u_RefEvt;
         break;
     default:
         s32_TypeId = -1;
@@ -394,12 +394,12 @@ tdstNodeInterpret* fn_p_stSoundProcedure(HIE_tdstSuperObject* p_SuperObjPerso, t
     case eProc_SND_SaveCurrentTheme:
     case eProc_SND_RestoreLastTheme:
         if (e_ProcedureId == eProc_SND_SaveCurrentTheme)
-            DAT_006286E8 = 1;
-        else if (DAT_006286E8 != 0 && DAT_006286E4.pstPtr != NULL)
+            gs_lThemeSaved = 1;
+        else if (gs_lThemeSaved != 0 && gs_uSavedTheme.pstPtr != NULL)
         {
-            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, DAT_006286E4, 0, 0);
-            DAT_006286E4.pstPtr = NULL;
-            DAT_006286E8 = 0;
+            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, gs_uSavedTheme, 0, 0);
+            gs_uSavedTheme.pstPtr = NULL;
+            gs_lThemeSaved = 0;
         }
         break;
     case eProc_SND_LoadBank:

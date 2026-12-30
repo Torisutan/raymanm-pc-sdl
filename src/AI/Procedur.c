@@ -110,7 +110,7 @@ extern unsigned char g_bInGameMenu;
 
 extern HIE_tdstSuperObject *g_hLastSPOWithChangedFlag;
 
-HIE_tdstSuperObject *DAT_006286B8 = NULL;
+HIE_tdstSuperObject *g_hMagicBoxPerso = NULL;
 
 
 
@@ -3225,7 +3225,7 @@ tdstNodeInterpret *fn_p_stChangeActorSpoFlag(HIE_tdstSuperObject *p_SuperObjPers
 	M_EvalNextParameter(&stValue);
 	lSet = M_GetSetParam_lValue(&stValue);
 
-	DAT_006286B8 = hNewSuperObjPerso;
+	g_hMagicBoxPerso = hNewSuperObjPerso;
 	ulFlags = hNewSuperObjPerso->ulFlags;
 	ulMask = 1 << lFlag;
 	if (lSet)
@@ -4799,7 +4799,7 @@ tdstNodeInterpret *fn_p_stTransparenceProcedure(
 
 
 /* 0x004D5A70 */
-tdstNodeInterpret *FUN_004d5a70(
+tdstNodeInterpret *fn_p_stVisualMaterialProcedure(
     HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
@@ -4893,7 +4893,7 @@ tdstNodeInterpret *FUN_004d5a70(
 		break;
 
 	case eProc_DoNotLoadMaterialTextures:
-		FUN_00415740(hVisualMaterial);
+		GLI_fn_vDoNotLoadMaterialTextures(hVisualMaterial);
 		return(p_stTree);
 		break;
 
@@ -5437,7 +5437,7 @@ tdstNodeInterpret* fn_p_stInGameMenuProcedure(HIE_tdstSuperObject* p_SuperObjPer
 }
 
 /* 0x004D6A10 */
-tdstNodeInterpret *FUN_004d6a10(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stSetCheatCode(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
 
@@ -5703,7 +5703,7 @@ tdstNodeInterpret *fn_p_stJFFTXTProcedure(HIE_tdstSuperObject *p_SuperObjPerso, 
 
 	case eProc_RM648:
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-		FUN_0053F420(stParam.uParam.lValue);
+		TXT_PauseIWantToDrawThisStringNumber(stParam.uParam.lValue);
 		return p_stTree;
 
 	case eProc_RM649:

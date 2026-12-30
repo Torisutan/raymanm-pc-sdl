@@ -19,7 +19,7 @@ extern "C"
 #include "AI/WP_Handl.h"
 #include "AI/WP_Func.h"
 
-void FUN_004E8510(void);
+void fn_vInitDistanceWaypoint(void);
 void fn_vSetDistanceWaypointMin(float xDistWP);
 void fn_vSetDistanceWaypointMax(float xDistWP);
 float fn_xGetDistanceWaypointMin(void);

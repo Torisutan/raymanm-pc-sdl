@@ -67,7 +67,7 @@ unsigned long DAT_005C02E4 = 0;                    /* 0x005C02E4 */
 char DAT_008483C0[50][255];                   /* 0x008483C0 */
 
 /* 0x00415740 */
-void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial)
+void GLI_fn_vDoNotLoadMaterialTextures(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     long i;
     unsigned long j;
@@ -112,7 +112,7 @@ void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
         {
             GLI_vGetVisualSetLOD(hPhysicalObject->_hVisualSet, 0, &xThreshold, &hObject);
             for (j = 0; j < hObject->xNbElements; j++)
-                FUN_00415740(((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j])->hVisualMaterial);
+                GLI_fn_vDoNotLoadMaterialTextures(((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j])->hVisualMaterial);
         }
     }
 }

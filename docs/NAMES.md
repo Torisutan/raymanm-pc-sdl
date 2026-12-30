@@ -1899,3 +1899,67 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `clPlayerResult::m_poUnknown1C` | `m_poData` | inferred |
 | `clGameResult::m_iUnknown4` | `m_iId` | inferred |
 | `clGameResult::m_poUnknown1C` | `m_poData` | inferred |
+
+## `AI`: shooter camera, link between two actors, the rest
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_004F9760` | `fn_GetPositionOnViewport` | inferred |
+| `FUN_004F9A60` | `fn_ForceRefAxis` | inferred |
+| `FUN_004F9AD0` | `fn_ResetBooleans` | inferred |
+| `FUN_004F9B30` | `fn_ForcePosition` | inferred |
+| `FUN_004F9BA0` | `fn_IsInComport` | inferred |
+| `FUN_004F9BD0` | `fn_ChangeTarget` | inferred |
+| `FUN_004FA4E0` | `fn_BackMode_UpdateTheta` | inferred |
+| `FUN_004FA6A0` | `fn_BackMode_UpdateAlpha` | inferred |
+| `FUN_004FA760` | `fn_FastAlign` | inferred |
+| `FUN_004FA950` | `fn_BackMode_CheckCollision` | inferred |
+| `FUN_004FB010` | `fn_LimitDistanceByTheta` | inferred |
+| `FUN_004FB0A0` | `fn_BackMode_UpdateViewFinder` | inferred |
+| `FUN_004FB390` | `fn_BackMode_UpdateViewFinder_Mouse` | inferred |
+| `FUN_004FB9B0` | `fn_BackMode_RaiseShiftPos` | inferred |
+| `FUN_004FBA20` | `fn_GetTheoreticalPosition_UsingTarget` | inferred |
+| `FUN_004FC040` | `fn_GetTheoreticalPosition_UsingRefAxis` | inferred |
+| `FUN_004FC160` | `fn_GetDistanceFromTheta` | inferred |
+| `FUN_004FCB50` | `fn_MarioMode_ComputeSpeeds` | inferred |
+| `FUN_0051AA50` | `fn_MarioMode_ShiftTarget` | inferred |
+| `FUN_004FCE70` | `fn_MarioMode_UpdateTheta` | inferred |
+| `FUN_004FCFB0` | `fn_MarioMode_UpdateRefAxis` | inferred |
+| `FUN_004FD1A0` | `fn_MarioMode_CheckCollision` | inferred |
+| `FUN_004FDD10` | `fn_MarioMode_UpdateAlignment` | inferred |
+| `FUN_004FDEF0` | `fn_MarioMode_ComputeCurrentTheta` | inferred |
+| `FUN_004FE0B0` | `fn_MarioMode_ApplyParameters` | inferred |
+| `FUN_004FE1E0` | `fn_MarioMode_UpdateViewFinder` | inferred |
+| `DAT_0065C48C` | `gs_lFastCamera` | inferred |
+| `DAT_005EC738` | `gs_xAlignDelay` | inferred |
+| `FUN_00516DC0` | `fn_p_SetFastCamera` | inferred |
+| `vUnknown1A8` | `vOldCameraSighting` | inferred |
+| `lUnknown278` | `lInputState` | inferred |
+| `FUN_004F5710` | `fn_ChangeLinkState` | inferred |
+| `FUN_004F57B0` | `fn_GetLinkLength` | inferred |
+| `FUN_004F5860` | `fn_CheckStraightLink` | inferred |
+| `FUN_004F67B0` | `fn_CheckNewCutPoints` | by analogy |
+| `FUN_004F67F0` | `fn_CheckDeletedCutPoints` | by analogy |
+| `FUN_004F7520` | `fn_SaveCutPointPositions` | inferred |
+| `FUN_004F7B60` | `fn_MoveGhostLink` | inferred |
+| `FUN_004F8230` | `fn_IsCircularLink` | inferred |
+| `FUN_004F8270` | `fn_DisplaySegment` | inferred |
+| `FUN_004dc6e0` | `fn_xGetDistanceActMin` | by analogy |
+| `FUN_004dc6f0` | `fn_xGetDistanceActMax` | by analogy |
+| `FUN_004dd420` | `fn_lIsCharacterMaskedForResearch` | by analogy |
+| `FUN_004E0960` | `fn_p_stPS2Function` | by analogy |
+| `FUN_004e3a60` | `fn_p_stReturnOne` | inferred |
+| `FUN_004d5a70` | `fn_p_stVisualMaterialProcedure` | by analogy |
+| `FUN_004d6a10` | `fn_p_stSetCheatCode` | inferred |
+| `FUN_004d9a70` | `WPG_fn_hBuildOrderedCircularPath` | program's texts |
+| `FUN_004E8510` | `fn_vInitDistanceWaypoint` | inferred |
+| `FUN_004EBA60` | `fn_ucSetDsgVarSOLinks` | by analogy |
+| `FUN_00504160` | `fn_p_stIsWidescreen` | script commands |
+| `DAT_006286B8` | `g_hMagicBoxPerso` | inferred |
+| `DAT_006286E0` | `gs_uMenuEvent` | inferred |
+| `DAT_006286E4` | `gs_uSavedTheme` | inferred |
+| `DAT_006286E8` | `gs_lThemeSaved` | inferred |
+| `FUN_00441660` | `SAV2_fn_bReadHeader` | inferred |
+| `FUN_00519f40` | `LUM_GetNumberOfActiveLums` | by analogy |
+| `FUN_0053F420` | `TXT_PauseIWantToDrawThisStringNumber` | inferred |
+| `FUN_00415740` | `GLI_fn_vDoNotLoadMaterialTextures` | script commands |

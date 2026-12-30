@@ -36,7 +36,7 @@ float g_DistanceWaypointMin = 0.0f;
 float g_DistanceWaypointMax = 0.0f;
 
 /* 0x004E8510 */
-void FUN_004E8510(void)
+void fn_vInitDistanceWaypoint(void)
 {
     g_DistanceWaypointMin = 0;
     g_DistanceWaypointMax = 0;

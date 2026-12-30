@@ -123,7 +123,7 @@ from number 10000 on a system of its own with up to 2048 objects (0x00543B40). T
 The port takes the last row of the table for both editions (`BUGS.md`). The texts of Arena's program know three more codes, `\h`, `\w` and `\s`
 (height, width, spacing); no text of either edition has one, so the port does not.
 
-**Camera** (`AI/CAM_Shooter.c`): Arena's new command, procedure 640, sets a kind of its own (`DAT_0065C48C`). With it the camera goes behind
+**Camera** (`AI/CAM_Shooter.c`): Arena's new command, procedure 640, sets a kind of its own (`gs_lFastCamera`). With it the camera goes behind
 the actor after 0.5 s in place of 2 s, no longer turns with the actor's side steps, is faster when it follows a target (60), and aims with
 lines of kind 1. For all of Arena:
 

@@ -73,7 +73,7 @@ M_DEFINE_CONDITION(eCond_ALWACT_IsAlwaysActive, "", "", "Cond_ALWACT_IsAlwaysAct
 M_DEFINE_CONDITION(eCond_IsAnActivePad, "", "", "PAD2_IsAnActivePad", fn_p_stInputCondition, C_NO_PARAM, 0)
 M_DEFINE_CONDITION(eCond_IsMultitap, "", "", "IsMultitap", fn_p_stInputCondition, C_NO_PARAM, 0)
 M_DEFINE_CONDITION(eCond_SAV2_IsValid, "", "", "Cond_SAV2_IsValid", fn_p_stSAV2Condition, C_NO_PARAM, 0)
-M_DEFINE_CONDITION(eCond_IsWidescreen, "", "", "IsWidescreen", FUN_00504160, C_NO_PARAM, 0)
+M_DEFINE_CONDITION(eCond_IsWidescreen, "", "", "IsWidescreen", fn_p_stIsWidescreen, C_NO_PARAM, 0)
 M_DEFINE_CONDITION(eCond_IsZDMCollideWithObstacle				,"ZON_ZDMCollisionAvecObstacle"		,"ZON_ZDMCollideWithObstacle"      ,"Cond_ZDMCollideWithObstacle"		,fn_p_stZDMCollideWithObstacle,USE_MASK_PARAM,  ULTRA_ABLE  )
 M_DEFINE_CONDITION(eCond_IsZDMCollideWithWall					,"ZON_ZDMContreMur"					,"ZON_IsZDMCollideWithWall"        ,"Cond_IsZDMCollideWithWall"		,fn_p_stZDMCollideWithObstacle,USE_MASK_PARAM,  ULTRA_ABLE  )
 M_DEFINE_CONDITION(eCond_IsZDMCollideWithGround					,"ZON_ZDMContreSol"					,"ZON_IsZDMCollideWithGround"      ,"Cond_IsZDMCollideWithGround"		,fn_p_stZDMCollideWithObstacle,USE_MASK_PARAM,  ULTRA_ABLE  )

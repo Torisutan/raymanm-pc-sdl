@@ -2359,7 +2359,7 @@ HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
 	{
 		hCharacterSO = SECT_GetCharacterInList( hCharacterElement );
 
-		if ( hCharacterSO != _hMe && !FUN_004dd420(hCharacterSO) )
+		if ( hCharacterSO != _hMe && !fn_lIsCharacterMaskedForResearch(hCharacterSO) )
 		{
 			unsigned long ulCustomBits;
 
@@ -2378,8 +2378,8 @@ HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
 				POS_fn_vGetTranslationVector( HIE_fn_hGetSuperObjectGlobalMatrix( hCharacterSO ), &stActorsPosition );
 				xTmp = MTH3D_M_xVectorGapSqr(&stActorsPosition, &stMyPosition);
 				if ( MTH_M_bLess(xTmp, xBestDist)
-					&& (MTH_M_bGreater(xTmp, FUN_004dc6e0()) || MTH_M_bLess(MTH_M_xAbs(FUN_004dc6e0()), MTH_M_xConstFloatToReal(0.001f)))
-					&& (MTH_M_bLess(xTmp, FUN_004dc6f0()) || MTH_M_bLess(MTH_M_xAbs(FUN_004dc6f0()), MTH_M_xConstFloatToReal(0.001f))) )
+					&& (MTH_M_bGreater(xTmp, fn_xGetDistanceActMin()) || MTH_M_bLess(MTH_M_xAbs(fn_xGetDistanceActMin()), MTH_M_xConstFloatToReal(0.001f)))
+					&& (MTH_M_bLess(xTmp, fn_xGetDistanceActMax()) || MTH_M_bLess(MTH_M_xAbs(fn_xGetDistanceActMax()), MTH_M_xConstFloatToReal(0.001f))) )
 				{
 					xBestDist = xTmp;
 					hCloserSO = hCharacterSO;
@@ -3744,7 +3744,7 @@ tdstNodeInterpret *fn_p_stGetNbAvailableResolution(
 }
 
 /* 0x004E3A60 */
-tdstNodeInterpret *FUN_004e3a60(
+tdstNodeInterpret *fn_p_stReturnOne(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     M_Full_GetSetParam_Integer(p_stValue, 1);
@@ -5642,12 +5642,12 @@ tdstNodeInterpret *fn_p_stSAV2SaveFunction(HIE_tdstSuperObject *p_SuperObjPerso,
 		SAV2_fn_xGetAValueAtIndex(p_szElementName, lIndex, p_stValue);
 		break;
 	case eFunc_RM123:
-		FUN_00441660(p_szElementName, &stHeader);
+		SAV2_fn_bReadHeader(p_szElementName, &stHeader);
 		p_stValue->uParam.ulValue = stHeader.ulTime;
 		p_stValue->eType = E_vt_Integer;
 		break;
 	case eFunc_RM124:
-		FUN_00441660(p_szElementName, &stHeader);
+		SAV2_fn_bReadHeader(p_szElementName, &stHeader);
 		p_stValue->uParam.ulValue = stHeader.ulDate;
 		p_stValue->eType = E_vt_Integer;
 		break;
