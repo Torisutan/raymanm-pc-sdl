@@ -31,7 +31,7 @@ void NET_fn_vOnlineLoggedIn(unsigned char ucResult, int iError)
 
     if (ucResult == 0x26)
     {
-        FUN_004A3F40();
+        NET_fn_bOnlineJoinWaitModule();
         p_stEvent = new tdstOnlineEvent(2, 20);
     }
     else
@@ -46,14 +46,14 @@ void NET_fn_vOnlineConnected(unsigned char ucResult, char *szAddress, unsigned s
 
     if (ucResult == 0x26)
     {
-        FUN_004A3EF0(szAddress, uwPort);
-        FUN_004A3F30((char *)M_poOnline->m_oName.c_str());
+        NET_fn_bOnlineConnect(szAddress, uwPort);
+        NET_fn_bOnlineLoginWaitModule((char *)M_poOnline->m_oName.c_str());
         p_stEvent = new tdstOnlineEvent(2, 40);
     }
     else
     {
         p_stEvent = NET_fn_p_stNewErrorEvent(iError);
-        FUN_004A3F10();
+        NET_fn_bOnlineDisconnect();
     }
     M_poOnline->fn_vAddEvent(p_stEvent);
 }
@@ -65,8 +65,8 @@ void NET_fn_vOnlineListsReady(unsigned char ucResult, int iError)
 
     if (ucResult == 0x26)
     {
-        FUN_004A3FE0();
-        FUN_004A4000("");
+        NET_fn_bOnlineStartSession();
+        NET_fn_bOnlineLoginSession("");
         p_stEvent = new tdstOnlineEvent(2, 60);
     }
     else
@@ -106,7 +106,7 @@ void NET_fn_vOnlineLobbyEntered(unsigned char ucResult, int iError)
     else
     {
         p_stEvent = NET_fn_p_stNewErrorEvent(iError);
-        FUN_004A3F10();
+        NET_fn_bOnlineDisconnect();
     }
     M_poOnline->fn_vAddEvent(p_stEvent);
 }
@@ -180,39 +180,39 @@ void NET_fn_vOnlineNothing(void)
 /* 0x0049E590 */
 COnlineService::COnlineService(void) : m_bChanged(false), m_bConnected(false)
 {
-    FUN_004A4190();
-    FUN_004A3F50(NET_fn_vOnlineNothing);
-    FUN_004A3F60(NET_fn_vOnlineConnected);
-    FUN_004A3F70(NET_fn_vOnlineLoggedIn);
-    FUN_004A3F80(NET_fn_vOnlineListsReady);
-    FUN_004A3F90(NET_fn_vOnlineNothing);
-    FUN_004A3FA0(NET_fn_vOnlineConnectionLost);
-    FUN_004A3FB0(NET_fn_vOnlineNothing);
-    FUN_004A3FC0(NET_fn_vOnlineNothing);
-    FUN_004A4010(NET_fn_vOnlineNothing);
-    FUN_004A4020(NET_fn_vOnlineNothing);
-    FUN_004A4030(NET_fn_vOnlineSessionRemoved);
-    FUN_004A4040(NET_fn_vOnlineNothing);
-    FUN_004A4050(NET_fn_vOnlineNothing);
-    FUN_004A4060(NET_fn_vOnlineNothing);
-    FUN_004A4070(NET_fn_vOnlineNothing);
-    FUN_004A4080(NET_fn_vOnlineLobbyEntered);
-    FUN_004A4090(NET_fn_vOnlineNothing);
-    FUN_004A40A0(NET_fn_vOnlineNothing);
-    FUN_004A40B0(NET_fn_vOnlineSessionFound);
-    FUN_004A40C0(NET_fn_vOnlineNothing);
-    FUN_004A40D0(NET_fn_vOnlineNothing);
-    FUN_004A40E0(NET_fn_vOnlineNothing);
-    FUN_004A40F0(NET_fn_vOnlineNothing);
-    FUN_004A4100(NET_fn_vOnlineNothing);
-    FUN_004A4110(NET_fn_vOnlineNothing);
-    FUN_004A4120(NET_fn_vOnlineNothing);
-    FUN_004A4130(NET_fn_vOnlineNothing);
-    FUN_004A4140(NET_fn_vOnlineNothing);
-    FUN_004A4150(NET_fn_vOnlineNothing);
-    FUN_004A4160(NET_fn_vOnlineNothing);
-    FUN_004A4170(NET_fn_vOnlineNothing);
-    FUN_004A4180(NET_fn_vOnlineNothing);
+    NET_fn_vOnlineCreate();
+    NET_fn_bOnlineSetPlayerInfo(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetJoinWaitModule(NET_fn_vOnlineConnected);
+    NET_fn_bOnlineSetLogin(NET_fn_vOnlineLoggedIn);
+    NET_fn_bOnlineSetLoginWaitModule(NET_fn_vOnlineListsReady);
+    NET_fn_bOnlineSetSystemPage(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetDisconnected(NET_fn_vOnlineConnectionLost);
+    NET_fn_bOnlineSetNewUserRequest(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetModifyUser(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetBeginGame(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetCreateSession(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetDeleteBasicGroup(NET_fn_vOnlineSessionRemoved);
+    NET_fn_bOnlineSetGroupData(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetGroupInfo(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetJoinFailed(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetJoinSession(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetLoginSession(NET_fn_vOnlineLobbyEntered);
+    NET_fn_bOnlineSetMasterChanged(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetPlayerKick(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetNewBasicGroup(NET_fn_vOnlineSessionFound);
+    NET_fn_bOnlineSetMessage183(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetJoinNew(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetJoinLeave(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetFindGroup(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetSessionNew(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetUpdateSessionState(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetSessionRemove(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetMessage147(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetStartGame(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetUpdatePlayerPing(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetUpdateGroupPing(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetUpdateGroupSize(NET_fn_vOnlineNothing);
+    NET_fn_bOnlineSetArenasLost(NET_fn_vOnlineNothing);
 }
 
 /* 0x0049E930 */
@@ -220,14 +220,14 @@ COnlineService::~COnlineService()
 {
     fv_vDisconnect();
     fn_vDeleteAll(m_oById);
-    FUN_004A41C0();
+    NET_fn_bOnlineDelete();
 }
 
 /* 0x0049EBD0 */
 void COnlineService::fv_vUpdate(void)
 {
-    FUN_004A3EE0();
-    FUN_004A3FD0();
+    NET_fn_bOnlineUpdateLogin();
+    NET_fn_bOnlineUpdateSession();
     if (m_bChanged)
     {
         m_bChanged = false;
@@ -239,8 +239,8 @@ void COnlineService::fv_vUpdate(void)
 void COnlineService::fv_vConnect(char *szAddress, unsigned short uwPort, char *szName, char *szPassword)
 {
     m_oName = szName;
-    FUN_004A3EF0(szAddress, uwPort);
-    FUN_004A3F20(szName, szPassword, "PC3.0");
+    NET_fn_bOnlineConnect(szAddress, uwPort);
+    NET_fn_bOnlineLogin(szName, szPassword, "PC3.0");
 }
 
 /* 0x0049ED10 */
@@ -270,8 +270,8 @@ void COnlineService::fv_vDisconnect(void)
 {
     if (m_bConnected)
     {
-        FUN_004A3FF0();
-        FUN_004A3F10();
+        NET_fn_bOnlineStopSession();
+        NET_fn_bOnlineDisconnect();
         m_bConnected = false;
     }
 }

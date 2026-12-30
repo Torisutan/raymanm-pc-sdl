@@ -166,16 +166,16 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
     NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
     if (bArena)
     {
-        FUN_005679E0(m_a33_cName, m_iArenaId, NET_g_poTraces);
-        FUN_00567B10(NET_fn_vModuleArenaRefused);
-        FUN_00567B30(NET_fn_vModuleArenaLost);
-        FUN_00567B50(NET_fn_vModuleExpectPlayer);
-        FUN_00567B70(NET_fn_vModuleSetMaster);
-        if (!FUN_00567AD0(szArenaAddress, iArenaPort, m_uwPort))
+        NET_fn_bLobbyInit(m_a33_cName, m_iArenaId, NET_g_poTraces);
+        NET_fn_bLobbySetRefused(NET_fn_vModuleArenaRefused);
+        NET_fn_bLobbySetLost(NET_fn_vModuleArenaLost);
+        NET_fn_bLobbySetPlayerNew(NET_fn_vModuleExpectPlayer);
+        NET_fn_bLobbySetMasterChanged(NET_fn_vModuleSetMaster);
+        if (!NET_fn_bLobbyConnect(szArenaAddress, iArenaPort, m_uwPort))
         {
             sprintf(szText, "Connection with arena impossible   Address=%s  Port=%d\n", szArenaAddress, iArenaPort);
             NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
-            FUN_00567A70();
+            NET_fn_bLobbyClose();
         }
     }
     else
@@ -230,13 +230,13 @@ clGameModule::~clGameModule()
     delete m_poProcs;
     delete NET_g_poTraces;
     NET_g_poTraces = NULL;
-    FUN_00567A70();
+    NET_fn_bLobbyClose();
 }
 
 /* 0x0055CFE0 */
 bool clGameModule::fn_bUpdate(void)
 {
-    if (FUN_00567AC0() && m_iArenaEnd == 0 && !FUN_00567AF0())
+    if (NET_fn_bLobbyIsUsed() && m_iArenaEnd == 0 && !NET_fn_bLobbyUpdate())
         m_iArenaEnd = time(NULL) + 5;
     fn_bUpdatePlayers();
     fn_bUpdateBases();

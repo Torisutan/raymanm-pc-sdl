@@ -11,120 +11,120 @@
 class clSessionCallbacks
 {
 public:
-    virtual void fv_vUnknown0(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, int iUnknown6) = 0;
-    virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1, char *szUnknown2, int iUnknown3) = 0;
-    virtual void fv_vUnknown3(int iUnknown0) = 0;
-    virtual void fv_vUnknown4(int iUnknown0, char *szUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown5(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, char *szUnknown7, int iUnknown8, char *szUnknown9, char *szUnknown10) = 0;
-    virtual void fv_vUnknown6(int iUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown8(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown9(int iUnknown0, char *szUnknown1) = 0;
-    virtual void fv_vUnknown10(int iUnknown0, char *szUnknown1, char *szUnknown2) = 0;
-    virtual void fv_vUnknown11(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, char *szUnknown7, int iUnknown8, char *szUnknown9, char *szUnknown10, char *szUnknown11) = 0;
-    virtual void fv_vUnknown12(int iUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown13(char *szUnknown0, int iUnknown1, unsigned char ucUnknown2) = 0;
-    virtual void fv_vUnknown14(char *szUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown15(int iUnknown0, char *szUnknown1) = 0;
-    virtual void fv_vUnknown16(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, char *szUnknown6, int iUnknown7, char *szUnknown8, char *szUnknown9, int iUnknown10) = 0;
-    virtual void fv_vUnknown17(int iUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown18(int iUnknown0) = 0;
-    virtual void fv_vUnknown19(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown20(int iUnknown0, char *szUnknown1, int iUnknown2, char *szUnknown3) = 0;
-    virtual void fv_vUnknown21(char *szUnknown0, int iUnknown1, unsigned char ucUnknown2) = 0;
-    virtual void fv_vUnknown22(int iUnknown0, unsigned char ucUnknown1) = 0;
-    virtual void fv_vUnknown23(int iUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown24(void) = 0;
-    virtual void fv_vUnknown25(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown26(int iUnknown0, char *szUnknown1) = 0;
+    virtual void fv_vBeginGame(unsigned char ucResult, int iError, int iId) = 0;
+    virtual void fv_vBeginClientHostGame(unsigned char ucResult, int iError, int iId, char *szText1, char *szText2, char *szAddress, int iPort) = 0;
+    virtual void fv_vCreateSession(unsigned char ucResult, int iError, char *szName, int iId) = 0;
+    virtual void fv_vDeleteBasicGroup(int iId) = 0;
+    virtual void fv_vGroupData(int iId, char *szData, int iSize) = 0;
+    virtual void fv_vGroupInfo(char *szName, int iId, int iParentId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame) = 0;
+    virtual void fv_vJoinFailed(int iId, int iError) = 0;
+    virtual void fv_vJoinSession(unsigned char ucResult, int iError, int iId) = 0;
+    virtual void fv_vLoginSession(unsigned char ucResult, int iError) = 0;
+    virtual void fv_vMasterChanged(int iId, char *szName) = 0;
+    virtual void fv_vPlayerKick(int iId, char *szText, char *szName) = 0;
+    virtual void fv_vNewBasicGroup(char *szName, int iId, int iParentId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame, char *szExtraData) = 0;
+    virtual void fv_vMessage183(int iId, int iValue) = 0;
+    virtual void fv_vJoinNew(char *szName, int iId, unsigned char ucFlag) = 0;
+    virtual void fv_vJoinLeave(char *szName, int iId) = 0;
+    virtual void fv_vFindGroup(int iId, char *szName) = 0;
+    virtual void fv_vSessionNew(char *szName, int iId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame, int iParentId) = 0;
+    virtual void fv_vUpdateSessionState(int iId, int iState) = 0;
+    virtual void fv_vSessionRemove(int iId) = 0;
+    virtual void fv_vMessage147(unsigned char ucResult, int iError, int iId) = 0;
+    virtual void fv_vStartGame(int iId, char *szAddress, int iPort, char *szOtherAddress) = 0;
+    virtual void fv_vUpdatePlayerPing(char *szName, int iId, unsigned char ucPing) = 0;
+    virtual void fv_vUpdateGroupPing(int iId, unsigned char ucPing) = 0;
+    virtual void fv_vUpdateGroupSize(int iId, int iSize) = 0;
+    virtual void fv_vDisconnected(void) = 0;
+    virtual void fv_vSetGroupSzData(unsigned char ucResult, int iError, int iId) = 0;
+    virtual void fv_vGroupSzData(int iId, char *szData) = 0;
 };
 
 class clSessionCB : public virtual ExtAlloc::OverrideAllocOperators, public clSessionCallbacks
 {
 public:
     clSessionCB(void);
-    virtual void fv_vUnknown0(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, int iUnknown6);
-    virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1, char *szUnknown2, int iUnknown3);
-    virtual void fv_vUnknown3(int iUnknown0);
-    virtual void fv_vUnknown4(int iUnknown0, char *szUnknown1, int iUnknown2);
-    virtual void fv_vUnknown5(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, char *szUnknown7, int iUnknown8, char *szUnknown9, char *szUnknown10);
-    virtual void fv_vUnknown6(int iUnknown0, int iUnknown1);
-    virtual void fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown8(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown9(int iUnknown0, char *szUnknown1);
-    virtual void fv_vUnknown10(int iUnknown0, char *szUnknown1, char *szUnknown2);
-    virtual void fv_vUnknown11(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, char *szUnknown7, int iUnknown8, char *szUnknown9, char *szUnknown10, char *szUnknown11);
-    virtual void fv_vUnknown12(int iUnknown0, int iUnknown1);
-    virtual void fv_vUnknown13(char *szUnknown0, int iUnknown1, unsigned char ucUnknown2);
-    virtual void fv_vUnknown14(char *szUnknown0, int iUnknown1);
-    virtual void fv_vUnknown15(int iUnknown0, char *szUnknown1);
-    virtual void fv_vUnknown16(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, char *szUnknown6, int iUnknown7, char *szUnknown8, char *szUnknown9, int iUnknown10);
-    virtual void fv_vUnknown17(int iUnknown0, int iUnknown1);
-    virtual void fv_vUnknown18(int iUnknown0);
-    virtual void fv_vUnknown19(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown20(int iUnknown0, char *szUnknown1, int iUnknown2, char *szUnknown3);
-    virtual void fv_vUnknown21(char *szUnknown0, int iUnknown1, unsigned char ucUnknown2);
-    virtual void fv_vUnknown22(int iUnknown0, unsigned char ucUnknown1);
-    virtual void fv_vUnknown23(int iUnknown0, int iUnknown1);
-    virtual void fv_vUnknown24(void);
-    virtual void fv_vUnknown25(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown26(int iUnknown0, char *szUnknown1);
+    virtual void fv_vBeginGame(unsigned char ucResult, int iError, int iId);
+    virtual void fv_vBeginClientHostGame(unsigned char ucResult, int iError, int iId, char *szText1, char *szText2, char *szAddress, int iPort);
+    virtual void fv_vCreateSession(unsigned char ucResult, int iError, char *szName, int iId);
+    virtual void fv_vDeleteBasicGroup(int iId);
+    virtual void fv_vGroupData(int iId, char *szData, int iSize);
+    virtual void fv_vGroupInfo(char *szName, int iId, int iParentId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame);
+    virtual void fv_vJoinFailed(int iId, int iError);
+    virtual void fv_vJoinSession(unsigned char ucResult, int iError, int iId);
+    virtual void fv_vLoginSession(unsigned char ucResult, int iError);
+    virtual void fv_vMasterChanged(int iId, char *szName);
+    virtual void fv_vPlayerKick(int iId, char *szText, char *szName);
+    virtual void fv_vNewBasicGroup(char *szName, int iId, int iParentId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame, char *szExtraData);
+    virtual void fv_vMessage183(int iId, int iValue);
+    virtual void fv_vJoinNew(char *szName, int iId, unsigned char ucFlag);
+    virtual void fv_vJoinLeave(char *szName, int iId);
+    virtual void fv_vFindGroup(int iId, char *szName);
+    virtual void fv_vSessionNew(char *szName, int iId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame, int iParentId);
+    virtual void fv_vUpdateSessionState(int iId, int iState);
+    virtual void fv_vSessionRemove(int iId);
+    virtual void fv_vMessage147(unsigned char ucResult, int iError, int iId);
+    virtual void fv_vStartGame(int iId, char *szAddress, int iPort, char *szOtherAddress);
+    virtual void fv_vUpdatePlayerPing(char *szName, int iId, unsigned char ucPing);
+    virtual void fv_vUpdateGroupPing(int iId, unsigned char ucPing);
+    virtual void fv_vUpdateGroupSize(int iId, int iSize);
+    virtual void fv_vDisconnected(void);
+    virtual void fv_vSetGroupSzData(unsigned char ucResult, int iError, int iId);
+    virtual void fv_vGroupSzData(int iId, char *szData);
     virtual ~clSessionCB();
-    void FUN_004A6360(void (*pf_vUnknown)(unsigned char, int, int));
-    void FUN_004A6370(void (*pf_vUnknown)(unsigned char, int, int, char *, char *, char *, int));
-    void FUN_004A6380(void (*pf_vUnknown)(unsigned char, int, char *, int));
-    void FUN_004A6390(void (*pf_vUnknown)(int));
-    void FUN_004A63A0(void (*pf_vUnknown)(int, char *, int));
-    void FUN_004A63B0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *));
-    void FUN_004A63C0(void (*pf_vUnknown)(int, int));
-    void FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int, int));
-    void fn_vSetPort(void (*pf_vUnknown)(unsigned char, int));
-    void FUN_004A5EB0(void (*pf_vUnknown)(int, char *));
-    void FUN_004A5EC0(void (*pf_vUnknown)(int, char *, char *));
-    void FUN_004A5ED0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
-    void FUN_004A5EE0(void (*pf_vUnknown)(int, int));
-    void FUN_004A5EF0(void (*pf_vUnknown)(char *, int, unsigned char));
-    void FUN_004A5F00(void (*pf_vUnknown)(char *, int));
-    void FUN_004A5F10(void (*pf_vUnknown)(int, char *));
-    void FUN_004A5F20(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int));
-    void FUN_004A5F30(void (*pf_vUnknown)(int, int));
-    void FUN_004A5F40(void (*pf_vUnknown)(int));
-    void FUN_004A5F50(void (*pf_vUnknown)(unsigned char, int, int));
-    void FUN_004A5F60(void (*pf_vUnknown)(int, char *, int, char *));
-    void FUN_004A5F70(void (*pf_vUnknown)(char *, int, unsigned char));
-    void FUN_004A5F80(void (*pf_vUnknown)(int, unsigned char));
-    void FUN_004A5F90(void (*pf_vUnknown)(int, int));
-    void FUN_004A5FA0(void (*pf_vUnknown)(void));
+    void fn_vSetBeginGame(void (*pf_vCallback)(unsigned char, int, int));
+    void FUN_004A6370(void (*pf_vCallback)(unsigned char, int, int, char *, char *, char *, int));
+    void fn_vSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int));
+    void fn_vSetDeleteBasicGroup(void (*pf_vCallback)(int));
+    void fn_vSetGroupData(void (*pf_vCallback)(int, char *, int));
+    void fn_vSetGroupInfo(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *));
+    void fn_vSetJoinFailed(void (*pf_vCallback)(int, int));
+    void fn_vSetJoinSession(void (*pf_vCallback)(unsigned char, int, int));
+    void fn_vSetLoginSession(void (*pf_vCallback)(unsigned char, int));
+    void fn_vSetMasterChanged(void (*pf_vCallback)(int, char *));
+    void fn_vSetPlayerKick(void (*pf_vCallback)(int, char *, char *));
+    void fn_vSetNewBasicGroup(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
+    void fn_vSetMessage183(void (*pf_vCallback)(int, int));
+    void fn_vSetJoinNew(void (*pf_vCallback)(char *, int, unsigned char));
+    void fn_vSetJoinLeave(void (*pf_vCallback)(char *, int));
+    void fn_vSetFindGroup(void (*pf_vCallback)(int, char *));
+    void fn_vSetSessionNew(void (*pf_vCallback)(char *, int, int, int, int, int, char *, int, char *, char *, int));
+    void fn_vSetUpdateSessionState(void (*pf_vCallback)(int, int));
+    void fn_vSetSessionRemove(void (*pf_vCallback)(int));
+    void fn_vSetMessage147(void (*pf_vCallback)(unsigned char, int, int));
+    void fn_vSetStartGame(void (*pf_vCallback)(int, char *, int, char *));
+    void fn_vSetUpdatePlayerPing(void (*pf_vCallback)(char *, int, unsigned char));
+    void fn_vSetUpdateGroupPing(void (*pf_vCallback)(int, unsigned char));
+    void fn_vSetUpdateGroupSize(void (*pf_vCallback)(int, int));
+    void fn_vSetDisconnected(void (*pf_vCallback)(void));
 
-    void (*m_pf_vUnknown0)(unsigned char, int, int);
-    void (*m_pf_vUnknown1)(unsigned char, int, int, char *, char *, char *, int);
-    void (*m_pf_vUnknown2)(unsigned char, int, char *, int);
-    void (*m_pf_vUnknown3)(int);
-    void (*m_pf_vUnknown4)(int, char *, int);
-    void (*m_pf_vUnknown5)(char *, int, int, int, int, int, int, char *, int, char *, char *);
-    void (*m_pf_vUnknown6)(int, int);
-    void (*m_pf_vUnknown7)(unsigned char, int, int);
-    void (*m_pf_vUnknown8)(unsigned char, int);
-    void (*m_pf_vUnknown9)(int, char *);
-    void (*m_pf_vUnknown10)(int, char *, char *);
-    void (*m_pf_vUnknown11)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *);
-    void (*m_pf_vUnknown12)(int, int);
-    void (*m_pf_vUnknown13)(char *, int, unsigned char);
-    void (*m_pf_vUnknown14)(char *, int);
-    void (*m_pf_vUnknown15)(int, char *);
-    void (*m_pf_vUnknown16)(char *, int, int, int, int, int, char *, int, char *, char *, int);
-    void (*m_pf_vUnknown17)(int, int);
-    void (*m_pf_vUnknown18)(int);
-    void (*m_pf_vUnknown19)(unsigned char, int, int);
-    void (*m_pf_vUnknown20)(int, char *, int, char *);
-    void (*m_pf_vUnknown21)(char *, int, unsigned char);
-    void (*m_pf_vUnknown22)(int, unsigned char);
-    void (*m_pf_vUnknown23)(int, int);
-    void (*m_pf_vUnknown24)(void);
-    void (*m_pf_vUnknown25)(unsigned char, int, int);
-    void (*m_pf_vUnknown26)(int, char *);
+    void (*m_pf_vBeginGame)(unsigned char, int, int);
+    void (*m_pf_vBeginClientHostGame)(unsigned char, int, int, char *, char *, char *, int);
+    void (*m_pf_vCreateSession)(unsigned char, int, char *, int);
+    void (*m_pf_vDeleteBasicGroup)(int);
+    void (*m_pf_vGroupData)(int, char *, int);
+    void (*m_pf_vGroupInfo)(char *, int, int, int, int, int, int, char *, int, char *, char *);
+    void (*m_pf_vJoinFailed)(int, int);
+    void (*m_pf_vJoinSession)(unsigned char, int, int);
+    void (*m_pf_vLoginSession)(unsigned char, int);
+    void (*m_pf_vMasterChanged)(int, char *);
+    void (*m_pf_vPlayerKick)(int, char *, char *);
+    void (*m_pf_vNewBasicGroup)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *);
+    void (*m_pf_vMessage183)(int, int);
+    void (*m_pf_vJoinNew)(char *, int, unsigned char);
+    void (*m_pf_vJoinLeave)(char *, int);
+    void (*m_pf_vFindGroup)(int, char *);
+    void (*m_pf_vSessionNew)(char *, int, int, int, int, int, char *, int, char *, char *, int);
+    void (*m_pf_vUpdateSessionState)(int, int);
+    void (*m_pf_vSessionRemove)(int);
+    void (*m_pf_vMessage147)(unsigned char, int, int);
+    void (*m_pf_vStartGame)(int, char *, int, char *);
+    void (*m_pf_vUpdatePlayerPing)(char *, int, unsigned char);
+    void (*m_pf_vUpdateGroupPing)(int, unsigned char);
+    void (*m_pf_vUpdateGroupSize)(int, int);
+    void (*m_pf_vDisconnected)(void);
+    void (*m_pf_vSetGroupSzData)(unsigned char, int, int);
+    void (*m_pf_vGroupSzData)(int, char *);
 };
 
 class clFriendsCallbacks
@@ -194,46 +194,46 @@ public:
 class clLoginCallbacks
 {
 public:
-    virtual void fv_vUnknown0(unsigned char ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int iUnknown8) = 0;
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned short ucUnknown2, int iUnknown3) = 0;
-    virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown4(int iUnknown0, char *szUnknown1) = 0;
-    virtual void fv_vUnknown5(void) = 0;
-    virtual void fv_vUnknown6(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1) = 0;
+    virtual void fv_vPlayerInfo(unsigned char ucResult, char *szName, char *szText2, char *szText3, char *szText4, char *szText5, char *szText6, char *szText7, int iError) = 0;
+    virtual void fv_vJoinWaitModule(unsigned char ucResult, char *szAddress, unsigned short ucPort, int iError) = 0;
+    virtual void fv_vLogin(unsigned char ucResult, int iError) = 0;
+    virtual void fv_vLoginWaitModule(unsigned char ucResult, int iError) = 0;
+    virtual void fv_vSystemPage(int iId, char *szText) = 0;
+    virtual void fv_vDisconnected(void) = 0;
+    virtual void fv_vNewUserRequest(unsigned char ucResult, int iError) = 0;
+    virtual void fv_vModifyUser(unsigned char ucResult, int iError) = 0;
 };
 
 class clLoginCB : public virtual ExtAlloc::OverrideAllocOperators, public clLoginCallbacks
 {
 public:
     clLoginCB(void);
-    virtual void fv_vUnknown0(unsigned char ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int iUnknown8);
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned short ucUnknown2, int iUnknown3);
-    virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown4(int iUnknown0, char *szUnknown1);
-    virtual void fv_vUnknown5(void);
-    virtual void fv_vUnknown6(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1);
+    virtual void fv_vPlayerInfo(unsigned char ucResult, char *szName, char *szText2, char *szText3, char *szText4, char *szText5, char *szText6, char *szText7, int iError);
+    virtual void fv_vJoinWaitModule(unsigned char ucResult, char *szAddress, unsigned short ucPort, int iError);
+    virtual void fv_vLogin(unsigned char ucResult, int iError);
+    virtual void fv_vLoginWaitModule(unsigned char ucResult, int iError);
+    virtual void fv_vSystemPage(int iId, char *szText);
+    virtual void fv_vDisconnected(void);
+    virtual void fv_vNewUserRequest(unsigned char ucResult, int iError);
+    virtual void fv_vModifyUser(unsigned char ucResult, int iError);
     virtual ~clLoginCB();
-    void FUN_004A6360(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-    void FUN_004A6370(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int));
-    void FUN_004A6380(void (*pf_vUnknown)(unsigned char, int));
-    void FUN_004A6390(void (*pf_vUnknown)(unsigned char, int));
-    void FUN_004A63A0(void (*pf_vUnknown)(int, char *));
-    void FUN_004A63B0(void (*pf_vUnknown)(void));
-    void FUN_004A63C0(void (*pf_vUnknown)(unsigned char, int));
-    void FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int));
+    void fn_vSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
+    void fn_vSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int));
+    void fn_vSetLogin(void (*pf_vCallback)(unsigned char, int));
+    void fn_vSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int));
+    void fn_vSetSystemPage(void (*pf_vCallback)(int, char *));
+    void fn_vSetDisconnected(void (*pf_vCallback)(void));
+    void fn_vSetNewUserRequest(void (*pf_vCallback)(unsigned char, int));
+    void fn_vSetModifyUser(void (*pf_vCallback)(unsigned char, int));
 
-    void (*m_pf_vUnknown0)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int);
-    void (*m_pf_vUnknown1)(unsigned char, char *, unsigned short, int);
-    void (*m_pf_vUnknown2)(unsigned char, int);
-    void (*m_pf_vUnknown3)(unsigned char, int);
-    void (*m_pf_vUnknown4)(int, char *);
-    void (*m_pf_vUnknown5)(void);
-    void (*m_pf_vUnknown6)(unsigned char, int);
-    void (*m_pf_vUnknown7)(unsigned char, int);
+    void (*m_pf_vPlayerInfo)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int);
+    void (*m_pf_vJoinWaitModule)(unsigned char, char *, unsigned short, int);
+    void (*m_pf_vLogin)(unsigned char, int);
+    void (*m_pf_vLoginWaitModule)(unsigned char, int);
+    void (*m_pf_vSystemPage)(int, char *);
+    void (*m_pf_vDisconnected)(void);
+    void (*m_pf_vNewUserRequest)(unsigned char, int);
+    void (*m_pf_vModifyUser)(unsigned char, int);
 };
 
 typedef std::basic_string<char, std::char_traits<char>, ExtAlloc::Allocator<char> > tString;
@@ -424,6 +424,144 @@ public:
     unsigned char m_ucPriority;
 };
 
+/* messages of the online service, named as the program names them; "inferred": without a name there */
+enum
+{
+    NET_eGS_NEWUSERREQUEST = 1,
+    NET_eGS_CONNECTIONREQUEST = 2,
+    NET_eGS_PLAYERNEW = 3,
+    NET_eGS_DISCONNECTION = 4,
+    NET_eGS_PLAYERREMOVED = 5,
+    NET_eGS_NEWS = 7,
+    NET_eGS_SEARCHPLAYER = 8,
+    NET_eGS_REMOVEACCOUNT = 9,
+    NET_eGS_SERVERSLIST = 11,
+    NET_eGS_SESSIONLIST = 13,
+    NET_eGS_PLAYERLIST = 15,
+    NET_eGS_GETGROUPINFO = 16,
+    NET_eGS_GROUPINFO = 17,
+    NET_eGS_GETPLAYERINFO = 18,
+    NET_eGS_PLAYERINFO = 19,
+    NET_eGS_CHATALL = 20,
+    NET_eGS_CHATLIST = 21,
+    NET_eGS_CHATSESSION = 22,
+    NET_eGS_CHAT = 24,
+    NET_eGS_CREATESESSION = 26,
+    NET_eGS_SESSIONNEW = 27,
+    NET_eGS_JOINSESSION = 28,
+    NET_eGS_JOINNEW = 31,
+    NET_eGS_LEAVESESSION = 32,
+    NET_eGS_JOINLEAVE = 33,
+    NET_eGS_SESSIONREMOVE = 34,
+    NET_eGS_GSSUCCESS = 38,
+    NET_eGS_GSFAIL = 39,
+    NET_eGS_BEGINGAME = 40,
+    NET_eGS_UPDATEPLAYERINFO = 45,
+    NET_eGS_MASTERCHANGED = 48,
+    NET_eGS_UPDATESESSIONSTATE = 51,
+    NET_eGS_URGENTMESSAGE = 52,
+    NET_eGS_NEWWAITMODULE = 54,
+    NET_eGS_KILLMODULE = 55,
+    NET_eGS_STILLALIVE = 58,
+    NET_eGS_PING = 59,
+    NET_eGS_PLAYERKICK = 60,
+    NET_eGS_PLAYERMUTE = 61,
+    NET_eGS_ALLOWGAME = 62,
+    NET_eGS_FORBIDGAME = 63,
+    NET_eGS_GAMELIST = 64,
+    NET_eGS_UPDATEADVERTISMEMENTS = 65,
+    NET_eGS_UPDATENEWS = 66,
+    NET_eGS_VERSIONLIST = 67,
+    NET_eGS_UPDATEVERSIONS = 68,
+    NET_eGS_UPDATEDISTANTROUTERS = 70,
+    NET_eGS_ADMINLOGIN = 71,
+    NET_eGS_STAT_PLAYER = 72,
+    NET_eGS_STAT_GAME = 73,
+    NET_eGS_UPDATEFRIEND = 74,
+    NET_eGS_ADDFRIEND = 75,
+    NET_eGS_DELFRIEND = 76,
+    NET_eGS_LOGINWAITMODULE = 77,
+    NET_eGS_LOGINFRIENDS = 78,
+    NET_eGS_ADDIGNOREFRIEND = 79,
+    NET_eGS_DELIGNOREFRIEND = 80,
+    NET_eGS_STATUSCHANGE = 81,
+    NET_eGS_JOINARENA = 82,
+    NET_eGS_LEAVEARENA = 83,
+    NET_eGS_IGNORELIST = 84,
+    NET_eGS_IGNOREFRIEND = 85,
+    NET_eGS_GETARENA = 86,
+    NET_eGS_GETSESSION = 87,
+    NET_eGS_PAGEPLAYER = 88,
+    NET_eGS_FRIENDLIST = 89,
+    NET_eGS_PEERMSG = 90,
+    NET_eGS_PEERPLAYER = 91,
+    NET_eGS_DISCONNECTFRIENDS = 92,
+    NET_eGS_JOINWAITMODULE = 93,
+    NET_eGS_LOGINSESSION = 94,
+    NET_eGS_DISCONNECTSESSION = 95,
+    NET_eGS_PLAYERDISCONNECT = 96,
+    NET_eGS_ADVERTISEMENT = 97,
+    NET_eGS_MODIFYUSER = 98,
+    NET_eGS_STARTGAME = 99,
+    NET_eGS_CHANGEVERSION = 100,
+    NET_eGS_PAGER = 101,
+    NET_eGS_LOGIN = 102,
+    NET_eGS_PHOTO = 103,
+    NET_eGS_LOGINARENA = 104,
+    NET_eGS_SQLCREATE = 106,
+    NET_eGS_SQLSELECT = 107,
+    NET_eGS_SQLDELETE = 108,
+    NET_eGS_SQLSET = 109,
+    NET_eGS_SQLSTAT = 110,
+    NET_eGS_SQLQUERY = 111,
+    NET_eGS_ROUTEURLIST = 127,
+    NET_eGS_DISTANCEVECTOR = 131,
+    NET_eGS_WRAPPEDMESSAGE = 132,
+    NET_eGS_CHANGEFRIEND = 133,
+    NET_eGS_NEWRELFRIEND = 134,
+    NET_eGS_DELRELFRIEND = 135,
+    NET_eGS_NEWIGNOREFRIEND = 136,
+    NET_eGS_DELETEIGNOREFRIEND = 137,
+    NET_eGS_ARENACONNECTION = 138,
+    NET_eGS_ARENADISCONNECTION = 139,
+    NET_eGS_ARENAWAITMODULE = 140,
+    NET_eGS_ARENANEW = 141,
+    NET_eGS_JOINFAILED = 142,     /* inferred */
+    NET_eGS_NEWBASICGROUP = 143,
+    NET_eGS_ARENAREMOVED = 144,
+    NET_eGS_DELETEBASICGROUP = 145,
+    NET_eGS_SESSIONSBEGIN = 146,
+    NET_eGS_MESSAGE147 = 147,     /* inferred */
+    NET_eGS_GROUPDATA = 148,
+    NET_eGS_ARENA_MESSAGE = 151,
+    NET_eGS_ARENALISTREQUEST = 157,
+    NET_eGS_ROUTERPLAYERNEW = 158,
+    NET_eGS_BASEGROUPREQUEST = 159,
+    NET_eGS_UPDATEPLAYERPING = 166,
+    NET_eGS_UPDATEGROUPSIZE = 169,
+    NET_eGS_SLEEP = 179,
+    NET_eGS_WAKEUP = 180,
+    NET_eGS_SYSTEMPAGE = 181,
+    NET_eGS_FINDGROUP = 182,     /* inferred */
+    NET_eGS_MESSAGE183 = 183,     /* inferred */
+    NET_eGS_SESSIONOPEN = 189,
+    NET_eGS_SESSIONCLOSE = 190,
+    NET_eGS_LOGINCLANMANAGER = 192,
+    NET_eGS_DISCONNECTCLANMANAGER = 193,
+    NET_eGS_CLANMANAGERPAGE = 194,
+    NET_eGS_UPDATECLANPLAYER = 195,
+    NET_eGS_PLAYERCLANS = 196,
+    NET_eGS_GETPERSISTANTGROUPINFO = 199,
+    NET_eGS_UPDATEGROUPPING = 202,
+    NET_eGS_DEFERREDGAMESTARTED = 203,
+    NET_eGS_BEGINCLIENTHOSTGAME = 205,
+    NET_eGS_NETWORK = 206,     /* inferred */
+    NET_eGS_LOBBY_MSG = 209,
+    NET_eGS_LOBBYSERVERLOGIN = 210,
+    NET_eGS_SETGROUPSZDATA = 211,
+    NET_eGS_GROUPSZDATA = 212
+};
+
 class clGSMessage : public clMessage
 {
 public:
@@ -561,80 +699,80 @@ public:
     clData                                 *m_poUnknown1C;
 };
 
-class CUnknown00595900 : public virtual ExtAlloc::OverrideAllocOperators
+class clOnlineLogin : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown00595900(void) : m_poMessage(NULL), m_poConnection(NULL), m_poQueue(NULL)
+    clOnlineLogin(void) : m_poMessage(NULL), m_poConnection(NULL), m_poQueue(NULL)
     {
         m_poCallbacks = new clLoginCB;
-        m_bUnknown14 = false;
+        m_bOwnCallbacks = false;
     }
-    ~CUnknown00595900()
+    ~clOnlineLogin()
     {
         if (m_poMessage)
             delete m_poMessage;
-        if (!m_bUnknown14)
+        if (!m_bOwnCallbacks)
             delete m_poCallbacks;
     }
-    void FUN_004A9EB0(unsigned char ucType);
-    void FUN_004A9EF0(char *szDest, const char *szSource);
-    bool FUN_004AA0D0(CConnection *po_Connection, CMsgQueue *po_Queue);
-    bool FUN_004AA0F0(const char *szAddress, int iPort);
-    bool FUN_004AA120(void);
-    bool FUN_004AA140(char *szUnknown0, char *szUnknown1, char *szUnknown2);
-    bool FUN_004AA260(char *szName);
-    bool FUN_004AA360(void);
-    bool FUN_004A9F10(unsigned char ucType, unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004AA4F0(void);
-    bool FUN_004AA590(void);
-    bool FUN_004AA5F0(void);
-    bool FUN_004AA630(void);
-    bool FUN_004AA670(void);
-    bool FUN_004AA6C0(void);
-    bool FUN_004AA700(void);
-    bool FUN_004AA740(void);
-    bool FUN_004AA750(unsigned char *p_ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int *p_iUnknown8);
-    bool FUN_004AA990(unsigned char *p_ucUnknown0, char *szUnknown1, int *p_iUnknown2, int *p_iUnknown3);
-    bool FUN_004AABB0(unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004AABE0(unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004AAC10(int *p_iUnknown0, char *szUnknown1);
-    bool FUN_004AAC90(unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004AACC0(unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004A9020(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-    bool FUN_004AA450(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int));
-    bool FUN_004A9040(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A9060(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004AA4B0(void (*pf_vUnknown)(int, char *));
-    bool FUN_004AA4D0(void (*pf_vUnknown)(void));
-    bool FUN_004AA470(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004AA490(void (*pf_vUnknown)(unsigned char, int));
+    void fn_vTakeMessage(unsigned char ucType);
+    void fn_vCopyText(char *szDest, const char *szSource);
+    bool fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue);
+    bool fn_bConnect(const char *szAddress, int iPort);
+    bool fn_bDisconnect(void);
+    bool fn_bLogin(char *szName, char *szPassword, char *szVersion);
+    bool fn_bLoginWaitModule(char *szName);
+    bool fn_bJoinWaitModule(void);
+    bool fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError);
+    bool fn_bPlayerInfoEvent(void);
+    bool fn_bJoinWaitModuleEvent(void);
+    bool fn_bLoginEvent(void);
+    bool fn_bLoginWaitModuleEvent(void);
+    bool fn_bSystemPageEvent(void);
+    bool fn_bNewUserRequestEvent(void);
+    bool fn_bModifyUserEvent(void);
+    bool fn_bDisconnectedEvent(void);
+    bool fn_bReadPlayerInfo(unsigned char *p_ucResult, char *szName, char *szText2, char *szText3, char *szText4, char *szText5, char *szText6, char *szText7, int *p_iError);
+    bool fn_bReadJoinWaitModule(unsigned char *p_ucResult, char *szAddress, int *p_iPort, int *p_iError);
+    bool fn_bReadLogin(unsigned char *p_ucResult, int *p_iError);
+    bool fn_bReadLoginWaitModule(unsigned char *p_ucResult, int *p_iError);
+    bool fn_bReadSystemPage(int *p_iId, char *szText);
+    bool fn_bReadNewUserRequest(unsigned char *p_ucResult, int *p_iError);
+    bool fn_bReadModifyUser(unsigned char *p_ucResult, int *p_iError);
+    bool fn_bSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
+    bool fn_bSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int));
+    bool fn_bSetLogin(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetSystemPage(void (*pf_vCallback)(int, char *));
+    bool fn_bSetDisconnected(void (*pf_vCallback)(void));
+    bool fn_bSetNewUserRequest(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetModifyUser(void (*pf_vCallback)(unsigned char, int));
     CCurMessage *m_poMessage;
     CConnection *m_poConnection;
     CMsgQueue        *m_poQueue;
     clLoginCB        *m_poCallbacks;
-    bool              m_bUnknown14;
+    bool              m_bOwnCallbacks;
 };
 
-class CUnknown005958F8 : public virtual ExtAlloc::OverrideAllocOperators
+class clOnlineFriends : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown005958F8(void) : m_poMessage(NULL), m_poConnection(NULL)
+    clOnlineFriends(void) : m_poMessage(NULL), m_poConnection(NULL)
     {
         m_poCallbacks = new clFriendsCB;
-        m_bUnknown14 = false;
+        m_bOwnCallbacks = false;
     }
-    ~CUnknown005958F8()
+    ~clOnlineFriends()
     {
         if (m_poMessage)
             delete m_poMessage;
-        if (!m_bUnknown14)
+        if (!m_bOwnCallbacks)
             delete m_poCallbacks;
     }
     CCurMessage *m_poMessage;
     CConnection *m_poConnection;
     CMsgQueue        *m_poQueue;
     clFriendsCB      *m_poCallbacks;
-    bool              m_bUnknown14;
+    bool              m_bOwnCallbacks;
 };
 
 class CConnectionList : public clPointerList<CConnection *>
@@ -652,37 +790,37 @@ public:
     char                         m_a132_cName[132];
 };
 
-struct CUnknown004AC200
+struct clArenaMessage
 {
-    int           m_iUnknown0;
-    unsigned char m_ucUnknown4;
-    unsigned char m_ucUnknown5;
+    int           m_iId;
+    unsigned char m_ucType;
+    unsigned char m_ucReceiver;
     clDataList   *m_poData;
-    bool          m_bUnknownC;
-    int fn_iGetIdInlined(void) { return m_iUnknown0; }
+    bool          m_bArenaId;
+    int fn_iGetIdInlined(void) { return m_iId; }
 };
 
-class CUnknown00595B80 : public virtual ExtAlloc::OverrideAllocOperators
+class clGroupEnd : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown00595B80(int iUnknown4, bool bUnknown8) : m_iUnknown4(iUnknown4), m_bUnknown8(bUnknown8) {}
-    int  m_iUnknown4;
-    bool m_bUnknown8;
+    clGroupEnd(int iError, bool bDeleted) : m_iError(iError), m_bDeleted(bDeleted) {}
+    int  m_iError;
+    bool m_bDeleted;
 };
 
-struct CUnknown004AB8E0
+struct clArena
 {
-    char                     m_a33_cUnknown0[33];
-    char                     m_a129_cUnknown21[129];
-    short                    m_wUnknownA2;
-    int                      m_iUnknownA4;
-    unsigned char            m_ucUnknownA8;
-    ExtAlloc::list<int>      m_oUnknownAC;
-    ExtAlloc::set<int>       m_oUnknownB4;
-    long                     m_lUnknownC4;
+    char                     m_a33_cName[33];
+    char                     m_a129_cAddress[129];
+    short                    m_wPort;
+    int                      m_iNbIds;
+    unsigned char            m_ucState;
+    ExtAlloc::list<int>      m_oJoined;
+    ExtAlloc::set<int>       m_oGroups;
+    long                     m_lEmptyTime;
     void fn_vSetStateInlined(unsigned char ucState)
     {
-        m_ucUnknownA8 = ucState;
+        m_ucState = ucState;
     }
 };
 
@@ -758,213 +896,213 @@ public:
     CArenaConnectionList(CConnection *po_Connection) { m_poConnection = po_Connection; }
     virtual ~CArenaConnectionList();
     void fn_vSetNameInlined(const char *szName) { strcpy(m_a36_cName, szName); }
-    bool FUN_004AB580(int iUnknown0, int iUnknown1, char *szUnknown2, char *szUnknown3);
-    bool FUN_004AB9B0(int iUnknown);
-    bool FUN_004ABA90(void);
-    CCurMessage *FUN_004AC350(void);
-    bool FUN_004AC5E0(int iUnknown);
-    bool FUN_004AC850(int iUnknown);
-    void FUN_004ABC10(int iUnknown0, int iUnknown1);
-    bool FUN_004ABD80(int iUnknown);
-    bool FUN_004ABE50(int iUnknown0, int iUnknown1);
-    bool FUN_004AC020(int iUnknown);
-    bool FUN_004AC170(int iUnknown);
-    void FUN_004AC1B0(void);
-    void FUN_004AC200(void);
-    int  FUN_004AC250(int iUnknown);
-    void FUN_004AC2C0(int iUnknown);
-    void FUN_004AC9C0(int iUnknown);
-    void FUN_004ACA50(void);
-    bool FUN_004ACB70(int iUnknown0, unsigned char ucType, unsigned char ucUnknown2, clDataList *po_Data);
-    ExtAlloc::list<CUnknown004AC200 *>      m_oUnknown9C;
-    ExtAlloc::map<int, CUnknown00595B80 *>  m_oUnknownA4;
-    ExtAlloc::list<int>                     m_oUnknownB4;
-    CUnknown004A9D40                        m_oUnknownBC;
-    ExtAlloc::map<int, CUnknown004AB8E0>    m_oUnknownDC;
+    bool fn_bAddArena(int iId, int iNbIds, char *szName, char *szAddress);
+    bool fn_bAddGroup(int iGroup);
+    bool fn_bUpdateArenas(void);
+    CCurMessage *fn_poReceiveMessage(void);
+    bool fn_bRemoveArena(int iId);
+    bool fn_bRemoveGroup(int iGroup);
+    void fn_vArenaFailed(int iId, int iError);
+    bool fn_bArenaReady(int iId);
+    bool fn_bConnectArena(int iId, int iPort);
+    bool fn_bJoinArena(int iId);
+    bool fn_bCloseArena(int iId);
+    void fn_vCloseArenas(void);
+    void fn_vDeleteMessages(void);
+    int  fn_iGetArenaOf(int iGroup);
+    void fn_vGroupJoined(int iGroup);
+    void fn_vRemoveEnd(int iGroup);
+    void fn_vClearArenas(void);
+    bool fn_bSendToArena(int iId, unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data);
+    ExtAlloc::list<clArenaMessage *>      m_oWaiting;
+    ExtAlloc::map<int, clGroupEnd *>  m_oEnds;
+    ExtAlloc::list<int>                     m_oEnded;
+    CUnknown004A9D40                        m_oPings;
+    ExtAlloc::map<int, clArena>    m_oArenas;
     char                                    m_a36_cName[36];
     CConnection                       *m_poConnection;
 };
 
-class CUnknown005958F0 : public virtual ExtAlloc::OverrideAllocOperators
+class clOnlineSession : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown005958F0(void) : m_oResults(std::less<int>())
+    clOnlineSession(void) : m_oResults(std::less<int>())
     {
         m_poMessage = NULL;
         m_poConnection = NULL;
         m_poArena = NULL;
         m_poCallbacks = new clSessionCB;
-        m_bUnknown14 = false;
+        m_bOwnCallbacks = false;
     }
-    ~CUnknown005958F0()
+    ~clOnlineSession()
     {
         delete m_poMessage;
         delete m_poArena;
-        if (!m_bUnknown14)
+        if (!m_bOwnCallbacks)
             delete m_poCallbacks;
     }
-    void FUN_004A6770(unsigned char ucType);
-    bool FUN_004A67B0(unsigned char ucType, unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004A6970(clDataList *po_Data, char *szUnknown0, int *p_iUnknown1, int *p_iUnknown2, int *p_iUnknown3, int *p_iUnknown4, int *p_iUnknown5, int *p_iUnknown6, char *szUnknown7, int *p_iUnknown8, char *szUnknown9, char *szUnknown10);
-    void FUN_004A9EF0(char *szDest, const char *szSource);
-    bool FUN_004A6AE0(CConnection *po_Connection, CMsgQueue *po_Queue, char *szName);
-    bool FUN_004A6C30(void);
-    bool FUN_004A6D20(void);
-    CCurMessage *FUN_004A6D30(void);
-    bool FUN_004A6D40(void);
-    bool FUN_004A6D90(int iUnknown);
-    bool FUN_004A6EF0(void);
-    bool FUN_004A6F00(void);
-    bool FUN_004A7010(char *szUnknown);
-    bool FUN_004A78A0(int *p_iUnknown0, char *szUnknown1, int *p_iUnknown2);
-    bool FUN_004A9020(void (*pf_vUnknown)(unsigned char, int, int));
-    bool FUN_004A9040(void (*pf_vUnknown)(unsigned char, int, char *, int));
-    bool FUN_004A9060(void (*pf_vUnknown)(int));
-    bool FUN_004A9080(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A90A0(void (*pf_vUnknown)(int, char *));
-    bool FUN_004A90C0(void (*pf_vUnknown)(int, char *, char *));
-    bool FUN_004A90E0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
-    bool FUN_004A9100(void (*pf_vUnknown)(int, int));
-    bool FUN_004A9120(void (*pf_vUnknown)(char *, int, unsigned char));
-    bool FUN_004A9140(void (*pf_vUnknown)(char *, int));
-    bool FUN_004A9160(void (*pf_vUnknown)(int, char *));
-    bool FUN_004A9180(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int));
-    bool FUN_004A91A0(void (*pf_vUnknown)(int, int));
-    bool FUN_004A91C0(void (*pf_vUnknown)(int));
-    bool FUN_004A91E0(void (*pf_vUnknown)(unsigned char, int, int));
-    bool FUN_004A9200(void (*pf_vUnknown)(int, char *, int, char *));
-    bool FUN_004A9220(void (*pf_vUnknown)(char *, int, unsigned char));
-    bool FUN_004A9240(void (*pf_vUnknown)(int, unsigned char));
-    bool FUN_004A9260(void (*pf_vUnknown)(int, int));
-    bool FUN_004A9280(void (*pf_vUnknown)(void));
-    bool FUN_004AA4B0(void (*pf_vUnknown)(int, char *, int));
-    bool FUN_004AA4D0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *));
-    bool FUN_004AA470(void (*pf_vUnknown)(int, int));
-    bool FUN_004AA490(void (*pf_vUnknown)(unsigned char, int, int));
-    bool FUN_004A7140(unsigned char *p_ucUnknown0, int *p_iUnknown1, int *p_iUnknown2);
-    bool FUN_004A72D0(unsigned char *p_ucUnknown0, int *p_iUnknown1, int *p_iUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, int *p_iUnknown6);
-    bool FUN_004A75B0(unsigned char *p_ucUnknown0, int *p_iUnknown1, char *szUnknown2, int *p_iUnknown3);
-    bool FUN_004A7840(int *p_iUnknown0);
-    bool FUN_004A7940(char *szUnknown0, int *p_iUnknown1, int *p_iUnknown2, int *p_iUnknown3, int *p_iUnknown4, int *p_iUnknown5, int *p_iUnknown6, char *szUnknown7, int *p_iUnknown8, char *szUnknown9, char *szUnknown10);
-    bool FUN_004A7A10(unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004A79B0(int *p_iUnknown0, int *p_iUnknown1);
-    bool FUN_004A7C80(unsigned char *p_ucUnknown0, int *p_iUnknown1, int *p_iUnknown2);
-    bool FUN_004A7E50(void);
-    bool FUN_004A8060(unsigned char *p_ucUnknown0, int *p_iUnknown1);
-    bool FUN_004A8090(int *p_iUnknown0, char *szUnknown1);
-    bool FUN_004A8110(int *p_iUnknown0, char *szUnknown1, char *szUnknown2);
-    bool FUN_004A81C0(char *szUnknown0, int *p_iUnknown1, int *p_iUnknown2, int *p_iUnknown3, int *p_iUnknown4, int *p_iUnknown5, int *p_iUnknown6, char *szUnknown7, int *p_iUnknown8, char *szUnknown9, char *szUnknown10, char *szUnknown11);
-    bool FUN_004A8280(int *p_iUnknown0, int *p_iUnknown1);
-    bool FUN_004A82E0(void);
-    bool FUN_004A8430(char *szUnknown0, int *p_iUnknown1, unsigned char *p_ucUnknown2);
-    bool FUN_004A84E0(char *szUnknown0, int *p_iUnknown1);
-    bool FUN_004A8550(int *p_iUnknown0, char *szUnknown1);
-    bool FUN_004A87E0(char *szUnknown0, int *p_iUnknown1, int *p_iUnknown2, int *p_iUnknown3, int *p_iUnknown4, int *p_iUnknown5, char *szUnknown6, int *p_iUnknown7, char *szUnknown8, char *szUnknown9, int *p_iUnknown10);
-    bool FUN_004A89A0(int *p_iUnknown0, int *p_iUnknown1);
-    bool FUN_004A8A00(int *p_iUnknown0);
-    bool FUN_004A8A40(unsigned char *p_ucUnknown0, int *p_iUnknown1, int *p_iUnknown2);
-    bool FUN_004A8BE0(int *p_iUnknown0, char *szUnknown1, int *p_iUnknown2, char *szUnknown3);
-    bool FUN_004A8CD0(char *szUnknown0, int *p_iUnknown1, unsigned char *p_ucUnknown2);
-    bool FUN_004A8D60(int *p_iUnknown0, unsigned char *p_ucUnknown1);
-    bool FUN_004A8DC0(int *p_iUnknown0, int *p_iUnknown1);
-    bool FUN_004A8E20(unsigned char *p_ucUnknown0, int *p_iUnknown1, int *p_iUnknown2);
-    bool FUN_004A8FC0(int *p_iUnknown0, char *szUnknown1);
-    bool FUN_004A92A0(void);
-    bool FUN_004A92F0(void);
-    bool FUN_004A9370(void);
-    bool FUN_004A93C0(void);
-    bool FUN_004A9460(void);
-    bool FUN_004A9500(void);
-    bool FUN_004A9540(void);
-    bool FUN_004A9590(void);
-    bool FUN_004A95D0(void);
-    bool FUN_004A9610(void);
-    bool FUN_004A9660(void);
-    bool FUN_004A9710(void);
-    bool FUN_004A9750(void);
-    bool FUN_004A97A0(void);
-    bool FUN_004A97E0(void);
-    bool FUN_004A9820(void);
-    bool FUN_004A98D0(void);
-    bool FUN_004A9910(void);
-    bool FUN_004A9940(void);
-    bool FUN_004A9990(void);
-    bool FUN_004A99F0(void);
-    bool FUN_004A9A40(void);
-    bool FUN_004A9A80(void);
-    bool FUN_004A9AD0(void);
-    bool FUN_004A9B20(void);
-    bool FUN_004A93F0(void);
-    bool FUN_004A9AC0(void);
+    void fn_vTakeMessage(unsigned char ucType);
+    bool fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError);
+    bool fn_bReadGroup(clDataList *po_Data, char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame);
+    void fn_vCopyText(char *szDest, const char *szSource);
+    bool fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue, char *szName);
+    bool fn_bArenaNewEvent(void);
+    bool fn_bUpdate(void);
+    CCurMessage *fn_poReceive(void);
+    bool fn_bArenaRemovedEvent(void);
+    bool fn_bSendNetwork(int iId);
+    bool fn_bStart(void);
+    bool fn_bStop(void);
+    bool fn_bLogin(char *szGame);
+    bool fn_bReadGroupData(int *p_iId, char *szData, int *p_iSize);
+    bool fn_bSetBeginGame(void (*pf_vCallback)(unsigned char, int, int));
+    bool fn_bSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int));
+    bool fn_bSetDeleteBasicGroup(void (*pf_vCallback)(int));
+    bool fn_bSetLoginSession(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetMasterChanged(void (*pf_vCallback)(int, char *));
+    bool fn_bSetPlayerKick(void (*pf_vCallback)(int, char *, char *));
+    bool fn_bSetNewBasicGroup(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
+    bool fn_bSetMessage183(void (*pf_vCallback)(int, int));
+    bool fn_bSetJoinNew(void (*pf_vCallback)(char *, int, unsigned char));
+    bool fn_bSetJoinLeave(void (*pf_vCallback)(char *, int));
+    bool fn_bSetFindGroup(void (*pf_vCallback)(int, char *));
+    bool fn_bSetSessionNew(void (*pf_vCallback)(char *, int, int, int, int, int, char *, int, char *, char *, int));
+    bool fn_bSetUpdateSessionState(void (*pf_vCallback)(int, int));
+    bool fn_bSetSessionRemove(void (*pf_vCallback)(int));
+    bool fn_bSetMessage147(void (*pf_vCallback)(unsigned char, int, int));
+    bool fn_bSetStartGame(void (*pf_vCallback)(int, char *, int, char *));
+    bool fn_bSetUpdatePlayerPing(void (*pf_vCallback)(char *, int, unsigned char));
+    bool fn_bSetUpdateGroupPing(void (*pf_vCallback)(int, unsigned char));
+    bool fn_bSetUpdateGroupSize(void (*pf_vCallback)(int, int));
+    bool fn_bSetDisconnected(void (*pf_vCallback)(void));
+    bool fn_bSetGroupData(void (*pf_vCallback)(int, char *, int));
+    bool fn_bSetGroupInfo(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *));
+    bool fn_bSetJoinFailed(void (*pf_vCallback)(int, int));
+    bool fn_bSetJoinSession(void (*pf_vCallback)(unsigned char, int, int));
+    bool fn_bReadBeginGame(unsigned char *p_ucResult, int *p_iError, int *p_iId);
+    bool fn_bReadBeginClientHostGame(unsigned char *p_ucResult, int *p_iError, int *p_iId, char *szText1, char *szText2, char *szAddress, int *p_iPort);
+    bool fn_bReadCreateSession(unsigned char *p_ucResult, int *p_iError, char *szName, int *p_iId);
+    bool fn_bReadDeleteBasicGroup(int *p_iId);
+    bool fn_bReadGroupInfo(char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame);
+    bool fn_bJoinArenaEvent(unsigned char *p_ucId, int *p_iPort);
+    bool fn_bReadJoinFailed(int *p_iId, int *p_iError);
+    bool fn_bReadJoinSession(unsigned char *p_ucResult, int *p_iError, int *p_iId);
+    bool fn_bLoginArenaEvent(void);
+    bool fn_bReadLoginSession(unsigned char *p_ucResult, int *p_iError);
+    bool fn_bReadMasterChanged(int *p_iId, char *szName);
+    bool fn_bReadPlayerKick(int *p_iId, char *szText, char *szName);
+    bool fn_bReadNewBasicGroup(char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame, char *szExtraData);
+    bool fn_bReadMessage183(int *p_iId, int *p_iValue);
+    bool fn_bAnswerPing(void);
+    bool fn_bReadJoinNew(char *szName, int *p_iId, unsigned char *p_ucFlag);
+    bool fn_bReadJoinLeave(char *szName, int *p_iId);
+    bool fn_bReadFindGroup(int *p_iId, char *szName);
+    bool fn_bReadSessionNew(char *szName, int *p_iId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame, int *p_iParentId);
+    bool fn_bReadUpdateSessionState(int *p_iId, int *p_iState);
+    bool fn_bReadSessionRemove(int *p_iId);
+    bool fn_bReadMessage147(unsigned char *p_ucResult, int *p_iError, int *p_iId);
+    bool fn_bReadStartGame(int *p_iId, char *szAddress, int *p_iPort, char *szOtherAddress);
+    bool fn_bReadUpdatePlayerPing(char *szName, int *p_iId, unsigned char *p_ucPing);
+    bool fn_bReadUpdateGroupPing(int *p_iId, unsigned char *p_ucPing);
+    bool fn_bReadUpdateGroupSize(int *p_iId, int *p_iSize);
+    bool fn_bReadSetGroupSzData(unsigned char *p_ucResult, int *p_iError, int *p_iId);
+    bool fn_bReadGroupSzData(int *p_iId, char *szData);
+    bool fn_bBeginGameEvent(void);
+    bool fn_bBeginClientHostGameEvent(void);
+    bool fn_bCreateSessionEvent(void);
+    bool fn_bDeleteBasicGroupEvent(void);
+    bool fn_bGroupInfoEvent(void);
+    bool fn_bJoinFailedEvent(void);
+    bool fn_bJoinSessionEvent(void);
+    bool fn_bLoginSessionEvent(void);
+    bool fn_bMasterChangedEvent(void);
+    bool fn_bPlayerKickEvent(void);
+    bool fn_bNewBasicGroupEvent(void);
+    bool fn_bMessage183Event(void);
+    bool fn_bJoinNewEvent(void);
+    bool fn_bJoinLeaveEvent(void);
+    bool fn_bFindGroupEvent(void);
+    bool fn_bSessionNewEvent(void);
+    bool fn_bUpdateSessionStateEvent(void);
+    bool fn_bSessionRemoveEvent(void);
+    bool fn_bMessage147Event(void);
+    bool fn_bStartGameEvent(void);
+    bool fn_bUpdatePlayerPingEvent(void);
+    bool fn_bUpdateGroupPingEvent(void);
+    bool fn_bUpdateGroupSizeEvent(void);
+    bool fn_bSetGroupSzDataEvent(void);
+    bool fn_bGroupSzDataEvent(void);
+    bool fn_bGroupDataEvent(void);
+    bool fn_bDisconnectedEvent(void);
     CCurMessage     *m_poMessage;
     CConnection     *m_poConnection;
     CArenaConnectionList *m_poArena;
     clSessionCB          *m_poCallbacks;
-    bool                  m_bUnknown14;
+    bool                  m_bOwnCallbacks;
     CMsgQueue            *m_poQueue;
     clPointerMap<int, clGameResult *> m_oResults;
 };
 
-class CUnknown00595908 : public virtual ExtAlloc::OverrideAllocOperators
+class clOnlineClient : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown00595908(void);
-    ~CUnknown00595908();
-    int FUN_004A4540(void);
-    int FUN_004A47D0(void);
-    bool FUN_004A4950(void);
-    bool FUN_004A4AC0(const char *szAddress, int iPort);
-    bool FUN_004A4B50(void);
-    bool FUN_004A4B60(char *szUnknown0, char *szUnknown1, char *szUnknown2);
-    bool FUN_004A4B70(char *szName);
-    bool FUN_004A4BA0(void);
-    bool FUN_004A4BB0(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-    bool FUN_004A4BD0(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int));
-    bool FUN_004A4BF0(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A4C10(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A4C30(void (*pf_vUnknown)(int, char *));
-    bool FUN_004A4C50(void (*pf_vUnknown)(void));
-    bool FUN_004A4C70(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A4C90(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A4CB0(void);
-    bool FUN_004A4F60(void);
-    bool FUN_004A4F90(void);
-    bool FUN_004A4FA0(char *szUnknown);
-    bool FUN_004A4FB0(void (*pf_vUnknown)(unsigned char, int, int));
-    bool FUN_004A4FC0(void (*pf_vUnknown)(unsigned char, int, char *, int));
-    bool FUN_004A4FD0(void (*pf_vUnknown)(int));
-    bool FUN_004A4FE0(void (*pf_vUnknown)(int, char *, int));
-    bool FUN_004A4FF0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *));
-    bool FUN_004A5000(void (*pf_vUnknown)(int, int));
-    bool FUN_004A5010(void (*pf_vUnknown)(unsigned char, int, int));
-    bool FUN_004A5020(void (*pf_vUnknown)(unsigned char, int));
-    bool FUN_004A5030(void (*pf_vUnknown)(int, char *));
-    bool FUN_004A5040(void (*pf_vUnknown)(int, char *, char *));
-    bool FUN_004A5050(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
-    bool FUN_004A5060(void (*pf_vUnknown)(int, int));
-    bool FUN_004A5070(void (*pf_vUnknown)(char *, int, unsigned char));
-    bool FUN_004A5080(void (*pf_vUnknown)(char *, int));
-    bool FUN_004A5090(void (*pf_vUnknown)(int, char *));
-    bool FUN_004A50A0(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int));
-    bool FUN_004A50B0(void (*pf_vUnknown)(int, int));
-    bool FUN_004A50C0(void (*pf_vUnknown)(int));
-    bool FUN_004A50D0(void (*pf_vUnknown)(unsigned char, int, int));
-    bool FUN_004A50E0(void (*pf_vUnknown)(int, char *, int, char *));
-    bool FUN_004A50F0(void (*pf_vUnknown)(char *, int, unsigned char));
-    bool FUN_004A5100(void (*pf_vUnknown)(int, unsigned char));
-    bool FUN_004A5110(void (*pf_vUnknown)(int, int));
-    bool FUN_004A5120(void (*pf_vUnknown)(void));
+    clOnlineClient(void);
+    ~clOnlineClient();
+    int fn_iReceive(void);
+    int fn_iSortMessage(void);
+    bool fn_bUpdateLogin(void);
+    bool fn_bConnect(const char *szAddress, int iPort);
+    bool fn_bDisconnect(void);
+    bool fn_bLogin(char *szName, char *szPassword, char *szVersion);
+    bool fn_bLoginWaitModule(char *szName);
+    bool fn_bJoinWaitModule(void);
+    bool fn_bSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
+    bool fn_bSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int));
+    bool fn_bSetLogin(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetSystemPage(void (*pf_vCallback)(int, char *));
+    bool fn_bSetDisconnected(void (*pf_vCallback)(void));
+    bool fn_bSetNewUserRequest(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetModifyUser(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bUpdateSession(void);
+    bool fn_bStartSession(void);
+    bool fn_bStopSession(void);
+    bool fn_bLoginSession(char *szGame);
+    bool fn_bSetBeginGame(void (*pf_vCallback)(unsigned char, int, int));
+    bool fn_bSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int));
+    bool fn_bSetDeleteBasicGroup(void (*pf_vCallback)(int));
+    bool fn_bSetGroupData(void (*pf_vCallback)(int, char *, int));
+    bool fn_bSetGroupInfo(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *));
+    bool fn_bSetJoinFailed(void (*pf_vCallback)(int, int));
+    bool fn_bSetJoinSession(void (*pf_vCallback)(unsigned char, int, int));
+    bool fn_bSetLoginSession(void (*pf_vCallback)(unsigned char, int));
+    bool fn_bSetMasterChanged(void (*pf_vCallback)(int, char *));
+    bool fn_bSetPlayerKick(void (*pf_vCallback)(int, char *, char *));
+    bool fn_bSetNewBasicGroup(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
+    bool fn_bSetMessage183(void (*pf_vCallback)(int, int));
+    bool fn_bSetJoinNew(void (*pf_vCallback)(char *, int, unsigned char));
+    bool fn_bSetJoinLeave(void (*pf_vCallback)(char *, int));
+    bool fn_bSetFindGroup(void (*pf_vCallback)(int, char *));
+    bool fn_bSetSessionNew(void (*pf_vCallback)(char *, int, int, int, int, int, char *, int, char *, char *, int));
+    bool fn_bSetUpdateSessionState(void (*pf_vCallback)(int, int));
+    bool fn_bSetSessionRemove(void (*pf_vCallback)(int));
+    bool fn_bSetMessage147(void (*pf_vCallback)(unsigned char, int, int));
+    bool fn_bSetStartGame(void (*pf_vCallback)(int, char *, int, char *));
+    bool fn_bSetUpdatePlayerPing(void (*pf_vCallback)(char *, int, unsigned char));
+    bool fn_bSetUpdateGroupPing(void (*pf_vCallback)(int, unsigned char));
+    bool fn_bSetUpdateGroupSize(void (*pf_vCallback)(int, int));
+    bool fn_bSetArenasLost(void (*pf_vCallback)(void));
     CConnection *m_poConnection;
     char              m_a16_cName[16];
-    bool              m_bUnknown18;
+    bool              m_bSession;
     CCurMessage *m_poMessage;
-    CMsgQueue        *m_poUnknown20;
+    CMsgQueue        *m_poQueue;
     CMsgQueue        *m_poLoginQueue;
-    CUnknown00595900 *m_poLogin;
+    clOnlineLogin *m_poLogin;
     CMsgQueue         m_oFriendsQueue;
-    CUnknown005958F8 *m_poFriends;
+    clOnlineFriends *m_poFriends;
     CMsgQueue         m_oSessionQueue;
-    CUnknown005958F0 *m_poSession;
+    clOnlineSession *m_poSession;
 };
 
 #ifndef NET_NETGAMEDATA_CPP

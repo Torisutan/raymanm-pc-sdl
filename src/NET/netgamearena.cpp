@@ -2,116 +2,116 @@
 #include <time.h>
 #include "NET/netsession.h"
 
-typedef std::map<int, CUnknown004AB8E0, std::less<int>, ExtAlloc::Allocator<std::pair<const int, CUnknown004AB8E0> > > tSessions;
-typedef std::map<int, CUnknown00595B80 *, std::less<int>, ExtAlloc::Allocator<std::pair<const int, CUnknown00595B80 *> > > tEnds;
-typedef std::list<CUnknown004AC200 *, ExtAlloc::Allocator<CUnknown004AC200 *> > tMessages;
+typedef std::map<int, clArena, std::less<int>, ExtAlloc::Allocator<std::pair<const int, clArena> > > tSessions;
+typedef std::map<int, clGroupEnd *, std::less<int>, ExtAlloc::Allocator<std::pair<const int, clGroupEnd *> > > tEnds;
+typedef std::list<clArenaMessage *, ExtAlloc::Allocator<clArenaMessage *> > tMessages;
 typedef std::list<int, ExtAlloc::Allocator<int> > tIds;
 typedef std::set<int, std::less<int>, ExtAlloc::Allocator<int> > tIdSet;
 
-static time_t gs_tUnknown8 = 0;
-static time_t gs_tUnknownC = 0;
+static time_t gs_tNoArenaTime = 0;
+static time_t gs_tPingTime = 0;
 
 /* 0x004AB450 */
 CArenaConnectionList::~CArenaConnectionList()
 {
-    m_oUnknownBC.FUN_00566A70();
-    FUN_004AC200();
+    m_oPings.FUN_00566A70();
+    fn_vDeleteMessages();
     clear();
 }
 
 /* 0x004AB580 */
-bool CArenaConnectionList::FUN_004AB580(int iUnknown0, int iUnknown1, char *szUnknown2, char *szUnknown3)
+bool CArenaConnectionList::fn_bAddArena(int iId, int iNbIds, char *szName, char *szAddress)
 {
-    if (m_oUnknownDC.find(iUnknown0) != m_oUnknownDC.end())
+    if (m_oArenas.find(iId) != m_oArenas.end())
         return false;
-    if (!m_oUnknownBC.FUN_00566720(szUnknown2, szUnknown3, iUnknown0))
+    if (!m_oPings.FUN_00566720(szName, szAddress, iId))
         return false;
 
     tSessions::iterator oIt;
 
-    for (oIt = m_oUnknownDC.begin(); oIt != m_oUnknownDC.end() && (*oIt).first <= iUnknown0; oIt++)
+    for (oIt = m_oArenas.begin(); oIt != m_oArenas.end() && (*oIt).first <= iId; oIt++)
         ;
 
-    CUnknown004AB8E0 oSession;
+    clArena oSession;
 
     oSession.fn_vSetStateInlined(0);
-    oSession.m_iUnknownA4 = iUnknown1;
-    strcpy(oSession.m_a33_cUnknown0, szUnknown2);
-    strcpy(oSession.m_a129_cUnknown21, szUnknown3);
-    oSession.m_wUnknownA2 = 0;
-    oSession.m_lUnknownC4 = 0;
-    m_oUnknownDC.insert(oIt, tSessions::value_type(iUnknown0, oSession));
-    m_oUnknownBC.FUN_00566BF0(iUnknown0, 3);
+    oSession.m_iNbIds = iNbIds;
+    strcpy(oSession.m_a33_cName, szName);
+    strcpy(oSession.m_a129_cAddress, szAddress);
+    oSession.m_wPort = 0;
+    oSession.m_lEmptyTime = 0;
+    m_oArenas.insert(oIt, tSessions::value_type(iId, oSession));
+    m_oPings.FUN_00566BF0(iId, 3);
     return true;
 }
 
 /* 0x004AB9B0 */
-bool CArenaConnectionList::FUN_004AB9B0(int iUnknown)
+bool CArenaConnectionList::fn_bAddGroup(int iGroup)
 {
-    int iId = FUN_004AC250(iUnknown);
-    tSessions::iterator oIt = m_oUnknownDC.find(iId);
+    int iId = fn_iGetArenaOf(iGroup);
+    tSessions::iterator oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
-    (*oIt).second.m_oUnknownB4.insert(iUnknown);
+    (*oIt).second.m_oGroups.insert(iGroup);
     return true;
 }
 
 /* 0x004ABA90 */
-bool CArenaConnectionList::FUN_004ABA90(void)
+bool CArenaConnectionList::fn_bUpdateArenas(void)
 {
     int    iId;
     time_t tNow;
 
     while ((iId = fn_iUpdate()) != 0)
-        FUN_004AC5E0(iId);
+        fn_bRemoveArena(iId);
     tNow = time(NULL);
-    if (m_oUnknownDC.size() == 0 && m_oUnknownB4.size() == 0)
+    if (m_oArenas.size() == 0 && m_oEnded.size() == 0)
     {
-        if (!gs_tUnknown8)
-            gs_tUnknown8 = time(NULL);
-        if (difftime(tNow, gs_tUnknown8) > 15.0)
+        if (!gs_tNoArenaTime)
+            gs_tNoArenaTime = time(NULL);
+        if (difftime(tNow, gs_tNoArenaTime) > 15.0)
             return false;
         return true;
     }
 
     tSessions::iterator oIt;
 
-    gs_tUnknown8 = 0;
-    for (oIt = m_oUnknownDC.begin(); oIt != m_oUnknownDC.end(); oIt++)
+    gs_tNoArenaTime = 0;
+    for (oIt = m_oArenas.begin(); oIt != m_oArenas.end(); oIt++)
     {
-        if ((*oIt).second.m_ucUnknownA8 == 2 && (*oIt).second.m_oUnknownAC.size() == 0)
+        if ((*oIt).second.m_ucState == 2 && (*oIt).second.m_oJoined.size() == 0)
         {
-            if (!(*oIt).second.m_lUnknownC4)
-                (*oIt).second.m_lUnknownC4 = tNow;
-            else if (difftime(tNow, (*oIt).second.m_lUnknownC4) > 30.0)
-                FUN_004AC170((*oIt).first);
+            if (!(*oIt).second.m_lEmptyTime)
+                (*oIt).second.m_lEmptyTime = tNow;
+            else if (difftime(tNow, (*oIt).second.m_lEmptyTime) > 30.0)
+                fn_bCloseArena((*oIt).first);
         }
     }
     return true;
 }
 
 /* 0x004ABC10 */
-void CArenaConnectionList::FUN_004ABC10(int iUnknown0, int iUnknown1)
+void CArenaConnectionList::fn_vArenaFailed(int iId, int iError)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(iUnknown0);
+    tSessions::iterator oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return;
-    (*oIt).second.m_ucUnknownA8 = 0;
-    for (tMessages::iterator oMsg = m_oUnknown9C.begin(); oMsg != m_oUnknown9C.end();)
+    (*oIt).second.m_ucState = 0;
+    for (tMessages::iterator oMsg = m_oWaiting.begin(); oMsg != m_oWaiting.end();)
     {
-        if (FUN_004AC250((*oMsg)->fn_iGetIdInlined()) == iUnknown0)
+        if (fn_iGetArenaOf((*oMsg)->fn_iGetIdInlined()) == iId)
         {
-            FUN_004AC9C0((*oMsg)->m_iUnknown0);
+            fn_vRemoveEnd((*oMsg)->m_iId);
 
-            CUnknown00595B80 *po_End = new CUnknown00595B80(iUnknown1, false);
+            clGroupEnd *po_End = new clGroupEnd(iError, false);
 
-            m_oUnknownB4.push_back((*oMsg)->m_iUnknown0);
-            m_oUnknownA4[(*oMsg)->m_iUnknown0] = po_End;
+            m_oEnded.push_back((*oMsg)->m_iId);
+            m_oEnds[(*oMsg)->m_iId] = po_End;
             delete (*oMsg)->m_poData;
             NET_fn_vFree(*oMsg);
-            oMsg = m_oUnknown9C.erase(oMsg);
+            oMsg = m_oWaiting.erase(oMsg);
         }
         else
             oMsg++;
@@ -119,21 +119,21 @@ void CArenaConnectionList::FUN_004ABC10(int iUnknown0, int iUnknown1)
 }
 
 /* 0x004ABD80 */
-bool CArenaConnectionList::FUN_004ABD80(int iUnknown)
+bool CArenaConnectionList::fn_bArenaReady(int iId)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(iUnknown);
+    tSessions::iterator oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
-    (*oIt).second.m_ucUnknownA8 = 2;
-    for (tMessages::iterator oMsg = m_oUnknown9C.begin(); oMsg != m_oUnknown9C.end();)
+    (*oIt).second.m_ucState = 2;
+    for (tMessages::iterator oMsg = m_oWaiting.begin(); oMsg != m_oWaiting.end();)
     {
-        if ((!(*oMsg)->m_bUnknownC && FUN_004AC250((*oMsg)->m_iUnknown0) == iUnknown) || ((*oMsg)->m_bUnknownC && (*oMsg)->m_iUnknown0 == iUnknown))
+        if ((!(*oMsg)->m_bArenaId && fn_iGetArenaOf((*oMsg)->m_iId) == iId) || ((*oMsg)->m_bArenaId && (*oMsg)->m_iId == iId))
         {
-            fn_bSend(iUnknown, (*oMsg)->m_ucUnknown4, (*oMsg)->m_ucUnknown5, (*oMsg)->m_poData);
+            fn_bSend(iId, (*oMsg)->m_ucType, (*oMsg)->m_ucReceiver, (*oMsg)->m_poData);
             delete (*oMsg)->m_poData;
             NET_fn_vFree(*oMsg);
-            oMsg = m_oUnknown9C.erase(oMsg);
+            oMsg = m_oWaiting.erase(oMsg);
         }
         else
             oMsg++;
@@ -142,35 +142,35 @@ bool CArenaConnectionList::FUN_004ABD80(int iUnknown)
 }
 
 /* 0x004ABE50 */
-bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
+bool CArenaConnectionList::fn_bConnectArena(int iId, int iPort)
 {
     tSessions::iterator oIt;
 
-    oIt = m_oUnknownDC.find(iUnknown0);
+    oIt = m_oArenas.find(iId);
 
-    if (oIt != m_oUnknownDC.end())
+    if (oIt != m_oArenas.end())
     {
-        (*oIt).second.m_wUnknownA2 = iUnknown1;
-        if (!fn_poFind(iUnknown0) && (*oIt).second.m_ucUnknownA8 == 1)
+        (*oIt).second.m_wPort = iPort;
+        if (!fn_poFind(iId) && (*oIt).second.m_ucState == 1)
         {
-            bool bOk = fn_bAdd((*oIt).second.m_a129_cUnknown21, (*oIt).second.m_wUnknownA2, 2, 30, iUnknown0);
+            bool bOk = fn_bAdd((*oIt).second.m_a129_cAddress, (*oIt).second.m_wPort, 2, 30, iId);
 
             if (!bOk)
             {
-                (*oIt).second.m_ucUnknownA8 = 0;
-                FUN_004ABC10(iUnknown0, 40);
+                (*oIt).second.m_ucState = 0;
+                fn_vArenaFailed(iId, 40);
                 return false;
             }
 
-            CConnection *po_Connection = fn_poFind(iUnknown0);
+            CConnection *po_Connection = fn_poFind(iId);
             clDataList   oList;
 
             oList.fn_vAddText(m_a36_cName);
-            bOk = po_Connection->fn_bSend(0x68, 2, &oList);
+            bOk = po_Connection->fn_bSend(NET_eGS_LOGINARENA, 2, &oList);
             if (!bOk)
             {
-                (*oIt).second.m_ucUnknownA8 = 0;
-                FUN_004ABC10(iUnknown0, 41);
+                (*oIt).second.m_ucState = 0;
+                fn_vArenaFailed(iId, 41);
                 return false;
             }
             return true;
@@ -180,225 +180,225 @@ bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
 }
 
 /* 0x004AC020 */
-bool CArenaConnectionList::FUN_004AC020(int iUnknown)
+bool CArenaConnectionList::fn_bJoinArena(int iId)
 {
     tSessions::iterator oIt;
 
-    oIt = m_oUnknownDC.find(iUnknown);
+    oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
 
     clDataList oList;
 
-    oList.fn_vAddBytes(&iUnknown, sizeof(iUnknown));
-    if (!m_poConnection->fn_bSend(0x52, 1, &oList))
+    oList.fn_vAddBytes(&iId, sizeof(iId));
+    if (!m_poConnection->fn_bSend(NET_eGS_JOINARENA, 1, &oList))
         return false;
-    (*oIt).second.m_ucUnknownA8 = 1;
+    (*oIt).second.m_ucState = 1;
     return true;
 }
 
 /* 0x004AC170 */
-bool CArenaConnectionList::FUN_004AC170(int iUnknown)
+bool CArenaConnectionList::fn_bCloseArena(int iId)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(iUnknown);
+    tSessions::iterator oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
-    (*oIt).second.m_ucUnknownA8 = 0;
-    (*oIt).second.m_lUnknownC4 = 0;
-    return fn_bRemove(iUnknown);
+    (*oIt).second.m_ucState = 0;
+    (*oIt).second.m_lEmptyTime = 0;
+    return fn_bRemove(iId);
 }
 
 /* 0x004AC1B0 */
-void CArenaConnectionList::FUN_004AC1B0(void)
+void CArenaConnectionList::fn_vCloseArenas(void)
 {
     tSessions::iterator oIt;
 
-    for (oIt = m_oUnknownDC.begin(); oIt != m_oUnknownDC.end(); oIt++)
-        FUN_004AC170((*oIt).first);
+    for (oIt = m_oArenas.begin(); oIt != m_oArenas.end(); oIt++)
+        fn_bCloseArena((*oIt).first);
 }
 
 /* 0x004AC200 */
-void CArenaConnectionList::FUN_004AC200(void)
+void CArenaConnectionList::fn_vDeleteMessages(void)
 {
-    for (tMessages::iterator oMsg = m_oUnknown9C.begin(); oMsg != m_oUnknown9C.end();)
+    for (tMessages::iterator oMsg = m_oWaiting.begin(); oMsg != m_oWaiting.end();)
     {
         delete (*oMsg)->m_poData;
         NET_fn_vFree(*oMsg);
-        oMsg = m_oUnknown9C.erase(oMsg);
+        oMsg = m_oWaiting.erase(oMsg);
     }
 }
 
 /* 0x004AC250 */
-int CArenaConnectionList::FUN_004AC250(int iUnknown)
+int CArenaConnectionList::fn_iGetArenaOf(int iGroup)
 {
     tSessions::iterator oIt;
 
-    for (oIt = m_oUnknownDC.begin(); oIt != m_oUnknownDC.end(); oIt++)
+    for (oIt = m_oArenas.begin(); oIt != m_oArenas.end(); oIt++)
     {
-        if (iUnknown >= (*oIt).first && iUnknown < (*oIt).first + (*oIt).second.m_iUnknownA4)
+        if (iGroup >= (*oIt).first && iGroup < (*oIt).first + (*oIt).second.m_iNbIds)
             return (*oIt).first;
     }
     return 0;
 }
 
 /* 0x004AC2C0 */
-void CArenaConnectionList::FUN_004AC2C0(int iUnknown)
+void CArenaConnectionList::fn_vGroupJoined(int iGroup)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(FUN_004AC250(iUnknown));
+    tSessions::iterator oIt = m_oArenas.find(fn_iGetArenaOf(iGroup));
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return;
-    (*oIt).second.m_lUnknownC4 = 0;
-    for (tIds::iterator oId = (*oIt).second.m_oUnknownAC.begin(); oId != (*oIt).second.m_oUnknownAC.end(); oId++)
+    (*oIt).second.m_lEmptyTime = 0;
+    for (tIds::iterator oId = (*oIt).second.m_oJoined.begin(); oId != (*oIt).second.m_oJoined.end(); oId++)
     {
-        if (*oId == iUnknown)
+        if (*oId == iGroup)
             return;
     }
-    (*oIt).second.m_oUnknownAC.push_back(iUnknown);
+    (*oIt).second.m_oJoined.push_back(iGroup);
 }
 
 /* 0x004AC350 */
-CCurMessage *CArenaConnectionList::FUN_004AC350(void)
+CCurMessage *CArenaConnectionList::fn_poReceiveMessage(void)
 {
     time_t tNow = time(NULL);
 
-    if (gs_tUnknownC + 30 < tNow)
+    if (gs_tPingTime + 30 < tNow)
     {
-        m_oUnknownBC.FUN_00566A30();
-        gs_tUnknownC = tNow;
+        m_oPings.FUN_00566A30();
+        gs_tPingTime = tNow;
     }
-    if (m_oUnknownB4.size() != 0)
+    if (m_oEnded.size() != 0)
     {
         CCurMessage *po_Message = NULL;
-        int               iId = m_oUnknownB4.front();
-        tEnds::iterator   oIt = m_oUnknownA4.find(iId);
+        int               iId = m_oEnded.front();
+        tEnds::iterator   oIt = m_oEnds.find(iId);
 
-        if (oIt != m_oUnknownA4.end())
+        if (oIt != m_oEnds.end())
         {
-            if ((*oIt).second->m_bUnknown8)
+            if ((*oIt).second->m_bDeleted)
             {
                 clDataList oList;
 
                 oList.fn_vAddBytes(&iId, sizeof(iId));
-                po_Message = new CCurMessage(0x91, &oList);
+                po_Message = new CCurMessage(NET_eGS_DELETEBASICGROUP, &oList);
             }
             else
             {
-                int        iUnknown = (*oIt).second->m_iUnknown4;
+                int        iError = (*oIt).second->m_iError;
                 clDataList oList;
 
                 oList.fn_vAddBytes(&iId, sizeof(iId));
-                oList.fn_vAddBytes(&iUnknown, sizeof(iUnknown));
-                po_Message = new CCurMessage(0x8E, &oList);
+                oList.fn_vAddBytes(&iError, sizeof(iError));
+                po_Message = new CCurMessage(NET_eGS_JOINFAILED, &oList);
             }
         }
-        FUN_004AC9C0(iId);
+        fn_vRemoveEnd(iId);
         return po_Message;
     }
     return fn_poReceive();
 }
 
 /* 0x004AC5E0 */
-bool CArenaConnectionList::FUN_004AC5E0(int iUnknown)
+bool CArenaConnectionList::fn_bRemoveArena(int iId)
 {
     tSessions::iterator oIt;
 
-    oIt = m_oUnknownDC.find(iUnknown);
+    oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
-    for (tIds::iterator oId = (*oIt).second.m_oUnknownAC.begin(); oId != (*oIt).second.m_oUnknownAC.end(); oId++)
+    for (tIds::iterator oId = (*oIt).second.m_oJoined.begin(); oId != (*oIt).second.m_oJoined.end(); oId++)
     {
-        FUN_004AC9C0(*oId);
+        fn_vRemoveEnd(*oId);
 
-        CUnknown00595B80 *po_End = new CUnknown00595B80(44, false);
+        clGroupEnd *po_End = new clGroupEnd(44, false);
 
-        m_oUnknownB4.push_back(*oId);
-        m_oUnknownA4[*oId] = po_End;
+        m_oEnded.push_back(*oId);
+        m_oEnds[*oId] = po_End;
     }
-    for (tIdSet::iterator oId2 = (*oIt).second.m_oUnknownB4.begin(); oId2 != (*oIt).second.m_oUnknownB4.end(); oId2++)
+    for (tIdSet::iterator oId2 = (*oIt).second.m_oGroups.begin(); oId2 != (*oIt).second.m_oGroups.end(); oId2++)
     {
-        FUN_004AC9C0(*oId2);
+        fn_vRemoveEnd(*oId2);
 
-        CUnknown00595B80 *po_End = new CUnknown00595B80(0, true);
+        clGroupEnd *po_End = new clGroupEnd(0, true);
 
-        m_oUnknownB4.push_back(*oId2);
-        m_oUnknownA4[*oId2] = po_End;
+        m_oEnded.push_back(*oId2);
+        m_oEnds[*oId2] = po_End;
     }
-    FUN_004AC170(iUnknown);
-    m_oUnknownDC.erase(oIt);
-    m_oUnknownBC.FUN_00566A80(iUnknown);
+    fn_bCloseArena(iId);
+    m_oArenas.erase(oIt);
+    m_oPings.FUN_00566A80(iId);
     return true;
 }
 
 /* 0x004AC850 */
-bool CArenaConnectionList::FUN_004AC850(int iUnknown)
+bool CArenaConnectionList::fn_bRemoveGroup(int iGroup)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(FUN_004AC250(iUnknown));
+    tSessions::iterator oIt = m_oArenas.find(fn_iGetArenaOf(iGroup));
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
-    (*oIt).second.m_oUnknownB4.erase(iUnknown);
+    (*oIt).second.m_oGroups.erase(iGroup);
     return true;
 }
 
 /* 0x004AC9C0 */
-void CArenaConnectionList::FUN_004AC9C0(int iUnknown)
+void CArenaConnectionList::fn_vRemoveEnd(int iGroup)
 {
-    tEnds::iterator oIt = m_oUnknownA4.find(iUnknown);
+    tEnds::iterator oIt = m_oEnds.find(iGroup);
 
-    if (oIt == m_oUnknownA4.end())
+    if (oIt == m_oEnds.end())
         return;
-    for (tIds::iterator oId = m_oUnknownB4.begin(); oId != m_oUnknownB4.end(); oId++)
+    for (tIds::iterator oId = m_oEnded.begin(); oId != m_oEnded.end(); oId++)
     {
-        if (*oId == iUnknown)
+        if (*oId == iGroup)
         {
             delete (*oIt).second;
-            m_oUnknownA4.erase(oIt);
-            m_oUnknownB4.erase(oId);
+            m_oEnds.erase(oIt);
+            m_oEnded.erase(oId);
             return;
         }
     }
 }
 
 /* 0x004ACA50 */
-void CArenaConnectionList::FUN_004ACA50(void)
+void CArenaConnectionList::fn_vClearArenas(void)
 {
-    FUN_004AC1B0();
-    m_oUnknownDC.clear();
-    m_oUnknownBC.FUN_00566A70();
-    FUN_004AC200();
-    for (tEnds::iterator oIt = m_oUnknownA4.begin(); oIt != m_oUnknownA4.end(); oIt++)
+    fn_vCloseArenas();
+    m_oArenas.clear();
+    m_oPings.FUN_00566A70();
+    fn_vDeleteMessages();
+    for (tEnds::iterator oIt = m_oEnds.begin(); oIt != m_oEnds.end(); oIt++)
         delete (*oIt).second;
-    m_oUnknownA4.clear();
-    m_oUnknownB4.clear();
+    m_oEnds.clear();
+    m_oEnded.clear();
     strcpy(m_a36_cName, "");
 }
 
 /* 0x004ACB70 */
-bool CArenaConnectionList::FUN_004ACB70(int iUnknown0, unsigned char ucType, unsigned char ucUnknown2, clDataList *po_Data)
+bool CArenaConnectionList::fn_bSendToArena(int iId, unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(iUnknown0);
+    tSessions::iterator oIt = m_oArenas.find(iId);
 
-    if (oIt == m_oUnknownDC.end())
+    if (oIt == m_oArenas.end())
         return false;
-    if (!fn_poFind(iUnknown0) && ucType == 0xB6)
+    if (!fn_poFind(iId) && ucType == NET_eGS_FINDGROUP)
     {
-        if (!(*oIt).second.m_ucUnknownA8)
-            FUN_004AC020(iUnknown0);
+        if (!(*oIt).second.m_ucState)
+            fn_bJoinArena(iId);
 
         clDataList       *po_Copy = new clDataList(po_Data);
-        CUnknown004AC200 *po_Message = (CUnknown004AC200 *)NET_fn_p_vMalloc(sizeof(CUnknown004AC200));
+        clArenaMessage *po_Message = (clArenaMessage *)NET_fn_p_vMalloc(sizeof(clArenaMessage));
 
-        po_Message->m_iUnknown0 = iUnknown0;
+        po_Message->m_iId = iId;
         po_Message->m_poData = po_Copy;
-        po_Message->m_ucUnknown5 = ucUnknown2;
-        po_Message->m_ucUnknown4 = 0xB6;
-        po_Message->m_bUnknownC = true;
-        m_oUnknown9C.push_back(po_Message);
+        po_Message->m_ucReceiver = ucReceiver;
+        po_Message->m_ucType = NET_eGS_FINDGROUP;
+        po_Message->m_bArenaId = true;
+        m_oWaiting.push_back(po_Message);
         return true;
     }
-    return fn_bSend(iUnknown0, ucType, ucUnknown2, po_Data);
+    return fn_bSend(iId, ucType, ucReceiver, po_Data);
 }

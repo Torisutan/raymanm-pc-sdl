@@ -4,25 +4,25 @@
 
 
 /* 0x004A41F0 */
-CUnknown00595908::CUnknown00595908(void)
+clOnlineClient::clOnlineClient(void)
 {
     m_poConnection = NULL;
-    m_bUnknown18 = false;
+    m_bSession = false;
     m_poMessage = NULL;
-    m_poUnknown20 = NULL;
+    m_poQueue = NULL;
     strcpy(m_a16_cName, "");
     m_poLoginQueue = new CMsgQueue;
-    m_poLogin = new CUnknown00595900;
-    m_poFriends = new CUnknown005958F8;
-    m_poSession = new CUnknown005958F0;
+    m_poLogin = new clOnlineLogin;
+    m_poFriends = new clOnlineFriends;
+    m_poSession = new clOnlineSession;
 }
 
 /* 0x004A4450 */
-CUnknown00595908::~CUnknown00595908()
+clOnlineClient::~clOnlineClient()
 {
     delete m_poConnection;
     delete m_poMessage;
-    delete m_poUnknown20;
+    delete m_poQueue;
     delete m_poLoginQueue;
     delete m_poLogin;
     delete m_poFriends;
@@ -30,10 +30,10 @@ CUnknown00595908::~CUnknown00595908()
 }
 
 /* 0x004A4540 */
-int CUnknown00595908::FUN_004A4540(void)
+int clOnlineClient::fn_iReceive(void)
 {
     int           iType;
-    bool          bSession = m_bUnknown18;
+    bool          bSession = m_bSession;
     CConnection  *po_Connection = m_poConnection;
 
     if (po_Connection)
@@ -59,42 +59,42 @@ int CUnknown00595908::FUN_004A4540(void)
                 iType = m_poMessage->m_ucType;
             switch (iType)
             {
-            case 0x3B:
+            case NET_eGS_PING:
                 NET_fn_vPrintDebug("PING!!\n");
                 break;
-            case 0x52:
+            case NET_eGS_JOINARENA:
                 if (bSession)
                 {
                     m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
-                    int           iUnknown;
-                    unsigned char ucUnknown;
+                    int           iError;
+                    unsigned char ucResult;
 
-                    m_poSession->FUN_004A7A10(&ucUnknown, &iUnknown);
+                    m_poSession->fn_bJoinArenaEvent(&ucResult, &iError);
                 }
                 iType = 0;
                 break;
-            case 0x8D:
+            case NET_eGS_ARENANEW:
                 if (bSession)
                 {
                     m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
-                    m_poSession->FUN_004A6C30();
+                    m_poSession->fn_bArenaNewEvent();
                 }
                 iType = 0;
                 break;
-            case 0x90:
+            case NET_eGS_ARENAREMOVED:
                 if (bSession)
                 {
                     m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
-                    m_poSession->FUN_004A6D40();
+                    m_poSession->fn_bArenaRemovedEvent();
                 }
                 iType = 0;
                 break;
-            case 0x5E:
-            case 0x8F:
-            case 0x91:
+            case NET_eGS_LOGINSESSION:
+            case NET_eGS_NEWBASICGROUP:
+            case NET_eGS_DELETEBASICGROUP:
                 if (!bSession)
                     iType = 0;
                 break;
@@ -104,9 +104,9 @@ int CUnknown00595908::FUN_004A4540(void)
     }
     if (bSession)
     {
-        if (!m_poSession->FUN_004A6D20())
+        if (!m_poSession->fn_bUpdate())
         {
-            m_bUnknown18 = false;
+            m_bSession = false;
             return -2;
         }
         if (m_poMessage)
@@ -114,26 +114,26 @@ int CUnknown00595908::FUN_004A4540(void)
             delete m_poMessage;
             m_poMessage = NULL;
         }
-        m_poMessage = m_poSession->FUN_004A6D30();
+        m_poMessage = m_poSession->fn_poReceive();
         if (m_poMessage)
         {
             unsigned char ucType;
 
             switch (m_poMessage->m_ucType)
             {
-            case 0x3B:
+            case NET_eGS_PING:
                 m_oSessionQueue.fn_vAddMessage(m_poMessage);
                 m_poMessage = NULL;
-                m_poSession->FUN_004A82E0();
+                m_poSession->fn_bAnswerPing();
                 return 0;
-            case 0x26:
-            case 0x27:
+            case NET_eGS_GSSUCCESS:
+            case NET_eGS_GSFAIL:
                 m_poMessage->m_poData->fn_bGetBytes(&ucType, 1, 0);
-                if (ucType == 0x68)
+                if (ucType == NET_eGS_LOGINARENA)
                 {
                     m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
-                    m_poSession->FUN_004A7E50();
+                    m_poSession->fn_bLoginArenaEvent();
                     return 0;
                 }
                 iType = ucType;
@@ -149,68 +149,68 @@ int CUnknown00595908::FUN_004A4540(void)
 }
 
 /* 0x004A47D0 */
-int CUnknown00595908::FUN_004A47D0(void)
+int clOnlineClient::fn_iSortMessage(void)
 {
-    int iType = FUN_004A4540();
+    int iType = fn_iReceive();
 
     switch (iType)
     {
-    case 0x01:
-    case 0x13:
-    case 0x4D:
-    case 0x5D:
-    case 0x62:
-    case 0x66:
-    case 0xB5:
+    case NET_eGS_NEWUSERREQUEST:
+    case NET_eGS_PLAYERINFO:
+    case NET_eGS_LOGINWAITMODULE:
+    case NET_eGS_JOINWAITMODULE:
+    case NET_eGS_MODIFYUSER:
+    case NET_eGS_LOGIN:
+    case NET_eGS_SYSTEMPAGE:
         m_poLoginQueue->fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
-    case 0x08:
-    case 0x4A:
-    case 0x4B:
-    case 0x4C:
-    case 0x4E:
-    case 0x4F:
-    case 0x50:
-    case 0x51:
-    case 0x55:
-    case 0x57:
-    case 0x58:
-    case 0x5A:
-    case 0x5B:
-    case 0x65:
-    case 0x85:
+    case NET_eGS_SEARCHPLAYER:
+    case NET_eGS_UPDATEFRIEND:
+    case NET_eGS_ADDFRIEND:
+    case NET_eGS_DELFRIEND:
+    case NET_eGS_LOGINFRIENDS:
+    case NET_eGS_ADDIGNOREFRIEND:
+    case NET_eGS_DELIGNOREFRIEND:
+    case NET_eGS_STATUSCHANGE:
+    case NET_eGS_IGNOREFRIEND:
+    case NET_eGS_GETSESSION:
+    case NET_eGS_PAGEPLAYER:
+    case NET_eGS_PEERMSG:
+    case NET_eGS_PEERPLAYER:
+    case NET_eGS_PAGER:
+    case NET_eGS_CHANGEFRIEND:
     case 0x98:
     case 0xC8:
         m_oFriendsQueue.fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
-    case 0x11:
-    case 0x1A:
-    case 0x1B:
-    case 0x1C:
-    case 0x1F:
-    case 0x21:
-    case 0x22:
-    case 0x28:
-    case 0x30:
-    case 0x33:
-    case 0x3C:
-    case 0x5E:
-    case 0x63:
-    case 0x8E:
-    case 0x8F:
-    case 0x91:
-    case 0x93:
-    case 0x94:
-    case 0xA6:
-    case 0xA9:
-    case 0xB6:
-    case 0xB7:
-    case 0xCA:
-    case 0xCD:
-    case 0xD3:
-    case 0xD4:
+    case NET_eGS_GROUPINFO:
+    case NET_eGS_CREATESESSION:
+    case NET_eGS_SESSIONNEW:
+    case NET_eGS_JOINSESSION:
+    case NET_eGS_JOINNEW:
+    case NET_eGS_JOINLEAVE:
+    case NET_eGS_SESSIONREMOVE:
+    case NET_eGS_BEGINGAME:
+    case NET_eGS_MASTERCHANGED:
+    case NET_eGS_UPDATESESSIONSTATE:
+    case NET_eGS_PLAYERKICK:
+    case NET_eGS_LOGINSESSION:
+    case NET_eGS_STARTGAME:
+    case NET_eGS_JOINFAILED:
+    case NET_eGS_NEWBASICGROUP:
+    case NET_eGS_DELETEBASICGROUP:
+    case NET_eGS_MESSAGE147:
+    case NET_eGS_GROUPDATA:
+    case NET_eGS_UPDATEPLAYERPING:
+    case NET_eGS_UPDATEGROUPSIZE:
+    case NET_eGS_FINDGROUP:
+    case NET_eGS_MESSAGE183:
+    case NET_eGS_UPDATEGROUPPING:
+    case NET_eGS_BEGINCLIENTHOSTGAME:
+    case NET_eGS_SETGROUPSZDATA:
+    case NET_eGS_GROUPSZDATA:
         m_oSessionQueue.fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
@@ -223,384 +223,384 @@ int CUnknown00595908::FUN_004A47D0(void)
 }
 
 /* 0x004A4950 */
-bool CUnknown00595908::FUN_004A4950(void)
+bool clOnlineClient::fn_bUpdateLogin(void)
 {
-    if (FUN_004A47D0() == -1)
+    if (fn_iSortMessage() == -1)
     {
-        m_poLogin->FUN_004AA740();
+        m_poLogin->fn_bDisconnectedEvent();
         return true;
     }
     switch (m_poLoginQueue->fn_ucGetFirstType())
     {
-    case 0x13:
-        m_poLogin->FUN_004AA4F0();
+    case NET_eGS_PLAYERINFO:
+        m_poLogin->fn_bPlayerInfoEvent();
         break;
-    case 0x5D:
-        m_poLogin->FUN_004AA590();
+    case NET_eGS_JOINWAITMODULE:
+        m_poLogin->fn_bJoinWaitModuleEvent();
         break;
-    case 0x66:
-        m_poLogin->FUN_004AA5F0();
+    case NET_eGS_LOGIN:
+        m_poLogin->fn_bLoginEvent();
         break;
-    case 0x4D:
-        m_poLogin->FUN_004AA630();
+    case NET_eGS_LOGINWAITMODULE:
+        m_poLogin->fn_bLoginWaitModuleEvent();
         break;
-    case 0xB5:
-        m_poLogin->FUN_004AA670();
+    case NET_eGS_SYSTEMPAGE:
+        m_poLogin->fn_bSystemPageEvent();
         break;
-    case 0x01:
-        m_poLogin->FUN_004AA6C0();
+    case NET_eGS_NEWUSERREQUEST:
+        m_poLogin->fn_bNewUserRequestEvent();
         break;
-    case 0x62:
-        m_poLogin->FUN_004AA700();
+    case NET_eGS_MODIFYUSER:
+        m_poLogin->fn_bModifyUserEvent();
         break;
     }
     return true;
 }
 
 /* 0x004A4AC0 */
-bool CUnknown00595908::FUN_004A4AC0(const char *szAddress, int iPort)
+bool clOnlineClient::fn_bConnect(const char *szAddress, int iPort)
 {
     if (m_poConnection)
-        return m_poLogin->FUN_004AA0F0(szAddress, iPort);
+        return m_poLogin->fn_bConnect(szAddress, iPort);
     m_poConnection = new CConnection;
-    m_poLogin->FUN_004AA0D0(m_poConnection, m_poLoginQueue);
-    return m_poLogin->FUN_004AA0F0(szAddress, iPort);
+    m_poLogin->fn_bInit(m_poConnection, m_poLoginQueue);
+    return m_poLogin->fn_bConnect(szAddress, iPort);
 }
 
 /* 0x004A4B50 */
-bool CUnknown00595908::FUN_004A4B50(void)
+bool clOnlineClient::fn_bDisconnect(void)
 {
-    return m_poLogin->FUN_004AA120();
+    return m_poLogin->fn_bDisconnect();
 }
 
 /* 0x004A4B60 */
-bool CUnknown00595908::FUN_004A4B60(char *szUnknown0, char *szUnknown1, char *szUnknown2)
+bool clOnlineClient::fn_bLogin(char *szName, char *szPassword, char *szVersion)
 {
-    return m_poLogin->FUN_004AA140(szUnknown0, szUnknown1, szUnknown2);
+    return m_poLogin->fn_bLogin(szName, szPassword, szVersion);
 }
 
 /* 0x004A4B70 */
-bool CUnknown00595908::FUN_004A4B70(char *szName)
+bool clOnlineClient::fn_bLoginWaitModule(char *szName)
 {
     strncpy(m_a16_cName, szName, sizeof(m_a16_cName));
-    return m_poLogin->FUN_004AA260(szName);
+    return m_poLogin->fn_bLoginWaitModule(szName);
 }
 
 /* 0x004A4BA0 */
-bool CUnknown00595908::FUN_004A4BA0(void)
+bool clOnlineClient::fn_bJoinWaitModule(void)
 {
-    return m_poLogin->FUN_004AA360();
+    return m_poLogin->fn_bJoinWaitModule();
 }
 
 /* 0x004A4BB0 */
-bool CUnknown00595908::FUN_004A4BB0(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+bool clOnlineClient::fn_bSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
 {
-    m_poLogin->FUN_004A9020(pf_vUnknown);
+    m_poLogin->fn_bSetPlayerInfo(pf_vCallback);
     return true;
 }
 
 /* 0x004A4BD0 */
-bool CUnknown00595908::FUN_004A4BD0(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int))
+bool clOnlineClient::fn_bSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int))
 {
-    m_poLogin->FUN_004AA450(pf_vUnknown);
+    m_poLogin->fn_bSetJoinWaitModule(pf_vCallback);
     return true;
 }
 
 /* 0x004A4BF0 */
-bool CUnknown00595908::FUN_004A4BF0(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineClient::fn_bSetLogin(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poLogin->FUN_004A9040(pf_vUnknown);
+    m_poLogin->fn_bSetLogin(pf_vCallback);
     return true;
 }
 
 /* 0x004A4C10 */
-bool CUnknown00595908::FUN_004A4C10(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineClient::fn_bSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poLogin->FUN_004A9060(pf_vUnknown);
+    m_poLogin->fn_bSetLoginWaitModule(pf_vCallback);
     return true;
 }
 
 /* 0x004A4C30 */
-bool CUnknown00595908::FUN_004A4C30(void (*pf_vUnknown)(int, char *))
+bool clOnlineClient::fn_bSetSystemPage(void (*pf_vCallback)(int, char *))
 {
-    m_poLogin->FUN_004AA4B0(pf_vUnknown);
+    m_poLogin->fn_bSetSystemPage(pf_vCallback);
     return true;
 }
 
 /* 0x004A4C50 */
-bool CUnknown00595908::FUN_004A4C50(void (*pf_vUnknown)(void))
+bool clOnlineClient::fn_bSetDisconnected(void (*pf_vCallback)(void))
 {
-    m_poLogin->FUN_004AA4D0(pf_vUnknown);
+    m_poLogin->fn_bSetDisconnected(pf_vCallback);
     return true;
 }
 
 /* 0x004A4C70 */
-bool CUnknown00595908::FUN_004A4C70(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineClient::fn_bSetNewUserRequest(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poLogin->FUN_004AA470(pf_vUnknown);
+    m_poLogin->fn_bSetNewUserRequest(pf_vCallback);
     return true;
 }
 
 /* 0x004A4C90 */
-bool CUnknown00595908::FUN_004A4C90(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineClient::fn_bSetModifyUser(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poLogin->FUN_004AA490(pf_vUnknown);
+    m_poLogin->fn_bSetModifyUser(pf_vCallback);
     return true;
 }
 
 /* 0x004A4CB0 */
-bool CUnknown00595908::FUN_004A4CB0(void)
+bool clOnlineClient::fn_bUpdateSession(void)
 {
-    if (FUN_004A47D0() == -2)
+    if (fn_iSortMessage() == -2)
     {
-        m_poSession->FUN_004A9AC0();
+        m_poSession->fn_bDisconnectedEvent();
         return true;
     }
     switch (m_oSessionQueue.fn_ucGetFirstType())
     {
-    case 0x28:
-        m_poSession->FUN_004A92A0();
+    case NET_eGS_BEGINGAME:
+        m_poSession->fn_bBeginGameEvent();
         break;
-    case 0xCD:
-        m_poSession->FUN_004A92F0();
+    case NET_eGS_BEGINCLIENTHOSTGAME:
+        m_poSession->fn_bBeginClientHostGameEvent();
         break;
-    case 0x1A:
-        m_poSession->FUN_004A9370();
+    case NET_eGS_CREATESESSION:
+        m_poSession->fn_bCreateSessionEvent();
         break;
-    case 0x91:
-        m_poSession->FUN_004A93C0();
+    case NET_eGS_DELETEBASICGROUP:
+        m_poSession->fn_bDeleteBasicGroupEvent();
         break;
-    case 0x94:
-        m_poSession->FUN_004A93F0();
+    case NET_eGS_GROUPDATA:
+        m_poSession->fn_bGroupDataEvent();
         break;
-    case 0x11:
-        m_poSession->FUN_004A9460();
+    case NET_eGS_GROUPINFO:
+        m_poSession->fn_bGroupInfoEvent();
         break;
-    case 0x8E:
-        m_poSession->FUN_004A9500();
+    case NET_eGS_JOINFAILED:
+        m_poSession->fn_bJoinFailedEvent();
         break;
-    case 0x1C:
-        m_poSession->FUN_004A9540();
+    case NET_eGS_JOINSESSION:
+        m_poSession->fn_bJoinSessionEvent();
         break;
-    case 0x5E:
-        m_poSession->FUN_004A9590();
+    case NET_eGS_LOGINSESSION:
+        m_poSession->fn_bLoginSessionEvent();
         break;
-    case 0x30:
-        m_poSession->FUN_004A95D0();
+    case NET_eGS_MASTERCHANGED:
+        m_poSession->fn_bMasterChangedEvent();
         break;
-    case 0x3C:
-        m_poSession->FUN_004A9610();
+    case NET_eGS_PLAYERKICK:
+        m_poSession->fn_bPlayerKickEvent();
         break;
-    case 0x8F:
-        m_poSession->FUN_004A9660();
+    case NET_eGS_NEWBASICGROUP:
+        m_poSession->fn_bNewBasicGroupEvent();
         break;
-    case 0xB7:
-        m_poSession->FUN_004A9710();
+    case NET_eGS_MESSAGE183:
+        m_poSession->fn_bMessage183Event();
         break;
-    case 0x1F:
-        m_poSession->FUN_004A9750();
+    case NET_eGS_JOINNEW:
+        m_poSession->fn_bJoinNewEvent();
         break;
-    case 0x21:
-        m_poSession->FUN_004A97A0();
+    case NET_eGS_JOINLEAVE:
+        m_poSession->fn_bJoinLeaveEvent();
         break;
-    case 0xB6:
-        m_poSession->FUN_004A97E0();
+    case NET_eGS_FINDGROUP:
+        m_poSession->fn_bFindGroupEvent();
         break;
-    case 0x1B:
-        m_poSession->FUN_004A9820();
+    case NET_eGS_SESSIONNEW:
+        m_poSession->fn_bSessionNewEvent();
         break;
-    case 0x33:
-        m_poSession->FUN_004A98D0();
+    case NET_eGS_UPDATESESSIONSTATE:
+        m_poSession->fn_bUpdateSessionStateEvent();
         break;
-    case 0x22:
-        m_poSession->FUN_004A9910();
+    case NET_eGS_SESSIONREMOVE:
+        m_poSession->fn_bSessionRemoveEvent();
         break;
-    case 0x93:
-        m_poSession->FUN_004A9940();
+    case NET_eGS_MESSAGE147:
+        m_poSession->fn_bMessage147Event();
         break;
-    case 0x63:
-        m_poSession->FUN_004A9990();
+    case NET_eGS_STARTGAME:
+        m_poSession->fn_bStartGameEvent();
         break;
-    case 0xA6:
-        m_poSession->FUN_004A99F0();
+    case NET_eGS_UPDATEPLAYERPING:
+        m_poSession->fn_bUpdatePlayerPingEvent();
         break;
-    case 0xCA:
-        m_poSession->FUN_004A9A40();
+    case NET_eGS_UPDATEGROUPPING:
+        m_poSession->fn_bUpdateGroupPingEvent();
         break;
-    case 0xA9:
-        m_poSession->FUN_004A9A80();
+    case NET_eGS_UPDATEGROUPSIZE:
+        m_poSession->fn_bUpdateGroupSizeEvent();
         break;
-    case 0xD3:
-        m_poSession->FUN_004A9AD0();
+    case NET_eGS_SETGROUPSZDATA:
+        m_poSession->fn_bSetGroupSzDataEvent();
         break;
-    case 0xD4:
-        m_poSession->FUN_004A9B20();
+    case NET_eGS_GROUPSZDATA:
+        m_poSession->fn_bGroupSzDataEvent();
         break;
     }
     return true;
 }
 
 /* 0x004A4F60 */
-bool CUnknown00595908::FUN_004A4F60(void)
+bool clOnlineClient::fn_bStartSession(void)
 {
-    m_poSession->FUN_004A6AE0(m_poConnection, &m_oSessionQueue, m_a16_cName);
-    m_bUnknown18 = true;
-    return m_poSession->FUN_004A6EF0();
+    m_poSession->fn_bInit(m_poConnection, &m_oSessionQueue, m_a16_cName);
+    m_bSession = true;
+    return m_poSession->fn_bStart();
 }
 
 /* 0x004A4F90 */
-bool CUnknown00595908::FUN_004A4F90(void)
+bool clOnlineClient::fn_bStopSession(void)
 {
-    m_bUnknown18 = false;
-    return m_poSession->FUN_004A6F00();
+    m_bSession = false;
+    return m_poSession->fn_bStop();
 }
 
 /* 0x004A4FA0 */
-bool CUnknown00595908::FUN_004A4FA0(char *szUnknown)
+bool clOnlineClient::fn_bLoginSession(char *szGame)
 {
-    return m_poSession->FUN_004A7010(szUnknown);
+    return m_poSession->fn_bLogin(szGame);
 }
 
 /* 0x004A4FB0 */
-bool CUnknown00595908::FUN_004A4FB0(void (*pf_vUnknown)(unsigned char, int, int))
+bool clOnlineClient::fn_bSetBeginGame(void (*pf_vCallback)(unsigned char, int, int))
 {
-    return m_poSession->FUN_004A9020(pf_vUnknown);
+    return m_poSession->fn_bSetBeginGame(pf_vCallback);
 }
 
 /* 0x004A4FC0 */
-bool CUnknown00595908::FUN_004A4FC0(void (*pf_vUnknown)(unsigned char, int, char *, int))
+bool clOnlineClient::fn_bSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int))
 {
-    return m_poSession->FUN_004A9040(pf_vUnknown);
+    return m_poSession->fn_bSetCreateSession(pf_vCallback);
 }
 
 /* 0x004A4FD0 */
-bool CUnknown00595908::FUN_004A4FD0(void (*pf_vUnknown)(int))
+bool clOnlineClient::fn_bSetDeleteBasicGroup(void (*pf_vCallback)(int))
 {
-    return m_poSession->FUN_004A9060(pf_vUnknown);
+    return m_poSession->fn_bSetDeleteBasicGroup(pf_vCallback);
 }
 
 /* 0x004A4FE0 */
-bool CUnknown00595908::FUN_004A4FE0(void (*pf_vUnknown)(int, char *, int))
+bool clOnlineClient::fn_bSetGroupData(void (*pf_vCallback)(int, char *, int))
 {
-    return m_poSession->FUN_004AA4B0(pf_vUnknown);
+    return m_poSession->fn_bSetGroupData(pf_vCallback);
 }
 
 /* 0x004A4FF0 */
-bool CUnknown00595908::FUN_004A4FF0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+bool clOnlineClient::fn_bSetGroupInfo(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *))
 {
-    return m_poSession->FUN_004AA4D0(pf_vUnknown);
+    return m_poSession->fn_bSetGroupInfo(pf_vCallback);
 }
 
 /* 0x004A5000 */
-bool CUnknown00595908::FUN_004A5000(void (*pf_vUnknown)(int, int))
+bool clOnlineClient::fn_bSetJoinFailed(void (*pf_vCallback)(int, int))
 {
-    return m_poSession->FUN_004AA470(pf_vUnknown);
+    return m_poSession->fn_bSetJoinFailed(pf_vCallback);
 }
 
 /* 0x004A5010 */
-bool CUnknown00595908::FUN_004A5010(void (*pf_vUnknown)(unsigned char, int, int))
+bool clOnlineClient::fn_bSetJoinSession(void (*pf_vCallback)(unsigned char, int, int))
 {
-    return m_poSession->FUN_004AA490(pf_vUnknown);
+    return m_poSession->fn_bSetJoinSession(pf_vCallback);
 }
 
 /* 0x004A5020 */
-bool CUnknown00595908::FUN_004A5020(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineClient::fn_bSetLoginSession(void (*pf_vCallback)(unsigned char, int))
 {
-    return m_poSession->FUN_004A9080(pf_vUnknown);
+    return m_poSession->fn_bSetLoginSession(pf_vCallback);
 }
 
 /* 0x004A5030 */
-bool CUnknown00595908::FUN_004A5030(void (*pf_vUnknown)(int, char *))
+bool clOnlineClient::fn_bSetMasterChanged(void (*pf_vCallback)(int, char *))
 {
-    return m_poSession->FUN_004A90A0(pf_vUnknown);
+    return m_poSession->fn_bSetMasterChanged(pf_vCallback);
 }
 
 /* 0x004A5040 */
-bool CUnknown00595908::FUN_004A5040(void (*pf_vUnknown)(int, char *, char *))
+bool clOnlineClient::fn_bSetPlayerKick(void (*pf_vCallback)(int, char *, char *))
 {
-    return m_poSession->FUN_004A90C0(pf_vUnknown);
+    return m_poSession->fn_bSetPlayerKick(pf_vCallback);
 }
 
 /* 0x004A5050 */
-bool CUnknown00595908::FUN_004A5050(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
+bool clOnlineClient::fn_bSetNewBasicGroup(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
 {
-    return m_poSession->FUN_004A90E0(pf_vUnknown);
+    return m_poSession->fn_bSetNewBasicGroup(pf_vCallback);
 }
 
 /* 0x004A5060 */
-bool CUnknown00595908::FUN_004A5060(void (*pf_vUnknown)(int, int))
+bool clOnlineClient::fn_bSetMessage183(void (*pf_vCallback)(int, int))
 {
-    return m_poSession->FUN_004A9100(pf_vUnknown);
+    return m_poSession->fn_bSetMessage183(pf_vCallback);
 }
 
 /* 0x004A5070 */
-bool CUnknown00595908::FUN_004A5070(void (*pf_vUnknown)(char *, int, unsigned char))
+bool clOnlineClient::fn_bSetJoinNew(void (*pf_vCallback)(char *, int, unsigned char))
 {
-    return m_poSession->FUN_004A9120(pf_vUnknown);
+    return m_poSession->fn_bSetJoinNew(pf_vCallback);
 }
 
 /* 0x004A5080 */
-bool CUnknown00595908::FUN_004A5080(void (*pf_vUnknown)(char *, int))
+bool clOnlineClient::fn_bSetJoinLeave(void (*pf_vCallback)(char *, int))
 {
-    return m_poSession->FUN_004A9140(pf_vUnknown);
+    return m_poSession->fn_bSetJoinLeave(pf_vCallback);
 }
 
 /* 0x004A5090 */
-bool CUnknown00595908::FUN_004A5090(void (*pf_vUnknown)(int, char *))
+bool clOnlineClient::fn_bSetFindGroup(void (*pf_vCallback)(int, char *))
 {
-    return m_poSession->FUN_004A9160(pf_vUnknown);
+    return m_poSession->fn_bSetFindGroup(pf_vCallback);
 }
 
 /* 0x004A50A0 */
-bool CUnknown00595908::FUN_004A50A0(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
+bool clOnlineClient::fn_bSetSessionNew(void (*pf_vCallback)(char *, int, int, int, int, int, char *, int, char *, char *, int))
 {
-    return m_poSession->FUN_004A9180(pf_vUnknown);
+    return m_poSession->fn_bSetSessionNew(pf_vCallback);
 }
 
 /* 0x004A50B0 */
-bool CUnknown00595908::FUN_004A50B0(void (*pf_vUnknown)(int, int))
+bool clOnlineClient::fn_bSetUpdateSessionState(void (*pf_vCallback)(int, int))
 {
-    return m_poSession->FUN_004A91A0(pf_vUnknown);
+    return m_poSession->fn_bSetUpdateSessionState(pf_vCallback);
 }
 
 /* 0x004A50C0 */
-bool CUnknown00595908::FUN_004A50C0(void (*pf_vUnknown)(int))
+bool clOnlineClient::fn_bSetSessionRemove(void (*pf_vCallback)(int))
 {
-    return m_poSession->FUN_004A91C0(pf_vUnknown);
+    return m_poSession->fn_bSetSessionRemove(pf_vCallback);
 }
 
 /* 0x004A50D0 */
-bool CUnknown00595908::FUN_004A50D0(void (*pf_vUnknown)(unsigned char, int, int))
+bool clOnlineClient::fn_bSetMessage147(void (*pf_vCallback)(unsigned char, int, int))
 {
-    return m_poSession->FUN_004A91E0(pf_vUnknown);
+    return m_poSession->fn_bSetMessage147(pf_vCallback);
 }
 
 /* 0x004A50E0 */
-bool CUnknown00595908::FUN_004A50E0(void (*pf_vUnknown)(int, char *, int, char *))
+bool clOnlineClient::fn_bSetStartGame(void (*pf_vCallback)(int, char *, int, char *))
 {
-    return m_poSession->FUN_004A9200(pf_vUnknown);
+    return m_poSession->fn_bSetStartGame(pf_vCallback);
 }
 
 /* 0x004A50F0 */
-bool CUnknown00595908::FUN_004A50F0(void (*pf_vUnknown)(char *, int, unsigned char))
+bool clOnlineClient::fn_bSetUpdatePlayerPing(void (*pf_vCallback)(char *, int, unsigned char))
 {
-    return m_poSession->FUN_004A9220(pf_vUnknown);
+    return m_poSession->fn_bSetUpdatePlayerPing(pf_vCallback);
 }
 
 /* 0x004A5100 */
-bool CUnknown00595908::FUN_004A5100(void (*pf_vUnknown)(int, unsigned char))
+bool clOnlineClient::fn_bSetUpdateGroupPing(void (*pf_vCallback)(int, unsigned char))
 {
-    return m_poSession->FUN_004A9240(pf_vUnknown);
+    return m_poSession->fn_bSetUpdateGroupPing(pf_vCallback);
 }
 
 /* 0x004A5110 */
-bool CUnknown00595908::FUN_004A5110(void (*pf_vUnknown)(int, int))
+bool clOnlineClient::fn_bSetUpdateGroupSize(void (*pf_vCallback)(int, int))
 {
-    return m_poSession->FUN_004A9260(pf_vUnknown);
+    return m_poSession->fn_bSetUpdateGroupSize(pf_vCallback);
 }
 
 /* 0x004A5120 */
-bool CUnknown00595908::FUN_004A5120(void (*pf_vUnknown)(void))
+bool clOnlineClient::fn_bSetArenasLost(void (*pf_vCallback)(void))
 {
-    return m_poSession->FUN_004A9280(pf_vUnknown);
+    return m_poSession->fn_bSetDisconnected(pf_vCallback);
 }

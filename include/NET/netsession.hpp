@@ -587,8 +587,8 @@ unsigned long NET_fn_ulGetTicks(void);
 void NET_fn_vThrowError(const char *szText);
 void NET_fn_vThrowErrorNumber(int iError);
 void NET_fn_vThrowError(const char *szText);
-extern "C" bool FUN_004A3E60(char *szText);
+extern "C" bool NET_fn_bLibraryInit(char *szText);
 int FUN_004AE720(void);
-extern "C" bool FUN_004A3EB0(void);
+extern "C" bool NET_fn_bLibraryClose(void);
 
 #endif

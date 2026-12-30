@@ -123,7 +123,7 @@ void CNetOptions::fn_vCloseMode(int iMode)
     case 1:
     case 2:
     case 3:
-        FUN_004A3EB0();
+        NET_fn_bLibraryClose();
         break;
     }
     fn_vReset();
@@ -136,10 +136,10 @@ void CNetOptions::fn_vOpenMode(int iMode)
     {
     case 1:
     case 2:
-        FUN_004A3E60(m_szOwnAddress);
+        NET_fn_bLibraryInit(m_szOwnAddress);
         break;
     case 3:
-        FUN_004A3E60(m_szOwnAddress);
+        NET_fn_bLibraryInit(m_szOwnAddress);
         delete NET_g_poService;
         new CLanService;
         break;

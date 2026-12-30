@@ -1,7 +1,7 @@
 #include "NET/netgame.hpp"
 
 /* 0x004A9EB0 */
-void CUnknown00595900::FUN_004A9EB0(unsigned char ucType)
+void clOnlineLogin::fn_vTakeMessage(unsigned char ucType)
 {
     if (m_poMessage)
     {
@@ -12,39 +12,39 @@ void CUnknown00595900::FUN_004A9EB0(unsigned char ucType)
 }
 
 /* 0x004A9EF0 */
-void CUnknown00595900::FUN_004A9EF0(char *szDest, const char *szSource)
+void clOnlineLogin::fn_vCopyText(char *szDest, const char *szSource)
 {
     strcpy(szDest, szSource);
 }
 
 /* 0x004A9F10 */
-bool CUnknown00595900::FUN_004A9F10(unsigned char ucType, unsigned char *p_ucUnknown0, int *p_iUnknown1)
+bool clOnlineLogin::fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError)
 {
     unsigned char ucAnswered;
 
     if (!m_poMessage)
         return false;
-    *p_ucUnknown0 = m_poMessage->m_ucType;
-    if (*p_ucUnknown0 != 0x26 && *p_ucUnknown0 != 0x27)
+    *p_ucResult = m_poMessage->m_ucType;
+    if (*p_ucResult != NET_eGS_GSSUCCESS && *p_ucResult != NET_eGS_GSFAIL)
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&ucAnswered, 1, 0))
         return false;
     if (ucAnswered != ucType)
         return false;
-    if (*p_ucUnknown0 == 0x27)
+    if (*p_ucResult == NET_eGS_GSFAIL)
     {
         clDataList oList;
 
         if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
             return false;
-        if (!oList.fn_bGetBytes(p_iUnknown1, 4, 0))
+        if (!oList.fn_bGetBytes(p_iError, 4, 0))
             return false;
     }
     return true;
 }
 
 /* 0x004AA0D0 */
-bool CUnknown00595900::FUN_004AA0D0(CConnection *po_Connection, CMsgQueue *po_Queue)
+bool clOnlineLogin::fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue)
 {
     if (m_poConnection)
         return false;
@@ -54,7 +54,7 @@ bool CUnknown00595900::FUN_004AA0D0(CConnection *po_Connection, CMsgQueue *po_Qu
 }
 
 /* 0x004AA0F0 */
-bool CUnknown00595900::FUN_004AA0F0(const char *szAddress, int iPort)
+bool clOnlineLogin::fn_bConnect(const char *szAddress, int iPort)
 {
     if (!m_poConnection)
         return false;
@@ -64,7 +64,7 @@ bool CUnknown00595900::FUN_004AA0F0(const char *szAddress, int iPort)
 }
 
 /* 0x004AA120 */
-bool CUnknown00595900::FUN_004AA120(void)
+bool clOnlineLogin::fn_bDisconnect(void)
 {
     if (!m_poConnection)
         return false;
@@ -74,306 +74,306 @@ bool CUnknown00595900::FUN_004AA120(void)
 }
 
 /* 0x004AA140 */
-bool CUnknown00595900::FUN_004AA140(char *szUnknown0, char *szUnknown1, char *szUnknown2)
-{
-    clDataList oList;
-
-    oList.fn_vAddText(szUnknown0);
-    oList.fn_vAddText(szUnknown1);
-    oList.fn_vAddText(szUnknown2);
-    m_poConnection->fn_bSend(0x66, 1, &oList);
-    return true;
-}
-
-/* 0x004AA260 */
-bool CUnknown00595900::FUN_004AA260(char *szName)
+bool clOnlineLogin::fn_bLogin(char *szName, char *szPassword, char *szVersion)
 {
     clDataList oList;
 
     oList.fn_vAddText(szName);
-    m_poConnection->fn_bSend(0x4D, 1, &oList);
+    oList.fn_vAddText(szPassword);
+    oList.fn_vAddText(szVersion);
+    m_poConnection->fn_bSend(NET_eGS_LOGIN, 1, &oList);
+    return true;
+}
+
+/* 0x004AA260 */
+bool clOnlineLogin::fn_bLoginWaitModule(char *szName)
+{
+    clDataList oList;
+
+    oList.fn_vAddText(szName);
+    m_poConnection->fn_bSend(NET_eGS_LOGINWAITMODULE, 1, &oList);
     return true;
 }
 
 /* 0x004AA360 */
-bool CUnknown00595900::FUN_004AA360(void)
+bool clOnlineLogin::fn_bJoinWaitModule(void)
 {
     clDataList oList;
 
-    m_poConnection->fn_bSend(0x5D, 1, &oList);
+    m_poConnection->fn_bSend(NET_eGS_JOINWAITMODULE, 1, &oList);
     return true;
 }
 
 /* 0x004AA450 */
-bool CUnknown00595900::FUN_004AA450(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int))
+bool clOnlineLogin::fn_bSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int))
 {
-    m_poCallbacks->FUN_004A6370(pf_vUnknown);
+    m_poCallbacks->fn_vSetJoinWaitModule(pf_vCallback);
     return true;
 }
 
 /* 0x004AA470 */
-bool CUnknown00595900::FUN_004AA470(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineLogin::fn_bSetNewUserRequest(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poCallbacks->FUN_004A63C0(pf_vUnknown);
+    m_poCallbacks->fn_vSetNewUserRequest(pf_vCallback);
     return true;
 }
 
 /* 0x004AA490 */
-bool CUnknown00595900::FUN_004AA490(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineLogin::fn_bSetModifyUser(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poCallbacks->FUN_004A63D0(pf_vUnknown);
+    m_poCallbacks->fn_vSetModifyUser(pf_vCallback);
     return true;
 }
 
 /* 0x004AA4B0 */
-bool CUnknown00595900::FUN_004AA4B0(void (*pf_vUnknown)(int, char *))
+bool clOnlineLogin::fn_bSetSystemPage(void (*pf_vCallback)(int, char *))
 {
-    m_poCallbacks->FUN_004A63A0(pf_vUnknown);
+    m_poCallbacks->fn_vSetSystemPage(pf_vCallback);
     return true;
 }
 
 /* 0x004AA4D0 */
-bool CUnknown00595900::FUN_004AA4D0(void (*pf_vUnknown)(void))
+bool clOnlineLogin::fn_bSetDisconnected(void (*pf_vCallback)(void))
 {
-    m_poCallbacks->FUN_004A63B0(pf_vUnknown);
+    m_poCallbacks->fn_vSetDisconnected(pf_vCallback);
     return true;
 }
 
 /* 0x004AA4F0 */
-bool CUnknown00595900::FUN_004AA4F0(void)
+bool clOnlineLogin::fn_bPlayerInfoEvent(void)
 {
-    unsigned char ucUnknown0;
-    char          szUnknown1[16];
-    char          szUnknown2[33];
-    char          szUnknown3[33];
-    char          szUnknown4[65];
-    char          szUnknown5[129];
-    char          szUnknown6[11];
-    char          szUnknown7[129];
-    int           iUnknown8;
+    unsigned char ucResult;
+    char          szName[16];
+    char          szText2[33];
+    char          szText3[33];
+    char          szText4[65];
+    char          szText5[129];
+    char          szText6[11];
+    char          szText7[129];
+    int           iError;
 
-    if (FUN_004AA750(&ucUnknown0, szUnknown1, szUnknown2, szUnknown3, szUnknown4, szUnknown5, szUnknown6, szUnknown7, &iUnknown8))
+    if (fn_bReadPlayerInfo(&ucResult, szName, szText2, szText3, szText4, szText5, szText6, szText7, &iError))
     {
-        m_poCallbacks->fv_vUnknown0(ucUnknown0, szUnknown1, szUnknown2, szUnknown3, szUnknown4, szUnknown5, szUnknown6, szUnknown7, iUnknown8);
+        m_poCallbacks->fv_vPlayerInfo(ucResult, szName, szText2, szText3, szText4, szText5, szText6, szText7, iError);
         return true;
     }
     return false;
 }
 
 /* 0x004AA590 */
-bool CUnknown00595900::FUN_004AA590(void)
+bool clOnlineLogin::fn_bJoinWaitModuleEvent(void)
 {
-    unsigned char ucUnknown0;
-    char          szUnknown1[129];
-    int           iUnknown2;
-    int           iUnknown3;
+    unsigned char ucResult;
+    char          szAddress[129];
+    int           iPort;
+    int           iError;
 
-    if (FUN_004AA990(&ucUnknown0, szUnknown1, &iUnknown2, &iUnknown3))
+    if (fn_bReadJoinWaitModule(&ucResult, szAddress, &iPort, &iError))
     {
-        m_poCallbacks->fv_vUnknown1(ucUnknown0, szUnknown1, iUnknown2, iUnknown3);
+        m_poCallbacks->fv_vJoinWaitModule(ucResult, szAddress, iPort, iError);
         return true;
     }
     return false;
 }
 
 /* 0x004AA5F0 */
-bool CUnknown00595900::FUN_004AA5F0(void)
+bool clOnlineLogin::fn_bLoginEvent(void)
 {
-    unsigned char ucUnknown0;
-    int           iUnknown1;
+    unsigned char ucResult;
+    int           iError;
 
-    if (FUN_004AABB0(&ucUnknown0, &iUnknown1))
+    if (fn_bReadLogin(&ucResult, &iError))
     {
-        m_poCallbacks->fv_vUnknown2(ucUnknown0, iUnknown1);
+        m_poCallbacks->fv_vLogin(ucResult, iError);
         return true;
     }
     return false;
 }
 
 /* 0x004AA630 */
-bool CUnknown00595900::FUN_004AA630(void)
+bool clOnlineLogin::fn_bLoginWaitModuleEvent(void)
 {
-    unsigned char ucUnknown0;
-    int           iUnknown1;
+    unsigned char ucResult;
+    int           iError;
 
-    if (FUN_004AABE0(&ucUnknown0, &iUnknown1))
+    if (fn_bReadLoginWaitModule(&ucResult, &iError))
     {
-        m_poCallbacks->fv_vUnknown3(ucUnknown0, iUnknown1);
+        m_poCallbacks->fv_vLoginWaitModule(ucResult, iError);
         return true;
     }
     return false;
 }
 
 /* 0x004AA670 */
-bool CUnknown00595900::FUN_004AA670(void)
+bool clOnlineLogin::fn_bSystemPageEvent(void)
 {
-    int  iUnknown0;
-    char szUnknown1[1025];
+    int  iId;
+    char szText[1025];
 
-    if (FUN_004AAC10(&iUnknown0, szUnknown1))
+    if (fn_bReadSystemPage(&iId, szText))
     {
-        m_poCallbacks->fv_vUnknown4(iUnknown0, szUnknown1);
+        m_poCallbacks->fv_vSystemPage(iId, szText);
         return true;
     }
     return false;
 }
 
 /* 0x004AA6C0 */
-bool CUnknown00595900::FUN_004AA6C0(void)
+bool clOnlineLogin::fn_bNewUserRequestEvent(void)
 {
-    unsigned char ucUnknown0;
-    int           iUnknown1;
+    unsigned char ucResult;
+    int           iError;
 
-    if (FUN_004AAC90(&ucUnknown0, &iUnknown1))
+    if (fn_bReadNewUserRequest(&ucResult, &iError))
     {
-        m_poCallbacks->fv_vUnknown6(ucUnknown0, iUnknown1);
+        m_poCallbacks->fv_vNewUserRequest(ucResult, iError);
         return true;
     }
     return false;
 }
 
 /* 0x004AA700 */
-bool CUnknown00595900::FUN_004AA700(void)
+bool clOnlineLogin::fn_bModifyUserEvent(void)
 {
-    unsigned char ucUnknown0;
-    int           iUnknown1;
+    unsigned char ucResult;
+    int           iError;
 
-    if (FUN_004AACC0(&ucUnknown0, &iUnknown1))
+    if (fn_bReadModifyUser(&ucResult, &iError))
     {
-        m_poCallbacks->fv_vUnknown7(ucUnknown0, iUnknown1);
+        m_poCallbacks->fv_vModifyUser(ucResult, iError);
         return true;
     }
     return false;
 }
 
 /* 0x004AA740 */
-bool CUnknown00595900::FUN_004AA740(void)
+bool clOnlineLogin::fn_bDisconnectedEvent(void)
 {
-    m_poCallbacks->fv_vUnknown5();
+    m_poCallbacks->fv_vDisconnected();
     return true;
 }
 
 /* 0x004AA750 */
-bool CUnknown00595900::FUN_004AA750(unsigned char *p_ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int *p_iUnknown8)
+bool clOnlineLogin::fn_bReadPlayerInfo(unsigned char *p_ucResult, char *szName, char *szText2, char *szText3, char *szText4, char *szText5, char *szText6, char *szText7, int *p_iError)
 {
     clDataList oList;
     clDataBin  oData;
 
-    FUN_004A9EB0(0x13);
-    if (!FUN_004A9F10(0x13, p_ucUnknown0, p_iUnknown8))
+    fn_vTakeMessage(NET_eGS_PLAYERINFO);
+    if (!fn_bReadAnswer(NET_eGS_PLAYERINFO, p_ucResult, p_iError))
         return false;
-    if (*p_ucUnknown0 == 0x27)
+    if (*p_ucResult == NET_eGS_GSFAIL)
         return true;
     if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
         return false;
-    if (!oList.fn_bGetText(szUnknown6, 0))
+    if (!oList.fn_bGetText(szText6, 0))
         return false;
-    if (!oList.fn_bGetText(szUnknown1, 1))
+    if (!oList.fn_bGetText(szName, 1))
         return false;
-    if (!oList.fn_bGetText(szUnknown2, 2))
+    if (!oList.fn_bGetText(szText2, 2))
         return false;
-    if (!oList.fn_bGetText(szUnknown3, 3))
+    if (!oList.fn_bGetText(szText3, 3))
         return false;
-    if (!oList.fn_bGetText(szUnknown4, 4))
+    if (!oList.fn_bGetText(szText4, 4))
         return false;
-    if (!oList.fn_bGetText(szUnknown5, 5))
+    if (!oList.fn_bGetText(szText5, 5))
         return false;
-    if (!oList.fn_bGetText(szUnknown7, 6))
+    if (!oList.fn_bGetText(szText7, 6))
         return false;
     return true;
 }
 
 /* 0x004AA990 */
-bool CUnknown00595900::FUN_004AA990(unsigned char *p_ucUnknown0, char *szUnknown1, int *p_iUnknown2, int *p_iUnknown3)
+bool clOnlineLogin::fn_bReadJoinWaitModule(unsigned char *p_ucResult, char *szAddress, int *p_iPort, int *p_iError)
 {
     clDataList oList;
     clDataStr *po_Text;
     char      *szText;
 
-    FUN_004A9EB0(0x5D);
-    if (!FUN_004A9F10(0x5D, p_ucUnknown0, p_iUnknown3))
+    fn_vTakeMessage(NET_eGS_JOINWAITMODULE);
+    if (!fn_bReadAnswer(NET_eGS_JOINWAITMODULE, p_ucResult, p_iError))
         return false;
-    if (*p_ucUnknown0 == 0x27)
+    if (*p_ucResult == NET_eGS_GSFAIL)
         return true;
     if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
         return false;
     if (!oList.fn_bFindDataStr(&po_Text, 0))
         return false;
     szText = (char *)po_Text->c_str();
-    FUN_004A9EF0(szUnknown1, szText);
-    if (!oList.fn_bGetBytes(p_iUnknown2, 4, 1))
+    fn_vCopyText(szAddress, szText);
+    if (!oList.fn_bGetBytes(p_iPort, 4, 1))
         return false;
     return true;
 }
 
 /* 0x004AABB0 */
-bool CUnknown00595900::FUN_004AABB0(unsigned char *p_ucUnknown0, int *p_iUnknown1)
+bool clOnlineLogin::fn_bReadLogin(unsigned char *p_ucResult, int *p_iError)
 {
-    FUN_004A9EB0(0x66);
-    if (!FUN_004A9F10(0x66, p_ucUnknown0, p_iUnknown1))
+    fn_vTakeMessage(NET_eGS_LOGIN);
+    if (!fn_bReadAnswer(NET_eGS_LOGIN, p_ucResult, p_iError))
         return false;
     return true;
 }
 
 /* 0x004AABE0 */
-bool CUnknown00595900::FUN_004AABE0(unsigned char *p_ucUnknown0, int *p_iUnknown1)
+bool clOnlineLogin::fn_bReadLoginWaitModule(unsigned char *p_ucResult, int *p_iError)
 {
-    FUN_004A9EB0(0x4D);
-    if (!FUN_004A9F10(0x4D, p_ucUnknown0, p_iUnknown1))
+    fn_vTakeMessage(NET_eGS_LOGINWAITMODULE);
+    if (!fn_bReadAnswer(NET_eGS_LOGINWAITMODULE, p_ucResult, p_iError))
         return false;
     return true;
 }
 
 /* 0x004AAC10 */
-bool CUnknown00595900::FUN_004AAC10(int *p_iUnknown0, char *szUnknown1)
+bool clOnlineLogin::fn_bReadSystemPage(int *p_iId, char *szText)
 {
     clDataStr *po_Text;
 
-    FUN_004A9EB0(0xB5);
+    fn_vTakeMessage(NET_eGS_SYSTEMPAGE);
     if (!m_poMessage)
         return false;
-    if (m_poMessage->m_ucType != 0xB5)
+    if (m_poMessage->m_ucType != NET_eGS_SYSTEMPAGE)
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iUnknown0, 4, 0))
+    if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
     if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 1))
         return false;
-    FUN_004A9EF0(szUnknown1, po_Text->c_str());
+    fn_vCopyText(szText, po_Text->c_str());
     return true;
 }
 
 /* 0x004AAC90 */
-bool CUnknown00595900::FUN_004AAC90(unsigned char *p_ucUnknown0, int *p_iUnknown1)
+bool clOnlineLogin::fn_bReadNewUserRequest(unsigned char *p_ucResult, int *p_iError)
 {
-    FUN_004A9EB0(0x01);
-    if (!FUN_004A9F10(0x01, p_ucUnknown0, p_iUnknown1))
+    fn_vTakeMessage(NET_eGS_NEWUSERREQUEST);
+    if (!fn_bReadAnswer(NET_eGS_NEWUSERREQUEST, p_ucResult, p_iError))
         return false;
     return true;
 }
 
 /* 0x004AACC0 */
-bool CUnknown00595900::FUN_004AACC0(unsigned char *p_ucUnknown0, int *p_iUnknown1)
+bool clOnlineLogin::fn_bReadModifyUser(unsigned char *p_ucResult, int *p_iError)
 {
-    FUN_004A9EB0(0x62);
-    if (!FUN_004A9F10(0x62, p_ucUnknown0, p_iUnknown1))
+    fn_vTakeMessage(NET_eGS_MODIFYUSER);
+    if (!fn_bReadAnswer(NET_eGS_MODIFYUSER, p_ucResult, p_iError))
         return false;
     return true;
 }
 
-bool CUnknown00595900::FUN_004A9020(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+bool clOnlineLogin::fn_bSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
 {
-    m_poCallbacks->FUN_004A6360(pf_vUnknown);
+    m_poCallbacks->fn_vSetPlayerInfo(pf_vCallback);
     return true;
 }
 
-bool CUnknown00595900::FUN_004A9040(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineLogin::fn_bSetLogin(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poCallbacks->FUN_004A6380(pf_vUnknown);
+    m_poCallbacks->fn_vSetLogin(pf_vCallback);
     return true;
 }
 
-bool CUnknown00595900::FUN_004A9060(void (*pf_vUnknown)(unsigned char, int))
+bool clOnlineLogin::fn_bSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int))
 {
-    m_poCallbacks->FUN_004A6390(pf_vUnknown);
+    m_poCallbacks->fn_vSetLoginWaitModule(pf_vCallback);
     return true;
 }

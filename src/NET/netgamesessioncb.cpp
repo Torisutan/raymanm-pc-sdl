@@ -3,33 +3,33 @@
 /* 0x004A5BC0 */
 clSessionCB::clSessionCB(void)
 {
-    m_pf_vUnknown0 = NULL;
-    m_pf_vUnknown1 = NULL;
-    m_pf_vUnknown2 = NULL;
-    m_pf_vUnknown3 = NULL;
-    m_pf_vUnknown4 = NULL;
-    m_pf_vUnknown5 = NULL;
-    m_pf_vUnknown6 = NULL;
-    m_pf_vUnknown7 = NULL;
-    m_pf_vUnknown8 = NULL;
-    m_pf_vUnknown9 = NULL;
-    m_pf_vUnknown10 = NULL;
-    m_pf_vUnknown11 = NULL;
-    m_pf_vUnknown12 = NULL;
-    m_pf_vUnknown13 = NULL;
-    m_pf_vUnknown14 = NULL;
-    m_pf_vUnknown15 = NULL;
-    m_pf_vUnknown16 = NULL;
-    m_pf_vUnknown17 = NULL;
-    m_pf_vUnknown18 = NULL;
-    m_pf_vUnknown19 = NULL;
-    m_pf_vUnknown20 = NULL;
-    m_pf_vUnknown21 = NULL;
-    m_pf_vUnknown22 = NULL;
-    m_pf_vUnknown23 = NULL;
-    m_pf_vUnknown24 = NULL;
-    m_pf_vUnknown25 = NULL;
-    m_pf_vUnknown26 = NULL;
+    m_pf_vBeginGame = NULL;
+    m_pf_vBeginClientHostGame = NULL;
+    m_pf_vCreateSession = NULL;
+    m_pf_vDeleteBasicGroup = NULL;
+    m_pf_vGroupData = NULL;
+    m_pf_vGroupInfo = NULL;
+    m_pf_vJoinFailed = NULL;
+    m_pf_vJoinSession = NULL;
+    m_pf_vLoginSession = NULL;
+    m_pf_vMasterChanged = NULL;
+    m_pf_vPlayerKick = NULL;
+    m_pf_vNewBasicGroup = NULL;
+    m_pf_vMessage183 = NULL;
+    m_pf_vJoinNew = NULL;
+    m_pf_vJoinLeave = NULL;
+    m_pf_vFindGroup = NULL;
+    m_pf_vSessionNew = NULL;
+    m_pf_vUpdateSessionState = NULL;
+    m_pf_vSessionRemove = NULL;
+    m_pf_vMessage147 = NULL;
+    m_pf_vStartGame = NULL;
+    m_pf_vUpdatePlayerPing = NULL;
+    m_pf_vUpdateGroupPing = NULL;
+    m_pf_vUpdateGroupSize = NULL;
+    m_pf_vDisconnected = NULL;
+    m_pf_vSetGroupSzData = NULL;
+    m_pf_vGroupSzData = NULL;
 }
 
 /* 0x004A5C60 */
@@ -38,280 +38,280 @@ clSessionCB::~clSessionCB()
 }
 
 /* 0x004A5C70 */
-void clSessionCB::fv_vUnknown0(unsigned char ucUnknown0, int iUnknown1, int iUnknown2)
+void clSessionCB::fv_vBeginGame(unsigned char ucResult, int iError, int iId)
 {
-    if (m_pf_vUnknown0)
-        m_pf_vUnknown0(ucUnknown0, iUnknown1, iUnknown2);
+    if (m_pf_vBeginGame)
+        m_pf_vBeginGame(ucResult, iError, iId);
 }
 
 /* 0x004A5C90 */
-void clSessionCB::fv_vUnknown1(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, int iUnknown6)
+void clSessionCB::fv_vBeginClientHostGame(unsigned char ucResult, int iError, int iId, char *szText1, char *szText2, char *szAddress, int iPort)
 {
-    if (m_pf_vUnknown1)
-        m_pf_vUnknown1(ucUnknown0, iUnknown1, iUnknown2, szUnknown3, szUnknown4, szUnknown5, iUnknown6);
+    if (m_pf_vBeginClientHostGame)
+        m_pf_vBeginClientHostGame(ucResult, iError, iId, szText1, szText2, szAddress, iPort);
 }
 
 /* 0x004A5CB0 */
-void clSessionCB::fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1, char *szUnknown2, int iUnknown3)
+void clSessionCB::fv_vCreateSession(unsigned char ucResult, int iError, char *szName, int iId)
 {
-    if (m_pf_vUnknown2)
-        m_pf_vUnknown2(ucUnknown0, iUnknown1, szUnknown2, iUnknown3);
+    if (m_pf_vCreateSession)
+        m_pf_vCreateSession(ucResult, iError, szName, iId);
 }
 
 /* 0x004A5CD0 */
-void clSessionCB::fv_vUnknown3(int iUnknown0)
+void clSessionCB::fv_vDeleteBasicGroup(int iId)
 {
-    if (m_pf_vUnknown3)
-        m_pf_vUnknown3(iUnknown0);
+    if (m_pf_vDeleteBasicGroup)
+        m_pf_vDeleteBasicGroup(iId);
 }
 
 /* 0x004A5CE0 */
-void clSessionCB::fv_vUnknown4(int iUnknown0, char *szUnknown1, int iUnknown2)
+void clSessionCB::fv_vGroupData(int iId, char *szData, int iSize)
 {
-    if (m_pf_vUnknown4)
-        m_pf_vUnknown4(iUnknown0, szUnknown1, iUnknown2);
+    if (m_pf_vGroupData)
+        m_pf_vGroupData(iId, szData, iSize);
 }
 
 /* 0x004A5CF0 */
-void clSessionCB::fv_vUnknown5(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, char *szUnknown7, int iUnknown8, char *szUnknown9, char *szUnknown10)
+void clSessionCB::fv_vGroupInfo(char *szName, int iId, int iParentId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame)
 {
-    if (m_pf_vUnknown5)
-        m_pf_vUnknown5(szUnknown0, iUnknown1, iUnknown2, iUnknown3, iUnknown4, iUnknown5, iUnknown6, szUnknown7, iUnknown8, szUnknown9, szUnknown10);
+    if (m_pf_vGroupInfo)
+        m_pf_vGroupInfo(szName, iId, iParentId, iValue3, iValue4, iValue5, iValue6, szMaster, iValue8, szData, szGame);
 }
 
 /* 0x004A5D00 */
-void clSessionCB::fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1, int iUnknown2)
+void clSessionCB::fv_vJoinSession(unsigned char ucResult, int iError, int iId)
 {
-    if (m_pf_vUnknown7)
-        m_pf_vUnknown7(ucUnknown0, iUnknown1, iUnknown2);
+    if (m_pf_vJoinSession)
+        m_pf_vJoinSession(ucResult, iError, iId);
 }
 
 /* 0x004A5D20 */
-void clSessionCB::fv_vUnknown8(unsigned char ucUnknown0, int iUnknown1)
+void clSessionCB::fv_vLoginSession(unsigned char ucResult, int iError)
 {
-    if (m_pf_vUnknown8)
-        m_pf_vUnknown8(ucUnknown0, iUnknown1);
+    if (m_pf_vLoginSession)
+        m_pf_vLoginSession(ucResult, iError);
 }
 
 /* 0x004A5D40 */
-void clSessionCB::fv_vUnknown9(int iUnknown0, char *szUnknown1)
+void clSessionCB::fv_vMasterChanged(int iId, char *szName)
 {
-    if (m_pf_vUnknown9)
-        m_pf_vUnknown9(iUnknown0, szUnknown1);
+    if (m_pf_vMasterChanged)
+        m_pf_vMasterChanged(iId, szName);
 }
 
 /* 0x004A5D50 */
-void clSessionCB::fv_vUnknown11(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, char *szUnknown7, int iUnknown8, char *szUnknown9, char *szUnknown10, char *szUnknown11)
+void clSessionCB::fv_vNewBasicGroup(char *szName, int iId, int iParentId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame, char *szExtraData)
 {
-    if (m_pf_vUnknown11)
-        m_pf_vUnknown11(szUnknown0, iUnknown1, iUnknown2, iUnknown3, iUnknown4, iUnknown5, iUnknown6, szUnknown7, iUnknown8, szUnknown9, szUnknown10, szUnknown11);
+    if (m_pf_vNewBasicGroup)
+        m_pf_vNewBasicGroup(szName, iId, iParentId, iValue3, iValue4, iValue5, iValue6, szMaster, iValue8, szData, szGame, szExtraData);
 }
 
 /* 0x004A5D60 */
-void clSessionCB::fv_vUnknown12(int iUnknown0, int iUnknown1)
+void clSessionCB::fv_vMessage183(int iId, int iValue)
 {
-    if (m_pf_vUnknown12)
-        m_pf_vUnknown12(iUnknown0, iUnknown1);
+    if (m_pf_vMessage183)
+        m_pf_vMessage183(iId, iValue);
 }
 
 /* 0x004A5D70 */
-void clSessionCB::fv_vUnknown13(char *szUnknown0, int iUnknown1, unsigned char ucUnknown2)
+void clSessionCB::fv_vJoinNew(char *szName, int iId, unsigned char ucFlag)
 {
-    if (m_pf_vUnknown13)
-        m_pf_vUnknown13(szUnknown0, iUnknown1, ucUnknown2);
+    if (m_pf_vJoinNew)
+        m_pf_vJoinNew(szName, iId, ucFlag);
 }
 
 /* 0x004A5D90 */
-void clSessionCB::fv_vUnknown14(char *szUnknown0, int iUnknown1)
+void clSessionCB::fv_vJoinLeave(char *szName, int iId)
 {
-    if (m_pf_vUnknown14)
-        m_pf_vUnknown14(szUnknown0, iUnknown1);
+    if (m_pf_vJoinLeave)
+        m_pf_vJoinLeave(szName, iId);
 }
 
 /* 0x004A5DA0 */
-void clSessionCB::fv_vUnknown15(int iUnknown0, char *szUnknown1)
+void clSessionCB::fv_vFindGroup(int iId, char *szName)
 {
-    if (m_pf_vUnknown15)
-        m_pf_vUnknown15(iUnknown0, szUnknown1);
+    if (m_pf_vFindGroup)
+        m_pf_vFindGroup(iId, szName);
 }
 
 /* 0x004A5DB0 */
-void clSessionCB::fv_vUnknown16(char *szUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, char *szUnknown6, int iUnknown7, char *szUnknown8, char *szUnknown9, int iUnknown10)
+void clSessionCB::fv_vSessionNew(char *szName, int iId, int iValue3, int iValue4, int iValue5, int iValue6, char *szMaster, int iValue8, char *szData, char *szGame, int iParentId)
 {
-    if (m_pf_vUnknown16)
-        m_pf_vUnknown16(szUnknown0, iUnknown1, iUnknown2, iUnknown3, iUnknown4, iUnknown5, szUnknown6, iUnknown7, szUnknown8, szUnknown9, iUnknown10);
+    if (m_pf_vSessionNew)
+        m_pf_vSessionNew(szName, iId, iValue3, iValue4, iValue5, iValue6, szMaster, iValue8, szData, szGame, iParentId);
 }
 
 /* 0x004A5DC0 */
-void clSessionCB::fv_vUnknown17(int iUnknown0, int iUnknown1)
+void clSessionCB::fv_vUpdateSessionState(int iId, int iState)
 {
-    if (m_pf_vUnknown17)
-        m_pf_vUnknown17(iUnknown0, iUnknown1);
+    if (m_pf_vUpdateSessionState)
+        m_pf_vUpdateSessionState(iId, iState);
 }
 
 /* 0x004A5DD0 */
-void clSessionCB::fv_vUnknown18(int iUnknown0)
+void clSessionCB::fv_vSessionRemove(int iId)
 {
-    if (m_pf_vUnknown18)
-        m_pf_vUnknown18(iUnknown0);
+    if (m_pf_vSessionRemove)
+        m_pf_vSessionRemove(iId);
 }
 
 /* 0x004A5DE0 */
-void clSessionCB::fv_vUnknown19(unsigned char ucUnknown0, int iUnknown1, int iUnknown2)
+void clSessionCB::fv_vMessage147(unsigned char ucResult, int iError, int iId)
 {
-    if (m_pf_vUnknown19)
-        m_pf_vUnknown19(ucUnknown0, iUnknown1, iUnknown2);
+    if (m_pf_vMessage147)
+        m_pf_vMessage147(ucResult, iError, iId);
 }
 
 /* 0x004A5E00 */
-void clSessionCB::fv_vUnknown20(int iUnknown0, char *szUnknown1, int iUnknown2, char *szUnknown3)
+void clSessionCB::fv_vStartGame(int iId, char *szAddress, int iPort, char *szOtherAddress)
 {
-    if (m_pf_vUnknown20)
-        m_pf_vUnknown20(iUnknown0, szUnknown1, iUnknown2, szUnknown3);
+    if (m_pf_vStartGame)
+        m_pf_vStartGame(iId, szAddress, iPort, szOtherAddress);
 }
 
 /* 0x004A5E10 */
-void clSessionCB::fv_vUnknown21(char *szUnknown0, int iUnknown1, unsigned char ucUnknown2)
+void clSessionCB::fv_vUpdatePlayerPing(char *szName, int iId, unsigned char ucPing)
 {
-    if (m_pf_vUnknown21)
-        m_pf_vUnknown21(szUnknown0, iUnknown1, ucUnknown2);
+    if (m_pf_vUpdatePlayerPing)
+        m_pf_vUpdatePlayerPing(szName, iId, ucPing);
 }
 
 /* 0x004A5E30 */
-void clSessionCB::fv_vUnknown22(int iUnknown0, unsigned char ucUnknown1)
+void clSessionCB::fv_vUpdateGroupPing(int iId, unsigned char ucPing)
 {
-    if (m_pf_vUnknown22)
-        m_pf_vUnknown22(iUnknown0, ucUnknown1);
+    if (m_pf_vUpdateGroupPing)
+        m_pf_vUpdateGroupPing(iId, ucPing);
 }
 
 /* 0x004A5E50 */
-void clSessionCB::fv_vUnknown23(int iUnknown0, int iUnknown1)
+void clSessionCB::fv_vUpdateGroupSize(int iId, int iSize)
 {
-    if (m_pf_vUnknown23)
-        m_pf_vUnknown23(iUnknown0, iUnknown1);
+    if (m_pf_vUpdateGroupSize)
+        m_pf_vUpdateGroupSize(iId, iSize);
 }
 
 /* 0x004A5E60 */
-void clSessionCB::fv_vUnknown24(void)
+void clSessionCB::fv_vDisconnected(void)
 {
-    if (m_pf_vUnknown24)
-        m_pf_vUnknown24();
+    if (m_pf_vDisconnected)
+        m_pf_vDisconnected();
 }
 
 /* 0x004A5E70 */
-void clSessionCB::fv_vUnknown25(unsigned char ucUnknown0, int iUnknown1, int iUnknown2)
+void clSessionCB::fv_vSetGroupSzData(unsigned char ucResult, int iError, int iId)
 {
-    if (m_pf_vUnknown25)
-        m_pf_vUnknown25(ucUnknown0, iUnknown1, iUnknown2);
+    if (m_pf_vSetGroupSzData)
+        m_pf_vSetGroupSzData(ucResult, iError, iId);
 }
 
 /* 0x004A5E90 */
-void clSessionCB::fv_vUnknown26(int iUnknown0, char *szUnknown1)
+void clSessionCB::fv_vGroupSzData(int iId, char *szData)
 {
-    if (m_pf_vUnknown26)
-        m_pf_vUnknown26(iUnknown0, szUnknown1);
+    if (m_pf_vGroupSzData)
+        m_pf_vGroupSzData(iId, szData);
 }
 
 /* 0x004A5EA0 */
-void clSessionCB::fn_vSetPort(void (*pf_vUnknown)(unsigned char, int))
+void clSessionCB::fn_vSetLoginSession(void (*pf_vCallback)(unsigned char, int))
 {
-    m_pf_vUnknown8 = pf_vUnknown;
+    m_pf_vLoginSession = pf_vCallback;
 }
 
 /* 0x004A5EB0 */
-void clSessionCB::FUN_004A5EB0(void (*pf_vUnknown)(int, char *))
+void clSessionCB::fn_vSetMasterChanged(void (*pf_vCallback)(int, char *))
 {
-    m_pf_vUnknown9 = pf_vUnknown;
+    m_pf_vMasterChanged = pf_vCallback;
 }
 
 /* 0x004A5EC0 */
-void clSessionCB::FUN_004A5EC0(void (*pf_vUnknown)(int, char *, char *))
+void clSessionCB::fn_vSetPlayerKick(void (*pf_vCallback)(int, char *, char *))
 {
-    m_pf_vUnknown10 = pf_vUnknown;
+    m_pf_vPlayerKick = pf_vCallback;
 }
 
 /* 0x004A5ED0 */
-void clSessionCB::FUN_004A5ED0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
+void clSessionCB::fn_vSetNewBasicGroup(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
 {
-    m_pf_vUnknown11 = pf_vUnknown;
+    m_pf_vNewBasicGroup = pf_vCallback;
 }
 
 /* 0x004A5EE0 */
-void clSessionCB::FUN_004A5EE0(void (*pf_vUnknown)(int, int))
+void clSessionCB::fn_vSetMessage183(void (*pf_vCallback)(int, int))
 {
-    m_pf_vUnknown12 = pf_vUnknown;
+    m_pf_vMessage183 = pf_vCallback;
 }
 
 /* 0x004A5EF0 */
-void clSessionCB::FUN_004A5EF0(void (*pf_vUnknown)(char *, int, unsigned char))
+void clSessionCB::fn_vSetJoinNew(void (*pf_vCallback)(char *, int, unsigned char))
 {
-    m_pf_vUnknown13 = pf_vUnknown;
+    m_pf_vJoinNew = pf_vCallback;
 }
 
 /* 0x004A5F00 */
-void clSessionCB::FUN_004A5F00(void (*pf_vUnknown)(char *, int))
+void clSessionCB::fn_vSetJoinLeave(void (*pf_vCallback)(char *, int))
 {
-    m_pf_vUnknown14 = pf_vUnknown;
+    m_pf_vJoinLeave = pf_vCallback;
 }
 
 /* 0x004A5F10 */
-void clSessionCB::FUN_004A5F10(void (*pf_vUnknown)(int, char *))
+void clSessionCB::fn_vSetFindGroup(void (*pf_vCallback)(int, char *))
 {
-    m_pf_vUnknown15 = pf_vUnknown;
+    m_pf_vFindGroup = pf_vCallback;
 }
 
 /* 0x004A5F20 */
-void clSessionCB::FUN_004A5F20(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
+void clSessionCB::fn_vSetSessionNew(void (*pf_vCallback)(char *, int, int, int, int, int, char *, int, char *, char *, int))
 {
-    m_pf_vUnknown16 = pf_vUnknown;
+    m_pf_vSessionNew = pf_vCallback;
 }
 
 /* 0x004A5F30 */
-void clSessionCB::FUN_004A5F30(void (*pf_vUnknown)(int, int))
+void clSessionCB::fn_vSetUpdateSessionState(void (*pf_vCallback)(int, int))
 {
-    m_pf_vUnknown17 = pf_vUnknown;
+    m_pf_vUpdateSessionState = pf_vCallback;
 }
 
 /* 0x004A5F40 */
-void clSessionCB::FUN_004A5F40(void (*pf_vUnknown)(int))
+void clSessionCB::fn_vSetSessionRemove(void (*pf_vCallback)(int))
 {
-    m_pf_vUnknown18 = pf_vUnknown;
+    m_pf_vSessionRemove = pf_vCallback;
 }
 
 /* 0x004A5F50 */
-void clSessionCB::FUN_004A5F50(void (*pf_vUnknown)(unsigned char, int, int))
+void clSessionCB::fn_vSetMessage147(void (*pf_vCallback)(unsigned char, int, int))
 {
-    m_pf_vUnknown19 = pf_vUnknown;
+    m_pf_vMessage147 = pf_vCallback;
 }
 
 /* 0x004A5F60 */
-void clSessionCB::FUN_004A5F60(void (*pf_vUnknown)(int, char *, int, char *))
+void clSessionCB::fn_vSetStartGame(void (*pf_vCallback)(int, char *, int, char *))
 {
-    m_pf_vUnknown20 = pf_vUnknown;
+    m_pf_vStartGame = pf_vCallback;
 }
 
 /* 0x004A5F70 */
-void clSessionCB::FUN_004A5F70(void (*pf_vUnknown)(char *, int, unsigned char))
+void clSessionCB::fn_vSetUpdatePlayerPing(void (*pf_vCallback)(char *, int, unsigned char))
 {
-    m_pf_vUnknown21 = pf_vUnknown;
+    m_pf_vUpdatePlayerPing = pf_vCallback;
 }
 
 /* 0x004A5F80 */
-void clSessionCB::FUN_004A5F80(void (*pf_vUnknown)(int, unsigned char))
+void clSessionCB::fn_vSetUpdateGroupPing(void (*pf_vCallback)(int, unsigned char))
 {
-    m_pf_vUnknown22 = pf_vUnknown;
+    m_pf_vUpdateGroupPing = pf_vCallback;
 }
 
 /* 0x004A5F90 */
-void clSessionCB::FUN_004A5F90(void (*pf_vUnknown)(int, int))
+void clSessionCB::fn_vSetUpdateGroupSize(void (*pf_vCallback)(int, int))
 {
-    m_pf_vUnknown23 = pf_vUnknown;
+    m_pf_vUpdateGroupSize = pf_vCallback;
 }
 
 /* 0x004A5FA0 */
-void clSessionCB::FUN_004A5FA0(void (*pf_vUnknown)(void))
+void clSessionCB::fn_vSetDisconnected(void (*pf_vCallback)(void))
 {
-    m_pf_vUnknown24 = pf_vUnknown;
+    m_pf_vDisconnected = pf_vCallback;
 }
 
 /* 0x004A5FB0 */
@@ -384,10 +384,10 @@ void clFriendsCB::fv_vUnknown5(unsigned char ucUnknown0, int iUnknown1, int iUnk
 }
 
 /* 0x004A6100 */
-void clSessionCB::fv_vUnknown6(int iUnknown0, int iUnknown1)
+void clSessionCB::fv_vJoinFailed(int iId, int iError)
 {
-    if (m_pf_vUnknown6)
-        m_pf_vUnknown6(iUnknown0, iUnknown1);
+    if (m_pf_vJoinFailed)
+        m_pf_vJoinFailed(iId, iError);
 }
 
 /* 0x004A6100 */
@@ -419,10 +419,10 @@ void clFriendsCB::fv_vUnknown9(unsigned char ucUnknown0, int iUnknown1, int iUnk
 }
 
 /* 0x004A6150 */
-void clSessionCB::fv_vUnknown10(int iUnknown0, char *szUnknown1, char *szUnknown2)
+void clSessionCB::fv_vPlayerKick(int iId, char *szText, char *szName)
 {
-    if (m_pf_vUnknown10)
-        m_pf_vUnknown10(iUnknown0, szUnknown1, szUnknown2);
+    if (m_pf_vPlayerKick)
+        m_pf_vPlayerKick(iId, szText, szName);
 }
 
 /* 0x004A6150 */
@@ -474,37 +474,37 @@ void clFriendsCB::fv_vUnknown16(unsigned char ucUnknown0, int iUnknown1, int iUn
         m_pf_vUnknown16(ucUnknown0, iUnknown1, iUnknown2, iUnknown3, iUnknown4);
 }
 
-void clSessionCB::FUN_004A6360(void (*pf_vUnknown)(unsigned char, int, int))
+void clSessionCB::fn_vSetBeginGame(void (*pf_vCallback)(unsigned char, int, int))
 {
-    m_pf_vUnknown0 = pf_vUnknown;
+    m_pf_vBeginGame = pf_vCallback;
 }
 
-void clSessionCB::FUN_004A6380(void (*pf_vUnknown)(unsigned char, int, char *, int))
+void clSessionCB::fn_vSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int))
 {
-    m_pf_vUnknown2 = pf_vUnknown;
+    m_pf_vCreateSession = pf_vCallback;
 }
 
-void clSessionCB::FUN_004A6390(void (*pf_vUnknown)(int))
+void clSessionCB::fn_vSetDeleteBasicGroup(void (*pf_vCallback)(int))
 {
-    m_pf_vUnknown3 = pf_vUnknown;
+    m_pf_vDeleteBasicGroup = pf_vCallback;
 }
 
-void clSessionCB::FUN_004A63A0(void (*pf_vUnknown)(int, char *, int))
+void clSessionCB::fn_vSetGroupData(void (*pf_vCallback)(int, char *, int))
 {
-    m_pf_vUnknown4 = pf_vUnknown;
+    m_pf_vGroupData = pf_vCallback;
 }
 
-void clSessionCB::FUN_004A63B0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+void clSessionCB::fn_vSetGroupInfo(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *))
 {
-    m_pf_vUnknown5 = pf_vUnknown;
+    m_pf_vGroupInfo = pf_vCallback;
 }
 
-void clSessionCB::FUN_004A63C0(void (*pf_vUnknown)(int, int))
+void clSessionCB::fn_vSetJoinFailed(void (*pf_vCallback)(int, int))
 {
-    m_pf_vUnknown6 = pf_vUnknown;
+    m_pf_vJoinFailed = pf_vCallback;
 }
 
-void clSessionCB::FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int, int))
+void clSessionCB::fn_vSetJoinSession(void (*pf_vCallback)(unsigned char, int, int))
 {
-    m_pf_vUnknown7 = pf_vUnknown;
+    m_pf_vJoinSession = pf_vCallback;
 }

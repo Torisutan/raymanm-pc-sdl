@@ -7,7 +7,7 @@ clLobbyLan *NET_g_poLobbyLan;
 /* 0x004AEF20 */
 int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddress, const char *szMask)
 {
-    FUN_004A3E60(NULL);
+    NET_fn_bLibraryInit(NULL);
     if (uwPort > 0x401)
     {
         if (NET_g_poLobbyLan == NULL)

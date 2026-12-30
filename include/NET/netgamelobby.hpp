@@ -3,57 +3,57 @@
 
 #include "NET/netgamelog.hpp"
 
-class CUnknown005684D0 : public clConnectElem
+class clArenaConnection : public clConnectElem
 {
 public:
-    CUnknown005684D0(void) : clConnectElem(2, 45, 2, 9, 90) {}
-    bool FUN_005684D0(const char *szAddress, int iPort);
-    bool FUN_00568510(unsigned char ucType, clDataList *po_Data);
+    clArenaConnection(void) : clConnectElem(2, 45, 2, 9, 90) {}
+    bool fn_bConnectTo(const char *szAddress, int iPort);
+    bool fn_bSendData(unsigned char ucType, clDataList *po_Data);
     char m_a132_cServer[132];
     int  m_iServerPort;
 };
 
-typedef void (*tdfnUnknown30)(unsigned char ucReason, const char *szReason);
-typedef void (*tdfnUnknown34)(void);
-typedef void (*tdfnUnknown38)(const char *szName);
+typedef void (*tdfnArenaRefused)(unsigned char ucReason, const char *szReason);
+typedef void (*tdfnArenaLost)(void);
+typedef void (*tdfnLobbyPlayer)(const char *szName);
 
-class CUnknown00567BE0 : public virtual ExtAlloc::OverrideAllocOperators
+class clLobbyServer : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown00567BE0(clTraces *po_Log);
-    ~CUnknown00567BE0()
+    clLobbyServer(clTraces *po_Log);
+    ~clLobbyServer()
     {
         if (m_poConnect)
             delete m_poConnect;
     }
-    void FUN_00567C90(const char *szName, int iId);
-    bool FUN_00567CE0(const char *szAddress, int iPort, int iUnknown);
-    bool FUN_00567D20(void);
-    bool FUN_00567D30(void);
-    bool FUN_00567D40(char *szName);
-    bool FUN_00567D60(char *szName);
-    bool FUN_00567D80(void);
-    bool FUN_00568070(unsigned char ucReason, const char *szReason);
-    bool FUN_00568090(clDataList *po_Data);
-    bool FUN_005680E0(clDataList *po_Data);
-    bool FUN_00568110(int iUnknown);
-    bool FUN_00568230(char *szName);
-    bool FUN_00568340(char *szName);
+    void fn_vInit(const char *szName, int iId);
+    bool fn_bConnect(const char *szAddress, int iPort, int iPlayersPort);
+    bool fn_bDisconnect(void);
+    bool fn_bUpdate(void);
+    bool fn_bPlayerNew(char *szName);
+    bool fn_bPlayerLeft(char *szName);
+    bool fn_bReceive(void);
+    bool fn_bRefusedEvent(unsigned char ucReason, const char *szReason);
+    bool fn_bPlayerNewEvent(clDataList *po_Data);
+    bool fn_bMasterChangedEvent(clDataList *po_Data);
+    bool fn_bSendConnection(int iPlayersPort);
+    bool fn_bSendPlayerNew(char *szName);
+    bool fn_bSendPlayerLeft(char *szName);
     int               m_iId;
     char              m_a33_cName[33];
-    CUnknown005684D0 *m_poConnect;
-    tdfnUnknown30     m_pfnUnknown30;
-    tdfnUnknown34     m_pfnUnknown34;
-    tdfnUnknown38     m_pfnUnknown38;
-    tdfnUnknown38     m_pfnUnknown3C;
+    clArenaConnection *m_poConnect;
+    tdfnArenaRefused     m_pfnRefused;
+    tdfnArenaLost     m_pfnLost;
+    tdfnLobbyPlayer     m_pfnPlayerNew;
+    tdfnLobbyPlayer     m_pfnMasterChanged;
     clTraces *m_poLog;
 };
 
-bool FUN_005679E0(const char *szName, int iId, clTraces *po_Log);
-bool FUN_00567AD0(const char *szAddress, int iPort, int iUnknown);
-bool FUN_00567B10(tdfnUnknown30 pfnUnknown);
-bool FUN_00567B30(tdfnUnknown34 pfnUnknown);
-bool FUN_00567B50(tdfnUnknown38 pfnUnknown);
-bool FUN_00567B70(tdfnUnknown38 pfnUnknown);
+bool NET_fn_bLobbyInit(const char *szName, int iId, clTraces *po_Log);
+bool NET_fn_bLobbyConnect(const char *szAddress, int iPort, int iPlayersPort);
+bool NET_fn_bLobbySetRefused(tdfnArenaRefused pfnCallback);
+bool NET_fn_bLobbySetLost(tdfnArenaLost pfnCallback);
+bool NET_fn_bLobbySetPlayerNew(tdfnLobbyPlayer pfnCallback);
+bool NET_fn_bLobbySetMasterChanged(tdfnLobbyPlayer pfnCallback);
 
 #endif

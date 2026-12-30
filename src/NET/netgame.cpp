@@ -2,10 +2,10 @@
 #include "NET/netsession.h"
 
 char             *NET_g_szLocalAddress = NULL;
-CUnknown00595908 *DAT_006276CC = NULL;
+clOnlineClient *NET_g_poOnlineClient = NULL;
 
 /* 0x004A3E60 */
-bool FUN_004A3E60(char *szText)
+bool NET_fn_bLibraryInit(char *szText)
 {
     if (szText)
     {
@@ -16,7 +16,7 @@ bool FUN_004A3E60(char *szText)
 }
 
 /* 0x004A3EB0 */
-bool FUN_004A3EB0(void)
+bool NET_fn_bLibraryClose(void)
 {
     NET_fn_vFree(NET_g_szLocalAddress);
     NET_g_szLocalAddress = NULL;
@@ -24,273 +24,273 @@ bool FUN_004A3EB0(void)
 }
 
 /* 0x004A3EE0 */
-bool FUN_004A3EE0(void)
+bool NET_fn_bOnlineUpdateLogin(void)
 {
-    return DAT_006276CC->FUN_004A4950();
+    return NET_g_poOnlineClient->fn_bUpdateLogin();
 }
 
 /* 0x004A3EF0 */
-bool FUN_004A3EF0(const char *szAddress, unsigned short uwPort)
+bool NET_fn_bOnlineConnect(const char *szAddress, unsigned short uwPort)
 {
-    return DAT_006276CC->FUN_004A4AC0(szAddress, uwPort);
+    return NET_g_poOnlineClient->fn_bConnect(szAddress, uwPort);
 }
 
 /* 0x004A3F10 */
-bool FUN_004A3F10(void)
+bool NET_fn_bOnlineDisconnect(void)
 {
-    return DAT_006276CC->FUN_004A4B50();
+    return NET_g_poOnlineClient->fn_bDisconnect();
 }
 
 /* 0x004A3F20 */
-bool FUN_004A3F20(char *szUnknown0, char *szUnknown1, char *szUnknown2)
+bool NET_fn_bOnlineLogin(char *szName, char *szPassword, char *szVersion)
 {
-    return DAT_006276CC->FUN_004A4B60(szUnknown0, szUnknown1, szUnknown2);
+    return NET_g_poOnlineClient->fn_bLogin(szName, szPassword, szVersion);
 }
 
 /* 0x004A3F30 */
-bool FUN_004A3F30(char *szName)
+bool NET_fn_bOnlineLoginWaitModule(char *szName)
 {
-    return DAT_006276CC->FUN_004A4B70(szName);
+    return NET_g_poOnlineClient->fn_bLoginWaitModule(szName);
 }
 
 /* 0x004A3F40 */
-bool FUN_004A3F40(void)
+bool NET_fn_bOnlineJoinWaitModule(void)
 {
-    return DAT_006276CC->FUN_004A4BA0();
+    return NET_g_poOnlineClient->fn_bJoinWaitModule();
 }
 
 /* 0x004A3F50 */
-bool FUN_004A3F50(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+bool NET_fn_bOnlineSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
 {
-    return DAT_006276CC->FUN_004A4BB0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetPlayerInfo(pf_vCallback);
 }
 
 /* 0x004A3F60 */
-bool FUN_004A3F60(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int))
+bool NET_fn_bOnlineSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int))
 {
-    return DAT_006276CC->FUN_004A4BD0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetJoinWaitModule(pf_vCallback);
 }
 
 /* 0x004A3F70 */
-bool FUN_004A3F70(void (*pf_vUnknown)(unsigned char, int))
+bool NET_fn_bOnlineSetLogin(void (*pf_vCallback)(unsigned char, int))
 {
-    return DAT_006276CC->FUN_004A4BF0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetLogin(pf_vCallback);
 }
 
 /* 0x004A3F80 */
-bool FUN_004A3F80(void (*pf_vUnknown)(unsigned char, int))
+bool NET_fn_bOnlineSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int))
 {
-    return DAT_006276CC->FUN_004A4C10(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetLoginWaitModule(pf_vCallback);
 }
 
 /* 0x004A3F90 */
-bool FUN_004A3F90(void (*pf_vUnknown)(int, char *))
+bool NET_fn_bOnlineSetSystemPage(void (*pf_vCallback)(int, char *))
 {
-    return DAT_006276CC->FUN_004A4C30(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetSystemPage(pf_vCallback);
 }
 
 /* 0x004A3FA0 */
-bool FUN_004A3FA0(void (*pf_vUnknown)(void))
+bool NET_fn_bOnlineSetDisconnected(void (*pf_vCallback)(void))
 {
-    return DAT_006276CC->FUN_004A4C50(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetDisconnected(pf_vCallback);
 }
 
 /* 0x004A3FB0 */
-bool FUN_004A3FB0(void (*pf_vUnknown)(unsigned char, int))
+bool NET_fn_bOnlineSetNewUserRequest(void (*pf_vCallback)(unsigned char, int))
 {
-    return DAT_006276CC->FUN_004A4C70(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetNewUserRequest(pf_vCallback);
 }
 
 /* 0x004A3FC0 */
-bool FUN_004A3FC0(void (*pf_vUnknown)(unsigned char, int))
+bool NET_fn_bOnlineSetModifyUser(void (*pf_vCallback)(unsigned char, int))
 {
-    return DAT_006276CC->FUN_004A4C90(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetModifyUser(pf_vCallback);
 }
 
 /* 0x004A3FD0 */
-bool FUN_004A3FD0(void)
+bool NET_fn_bOnlineUpdateSession(void)
 {
-    return DAT_006276CC->FUN_004A4CB0();
+    return NET_g_poOnlineClient->fn_bUpdateSession();
 }
 
 /* 0x004A3FE0 */
-bool FUN_004A3FE0(void)
+bool NET_fn_bOnlineStartSession(void)
 {
-    return DAT_006276CC->FUN_004A4F60();
+    return NET_g_poOnlineClient->fn_bStartSession();
 }
 
 /* 0x004A3FF0 */
-bool FUN_004A3FF0(void)
+bool NET_fn_bOnlineStopSession(void)
 {
-    return DAT_006276CC->FUN_004A4F90();
+    return NET_g_poOnlineClient->fn_bStopSession();
 }
 
 /* 0x004A4000 */
-bool FUN_004A4000(char *szUnknown)
+bool NET_fn_bOnlineLoginSession(char *szGame)
 {
-    return DAT_006276CC->FUN_004A4FA0(szUnknown);
+    return NET_g_poOnlineClient->fn_bLoginSession(szGame);
 }
 
 /* 0x004A4010 */
-bool FUN_004A4010(void (*pf_vUnknown)(unsigned char, int, int))
+bool NET_fn_bOnlineSetBeginGame(void (*pf_vCallback)(unsigned char, int, int))
 {
-    return DAT_006276CC->FUN_004A4FB0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetBeginGame(pf_vCallback);
 }
 
 /* 0x004A4020 */
-bool FUN_004A4020(void (*pf_vUnknown)(unsigned char, int, char *, int))
+bool NET_fn_bOnlineSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int))
 {
-    return DAT_006276CC->FUN_004A4FC0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetCreateSession(pf_vCallback);
 }
 
 /* 0x004A4030 */
-bool FUN_004A4030(void (*pf_vUnknown)(int))
+bool NET_fn_bOnlineSetDeleteBasicGroup(void (*pf_vCallback)(int))
 {
-    return DAT_006276CC->FUN_004A4FD0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetDeleteBasicGroup(pf_vCallback);
 }
 
 /* 0x004A4040 */
-bool FUN_004A4040(void (*pf_vUnknown)(int, char *, int))
+bool NET_fn_bOnlineSetGroupData(void (*pf_vCallback)(int, char *, int))
 {
-    return DAT_006276CC->FUN_004A4FE0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetGroupData(pf_vCallback);
 }
 
 /* 0x004A4050 */
-bool FUN_004A4050(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+bool NET_fn_bOnlineSetGroupInfo(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *))
 {
-    return DAT_006276CC->FUN_004A4FF0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetGroupInfo(pf_vCallback);
 }
 
 /* 0x004A4060 */
-bool FUN_004A4060(void (*pf_vUnknown)(int, int))
+bool NET_fn_bOnlineSetJoinFailed(void (*pf_vCallback)(int, int))
 {
-    return DAT_006276CC->FUN_004A5000(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetJoinFailed(pf_vCallback);
 }
 
 /* 0x004A4070 */
-bool FUN_004A4070(void (*pf_vUnknown)(unsigned char, int, int))
+bool NET_fn_bOnlineSetJoinSession(void (*pf_vCallback)(unsigned char, int, int))
 {
-    return DAT_006276CC->FUN_004A5010(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetJoinSession(pf_vCallback);
 }
 
 /* 0x004A4080 */
-bool FUN_004A4080(void (*pf_vUnknown)(unsigned char, int))
+bool NET_fn_bOnlineSetLoginSession(void (*pf_vCallback)(unsigned char, int))
 {
-    return DAT_006276CC->FUN_004A5020(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetLoginSession(pf_vCallback);
 }
 
 /* 0x004A4090 */
-bool FUN_004A4090(void (*pf_vUnknown)(int, char *))
+bool NET_fn_bOnlineSetMasterChanged(void (*pf_vCallback)(int, char *))
 {
-    return DAT_006276CC->FUN_004A5030(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetMasterChanged(pf_vCallback);
 }
 
 /* 0x004A40A0 */
-bool FUN_004A40A0(void (*pf_vUnknown)(int, char *, char *))
+bool NET_fn_bOnlineSetPlayerKick(void (*pf_vCallback)(int, char *, char *))
 {
-    return DAT_006276CC->FUN_004A5040(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetPlayerKick(pf_vCallback);
 }
 
 /* 0x004A40B0 */
-bool FUN_004A40B0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
+bool NET_fn_bOnlineSetNewBasicGroup(void (*pf_vCallback)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *))
 {
-    return DAT_006276CC->FUN_004A5050(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetNewBasicGroup(pf_vCallback);
 }
 
 /* 0x004A40C0 */
-bool FUN_004A40C0(void (*pf_vUnknown)(int, int))
+bool NET_fn_bOnlineSetMessage183(void (*pf_vCallback)(int, int))
 {
-    return DAT_006276CC->FUN_004A5060(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetMessage183(pf_vCallback);
 }
 
 /* 0x004A40D0 */
-bool FUN_004A40D0(void (*pf_vUnknown)(char *, int, unsigned char))
+bool NET_fn_bOnlineSetJoinNew(void (*pf_vCallback)(char *, int, unsigned char))
 {
-    return DAT_006276CC->FUN_004A5070(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetJoinNew(pf_vCallback);
 }
 
 /* 0x004A40E0 */
-bool FUN_004A40E0(void (*pf_vUnknown)(char *, int))
+bool NET_fn_bOnlineSetJoinLeave(void (*pf_vCallback)(char *, int))
 {
-    return DAT_006276CC->FUN_004A5080(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetJoinLeave(pf_vCallback);
 }
 
 /* 0x004A40F0 */
-bool FUN_004A40F0(void (*pf_vUnknown)(int, char *))
+bool NET_fn_bOnlineSetFindGroup(void (*pf_vCallback)(int, char *))
 {
-    return DAT_006276CC->FUN_004A5090(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetFindGroup(pf_vCallback);
 }
 
 /* 0x004A4100 */
-bool FUN_004A4100(void (*pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int))
+bool NET_fn_bOnlineSetSessionNew(void (*pf_vCallback)(char *, int, int, int, int, int, char *, int, char *, char *, int))
 {
-    return DAT_006276CC->FUN_004A50A0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetSessionNew(pf_vCallback);
 }
 
 /* 0x004A4110 */
-bool FUN_004A4110(void (*pf_vUnknown)(int, int))
+bool NET_fn_bOnlineSetUpdateSessionState(void (*pf_vCallback)(int, int))
 {
-    return DAT_006276CC->FUN_004A50B0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetUpdateSessionState(pf_vCallback);
 }
 
 /* 0x004A4120 */
-bool FUN_004A4120(void (*pf_vUnknown)(int))
+bool NET_fn_bOnlineSetSessionRemove(void (*pf_vCallback)(int))
 {
-    return DAT_006276CC->FUN_004A50C0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetSessionRemove(pf_vCallback);
 }
 
 /* 0x004A4130 */
-bool FUN_004A4130(void (*pf_vUnknown)(unsigned char, int, int))
+bool NET_fn_bOnlineSetMessage147(void (*pf_vCallback)(unsigned char, int, int))
 {
-    return DAT_006276CC->FUN_004A50D0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetMessage147(pf_vCallback);
 }
 
 /* 0x004A4140 */
-bool FUN_004A4140(void (*pf_vUnknown)(int, char *, int, char *))
+bool NET_fn_bOnlineSetStartGame(void (*pf_vCallback)(int, char *, int, char *))
 {
-    return DAT_006276CC->FUN_004A50E0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetStartGame(pf_vCallback);
 }
 
 /* 0x004A4150 */
-bool FUN_004A4150(void (*pf_vUnknown)(char *, int, unsigned char))
+bool NET_fn_bOnlineSetUpdatePlayerPing(void (*pf_vCallback)(char *, int, unsigned char))
 {
-    return DAT_006276CC->FUN_004A50F0(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetUpdatePlayerPing(pf_vCallback);
 }
 
 /* 0x004A4160 */
-bool FUN_004A4160(void (*pf_vUnknown)(int, unsigned char))
+bool NET_fn_bOnlineSetUpdateGroupPing(void (*pf_vCallback)(int, unsigned char))
 {
-    return DAT_006276CC->FUN_004A5100(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetUpdateGroupPing(pf_vCallback);
 }
 
 /* 0x004A4170 */
-bool FUN_004A4170(void (*pf_vUnknown)(int, int))
+bool NET_fn_bOnlineSetUpdateGroupSize(void (*pf_vCallback)(int, int))
 {
-    return DAT_006276CC->FUN_004A5110(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetUpdateGroupSize(pf_vCallback);
 }
 
 /* 0x004A4180 */
-bool FUN_004A4180(void (*pf_vUnknown)(void))
+bool NET_fn_bOnlineSetArenasLost(void (*pf_vCallback)(void))
 {
-    return DAT_006276CC->FUN_004A5120(pf_vUnknown);
+    return NET_g_poOnlineClient->fn_bSetArenasLost(pf_vCallback);
 }
 
 /* 0x004A4190 */
-void FUN_004A4190(void)
+void NET_fn_vOnlineCreate(void)
 {
-    CUnknown00595908 *po_Client = new CUnknown00595908;
+    clOnlineClient *po_Client = new clOnlineClient;
 
-    DAT_006276CC = po_Client;
-    FUN_004A3E60(NULL);
+    NET_g_poOnlineClient = po_Client;
+    NET_fn_bLibraryInit(NULL);
 }
 
 /* 0x004A41C0 */
-bool FUN_004A41C0(void)
+bool NET_fn_bOnlineDelete(void)
 {
-    if (DAT_006276CC)
+    if (NET_g_poOnlineClient)
     {
-        delete DAT_006276CC;
-        DAT_006276CC = NULL;
+        delete NET_g_poOnlineClient;
+        NET_g_poOnlineClient = NULL;
     }
     return true;
 }

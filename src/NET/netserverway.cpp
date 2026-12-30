@@ -24,7 +24,7 @@ CServerWay::~CServerWay()
 /* 0x0054D690 */
 void CServerWay::fv_vOpen(CSession *po_Session)
 {
-    FUN_004A3E60((char *)m_oAddress.c_str());
+    NET_fn_bLibraryInit((char *)m_oAddress.c_str());
     CWay::fv_vOpen(po_Session);
     if (m_bOnline)
     {
@@ -41,7 +41,7 @@ void CServerWay::fv_vClose(void)
     std::clog << "Stopping...\n";
     NET_fn_bModuleStop();
     std::clog << "Stopped.\n";
-    FUN_004A3EB0();
+    NET_fn_bLibraryClose();
 }
 
 /* 0x0054D750 */

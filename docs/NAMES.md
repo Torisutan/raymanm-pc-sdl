@@ -873,7 +873,7 @@ function stays in the comment above it.
 | `FUN_0049D970` | `fn_bWaitForSession` | inferred |
 | `FUN_0049DAC0` | `fn_vCloseSession` | inferred |
 | `FUN_0049DB10` | `fn_vSetSessionChosen` | inferred |
-| `FUN_004A5EA0` | `fn_vSetPort` | inferred |
+| `FUN_004A5EA0` | `fn_vSetLoginSession` | program's message names |
 | `CUnknown005956FC` | `CNetService` | inferred |
 | `CUnknown0049F290` | `CLanService` | inferred |
 | `CUnknown0049FD40` | `CLanGame` | inferred |
@@ -1378,3 +1378,412 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `clLobbyLan::m_iUnknown510` | `m_iNbMaxPlayers` | inferred |
 | `clLobbyLan::m_iUnknown514` | `m_iReserved2` | inferred |
 | `clLobbyLan::m_pf_vUnknown520` | `m_pfnGameFound` | inferred |
+
+## `NET`: library, login, session, arena and lobby of the online service
+
+| Old name | New name | Source |
+|---|---|---|
+| `CUnknown00595908` | `clOnlineClient` | inferred |
+| `CUnknown005958F0` | `clOnlineSession` | inferred |
+| `CUnknown00595900` | `clOnlineLogin` | inferred |
+| `CUnknown005958F8` | `clOnlineFriends` | inferred |
+| `DAT_006276CC` | `NET_g_poOnlineClient` | inferred |
+| `CUnknown00567BE0` | `clLobbyServer` | program's texts (LOBBY SERVER) |
+| `CUnknown005684D0` | `clArenaConnection` | inferred |
+| `g_poUnknown00766240` | `NET_g_poLobbyServer` | inferred |
+| `CUnknown004AB8E0` | `clArena` | inferred |
+| `CUnknown004AC200` | `clArenaMessage` | inferred |
+| `CUnknown00595B80` | `clGroupEnd` | inferred |
+| `tdfnUnknown30` | `tdfnArenaRefused` | inferred |
+| `tdfnUnknown34` | `tdfnArenaLost` | inferred |
+| `tdfnUnknown38` | `tdfnLobbyPlayer` | inferred |
+| `gs_tUnknown8` | `gs_tNoArenaTime` | inferred |
+| `gs_tUnknownC` | `gs_tPingTime` | inferred |
+| `FUN_004A5EB0` | `fn_vSetMasterChanged` | program's message names |
+| `FUN_004A5EC0` | `fn_vSetPlayerKick` | program's message names |
+| `FUN_004A5ED0` | `fn_vSetNewBasicGroup` | program's message names |
+| `FUN_004A5EE0` | `fn_vSetMessage183` | program's message names |
+| `FUN_004A5EF0` | `fn_vSetJoinNew` | program's message names |
+| `FUN_004A5F00` | `fn_vSetJoinLeave` | program's message names |
+| `FUN_004A5F10` | `fn_vSetFindGroup` | program's message names |
+| `clSessionCB::FUN_004A5F20` | `fn_vSetSessionNew` | program's message names |
+| `FUN_004A5F30` | `fn_vSetUpdateSessionState` | program's message names |
+| `FUN_004A5F40` | `fn_vSetSessionRemove` | program's message names |
+| `FUN_004A5F50` | `fn_vSetMessage147` | program's message names |
+| `FUN_004A5F60` | `fn_vSetStartGame` | program's message names |
+| `FUN_004A5F70` | `fn_vSetUpdatePlayerPing` | program's message names |
+| `FUN_004A5F80` | `fn_vSetUpdateGroupPing` | program's message names |
+| `FUN_004A5F90` | `fn_vSetUpdateGroupSize` | program's message names |
+| `FUN_004A5FA0` | `fn_vSetDisconnected` | program's message names |
+| `clSessionCB::FUN_004A6360` | `fn_vSetBeginGame` | program's message names |
+| `clSessionCB::FUN_004A6380` | `fn_vSetCreateSession` | program's message names |
+| `clSessionCB::FUN_004A6390` | `fn_vSetDeleteBasicGroup` | program's message names |
+| `clSessionCB::FUN_004A63A0` | `fn_vSetGroupData` | program's message names |
+| `clSessionCB::FUN_004A63B0` | `fn_vSetGroupInfo` | program's message names |
+| `clSessionCB::FUN_004A63C0` | `fn_vSetJoinFailed` | program's message names |
+| `clSessionCB::FUN_004A63D0` | `fn_vSetJoinSession` | program's message names |
+| `clSessionCallbacks::fv_vUnknown0` | `fv_vBeginGame` | program's message names |
+| `clSessionCB::m_pf_vUnknown0` | `m_pf_vBeginGame` | program's message names |
+| `clSessionCallbacks::fv_vUnknown1` | `fv_vBeginClientHostGame` | program's message names |
+| `clSessionCB::m_pf_vUnknown1` | `m_pf_vBeginClientHostGame` | program's message names |
+| `clSessionCallbacks::fv_vUnknown2` | `fv_vCreateSession` | program's message names |
+| `clSessionCB::m_pf_vUnknown2` | `m_pf_vCreateSession` | program's message names |
+| `clSessionCallbacks::fv_vUnknown3` | `fv_vDeleteBasicGroup` | program's message names |
+| `clSessionCB::m_pf_vUnknown3` | `m_pf_vDeleteBasicGroup` | program's message names |
+| `clSessionCallbacks::fv_vUnknown4` | `fv_vGroupData` | program's message names |
+| `clSessionCB::m_pf_vUnknown4` | `m_pf_vGroupData` | program's message names |
+| `clSessionCallbacks::fv_vUnknown5` | `fv_vGroupInfo` | program's message names |
+| `clSessionCB::m_pf_vUnknown5` | `m_pf_vGroupInfo` | program's message names |
+| `clSessionCallbacks::fv_vUnknown6` | `fv_vJoinFailed` | program's message names |
+| `clSessionCB::m_pf_vUnknown6` | `m_pf_vJoinFailed` | program's message names |
+| `clSessionCallbacks::fv_vUnknown7` | `fv_vJoinSession` | program's message names |
+| `clSessionCB::m_pf_vUnknown7` | `m_pf_vJoinSession` | program's message names |
+| `clSessionCallbacks::fv_vUnknown8` | `fv_vLoginSession` | program's message names |
+| `clSessionCB::m_pf_vUnknown8` | `m_pf_vLoginSession` | program's message names |
+| `clSessionCallbacks::fv_vUnknown9` | `fv_vMasterChanged` | program's message names |
+| `clSessionCB::m_pf_vUnknown9` | `m_pf_vMasterChanged` | program's message names |
+| `clSessionCallbacks::fv_vUnknown10` | `fv_vPlayerKick` | program's message names |
+| `clSessionCB::m_pf_vUnknown10` | `m_pf_vPlayerKick` | program's message names |
+| `clSessionCallbacks::fv_vUnknown11` | `fv_vNewBasicGroup` | program's message names |
+| `clSessionCB::m_pf_vUnknown11` | `m_pf_vNewBasicGroup` | program's message names |
+| `clSessionCallbacks::fv_vUnknown12` | `fv_vMessage183` | program's message names |
+| `clSessionCB::m_pf_vUnknown12` | `m_pf_vMessage183` | program's message names |
+| `clSessionCallbacks::fv_vUnknown13` | `fv_vJoinNew` | program's message names |
+| `clSessionCB::m_pf_vUnknown13` | `m_pf_vJoinNew` | program's message names |
+| `clSessionCallbacks::fv_vUnknown14` | `fv_vJoinLeave` | program's message names |
+| `clSessionCB::m_pf_vUnknown14` | `m_pf_vJoinLeave` | program's message names |
+| `clSessionCallbacks::fv_vUnknown15` | `fv_vFindGroup` | program's message names |
+| `clSessionCB::m_pf_vUnknown15` | `m_pf_vFindGroup` | program's message names |
+| `clSessionCallbacks::fv_vUnknown16` | `fv_vSessionNew` | program's message names |
+| `clSessionCB::m_pf_vUnknown16` | `m_pf_vSessionNew` | program's message names |
+| `clSessionCallbacks::fv_vUnknown17` | `fv_vUpdateSessionState` | program's message names |
+| `clSessionCB::m_pf_vUnknown17` | `m_pf_vUpdateSessionState` | program's message names |
+| `clSessionCallbacks::fv_vUnknown18` | `fv_vSessionRemove` | program's message names |
+| `clSessionCB::m_pf_vUnknown18` | `m_pf_vSessionRemove` | program's message names |
+| `clSessionCallbacks::fv_vUnknown19` | `fv_vMessage147` | program's message names |
+| `clSessionCB::m_pf_vUnknown19` | `m_pf_vMessage147` | program's message names |
+| `clSessionCallbacks::fv_vUnknown20` | `fv_vStartGame` | program's message names |
+| `clSessionCB::m_pf_vUnknown20` | `m_pf_vStartGame` | program's message names |
+| `clSessionCallbacks::fv_vUnknown21` | `fv_vUpdatePlayerPing` | program's message names |
+| `clSessionCB::m_pf_vUnknown21` | `m_pf_vUpdatePlayerPing` | program's message names |
+| `clSessionCallbacks::fv_vUnknown22` | `fv_vUpdateGroupPing` | program's message names |
+| `clSessionCB::m_pf_vUnknown22` | `m_pf_vUpdateGroupPing` | program's message names |
+| `clSessionCallbacks::fv_vUnknown23` | `fv_vUpdateGroupSize` | program's message names |
+| `clSessionCB::m_pf_vUnknown23` | `m_pf_vUpdateGroupSize` | program's message names |
+| `clSessionCallbacks::fv_vUnknown24` | `fv_vDisconnected` | program's message names |
+| `clSessionCB::m_pf_vUnknown24` | `m_pf_vDisconnected` | program's message names |
+| `clSessionCallbacks::fv_vUnknown25` | `fv_vSetGroupSzData` | program's message names |
+| `clSessionCB::m_pf_vUnknown25` | `m_pf_vSetGroupSzData` | program's message names |
+| `clSessionCallbacks::fv_vUnknown26` | `fv_vGroupSzData` | program's message names |
+| `clSessionCB::m_pf_vUnknown26` | `m_pf_vGroupSzData` | program's message names |
+| `clOnlineSession::FUN_004A9020` | `fn_bSetBeginGame` | program's message names |
+| `clOnlineSession::FUN_004A9040` | `fn_bSetCreateSession` | program's message names |
+| `clOnlineSession::FUN_004A9060` | `fn_bSetDeleteBasicGroup` | program's message names |
+| `FUN_004A9080` | `fn_bSetLoginSession` | program's message names |
+| `FUN_004A90A0` | `fn_bSetMasterChanged` | program's message names |
+| `FUN_004A90C0` | `fn_bSetPlayerKick` | program's message names |
+| `FUN_004A90E0` | `fn_bSetNewBasicGroup` | program's message names |
+| `FUN_004A9100` | `fn_bSetMessage183` | program's message names |
+| `FUN_004A9120` | `fn_bSetJoinNew` | program's message names |
+| `FUN_004A9140` | `fn_bSetJoinLeave` | program's message names |
+| `FUN_004A9160` | `fn_bSetFindGroup` | program's message names |
+| `FUN_004A9180` | `fn_bSetSessionNew` | program's message names |
+| `FUN_004A91A0` | `fn_bSetUpdateSessionState` | program's message names |
+| `FUN_004A91C0` | `fn_bSetSessionRemove` | program's message names |
+| `FUN_004A91E0` | `fn_bSetMessage147` | program's message names |
+| `FUN_004A9200` | `fn_bSetStartGame` | program's message names |
+| `FUN_004A9220` | `fn_bSetUpdatePlayerPing` | program's message names |
+| `FUN_004A9240` | `fn_bSetUpdateGroupPing` | program's message names |
+| `FUN_004A9260` | `fn_bSetUpdateGroupSize` | program's message names |
+| `FUN_004A9280` | `fn_bSetDisconnected` | program's message names |
+| `FUN_004A92A0` | `fn_bBeginGameEvent` | program's message names |
+| `FUN_004A7140` | `fn_bReadBeginGame` | program's message names |
+| `FUN_004A92F0` | `fn_bBeginClientHostGameEvent` | program's message names |
+| `FUN_004A72D0` | `fn_bReadBeginClientHostGame` | program's message names |
+| `FUN_004A9370` | `fn_bCreateSessionEvent` | program's message names |
+| `FUN_004A75B0` | `fn_bReadCreateSession` | program's message names |
+| `FUN_004A93C0` | `fn_bDeleteBasicGroupEvent` | program's message names |
+| `FUN_004A7840` | `fn_bReadDeleteBasicGroup` | program's message names |
+| `FUN_004A93F0` | `fn_bGroupDataEvent` | program's message names |
+| `FUN_004A78A0` | `fn_bReadGroupData` | program's message names |
+| `FUN_004A9460` | `fn_bGroupInfoEvent` | program's message names |
+| `FUN_004A7940` | `fn_bReadGroupInfo` | program's message names |
+| `FUN_004A9500` | `fn_bJoinFailedEvent` | program's message names |
+| `FUN_004A79B0` | `fn_bReadJoinFailed` | program's message names |
+| `FUN_004A9540` | `fn_bJoinSessionEvent` | program's message names |
+| `FUN_004A7C80` | `fn_bReadJoinSession` | program's message names |
+| `FUN_004A9590` | `fn_bLoginSessionEvent` | program's message names |
+| `FUN_004A8060` | `fn_bReadLoginSession` | program's message names |
+| `FUN_004A95D0` | `fn_bMasterChangedEvent` | program's message names |
+| `FUN_004A8090` | `fn_bReadMasterChanged` | program's message names |
+| `FUN_004A9610` | `fn_bPlayerKickEvent` | program's message names |
+| `FUN_004A8110` | `fn_bReadPlayerKick` | program's message names |
+| `FUN_004A9660` | `fn_bNewBasicGroupEvent` | program's message names |
+| `FUN_004A81C0` | `fn_bReadNewBasicGroup` | program's message names |
+| `FUN_004A9710` | `fn_bMessage183Event` | program's message names |
+| `FUN_004A8280` | `fn_bReadMessage183` | program's message names |
+| `FUN_004A9750` | `fn_bJoinNewEvent` | program's message names |
+| `FUN_004A8430` | `fn_bReadJoinNew` | program's message names |
+| `FUN_004A97A0` | `fn_bJoinLeaveEvent` | program's message names |
+| `FUN_004A84E0` | `fn_bReadJoinLeave` | program's message names |
+| `FUN_004A97E0` | `fn_bFindGroupEvent` | program's message names |
+| `FUN_004A8550` | `fn_bReadFindGroup` | program's message names |
+| `FUN_004A9820` | `fn_bSessionNewEvent` | program's message names |
+| `FUN_004A87E0` | `fn_bReadSessionNew` | program's message names |
+| `FUN_004A98D0` | `fn_bUpdateSessionStateEvent` | program's message names |
+| `FUN_004A89A0` | `fn_bReadUpdateSessionState` | program's message names |
+| `FUN_004A9910` | `fn_bSessionRemoveEvent` | program's message names |
+| `FUN_004A8A00` | `fn_bReadSessionRemove` | program's message names |
+| `FUN_004A9940` | `fn_bMessage147Event` | program's message names |
+| `FUN_004A8A40` | `fn_bReadMessage147` | program's message names |
+| `FUN_004A9990` | `fn_bStartGameEvent` | program's message names |
+| `FUN_004A8BE0` | `fn_bReadStartGame` | program's message names |
+| `FUN_004A99F0` | `fn_bUpdatePlayerPingEvent` | program's message names |
+| `FUN_004A8CD0` | `fn_bReadUpdatePlayerPing` | program's message names |
+| `FUN_004A9A40` | `fn_bUpdateGroupPingEvent` | program's message names |
+| `FUN_004A8D60` | `fn_bReadUpdateGroupPing` | program's message names |
+| `FUN_004A9A80` | `fn_bUpdateGroupSizeEvent` | program's message names |
+| `FUN_004A8DC0` | `fn_bReadUpdateGroupSize` | program's message names |
+| `FUN_004A9AC0` | `fn_bDisconnectedEvent` | program's message names |
+| `FUN_004A9AD0` | `fn_bSetGroupSzDataEvent` | program's message names |
+| `FUN_004A8E20` | `fn_bReadSetGroupSzData` | program's message names |
+| `FUN_004A9B20` | `fn_bGroupSzDataEvent` | program's message names |
+| `FUN_004A8FC0` | `fn_bReadGroupSzData` | program's message names |
+| `clOnlineSession::FUN_004AA470` | `fn_bSetJoinFailed` | program's message names |
+| `clOnlineSession::FUN_004AA490` | `fn_bSetJoinSession` | program's message names |
+| `clOnlineSession::FUN_004AA4B0` | `fn_bSetGroupData` | program's message names |
+| `clOnlineSession::FUN_004AA4D0` | `fn_bSetGroupInfo` | program's message names |
+| `clLoginCB::FUN_004A6370` | `fn_vSetJoinWaitModule` | program's message names |
+| `clLoginCB::FUN_004A6380` | `fn_vSetLogin` | program's message names |
+| `clLoginCB::FUN_004A6390` | `fn_vSetLoginWaitModule` | program's message names |
+| `clLoginCB::FUN_004A63A0` | `fn_vSetSystemPage` | program's message names |
+| `clLoginCB::FUN_004A63B0` | `fn_vSetDisconnected` | program's message names |
+| `clLoginCB::FUN_004A63C0` | `fn_vSetNewUserRequest` | program's message names |
+| `clLoginCB::FUN_004A63D0` | `fn_vSetModifyUser` | program's message names |
+| `clLoginCB::FUN_004A6360` | `fn_vSetPlayerInfo` | program's message names |
+| `clLoginCallbacks::fv_vUnknown0` | `fv_vPlayerInfo` | program's message names |
+| `clLoginCB::m_pf_vUnknown0` | `m_pf_vPlayerInfo` | program's message names |
+| `clLoginCallbacks::fv_vUnknown1` | `fv_vJoinWaitModule` | program's message names |
+| `clLoginCB::m_pf_vUnknown1` | `m_pf_vJoinWaitModule` | program's message names |
+| `clLoginCallbacks::fv_vUnknown2` | `fv_vLogin` | program's message names |
+| `clLoginCB::m_pf_vUnknown2` | `m_pf_vLogin` | program's message names |
+| `clLoginCallbacks::fv_vUnknown3` | `fv_vLoginWaitModule` | program's message names |
+| `clLoginCB::m_pf_vUnknown3` | `m_pf_vLoginWaitModule` | program's message names |
+| `clLoginCallbacks::fv_vUnknown4` | `fv_vSystemPage` | program's message names |
+| `clLoginCB::m_pf_vUnknown4` | `m_pf_vSystemPage` | program's message names |
+| `clLoginCallbacks::fv_vUnknown5` | `fv_vDisconnected` | program's message names |
+| `clLoginCB::m_pf_vUnknown5` | `m_pf_vDisconnected` | program's message names |
+| `clLoginCallbacks::fv_vUnknown6` | `fv_vNewUserRequest` | program's message names |
+| `clLoginCB::m_pf_vUnknown6` | `m_pf_vNewUserRequest` | program's message names |
+| `clLoginCallbacks::fv_vUnknown7` | `fv_vModifyUser` | program's message names |
+| `clLoginCB::m_pf_vUnknown7` | `m_pf_vModifyUser` | program's message names |
+| `FUN_004AA450` | `fn_bSetJoinWaitModule` | program's message names |
+| `clOnlineLogin::FUN_004AA470` | `fn_bSetNewUserRequest` | program's message names |
+| `clOnlineLogin::FUN_004AA490` | `fn_bSetModifyUser` | program's message names |
+| `clOnlineLogin::FUN_004AA4B0` | `fn_bSetSystemPage` | program's message names |
+| `clOnlineLogin::FUN_004AA4D0` | `fn_bSetDisconnected` | program's message names |
+| `FUN_004AA4F0` | `fn_bPlayerInfoEvent` | program's message names |
+| `FUN_004AA750` | `fn_bReadPlayerInfo` | program's message names |
+| `FUN_004AA590` | `fn_bJoinWaitModuleEvent` | program's message names |
+| `FUN_004AA990` | `fn_bReadJoinWaitModule` | program's message names |
+| `FUN_004AA5F0` | `fn_bLoginEvent` | program's message names |
+| `FUN_004AABB0` | `fn_bReadLogin` | program's message names |
+| `FUN_004AA630` | `fn_bLoginWaitModuleEvent` | program's message names |
+| `FUN_004AABE0` | `fn_bReadLoginWaitModule` | program's message names |
+| `FUN_004AA670` | `fn_bSystemPageEvent` | program's message names |
+| `FUN_004AAC10` | `fn_bReadSystemPage` | program's message names |
+| `FUN_004AA6C0` | `fn_bNewUserRequestEvent` | program's message names |
+| `FUN_004AAC90` | `fn_bReadNewUserRequest` | program's message names |
+| `FUN_004AA700` | `fn_bModifyUserEvent` | program's message names |
+| `FUN_004AACC0` | `fn_bReadModifyUser` | program's message names |
+| `FUN_004AA740` | `fn_bDisconnectedEvent` | program's message names |
+| `clOnlineLogin::FUN_004A9020` | `fn_bSetPlayerInfo` | program's message names |
+| `clOnlineLogin::FUN_004A9040` | `fn_bSetLogin` | program's message names |
+| `clOnlineLogin::FUN_004A9060` | `fn_bSetLoginWaitModule` | program's message names |
+| `FUN_004A4BB0` | `fn_bSetPlayerInfo` | program's message names |
+| `FUN_004A4BD0` | `fn_bSetJoinWaitModule` | program's message names |
+| `FUN_004A4BF0` | `fn_bSetLogin` | program's message names |
+| `FUN_004A4C10` | `fn_bSetLoginWaitModule` | program's message names |
+| `FUN_004A4C30` | `fn_bSetSystemPage` | program's message names |
+| `FUN_004A4C50` | `fn_bSetDisconnected` | program's message names |
+| `FUN_004A4C70` | `fn_bSetNewUserRequest` | program's message names |
+| `FUN_004A4C90` | `fn_bSetModifyUser` | program's message names |
+| `FUN_004A4FB0` | `fn_bSetBeginGame` | program's message names |
+| `FUN_004A4FC0` | `fn_bSetCreateSession` | program's message names |
+| `FUN_004A4FD0` | `fn_bSetDeleteBasicGroup` | program's message names |
+| `FUN_004A4FE0` | `fn_bSetGroupData` | program's message names |
+| `FUN_004A4FF0` | `fn_bSetGroupInfo` | program's message names |
+| `FUN_004A5000` | `fn_bSetJoinFailed` | program's message names |
+| `FUN_004A5010` | `fn_bSetJoinSession` | program's message names |
+| `FUN_004A5020` | `fn_bSetLoginSession` | program's message names |
+| `FUN_004A5030` | `fn_bSetMasterChanged` | program's message names |
+| `FUN_004A5040` | `fn_bSetPlayerKick` | program's message names |
+| `FUN_004A5050` | `fn_bSetNewBasicGroup` | program's message names |
+| `FUN_004A5060` | `fn_bSetMessage183` | program's message names |
+| `FUN_004A5070` | `fn_bSetJoinNew` | program's message names |
+| `FUN_004A5080` | `fn_bSetJoinLeave` | program's message names |
+| `FUN_004A5090` | `fn_bSetFindGroup` | program's message names |
+| `FUN_004A50A0` | `fn_bSetSessionNew` | program's message names |
+| `FUN_004A50B0` | `fn_bSetUpdateSessionState` | program's message names |
+| `FUN_004A50C0` | `fn_bSetSessionRemove` | program's message names |
+| `FUN_004A50D0` | `fn_bSetMessage147` | program's message names |
+| `FUN_004A50E0` | `fn_bSetStartGame` | program's message names |
+| `FUN_004A50F0` | `fn_bSetUpdatePlayerPing` | program's message names |
+| `FUN_004A5100` | `fn_bSetUpdateGroupPing` | program's message names |
+| `FUN_004A5110` | `fn_bSetUpdateGroupSize` | program's message names |
+| `FUN_004A5120` | `fn_bSetArenasLost` | program's message names |
+| `FUN_004A3F50` | `NET_fn_bOnlineSetPlayerInfo` | program's message names |
+| `FUN_004A3F60` | `NET_fn_bOnlineSetJoinWaitModule` | program's message names |
+| `FUN_004A3F70` | `NET_fn_bOnlineSetLogin` | program's message names |
+| `FUN_004A3F80` | `NET_fn_bOnlineSetLoginWaitModule` | program's message names |
+| `FUN_004A3F90` | `NET_fn_bOnlineSetSystemPage` | program's message names |
+| `FUN_004A3FA0` | `NET_fn_bOnlineSetDisconnected` | program's message names |
+| `FUN_004A3FB0` | `NET_fn_bOnlineSetNewUserRequest` | program's message names |
+| `FUN_004A3FC0` | `NET_fn_bOnlineSetModifyUser` | program's message names |
+| `FUN_004A4010` | `NET_fn_bOnlineSetBeginGame` | program's message names |
+| `FUN_004A4020` | `NET_fn_bOnlineSetCreateSession` | program's message names |
+| `FUN_004A4030` | `NET_fn_bOnlineSetDeleteBasicGroup` | program's message names |
+| `FUN_004A4040` | `NET_fn_bOnlineSetGroupData` | program's message names |
+| `FUN_004A4050` | `NET_fn_bOnlineSetGroupInfo` | program's message names |
+| `FUN_004A4060` | `NET_fn_bOnlineSetJoinFailed` | program's message names |
+| `FUN_004A4070` | `NET_fn_bOnlineSetJoinSession` | program's message names |
+| `FUN_004A4080` | `NET_fn_bOnlineSetLoginSession` | program's message names |
+| `FUN_004A4090` | `NET_fn_bOnlineSetMasterChanged` | program's message names |
+| `FUN_004A40A0` | `NET_fn_bOnlineSetPlayerKick` | program's message names |
+| `FUN_004A40B0` | `NET_fn_bOnlineSetNewBasicGroup` | program's message names |
+| `FUN_004A40C0` | `NET_fn_bOnlineSetMessage183` | program's message names |
+| `FUN_004A40D0` | `NET_fn_bOnlineSetJoinNew` | program's message names |
+| `FUN_004A40E0` | `NET_fn_bOnlineSetJoinLeave` | program's message names |
+| `FUN_004A40F0` | `NET_fn_bOnlineSetFindGroup` | program's message names |
+| `FUN_004A4100` | `NET_fn_bOnlineSetSessionNew` | program's message names |
+| `FUN_004A4110` | `NET_fn_bOnlineSetUpdateSessionState` | program's message names |
+| `FUN_004A4120` | `NET_fn_bOnlineSetSessionRemove` | program's message names |
+| `FUN_004A4130` | `NET_fn_bOnlineSetMessage147` | program's message names |
+| `FUN_004A4140` | `NET_fn_bOnlineSetStartGame` | program's message names |
+| `FUN_004A4150` | `NET_fn_bOnlineSetUpdatePlayerPing` | program's message names |
+| `FUN_004A4160` | `NET_fn_bOnlineSetUpdateGroupPing` | program's message names |
+| `FUN_004A4170` | `NET_fn_bOnlineSetUpdateGroupSize` | program's message names |
+| `FUN_004A4180` | `NET_fn_bOnlineSetArenasLost` | program's message names |
+| `FUN_004A6770` | `fn_vTakeMessage` | inferred |
+| `FUN_004A67B0` | `fn_bReadAnswer` | inferred |
+| `FUN_004A6970` | `fn_bReadGroup` | inferred |
+| `FUN_004A6AE0` | `fn_bInit` | inferred |
+| `FUN_004A6C30` | `fn_bArenaNewEvent` | inferred |
+| `FUN_004A6D20` | `fn_bUpdate` | inferred |
+| `FUN_004A6D30` | `fn_poReceive` | inferred |
+| `FUN_004A6D40` | `fn_bArenaRemovedEvent` | inferred |
+| `FUN_004A6D90` | `fn_bSendNetwork` | inferred |
+| `FUN_004A6EF0` | `fn_bStart` | inferred |
+| `FUN_004A6F00` | `fn_bStop` | inferred |
+| `FUN_004A7010` | `fn_bLogin` | inferred |
+| `FUN_004A7A10` | `fn_bJoinArenaEvent` | inferred |
+| `FUN_004A7E50` | `fn_bLoginArenaEvent` | inferred |
+| `FUN_004A82E0` | `fn_bAnswerPing` | inferred |
+| `clOnlineSession::FUN_004A9EF0` | `fn_vCopyText` | inferred |
+| `clOnlineLogin::FUN_004A9EF0` | `fn_vCopyText` | inferred |
+| `FUN_004A9EB0` | `fn_vTakeMessage` | inferred |
+| `FUN_004A9F10` | `fn_bReadAnswer` | inferred |
+| `FUN_004AA0D0` | `fn_bInit` | inferred |
+| `FUN_004AA0F0` | `fn_bConnect` | inferred |
+| `FUN_004AA120` | `fn_bDisconnect` | inferred |
+| `FUN_004AA140` | `fn_bLogin` | inferred |
+| `FUN_004AA260` | `fn_bLoginWaitModule` | inferred |
+| `FUN_004AA360` | `fn_bJoinWaitModule` | inferred |
+| `FUN_004A4540` | `fn_iReceive` | inferred |
+| `FUN_004A47D0` | `fn_iSortMessage` | inferred |
+| `FUN_004A4950` | `fn_bUpdateLogin` | inferred |
+| `FUN_004A4AC0` | `fn_bConnect` | inferred |
+| `FUN_004A4B50` | `fn_bDisconnect` | inferred |
+| `FUN_004A4B60` | `fn_bLogin` | inferred |
+| `FUN_004A4B70` | `fn_bLoginWaitModule` | inferred |
+| `FUN_004A4BA0` | `fn_bJoinWaitModule` | inferred |
+| `FUN_004A4CB0` | `fn_bUpdateSession` | inferred |
+| `FUN_004A4F60` | `fn_bStartSession` | inferred |
+| `FUN_004A4F90` | `fn_bStopSession` | inferred |
+| `FUN_004A4FA0` | `fn_bLoginSession` | inferred |
+| `FUN_004A3E60` | `NET_fn_bLibraryInit` | inferred |
+| `FUN_004A3EB0` | `NET_fn_bLibraryClose` | inferred |
+| `FUN_004A3EE0` | `NET_fn_bOnlineUpdateLogin` | inferred |
+| `FUN_004A3EF0` | `NET_fn_bOnlineConnect` | inferred |
+| `FUN_004A3F10` | `NET_fn_bOnlineDisconnect` | inferred |
+| `FUN_004A3F20` | `NET_fn_bOnlineLogin` | inferred |
+| `FUN_004A3F30` | `NET_fn_bOnlineLoginWaitModule` | inferred |
+| `FUN_004A3F40` | `NET_fn_bOnlineJoinWaitModule` | inferred |
+| `FUN_004A3FD0` | `NET_fn_bOnlineUpdateSession` | inferred |
+| `FUN_004A3FE0` | `NET_fn_bOnlineStartSession` | inferred |
+| `FUN_004A3FF0` | `NET_fn_bOnlineStopSession` | inferred |
+| `FUN_004A4000` | `NET_fn_bOnlineLoginSession` | inferred |
+| `FUN_004A4190` | `NET_fn_vOnlineCreate` | inferred |
+| `FUN_004A41C0` | `NET_fn_bOnlineDelete` | inferred |
+| `FUN_004AB580` | `fn_bAddArena` | inferred |
+| `FUN_004AB9B0` | `fn_bAddGroup` | inferred |
+| `FUN_004ABA90` | `fn_bUpdateArenas` | inferred |
+| `FUN_004ABC10` | `fn_vArenaFailed` | inferred |
+| `FUN_004ABD80` | `fn_bArenaReady` | inferred |
+| `FUN_004ABE50` | `fn_bConnectArena` | inferred |
+| `FUN_004AC020` | `fn_bJoinArena` | inferred |
+| `FUN_004AC170` | `fn_bCloseArena` | inferred |
+| `FUN_004AC1B0` | `fn_vCloseArenas` | inferred |
+| `FUN_004AC200` | `fn_vDeleteMessages` | inferred |
+| `FUN_004AC250` | `fn_iGetArenaOf` | inferred |
+| `FUN_004AC2C0` | `fn_vGroupJoined` | inferred |
+| `FUN_004AC350` | `fn_poReceiveMessage` | inferred |
+| `FUN_004AC5E0` | `fn_bRemoveArena` | inferred |
+| `FUN_004AC850` | `fn_bRemoveGroup` | inferred |
+| `FUN_004AC9C0` | `fn_vRemoveEnd` | inferred |
+| `FUN_004ACA50` | `fn_vClearArenas` | inferred |
+| `FUN_004ACB70` | `fn_bSendToArena` | inferred |
+| `FUN_005679E0` | `NET_fn_bLobbyInit` | inferred |
+| `FUN_00567A70` | `NET_fn_bLobbyClose` | inferred |
+| `FUN_00567AC0` | `NET_fn_bLobbyIsUsed` | inferred |
+| `FUN_00567AD0` | `NET_fn_bLobbyConnect` | inferred |
+| `FUN_00567AF0` | `NET_fn_bLobbyUpdate` | inferred |
+| `FUN_00567B10` | `NET_fn_bLobbySetRefused` | inferred |
+| `FUN_00567B30` | `NET_fn_bLobbySetLost` | inferred |
+| `FUN_00567B50` | `NET_fn_bLobbySetPlayerNew` | inferred |
+| `FUN_00567B70` | `NET_fn_bLobbySetMasterChanged` | inferred |
+| `FUN_00567B90` | `NET_fn_bLobbyPlayerNew` | inferred |
+| `FUN_00567BB0` | `NET_fn_bLobbyPlayerLeft` | inferred |
+| `FUN_00567C90` | `fn_vInit` | inferred |
+| `FUN_00567CE0` | `fn_bConnect` | inferred |
+| `FUN_00567D20` | `fn_bDisconnect` | inferred |
+| `FUN_00567D30` | `fn_bUpdate` | inferred |
+| `FUN_00567D40` | `fn_bPlayerNew` | inferred |
+| `FUN_00567D60` | `fn_bPlayerLeft` | inferred |
+| `FUN_00567D80` | `fn_bReceive` | inferred |
+| `FUN_00568070` | `fn_bRefusedEvent` | inferred |
+| `FUN_00568090` | `fn_bPlayerNewEvent` | inferred |
+| `FUN_005680E0` | `fn_bMasterChangedEvent` | inferred |
+| `FUN_00568110` | `fn_bSendConnection` | inferred |
+| `FUN_00568230` | `fn_bSendPlayerNew` | inferred |
+| `FUN_00568340` | `fn_bSendPlayerLeft` | inferred |
+| `FUN_005684D0` | `fn_bConnectTo` | inferred |
+| `FUN_00568510` | `fn_bSendData` | inferred |
+| `clOnlineClient::m_bUnknown18` | `m_bSession` | inferred |
+| `clOnlineClient::m_poUnknown20` | `m_poQueue` | inferred |
+| `clOnlineSession::m_bUnknown14` | `m_bOwnCallbacks` | inferred |
+| `clOnlineLogin::m_bUnknown14` | `m_bOwnCallbacks` | inferred |
+| `clOnlineFriends::m_bUnknown14` | `m_bOwnCallbacks` | inferred |
+| `clLobbyServer::m_pfnUnknown30` | `m_pfnRefused` | inferred |
+| `clLobbyServer::m_pfnUnknown34` | `m_pfnLost` | inferred |
+| `clLobbyServer::m_pfnUnknown38` | `m_pfnPlayerNew` | inferred |
+| `clLobbyServer::m_pfnUnknown3C` | `m_pfnMasterChanged` | inferred |
+| `CArenaConnectionList::m_oUnknown9C` | `m_oWaiting` | inferred |
+| `CArenaConnectionList::m_oUnknownA4` | `m_oEnds` | inferred |
+| `CArenaConnectionList::m_oUnknownB4` | `m_oEnded` | inferred |
+| `CArenaConnectionList::m_oUnknownBC` | `m_oPings` | inferred |
+| `CArenaConnectionList::m_oUnknownDC` | `m_oArenas` | inferred |
+| `clArena::m_a33_cUnknown0` | `m_a33_cName` | inferred |
+| `clArena::m_a129_cUnknown21` | `m_a129_cAddress` | inferred |
+| `clArena::m_wUnknownA2` | `m_wPort` | inferred |
+| `clArena::m_iUnknownA4` | `m_iNbIds` | inferred |
+| `clArena::m_ucUnknownA8` | `m_ucState` | inferred |
+| `clArena::m_oUnknownAC` | `m_oJoined` | inferred |
+| `clArena::m_oUnknownB4` | `m_oGroups` | inferred |
+| `clArena::m_lUnknownC4` | `m_lEmptyTime` | inferred |
+| `clArenaMessage::m_iUnknown0` | `m_iId` | inferred |
+| `clArenaMessage::m_ucUnknown4` | `m_ucType` | inferred |
+| `clArenaMessage::m_ucUnknown5` | `m_ucReceiver` | inferred |
+| `clArenaMessage::m_bUnknownC` | `m_bArenaId` | inferred |
+| `clGroupEnd::m_iUnknown4` | `m_iError` | inferred |
+| `clGroupEnd::m_bUnknown8` | `m_bDeleted` | inferred |

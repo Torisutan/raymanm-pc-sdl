@@ -6,11 +6,11 @@
 #include "NET/netgamelog.hpp"
 #include "NET/netgamemoduleapi.hpp"
 
-bool FUN_00567AC0(void);
-bool FUN_00567AF0(void);
-bool FUN_00567B90(char *szName);
-bool FUN_00567BB0(char *szName);
-bool FUN_00567A70(void);
+bool NET_fn_bLobbyIsUsed(void);
+bool NET_fn_bLobbyUpdate(void);
+bool NET_fn_bLobbyPlayerNew(char *szName);
+bool NET_fn_bLobbyPlayerLeft(char *szName);
+bool NET_fn_bLobbyClose(void);
 
 class clServerMessage : public virtual ExtAlloc::OverrideAllocOperators
 {

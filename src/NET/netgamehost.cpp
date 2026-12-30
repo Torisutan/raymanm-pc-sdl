@@ -248,7 +248,7 @@ bool clGameModule::fn_bRemovePlayer(int iPlayer)
     m_poPlayers->fn_bRemove(iPlayer);
     if (m_poPlayers->fn_bGetPlayerName(uwId, szName))
     {
-        if (FUN_00567AC0() && !FUN_00567BB0(szName))
+        if (NET_fn_bLobbyIsUsed() && !NET_fn_bLobbyPlayerLeft(szName))
             NET_g_poTraces->fn_bTraceText(0, "DEBUG", "DEBUG", "LOBBY", "Could not send PlayerLeave");
         if (!m_poPlayers->fn_bIsInvisible(uwId))
             fn_bSendPlayerLeft(uwId);
@@ -292,7 +292,7 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
     memcpy(szName, p_cData, sizeof(szName));
     szName[sizeof(szName) - 1] = 0;
     bExpected = fn_bIsExpected(szName);
-    if (!FUN_00567AC0())
+    if (!NET_fn_bLobbyIsUsed())
         bExpected = true;
     sprintf(szText, "bExpected=%d bInvisible=%d", bExpected, ucInvisible);
     NET_g_poTraces->fn_bTraceText(0, szName, "PLAYER", "COMMENTS", szText);
@@ -302,7 +302,7 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
     m_iPlayersEnd = 0;
     if (bExpected)
     {
-        if (FUN_00567AC0() && !FUN_00567B90(szName))
+        if (NET_fn_bLobbyIsUsed() && !NET_fn_bLobbyPlayerNew(szName))
             NET_g_poTraces->fn_bTraceText(0, "DEBUG", "DEBUG", "LOBBY", "Could not send PlayerJoin");
         fn_vAddMessage(0, NET_eEvent_NewPlayer, (char *)&uwPlayer, sizeof(uwPlayer));
         if (!ucInvisible)
@@ -326,7 +326,7 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
             fn_bAddQuery(m_poValues->FUN_00560EF0(m_poBases, uwPlayer, szName));
         if (!ucInvisible)
         {
-            if (FUN_00567AC0())
+            if (NET_fn_bLobbyIsUsed())
             {
                 if (strcmp(szName, m_a18_cMaster) == 0)
                 {

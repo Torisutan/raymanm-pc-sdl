@@ -3,14 +3,14 @@
 /* 0x004A6210 */
 clLoginCB::clLoginCB(void)
 {
-    m_pf_vUnknown0 = NULL;
-    m_pf_vUnknown1 = NULL;
-    m_pf_vUnknown2 = NULL;
-    m_pf_vUnknown3 = NULL;
-    m_pf_vUnknown4 = NULL;
-    m_pf_vUnknown5 = NULL;
-    m_pf_vUnknown6 = NULL;
-    m_pf_vUnknown7 = NULL;
+    m_pf_vPlayerInfo = NULL;
+    m_pf_vJoinWaitModule = NULL;
+    m_pf_vLogin = NULL;
+    m_pf_vLoginWaitModule = NULL;
+    m_pf_vSystemPage = NULL;
+    m_pf_vDisconnected = NULL;
+    m_pf_vNewUserRequest = NULL;
+    m_pf_vModifyUser = NULL;
 }
 
 /* 0x004A6270 */
@@ -19,104 +19,104 @@ clLoginCB::~clLoginCB()
 }
 
 /* 0x004A6280 */
-void clLoginCB::fv_vUnknown0(unsigned char ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int iUnknown8)
+void clLoginCB::fv_vPlayerInfo(unsigned char ucResult, char *szName, char *szText2, char *szText3, char *szText4, char *szText5, char *szText6, char *szText7, int iError)
 {
-    if (m_pf_vUnknown0)
-        m_pf_vUnknown0(ucUnknown0, szUnknown1, szUnknown2, szUnknown3, szUnknown4, szUnknown5, szUnknown6, szUnknown7, iUnknown8);
+    if (m_pf_vPlayerInfo)
+        m_pf_vPlayerInfo(ucResult, szName, szText2, szText3, szText4, szText5, szText6, szText7, iError);
 }
 
 /* 0x004A62A0 */
-void clLoginCB::fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned short ucUnknown2, int iUnknown3)
+void clLoginCB::fv_vJoinWaitModule(unsigned char ucResult, char *szAddress, unsigned short ucPort, int iError)
 {
-    if (m_pf_vUnknown1)
-        m_pf_vUnknown1(ucUnknown0, szUnknown1, ucUnknown2, iUnknown3);
+    if (m_pf_vJoinWaitModule)
+        m_pf_vJoinWaitModule(ucResult, szAddress, ucPort, iError);
 }
 
 /* 0x004A62C0 */
-void clLoginCB::fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1)
+void clLoginCB::fv_vLogin(unsigned char ucResult, int iError)
 {
-    if (m_pf_vUnknown2)
-        m_pf_vUnknown2(ucUnknown0, iUnknown1);
+    if (m_pf_vLogin)
+        m_pf_vLogin(ucResult, iError);
 }
 
 /* 0x004A62E0 */
-void clLoginCB::fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1)
+void clLoginCB::fv_vLoginWaitModule(unsigned char ucResult, int iError)
 {
-    if (m_pf_vUnknown3)
-        m_pf_vUnknown3(ucUnknown0, iUnknown1);
+    if (m_pf_vLoginWaitModule)
+        m_pf_vLoginWaitModule(ucResult, iError);
 }
 
 /* 0x004A6300 */
-void clLoginCB::fv_vUnknown4(int iUnknown0, char *szUnknown1)
+void clLoginCB::fv_vSystemPage(int iId, char *szText)
 {
-    if (m_pf_vUnknown4)
-        m_pf_vUnknown4(iUnknown0, szUnknown1);
+    if (m_pf_vSystemPage)
+        m_pf_vSystemPage(iId, szText);
 }
 
 /* 0x004A6310 */
-void clLoginCB::fv_vUnknown5(void)
+void clLoginCB::fv_vDisconnected(void)
 {
-    if (m_pf_vUnknown5)
-        m_pf_vUnknown5();
+    if (m_pf_vDisconnected)
+        m_pf_vDisconnected();
 }
 
 /* 0x004A6320 */
-void clLoginCB::fv_vUnknown6(unsigned char ucUnknown0, int iUnknown1)
+void clLoginCB::fv_vNewUserRequest(unsigned char ucResult, int iError)
 {
-    if (m_pf_vUnknown6)
-        m_pf_vUnknown6(ucUnknown0, iUnknown1);
+    if (m_pf_vNewUserRequest)
+        m_pf_vNewUserRequest(ucResult, iError);
 }
 
 /* 0x004A6340 */
-void clLoginCB::fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1)
+void clLoginCB::fv_vModifyUser(unsigned char ucResult, int iError)
 {
-    if (m_pf_vUnknown7)
-        m_pf_vUnknown7(ucUnknown0, iUnknown1);
+    if (m_pf_vModifyUser)
+        m_pf_vModifyUser(ucResult, iError);
 }
 
 /* 0x004A6370 */
-void clLoginCB::FUN_004A6370(void (*pf_vUnknown)(unsigned char, char *, unsigned short, int))
+void clLoginCB::fn_vSetJoinWaitModule(void (*pf_vCallback)(unsigned char, char *, unsigned short, int))
 {
-    m_pf_vUnknown1 = pf_vUnknown;
+    m_pf_vJoinWaitModule = pf_vCallback;
 }
 
 /* 0x004A6380 */
-void clLoginCB::FUN_004A6380(void (*pf_vUnknown)(unsigned char, int))
+void clLoginCB::fn_vSetLogin(void (*pf_vCallback)(unsigned char, int))
 {
-    m_pf_vUnknown2 = pf_vUnknown;
+    m_pf_vLogin = pf_vCallback;
 }
 
 /* 0x004A6390 */
-void clLoginCB::FUN_004A6390(void (*pf_vUnknown)(unsigned char, int))
+void clLoginCB::fn_vSetLoginWaitModule(void (*pf_vCallback)(unsigned char, int))
 {
-    m_pf_vUnknown3 = pf_vUnknown;
+    m_pf_vLoginWaitModule = pf_vCallback;
 }
 
 /* 0x004A63A0 */
-void clLoginCB::FUN_004A63A0(void (*pf_vUnknown)(int, char *))
+void clLoginCB::fn_vSetSystemPage(void (*pf_vCallback)(int, char *))
 {
-    m_pf_vUnknown4 = pf_vUnknown;
+    m_pf_vSystemPage = pf_vCallback;
 }
 
 /* 0x004A63B0 */
-void clLoginCB::FUN_004A63B0(void (*pf_vUnknown)(void))
+void clLoginCB::fn_vSetDisconnected(void (*pf_vCallback)(void))
 {
-    m_pf_vUnknown5 = pf_vUnknown;
+    m_pf_vDisconnected = pf_vCallback;
 }
 
 /* 0x004A63C0 */
-void clLoginCB::FUN_004A63C0(void (*pf_vUnknown)(unsigned char, int))
+void clLoginCB::fn_vSetNewUserRequest(void (*pf_vCallback)(unsigned char, int))
 {
-    m_pf_vUnknown6 = pf_vUnknown;
+    m_pf_vNewUserRequest = pf_vCallback;
 }
 
 /* 0x004A63D0 */
-void clLoginCB::FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int))
+void clLoginCB::fn_vSetModifyUser(void (*pf_vCallback)(unsigned char, int))
 {
-    m_pf_vUnknown7 = pf_vUnknown;
+    m_pf_vModifyUser = pf_vCallback;
 }
 
-void clLoginCB::FUN_004A6360(void (*pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+void clLoginCB::fn_vSetPlayerInfo(void (*pf_vCallback)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
 {
-    m_pf_vUnknown0 = pf_vUnknown;
+    m_pf_vPlayerInfo = pf_vCallback;
 }
