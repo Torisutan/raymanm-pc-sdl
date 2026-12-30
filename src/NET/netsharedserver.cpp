@@ -204,7 +204,7 @@ void CSlotServerPort::fn_vReadSection(unsigned long ulPlayer, CBitReader *po_Bit
     tdstServerSlot *p_stObject = (*oIt).second;
     tdstServerSlotDescription *p_stType = p_stObject->m_p_stDescription;
 
-    if (oSection >= p_stType->m_oSections.size())
+    if (oSection + 1 >= p_stType->m_oSections.size())
         NET_fn_vThrowError("Update received with invalid section ID");
     po_Bits->fn_vReadAt(p_stObject->m_p_ucVars, p_stType->m_oSections[oSection].m_ulFirstBit, p_stType->m_oSections[oSection + 1].m_ulFirstBit - p_stType->m_oSections[oSection].m_ulFirstBit);
     p_stObject->m_oChangedSections.insert(oSection);

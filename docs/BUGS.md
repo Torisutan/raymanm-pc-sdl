@@ -58,6 +58,7 @@
 | 54 | `GAM/Actions/3dData.c` `fn_vRemoveSubAnimation`, `fn_bTestSubAnim` | A number of a sub-animation the family has not leads past the end of its list, to address 0. Rayman Arena tests it when one is removed (0x004382C2). | Tested in both. |
 | 55 | `HIE/HieDraw.c` `HIE_fn_vSendCharacterToViewport` | A character lit by its own light only (`lIL_Status` 2) turns the lights of the viewport off, and nobody turns them on again: the characters drawn after it are dark. Rayman Arena turns them on for each character (0x00409AF8). | They are turned on again after such a character. |
 | 56 | `NET/netsession.cpp` `NET_fn_fGetReceiveRate`, `NET_fn_cGetRepeatedPercent`, `NET_fn_fGetSendRate`, asked by the scripts of 16 levels | The session is taken for a client's. The host's is of another class: numbers are read from, and written to, whatever lies in those places of the server. | The client's session is asked, on the host the one it has for itself, as for the ping; the rates start with 0. |
+| 57 | `NET/netsharedserver.cpp` `fn_vReadSection`, a changed variable that reaches the host | The list of sections has one more entry that marks the end. Its number passes the test, and the size is taken from behind the list. | The end is no section: the message is refused like any other wrong number. |
 
 # Original bugs still open
 
