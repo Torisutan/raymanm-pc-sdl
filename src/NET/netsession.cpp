@@ -414,7 +414,7 @@ extern "C" float NET_fn_fGetReceiveRate(void)
 {
     if (!NET_g_poSession)
         return 0.0f;
-    return (double)((CClientSession *)NET_g_poSession)->fn_dGetReceiveRate();
+    return (float)NET_g_poClientSession->fn_dGetReceiveRate();
 }
 
 /* 0x0049CAF0 */
@@ -422,7 +422,7 @@ extern "C" char NET_fn_cGetRepeatedPercent(void)
 {
     if (!NET_g_poSession)
         return 0;
-    return (char)((CClientSession *)NET_g_poSession)->fn_dGetRepeatedPercent();
+    return (char)NET_g_poClientSession->fn_dGetRepeatedPercent();
 }
 
 /* 0x0049CB10 */
@@ -430,7 +430,7 @@ extern "C" float NET_fn_fGetSendRate(void)
 {
     if (!NET_g_poSession)
         return 0.0f;
-    return (double)((CClientSession *)NET_g_poSession)->fn_dGetSendRate();
+    return (float)NET_g_poClientSession->fn_dGetSendRate();
 }
 
 /* 0x0049CB30. The memory of the network code; not the engine's, whose blocks go with a level: a session stays. */

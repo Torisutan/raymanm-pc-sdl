@@ -29,7 +29,9 @@ CReliableLink::CReliableLink(void)
     m_ulReceiveStart = 0;
     m_ulNbBitsSent = 0;
     m_ulSendStart = 0;
+    m_dReceiveRate = 0.0;
     m_ulReceiveLastRead = 0;
+    m_dSendRate = 0.0;
     m_ulSendLastRead = 0;
 }
 
