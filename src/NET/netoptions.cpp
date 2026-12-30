@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <SDL3/SDL.h>
 #include <string.h>
-#include "ERM/Specif/cpaer.h"
 #include "NET/netsession.h"
 
 CNetOptions NET_g_oOptions;
@@ -194,17 +193,12 @@ bool CNetOptions::fn_bOpenSession(void)
 /* 0x0049D970 */
 bool CNetOptions::fn_bWaitForSession(void)
 {
-    char cState = 0;
-    int  iState;
-    char szText[256];
-
     for (;;)
     {
-        iState = NET_g_poSession->fv_iConnect();
+        int iState = NET_g_poSession->fv_iConnect();
+
         if (iState == 0)
         {
-            sprintf(szText, "[NETSER] Connect with ID %ld", NET_fn_lGetClientID());
-            FUN_00402EA0(szText);
             if (m_iMode != 3)
                 NET_fn_poGetOptions()->fn_vSetMaxPlayers(NET_g_poSession->fv_bIsMaster());
 
@@ -214,24 +208,7 @@ bool CNetOptions::fn_bWaitForSession(void)
             NET_g_poControlPort->fn_vSetGroups(oFlags);
             return true;
         }
-        if (iState == 1)
-        {
-            if (cState != 1)
-            {
-                sprintf(szText, "[NETSER] Trying to connect to %s (Port %i)", NET_fn_poGetOptions()->fn_szGetAddress(), NET_fn_poGetOptions()->fn_iGetPort());
-                FUN_00402EA0(szText);
-                cState = 1;
-            }
-        }
-        else if (iState == 2)
-        {
-            if (cState != 2)
-            {
-                FUN_00402EA0("[NETSER] Waiting for Player ID...");
-                cState = 2;
-            }
-        }
-        else
+        if (iState != 1 && iState != 2)     /* 1: connecting, 2: waits for its number */
         {
             delete NET_g_poSession;
             NET_g_poSession = NULL;

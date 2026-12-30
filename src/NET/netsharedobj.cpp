@@ -6,7 +6,6 @@ extern "C"
 #include "GAM/Always.h"
 #include "GAM/Chat.h"
 #include "GAM/ObjType.h"
-#include "ERM/Specif/cpaer.h"
 #include "NET/netsession.h"
 }
 
@@ -128,19 +127,12 @@ CBitWriter *NET_fn_poWritePerso(CBitWriter *po_Bits, HIE_tdxHandleToSuperObject 
         CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
 
         if (!po_Shared)
-            throw NetserException(9);
+            throw CSlaveSlotFactoryException();
         lId = po_Shared->m_ulId;
         NET_fn_vWriteBits(po_Bits, 0, 1);
         NET_fn_vWriteBits(po_Bits, lId, 16);
     }
     return po_Bits;
-}
-
-
-/* 0x004A2B20 */
-void NetserException::fv_vReport(void)
-{
-    FUN_00402EA0((unsigned short)m_iError);
 }
 
 /* 0x004A2BB0 */

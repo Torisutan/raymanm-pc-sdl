@@ -453,19 +453,9 @@ public:
     virtual bool fv_bDelete(bool bByOwner);
 };
 
+/* a slot that cannot be made here: it is left out */
 class CSlaveSlotFactoryException
 {
-public:
-    virtual ~CSlaveSlotFactoryException() {}
-    virtual void fv_vReport(void) {}
-};
-
-class NetserException : public CSlaveSlotFactoryException
-{
-public:
-    NetserException(int iError) : m_iError(iError) {}
-    virtual void fv_vReport(void);
-    int m_iError;
 };
 
 class CPort

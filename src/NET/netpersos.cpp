@@ -4,7 +4,6 @@ extern "C"
 {
 #include "GAM/Actions/StdGame.h"
 #include "GAM/Always.h"
-#include "ERM/Specif/cpaer.h"
 }
 
 CPersoPort *NET_g_poPersoPort = NULL;
@@ -38,23 +37,14 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
     if (!p_stObject->h_Unknown_2C)
-    {
-        FUN_00402EA0(hPerso, 3);
         return false;
-    }
 
     CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
 
     if (po_Shared && po_Shared->fn_bIsDescribed())
-    {
-        FUN_00402EA0(hPerso, 6);
         return false;
-    }
     if (m_poVars || m_hPerso)
-    {
-        FUN_00402EA0(hPerso, 8);
         return false;
-    }
     unsigned long ulType = p_stObject->h_StandardGame->otObjectModelType;
 
     m_poVars = new CSharedVarList(ulType, !fn_ucIsAnAlwaysObject(p_stObject));
@@ -82,22 +72,14 @@ void CPersoPort::fn_vAddVar(HIE_tdstSuperObject *hPerso, CSharedVar *po_Var)
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
     if (!p_stObject->h_Unknown_2C)
-    {
-        FUN_00402EA0(hPerso, 3);
         return;
-    }
 
     CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
 
     if (po_Shared && po_Shared->fn_bIsDescribed())
-    {
-        FUN_00402EA0(hPerso, 6);
         return;
-    }
     if (m_poVars && m_hPerso == hPerso)
         m_poVars->fn_vAdd(po_Var);
-    else
-        FUN_00402EA0(hPerso, 7);
 }
 
 /* 0x004A1A70 */
@@ -106,13 +88,9 @@ CSharedVar *CPersoPort::fn_poGetVar(HIE_tdstSuperObject *hPerso, unsigned char u
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
     if (!p_stObject->h_Unknown_2C)
-    {
-        FUN_00402EA0(hPerso, 3);
         return NULL;
-    }
     if (m_poVars && m_hPerso == hPerso)
         return m_poVars->fn_poGetVar(ucVarId);
-    FUN_00402EA0(hPerso, 7);
     return NULL;
 }
 
@@ -122,18 +100,12 @@ void CPersoPort::fn_vEndDescription(HIE_tdstSuperObject *hPerso)
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
     if (!p_stObject->h_Unknown_2C)
-    {
-        FUN_00402EA0(hPerso, 3);
         return;
-    }
 
     CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
 
     if (po_Shared && po_Shared->fn_bIsDescribed())
-    {
-        FUN_00402EA0(hPerso, 6);
         return;
-    }
     if (m_poVars && m_hPerso == hPerso)
     {
         CSharedVarList *po_Vars = m_poVars;
@@ -154,8 +126,6 @@ void CPersoPort::fn_vEndDescription(HIE_tdstSuperObject *hPerso)
         m_hPerso = NULL;
         m_poVars = NULL;
     }
-    else
-        FUN_00402EA0(hPerso, 7);
 }
 
 /* 0x004A1C20 */
@@ -164,10 +134,7 @@ void CPersoPort::fn_vNewSlot(HIE_tdstSuperObject *hPerso, CSharedVarList *po_Var
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
     if (p_stObject->h_Unknown_2C->hUnknown14)
-    {
-        FUN_00402EA0(hPerso, 6);
         return;
-    }
     try
     {
         CPersoSlot *po_Shared;
@@ -180,7 +147,6 @@ void CPersoPort::fn_vNewSlot(HIE_tdstSuperObject *hPerso, CSharedVarList *po_Var
     }
     catch (int iError)
     {
-        FUN_00402EA0(hPerso, iError);
     }
 }
 

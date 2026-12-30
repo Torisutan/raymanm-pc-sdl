@@ -164,9 +164,8 @@ void CSlotPort::fn_vReadNewSlot(CBitReader *po_Bits)
         po_Object->fv_vCreated();
         fn_vAddSlot(ulId, po_Object);
     }
-    catch (CSlaveSlotFactoryException &r_oError)
+    catch (const CSlaveSlotFactoryException &)
     {
-        r_oError.fv_vReport();
     }
 }
 
