@@ -22,7 +22,6 @@ void fn_v_SetCurrentMind(struct AI_tdstMind_ *p_stMind);
 
 #if ( (defined(ACTIVE_EXEC_CHECKING) && defined(ACTIVE_EDITOR)) || defined(ACTIVE_AIDEBUG) ) && !defined(U64_AIDEBUG)
 
-void fn_vSetStopAIEngineFlag();
 unsigned char fn_ucGetStopAIEngineFlag();
 struct AI_tdstMind_ *fn_p_stGetCurrentMind();
 void fn_v_SetCurrentMind(struct AI_tdstMind_ *p_stMind);
@@ -89,7 +88,6 @@ struct tdstNodeInterpret_ *fn_p_stIntelligenceEvalTreeEngine(HIE_tdxHandleToSupe
 ACP_tdxBool fn_bIntelligenceEngine(HIE_tdxHandleToSuperObject p_SuperObjPerso, struct tdstIntelligence_ *p_stIntelligence);
 
 #if defined(__DEBUG_AI__)
-void fn_vTestGetDsgVarOrField(unsigned char choice,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,HIE_tdxHandleToSuperObject p_SuperObjPerso ,struct tdstGetSetParam_ *p_stValue);
 #endif
 
 void fn_vSetProcedureActionReturn(tducActionReturn ucActionReturn);

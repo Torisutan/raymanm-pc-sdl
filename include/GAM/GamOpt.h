@@ -30,23 +30,8 @@ typedef struct tdstGameOptions_
 
 extern tdstGameOptions g_stGameOptions;
 
-extern long fn_lGetNbAvailableSlots();
-
-extern void fn_vSetDefaultGameOptionsFileName(char *_szFileName);
-extern void fn_vSetCurrentGameOptionsFileName(char *_szFileName);
-
-extern unsigned char fn_bSaveCurrentGameOptions(void);
-
-extern unsigned char fn_bLoadCurrentGameOptions(void);
-extern unsigned char fn_bLoadDefaultGameOptions(void);
-extern unsigned char fn_bLoadGameOptions(char *_szFileName);
-
 extern void fn_vValidateAllOption(void);
 extern void fn_vChangeDetailsValue(unsigned long _ulValue);
-extern void fn_vChangeMusicVolumeValue(unsigned long _ulValue);
-extern void fn_vChangeFxVolumeValue(unsigned long _ulValue);
-
-unsigned long fn_ulGetTrameNumber(void);
 
 void GAM_fn_vSetVolumeMusic(long s32_Value);
 void GAM_fn_vSetVolumeSound(long s32_Value);

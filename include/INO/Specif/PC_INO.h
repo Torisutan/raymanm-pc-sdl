@@ -13,8 +13,6 @@ unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, shor
 
 unsigned short INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum);
 
-short INO_PC_wCheckInitReturnZero(void *_pvIgnored);
-
 INO_tdhDevice INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
 
 short INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev);

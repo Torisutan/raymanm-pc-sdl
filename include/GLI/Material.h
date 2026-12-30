@@ -8,7 +8,6 @@ struct GEO_tdstColor_;
 struct GLI_tdstTexture_;
 
 void GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *p_hMaterial ) ;
-void GLI_xDuplicateMaterial( ACP_tdxHandleOfMaterial *p_hDest, ACP_tdxHandleOfMaterial p_hSource ) ;
 
 void GLI_xSetMaterialAmbientCoef( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor ) ;
 void GLI_xGetMaterialAmbientCoef( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor ) ;
@@ -23,7 +22,6 @@ void GLI_xGetMaterialType( ACP_tdxHandleOfMaterial  hMaterial, unsigned long *xM
 void GLI_xSetMaterialType( ACP_tdxHandleOfMaterial  hMaterial, unsigned long xMType );
 
 void GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct GLI_tdstTexture_ *p_stTexture );
-void GLI_xGetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct GLI_tdstTexture_ **p_stTexture );
 
 void GLI_xSetMaterialColor( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor );
 void GLI_xGetMaterialColor( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor );
@@ -41,8 +39,6 @@ void GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
 void GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
 void GLI_vSetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMaterial, long lTextureNumber );
 long GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMaterial );
-
-void *GLI_pGetVisualMaterialForLetter(int c);
 
 struct GLI_tdstMaterial_;
 long GLI_Material_fn_lSetTextureOp(struct GLI_tdstMaterial_ *_hVisualMat, long _lIndex, long _lTextureOp);

@@ -54,27 +54,11 @@ extern	POS_tdstCompletePosition	*p_stPosMatrix;
 extern	tdstCuttedAnim				*p_stCuttedAnim;
 #endif
 
-
 #ifndef A3X_MEM_C
-extern	unsigned long	fn_ul_GetStackAlloc(	unsigned short	_uwNumStack );
-extern	unsigned long	fn_ul_GetStackPos(		unsigned short	_uwNumStack );
-extern	void			fn_v_AllocateOnStack(	unsigned short	uwNumStack,
-												unsigned short	uwWantedSize );
-extern	unsigned long	fn_ul_AllocateOnStack(	unsigned short	_uwNumStack,
-												unsigned short	_uwWantedSize );
-extern	void			fn_v_DeAllocateOnStack(	unsigned short	_uwNumStack,
-												unsigned short	_uwSize );
-
-extern void fn_v_UnclearPreviousLoadedAnims( void );
-
-extern void fn_v_ClearLoadedAnims(unsigned char ucClearAll);
 
 extern void fn_v_InitInterpol( void );
 
-extern void fn_vSetStackSize(unsigned short uwNumStack,unsigned long ulSize);
-
 #ifndef RETAIL
-extern void fn_vAnimStackLog(FILE * fLogFile);
 #endif
 
 #endif

@@ -22,16 +22,8 @@ typedef struct GLD_stDevice
     unsigned long                            a7_dwPCReserved[7];
 } GLD_tdstDevice, *GLD_tdpstDevice;
 
-
 struct GLD_stViewport * GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 
-
 struct GLD_stDevice * GLD_pGetDevice(GLD_tdhDevice hDev);
-
-
-long GLD_fn_lComputeWaitFrameForSmoothSynchro(long lMode);
-
-void GLD_vSimulateFlipSynchroWithoutVSync(long lFrameCount);
-
 
 long GLD_fn_bInitGLD(void);

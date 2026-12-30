@@ -110,7 +110,6 @@ typedef struct FIL_tdstGF_
  long           lFormat;
 } FIL_tdstGF;
 
-
 void FIL_fn_vFirstInit(void);
 
 unsigned long FIL_fn_ulGetFileSize(char *_szFileName);
@@ -131,15 +130,6 @@ FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(FIL_tdxHandleToConc
 void FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile);
 long FIL_fn_lReadFileInConcatFile(void *p_vBuffer,long lSize,long lNumber,FIL_tdxHandleToFileInConcatFile hHandleToFile);
 
-void FIL_fn_vSaveBMPInFile(char *p_szFileName,unsigned char *p_ucSource,unsigned long ulWidth,unsigned long ulHeight,unsigned char ucNumberOfBytesInFile,unsigned char ucNumberOfBytesInSource);
-
-void FIL_fn_vFreeBMP(unsigned char **pp_ucMemory);
-
 void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *_p_stGF);
-
-void FIL_fn_vInitGlobalHandleToFileInConcatFile(void);
-void FIL_fn_vFreeGlobalHandleToFileInConcatFile(void);
-
-unsigned char FIL_fn_bIsValidPath(char *_szFileName);
 
 #endif

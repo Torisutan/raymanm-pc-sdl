@@ -9,7 +9,6 @@
 #include "IPT/IPT_Hdl.h"
 #include "MTH/MTH3D.h"
 
-
 #undef EXTERN
 #undef extern
 #if !defined(D_IPT_Input_VariableDefine)
@@ -24,7 +23,6 @@ extern "C"
 #endif
 
 extern void IPT_fn_vFirstInitInput();
-extern void IPT_fn_vInitMemory(unsigned long _ulMemSize);
 
 extern void IPT_fn_vDesinitInputWhenLoadSnapshot();
 extern void IPT_fn_vDesinitInput(void);
@@ -44,8 +42,6 @@ extern unsigned char IPT_fn_bGetActivationFlagOfEntryElement(IPT_tdxHandleToEntr
 
 extern char IPT_fn_cGetValidAsciiKey(char *p_szValideKey);
 
-extern void IPT_PrintUsedStaticMemory(void);
-
 extern unsigned char IPT_fn_bIsKeyboardControlAvailable(void);
 extern unsigned char IPT_fn_bIsJoystickControlAvailable(void);
 extern unsigned char IPT_fn_bIsPaddleControlAvailable(void);
@@ -59,18 +55,12 @@ extern unsigned char IPT_fn_bModifyIPTAction ( IPT_tdxHandleToEntryElement _hEle
 
 extern char *IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement _hElement);
 
-extern void IPT_fn_vReadInputScript(char *_szName);
-extern void IPT_fn_vEndReadInputScript(void);
 extern IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandle(char *_szKeyActionName);
 
-ACP_tdxBool IPT_fn_bAJoypadConnected();
 ACP_tdxBool IPT_fn_bAKeyJustPressed();
 ACP_tdxBool IPT_fn_bAButtonPadJustPressed();
 
 void *IPT_fn_p_vAlloc(unsigned long lSize);
-void IPT_fn_vFree(void **p_vPointer);
-
-
 
 #if defined (__cplusplus)
 }

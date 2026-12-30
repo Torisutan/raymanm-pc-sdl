@@ -112,7 +112,6 @@ INLINE
 tdObjectType fn_otStandardGameGetModelType(MS_tdxHandleToStandardGame h_StdGame)
     { return(h_StdGame->otObjectModelType); }
 
-
 INLINE
 void fn_vStandardGameSetModelType(MS_tdxHandleToStandardGame h_StdGame,tdObjectType otModelType)
     { h_StdGame->otObjectModelType=otModelType; }
@@ -149,7 +148,6 @@ unsigned char fn_ucStandardGameGetHitPointsMax(MS_tdxHandleToStandardGame h_StdG
 INLINE
 void fn_vStandardGameSetHitPointsInit(MS_tdxHandleToStandardGame h_StdGame,unsigned char ucHitPointsInit)
     { h_StdGame -> ucSaveHitPoints = ucHitPointsInit ; }
-
 
 INLINE
 void fn_vStandardGameSetHitPointsMax(MS_tdxHandleToStandardGame h_StdGame,unsigned char ucHitPoints)
@@ -297,9 +295,6 @@ extern void fn_vStandardGameSetCustomBitsSO(HIE_tdxHandleToSuperObject hSupObj,u
 extern HIE_tdxHandleToSuperObject fn_h_StandardGameGetSuperObject(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vStandardGameSetSuperObject(MS_tdxHandleToStandardGame h_StdGame,HIE_tdxHandleToSuperObject h_SuperObject);
 
-extern ACP_tdxBool fn_bStandardGameGetLinkToSectorFlag(MS_tdxHandleToStandardGame h_StdGame);
-extern void fn_bStandardGameSetLinkToSectorFlag(MS_tdxHandleToStandardGame h_StdGame,ACP_tdxBool _bLinkValue);
-
 extern unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(HIE_tdxHandleToSuperObject hSupObj);
 extern unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(HIE_tdxHandleToSuperObject hSupObj);
 
@@ -343,32 +338,18 @@ INLINE
 void fn_vStandardGameSetTooFarLimit(MS_tdxHandleToStandardGame _hStdGame, unsigned char _ucTooFarLimit)
     { _hStdGame->ucTooFarLimit = _ucTooFarLimit; }
 
-extern unsigned char fn_ucStandardGameGetTooFarLimitSO(HIE_tdxHandleToSuperObject hSupObj);
-
-
-
 extern void fn_vStdGameInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vSetHitPointsToInitValue(struct tdstEngineObject_ *_p_stObject);
 extern void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_ *_p_stObject);
-extern void fn_vSetCustomBitsToInitValue(struct tdstEngineObject_ *_p_stObject);
 
 #if defined(ACTIVE_EDITOR)
-extern unsigned char *fn_p_ucStdGameGetHitPointsInit(MS_tdxHandleToStandardGame h_StdGame);
-extern unsigned char *fn_p_ucStdGameGetHitPointsMaxInit(MS_tdxHandleToStandardGame h_StdGame);
-extern void fn_vStdGameSetLoadedInFix(MS_tdxHandleToStandardGame h_StdGame,unsigned char bValue);
-extern unsigned char fn_bStdGameIsLoadedInFix(MS_tdxHandleToStandardGame h_StdGame);
-extern void fn_vStdGameSetInAllSubMaps(MS_tdxHandleToStandardGame h_StdGame,unsigned char bValue);
-extern unsigned char fn_bStdGameIsInAllSubMaps(MS_tdxHandleToStandardGame h_StdGame);
-extern unsigned long *fn_p_ulStdGameGetCustomBitsInit(MS_tdxHandleToStandardGame _hStdGame);
 #endif
 
 #ifdef BIN_SaveBin
-extern unsigned long StdGame_fn_ulWriteBinaryBloc(unsigned long _ulStructAddress, char* _p_cDestBuffer);
 #endif
 #ifdef BIN_LoadBin
-extern void StdGame_fn_vReadBinaryBloc(unsigned long _ulStructAddress, char* _p_cDestBuffer);
 #endif
 
 struct HIE_tdstSuperObject_;

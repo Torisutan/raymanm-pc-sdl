@@ -4,12 +4,6 @@
 #include "HIE/HieSpObj.h"
 #include "AI/StrIntel.h"
 
-tdstNodeInterpret *AI_fn_p_stSetPcEngineFlags(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree);
-
-tdstNodeInterpret *AI_fn_p_stPcSetSoundGlobal(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree);
-
 extern long AI_PAD_lCurYValue;
 
 extern long AI_PAD_lCurXValue;

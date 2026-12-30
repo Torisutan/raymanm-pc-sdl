@@ -10,17 +10,11 @@
 enum tdeCondId_;
 
 #if defined(__DEBUG_AI__) || defined (U64_AIDEBUG)
-	EXTERN_AI_DLL char *szGetConditionTypeInParamFromId(enum tdeCondId_ eCondId);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL char *szGetConditionTypeOutParamFromId(enum tdeCondId_ eCondId);
-	EXTERN_AI_DLL enum tdeCondId_ fn_eFindConditionIdFromEditorName(char *szCondition);
-	EXTERN_AI_DLL char *szFindConditionEditorNameFromId(enum tdeCondId_ eCondId);
 #endif
 
-EXTERN_AI_DLL char *szFindConditionScriptNameFromId(enum tdeCondId_ eCondId);
-EXTERN_AI_DLL enum tdeCondId_ fn_eFindConditionIdFromScriptName(char *szCondition);
 EXTERN_AI_DLL enum tdeCondId_ fn_eGetNbCond();
 #define M_IsConditionIdValid(eCondId) ((eCondId)<fn_eGetNbCond())
 EXTERN_AI_DLL unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId);
@@ -28,7 +22,6 @@ EXTERN_AI_DLL unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCond
 	tdp_fn_p_stConditionFunctionPtr fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId);
 
 #if !defined(OPTIMIZED_COMMAND)
-	void fn_vSetConditionUltraOperator(enum tdeCondId_ eCondId,unsigned char bFlag);
 
 	#if defined(ACTIVE_EDITOR)
 		#define M_CONDITION_ENTRY(a,b,g,c,d,e) a,b,g,c,d,e
@@ -39,8 +32,6 @@ EXTERN_AI_DLL unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCond
 	#endif
 
 	#if defined(__DEBUG_AI__)
-		void fn_vInitConditionTable(tdp_fn_p_stConditionFunctionPtr p_fn_p_stDefaultConditionFunctionPointer);
-		void fn_vCheckConditionTable(tdp_fn_p_stConditionFunctionPtr p_fn_p_stDefaultConditionFunctionPointer);
 	#endif
 #endif
 

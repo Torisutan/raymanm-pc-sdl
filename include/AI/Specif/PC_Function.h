@@ -3,9 +3,6 @@
 
 #include "AI.h"
 
-tdstNodeInterpret *fn_p_stSaveCurrentResolution(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
-
 tdstNodeInterpret *fn_p_stIsDisplayModeAvailable(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 

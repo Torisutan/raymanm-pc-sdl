@@ -5,7 +5,6 @@
 extern "C" {
 #endif
 
-
 #define MORPH_C_MAX_GFX_LIST_SIZE (7500)
 
 #include "PO/POHandl.h"
@@ -41,14 +40,6 @@ typedef struct MOR_stMorphObject_
 	unsigned long              ulNbVectors;
 	MOR_tdstMorphVector       *d_stMorphVector;
 } MOR_tdstMorphObject;
-
-void MOR_fn_vSaveOriginalPoints(MOR_tdstMorphStruct* _p_stMP,PO_tdxHandleToPhysicalObject _pPhysicalObject);
-
-void MOR_fn_vRestoreOriginalPoints(MOR_tdstMorphStruct* _p_stMP,PO_tdxHandleToPhysicalObject _pPhysicalObject);
-
-void MOR_fn_vPrepareMorphingPO(MOR_tdstMorphStruct* _p_stMP,PO_tdstPhysicalObject * _pPhysicalObject);
-
-void MOR_fn_vCleanSuspendedMorphTasks();
 
 #ifdef  __cplusplus
 }

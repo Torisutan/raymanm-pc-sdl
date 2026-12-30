@@ -9,26 +9,12 @@ struct COL_tdstCollideObject_;
 extern "C" {
 #endif
 
-
 extern struct COL_tdstCollideObject_ *PCS_fn_hGetGeoObjOfPhysicalCollSet(
                                           unsigned char                   ucZoneType,
                                           PCS_tdxHandleToPhysicalCollSet  hPhyCollSet);
 
-
-extern void PCS_fn_vSetGeoObjOfPhysicalCollSet(
-                                          unsigned char                   ucZoneType,
-                                          PCS_tdxHandleToPhysicalCollSet  hPhyCollSet,
-                                          struct COL_tdstCollideObject_ *hGeoObj);
-
-
-extern void PCS_fn_vAddPhysicalCollSetToBoundingVolume(
-                                          ACP_tdxHandleOfObject           _hBoundingVolume,
-                                          PCS_tdxHandleToPhysicalCollSet  _hPhyCollSet);
-
-
 #ifdef __cplusplus
 };
 #endif
-
 
 #endif

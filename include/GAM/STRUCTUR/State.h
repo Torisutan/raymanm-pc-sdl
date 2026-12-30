@@ -51,7 +51,6 @@ typedef struct tdstState_
 
 	signed char scSpeedAnim;
 
-
 	unsigned char ucTransitionStatusFlag;
 
 	unsigned char ucCustomBits;
@@ -62,7 +61,6 @@ unsigned char    fn_ucGetStateCustomBits(tdxHandleToState h_State);
 signed char      fn_scGetSpeedInState(tdxHandleToState h_State);
 tdxHandleToState fn_hGetStateToGoInTransition(tdxHandleToTransition h_Transition);
 unsigned char    fn_ucGetLinkingTypeInTransition(tdxHandleToTransition h_Transition);
-void             fn_vSetLinkingTypeInTransition(tdxHandleToTransition h_Transition, unsigned char ucLinkingType);
 tdxHandleToState fn_hGetNextStateInState(tdxHandleToState h_State);
 tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(
     tdxHandleToState h_State, tdxHandleToState h_TargetState);

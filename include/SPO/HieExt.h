@@ -3,12 +3,6 @@
 
 #include "HIE/HieSpObj.h"
 
-
-
-HIE_tdstSuperObject *HIE_fn_hCreateSuperObject(void);
-
-void HIE_fn_vDestroySuperObject(HIE_tdstSuperObject *hOldSuperObject);
-
 HIE_tdstSuperObject *HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdstSuperObject *_hSprObj);
 
 HIE_tdstSuperObject *HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdstSuperObject *_hSprObj);
@@ -17,20 +11,13 @@ void HIE_fn_vInvalidateAllGlobalMatrices(void);
 
 void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj);
 
-extern void HIE_fn_vPopMatrix (void);
-
 void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj);
-
-extern void HIE_fn_vPopOnCameraMatrixStack();
 
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj);
 
 void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj, HIE_tdstSuperObject *_hNewFather, unsigned char _bFirstChild);
 
-
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);
-
-void HIE_fn_vPseudoIsolate(HIE_tdstSuperObject *_hSprObj);
 
 HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize);
 

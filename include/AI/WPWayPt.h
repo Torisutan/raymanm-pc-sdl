@@ -17,14 +17,12 @@ extern "C"
 
 #define _WP_D_DEFINE_WAYPOINTS_
 #include "AI/WP_Handl.h"
-#include "AI/WP_Func.h"
 
 void fn_vInitDistanceWaypoint(void);
 void fn_vSetDistanceWaypointMin(float xDistWP);
 void fn_vSetDistanceWaypointMax(float xDistWP);
 float fn_xGetDistanceWaypointMin(void);
 float fn_xGetDistanceWaypointMax(void);
-
 
 #if defined(WPWAYPT_UNDEF)
 #undef ONLY_TYPES
@@ -61,7 +59,6 @@ typedef struct WP_tdstWayPoint_
 #if !defined (__WPWAYPT_PROTOS__)
 #define __WPWAYPT_PROTOS__
 
-
 #if defined(_WP_D_WAYPOINT_FRIEND_)
 #define WP_M_vWayPointGetStructureField(_hWayPt,_pxPointer,_SlotName)\
  (*(_pxPointer) = (_hWayPt)->m_st##_SlotName)
@@ -74,7 +71,6 @@ typedef struct WP_tdstWayPoint_
 
 #define WP_M_uwWayPointSizeOf()\
  ((unsigned short)(sizeof(struct WP_tdstWayPoint_)))
-
 
 #else
 #define WP_M_vWayPointGetStructureField(_hWayPt,_pxPointer,_SlotName)\
@@ -110,15 +106,6 @@ typedef struct WP_tdstWayPoint_
 #define WP_M_vWayPointSetUsedCount(_hWayPt,_ucNuevoUsedCount)\
  WP_M_vWayPointSetScalarField(_hWayPt,_ucNuevoUsedCount,uc,UsedCount)
 
-
-void fn_vDrawWayPoint(struct WP_tdstWayPoint_ *p_stWayPt);
-WP_tdhWayPoint WP_fnh_WayPoint_Create(void);
-void WP_fnv_WayPoint_Destroy(WP_tdhWayPoint);
-void WP_fnv_WayPoint_AddRef(WP_tdhWayPoint);
-void WP_fnv_WayPoint_Release(WP_tdhWayPoint);
-WP_tdhWayPoint WP_fnh_WayPoint_Build(MTH3D_tdstVector*,MTH_tdxReal,HIE_tdxHandleToSuperObject);
-WP_tdhWayPoint WP_fnh_WayPoint_Duplicate(WP_tdhWayPoint);
-void WP_fnv_WayPoint_Copy(WP_tdhWayPoint,WP_tdhWayPoint);
 unsigned short WP_fnuw_WayPoint_SizeOf(void);
 void WP_fnv_WayPoint_GetVertex(WP_tdhWayPoint,MTH3D_tdstVector*);
 void WP_fnv_WayPoint_SetVertex(WP_tdhWayPoint,MTH3D_tdstVector*);
@@ -126,33 +113,17 @@ void WP_fnv_WayPoint_SetVertex(WP_tdhWayPoint,MTH3D_tdstVector*);
 MTH_tdxReal WP_fnx_WayPoint_GetRadius(WP_tdhWayPoint);
 void WP_fnv_WayPoint_SetRadius(WP_tdhWayPoint,MTH_tdxReal);
 
-HIE_tdxHandleToSuperObject WP_fnh_WayPoint_GetSuperObject(WP_tdhWayPoint);
-void WP_fnv_WayPoint_SetSuperObject(WP_tdhWayPoint,HIE_tdxHandleToSuperObject);
-
-unsigned char WP_fnuc_WayPoint_GetUsedCount(WP_tdhWayPoint);
-void WP_fnv_WayPoint_SetUsedCount(WP_tdhWayPoint,unsigned char);
-
-void WP_fnv_WayPoint_Invalidate(WP_tdhWayPoint*);
-ACP_tdxBool WP_fnb_WayPoint_IsValid(WP_tdhWayPoint);
-ACP_tdxBool WP_fnb_WayPoint_IsInvalid(WP_tdhWayPoint);
-
 ACP_tdxBool WP_fnb_WayPoint_IsDynamic(WP_tdhWayPoint);
-ACP_tdxBool WP_fnb_WayPoint_IsStatic(WP_tdhWayPoint);
 
 #if !defined(U64) && !defined(NITRO)
-void WP_fn_vReloadWPGraph(char* szNameOfGraph);
 
 #endif
-
-struct SCR_tdst_Link_Table_ *WP_fnp_WayPoint_GetLinkTable (void);
 
 void WP_fnv_WayPoint_ComputeLocation(WP_tdhWayPoint,MTH3D_tdstVector*);
 
 #endif
 
 #endif
-
-
 
 #if defined(__cplusplus)
 }

@@ -8,18 +8,8 @@ extern "C"
 {
 #endif
 
-extern void TMP_fn_vFirstInit(void);
-extern void TMP_fn_vCreateFixMemory(unsigned long _ulSize);
-extern void TMP_fn_vFreeFixMemory(void);
-extern void TMP_fn_vCreateLevelMemory(unsigned long _ulSize);
-extern void TMP_fn_vFreeLevelMemory(void);
-
-extern void TMP_PrintUsedStaticMemory(void);
-
 #define TMP_M_p_Malloc(ulSize) HMU_fn_p_vMalloc(ulSize, 1)
 #define TMP_M_Free(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 1)
-extern void *TMP_fnp_vMalloc(unsigned long ulSize);
-extern void TMP_fn_vFree(void **p_vPointer);
 
 #if defined(__cplusplus)
 }

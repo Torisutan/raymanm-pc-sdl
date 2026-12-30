@@ -10,16 +10,11 @@ extern char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 
 #define FIL_PATH_BUFFER(i) (FIL_g_aaszPathRegistry[i])
 
-
 void  fn_vSetOptionsDataPath(char *szDirectory);
 
  char *fn_szGetVignettesDataPath(void);
 
 void  fn_vSetVignettesDataPath(char *szDirectory);
-
-void  fn_vSetGraphicsClassesDataPath(char *szDirectory);
-
-void  fn_vSetSoundDataPath(char *szDirectory);
 
     char *fn_szGetLevelsDataPath(void);
 

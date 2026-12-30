@@ -116,11 +116,6 @@ extern ACP_tdxBool INT_fn_bIntersectSegmentWithCylinder ( MTH3D_tdstVector *p_st
                                             MTH3D_tdstVector *p_stHitSegment,
                                             MTH3D_tdstVector *p_stHitLine );
 
-extern ACP_tdxBool INT_fn_bGetInclusionPointInCone ( MTH3D_tdstVector *p_stPoint,
-                                              MTH3D_tdstVector *p_stTopPoint,
-                                              MTH3D_tdstVector *p_stBasePoint,
-                                              MTH_tdxReal xBaseRadius );
-
 extern double INT_fn_xDistancePointToLine ( MTH3D_tdstVector *p_stPoint,
                                           MTH3D_tdstVector *p_stVertexA,
                                           MTH3D_tdstVector *p_stVectAB,

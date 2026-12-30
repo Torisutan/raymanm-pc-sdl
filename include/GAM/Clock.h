@@ -8,9 +8,7 @@
 #include "GAM/Header.h"
 
 void fn_vFirstInitEngineClock();
-void fn_vLastDesinitEngineClock();
 void fn_vReinitEngineClock();
-void fn_vRedesinitEngineClock();
 void fn_vStartEngineClock();
 void fn_vStopEngineClock();
 void fn_vActualizeEngineClock();

@@ -10,17 +10,11 @@
 enum tdeKeyWordId_;
 
 #if defined(ACTIVE_EDITOR) || defined (U64_AIDEBUG)
-	EXTERN_AI_DLL char *szGetKeyWordTypeInParamFromId(enum tdeKeyWordId_ eKeyWordId);
-	EXTERN_AI_DLL char *szGetKeyWordTypeOutParamFromId(enum tdeKeyWordId_ eKeyWordId);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL char *szFindKeyWordScriptNameFromId(enum tdeKeyWordId_ eKeyWordId);
-	EXTERN_AI_DLL char *szFindKeyWordEditorNameFromId(enum tdeKeyWordId_ eKeyWordId);
-	EXTERN_AI_DLL enum tdeKeyWordId_ fn_eFindKeyWordIdFromEditorName(char *szKeyWord);
 #endif
 
-EXTERN_AI_DLL enum tdeKeyWordId_ fn_eFindKeyWordIdFromScriptName(char *szKeyWord);
 EXTERN_AI_DLL enum tdeKeyWordId_ fn_eGetNbKeyWord();
 #define M_IsKeyWordIdValid(eKeyWordId) ((eKeyWordId)<fn_eGetNbKeyWord())
 
@@ -37,12 +31,9 @@ EXTERN_AI_DLL enum tdeKeyWordId_ fn_eGetNbKeyWord();
 	#endif
 
 	#if defined(__DEBUG_AI__)
-		void fn_vInitKeyWordTable(tdp_fn_p_stKeyWordFunctionPtr fn_p_stDefaultKeyWordFunctionPointer);
-		void fn_vCheckKeyWordTable(tdp_fn_p_stKeyWordFunctionPtr fn_p_stDefaultKeyWordFunctionPointer);
 	#endif
 
 #endif
-
 
 #undef EXTERN_AI_DLL
 

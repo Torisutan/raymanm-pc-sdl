@@ -40,9 +40,6 @@ EXTERN long
 
 EXTERN SND_tdstBlockEvent	*ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
 
-void fn_lInitSoundForAnim();
-
-void GAM_fn_lSaveBlockEventSlotMemory(SND_tdstBlockEvent *_p_stBlockEvent,unsigned long _ulIndex);
 SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned long _ulIndex);
 
 void GAM_fn_vSaveBlockEventSlotMemory(SND_tdstBlockEvent *pst_BlockEvent, int s32_Index);

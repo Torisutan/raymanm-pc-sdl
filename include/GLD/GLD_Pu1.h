@@ -1,6 +1,5 @@
 #pragma once
 
-
 enum Synchro {
 	C_AutoSynchro=0,
 	C_1FrameSynchro,
@@ -11,4 +10,3 @@ enum Synchro {
 	C_NoSynchro=0xFF
 };
 
-extern void GLD_vSetFrameSynchro(char * szOnOff,char * szNbTrame,char * szPctLowLimit);

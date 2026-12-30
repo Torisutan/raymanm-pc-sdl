@@ -29,7 +29,6 @@ extern SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound)
 extern void fn_vMSSoundSetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound,SndReal _xBackGroundDistance);
 extern void fn_vMSSoundSetMechaCharacter(MS_tdxHandleToMSSound h_MSSound, struct HIE_tdstSuperObject_ *hMechaCharacter);
 struct _RollOffParam;
-int fn_bRetRollOffFactor(long _lObj, struct _RollOffParam *_p_stRolloff);
 
 struct HIE_tdstSuperObject_;
 struct HIE_tdstSuperObject_ *fn_hMSSoundGetMechaCharacter(MS_tdxHandleToMSSound h_MSSound);

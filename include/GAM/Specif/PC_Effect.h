@@ -1,4 +1,0 @@
-#ifndef GAM_SPECIF_PC_EFFECT_H
-#define GAM_SPECIF_PC_EFFECT_H
-
-#endif

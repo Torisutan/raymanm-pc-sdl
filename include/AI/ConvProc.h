@@ -10,17 +10,11 @@
 enum tdeProcedureId_;
 
 #if defined(__DEBUG_AI__) || defined(ACTIVE_EDITOR) || defined (U64_AIDEBUG)
-	EXTERN_AI_DLL char *szGetProcedureTypeInParamFromId(enum tdeProcedureId_ eProcedureId);
 #endif
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL char *szGetProcedureTypeOutParamFromId(enum tdeProcedureId_ eProcedureId);
-	EXTERN_AI_DLL enum tdeProcedureId_ fn_eFindProcedureIdFromEditorName(char *szProcedure);
-	EXTERN_AI_DLL char *szFindProcedureEditorNameFromId(enum tdeProcedureId_ eProcedureId);
 #endif
 
-EXTERN_AI_DLL char *szFindProcedureScriptNameFromId(enum tdeProcedureId_ eProcedureId);
-EXTERN_AI_DLL enum tdeProcedureId_ fn_eFindProcedureIdFromScriptName(char *szFunction);
 EXTERN_AI_DLL enum tdeProcedureId_ fn_eGetNbProcedure();
 #define M_IsProcedureIdValid(eProcId) ((eProcId) < fn_eGetNbProcedure())
 EXTERN_AI_DLL unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
@@ -28,7 +22,6 @@ EXTERN_AI_DLL unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ 
 	tdp_fn_p_stProcedureFunctionPtr fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
 
 #if !defined(OPTIMIZED_COMMAND)
-	void fn_vSetProcedureUltraOperator(enum tdeProcedureId_ eProcId,unsigned char bFlag);
 
 	#if defined(ACTIVE_EDITOR)
 		#define M_PROCEDURE_ENTRY(a,b,english,c,d,e) a,b,english,c,d,e
@@ -39,8 +32,6 @@ EXTERN_AI_DLL unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ 
 	#endif
 
 	#if defined(__DEBUG_AI__)
-		void fn_vInitProcedureTable(tdp_fn_p_stProcedureFunctionPtr fn_p_stDefaultProcedureFunctionPointer);
-		void fn_vCheckProcedureTable(tdp_fn_p_stProcedureFunctionPtr fn_p_stDefaultProcedureFunctionPointer);
 	#endif
 
 #endif

@@ -1,7 +1,6 @@
 #ifndef __CULLING_H__
 #define __CULLING_H__
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,8 +26,6 @@ extern MTH_tdxReal GEO_xGetZFarTransparencyZone( void );
 extern void        GEO_vSetZFarTransparencyZone( MTH_tdxReal _xZ );
 extern MTH_tdxReal GEO_xGetZFarTransparencyLevel( void );
 
-
-
 extern void GEO_fn_vComputeCameraParametersForCulling( GLD_tdstViewportAttributes *p_stVpt, MTH_tdxReal _xZFar );
 
 extern long GEO_lCullingSphere
@@ -39,15 +36,6 @@ extern long GEO_lCullingSphere
 	POS_tdstCompletePosition	*p_stMatrix,
 	long _lCullingresult
 );
-
-extern long GEO_lCullingGlobalSphere
-(
-	GLD_tdstViewportAttributes	*_p_stVpt,
-	MTH3D_tdstVector			*_p_stSphereCenter,
- 	MTH_tdxReal					_xRadius,
-	long _lCullingresult
-);
-
 
 extern long GEO_lCullingBox
 (

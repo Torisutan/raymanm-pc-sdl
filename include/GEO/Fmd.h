@@ -5,9 +5,6 @@
 extern "C" {
 #endif
 
-
-
-
 #ifdef GEO_GLOBALS
  #define __GEO_EXTERN extern
 #else
@@ -25,7 +22,6 @@ extern "C" {
 #include "GEO/ErrGEO.h"
 #include "GEO/MMGGEO.h"
 
-
 typedef MTH_tdxReal GLI_tdxUVValue ;
 
 typedef struct ACP_tdst2DUVValues_
@@ -42,40 +38,11 @@ typedef struct GEO_tdstFaceMapDescriptor_
 } GEO_tdstFaceMapDescriptor ;
 
 extern void
-GEO_xCreateFaceMapDescriptor ( ACP_tdxHandleOfFMD  *hFmd ) ;
-
-extern void
-GEO_xSetFaceMapDescriptorUV ( ACP_tdxHandleOfFMD  hFmd ,
-							  ACP_tdst2DUVValues *p_stUVA,
-							  ACP_tdst2DUVValues *p_stUVB,
-							  ACP_tdst2DUVValues *p_stUVC) ;
-
-extern void
-GEO_xGetFaceMapDescriptorUV ( ACP_tdxHandleOfFMD  hFmd ,
-							  ACP_tdst2DUVValues *p_stUVA,
-							  ACP_tdst2DUVValues *p_stUVB,
-							  ACP_tdst2DUVValues *p_stUVC) ;
-
-extern void
-GEO_xSetFaceMapDescriptorGameMaterial ( ACP_tdxHandleOfFMD  hFmd ,
-							        GMT_tdxHandleToGameMaterial  hMaterial);
-
-extern void
 GEO_xGetFaceMapDescriptorGameMaterial ( ACP_tdxHandleOfFMD  hFmd ,
 							        GMT_tdxHandleToGameMaterial  *p_hMaterial);
-
-extern void
-GEO_xSetFaceMapDescriptorMaterial ( ACP_tdxHandleOfFMD  hFmd ,
-							        ACP_tdxHandleOfMaterial  hMaterial);
-
-extern void
-GEO_xGetFaceMapDescriptorMaterial ( ACP_tdxHandleOfFMD  hFmd ,
-							        ACP_tdxHandleOfMaterial  *p_hMaterial);
-
 
 #ifdef __cplusplus
 };
 #endif
-
 
 #endif

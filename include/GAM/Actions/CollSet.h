@@ -64,7 +64,6 @@ typedef struct tdstCollSet_ * MS_tdxHandleToCollSet;
 #define CS_M_SetPrivilegedZone(ZoneType,p_stCollSet,ulValue)				((p_stCollSet)->ulFB##ZoneType##PriviligedZones=ulValue)
 
 extern unsigned char fn_ucCollSetGetColliderPriority(MS_tdxHandleToCollSet _hCollSet);
-extern unsigned char fn_ucCollSetGetColliderPrioritySO (HIE_tdxHandleToSuperObject _hSuperObject);
 extern unsigned char fn_ucCollSetGetColliderType(MS_tdxHandleToCollSet _hCollSet);
 extern MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex);
 extern MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex);
@@ -91,26 +90,20 @@ extern void fn_vCollSetInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectT
 extern void fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 extern void fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
 
-extern unsigned char fn_ucCollSetGetCharacterCollisionFlag(MS_tdxHandleToCollSet _hCollSet);
-extern void fn_vCollSetSetCharacterCollisionFlag(MS_tdxHandleToCollSet _hCollSet,unsigned char _ucCollisionFlag);
 extern ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMap                (MS_tdxHandleToCollSet _hCollSet);
 extern ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile         (MS_tdxHandleToCollSet _hCollSet);
 extern ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter (MS_tdxHandleToCollSet _hCollSet);
 extern ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter      (MS_tdxHandleToCollSet _hCollSet);
-extern ACP_tdxBool fn_bCollSetGetCharacterForceCollisionWhenNotMoving       (MS_tdxHandleToCollSet _hCollSet);
 extern ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors       (MS_tdxHandleToCollSet _hCollSet);
 extern ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile      (MS_tdxHandleToCollSet _hCollset);
 extern void        fn_vCollSetSetCharacterNoCollisionWithMap                (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
 extern void        fn_vCollSetSetCharacterNoCollisionWithProjectile         (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
 extern void        fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
 extern void        fn_vCollSetSetCharacterNoCollisionWithMainCharacter      (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
-extern void        fn_vCollSetSetCharacterForceCollisionWhenNotMoving       (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
 extern void        fn_vCollSetSetCharacterNoCollisionWithOtherSectors       (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
 extern void        fn_vCollSetSetCharacterNoCollisionZdeWithProjectile      (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
 
-extern ACP_tdxBool fn_bGetCharacterNoCollisionWithMap                       (HIE_tdxHandleToSuperObject _hSuperObject);
 extern ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving              (HIE_tdxHandleToSuperObject _hSuperObject);
-extern void        fn_vSetCharacterNoCollisionWithMap                       (HIE_tdxHandleToSuperObject _hSuperObject, ACP_tdxBool _bValue);
 
 extern void fn_vCollSetSetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet,unsigned char _ucFrequency);
 extern unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet);

@@ -10,48 +10,11 @@ extern "C" {
 #include "GLI/polygon.h"
 #include "PIC/Pick_st.h"
 
-extern void PIC_vMouse3DScreen ( GLD_tdhDevice hDev,
-                                            GLD_tdhViewport hVp,
-                                            GLI_tdst2DVertex *p_stInput ,
-                                            MTH3D_tdstVector *p_stOutput );
-
-
 struct COL_tdstCollideObject_;
 extern int PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
                                               MTH3D_tdstVector *p_stVertex12,
                                               struct COL_tdstCollideObject_ *p_stObject ,
                                               PIC_tdstPickedObject *p_stPickedObject);
-
-extern int PIC_bIntersectSemiAxeWithGeometricObject(PIC_tdeModePicking xModePicking,
-                                              MTH3D_tdstVector *p_stCameraPos,
-                                              MTH3D_tdstVector *p_stVertex12,
-                                              struct GEO_tdstGeometricObject_ *p_stObject ,
-                                              PIC_tdstPickedObject *p_stPickedObject);
-
-extern int PIC_bIsObjectPick(PIC_tdeModePicking xModePicking,
-                       GLD_tdhDevice hDev,
-                       GLD_tdhViewport hVp,
-                       GLI_tdst2DVertex *p_stSouris2D ,
-                       struct GEO_tdstGeometricObject_ *p_stObject ,
-                       PIC_tdstPickedObject *p_stPickedObject );
-
-extern void PIC_vGetPosCamAndMouse(GLD_tdhDevice hDev,
-                           GLD_tdhViewport hVp,
-                           GLI_tdst2DVertex *p_stSouris2D,
-                           MTH3D_tdstVector *p_stSouris3D,
-                           MTH3D_tdstVector *p_stCamera);
-
-extern int PIC_xIntersectSemiAxeWithSphereBox(MTH3D_tdstVector *p_stVertexA,
-                                        MTH3D_tdstVector *p_stVectAB,
-                                        GLI_tdstSphere *p_stSphere );
-
-
-extern void fn_vSetZCamera(GLD_tdhDevice hDev,
-					GLD_tdhViewport hVp,
-					MTH3D_tdstVector *p_stSrcVertex,
-					MTH3D_tdstVector *p_stDstVertex,
-					MTH_tdxReal z);
-
 
 #ifdef __cplusplus
 };

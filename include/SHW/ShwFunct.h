@@ -19,26 +19,8 @@ extern void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
 
 extern void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice, int bMustAlloc);
 
-
 extern void SHW_fn_vInitShadowCounter(void);
 
-
-extern void SHW_fn_vSetLevelOfQualityOfShadows(short xQualityOfShadow);
-
-extern ACP_tdxBool SHW_fn_bIntersectShadowSuperObjectLevel1(
-                  MTH3D_tdstVector           *p_stVertexA,
-                  MTH3D_tdstVector           *p_stVertexB,
-                  MTH3D_tdstVector           *p_ststVectAB,
-                  HIE_tdxHandleToSuperObject _hSprObj,
-                  MTH3D_tdstVector           *p_stPickedPoint,
-                  HIE_tdxHandleToSuperObject *p_hPickedSprObj,
-                  ACP_tdxHandleOfObject      *p_hPickedObject,
-                  ACP_tdxIndex               *p_xPickedElement,
-                  ACP_tdxIndex               *p_xPickedFace,
-                  MTH3D_tdstVector           *pstGlobalNormalOfPickedFace,
-                  HIE_tdxHandleToSuperObject hHandleOfCharacter);
-
-void SHW_fn_vReInitShadowForMapChange(void);
 #ifdef __cplusplus
 };
 #endif

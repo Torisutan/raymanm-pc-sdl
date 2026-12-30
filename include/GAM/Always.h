@@ -36,10 +36,8 @@ typedef struct tdstAlways_
 #endif
 } tdstAlways;
 
-void fn_vFirstInitAlwaysStructure();
 void fn_vLastDesinitAlwaysStructure();
 
-extern void fn_vAddAnAlwaysModel(struct tdstEngineObject_ *p_stAlwaysObject);
 void fn_vKillAllAlwaysModel();
 void fn_vAllocMindForAlways(void);
 void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType);
@@ -55,10 +53,8 @@ HIE_tdxHandleToSuperObject fn_p_stAllocateAlways
 								POS_tdstCompletePosition *p_stMatrix
 							);
 void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType);
-void fn_vKillAlways(struct tdstEngineObject_ *p_stAlwaysObject);
 void fn_vKillAllAlways();
 
-void fn_vInitMindForAlways(void);
 void fn_vKillAllAlwaysInNonActiveSectors(void);
 
 extern unsigned char fn_ucIsAlwaysGeneratedByMe( HIE_tdxHandleToSuperObject _hAlways, HIE_tdxHandleToSuperObject _hGenerator );

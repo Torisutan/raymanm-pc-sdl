@@ -8,7 +8,6 @@
 struct tdstEngineObject_;
 typedef struct tdst3dData_ * MS_tdxHandleTo3dData;
 
-
 #include "GAM/InitEnum.h"
 #include "GAM/Header.h"
 #include "GAM/GAMLst.h"
@@ -90,7 +89,6 @@ typedef struct tdst3dData_
     CHN_tdxHandleToChannel      hFirstActiveChannel;
     struct tdstFrame3d_         stFrame3d;
 
-
     CHN_tdxHandleToMorphList    hMorphChannelList;
     unsigned long               ulStartTime;
     unsigned long               ulTimeDelay;
@@ -161,11 +159,8 @@ typedef struct tdst3dData_
 
 #if defined(U64) || defined(NITRO)
 #if defined USE_PROFILER
-short fn_wGet3dDataNumRom(struct tdstEngineObject_ * p_stEngineObject);
-void fn_wSet3dDataNumRom(struct tdstEngineObject_ * p_stEngineObject, short wNum);
 #endif
 #endif
-
 
 #define C_Section3dDataDescription                "3dData"
 #define C_Entry3dDataListOfState                 "ListOfState"
@@ -194,26 +189,20 @@ extern void fn_v3dDataFreeInitValueSAI(MS_tdxHandleTo3dData h_3dData);
 
 extern unsigned long fn_ul3dDataSizeOf();
 
-
-#if defined (ACTIVE_EDITOR)
-extern MTH_tdxReal fn_v3dDataGetMatrixElement(MS_tdxHandleTo3dData h_3dData,unsigned char ucInitOrLocalOrAbsolute,unsigned char ucWhichMatrix,unsigned char ucWhichVector,unsigned char ucWhichElement);
-#endif
-
 #if defined (ACTIVE_EDITOR)
 #endif
 
 #if defined (ACTIVE_EDITOR)
-extern long fn_l3dDataGetDrawMaskInit(MS_tdxHandleTo3dData _h3dData);
+#endif
+
+#if defined (ACTIVE_EDITOR)
 #endif
 
 extern void fn_v3dDataSetFrameRate(MS_tdxHandleTo3dData h_3dData,unsigned char ucFrameRate);
 extern void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData,unsigned long _ulFactor100);
 
-
 #if defined (ACTIVE_EDITOR)
-extern ACP_tdxHandleOfMaterial  fn_p_st3dDataGetShadowMaterial(MS_tdxHandleTo3dData _h3dData);
 #endif
-
 
 extern int fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFlagIndex, MTH3D_tdstVector *_p_stPosition  );
 extern void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _ucFlagIndex, int _bSet, MTH3D_tdstVector *_p_stPosition );
@@ -228,23 +217,16 @@ extern void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject _hCharacter)
 extern ACP_tdxBool fn_b3dDataCanComputeLight(HIE_tdxHandleToSuperObject _hCharacter);
 #endif
 
-extern void fn_vSetCharacterInvisible(HIE_tdxHandleToSuperObject _hCharacter);
-extern void fn_vSetCharacterVisible(HIE_tdxHandleToSuperObject _hCharacter);
 #define LME_INVALID	65535
 
 extern void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData,unsigned short _wNumberOfElts3d);
 extern void fn_vFreeArrayOfElts3d(MS_tdxHandleTo3dData h_3dData);
 
-
 #ifdef BIN_SaveBin
-extern unsigned long TdData_fn_ulWriteBinaryBloc(unsigned long _ulStructAddress, char* _p_cDestBuffer);
 #endif
 
 #ifdef BIN_LoadBin
-extern void TdData_fn_vReadBinaryBloc(unsigned long _ulStructAddress, char* _p_cDestBuffer);
 #endif
-
-
 
 #include "GAM/STRUCTUR/Objects.h"
 
@@ -253,12 +235,8 @@ extern void TdData_fn_vReadBinaryBloc(unsigned long _ulStructAddress, char* _p_c
 #include "TMP/Tmp_Ext.h"
 #include "MTH/MTH_Real.h"
 
-
-
 #undef M_3dData_SAIFlags
 #define M_3dData_SAIFlags	(SAI_tdeFlags)(SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded )
-
-
 
 static __inline
 POS_tdstCompletePosition *fn_p_st3dDataGetMatrixInit(MS_tdxHandleTo3dData h_3dData)
@@ -561,7 +539,6 @@ void fn_v3dDataSetChannelSOList(MS_tdxHandleTo3dData h_3dData,CHN_tdxHandleToCha
 	h_3dData->hArrayOfChannels=hArray;
 }
 
-
 static __inline
 void fn_v3dDataSetFirstActiveChannel(MS_tdxHandleTo3dData h_3dData, CHN_tdxHandleToChannel hFirstActiveChannel)
 {
@@ -697,7 +674,6 @@ void fn_v3dDataSetShadowQuality(MS_tdxHandleTo3dData _h3dData, short _xQuality)
 	_h3dData->xShadowQuality=_xQuality;
 }
 #endif
-
 
 #if !defined(U64) && !defined(NITRO)
 static __inline
@@ -894,7 +870,6 @@ void fn_v3dDataSetUserEventFlags(MS_tdxHandleTo3dData h_3dData,unsigned char _uc
 	h_3dData->ucUserEventFlags = _ucFlags;
 }
 
-
 static __inline
 void fn_v3dDataUpdateMainBrainCounter(MS_tdxHandleTo3dData h_3dData)
 {
@@ -906,10 +881,6 @@ unsigned short fn_uw3dDataGetMainBrainCounter(MS_tdxHandleTo3dData h_3dData)
 {
 	return(unsigned short)(h_3dData ? h_3dData->uwBrainMainCounter : 0);
 }
-
-
-
-
 
 #if defined(__cplusplus)
 }

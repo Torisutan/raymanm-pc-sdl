@@ -91,22 +91,8 @@ extern void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst,struct GLI_tdstLi
 extern void GLI_vStoreLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
 extern void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
 struct GLI_tdstInternalGlobalValuesFor3dEngine_;
-extern void GLI_vSendObjectToLights
-							(
-								struct GLI_tdstLight_ **p_stLight ,
-								struct GEO_tdstGeometricObject_ *p_stObject ,
-								struct GEO_tdstColor_ *p_stColorRLID ,
-								struct GEO_tdstColor_ *p_stColorRLIS ,
-								struct GEO_tdstColor_ *p_stColorRLIA ,
-								long lNumberOfLights,
-								struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobaleMT
-							);
-
-extern void GLI_vSpecularOff();
 
 struct ISI_tdstColor_;
-void          GLI_vCopyRLI2ComputeBufferISI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
-                                                struct ISI_tdstColor_ *d_stColor, long lIndex, long lCount);
 
 struct GLI_tdstInternalGlobalValuesFor3dEngine_;
 

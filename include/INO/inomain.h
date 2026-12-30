@@ -3,7 +3,6 @@
 
 #include "cpa_std.h"
 
-
 #if !defined(U64) && !defined(NITRO)
 #define  INO_C_wNbMaxDevice          20
 #define  INO_C_wNbMaxAxis            8
@@ -11,7 +10,6 @@
 #define  INO_C_wNbMaxDevice          4
 #define  INO_C_wNbMaxAxis            2
 #endif
-
 
 #define  INO_C_uwUnknown             0
 /* Rayman M: the numbers of the DirectInput 8 device types */
@@ -73,7 +71,6 @@ struct stDevice
 
 };
 
-
 #define INO_M_uwType(hDev)       ((hDev)->m_uwType & 0xFF)
 #define INO_M_ucNbButtons(hDev)  ((hDev)->m_p_stCaps->m_ucNbButtons)
 #define INO_M_lNbKeys(hDev)      INO_M_lNbButtons(hDev)
@@ -84,7 +81,6 @@ struct stDevice
 #define INO_M_bIsFocused(hDev)   (((hDev)->m_p_stState->m_ucStatus & INO_C_ucAcquired) != 0)
 #define INO_M_bDeviceReady(hDev) (((hDev)->m_p_stState->m_ucStatus & (INO_C_ucConnected | INO_C_ucAcquired)) \
                                                                       == (INO_C_ucConnected | INO_C_ucAcquired) )
-
 
 #if defined(__cplusplus)
 #define INO_EXTERN
@@ -98,13 +94,10 @@ INO_EXTERN short INO_fn_wInit(struct SDL_Window *_p_stWindow);
 INO_EXTERN void  INO_fn_vRelease();
 INO_EXTERN INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize);
 INO_EXTERN short INO_fn_wReleaseDevice(INO_tdhDevice hDevice);
-INO_EXTERN void  INO_fn_vResetDevice(INO_tdhDevice hDevice);
 INO_EXTERN short INO_fn_wGetNbDevices(unsigned short uwType);
 
 INO_EXTERN short INO_fn_wIsHandleValid(INO_tdhDevice hDev);
 INO_EXTERN short INO_fn_wInvalidateHandle(INO_tdhDevice *hDev);
-
-INO_EXTERN short INO_fn_wIsConnected(INO_tdhDevice hDev);
 
 INO_EXTERN short INO_fn_wReadAllDevices(unsigned short uwType, short wMode);
 

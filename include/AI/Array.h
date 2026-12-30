@@ -30,7 +30,6 @@
   #define M_ARRAY_CLEAR(array)  memset(M_ARRAY_ELEMENT(array,0),0, M_ARRAY_SIZE(array)*C_SizeOfArrayElement)
 #endif
 
-
 #define M_ARRAY_COPY(pstDest,pstSource)				\
 {	M_ARRAY_SIZE (pstDest) = M_ARRAY_SIZE (pstSource);	\
 	M_ARRAY_TYPE (pstDest) = M_ARRAY_TYPE (pstSource);	\
@@ -40,7 +39,6 @@
 	((M_ARRAY_SIZE (pstArray1) == M_ARRAY_SIZE (pstArray2)) &&	\
 	 (M_ARRAY_TYPE (pstArray1) != M_ARRAY_TYPE (pstArray2)) &&	\
 	 (memcmp (M_ARRAY_ELEMENT (pstArray1, 0), M_ARRAY_ELEMENT (pstArray2, 0), M_ARRAY_SIZE (pstArray1) * C_SizeOfArrayElement) == 0))
-
 
 typedef struct tdstArray1_
 {
@@ -55,7 +53,5 @@ typedef struct tdstArray_
   unsigned char ucMaxSize;
   C_TypeOfArrayElement d_ArrayElement[C_ucSizeOfMaximalArray];
 } tdstArray;
-
-void fn_vInitArray(struct tdstArray_ *p_stArray,enum tdeDsgVarTypeId_ eDsgVarType,unsigned char ucNbElements,char *szParams[]);
 
 #endif

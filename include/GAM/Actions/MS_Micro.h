@@ -58,7 +58,6 @@ extern ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro);
 void                fn_vInitMicrosFunction(void);
 extern void fn_vRemoveAllMicros();
 extern void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *);
-extern struct tdstEngineObject_ * fn_p_stGetFirstEngineObjectInMicroList(void);
 extern struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex);
 
 typedef struct _stVector

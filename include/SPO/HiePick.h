@@ -5,10 +5,7 @@
 extern "C" {
 #endif
 
-
-
 #define HIE_C_DepthPickingObjects 3
-
 
 typedef struct HIE_tdstPickInfo_
 {
@@ -18,14 +15,12 @@ typedef struct HIE_tdstPickInfo_
   GLI_tdstPickedObject stPickedObject;
 } HIE_tdstPickInfo;
 
-
 typedef HIE_tdstPickInfo HIE_aDEF_stTabOfPickInfo[HIE_C_DepthPickingObjects];
 
 extern ACP_tdxIndex HIE_bIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA,
                                                   MTH3D_tdstVector *p_stVectAB,
                                                   HIE_tdxHandleToSuperObject hSprObj,
                                                   HIE_tdstPickInfo *p_stPickInfo );
-
 
 extern ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject ( MTH3D_tdstVector *p_stVertexA,
                                                          MTH3D_tdstVector *p_stVectAB,
@@ -41,9 +36,6 @@ extern ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject ( MTH3D_tdstVector 
                                              MTH3D_tdstVector *_p_stNormal,
 											 HIE_tdxHandleToSuperObject *_p_hSprObjHit,
 											 struct GMT_tdstCollideMaterial_ **_p_hColMat);
-
-extern ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
-                                                              POS_tdstCompletePosition *p_stMatB);
 
 #ifdef  __cplusplus
 }

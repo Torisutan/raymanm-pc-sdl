@@ -26,10 +26,6 @@ typedef struct tdstNodeMainCharacter_
 } tdstNodeMainCharacter;
  
 #endif
-extern MC_tdxHandleToMainCharacterNode MC_fn_hCreateMainCharacterNode();
-extern void MC_fn_vFreeMainCharacterNode(MC_tdxHandleToMainCharacterNode hMainCharNode);
-extern void MC_fn_vAddCharacterInMainCharacterList(HIE_tdxHandleToSuperObject hCharacter);
-extern void MC_fn_vRemoveCharacterinMainCharacterList(HIE_tdxHandleToSuperObject hCharacter);
 extern unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdxHandleToSuperObject hCharacter);
 extern void MC_fn_vSetCharacterInMainCharacterNode(MC_tdxHandleToMainCharacterNode hMainCharNode,HIE_tdxHandleToSuperObject hCharacter);
 extern HIE_tdxHandleToSuperObject MC_fn_hGetCharacterInMainCharacterNode(MC_tdxHandleToMainCharacterNode hMainCharNode);
@@ -39,7 +35,6 @@ extern MC_tdxHandleToMainCharacterNode MC_fn_hGetNextMainCharNode(MC_tdxHandleTo
 extern void MC_fn_vSetNewMainCharacter(MC_tdxHandleToMainCharacterNode hMainCharNode,HIE_tdxHandleToSuperObject hCharacter);
 extern HIE_tdxHandleToSuperObject MC_fn_hGetNewMainCharacter(MC_tdxHandleToMainCharacterNode hMainCharNode);
  
-void MC_fn_vCopyStruct_MainCharNode(MC_tdxHandleToMainCharacterNode,MC_tdxHandleToMainCharacterNode);
 #define MC_M_ForEachMainCharacterNode(_hFather,_hMainCharNode,_i) \
 for														\
 (														\

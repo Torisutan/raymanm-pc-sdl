@@ -151,9 +151,6 @@ struct COL_tdstCollideObject_ *fn_hIsThisZoneActive(
 extern struct COL_tdstCollideObject_ *g_hCollisionGeoObj;
 extern struct COL_tdstCollideObject_ *g_hStaticCollisionGeoObj;
 
-extern void fn_vCorrectActivationList(
-   struct tdstCsaList_ * _p_stCsaList,long _lNumberOfState);
-
 #define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \
 	LST2_M_StaticForEachElementOf(&_hZoneSet->hZdxIndexList, _hZdxIndexList, _i)
 

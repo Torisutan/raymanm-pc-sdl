@@ -37,8 +37,6 @@ extern void SCT_fn_vTestChangeSectorWithHistory(
                                                             HIE_tdstSuperObject **_p_hSectorSOWhereIWas
                                                           );
 
-extern void SCT_fn_vInitMaterialForGoThrough(void);
-
 extern ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
 
 extern void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter);

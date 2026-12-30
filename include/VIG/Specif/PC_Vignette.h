@@ -10,7 +10,6 @@ extern unsigned short VIG_g_hGLDDevice;
 
 extern unsigned short VIG_g_hGLDViewport;
 
-
 extern unsigned char *VIG_g_p_ucTmpBuffer;
 
 extern struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
@@ -24,8 +23,6 @@ void VIG_fn_vAddBarToVignette(void);
 void VIG_fn_vDisplayBarToVignette(void);
 
 void GLI_RefreshUiSurfaceUnsynchronized(void);
-
-char *        GLI_PC_fn_szStristr(char *szHaystack, char *szNeedle);
 
 extern unsigned char g_ucVIGModuleId;
 
@@ -45,7 +42,6 @@ void VIG_fn_vLoadBMPVignette(char *p_szName);
 void VIG_fn_vFreeVignette(void);
 
 struct GLI_PC_stProgressUi;
-void VIG_fn_vPreLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, long lMode);
 
 void VIG_fn_vLoadVignetteInStructure(char *p_szName);
 

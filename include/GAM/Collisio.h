@@ -28,7 +28,6 @@ extern "C"
 #define C_lFeetCollisionIsOn        8
 #define C_lHeadCollisionIsOn        16
 
-
 extern long COL_lHaveITakeSThgIntoTheMug (DNM_tdstMecObstacle           _p_stResultObstacle [] ,
                                                      HIE_tdxHandleToSuperObject _p_stSupObj,
 	                                                 POS_tdstCompletePosition * _p_stStartPosition,
@@ -45,15 +44,10 @@ extern void COL_fn_vStaticCollisionWithPartOfTreeForSector (HIE_tdxHandleToSuper
                                                                        POS_tdstCompletePosition * _p_stStartMatrix,
                                                                        POS_tdstCompletePosition * _p_stEndMatrix);
 
-extern long COL_fn_lFindNormal (HIE_tdxHandleToSuperObject _hSuperObject,
-                                           MTH3D_tdstVector *         _p_stPoint,
-                                           MTH3D_tdstVector *         _p_a2_stNormal);
-
 #if defined(__cplusplus)
 }
 #endif
 
 #include "POS/PosPubSt.h"
-
 
 #endif

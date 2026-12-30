@@ -1,7 +1,6 @@
 #if !defined(__ACTTABLE_H__)
 #define __ACTTABLE_H__
 
-
 struct tdstIntelligence_;
 struct tdstNodeInterpret_;
 
@@ -47,7 +46,6 @@ void fn_vUnuseAllRulesWhichHaveGreaterNumRule(struct tdstIntelligence_ *p_stInte
 void fn_vUnuseAllRulesFromSchedule(struct tdstIntelligence_ *p_stIntelligence);
 
 #ifndef _FIRE_DEADCODE_U64_
-struct tdstNodeInterpret_ *fn_p_stGetScheduleFromActionTableAndClearIt(struct tdstIntelligence_ *p_stIntelligence);
 #endif
 
 struct tdstNodeInterpret_ *fn_p_stGetTableAction(struct tdstIntelligence_ *p_stIntelligence, unsigned char ucNEntry);

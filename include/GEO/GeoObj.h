@@ -34,7 +34,6 @@ typedef struct GEO_tdstParallelBox_
 
 typedef GEO_tdstParallelBox *GEO_tdxHandleToParallelBox;
 
-
 typedef struct GEO_tdstBoundingSphere_
 {
 	MTH3D_tdstVector	stCenterPoint;
@@ -42,7 +41,6 @@ typedef struct GEO_tdstBoundingSphere_
 } GEO_tdstBoundingSphere;
 
 typedef GEO_tdstBoundingSphere	*GEO_tdxHandleToBoundingSphere;
-
 
 typedef struct GEO_tdstEdge_
 {
@@ -110,37 +108,12 @@ void GEO_vCreateGeometricObject(
     ACP_tdxIndex           xNbPoints,
     ACP_tdxIndex           xNbElements);
 
-void GEO_vEndModifyObject2(ACP_tdxHandleOfObject hObject);
-
 void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject);
 
 void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject,
     MTH3D_tdstVector *p_stPoint, ACP_tdxIndex xIndexOfPoint);
 void GEO_vGetPointOfObject(ACP_tdxHandleOfObject hObject,
     MTH3D_tdstVector *p_stPoint, ACP_tdxIndex xIndexOfPoint);
-
-ACP_tdxIndex GEO_xGetGeometricObjectNumberOfPoints(ACP_tdxHandleOfObject hObject);
-
-ACP_tdxHandleOfObject GEO_fn_hTransformTableOfObjectInOneObjectForGAM(
-    ACP_tdxHandleOfObject  _hGeoObj,
-    ACP_tdxHandleOfObject *a_hTableOfGeoObj,
-    ACP_tdxIndex           xNbOfgEOoBJ);
-
-ACP_tdxIndex
-GEO_xGetElementType
-(
-     ACP_tdxHandleOfObject hObject ,
-     ACP_tdxIndex xElement
-);
-
-ACP_tdxIndex
-GEO_xGetGeometricObjectNumberOfElementsMax
-(
-     ACP_tdxHandleOfObject hObject
-);
-
-void GEO_vCreateObjectListOfPointsMaterial(ACP_tdxHandleOfObject hObject);
-void GEO_vComputeObjectListOfPointsMaterial(ACP_tdxHandleOfObject hObject);
 
 #include "HDL/GmtHandl.h"
 #include "acp_base.h"
@@ -160,12 +133,6 @@ void GEO_xComputeNormalWeightedBySurf(
     MTH3D_tdstVector *p_stPC);
 
 void GEO_xComputeObjectNormals(GEO_tdstGeometricObject *p_stObj);
-void GEO_xComputeObjectNormals2(GEO_tdstGeometricObject *p_stObj);
-
-void GEO_xComputeObjectSphereBox(
-    GEO_tdstGeometricObject *p_stObj,
-    MTH3D_tdstVector        *p_stCenter,
-    MTH_tdxReal             *p_xRadius);
 
 extern ACP_tdxBool GEO_vGetFaceSurfaceSpeed(
 	ACP_tdxHandleOfObject hObject,

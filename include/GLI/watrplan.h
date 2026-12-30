@@ -17,9 +17,6 @@ extern void GLI_vSetWaterplaneOff();
 extern void GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt,MTH3D_tdstVector *p_stNormale,MTH_tdxReal xDistance);
 extern void GLI_vWaterplaneDisable2DSinus();
 struct GLI_tdstInternalGlobalValuesFor3dEngine_;
-extern void GLI_vFogWaterPlaneEffect(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobalsParrameters,long xStart,long xNumber);
-extern void GLI_DoSinusEffetOnRLI(struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals,
-                                          long lFirstVertex, long lNbVertices);
 
 #define C_SinusEffect_cAffectSecondViewPort	1
 #define C_SinusEffect_cUseZFactor			2

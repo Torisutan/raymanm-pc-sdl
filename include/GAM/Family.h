@@ -36,18 +36,10 @@ typedef struct tdstFamilyList_
 
 extern void fn_vLastDesinitFamilyStructure();
 extern void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
-extern tdxHandleToFamilyList fn_hFindOrAddFAmily(tdObjectType otFamilyType);
-extern tdxHandleToFamilyList fn_hFindFamily(tdObjectType otFamilyType);
 
 extern GEO_tdxHandleToBoundingSphere fn_vGetBoundingVolumeOfFamily(tdxHandleToFamilyList h_Family);
-extern void fn_vSetBoundingVolumeOfFamily(tdxHandleToFamilyList h_Family,GEO_tdxHandleToBoundingSphere hBV);
 #if defined (ACTIVE_EDITOR)
-extern ACP_tdxHandleOfObject fn_vGetGeometricSphereOfFamily(tdxHandleToFamilyList h_Family);
-extern void fn_vSetGeometricSphereOfFamily(tdxHandleToFamilyList h_Family,ACP_tdxHandleOfObject hBV);
 #endif
-
-extern tdxHandleToObjectsTablesList  fn_vGetDefaultObjectsTableOfFamily(tdxHandleToFamilyList h_Family);
-extern void fn_vSetDefaultObjectsTableOfFamily(tdxHandleToFamilyList h_Family,tdxHandleToObjectsTablesList h_DefaultObjectsTable);
 
 extern tdxHandleToObjectsTablesList fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex);
 

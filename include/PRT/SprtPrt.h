@@ -7,7 +7,6 @@
 extern "C" {
 #endif
 
-
 #ifdef PRT_GLOBALS
  #define PRT_EXTERN extern
 #else
@@ -50,37 +49,6 @@ typedef struct PRT_tdstSpriteCommonData_
 	GMT_tdxHandleToGameMaterial hMaterial;
 }
   PRT_tdstSpriteCommonData;
-
-extern void PRT_fn_vCreateSpriteParticles( PRT_tdstParticlesSystem *_p_stParticlesSystem, ACP_tdxHandleOfSprite _hSprite );
-extern void PRT_fn_vDestructSpriteParticles( PRT_tdstParticlesSystem *_p_stParticlesSystem );
-extern void PRT_fn_vSetGameMaterialSpriteParticles ( PRT_tdstParticlesSystem *_p_stParticlesSystem, GMT_tdxHandleToGameMaterial _hGameMaterial );
-
-extern void PRT_fn_vGenerateSpriteParticle
-						(
-							MTH3D_tdstVector *_p_stParticlePosition,
-                            MTH3D_tdstVector *_p_stParticleSpeed,
-                            PRT_tdstSpriteParticle *_p_stSpriteParticle,
-                            PRT_tdstSpriteCommonData *_p_stSpriteCommonData,
-                            PRT_tdstParticlesSource *_p_stParticlesSource,
-                            struct MAT_tdstTransformation_ *_p_stSourceMatrix,
-                            MTH_tdxReal _xTimeT
-						);
-
-extern void PRT_fn_vMecaSpriteParticlesSystem ( tdstParticleGenerator *_p_stPrtGen,MTH_tdxReal _xTimeT,MTH_tdxReal _xDeltaT );
-extern void PRT_fn_vSourceGenerateSpriteParticle
-						(
-							PRT_tdstParticlesSystem *_p_stParticlesSystem,
-                            PRT_tdstParticlesSource *_p_stParticlesSource,
-                            struct MAT_tdstTransformation_ *_p_stSourceMatrix,
-                            MTH_tdxReal _xTimeT
-						);
-
-extern void PRT_fn_vPreDrawSpriteParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
-
-extern void PRT_fn_vCreateMultipleSpritesParticles( PRT_tdstParticlesSystem *_p_stPrtSys, ACP_tdxIndex _xNbSprites );
-extern void PRT_fn_vEndCreateMultipleSpritesParticles( PRT_tdstParticlesSystem *_p_stPrtSys );
-extern char PRT_fn_cSystemIsMultipleSprites( PRT_tdstParticlesSystem *_p_stPrtSys );
-extern void PRT_fn_vAddSprite( PRT_tdstParticlesSystem *_p_stPrtSys, ACP_tdxHandleOfSprite _hSprite );
 
 #ifdef __cplusplus
 };

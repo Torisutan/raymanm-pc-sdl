@@ -28,7 +28,6 @@ typedef struct CAM_tdstCameraConstants_ {
 extern CAM_tdstCameraConstants CAM_g_stCameraConstants;
 extern CAM_tdstCameraConstants CAM_g_stCopyCameraConstants;
 
-
 #define		CAM_C_xRayCameraSphereToGo1							(CAM_g_stCameraConstants.xRayCameraSphereToGo1)
 #define		CAM_C_xRayCameraSphereToGo2							(CAM_g_stCameraConstants.xRayCameraSphereToGo2)
 #define		CAM_C_xRayCameraSphereToSee1						(CAM_g_stCameraConstants.xRayCameraSphereToSee1)
@@ -218,7 +217,6 @@ void CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_ *hCineinfo);
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
 extern unsigned long						CAM_fn_ulCineinfoSizeOf( void );
-extern unsigned long						CAM_fn_ulCineinfoInternalSizeOf( void );
 extern void								CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject);
 extern MS_tdxHandleToCineinfo			CAM_fn_hCineinfoRealAlloc( void );
 extern MS_tdxHandleToInternalCineinfo	CAM_fn_hCineinfoInternalRealAlloc( void );

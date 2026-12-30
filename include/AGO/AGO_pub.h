@@ -9,7 +9,6 @@ extern "C"
 {
 #endif
 
-
 #define MAX_JFFTXT	50
 
 #define JFFTXT_FADEIN	0x01
@@ -18,16 +17,9 @@ extern "C"
 #define JFFTXT_AUTOFRAME	0x08
 #define JFFTXT_FORCED_COLOR	0x10
 
-
-extern void JFFTXT_vInit(void);
-extern void JFFTXT_vAffiche(GLD_tdstViewportAttributes *p_stVpt);
 extern void JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector *p_stPosition, unsigned char *pszString, MTH_tdxReal xParameter);
 extern void JFFTXT_vExtendText(int StringNumber, int ID, MTH_tdxReal xParameter);
 extern void JFFTXT_vModifyCaracter(int StringNumber, int Position, int newcar);
-extern void JFFTXT_vModifyString(int StringNumber, unsigned char *pszString);
-extern void JFFTXT_vCheckStringValidity(unsigned char *pString);
-
-
 
 extern MTH_tdxReal	g_ffFrameTime;
 extern MTH_tdxReal	g_ffLastFrameTime;
@@ -37,15 +29,10 @@ extern MTH_tdxReal g_AGO_AnimTimeScale;
 
 extern double	AGO_fGetTimeInSeconds(void);
 
-
-
 #if defined(U64) || defined(NITRO)
-void	GLI_vPrepareViewPort(void);
 #endif
 
-
 void AGO_vInit(void);
-void AGO_vDestroyPart(unsigned long ulPartNumber);
 void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt);
 void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_stVpt);
 void AGO_vAddParticle(unsigned long PartType,

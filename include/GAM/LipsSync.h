@@ -57,39 +57,18 @@ typedef struct tdstLipsSynchroBinTable_
 	char szSectionName[255];
 	tdstLipsSynchroTable *p_stLSTable;
 } tdstLipsSynchroBinTable;
- 
-struct tdstDialText_ *fn_xAllocateDialTexts(long lNbTexts);
-struct tdstActing_ *fn_xAllocateActing(long lNbActing);
- 
-extern tdstLipsSynchroEvent *fn_xAllocateLipsSynchroEvents(long lNbEvents);
-extern tdxHandleOfLipsSynchroTable fn_xAllocateLipsSynchroTable();
-extern tdstLipsSynchroBinTable *fn_xAllocateLipsSynchroBinTable(long lNbElts);
-extern void fn_vLSSetSpeed(tdxHandleOfLipsSynchroTable hLSTable,long lSpeed);
-extern void fn_vLSSetSound(tdxHandleOfLipsSynchroTable hLSTable,SND_tdxHandleToSoundEvent);
-extern SND_tdxHandleToSoundEvent fn_xLSGetSound(tdxHandleOfLipsSynchroTable hLSTable);
- 
-extern void fn_vLSSetPhoneme(tdxHandleOfLipsSynchroTable hLSTable,int iIndex,unsigned char ucPhoneme);
-extern void fn_vLSSetIntensity(tdxHandleOfLipsSynchroTable hLSTable,int iIndex,unsigned char ucIntensity);
-extern void fn_vLSSetExpression(tdxHandleOfLipsSynchroTable hLSTable,int iIndex,unsigned char ucExpression);
+
 extern long fn_lLSGetSpeed(tdxHandleOfLipsSynchroTable hLSTable);
 extern long fn_lLSGetNumberOfFrame(tdxHandleOfLipsSynchroTable hLSTable);
-extern unsigned char fn_ucLSGetPhoneme(tdxHandleOfLipsSynchroTable hLSTable,int iIndex);
-extern unsigned char fn_ucLSGetIntensity(tdxHandleOfLipsSynchroTable hLSTable,int iIndex);
-extern unsigned char fn_ucLSGetExpression(tdxHandleOfLipsSynchroTable hLSTable,int iIndex);
 extern void fn_vSetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable,long handle);
 extern long fn_lGetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable);
  
-extern void fn_vPlayLipsSynch(HIE_tdxHandleToSuperObject hSOM);
 extern short fn_vGetLipsSynchObject(HIE_tdxHandleToSuperObject hSOM,short);
- 
-extern void fn_vLSAddChannelSync(tdxHandleOfLipsSynchroTable hLSTable,unsigned char);
-extern void fn_vLSResetChannelSync(tdxHandleOfLipsSynchroTable hLSTable);
- 
+
 extern void fn_vStartLipsSynchro(HIE_tdxHandleToSuperObject hSOM,tdxHandleOfLipsSynchroTable hLipsTable);
 extern void fn_vStopLipsSynchro(HIE_tdxHandleToSuperObject hSOM);
 extern int fn_bIsDiscussionOver(HIE_tdxHandleToSuperObject hSOM);
  
 #endif
- 
- 
+
 #endif

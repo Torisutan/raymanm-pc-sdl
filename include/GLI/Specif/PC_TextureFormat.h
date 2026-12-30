@@ -1,22 +1,9 @@
 #ifndef GLI_SPECIF_PC_TEXTUREFORMAT_H
 #define GLI_SPECIF_PC_TEXTUREFORMAT_H
 
-int  GLI_lComputeTexturesSize(void);
-
-void GLI_vUnCompressExistantTexture(void);
-
 unsigned long GLI_lGetBigestSizeOfTexture(void);
 
 struct GLI_tdstTexture_;
-unsigned long GLI_vVerifyTextureIsRealyAlpha(struct GLI_tdstTexture_ *p_stTexture);
-
-void GLI_vCompressTex565(struct GLI_tdstTexture_ *p_stTexture, unsigned long *pulOut);
-
-void GLI_vCompressNZTex565(struct GLI_tdstTexture_ *p_stTexture, unsigned long *pulOut);
-
-void GLI_vCompressTex4444(struct GLI_tdstTexture_ *p_stTexture, unsigned long *pulOut);
-
-void GLI_vCompressTex1555(struct GLI_tdstTexture_ *p_stTexture, unsigned long *pulOut);
 
 struct GLI_tdstMaterial_;
 long TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture);

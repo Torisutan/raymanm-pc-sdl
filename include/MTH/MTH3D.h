@@ -17,9 +17,6 @@ typedef struct MTH3D_tdstMatrix_
     MTH3D_tdstVector stCol_2;
 }   MTH3D_tdstMatrix;
 
-
- 
- 
 #define MTH3D_M_bEqualVector( VectA, VectB)                                     \
                 (                                                               \
                 (MTH_M_bEqual((VectA)->xX, (VectB)->xX)) &&                     \
@@ -33,22 +30,15 @@ typedef struct MTH3D_tdstMatrix_
     (VectDest)->xY = MTH_M_xAdd((VectA)->xY, (a));      \
     (VectDest)->xZ = MTH_M_xAdd((VectA)->xZ, (a));      \
   }
- 
- 
+
 #define MTH3D_M_vSubScalarVector( VectDest, a, VectA)   \
   {                                                     \
     (VectDest)->xX = MTH_M_xSub((VectA)->xX, (a));      \
     (VectDest)->xY = MTH_M_xSub((VectA)->xY, (a));      \
     (VectDest)->xZ = MTH_M_xSub((VectA)->xZ, (a));      \
   }
- 
- 
-#define MTH3D_M_vAdd3( VectDest, VectA, x, y, z)   
- 
- 
-extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH3D_tdstVector *pVec2);
 
- 
+#define MTH3D_M_vAdd3( VectDest, VectA, x, y, z)   
 
 #define MTH3D_M_xSqrVector( VectA)                                              \
                 MTH_M_xAdd(                                                     \
@@ -57,8 +47,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
             MTH_M_xSqr((VectA)->xY)                                             \
                            ),                                                   \
                 MTH_M_xSqr((VectA)->xZ) )
-                
- 
+
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
  
@@ -70,8 +59,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
  
 #define MTH3D_M_xQuickInvNormVector( VectA )                                         \
                         MTH_M_xQuickInvSqrt( MTH3D_M_xSqrVector( VectA ) )
- 
- 
+
 #define MTH3D_M_xVectorGapSqr(VectA, VectB)                                     \
                         (MTH_M_xSqrAddSqrAddSqr(                                \
              MTH_M_xSub( (VectA)->xZ, (VectB)->xZ),                             \
@@ -124,8 +112,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
 		((unsigned long *) (VectDest))[1]=	((unsigned long *) (VectA))[1];				\
 		((unsigned long *) (VectDest))[2]=	((unsigned long *) (VectA))[2];				\
 	}
- 
- 
+
 #define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }
             
 #define MTH3D_M_vMiddleVector( VectDest, VectA, VectB )                 \
@@ -141,8 +128,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
         {   (VectDest)->xX= MTH_M_xMin( (VectA)->xX, (VectB)->xX );     \
             (VectDest)->xY= MTH_M_xMin( (VectA)->xY, (VectB)->xY );     \
             (VectDest)->xZ= MTH_M_xMin( (VectA)->xZ, (VectB)->xZ ); }
-                                                       
- 
+
 #define MTH3D_M_xDetXYVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX)
  
 #define MTH3D_M_xDetYZVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY)
@@ -160,8 +146,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
 #define MTH3D_M_vSetBaseKVector( VectDest )     { (VectDest)->xY = (VectDest)->xX = MTH_C_ZERO; (VectDest)->xZ = MTH_C_ONE; }
  
 #define MTH3D_M_xNorm1Vector( VectA )     MTH_M_xAdd3( MTH_M_xAbs((VectA)->xZ) , MTH_M_xAbs((VectA)->xY) , MTH_M_xAbs((VectA)->xX) )
- 
- 
+
 #define MTH3D_M_vCopyMatrix( MatDest, MatA)                             \
      {  MTH3D_M_vCopyVector(&((MatDest)->stCol_0),&((MatA)->stCol_0) ); \
 		MTH3D_M_vCopyVector(&((MatDest)->stCol_1),&((MatA)->stCol_1) ); \
@@ -248,9 +233,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
              MTH3D_M_vMulTranspMatrixMatrixWithoutBuffer(Mat_Dest,      \
                                               Mat_A,  Mat_B);           \
              }
- 
- 
- 
+
 #define MTH3D_M_vMulScalarMatrix(MatDest, a, MatA)											   \
    {	    double xTempMTH3D_M_vMulScalarMatrix=(a);													   \
 		    MTH3D_M_vMulScalarVector( &((MatDest)->stCol_0), xTempMTH3D_M_vMulScalarMatrix, &((MatA)->stCol_0));       \
@@ -259,8 +242,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
  
 #define MTH3D_M_vDivScalarMatrix(MatDest, MatA, a)											   \
 			MTH3D_M_vMulScalarMatrix(MatDest, MTH_M_xDiv(MTH_C_ONE,(a)), MatA);
- 
- 
+
 #define MTH3D_M_vSqrMatrix(MatDest, MatA)       { MTH3D_M_vMulMatrixMatrix( MatDest, MatA, MatA); }
  
 #define MTH3D_M_vTranspMatrixWithoutBuffer(MatDest, MatA)               \
@@ -321,8 +303,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
             MTH_M_bEqual( (MatA)->stCol_2.xY, (MatB)->stCol_2.xY) &&    \
             MTH_M_bEqual( (MatA)->stCol_2.xZ, (MatB)->stCol_2.xZ)       \
             )
- 
- 
+
 #define MTH3D_M_bMatchMatrix(MatA, MatB, eps)                                           \
                         (                                                               \
             MTH_M_bEqualWithEpsilon( (MatA)->stCol_0.xX, (MatB)->stCol_0.xX, eps) &&    \
@@ -335,8 +316,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
             MTH_M_bEqualWithEpsilon( (MatA)->stCol_2.xY, (MatB)->stCol_2.xY, eps) &&    \
             MTH_M_bEqualWithEpsilon( (MatA)->stCol_2.xZ, (MatB)->stCol_2.xZ, eps)       \
             )
-     
- 
+
 #define MTH3D_M_vFillMatrix(MatDest, b)																 \
     {		MTH_tdxReal a=(b);															 \
             (MatDest)->stCol_0.xX = (a); (MatDest)->stCol_0.xY = (a); (MatDest)->stCol_0.xZ = (a);   \
@@ -367,8 +347,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
 			(MatDest)->stCol_2.xZ= MTH_M_xMulSubMul((MatA)->stCol_0.xX,(MatA)->stCol_1.xY,(MatA)->stCol_0.xY,(MatA)->stCol_1.xX); }
  
 #define MTH3D_M_vTranspComMatrixWithoutBuffer(MatDest, MatA)   MTH3D_M_vTransComMatrixWithoutBuffer(MatDest, MatA)                                                                                      \
- 
- 
+
 #define MTH3D_M_vGetMatrixColumnElements( Vx, Vy, Vz, col, MatA)                            \
       if( (col)==0 )                                                                        \
         { *Vx= (MatA)->stCol_0.xX; *Vy= (MatA)->stCol_0.xY; *Vz= (MatA)->stCol_0.xZ; }      \
@@ -404,8 +383,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
  { if((lin)==0){(MatDest)->stCol_1.xX=(a);}else if((lin)==1){(MatDest)->stCol_1.xY=(a);}else{(MatDest)->stCol_1.xZ=(a);}} \
   else                                                                                                                    \
  { if((lin)==0){(MatDest)->stCol_2.xX=(a);}else if((lin)==1){(MatDest)->stCol_2.xY=(a);}else{(MatDest)->stCol_2.xZ=(a);}}
- 
- 
+
 #define MTH3D_M_vSetMatrixCol0Elements( MatDest, Vx, Vy, Vz)                                    \
             {(MatDest)->stCol_0.xX= (Vx); (MatDest)->stCol_0.xY= (Vy); (MatDest)->stCol_0.xZ= (Vz); }
  
@@ -414,8 +392,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
  
 #define MTH3D_M_vSetMatrixCol2Elements( MatDest, Vx, Vy, Vz)                                    \
             {(MatDest)->stCol_2.xX= (Vx); (MatDest)->stCol_2.xY= (Vy); (MatDest)->stCol_2.xZ= (Vz); }
- 
- 
+
 #define MTH3D_M_vSetMatrixLineXElements( MatDest, V0, V1, V2)                                   \
             {(MatDest)->stCol_0.xX= (V0); (MatDest)->stCol_1.xX= (V1); (MatDest)->stCol_2.xX= (V2); }
  
@@ -442,10 +419,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
  
 #define MTH3D_M_vGetMatrixLineZElements( V0, V1, V2, MatA)                                      \
             {V0= (MatA)->stCol_0.xZ; V1= (MatA)->stCol_1.xZ; V2= (MatA)->stCol_2.xZ; }
- 
- 
- 
- 
+
 #define MTH3D_M_vGetColumn0InMatrix( VectDest, MatA)                       \
             { (VectDest)->xX=(MatA)->stCol_0.xX;                                \
               (VectDest)->xY=(MatA)->stCol_0.xY;                                \
@@ -460,8 +434,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
              { (VectDest)->xX=(MatA)->stCol_2.xX;                               \
                (VectDest)->xY=(MatA)->stCol_2.xY;                               \
                (VectDest)->xZ=(MatA)->stCol_2.xZ; }
- 
-          
+
 #define MTH3D_M_vGetColumnInMatrix( VectDest, MatA, col )                       \
             if( col==0 )                                                        \
             { (VectDest)->xX=(MatA)->stCol_0.xX;                                \
@@ -506,9 +479,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
              { (VectDest)->xX=(MatA)->stCol_0.xZ;                               \
                (VectDest)->xY=(MatA)->stCol_1.xZ;                               \
                (VectDest)->xZ=(MatA)->stCol_2.xZ; }
- 
- 
- 
+
 #define MTH3D_M_vSetLineInMatrix( MatDest, VectA, lin)                          \
             if( lin==0 )                                                        \
             { (MatDest)->stCol_0.xX=(VectA)->xX;                                \
@@ -555,8 +526,7 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
              (MatDest)->stCol_2.xX=(VectC)->xX;                                 \
              (MatDest)->stCol_2.xY=(VectC)->xY;                                 \
              (MatDest)->stCol_2.xZ=(VectC)->xZ; }
- 
- 
+
 #define MTH3D_M_vPrintfVector( Name, VectA)                                     \
         {   printf("%s = \n |%e", (Name), (VectA)->xX);                         \
             printf("\n |%e", (VectA)->xY);                                      \
@@ -569,9 +539,6 @@ extern MTH_tdxReal MTH3D_M_xAngleBetweenUnitVectors(MTH3D_tdstVector *pVec1, MTH
  
 #define MTH3D_M_vPrintfReal( Name, RealA)                                     \
 	{   printf("%s = \n %e\n", (Name), (RealA) ); }                         
- 
- 
- 
 
 #include "MTH/MTH3dopt.h"
 

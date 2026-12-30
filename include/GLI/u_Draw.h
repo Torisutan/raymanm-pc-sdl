@@ -28,14 +28,6 @@ void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition,
                        float Transparency,
                        struct GLD_tdstViewportAttributes_ *_p_stViewport);
 
-int GLI_vDrawWorldSprite(
-    MTH3D_tdstVector                  *pPosition,
-    void                              *pVisualMaterial,
-    MTH_tdxReal                        fscaleX,
-    MTH_tdxReal                        fscaleY,
-    GLD_tdstViewportAttributes        *_p_stViewport,
-    unsigned long                      AnimTime);
-
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct tdstFogParams_;

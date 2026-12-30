@@ -127,27 +127,20 @@ __CPAMMG_EXTERN struct tdstCurrentModeInfo_ * g_d_stCurrentModeInfo;
 __CPAMMG_EXTERN tdstGeneralChannelInfo g_stGeneralChannelInfo;
 
 extern void Mmg_fn_cCheckAlignmentValidity (void);
-extern void Mmg_fn_vTestMallocIntegrityAt(void *p_vMemBlock);
 extern void Mmg_fn_vInitSpecificBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo, unsigned long ulSize, unsigned long ulMaxNbStaticMalloc, unsigned char ucAlignment, unsigned char ucMode);
 extern void Mmg_fn_vFreeBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo);
 extern void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo);
 extern void * fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel);
 extern void fn_vStaFree (void *p_vMmgBlock, unsigned char ucChannel);
-extern void * fn_p_vStaRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
 extern void * fn_p_vGenAlloc (unsigned long ulSize, unsigned char ucChannel);
 extern void fn_vGenFree (void *p_vMmgBlock, unsigned char ucChannel);
 extern void * fn_p_vGenRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
 extern void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** pp_vBeginAdr);
 extern void * Mmg_fn_p_vGiveTheBeginingAddress (unsigned short uwModuleBlockId);
 extern unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
-extern void Mmg_fn_vReleaseChannelId(unsigned char ucChannelId);
 extern void Mmg_fn_vFirstInitMmgModule (unsigned char ucMAxNbChannel);
 extern void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc);
-extern void Mmg_fn_vStopMmgModule();
 extern void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
-extern void Mmg_fn_v_StopMmg(unsigned char ucModuleId);
-extern void Mmg_fn_vGiveInformationBlock(unsigned char ucModuleId, unsigned char ucBlockId, struct tdstBlockInfo_ *p_stMyBlockInfo);
-extern void Mmg_fn_vSaveInformationBlock(unsigned char ucModuleId, unsigned char ucBlockId, struct tdstBlockInfo_ *p_stMyBlockInfo);
 
 void Mmg_fn_vDisableAllocationError(void);
 void Mmg_fn_vEnableAllocationError(void);

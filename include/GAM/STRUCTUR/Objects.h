@@ -76,13 +76,6 @@ typedef void (tdfn_vAllocHandleFunction)(struct tdstEngineObject_ *p_stObject);
 enum tdeObjectTreeInit_;
 typedef void (tdfn_vInitHandleFunction)(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 
-unsigned long fn_ulEmptySizeOf();
-void fn_vEmptyAlloc(struct tdstEngineObject_ *p_stObject);
-void fn_vEmptyFree(struct tdstEngineObject_ *p_stObject);
-void fn_vEmptyInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
-void fn_vEmptyDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
-void fn_vEmptyCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
-
 typedef struct tdstStructureHandleFunction_
 {
  tdfn_vCopyCloneMSFunction          *p_fn_vCopyCloneMSFunction;

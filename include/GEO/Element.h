@@ -82,7 +82,6 @@ typedef struct GEO_tdstElementIndexedTriangles_
   unsigned long					ulLayerMode;
 } GEO_tdstElementIndexedTriangles ;
 
-
 typedef struct GEO_tdstFaceMapTriangle_
 {
         GEO_tdstTripledIndex stFaceTripled;
@@ -206,12 +205,6 @@ typedef struct GEO_tdstElementCones_
         long                lPcTail;
 } GEO_tdstElementCones;
 
-void GEO_vSetHandleOfIndexedSprite(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xIndexOfSprite,
-    ACP_tdxHandleOfSprite  hSprite);
-
 void GEO_vCreateElementIndexedTriangles(
     ACP_tdxHandleOfObject   hObject,
     ACP_tdxHandleOfElement *p_hElement,
@@ -251,20 +244,6 @@ void GEO_vGetGameMaterialOfIndexedTriangles(
     ACP_tdxHandleOfElement       hElement,
     GMT_tdxHandleToGameMaterial *p_hMaterial);
 
-void GEO_vGetMaterialOfIndexedTriangles(
-    ACP_tdxHandleOfObject   hObject,
-    ACP_tdxHandleOfElement  hElement,
-    ACP_tdxHandleOfMaterial *p_hMaterial);
-
-void GEO_xCreateElementPoints(
-    ACP_tdxHandleOfObject   hObject,
-    ACP_tdxHandleOfElement *p_hElement,
-    ACP_tdxIndex            xNumberOfPoints);
-
-GMT_tdxHandleToGameMaterial GEO_xGetGameMaterialOfElementPoints(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement);
-
 void GEO_vCreateElementSpheres(
     ACP_tdxHandleOfObject   hObject,
     ACP_tdxHandleOfElement *p_hElement,
@@ -276,26 +255,11 @@ void GEO_vSetRadiusOfIndexedSphere(
     ACP_tdxIndex           xNumberOfSphere,
     MTH_tdxReal            xRadius);
 
-void GEO_vSetMaterialOfIndexedSphere(
-    ACP_tdxHandleOfObject   hObject,
-    ACP_tdxHandleOfElement  hElement,
-    ACP_tdxIndex            xNumberOfSphere,
-    ACP_tdxHandleOfMaterial hMaterial);
-
 void GEO_vSetGameMaterialOfIndexedSphere(
     ACP_tdxHandleOfObject       hObject,
     ACP_tdxHandleOfElement      hElement,
     ACP_tdxIndex                xNumberOfSphere,
     GMT_tdxHandleToGameMaterial hMaterial);
-
-ACP_tdxIndex GEO_lGetIndexedSphereNbSpheres(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement);
-
-GMT_tdxHandleToGameMaterial GEO_hGetGameMaterialOfIndexedSphere(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfSphere);
 
 void GEO_vSetCenterPointOfIndexedSphere(
     ACP_tdxHandleOfObject  hObject,
@@ -303,45 +267,10 @@ void GEO_vSetCenterPointOfIndexedSphere(
     ACP_tdxIndex           xNumberOfSphere,
     ACP_tdxIndex           xIndexOfPoint);
 
-ACP_tdxIndex GEO_xGetCenterPointOfIndexedSphere(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfSphere);
-
-void GEO_vCreateElementAlignedBoxes(
-    ACP_tdxHandleOfObject   hObject,
-    ACP_tdxHandleOfElement *p_hElement,
-    ACP_tdxIndex            xNbAlignedBoxes);
-
-ACP_tdxIndex GEO_lGetAlignedBoxNbBoxes(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement);
-
-void GEO_vGetMinMaxPointOfIndexedAlignedBox(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfAlignedBox,
-    ACP_tdxIndex          *p_xMinPoint,
-    ACP_tdxIndex          *p_xMaxPoint);
-
-GMT_tdxHandleToGameMaterial GEO_vGetGameMaterialOfIndexedAlignedBox(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfAlignedBox);
-
-MTH_tdxReal GEO_xGetRadiusOfIndexedSphere(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfSphere);
-
 void GEO_vCreateElementCones(
     ACP_tdxHandleOfObject   hObject,
     ACP_tdxHandleOfElement *p_hElement,
     ACP_tdxIndex            xNbCones);
-
-ACP_tdxIndex GEO_lGetConeNbCones(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement);
 
 void GEO_vSetPointsOfIndexedCone(
     ACP_tdxHandleOfObject  hObject,
@@ -350,35 +279,17 @@ void GEO_vSetPointsOfIndexedCone(
     ACP_tdxIndex           xTopPoint,
     ACP_tdxIndex           xBasePoint);
 
-void GEO_vGetPointsOfIndexedCone(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfCone,
-    ACP_tdxIndex          *p_xTopPoint,
-    ACP_tdxIndex          *p_xBasePoint);
-
 void GEO_vSetRadiusOfIndexedCone(
     ACP_tdxHandleOfObject  hObject,
     ACP_tdxHandleOfElement hElement,
     ACP_tdxIndex           xNumberOfCone,
     MTH_tdxReal            xRadius);
 
-void GEO_vSetMaterialOfIndexedCone(
-    ACP_tdxHandleOfObject   hObject,
-    ACP_tdxHandleOfElement  hElement,
-    ACP_tdxIndex            xNumberOfCone,
-    ACP_tdxHandleOfMaterial hMaterial);
-
 void GEO_vSetGameMaterialOfIndexedCone(
     ACP_tdxHandleOfObject       hObject,
     ACP_tdxHandleOfElement      hElement,
     ACP_tdxIndex                xNumberOfCone,
     GMT_tdxHandleToGameMaterial hMaterial);
-
-GMT_tdxHandleToGameMaterial GEO_vGetGameMaterialOfIndexedCone(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfCone);
 
 GEO_tdstElementSpheres *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages);

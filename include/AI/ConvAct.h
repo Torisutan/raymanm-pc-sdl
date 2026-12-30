@@ -12,13 +12,8 @@ enum tdeMetaActionId_;
 EXTERN_AI_DLL char *szGetMetaActionTypeInParamFromId(enum tdeMetaActionId_ eMetaActionId);
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL char *szGetMetaActionTypeOutParamFromId(enum tdeMetaActionId_ eMetaActionId);
-	EXTERN_AI_DLL enum tdeMetaActionId_ fn_eFindMetaActionIdFromEditorName(char *szMetaAction);
-	EXTERN_AI_DLL char *szFindMetaActionEditorNameFromId(enum tdeMetaActionId_ eMetaActionId);
 #endif
 
-EXTERN_AI_DLL char *szFindMetaActionScriptNameFromId(enum tdeMetaActionId_ eMetaActionId);
-EXTERN_AI_DLL enum tdeMetaActionId_ fn_eFindMetaActionIdFromScriptName(char *szMetaAction);
 EXTERN_AI_DLL enum tdeMetaActionId_ fn_eGetNbMetaAction(void);
 #define M_IsMetaActionIdValid(eMetaActionId) ((eMetaActionId)<fn_eGetNbMetaAction())
 
@@ -36,8 +31,6 @@ tdp_fn_ucMetaActionFunctionPtr fn_p_fn_pGetMetaActionFunctionPtr(enum tdeMetaAct
 	#endif
 
 	#if defined(__DEBUG_AI__)
-		void fn_vInitMetaActionTable(tdp_fn_p_stMetaActionInitFunctionPtr fn_p_stDefaultActionInitFunctionPointer,tdp_fn_ucMetaActionFunctionPtr fn_ucDefaultActionFunctionPointer);
-		void fn_vCheckMetaActionTable(tdp_fn_p_stMetaActionInitFunctionPtr fn_p_stDefaultActionInitFunctionPointer,tdp_fn_ucMetaActionFunctionPtr fn_ucDefaultActionFunctionPointer);
 	#endif
 #endif
 

@@ -68,7 +68,6 @@ void TFMT_ucClearNumberOfCurrentTextAffiche( HIE_tdxHandleToSuperObject p_SuperO
 
 void TFMT_vInitScapingTable ( MTH_tdxReal xValue ) ;
 void TFMT_vUpdateSpacingTable ( char *szText ) ;
-void TFMT_vInitScaleTable ( MTH_tdxReal xValue ) ;
 void TFMT_vUpdateScaleTable ( char *szText ) ;
 
 #if defined(__cplusplus)

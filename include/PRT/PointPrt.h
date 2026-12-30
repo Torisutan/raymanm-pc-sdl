@@ -7,7 +7,6 @@
 extern "C" {
 #endif
 
-
 #ifdef PRT_GLOBALS
  #define PRT_EXTERN extern
 #else
@@ -30,34 +29,6 @@ typedef struct PRT_tdstPointCommonData_
   GMT_tdxHandleToGameMaterial hMaterial;
 }
   PRT_tdstPointCommonData;
-
-extern void PRT_fn_vCreatePointParticles ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
-                                    GMT_tdxHandleToGameMaterial _hMaterial );
-
-extern void PRT_fn_vDestructPointParticles ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
-
-extern void PRT_fn_vSetGameMaterialPointParticles ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
-                                             GMT_tdxHandleToGameMaterial _hGameMaterial );
-
-extern void PRT_fn_vGeneratePointParticle ( MTH3D_tdstVector *_p_stParticlePosition,
-                                     MTH3D_tdstVector *_p_stParticleSpeed,
-                                     PRT_tdstPointParticle *_p_stPointParticle,
-                                     PRT_tdstPointCommonData *_p_stPointCommonData,
-                                     PRT_tdstParticlesSource *_p_stParticlesSource,
-                                     struct MAT_tdstTransformation_ *_p_stSourceMatrix,
-                                     MTH_tdxReal _xTimeT );
-
-extern void PRT_fn_vMecaPointParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
-                                         PRT_tdstParticlesEnvironment *_p_stParticlesEnvironment,
-                                         MTH_tdxReal _xTimeT,
-                                         MTH_tdxReal _xDeltaT );
-
-extern void PRT_fn_vSourceGeneratePointParticle ( PRT_tdstParticlesSystem *_p_stParticlesSystem,
-                                            PRT_tdstParticlesSource *_p_stParticlesSource,
-                                            struct MAT_tdstTransformation_ *_p_stSourceMatrix,
-                                            MTH_tdxReal _xTimeT );
-
-extern void PRT_fn_vPreDrawPointParticlesSystem ( PRT_tdstParticlesSystem *_p_stParticlesSystem );
 
 #ifdef __cplusplus
 };

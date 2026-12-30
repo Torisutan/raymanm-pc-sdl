@@ -10,14 +10,8 @@
 enum tdeOperatorId_;
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL char *szGetOperatorTypeInParamFromId(enum tdeOperatorId_ eOperatorId);
-	EXTERN_AI_DLL char *szGetOperatorTypeOutParamFromId(enum tdeOperatorId_ eOperatorId);
-	EXTERN_AI_DLL enum tdeOperatorId_ fn_eFindOperatorIdFromEditorName(char *szOperator);
-	EXTERN_AI_DLL char *szFindOperatorEditorNameFromId(enum tdeOperatorId_ eOperatorId);
-	EXTERN_AI_DLL char *szFindOperatorScriptNameFromId(enum tdeOperatorId_ eOperatorId);
 #endif
 
-EXTERN_AI_DLL enum tdeOperatorId_ fn_eFindOperatorIdFromScriptName(char *szOperator);
 EXTERN_AI_DLL enum tdeOperatorId_ fn_eGetNbOperator();
 #define M_IsOperatorIdValid(eOperatorId) ((eOperatorId)<fn_eGetNbOperator())
 
@@ -34,8 +28,6 @@ EXTERN_AI_DLL enum tdeOperatorId_ fn_eGetNbOperator();
 	#endif
 
 	#if defined(__DEBUG_AI__)
-		void fn_vInitOperatorTable(tdp_fn_p_stOperatorFunctionPtr fn_p_stDefaultOperatorFunctionPointer);
-		void fn_vCheckOperatorTable(tdp_fn_p_stOperatorFunctionPtr fn_p_stDefaultOperatorFunctionPointer);
 	#endif
 
 #endif

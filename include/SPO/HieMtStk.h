@@ -21,18 +21,12 @@ extern "C" {
 #define OK 1
 #define NOK 0
 
-
 extern GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[HIE_C_lMaxMatrixInStack];
 extern GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix ;
 extern long HIE_g_lNbMatrixInStack ;
 
-
 extern 
 void HIE_fn_vCreateMatrixStack(void);
-
-extern 
-void HIE_fn_vDestroyMatrixStack(void);
-
 
 extern void
 HIE_fn_vInitMatrixStack(void) ;
@@ -43,20 +37,10 @@ HIE_fn_bLoadIdentity(void);
 extern ACP_tdxBool
 HIE_fn_bPopMatrix(void);
 
-extern ACP_tdxBool
-HIE_fn_bLoadMatrix(GEO_tdxHandleToMatrix _hMatrix);
-
-extern void
-HIE_fn_vResetMatrixStack(void);
-
 extern GEO_tdxHandleToMatrix
 GEO_fn_hCreateMatrix(void);
 
-extern void
-GEO_fn_vDestroyMatrix(GEO_tdxHandleToMatrix _hMatrix);
-
 #define GEO_M_vCopyMatrix(a,b) {POS_fn_vCopyMatrix((a),(b));}
-
 
 extern ACP_tdxBool
 HIE_fn_bStoreMatrix( GEO_tdxHandleToMatrix _hMatrix );
@@ -68,14 +52,7 @@ extern ACP_tdxBool
 HIE_fn_bPushOnCameraMatrixStack(GEO_tdxHandleToMatrix _hMatrix);
 
 extern ACP_tdxBool
-HIE_fn_bStoreOnCameraMatrixStack(GEO_tdxHandleToMatrix _hMatrix);
-
-extern ACP_tdxBool
 HIE_fn_bPopOnCameraMatrixStack();
-
-extern void HIE_fn_vSetCurrentInCamCoordsMatrix (POS_tdstCompletePosition  *p_stMatrix);
-
-extern POS_tdstCompletePosition * HIE_fn_pGetCurrentInCamCoordsMatrix (void);
 
 #ifdef  __cplusplus
 }

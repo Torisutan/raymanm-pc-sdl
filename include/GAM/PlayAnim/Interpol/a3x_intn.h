@@ -6,19 +6,7 @@
 #include "GAM/GAMHandl.h"
 #include "MTH/MTH3D.h"
 
-
 #define C_uwAnimNotInterpolated		0xFFFF
-
-
-extern	void		fn_v_CalculateGeneral(	tdstAnim3d		*_p_stAnim3d,
-											unsigned long	_ulFrame );
-extern	tdstEvent	*fn_v_GetEventsAddress(	tdstAnim3d		*_p_stAnim3d,
-											unsigned long	_ulFrame,
-											tdxHandleToObjectsTablesList _h_ObjectsTablesListElement);
-extern	tdstFrame3d	*fn_p_GetFramesAddress(	tdstAnim3d		*_p_stAnim,
-											unsigned short	_uwNumFrame,
-											unsigned long	_ulFrame,
-											void			*p_stSuperObject );
 
 extern void fn_vUpdateFrame(void * _p_stSuperObject,
 							tdstFrame3d * _p_stFrame,
@@ -39,8 +27,6 @@ extern MTH3D_tdstMatrix *  fn_p_stGetAngularSpeedMatrix(tdstAnim3d * _p_stAnim3d
 														MTH3D_tdstMatrix * p_stMatrix);
 
 #if defined(U64) || defined(NITRO)
-extern tdstCouple* fn_p_stGetOldHieCouples(tdstAnim3d *p_stOldAnim,
-									unsigned short uwOldFrameNumber);
 #endif
 
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"

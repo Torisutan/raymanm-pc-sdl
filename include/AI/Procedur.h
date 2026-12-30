@@ -5,7 +5,6 @@
 #include "acp_base.h"
 
 #if !defined(OPTIMIZED_COMMAND)
-void fn_vInitProcedureEntries(void);
 #endif
 
 extern signed char g_cJoystickXcenter;

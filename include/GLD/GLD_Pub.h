@@ -7,11 +7,9 @@
 extern "C" {
 #endif
 
-
 typedef short   GLD_tdhDevice;
 typedef short   GLD_tdhViewport;
 typedef MTH_tdxReal GLD_tdxValue;
-
 
 #include "GLD/GLD_Pu1.h"
 
@@ -82,20 +80,15 @@ typedef struct GLD_tdstDeviceAttributes_
     unsigned int    uiTypeDriver;
 } GLD_tdstDeviceAttributes, *GLD_tdpstDeviceAttributes;
 
-
 extern    int GLD_bIsDeviceHandleValid( GLD_tdhDevice );
-extern    void GLD_vInvalidateDeviceHandle( GLD_tdhDevice * );
 
 extern    int GLD_bCreateDevice( GLD_tdpstDeviceAttributes, GLD_tdhDevice * );
 extern    int GLD_bGetDeviceAttributes( GLD_tdhDevice, GLD_tdpstDeviceAttributes );
-extern    int GLD_bRequestWriteToDevice( GLD_tdhDevice, GLD_tdpstDeviceAttributes, int * );
-extern    int GLD_bWriteToDeviceFinished( GLD_tdhDevice );
 
 extern int GLD_bBeginWriteToDevice( GLD_tdhDevice hNotUsed );
 extern int GLD_bEndWriteToDevice( GLD_tdhDevice hNotUsed );
 extern int GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 #if defined(U64) || defined(NITRO)
-extern int GLD_bFlipDevice( GLD_tdhDevice hDev );
 #endif
 
 extern    int GLD_bDeleteDevice( GLD_tdhDevice );
@@ -103,37 +96,18 @@ extern    int GLD_bClearDevice( GLD_tdhDevice );
 extern    int GLD_bClearDeviceWithChoice( GLD_tdhDevice, short );
 extern    int GLD_bSetBackgroundColorForDevice( GLD_tdhDevice, unsigned int );
 
-extern    int GLD_bIsViewportHandleValid( GLD_tdhViewport );
-extern    void GLD_vInvalidateViewportHandle( GLD_tdhViewport * );
-
 extern    int GLD_bCreateViewport( GLD_tdhDevice, GLD_tdpstViewportAttributes, GLD_tdhViewport * );
 extern    int GLD_bSetViewportPosition( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes );
 extern    int GLD_bGetViewportAttributes( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes );
 extern    int GLD_bRequestWriteToViewport( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes, int * );
 extern    int GLD_bWriteToViewportFinished( GLD_tdhDevice, GLD_tdhViewport );
-extern    int GLD_bRequestWriteToViewport2D( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes, int * );
-extern    int GLD_bWriteToViewportFinished2D( GLD_tdhDevice, GLD_tdhViewport );
-extern    int GLD_bRequestWriteToViewport3D( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes, int * );
-extern    int GLD_bWriteToViewportFinished3D( GLD_tdhDevice, GLD_tdhViewport );
 extern    int GLD_bDeleteViewport( GLD_tdhDevice, GLD_tdhViewport );
-extern    int GLD_bClearViewport( GLD_tdhDevice, GLD_tdhViewport );
 extern    int GLD_bClearViewportWithChoice( GLD_tdhDevice, GLD_tdhViewport, short );
 extern    int GLD_bGiveSpecificAttributesToViewport( GLD_tdhDevice, GLD_tdhViewport, void * );
 
 extern int GLD_bReleaseViewportAndDevice(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
-extern void GLD_bHardwareSetContrast( float fContrast);
-extern void GLD_bHardwareSetLuminosity( float fLuminosity);
-extern void GLD_PrintUsedStaticMemory();
-extern void GLD_vSetUpperBrightness(int bVisible, int iRate);
-extern void GLD_vForceUpperBrightness(int bVisible);
-extern void GLD_vWaitForBrightnessChange();
 #ifdef NITRO
-extern GXOamAttr *GLD_pGetObjAttrTable();
 #endif
-extern void GLD_vUpdateObjAttrInVBL(int bEnable);
-extern void GLD_vClearObjAttrTable();
-extern void GLD_vUploadObjAttrTable();
-extern void GLD_vDisplayLoading(int bEnable, unsigned char ucLanguage);
 
 #ifdef __cplusplus
 };

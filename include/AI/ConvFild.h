@@ -11,14 +11,9 @@
 enum tdeVariableType_;
 
 #if defined(ACTIVE_EDITOR)
-	EXTERN_AI_DLL enum tdeFieldId_ fn_eFindFieldIdFromEditorName(char *szField);
-	EXTERN_AI_DLL char *szFindFieldScriptNameFromId(enum tdeFieldId_ eFieldId);
-	EXTERN_AI_DLL char *szFindFieldEditorNameFromId(enum tdeFieldId_ eFieldId);
 #endif
 
-EXTERN_AI_DLL enum tdeVariableType_ fn_eGetFieldType(enum tdeFieldId_ eFieldId);
 enum tdeFieldTypeId_ fn_eGetEngineFieldType(enum tdeFieldId_ eFieldId);
-EXTERN_AI_DLL enum tdeFieldId_ fn_eFindFieldIdFromScriptName(char *szField);
 EXTERN_AI_DLL enum tdeFieldId_ fn_eGetNbField(void);
 #define M_IsFieldIdValid(eFieldId) ((eFieldId)<fn_eGetNbField())
 
@@ -38,12 +33,9 @@ tdp_fn_cSetFunctionPtr fn_p_fn_pGetFieldSetFunctionPtr(enum tdeFieldId_ eFieldId
 	#endif
 
 	#if defined(__DEBUG_AI__)
-		void fn_vInitFieldTable(tdp_fn_cGetFunctionPtr fn_cGetFieldDefaultFunctionPointer,tdp_fn_cSetFunctionPtr fn_cSetFieldDefaultFunctionPointer);
-		void fn_vCheckFieldTable(tdp_fn_cGetFunctionPtr fn_cGetFieldDefaultFunctionPointer,tdp_fn_cSetFunctionPtr fn_cSetFieldDefaultFunctionPointer);
 	#endif
 
 #endif
-
 
 #undef EXTERN_AI_DLL
 

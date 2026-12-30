@@ -16,13 +16,7 @@
 #define				CHEAT_CODE_INVERT_PAD	2
 #define				CHEAT_CODE_RANDOM_PAD 3
 
-
-void fn_vInit3DOSSpecialKey();
-
-void fn_vAnalyse3DOSSpecialInputActions();
-
 void fn_vEngineReadInput(void);
-void fn_vCommandsMode(void);
 
 #if defined(__cplusplus)
 extern "C"

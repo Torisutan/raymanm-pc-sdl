@@ -113,10 +113,4 @@ extern MTH_tdxReal PRT_g_xNbParticlesFactor;
   (_p_stParticlesSource)->xMaxTime = ( _xMaxTime );\
 }
 
-extern ACP_tdxBool PRT_fn_bComputeParticlesGeneration ( PRT_tdstParticlesSource *_p_stParticlesSource );
-
-extern ACP_tdxIndex PRT_fn_xComputeNbParticlesToInject ( PRT_tdstParticlesSource *_p_stParticlesSource );
-
-extern void PRT_fn_vSetNbParticlesFactor ( MTH_tdxReal _xNbParticlesFactor );
-
 #endif
