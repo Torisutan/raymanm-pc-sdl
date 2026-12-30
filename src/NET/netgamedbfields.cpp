@@ -1,8 +1,6 @@
 #include "NET/netgamedb.hpp"
-#include <SDL3/SDL_stdinc.h>
 #include <stdlib.h>
 #include <string.h>
-#include "NET/netsession.h"
 
 /* 0x00564300 */
 clField::clField(const char *szName, int iType, int iSize)

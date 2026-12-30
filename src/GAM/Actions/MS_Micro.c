@@ -1,35 +1,19 @@
 #define D_Micro_StructureDefine
 #define D_Micro_VariableDefine
 
-#include "GAM/STRUCTUR/MemGame.h"
-#include <string.h>
 #include "GAM.h"
-#include "SND/SND.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
 #include "MEC.h"
-#include "MEC/DNMRepor.h"
-#include "SND/sndreal.h"
-
 
 #include "GAM/Actions/MS_Micro.h"
-#include "GAM/InitEnum.h"
 
-
-#include "SND/sound3D.h"
-
-
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 
 #include "GAM/ZeMem.h"
 #include "SND/sndmicro.h"
 #include "SND/sndslider.h"
+#include <string.h>
 
 void fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
-
 
 extern void fn_vDeleteMicro(tdstEngineObject* _hEngObj);
 
@@ -69,7 +53,6 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 	MAT_fn_vSetRotationVectors(((MS_tdxHandleToMicro)p_stObject->h_Micro)->hMicroMatrix, &stI, &stJ, &stK);
 }
 
-
 /* 0x0043F700 */
 MS_tdxHandleToMicro fn_h_MicroRealAlloc()
 {
@@ -79,7 +62,6 @@ MS_tdxHandleToMicro fn_h_MicroRealAlloc()
    h_MS_Micro->hMicroMatrix = GEO_fn_hCreateMatrix();
    return(h_MS_Micro);
 }
-
 
 /* 0x0043F720 */
 void fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
@@ -92,9 +74,6 @@ void fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
 
    M_GameFreeInHLM(p_stObject->h_Micro);
 }
-
-
-
 
 /* 0x0043F790 */
 void fn_vMicroInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
@@ -144,13 +123,11 @@ void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIn
    }
 }
 
-
 /* 0x0043F890 */
 void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
 {
    memcpy(_p_stObjectDest->h_Micro,_p_stObjectSrc->h_Micro,fn_ulMicroSizeOf());
 }
-
 
 /* 0x0043F8C0 */
 ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_Micro)
@@ -192,7 +169,6 @@ struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
    }
    return NULL;
 }
-
 
 /* 0x0043F930 */
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
@@ -242,8 +218,6 @@ void fn_vRemoveAllMicros()
    LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
 }
 
-
-/* 0x0043FB00 */
 extern int fn_rGetMicroCoordinateX(int s32_ObjectId);
 extern int fn_rGetMicroCoordinateY(int s32_ObjectId);
 extern int fn_rGetMicroCoordinateZ(int s32_ObjectId);
@@ -260,20 +234,6 @@ extern int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector);
 extern long RetMicroSonoreFILTRE(long lObj);
 
 /* 0x0043FB00 */
-extern int fn_rGetMicroCoordinateX(int s32_ObjectId);
-extern int fn_rGetMicroCoordinateY(int s32_ObjectId);
-extern int fn_rGetMicroCoordinateZ(int s32_ObjectId);
-extern int fn_rGetMicroVelocityX(int s32_ObjectId);
-extern int fn_rGetMicroVelocityY(int s32_ObjectId);
-extern int fn_rGetMicroVelocityZ(int s32_ObjectId);
-extern int fn_rGetMicroNormalX(int s32_ObjectId);
-extern int fn_rGetMicroNormalY(int s32_ObjectId);
-extern int fn_rGetMicroNormalZ(int s32_ObjectId);
-extern int fn_rGetMicroTangentX(int s32_ObjectId);
-extern int fn_rGetMicroTangentY(int s32_ObjectId);
-extern int fn_rGetMicroTangentZ(int s32_ObjectId);
-extern int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector);
-extern long RetMicroSonoreFILTRE(long lObj);
 void fn_vInitMicrosFunction(void)
 {
    tdstAllRetMicroSound st_pfnRetMicroSound;

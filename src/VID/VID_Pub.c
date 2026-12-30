@@ -1,13 +1,9 @@
 #include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
 #include "VID/VID_Pub.h"
 #include "ERM/CpaError.h"
 #include "VID/Specif/VID_Specif.h"
-#include <string.h>
 
 extern VID_tdstGeneral VID_g_stGeneralVideos;
-
-
 
 extern unsigned char g_ucVIDModuleId;
 

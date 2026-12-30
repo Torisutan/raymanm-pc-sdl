@@ -1,44 +1,13 @@
-#include "acp_base.h"
-#include "MEC.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "MEC/MecBase.h"
 #include "MEC/MECTools.h"
 #include "MEC/Specif/PC_MECTools.h"
-#include "GMT/GmtFunct.h"
-
 
 #define MEC_M_hGetMechanicsMaterial(_hGameMat) \
     GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)(_hGameMat))
 
-#include "MEC/MECDef.h"
-#include "HIE/HieSpObj.h"
 #include "GAM/SOL.h"
 #include "Mat/MatPriv.h"
 
-
-
-
 #include "GAM/Actions/StdGame.h"
-
-
-
-
-#include "GAM.h"
-#include "GAM/PlayAnim.h"
-
-
-
-
-#include <string.h>
-
-#include "MEC/dnmdynam.h"
-
-#include "MEC/mbase.h"
-#include "MEC/dnmdynam.h"
-
-#include "HDL/HDL.h"
 
 /* 0x0052DA00 */
 ACP_tdxBool MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal)
@@ -237,7 +206,6 @@ void MEC_fn_vDeleteUnderGroundWall ( long lObstacle, DNM_tdstMecObstacle *p_stOb
 			p_stGroundEdge = p_stTmpObstacle;
 		}
 	}
-
 
 	p_stNormal = DNM_M_p_stObstacleGetNorm (p_stGroundObstacle);
 	MTH3D_M_vCopyVector ( &stContact,DNM_M_p_stObstacleGetContact (p_stGroundEdge ? p_stGroundEdge : p_stGroundObstacle) );

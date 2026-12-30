@@ -1,7 +1,4 @@
-#include "cpa_std.h"
 #define D_AlwAct_StructureDefine
-#include "GAM.h"
-#include "SPO.h"
 #include "GAM/AlwAct.h"
 
 /* 0x0043F270 */
@@ -46,10 +43,9 @@ tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleTo
     return hNextCharNode;
 }
 
-/* 0x0043F300 */
-#include "GAM/Macros.h"
 #include "GAM/ErrGame.h"
-#include "ERM/CpaError.h"
+
+/* 0x0043F300 */
 void fn_vChangeDynamicAlwaysActiveState(HIE_tdxHandleToSuperObject hCharacter, unsigned char bNewState)
 {
     tdstAlwaysActiveCharacter *hCharNode;

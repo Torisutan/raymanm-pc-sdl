@@ -1,8 +1,4 @@
-#include <stdio.h>
-#include <math.h>
 #include "MEC/DNMMth.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
 
 /* 0x0052D570 */
 void MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
@@ -33,7 +29,6 @@ void MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVec
 		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
 	}
 }
-
 
 /* 0x0052D670 */
 MTH_tdstRotation * MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)

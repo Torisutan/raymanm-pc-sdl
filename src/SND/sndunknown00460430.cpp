@@ -1,9 +1,9 @@
 #include <stdio.h>
-#include <string.h>
 #include "SND/sndcunknown0046bf00.hpp"
 #include "SND/sndcunknown0046bc90.hpp"
 #include "SND/sndunknown00460430.h"
 #include "SND/sndunknown004621d0.h"
+#include <string.h>
 
 using namespace usnd;
 
@@ -28,7 +28,6 @@ static CIdObjPtrMgr     &gs_roIdObjPtrMgr = CIdObjPtrMgr::fs_roGetInst();
 static tdoIds            DAT_00626500;
 static char              gs_szUnknown00626510[0x400];
 static char              gs_szUnknown00626910[0x100];
-
 
 /* 0x00460430 */
 extern "C" int SND_fn_bInitDataLoadSnd(const char *szName)

@@ -1,23 +1,16 @@
 #include "GAM.h"
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/ToolCam.h"
-#include "SPO.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
 #include "MTH/MTH_fx19.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
-#include "GAM/InitEnum.h"
 #include "GAM/ZeMem.h"
 #include "GAM/MainChar.h"
+#include <string.h>
 
 extern HIE_tdxHandleToSuperObject	g_hOldTargetedPerso;
 
-
 CAM_tdstCameraConstants CAM_g_stCameraConstants;
 CAM_tdstCameraConstants CAM_g_stCopyCameraConstants;
-
 
 /* 0x00442940 */
 void CAM_fn_vLoadCameraConstants(void)
@@ -69,15 +62,15 @@ void CAM_fn_vLoadCameraConstants(void)
 	CAM_g_stCameraConstants.wFlags = 0;
 }
 
-
 /* 0x00442AA0 */
 unsigned long CAM_fn_ulCineinfoSizeOf(void)
 {
     return 0x258;
 }
 
-/* 0x00442AB0 */
 extern void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo);
+
+/* 0x00442AB0 */
 void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
 {
 	if (_p_stObject==NULL)
@@ -178,9 +171,7 @@ void CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject)
 	M_GameFreeInHLM(_p_stObject->h_Cineinfo);
 }
 
-
 /* 0x00442E40 */
-extern void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo);
 void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
 {
     if (g_ucIsEdInGhostMode)
@@ -241,9 +232,6 @@ void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
     }
 }
 
-void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera);
-
-
 /* 0x00443070 */
 void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectTreeInit_ _eObjectInit)
 {
@@ -253,7 +241,6 @@ void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, enum tdeObje
 		M_GameFatalError(E_uwGameMiniStructNull);
 }
 
-
 /* 0x004430E0 */
 void CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
@@ -261,7 +248,6 @@ void CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct
            _p_stObjectSrc->h_Cineinfo->hInit,
            sizeof(struct tdstInternalStructurCineinfo_));
 }
-
 
 /* 0x00443100 */
 struct HIE_tdstSuperObject_ *CAM_fn_hCineInfoGetSuperObjectTargeted(
@@ -276,7 +262,6 @@ unsigned char CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCin
 	return (_hIntCineinfo -> cChannel);
 }
 
-
 /* 0x00443120 */
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
 {
@@ -284,8 +269,6 @@ unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCinein
 }
 
 /* 0x00443130 */
-#include <string.h>
-void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_ *, struct HIE_tdstSuperObject_ *);
 void CAM_fn_vSetCineinfoCurrentFromInit(MS_tdxHandleToCineinfo _hCineinfo)
 {
 	struct HIE_tdstSuperObject_ *hSave = NULL;
@@ -333,7 +316,6 @@ void CAM_fn_vSetCineinfoWorkFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
 	*_hCineinfo->hWork = *_hCineinfo->hVisibility;
 }
 
-
 /* 0x00443220 */
 void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera)
 {
@@ -344,7 +326,6 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera)
 	LST2_M_DynamicInitElement(p_stTempNodeCamera);
 	LST2_M_DynamicAddTail(&g_stEngineStructure.hCameraList,p_stTempNodeCamera);
 }
-
 
 /* 0x00443290 */
 MTH3D_tdstVector *fn_p_CineinfoGetSightAxis(MS_tdxHandleToCineinfo _hCineinfo)
@@ -410,7 +391,6 @@ void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo	_hCineinfo)
     if(ulIndex < C_ucNbOfCheckedSpeeds)
 		return;
 
-
     p_stVectorPos = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCineinfo->hWork->hSuperObjectTargeted));
     xBaseTime     = (MTH_tdxReal)0.03f;
 
@@ -422,14 +402,12 @@ void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo	_hCineinfo)
     }
 }
 
-
 /* 0x00443430 */
 void CAM_fn_vRemindSpeed(MS_tdxHandleToCineinfo	_hCineinfo,MTH_tdstMove *_p_Speed)
 {
     memmove(_hCineinfo->AveragePosition.a_CheckedSpeed, &_hCineinfo -> AveragePosition.a_CheckedSpeed[1], (C_ucNbOfCheckedSpeeds - 1) * sizeof (MTH3D_tdstVector) );
     MTH3D_M_vCopyVector (&_hCineinfo->AveragePosition.a_CheckedSpeed[C_ucNbOfCheckedSpeeds - 1], MTH_M_p_stMoveGetLinear(_p_Speed));
 }
-
 
 /* 0x00443470 */
 void CAM_fn_vRemindPos(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdstMove *_p_Pos)
@@ -438,14 +416,12 @@ void CAM_fn_vRemindPos(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdstMove *_p_Pos)
     MTH3D_M_vCopyVector (&_hCineinfo->AveragePosition.a_CheckedPos[C_ucNbOfCheckedSpeeds - 1], MTH_M_p_stMoveGetLinear (_p_Pos));
 }
 
-
 /* 0x004434B0 */
 void CAM_fn_vRemindTime(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal _dt)
 {
     memmove(_hCineinfo->AveragePosition.a_CheckedTime, &_hCineinfo->AveragePosition.a_CheckedTime[1] , (C_ucNbOfCheckedSpeeds - 1) * sizeof(float));
     _hCineinfo->AveragePosition.a_CheckedTime[C_ucNbOfCheckedSpeeds - 1] = _dt;
 }
-
 
 /* 0x004434E0 */
 void CAM_fn_vAverageSpeed(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,MTH3D_tdstVector *p_result)
@@ -508,7 +484,6 @@ void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTime
         MTH3D_M_vDivScalarVector( p_result, p_result, xCurrentTime);
 }
 
-#include "acp_base.h"
 typedef char CAM_ct_assert_constants_size[(sizeof(CAM_tdstCameraConstants) == 0x80) ? 1 : -1];
 
 /* 0x00442F80 */
@@ -561,7 +536,6 @@ void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_
 {
     _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
 }
-
 
 /* 0x00443790 */
 void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo)

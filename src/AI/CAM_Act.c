@@ -1,22 +1,8 @@
-#include <stddef.h>
-
-#include "AI.h"
 #include "AI/ActConst.h"
-#include "AI/CFast.h"
-#include "AI/ConvAct.h"
-#include "AI/Action.h"
-#include "AI/ProtAct.h"
 #include "AI/ActParam.h"
-#include "AI/Intell.h"
-#include "AI/CAM_Base.h"
 #include "AI/CAM_Tool.h"
 #include "GAM.h"
-#include "POS.h"
-#include "SPO.h"
-#include "MTH/MTH3D.h"
-
-#include "MEC/DNMMth.h"
-
+#include <stddef.h>
 
 /* 0x00505160 */
 void fnv_MoveAToB

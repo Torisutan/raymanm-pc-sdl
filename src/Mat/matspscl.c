@@ -1,7 +1,5 @@
-#include "cpa_std.h"
 #include "Mat/MatPriv.h"
 #include "Mat/matspscl.h"
-#include "POS/PosProto.h"
 
 /* 0x00524360 */
 void FUN_00524360(void)
@@ -232,7 +230,6 @@ void MAT_fn_vGetScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_
     case MAT_eTransform_RotationScale:
         MTH3D_M_vCopyVector(_p_stScaleVector, &_hTransform->stScaleVector);
         break;
-
 
     }
 }

@@ -1,8 +1,6 @@
-#include "GLI/Specif/PC_Globals.h"
-#include "GLI/GLD.h"
 #include "GLD/Specif/DevVpt.h"
+#include <stddef.h>
 #include "GLI/PixFmt.h"
-#include <string.h>
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -32,18 +30,13 @@ static GLD_tdstPixelFormat GLD_g_aDEFstDefinedPixelFormats[GLI_PC_C_lMaxDefinedP
 };
 static short GLD_g_xNumberOfDefinedPixelFormats = 19;
 
-#include "POS.h"
-#include "GLI.h"
-
 #include "GLI/Specif/PC_DevInfo.h"
-
 
 /* 0x00424940 */
 void GLD_vSetDefinedPixelFormat ( GLD_tdpstPixelFormat p_stPixelFormat, ACP_tdxIndex xPixelFormatNumber )
 {
     *p_stPixelFormat = GLD_g_aDEFstDefinedPixelFormats[xPixelFormatNumber];
 }
-
 
 /* 0x00424960 */
 ACP_tdxBool GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixelFormat,
@@ -56,7 +49,6 @@ ACP_tdxBool GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixelFormat,
     GLD_vSetDefinedPixelFormat(p_stDstPixelFormat, (ACP_tdxIndex)GLI_g_stCaps.ucPrimarySurfacePixelFormat);
     return 1;
 }
-
 
 /* 0x00424990 */
 void GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelFormat,
@@ -94,7 +86,6 @@ void GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelFormat,
     }
 }
 
-
 /* 0x00424AE0 */
 void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer,
                                                    unsigned char *p_ucSrcBuffer,
@@ -116,12 +107,6 @@ void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer,
     }
 }
 
-
-
-
-
-
 unsigned char GLD_PC_g_a_ucRgbScanline[0x8000] = { 0 };
 unsigned char GLD_PC_g_a_ucFloatRgbScanline[0x8000] = { 0 };
-
 

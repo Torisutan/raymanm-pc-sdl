@@ -1,18 +1,9 @@
 #include <ctype.h>
-#include <string.h>
 
-#include "AI.h"
-#include "AI/ActConst.h"
-#include "AI/CFast.h"
 #include "AI/ConvAct.h"
 #include "AI/Action.h"
-#include "AI/ProtAct.h"
-#include "AI/StrIntel.h"
-#include "AI/Intell.h"
 #include "AI/ActParam.h"
-#include "GAM.h"
-
-#include "AI/ConvCst.h"
+#include <string.h>
 
 /* 0x004EB430 */
 tdstNodeInterpret *fn_p_stDefaultActionInit(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)

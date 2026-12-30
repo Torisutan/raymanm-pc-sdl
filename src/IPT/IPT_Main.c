@@ -1,6 +1,5 @@
 #define __ERROR_STRINGS__
 #define D_IPT_Input_VariableDefine
-#include <SDL3/SDL_stdinc.h>
 #include "IPT/IPT.h"
 #undef D_IPT_Input_VariableDefine
 #include "IPT/Specif/PC_Kwan.h"
@@ -12,13 +11,6 @@
 #undef D_IPT_Input_VariableDefine
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
-#include "IPT/IPT_KDef.h"
-#include "ERM/CpaError.h"
-#include "MMG/CpaMmg.h"
-#include "IPT/MemIPT.h"
-#include "IPT/IPT_Cmd.h"
-#include <string.h>
-
 
 struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[] =
 {
@@ -320,28 +312,17 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
     IPT_fn_bIsKeyWordValid_SequencePadEnd
 };
 
-
-#include "IPT/IPT_Def.h"
-
 #define IPT_PC_ulMemSizeStash LST2_M_DynamicGetNumberOfElements(&IPT_g_hInputStructure.hEntryElement)
 
-
-
 #include "GLI/Memory.h"
-
-
-
-void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
-
+#include <string.h>
 
 /* 0x00403B00 */
-
 
 unsigned char IPT_g_bInputEnabled = 1;
 
 char *IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 char *DAT_005AD300 = " ,.;:?/-+&!";
-
 
 /* 0x004037B0 */
 void IPT_fn_vFirstInitInput(void)
@@ -452,8 +433,6 @@ void IPT_fn_vDesinitInput(void)
         INO_fn_wInvalidateHandle(&IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
     INO_fn_vRelease();
 }
-
-
 
 /* 0x00403B80 */
 void IPT_fn_vDesinitInputWhenLoadSnapshot()
@@ -572,10 +551,8 @@ void IPT_fn_vActivateAllEntryElements(void)
     }
 }
 
-
 #if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 #endif
-
 
 /* 0x00403D70 */
 void IPT_fn_vDesactivateAllEntryElements(void)
@@ -789,7 +766,6 @@ unsigned char IPT_fn_bModifyIPTAction(IPT_tdstEntryElement *_hElementToChange,
 
 #if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 #endif
-
 
 /* 0x00404270 */
 void IPT_fn_vResetIPTValueToDefault(IPT_tdxHandleToEntryElement _hElement)
@@ -1015,14 +991,6 @@ char *IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFren
     return p_szName;
 }
 
-
-
-#include "AI/GSParam.h"
-#include "AI/ProtFild.h"
-
-#include "acp_base.h"
-#include "IPT/IPT_Str.h"
-#include <stddef.h>
 typedef char IPT_ct_assert_HistoricElement_size[(sizeof(IPT_tdstHistoricElement) == 6) ? 1 : -1];
 typedef char IPT_ct_assert_KeyWordElement_size[(sizeof(IPT_tdstKeyWordElement) == 0xC) ? 1 : -1];
 typedef char IPT_ct_assert_EntryElement_size[(sizeof(IPT_tdstEntryElement) == 0x1C) ? 1 : -1];
@@ -1031,7 +999,6 @@ typedef char IPT_ct_assert_xAnalog_off[(offsetof(IPT_tdstEntryElement, xAnalogic
 typedef char IPT_ct_assert_Input_KeyboardType[(offsetof(IPT_tdstInput, ucKeyboardType) == 0x16B0) ? 1 : -1];
 typedef char IPT_ct_assert_Input_EventHistoric[(offsetof(IPT_tdstInput, hEventHistoric) == 0x16D0) ? 1 : -1];
 typedef char IPT_ct_assert_Device_size[(sizeof(IPT_tdstDevice) == 0x124) ? 1 : -1];
-
 
 /* 0x00404510 */
 unsigned char IPT_fn_ucScanForAnASCIIKey(void)

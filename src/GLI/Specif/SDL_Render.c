@@ -3,12 +3,12 @@
  * Copies to the card cannot be made while something is drawn. So the draws of a frame are collected with the state each one has,
  * and go to the card in one command buffer: first the copies, then the draws. docs/RENDERER.md has what the game uses. */
 
-#include <stddef.h>
-#include <stdlib.h>
-#include <string.h>
 #include "GLI/Specif/SDL_Render.h"
 #include "GLI/Specif/SDL_Shaders.h"
 #include "app/regress.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
 
 /* the two constant blocks of GLI/Specif/SDL_Render.hlsl */
 typedef struct tdstVertexConstants_

@@ -1,155 +1,24 @@
-#include <SDL3/SDL_stdinc.h>
 #include "GAM/Edition.h"
 #include "FON/FonPub.h"
-#include "COL/COL.h"
-#include <string.h>
 #include "AI/Procedu1.h"
 #include "AI.h"
 #include "AI/Specif/PC_Procedur.h"
-#include "AI/Action.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
-#include "GAM.h"
 #include "GAM/ZdxStuff.h"
-#include "GAM/Actions/StdGame.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "AI/ProtVar.h"
-#include "GAM/GameEng.h"
-#include "AI/StrIntel.h"
-#include "AI/EnumType.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
-#include <ctype.h>
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "AI/DataRay2.h"
 #include "AI/Procedur.h"
-#include "AI/GSParam.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/ToolCam.h"
-#include "AI/CAM_Tool.h"
-#include "GAM/TYPECAM.H"
-#include "SPO.h"
-#include "GAM/Actions/MSMag.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/effect.h"
-#include "GAM/Actions/MSSound.h"
-#include "SND/sndtype.h"
-#include "SND/sndreal.h"
-#include "GAM/HitPts.h"
-#include "GAM/Caps.h"
-#include "GLI/Camera.h"
-#include "GLI/light.h"
-#include "GAM/Micros.h"
 #include "MEC/MECPfm.h"
-#include "AI/WPgraphe.h"
-#include "GAM/Actions/MSlight.h"
-#include "AI/CAM_Tool.h"
-#include "GEO/GeoObj.h"
-#include "MEC/DNMSurSt.h"
-#include "MEC/MECTools.h"
-#include "GMT/GmtFunct.h"
-#include "SCT/Sector.h"
-#include "SCT/SectExt.h"
-#include "MTH/MTH_flt.h"
-#include "AI/ActTable.h"
-#include "AI/Intell.h"
 #include "MEC/MecBase.h"
-#include "GAM/Clock.h"
 #include "IPT/IPT_Main.h"
-#include "IPT/IPT_Def.h"
-#include "GAM/STRUCTUR/State.h"
-#include "GAM/PlayAnim/Anim.h"
-#include "GAM/MainChar.h"
-#include "GAM/Family.h"
-#include "GAM/Actions/Brain.h"
-#include "FIL/Specif/PC_File.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "HIE/HieSpObj.h"
-#include "SPO/HieDef.h"
-#include "GAM/Actions/3dData.h"
 #include "AI/AITools.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
-#include "AI/CFast.h"
-#include "MGT/MGTProto.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
-#include "GLI/watrplan.h"
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "MEC.h"
-#include "GAM/Objinit.h"
-#include "GAM/ia_dnm.h"
-#include "GAM/ObjsTbls.h"
-#include "GAM/ChanList.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/ActConst.h"
-#include "AI/DsgMem.h"
-#include "GLI/Material.h"
-#include "AGO/AGO_pub.h"
 #include "GAM/GamOpt.h"
-#include "AI/GSParam.h"
-#include "SND/sound3D.h"
-#include "GAM/Basic.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GLD/GLD_Pub.h"
-#include "GEO/Element.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "GAM/PlayAnim.h"
-#include "AI/CAM_Base.h"
-#include "HIE/HieSpObj.h"
-#include "RAY/Specif/PC_Light.h"
 #include "SPO/HieExt.h"
-#include "GAM/TextFrmt.h"
-#include "MOR/MOR.h"
-#include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Specif/InitRast.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "MEC/dnmdynam.h"
-#include "GAM/Micros.h"
-#include "SND/sndldbin.h"
-#include "SND/Specif/PC_Sndldbin.h"
-#include "MTH/MTH_Real.h"
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "GLI/Memory.h"
-#include "GAM/STRUCTUR/Objects.h"
-#include "POS/PosPubSt.h"
-#include "IPT/IPT_Str.h"
-#include "COL/CollObj.h"
-#include "GAM/ZdxStuff.h"
 #include "GAM/GameDisp.h"
 #include "GAM/Specif/PC/LoadGame.h"
 #include "IPT/IPT_Pad.h"
 #include "Mat/matsp.h"
 #include "Mat/matsprot.h"
 #include "TXT/DisplayText.h"
-
-extern void AI_vComputeNewRotationMatrix(MAT_tdstTransformation* hMatrix, MTH3D_tdstVector stImposedAxis, MTH3D_tdstVector stProposedAxis, unsigned short uwMode);
-
-
-
-
 
 /* 0x004C8A80 */
 tdstNodeInterpret *fn_p_stCustomBitsProc(
@@ -636,7 +505,6 @@ void AI_vComputeNewRotationMatrix(MAT_tdstTransformation* hMatrix, MTH3D_tdstVec
 		MAT_fn_vSetRotationVectors(hMatrix, &stImposedAxis, &stJ, &stK);
 	}
 }
-
 
 /* 0x004CABD0 */
 tdstNodeInterpret *fn_p_st3DProc(
@@ -1151,11 +1019,12 @@ tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
-
 unsigned char AI_g_ucLastMarioPadUsed = 0;
 
-extern long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 #include "GAM/Input.h"
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
 
 /* 0x004CE880 */
 tdstNodeInterpret *fn_p_stReadAnalogJoystickMario(

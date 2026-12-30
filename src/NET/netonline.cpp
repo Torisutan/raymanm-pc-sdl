@@ -1,8 +1,6 @@
 #include "NET/netonline.hpp"
-#include <stdio.h>
 #include "NET/netonline.h"
-
-void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int, int, int, int, char *, int, char *, char *, char *);
+#include <stdio.h>
 
 CNetService *NET_g_poService = NULL;
 

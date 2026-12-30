@@ -1,5 +1,4 @@
 #include "NET/netgamehost.hpp"
-#include "NET/netsession.h"
 
 /* 0x0055F6D0 */
 bool clGameModule::fn_bUpdateBases(void)

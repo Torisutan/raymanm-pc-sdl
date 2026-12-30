@@ -1,13 +1,9 @@
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/GLI_BigGlobals.h"
 #include "GLI/Material.h"
 #include "GLI/watrplan.h"
 #include "GLI/matstack.h"
-#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/SDL_Render.h"
-#include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GAM/Clock.h"
 #include "GAM/GameITF.h"
@@ -19,8 +15,6 @@
 #include "TMR/TimerPrv.h"
 
 long g_lGliInit = 0;                                 /* 0x005C0294 */
-
-
 
 /* 0x0040D9A0 */
 long GLI_xIsGliInit(void)

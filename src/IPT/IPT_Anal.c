@@ -1,30 +1,18 @@
 #include "IPT/IPT.h"
-#include "IPT/Specif/PC_Kwan.h"
 #include "IPT/IPT_Anal.h"
-#include "IPT/IPT_Kwan.h"
 #include "IPT/Specif/PC_Anal.h"
 #include "IPT/IPT_Hist.h"
 #include "GAM.h"
-#include "ERM/CpaError.h"
 
 IPT_tdstEntryElement   *DAT_007C7130;
 IPT_tdstKeyWordElement *IPT_g_hNextParameter;
-
 
 #include "INO/INO.h"
 
 #define IPT_PC_wPollDevice(hDevice) INO_M_wReadDevice((INO_tdstDevice *)(hDevice))
 
-#include <stdio.h>
-#include <stdlib.h>
-#include "GLI/GLD.h"
-#include "FIL/FIL_Pub.h"
-#include <limits.h>
-#include <stdlib.h>
-#include "IPT/IPT_KDef.h"
 #include "INO/Specif/PC_INO.h"
-#include "IPT/IPT_Main.h"
-
+#include <limits.h>
 
 /* 0x00406E30 */
 void IPT_fn_vReadInput(unsigned int ulCurrentTime)
@@ -115,8 +103,6 @@ long IPT_fn_lHowManyFrame(IPT_tdstEntryElement *hEntryElement)
 }
 
 /* 0x00407030 */
-
-/* 0x00407030 */
 unsigned long IPT_fn_ulHowManyAbsoluteFrame(IPT_tdstEntryElement *hEntryElement)
 {
     return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
@@ -130,13 +116,6 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
     return 0.0f;
 }
 
-#include "GAM/STRUCTUR/Engmode.h"
-#include <limits.h>
-
-
-
-
-
 /* 0x00406FB0 */
 long IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
@@ -145,7 +124,6 @@ long IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
     return IPT_C_FALSE;
 }
 
-
 /* 0x00406FF0 */
 long IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 {
@@ -153,8 +131,6 @@ long IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
         return IPT_C_FALSE;
     return IPT_C_TRUE;
 }
-
-
 
 /* 0x00407070 */
 unsigned char IPT_fn_bAKeyJustPressed(void)

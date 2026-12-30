@@ -1,15 +1,7 @@
-#include <SDL3/SDL_stdinc.h>
 #include "FON/FonPub.h"
-#include "cpa_std.h"
-#include "AI/StrIntel.h"
-#include "HIE/HieSpObj.h"
 #include "AI/Intell.h"
 #include "AI/AITools.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/STRUCTUR/Objects.h"
-#include "GAM/Actions/MSlight.h"
 #include "GLI/light.h"
-#include "GLI/Material.h"
 #include "AI/AIMacros.h"
 #include "AI/FuncRay2.h"
 #include "GAM/Demos.h"
@@ -17,38 +9,22 @@
 #include "MEC/MecBase.h"
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
-#include "AI/Array.h"
 #include "COL/CollObj.h"
 #include "AI/ConvProc.h"
-#include "AI/EnumVar.h"
 #include "AI/WPgraphe.h"
 #include "AI/DataRay2.h"
 #include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "GAM/SOL.h"
 #include "GAM/Actions/3dData.h"
-#include "GLD/GLD_Pub.h"
-#include "AI/GSParam.h"
-#include "POS/PosPubSt.h"
-#include "MTH/MTH3D.h"
 #include "SPO/HieExt.h"
 #include "GAM/ZdxStuff.h"
 #include "AI/List.h"
 #include "GAM/Specif/PC/Demos.h"
-#include "Mat/MatPriv.h"
 #include "RAY/Specif/PC_Light.h"
 #include "SPO/HieSpObj.h"
 
-extern void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p_stCoordinatesAfter, tdeProcedureId _eProcId);
-
-
-extern tdstNodeInterpret *fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue, MTH3D_tdstVector *p_stMove, HIE_tdstSuperObject *hSpo, unsigned char ucNbArrays);
-
 #include "AI/AI_Erm.h"
-
-#include "AI/AI_Erm.h"
-
-
 
 /* 0x004D1290 */
 tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
@@ -282,7 +258,6 @@ tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPers
     return p_stTree;
 }
 
-
 /* 0x004D1B60 */
 tdstNodeInterpret *fn_p_stSetLight(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -330,7 +305,6 @@ tdstNodeInterpret *fn_p_stSetLight(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	}
 	return p_stTree;
 }
-
 
 /* 0x004D2100 */
 tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -692,7 +666,6 @@ tdstNodeInterpret* fn_p_stPlayAutoDemo(HIE_tdstSuperObject* p_SuperObjPerso, tds
     return p_stTree;
 }
 
-
 /* 0x004D2FA0 */
 tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -1013,8 +986,6 @@ tdstNodeInterpret *fn_p_stSetSPOCoordinates(HIE_tdstSuperObject *p_SuperObjPerso
 	return p_stTree;
 }
 
-extern tdstNodeInterpret *fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stParam, MAT_tdstTransformation *p_stLocalSPORotation, HIE_tdstSuperObject *_hSpo, unsigned char _ucNbArrays);
-
 /* 0x004D3990 */
 tdstNodeInterpret *fn_p_stSPORotate(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -1195,7 +1166,6 @@ tdstNodeInterpret *fn_p_stSPORotateToIdentity(HIE_tdstSuperObject *p_SuperObjPer
 	return p_stTree;
 }
 
-
 /* 0x004D40B0 */
 tdstNodeInterpret *fn_p_stSPOChangeSighting(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -1323,7 +1293,6 @@ tdstNodeInterpret *fn_p_stSPOChangeSighting(HIE_tdstSuperObject *p_SuperObjPerso
 	return fn_v_RotateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stRotation, hSpo, ucNbArrays);
 }
 
-
 /* 0x004D49D0 */
 void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks *_hSOL, MTH3D_tdstVector *_p_stCoordinatesAfter, tdeProcedureId _eProcId)
 {
@@ -1447,7 +1416,6 @@ tdstNodeInterpret *fn_p_stSubAnimProc(HIE_tdstSuperObject *p_SuperObjPerso, tdst
 	}
 	return p_stTree;
 }
-
 
 /* 0x004D4DA0 */
 tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -1642,7 +1610,6 @@ tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso,
     }
     return p_stTree;
 }
-
 
 /* 0x004D5240 */
 tdstNodeInterpret *fn_p_stCallSubRoutine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)

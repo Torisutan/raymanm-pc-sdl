@@ -1,7 +1,6 @@
-#include <stdio.h>
-
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/Edition.h"
+#include <stdio.h>
 
 GAM_tdeEdition GAM_g_eEdition = GAM_eRaymanM;
 

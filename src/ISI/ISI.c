@@ -1,8 +1,5 @@
-#include "cpa_std.h"
 #include "ISI/ISI.h"
 #include "HMU.h"
-#include "ISI/Specif/PC_Func.h"
-
 
 typedef struct ISI_tdstColor_
 {

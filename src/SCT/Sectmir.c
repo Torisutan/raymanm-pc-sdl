@@ -1,28 +1,12 @@
-#include "SND/SND.h"
 #include "GLI/light.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
-#include "GLI.h"
 #include "GLI/send.h"
 #include "GLI/watrplan.h"
-#include "GLI/GLD.h"
-#include "GLI/Camera.h"
 #include "GLI/Object.h"
-#include "POS.h"
 #include "AGO/AGO.h"
-#include "SPO/HieMtStk.h"
 #include "SPO/HieExt.h"
-#include "GLD/GLD_Pub.h"
 #include "SPO/HieDraw.h"
-#include "GEO.h"
-#include "SCT/Sector.h"
-#include "SCT/Specif/PC_Sectmir.h"
 #include "SCT/SectExt.h"
-#include "MTH/MTH3D.h"
-#include "GEO/GeoObj.h"
 #include "GEO/Culling.h"
-#include "GAM/GameEng.h"
-#include <stdlib.h>
 #include "IPO/IPOFunct.h"
 #include "PO/POProto.h"
 #include "Mat/MatPriv.h"
@@ -39,6 +23,7 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "IPO/IPO.h"
+#include <stdlib.h>
 
 /* 0x0053CB90 */
 void SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_stSourceMatrix,

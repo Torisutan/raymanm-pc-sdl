@@ -1,5 +1,4 @@
 #include "NET/netgame.hpp"
-#include "NET/netsession.h"
 
 char             *NET_g_szLocalAddress = NULL;
 clOnlineClient *NET_g_poOnlineClient = NULL;

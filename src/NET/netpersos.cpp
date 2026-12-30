@@ -2,8 +2,6 @@
 
 extern "C"
 {
-#include "GAM/Actions/StdGame.h"
-#include "GAM/Always.h"
 }
 
 CPersoPort *NET_g_poPersoPort = NULL;

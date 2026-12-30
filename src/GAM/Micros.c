@@ -1,23 +1,10 @@
 #define D_MSSound_StructureDefine
-#include <string.h>
 #include "GAM.h"
 #include "SND/SND.h"
-#include "POS.h"
 #include "MEC.h"
-#include "GAM/Always.h"
-#include "GAM/Actions/MSSound.h"
-#include "SCT/Sector.h"
-#include "GAM/Actions/SectInfo.h"
 #include "GAM/Micros.h"
 #include "GAM/MainChar.h"
 #include "SCT/SectExt.h"
-#include "GAM/Actions/MS_Micro.h"
-#include "MTH/MTH_Real.h"
-#include "SND/sndreal.h"
-#include "SND/sndldbin.h"
-#include "SND/Specif/PC_Sndldbin.h"
-#include "SND/sndspace.h"
-#include "HIE/HieSpObj.h"
 
 SND_tdstBlockEvent *ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
 
@@ -33,17 +20,7 @@ long g_lSoundVolumeLineMusic = -1;
 long g_lSoundVolumeLineAmbiance = -1;
 long g_lSoundVolumeLineMenu = -1;
 
-extern unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId);
-extern int fn_bObjectTypeAnimationLink(int objet, int micro);
-int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
 int FUN_0043D440(int s32_ObjectId, RollOffParam* pst_RollOff);
-extern void fn_vRetObjectExtraCoefNull(int s32_Unused, SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
-extern int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
-
-extern int fn_s32ObjectTypeAnimationVX(int s32_ObjectId);
-extern int fn_s32ObjectTypeAnimationVY(int s32_ObjectId);
-extern int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
-extern int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 
 /* 0x0043CB40 */
 void RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
@@ -137,8 +114,6 @@ HIE_tdstSuperObject* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     }
     return h_Answer;
 }
-
-HIE_tdstSuperObject* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
 
 /* 0x0043CC60 */
 int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
@@ -262,9 +237,7 @@ int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
     return 1;
 }
 
-
 /* 0x0043D1F0 */
-HIE_tdstSuperObject* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
 int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector)
 {
     MTH3D_tdstVector st_Vertex;
@@ -330,7 +303,6 @@ int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVect
 }
 
 /* 0x0043D2E0 */
-int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -343,7 +315,6 @@ int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
 }
 
 /* 0x0043D310 */
-int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -356,7 +327,6 @@ int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
 }
 
 /* 0x0043D340 */
-int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -405,7 +375,6 @@ int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
 }
 
 /* 0x0043D400 */
-int fn_bObjectTypeAnimationLink(int objet, int micro);
 int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId)
 {
     return fn_bObjectTypeAnimationLink(s32_Unused, s32_MicroId);
@@ -417,10 +386,11 @@ int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, RollOffPara
     return FUN_0043D440(s32_ObjectId, pst_RollOff);
 }
 
-/* 0x0043D550 */
-#include <stdio.h>
-#include "SND/sndactor.h"
 #include "SND/sndslider.h"
+#include <stdio.h>
+#include <string.h>
+
+/* 0x0043D550 */
 int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
     sprintf(pch_String, "Object type music n\xb0 %d\n", s32_ObjectId);

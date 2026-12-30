@@ -1,6 +1,5 @@
 #include "NET/netserver.hpp"
 #include <stdlib.h>
-#include <string.h>
 
 CServerSession *NET_g_poServerSession = NULL;
 

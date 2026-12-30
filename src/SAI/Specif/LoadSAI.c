@@ -1,5 +1,4 @@
 /* SAI/Specif/LoadSAI.c -- the list of the saved values from the image of an area */
-#include "cpa_std.h"
 #include "SAI/SAI.h"
 #include "SAI/Specif/LoadSAI.h"
 

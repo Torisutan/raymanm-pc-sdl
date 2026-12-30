@@ -1,25 +1,10 @@
-#include "GAM/PlayAnim.h"
-#include "COL/Inters.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MEC.h"
-#include "POS.h"
-#include <math.h>
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "GAM.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 #include "Mat/matsprot.h"
 
-
-
-
 void MEC_fn_vInertiaCoeff(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT,
 	MTH_tdxReal xInertiaX, MTH_tdxReal xInertiaY, MTH_tdxReal xInertiaZ,
 	POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix);
-
-
 
 /* 0x005366E0 */
 void MEC_fn_vInertiaCoeff(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT,
@@ -247,7 +232,6 @@ POS_tdxHandleToPosition hInvMatrix
     p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
     MTH3D_M_vSubVector ( &stTranslation, p_stCurrentPosition, p_stPreviousPosition);
 
-
     if (DNM_M_bDynamicsIsRelativeImposeSpeed(p_stDynamic) && !MTH3D_M_bIsNullVector(&stTranslation))
     {
         MEC_fn_vInvertMatrix (p_stDynamic,hInvMatrix,hMatrix);
@@ -294,7 +278,6 @@ void MEC_fn_vAddSpeed
 	p_stPreviousPosition = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
 	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
 	MTH3D_M_vSubVector ( &stTranslation, p_stCurrentPosition, p_stPreviousPosition);
-
 
 	if (DNM_M_bDynamicsIsRelativeAddSpeed(p_stDynamic) && !MTH3D_M_bIsNullVector(&stTranslation))
 	{
@@ -405,7 +388,6 @@ void MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_
 	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
 	p_stPreviousPosition = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
 	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
-
 
 	if (DNM_M_bDynamicsIsLimitX(p_stDynamic))
 	{

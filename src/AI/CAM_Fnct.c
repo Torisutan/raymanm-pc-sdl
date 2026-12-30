@@ -1,33 +1,18 @@
-#include <stddef.h>
-
-#include "MTH/MTH3D.h"
-#include "SPO.h"
-#include "POS.h"
 #include "AI.h"
-#include "AI/ProtFunc.h"
 #include "AI/CAM_Base.h"
 #include "GAM.h"
 #include "GAM/ToolCam.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/TYPECAM.H"
-#include "GAM/Actions/SectInfo.h"
-#include "AI/StrIntel.h"
-#include "HIE/HieSpObj.h"
-#include "MEC/ParsData.h"
 
 struct tdstCineinfo_;
 
 #include "SCT/SectExt.h"
-#include "MEC.h"
 
 #include "AI/CAM_Tool.h"
 #include "AI/CAM_Vis.h"
-#include "GAM/Macros.h"
-#include "GLI/Vpt3D.h"
-#include "GLI/Camera.h"
 #include "GLI/Specif/PC_BigGlobals.h"
 #include "AI/CAM_Fnct.h"
 #include "GLI/Specif/PC_Quads.h"
+#include <stddef.h>
 
 extern char cRefAxisIsAlreadyComputed;
 
@@ -66,7 +51,6 @@ MTH_tdxReal CAM_fn_xGetARealParameter
     return xValue;
 }
 
-
 /* 0x00500CB0 */
 MTH3D_tdstVector *CAM_fn_p_stGetAVectorParameter
 (
@@ -101,7 +85,6 @@ MTH3D_tdstVector *CAM_fn_p_stGetAVectorParameter
 
     return p_stValue;
 }
-
 
 /* 0x00500CF0 */
 tdstNodeInterpret *CAM_fn_p_stGetVectorParameter(
@@ -157,7 +140,6 @@ tdstNodeInterpret *CAM_fn_p_stGetVectorParameter(
 
     return(p_stTree);
 }
-
 
 /* 0x00500DF0 */
 tdstNodeInterpret *CAM_fn_p_stGetRealParameter(
@@ -321,7 +303,6 @@ tdstNodeInterpret *CAM_fn_p_stGetRealParameter(
 	return(p_stTree);
 }
 
-
 /* 0x00501110 */
 tdstNodeInterpret *CAM_fn_p_stGetTargetedSuperObject(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -367,7 +348,6 @@ tdstNodeInterpret *CAM_fn_p_stGetTargetedSuperObject(
 	return(p_stTree);
 }
 
-
 /* 0x005011C0 */
 tdstNodeInterpret *CAM_fn_p_stGetTypeOfViewport(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -412,9 +392,7 @@ tdstNodeInterpret *CAM_fn_p_stGetTypeOfViewport(
 	return(p_stTree);
 }
 
-
 extern char cNoDynChangeTheta;
-
 
 /* 0x00501280 */
 tdstNodeInterpret *CAM_fn_p_stGetSectorCameraType(
@@ -440,7 +418,6 @@ tdstNodeInterpret *CAM_fn_p_stGetSectorCameraType(
 	);
 	return(p_stTree);
 }
-
 
 /* 0x005012D0 */
 tdstNodeInterpret* CAM_fn_p_stGetCameraOfViewport(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
@@ -500,7 +477,6 @@ tdstNodeInterpret *CAM_fn_p_stComputeTargetWithTgtPerso(
     return p_stTree;
 }
 
-
 /* 0x005014C0 */
 tdstNodeInterpret *CAM_fn_p_stComputeCurrentTarget(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -524,9 +500,7 @@ tdstNodeInterpret *CAM_fn_p_stComputeCurrentTarget(
     return (p_stTree);
 }
 
-
 extern char cCanTestStatic;
-
 
 /* 0x00501520 */
 tdstNodeInterpret *CAM_fn_p_stGetBestPos(
@@ -581,7 +555,6 @@ tdstNodeInterpret *CAM_fn_p_stGetBestPos(
     return(p_stTree);
 }
 
-
 /* 0x005016E0 */
 tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
@@ -615,7 +588,6 @@ tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPe
     return p_stTree;
 }
 
-
 /* 0x00501690 */
 tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
@@ -632,7 +604,6 @@ tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_Supe
     p_stValue->uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
-
 
 /* 0x00501790 */
 void fn_vGetViewportCoordinates(MTH3D_tdstVector* pDestination2D, MTH3D_tdstVector* pWorldPoint, GLD_tdstViewportAttributes* _p_stViewport)

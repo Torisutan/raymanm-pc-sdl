@@ -1,39 +1,19 @@
 #include "SPO.h"
 #include "GAM/Edition.h"
 #include "HIE/Specif/PC_HiePick.h"
-#include "HIE/Specif/PC_HieDraw.h"
-#include "HIE/HieSpObj.h"
-#include "POS.h"
-#include "POS/PosProto.h"
-#include "MTH/MTH_flt.h"
-#include "GEO.h"
-#include "GEO/GeoBdVol.h"
 #include "GLI/light.h"
-#include "GLI.h"
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/sprite.h"
-#include "GLI/watrplan.h"
 #include "GLI/Object.h"
 #include "PO/POProto.h"
 #include "IPO/IPOFunct.h"
-#include "GLI/VisuSet.h"
-#include "GEO/MMGGEO.h"
-#include "MMG/CpaMmg.h"
-#include "ERM/CpaError.h"
-#include "GEO/ErrGEO.h"
-#include "GLD/GLD_Pub.h"
 #include "GEO/Culling.h"
-#include "GLI/Vpt3D.h"
-#include "HDL/HDL.h"
-#include "GLI/GLI_BigGlobals.h"
 #include "SPO/HieDrw.h"
 #include "SPO/HieDraw.h"
-#include "GLI/GLI_Defn.h"
 #include "GLI/VisuaSet.h"
 #include "IPO/IPO_RLI.h"
 
 POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;
-
 
 ACP_tdxIndex g_xFixIndex	= 0;
 ACP_tdxIndex g_xFixIndexSave	= 0;
@@ -45,45 +25,21 @@ float g_xPercent;
 
 ACP_tdxBool bViewingInMirror;
 
-#include "GAM/Actions/StdGame.h"
-
-
-
 #include "SPO/HieExt.h"
 
-#include "ISI/ISI_Ext.h"
-#include "ISI/ISI_Func.h"
 #include "ISI/Specif/PC_Func.h"
 
-#include "GLI/VisuSet.h"
-
-#include "GLI/VisuS_st.h"
-
-#include "GAM.h"
-#include "SPO/HieMtStk.h"
-
-
-#include "GAM/Actions/MSlight.h"
-#include "GLI/light.h"
-
-
 #include "GAM/Actions/3dData.h"
-#include "PO/POStruc.h"
 #include "COL/CollObj.h"
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GLI/Material.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "HIE/HieDraw.h"
 #include "HIE/HieMtStk.h"
-#include "Mat/MatPriv.h"
-
 
 extern unsigned char g_ucCurrentViewport;
-extern float VoidReal;
-extern ACP_tdxHandleOfObject GeoHandle;
 struct IPO_tdstInstanciatedPhysicalObject_ *DAT_007D1168;
 long DAT_005C0248 = 0;
-
 
 /* 0x00409B20 */
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
@@ -197,7 +153,6 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
 
 void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent);
 
-
 #define SPO_M_UpdateLightsBeforeSending(_hSO,_hLight,_hVpt) \
 {                                                           \
     if (HIE_fn_bGetSuperObjectExcluLight(_hSO))             \
@@ -221,21 +176,9 @@ extern struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport
 
 extern long gs_CurrentNumberOfLightInViewport;
 
-
-
-extern HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
-
-
-extern unsigned char g_ucCurrentViewport;
-extern float VoidReal;
-extern ACP_tdxHandleOfObject GeoHandle;
-
-
-extern unsigned char g_ucCurrentViewport;
 extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
 extern long GLI_g_CurrentSkinIndex;
 long GLI_g_lUnknown5C0250 = 0;
-extern void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj);
 
 /* 0x00409DC0 */
 void HIE_fn_vSendCharacterToViewport
@@ -644,12 +587,6 @@ void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsi
     g_xPercent = xPercent;
 }
 
-
-extern unsigned char g_ucCurrentViewport;
-extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
-extern long GLI_g_CurrentSkinIndex;
-extern void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj);
-
 /* 0x0040B0B0 */
 void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj)
 {
@@ -672,12 +609,6 @@ void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj)
     HIE_M_ForEachChildOf(_hSprObj, hChild, i)
         FUN_0040B0B0(hChild);
 }
-
-
-extern unsigned char g_ucCurrentViewport;
-extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
-extern long GLI_g_CurrentSkinIndex;
-extern void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj);
 
 /* 0x0040B110 */
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,

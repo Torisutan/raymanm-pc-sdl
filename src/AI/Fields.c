@@ -1,27 +1,11 @@
-#include <string.h>
-#include "acp_base.h"
-#include "MTH/MTH_flt.h"
 #include "AI.h"
-#include "AI/AI_Struc.h"
 #include "GAM/PlayAnim.h"
-#include "AI/ConvFild.h"
-#include "AI/Getset.h"
-#include "POS.h"
-
-#include "AI/AITools.h"
 
 #include "MEC.h"
 
-#include "MTH/MTH3D.h"
-#include "AI/Procedur.h"
-
-#include "AI/ProtFild.h"
 #include "IPT/IPT_Pad.h"
 
-
 extern unsigned char AI_g_ucLastMarioPadUsed;
-
-
 
 /* 0x00506CC0 */
 unsigned char fn_ucSetFieldDefaultFunction(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam* p_stGetSetParam)
@@ -40,7 +24,6 @@ unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperOb
     return(C_VALID_GET);
 }
 
-
 /* 0x00506D00 */
 unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
@@ -51,10 +34,6 @@ unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperOb
     M_Full_GetSetParam_pComport(p_stGetSetParam, p_stComport);
     return(C_VALID_GET);
 }
-
-
-#include "GAM/Actions/3dData.h"
-
 
 /* 0x00506D30 */
 unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
@@ -95,7 +74,6 @@ unsigned char fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
 	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,POS_fn_vGetTranslationVectorReadOnly(hSuperObjPerso->hGlobalMatrix));
 	return(C_VALID_GET);
 }
-
 
 unsigned char fn_ucSetFieldOrientation(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
 {
@@ -146,7 +124,6 @@ unsigned char fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
 	return(C_VALID_GET);
 }
 
-
 /* 0x00506F40 */
 unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                              tdstGetSetParam *p_stGetSetParam)
@@ -172,7 +149,6 @@ unsigned char fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso,
 	M_GetSetParam_xValue(p_stGetSetParam) = MTH_C_ZERO;
 	return(C_VALID_GET);
 }
-
 
 /* 0x00506FA0 */
 unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
@@ -213,14 +189,6 @@ unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSuperObjPer
 
     return(C_VALID_GET);
 }
-
-
-
-#include "IPT/IPT.h"
-
-
-
-
 
 /* 0x00506FE0 */
 unsigned char fn_ucGetFieldPadGlobalVector(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam* p_stGetSetParam)
@@ -312,9 +280,6 @@ unsigned char fn_ucSetFieldPadRotationAngle(HIE_tdxHandleToSuperObject hSuperObj
     return 1;
 }
 
-
-
-
 /* 0x005071A0 */
 unsigned char fn_ucGetFieldPadSector(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam* p_stGetSetParam)
 {
@@ -330,8 +295,9 @@ unsigned char fn_ucSetFieldPadSector(HIE_tdxHandleToSuperObject hSuperObjPerso, 
     return 1;
 }
 
-/* 0x005071E0 */
 #include "TMR/Specif/SDL_Timer.h"
+
+/* 0x005071E0 */
 unsigned char fn_ucGetFieldSystemDate(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam* p_stGetSetParam)
 {
     SDL_DateTime stTime;

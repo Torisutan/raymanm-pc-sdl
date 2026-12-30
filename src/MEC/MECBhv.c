@@ -1,23 +1,9 @@
 #include "GAM/PlayAnim.h"
-#include "COL/Inters.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MEC.h"
-#include "POS.h"
-#include <math.h>
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "GAM.h"
 #include "MEC/MECTools.h"
-#include "MEC/MECOpt.h"
 #include "MEC/MECCol.h"
 #include "MEC/MECBhv.h"
-#include "GAM/Actions/CollSet.h"
-#include "MEC/MECDef.h"
 #include "MEC/DNMSurSt.h"
 #include "Mat/matsp.h"
-
-extern void MEC_fn_vCollideBaseMechanic(DNM_tdstDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, long lObstacle, DNM_tdstMecObstacle *a_stObstacle, MTH_tdxReal xDT);
 
 long g_lCallCounter = 0;
 DNM_tdstMecObstacle *g_a_stObstacle = (DNM_tdstMecObstacle *) COL_g_stCollisionCase;
@@ -26,8 +12,6 @@ long NoTest = 1;
 
 extern MTH_tdxReal g_xZWater;
 extern long lZWaterValidity;
-extern DNM_tdstMecReport g_stReport;
-extern void MEC_fn_vGroundObstacleManagement(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);
 
 /* 0x0052F680 */
 void MEC_fn_vCollideBaseMechanic ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, long lObstacle, DNM_tdstMecObstacle *a_stObstacle, MTH_tdxReal xDT )

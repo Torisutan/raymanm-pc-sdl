@@ -1,12 +1,9 @@
 #include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include <string.h>
 #include "IPT/IPT.h"
-#include "IPT/IPT_KDef.h"
-#include "IPT/IPT_Anal.h"
 #include "IPT/IPT_Cmd.h"
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
+#include <string.h>
 
 #define IPT_C_lCommandLineLength      78
 #define IPT_C_lCommandLineHistoric    10

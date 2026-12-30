@@ -1,27 +1,10 @@
 #include "GAM/PlayAnim.h"
-#include "GAM/STRUCTUR/State.h"
-#include "GAM.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/Micros.h"
-#include "GAM/ObjsTbls.h"
-#include "TMP/Tmp_Ext.h"
-
-
-#include "GAM/Actions/3dData.h"
 
 #include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/PlayAnim/Specif/PC_Playevts.h"
-
-#include "GAM/STRUCTUR/Anim_s.h"
-
 
 #include "SND/SND.h"
-#include "SND/sound3D.h"
-#include "HIE/HieSpObj.h"
-#include "SND/sndtype.h"
 
-
-extern long g_lSoundObjectTypeVoice;
 extern unsigned short g_DEMO_AutoPlay;
 extern unsigned char FUN_004488D0(tdstEvent *_p_stEvent);
 #include "AI/FuncRay2.h"
@@ -59,7 +42,6 @@ void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFi
             fn_v3dDataSetEventActivationByIndex(h_3dData, i, GAM_fn_ucGetFirstCallOfEvent(p_stEvent));
     }
 }
-
 
 /* 0x00448160 */
 void fn_vDesInitAllEvents(HIE_tdstSuperObject *p_stSuperObject,tdxHandleToState hNextState,int bStopEvents)
@@ -219,14 +201,6 @@ void fn_vPlayEventsSinceLastOneNoLoop( HIE_tdstSuperObject *p_stSuperObject )
 		}
 	}
 }
-
-
-
-
-#include "GLI/PixFmt.h"
-#include "FIL/FIL_Pub.h"
-#include "SND/snd3d.h"
-
 
 static long GAM_PC_g_lSnapShotCounter;
 
@@ -452,8 +426,6 @@ void fn_vDesInitAllSubEvents(HIE_tdstSuperObject *_hCharacter, tdstSubAnimInUse 
         hNewSubAnimInUse->ucNextEvent = 0;
     }
 }
-
-extern long g_lSoundObjectTypeAmbiance;
 
 /* 0x004489F0 */
 void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse)

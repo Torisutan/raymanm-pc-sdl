@@ -1,14 +1,6 @@
-#include "IPT/IPT.h"
-#include "MEC.h"
 #include "COL/COL.h"
-#include "GAM/STRUCTUR/Anim_s.h"
-#include "acp_base.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #define	A3X_INT_C
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
-
 #include <math.h>
 
 signed long		slNext[3]=	{ eQY, eQZ, eQX };
@@ -16,7 +8,6 @@ signed short	ax_SinTab[lNbSin];
 tdxQuater4		a4_xQuater1=	{ xZero, xZero, xZero, xOne };
 SEB_xReal xEps = (SEB_xReal)1e-7;
 SEB_xReal xOneSubEps = (SEB_xReal)0.9999999;
-
 
 /* 0x00448B40 */
 void	fn_v_InitSinTab( void )
@@ -28,9 +19,6 @@ void	fn_v_InitSinTab( void )
 		ax_SinTab[slCnt1]=	(short) ((32767.0 * sin(((double)xTwoPi * slCnt1) / lNbSin )) - 0.5);
 }
 
-
-
-
 /* 0x00448BD0 */
 void fn_v_ExpandQuat(tdxQuater4 _a4_xQuatD, tdxSShortQuater4 _a4_xQuatS)
 {	register SEB_xReal	r_xExpandValue	=	xExpandValue;
@@ -39,7 +27,6 @@ void fn_v_ExpandQuat(tdxQuater4 _a4_xQuatD, tdxSShortQuater4 _a4_xQuatS)
 	_a4_xQuatD[2]=	_a4_xQuatS[2] * r_xExpandValue;
 	_a4_xQuatD[3]=	_a4_xQuatS[3] * r_xExpandValue;
 }
-
 
 /* 0x00448C30 */
 void fn_v_QuatToMatrix(tdxMatrix33 _a3a3_xMtx, tdxQuater4 _a4_xQuat)

@@ -1,14 +1,10 @@
-#include "FIL/FIL_Pub.h"
-#include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_MemFile.h"
 #include "FIL/Specif/PC_Picture.h"
-#include "ERM/CpaError.h"
 #include "GLI/Memory.h"
-#include <stdio.h>
-#include <string.h>
 #include <png.h>
 #include "FIL/Specif/PC_PicPNG.h"
 #include "FIL/Specif/PC_Path.h"
+#include <stdio.h>
 
 typedef struct tdstUnknown0044BAB0_
 {

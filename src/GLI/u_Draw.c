@@ -1,21 +1,5 @@
-#include "GLI.h"
-#include "GLI/VisuSet.h"
-#include "GLI/watrplan.h"
-#include "GLI/Camera.h"
-#include "GLI/Texture.h"
-#include "FIL/FIL_Pub.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "TEX.H"
-#include "GLI/Init_Gli.h"
-#include "MTH/MTH3D.h"
 #include "GAM.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "POS.h"
 #include "GLI/Object.h"
-#include "GLI/Proj.h"
-#include "GLI/Specif/PC_Proj.h"
 #include "GLI/sprite.h"
 
 tdstLensFlareTab g_stLensFlare;
@@ -25,48 +9,12 @@ static void *gp_vLensFlareRef;
 char g_GLI_bForceAAAColor=0;
 unsigned char g_GLI_ForcedAAAColor[3];
 
-#include "ISI/ISI_Ext.h"
-#include "GLI/Cache.h"
-#include "ERM/CpaError.h"
-
-#include "GLI/GLI_BigGlobals.h"
-
-
-#include "GLI/VisuS_st.h"
-
-#include "GAM/GamOpt.h"
-
-#include <string.h>
-#include "GLI/GLI_BigGlobals.h"
-#include "GLI/Vpt3D.h"
 #include "GLI/mater_st.h"
-#include "GLI/Object.h"
-#include "GLI/Proj.h"
 #include "GLI/u_Draw.h"
-#include "MTH/MTH3D.h"
-#include "GLD/GLD_Pub.h"
-
-#include "GLI/Object.h"
-#include "GLI/mater_st.h"
-
-#include "GLI/Material.h"
-#include "GEO/color.h"
-#include "GLI/GLI_Defn.h"
-
-
-
-#include "GEO/GeoSprit.h"
-#include "GMT/GmtFunct.h"
-
-#include "GLD/GLD_Pub.h"
-
-#include "GLI/Vpt3D.h"
 
 MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
-
-#include "GAM/Actions/3dData.h"
 #include "GLI/Specif/PC_DeviceState.h"
 
 extern unsigned char g_bHasTextureAnimationFinished;
@@ -76,13 +24,8 @@ extern float g_BaseTimeForParticleAnimation;
 
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
-#include <math.h>
-#include "GLD/GLD_Pub.h"
-#include "GLI/GLI_BigGlobals.h"
-#include "GLI/mater_st.h"
-#include "HIE/HieSpObj.h"
-#include "SCT/Sector.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include <math.h>
 
 /* 0x0041CB50 */
 unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
@@ -165,19 +108,6 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
     FUN_004159E0(xSavedAlpha);
 }
 
-
-#include "SCT/Sector.h"
-#include "GLI/Camera.h"
-#include "GLI/Texture.h"
-#include "HIE/HieSpObj.h"
-#include "GLI/Specif/PC_UDraw.h"
-
-
-#include "GLI/light.h"
-#include "GEO/GeoObj.h"
-#include "GLI/Specif/PC_DrawList.h"
-#include "GLI/Specif/PC_DeviceState.h"
-#include <math.h>
 extern MAT_tdstTransformation DAT_0084B5A0; /* 0x0084B5A0 */
 extern unsigned long DAT_008475AC;           /* 0x008475AC */
 extern GLI_tdstSpriteVertex DAT_008475A8[4000]; /* 0x008475A8 */

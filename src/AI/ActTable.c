@@ -1,8 +1,5 @@
-#include <string.h>
-
-#include "AI.h"
-#include "AI/Action.h"
 #include "AI/ActTable.h"
+#include <string.h>
 
 void fn_vInitActionTableEntry(tdstIntelligence *p_stIntelligence, unsigned char ucNEntry,
                                       unsigned char ucNumRule, tdstNodeInterpret *p_stNode, unsigned char bfUsed);

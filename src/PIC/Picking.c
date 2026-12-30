@@ -1,15 +1,7 @@
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "POS.h"
-#include "GEO.h"
-#include "GLI.h"
-#include "GLI/Specif/PC_Globals.h"
 #include "GLI/matstack.h"
 
 #include "INT/IntersGO.h"
 #include "PIC/Picking.h"
-
 
 /* 0x0053B520 */
 int PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
@@ -55,5 +47,4 @@ int PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
 
 	return bReturn;
 }
-
 

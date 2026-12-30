@@ -1,5 +1,3 @@
-#include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
 #include "HIE/HieSpObj.h"
 #include "IPO/IPOStruc.h"
 #include "ISI/Specif/PC_Func.h"
@@ -24,7 +22,6 @@ unsigned char IPO_g_ucRadiosityIndexToAdd = 0;
 float IPO_g_fAddWantedRatio = 0;
 extern void IPO_fn_vReInitIPO(HIE_tdstSuperObject* _hSO);
 extern HIE_tdstSuperObject* gp_stActualWorld;
-
 
 extern unsigned char IPO_g_ucNumberOfRLITables;
 
@@ -85,7 +82,6 @@ void IPO_fn_vLevelReInitRLI(void)
 extern void IPO_fn_vSetRadiosityFromIndex(IPO_tdstInstanciatedPhysicalObject* _hInstanciatedPhysicalObject, char _cRadiosityIndex);
 unsigned char IPO_g_ucNumberOfRLITables = 0;
 char* IPO_g_a_szAdditionnalRLITables[10];
-#include <string.h>
 extern void IPO_fn_vUpdateAllIPOAfterTransition(HIE_tdstSuperObject* _hSO);
 ISI_tdstColor IPO_g_tdstBlack = {0};
 
@@ -146,9 +142,10 @@ void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
     IPO_g_cBlockingTransitions = _cBlocking;
 }
 
+#include "GAM.h"
+#include <string.h>
 
 /* 0x00520690 */
-#include "GAM.h"
 void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio)
 {
     if (IPO_g_ucNumberOfRLITables == 0)
@@ -187,7 +184,6 @@ void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration,
 }
 
 /* 0x00520790 */
-#include "GAM.h"
 void IPO_fn_vFrameInitForRLITables(void)
 {
     unsigned long ulCurrentTime;
@@ -225,7 +221,6 @@ void IPO_fn_vFrameInitForRLITables(void)
 }
 
 /* 0x00520540 */
-#include "GAM.h"
 void IPO_fn_vSetChangeOfRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, char _cIncrementOrJump)
 {
     if (IPO_g_ucNumberOfRLITables == 0)
@@ -341,7 +336,6 @@ void IPO_fn_vUpdateAllIPOAfterTransition(HIE_tdstSuperObject* _hSO)
 }
 
 /* 0x00520A00 */
-void IPO_fn_vInternalComputeRLI(IPO_tdstInstanciatedPhysicalObject* _hIPO, float _fRatio);
 void IPO_fn_vComputeRadiosity(IPO_tdstInstanciatedPhysicalObject* _hIPO)
 {
     if (IPO_g_cTransitionInProgress)

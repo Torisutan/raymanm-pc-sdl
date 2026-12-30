@@ -1,6 +1,5 @@
 #include "FIL/Specif/PC_Path.h"
 #include "NET/netgameconfig.hpp"
-#include <SDL3/SDL_stdinc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

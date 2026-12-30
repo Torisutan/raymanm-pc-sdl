@@ -1,8 +1,7 @@
 #include "SND/sndcwavresdata.hpp"
 
-#include <algorithm>
 #include <filesystem>
-#include <string>
+#include <algorithm>
 
 using namespace usnd;
 

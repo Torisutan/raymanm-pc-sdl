@@ -1,8 +1,6 @@
 #include <SDL3/SDL_stdinc.h>
 #include "NET/netgame.hpp"
 #include "NET/netgamesocket.h"
-#include "NET/netgamesocket.hpp"
-
 
 /* 0x004A41F0 */
 clOnlineClient::clOnlineClient(void)

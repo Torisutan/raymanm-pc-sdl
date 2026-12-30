@@ -1,8 +1,5 @@
 #include "GAM/ChanList.h"
-#include "GAM/PlayAnim.h"
-#include "TMP/Tmp_Ext.h"
 #include "MOR/MOR.h"
-#include "GAM/Specif/PC_ChanList.h"
 
 extern unsigned short g_DEMO_KeybTest;
 
@@ -65,7 +62,6 @@ void fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short 
     }
 }
 
-
 /* 0x00447700 */
 void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject* _hSOChannel, unsigned char _bActivate)
 {
@@ -117,7 +113,6 @@ void fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel
     }
 }
 
-
 /* 0x004477C0 */
 tdstMorphChannelList *fn_p_stCreateMorphListElement(void)
 {
@@ -128,7 +123,6 @@ tdstMorphChannelList *fn_p_stCreateMorphListElement(void)
 
     return p_stMorphList;
 }
-
 
 /* 0x004477E0 */
 void fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
@@ -142,10 +136,7 @@ void fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
     LST2_M_DynamicInitAnchor(*p_hMorphList);
 }
 
-
-
 static void fn_vFreeMorphListElement(tdstMorphChannelList *p_stMorphList);
-
 
 /* 0x00447820 */
 void fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
@@ -161,9 +152,6 @@ void fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
     TMP_M_Free(*p_hMorphList);
     *p_hMorphList = NULL;
 }
-
-
-tdstMorphChannelList *fn_p_stCreateMorphListElement(void);
 
 /* 0x004478A0 */
 void fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList)

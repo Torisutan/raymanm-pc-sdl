@@ -1,6 +1,4 @@
-#include "AI.h"
 #include "AI/CFast.h"
-#include "AI/EnumFunc.h"
 
 #include "AI/ProtFunc.h"
 

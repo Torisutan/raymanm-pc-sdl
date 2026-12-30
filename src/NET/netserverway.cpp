@@ -1,6 +1,5 @@
 #include "NET/netserverway.hpp"
 #include "NET/netgamemoduleapi.hpp"
-#include "NET/netgameapi.hpp"
 #include <iostream>
 
 static tdstClientNumber gs_stLocalClient(255);

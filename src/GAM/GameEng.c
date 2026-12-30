@@ -1,84 +1,32 @@
-#include "GAM.h"
 #include "SPO/HieExt.h"
-#include "GAM/Actions/StdGame.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
-#include "POS.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
-#include "ERM/CpaError.h"
 #include "SND/SND.h"
-#include "MGT/MGT.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/ChanList.h"
-#include "GLI/Material.h"
 #include "GLI/Texture.h"
-#include "GLI.h"
-#include "GLI/send.h"
-#include "GLI/Specif/PC_DevVpt.h"
-#include "GLI/watrplan.h"
-#include "GLI/GLD.h"
-#include "GEO/Culling.h"
 #include "GLI/light.h"
-#include "AGO/AGO.h"
-#include "MOR/MOR.h"
 #include "GAM/Micros.h"
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
 #include "MEC.h"
 #include "GAM/ToolCam.h"
-#include "GAM/ZdxStuff.h"
-#include "PRF.h"
-
-#include "GAM/STRUCTUR/Engmode.h"
 
 #include "MEC/dnmcame.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "GAM/effect.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/Actions/SectInfo.h"
 
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/Actions/3dData.h"
 #include "SCT/SectList.h"
-#include "SCT/Sector.h"
-
 
 char gc_EraseBackground=1;
 
-#include "SHW/ShwFunct.h"
-
 #include "GAM/GameITF.h"
 
-#include "GLI/Object.h"
-
-#include "GAM/ErrGame.h"
-
-
-#include "GAM/Macros.h"
-
-#include "GAM/DspFix.h"
-#include "GLI/Specif/PC_UDraw.h"
 #include "GAM/CineDef.h"
-#include "GAM/GameITF.h"
 #include "GAM/SOL.h"
 #include "GAM/Specif/PC/Demos.h"
-#include "MOR/u_morph.h"
-
-
-
-
-extern ACP_tdxBool g_bInGameMenu;
 
 #include "GAM/CINE.h"
 #include "GAM/MainChar.h"
-#include "SND/snd3d.h"
-#include "SND/sndactor.h"
 
 extern unsigned short g_DEMO_KeybTest;
-extern HIE_tdstSuperObject *g_a_hSOCurrentMainSector[4];
-void fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter);
 void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject *_hSO);
 void FUN_0043E660(HIE_tdstSuperObject* hSectorSO);
 void FUN_0043E6A0(HIE_tdstSuperObject* hSectorSO);
@@ -86,7 +34,6 @@ void FUN_0043E6E0(void);
 void FUN_0043E700(unsigned char _bIsAnInit);
 
 void GAM_fn_vUpdateDynamicHierarchy_New(void);
-extern void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj);
 static __inline HIE_tdstSuperObject *fn_hGetFixedCamera(void)
 {
     return g_stEngineStructure.stCineManager != NULL ? g_stEngineStructure.stCineManager->gp_stSPOHandleCamera : NULL;
@@ -510,7 +457,6 @@ void fn_vDestructAllFatherSonLinks(void)
 	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }
 
-
 /* 0x0043E0A0 */
 long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
 {
@@ -525,7 +471,6 @@ long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
 
 	return lNbPerso;
 }
-
 
 /* 0x0043E0D0 */
 long GAM_fn_lGetNbPersoActive()
@@ -553,9 +498,6 @@ unsigned char GAM_fn_bIsCharacterActive(HIE_tdstSuperObject *hSuperObj)
              && (fn_bf1StandardGameGetIsActive(M_GetEngineObject(hSuperObj)->h_StandardGame)==1)
            );
 }
-
-
-
 
 /* 0x0043E160 */
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
@@ -764,7 +706,6 @@ void FUN_0043E6E0(void)
 }
 
 /* 0x0043E890 */
-void GAM_vActivateActor(HIE_tdstSuperObject* hActor, unsigned char _bIsAnInit);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
 {
     struct SECT_tdstListOfSOCharacters_* hCharacterList;
@@ -858,7 +799,6 @@ void fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
 	ACP_tdxIndex							xI;
 	SECT_tdxHandleOfSectorObject			hSectorObject;
 	SECT_tdxHandleOfElementLstStaticLights	hStaticLightsElement;
-
 
 	hSectorObject=(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 

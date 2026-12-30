@@ -1,80 +1,12 @@
 #include "AI.h"
-#include "AI/ProtCond.h"
-#include "AI/StrIntel.h"
-#include "AI/AI_Struc.h"
-#include "AI/EnumType.h"
 #include "GAM.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/Caps.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "AI/List.h"
-#include "GAM/GameEng.h"
-#include "GAM/Always.h"
-#include "GAM/STRUCTUR/State.h"
-#include "MOR/MOR.h"
-#include "IPT/IPT.h"
-#include "GAM/Actions/MSMag.h"
 #include "MEC/MECTools.h"
-
-#include "AI/EnumCond.h"
-
-#include "GAM/Macros.h"
-
-#include "AI/AITools.h"
-
-#include "MEC/DNMSurSt.h"
-
-#include "AI/GSParam.h"
-
-
-#include "GAM/ZdxStuff.h"
 
 typedef unsigned short AI_GMT_tdxMask;
 
-#include "GAM/ZdxStuff.h"
-
-
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "GAM/PlayAnim/PlayEvts.h"
-
 #define AI_LME_INVALID  0xffff
 
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "AI/AI_Erm.h"
-
-
-
-#include "GAM/Actions/MSlight.h"
-
-
-
-
-#include "GAM/Actions/SectInfo.h"
-
-#include "SCT/SectExt.h"
-
-#include "MEC.h"
-
-
-
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
-
-#include "GAM/PlayAnim.h"
-
-
-
-#include "GAM/Actions/3dData.h"
-
-#include "GAM/Actions/3dData.h"
-
-#include "SND/sound3D.h"
 
 #include "MEC/dnmcame.h"
 #include "SND/snd3d.h"
@@ -216,8 +148,3 @@ tdstNodeInterpret *CAM_fn_p_stIs(
     return p_stTree;
 }
 
-
-
-#include "AI/ActParam.h"
-#include "AI/CAM_Tool.h"
-#include "MEC/DNMMth.h"

@@ -1,19 +1,10 @@
-#include "GLI.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/SDL_Render.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"
-#include "GLI/Camera.h"
-#include "GLI/Texture.h"
-#include "GLI/Specif/PC_DrawList.h"
 #include "AGO/AGO2.h"
-#include <stdlib.h>
-#include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Particle.h"
 #include "GLI/Specif/PC_Quads.h"
-#include "GLI/Specif/PC_Surface.h"
 #include "IPO/IPOFunct.h"
 #include "ISI/ISI.h"
 
@@ -52,11 +43,6 @@ struct GLD_tdstViewportAttributes_ *DAT_00845220; /* 0x00845220 */
 
 unsigned long DAT_006152B8 = 0;
 extern float g_ffFrameTime;
-
-void FUN_004254B0(void);
-void FUN_00425010(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lParam);
-void FUN_00425730(MAT_tdstTransformation *p_stInverse, struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_004255E0(MAT_tdstTransformation *p_stTransform, MAT_tdstTransformation *p_stObject, float xSizeX, float xSizeY);
 
 /* 0x00424DD0 */
 void FUN_00424DD0(struct GLI_tdstCamera_ *p_stCam, long lNbPoints, GLI_tdstAligned3DVector *p_stSource, GLI_tdstAligned3DVector *p_stDest)
@@ -239,12 +225,10 @@ void FUN_00425160(MTH3D_tdstVector *p_stCenter, GEO_tdstColor *p_stColor)
         FUN_004254B0();
 }
 
-
 /* 0x004255E0 */
 void FUN_004255E0(MAT_tdstTransformation *p_stTransform, MAT_tdstTransformation *p_stObject, float xSizeX, float xSizeY)
 {
     MTH3D_tdstVector stCross, stFront, stDirection;
-
 
     MTH3D_M_vSetVectorElements(&stFront, 0.0f, 0.0f, -1.0f);
     MAT_fn_vApplyOnVector(&stDirection, p_stTransform, &stFront);
@@ -616,9 +600,6 @@ long DAT_006152CC = 0;
 long DAT_005AF0F0 = 1;
 unsigned long DAT_006152E0 = 0;
 unsigned long DAT_006152BC = 0;
-void FUN_00425540(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
-void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
-void FUN_00425C30(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
 
 #define GLI_M_vRLIToColor(p_stDest, p_stSource, p_fTable) \
 { \

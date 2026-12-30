@@ -1,157 +1,19 @@
-#include "COL/COL.h"
-#include <string.h>
 #include "AI.h"
-#include "AI/Specif/PC_Procedur.h"
-#include "AI/Action.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
-#include "AI/DsgMem.h"
 #include "GAM.h"
-#include "GAM/ZdxStuff.h"
-#include "GAM/Actions/StdGame.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "AI/ProtVar.h"
-#include "GAM/GameEng.h"
-#include "AI/StrIntel.h"
-#include "AI/EnumType.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
-#include <ctype.h>
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "AI/DataRay2.h"
-#include "AI/Procedur.h"
-#include "AI/GSParam.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/PlayAnim.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/ToolCam.h"
-#include "AI/CAM_Tool.h"
-#include "GAM/TYPECAM.H"
-#include "SPO.h"
-#include "GAM/Actions/MSMag.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/effect.h"
-#include "GAM/Actions/MSSound.h"
-#include "SND/sndtype.h"
-#include "SND/sndreal.h"
-#include "GAM/HitPts.h"
-#include "GAM/Caps.h"
-#include "GLI/Camera.h"
-#include "GLI/light.h"
 #include "GAM/Micros.h"
-#include "MEC/MECPfm.h"
-#include "AI/WPgraphe.h"
-#include "GAM/Actions/MSlight.h"
-#include "AI/CAM_Tool.h"
-#include "GEO/GeoObj.h"
-#include "MEC/DNMSurSt.h"
-#include "MEC/MECTools.h"
-#include "GMT/GmtFunct.h"
-#include "SCT/Sector.h"
-#include "SCT/SectExt.h"
-#include "MTH/MTH_flt.h"
-#include "AI/ActTable.h"
-#include "AI/Intell.h"
-#include "MEC/MecBase.h"
-#include "GAM/Clock.h"
-#include "IPT/IPT_Main.h"
-#include "IPT/IPT_Def.h"
-#include "GAM/STRUCTUR/State.h"
-#include "GAM/PlayAnim/Anim.h"
-#include "GAM/MainChar.h"
-#include "GAM/Family.h"
-#include "GAM/Actions/Brain.h"
-#include "FIL/Specif/PC_File.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "HIE/HieSpObj.h"
-#include "SPO/HieDef.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/AITools.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
-#include "AI/CFast.h"
-#include "MGT/MGTProto.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
-#include "GLI/watrplan.h"
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "MEC.h"
-#include "GAM/Objinit.h"
-#include "GAM/ia_dnm.h"
-#include "GAM/ObjsTbls.h"
-#include "GAM/ChanList.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/ActConst.h"
-#include "AI/DsgMem.h"
-#include "GLI/Material.h"
-#include "AGO/AGO_pub.h"
 #include "GAM/GamOpt.h"
-#include "AI/GSParam.h"
 #include "SND/sound3D.h"
-#include "GAM/Basic.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GLD/GLD_Pub.h"
-#include "GEO/Element.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "GAM/PlayAnim.h"
-#include "AI/CAM_Base.h"
-#include "HIE/HieSpObj.h"
-#include "RAY/Specif/PC_Light.h"
-#include "SPO/HieExt.h"
-#include "GAM/TextFrmt.h"
-#include "MOR/MOR.h"
-#include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Specif/InitRast.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "MEC/dnmdynam.h"
-#include "GAM/Micros.h"
-#include "SND/sndldbin.h"
-#include "SND/Specif/PC_Sndldbin.h"
-#include "MTH/MTH_Real.h"
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "GLI/Memory.h"
 #include "FON/fontext.h"
-#include "SND/sndspace.h"
-#include "GAM/STRUCTUR/Objects.h"
-#include "GAM/Actions/MS_Micro.h"
 #include "SND/snd3d.h"
-#include "SND/sndactor.h"
 #include "SND/sndslider.h"
 #include "SND/sndunknown00460430.h"
-
-extern long g_lSoundObjectTypeAmbiance;
-extern long g_lSoundObjectTypeVoice;
 
 extern int g_lSoundVolumeLineAmbiance;
 extern int g_lSoundVolumeLineMenu;
 
-extern long g_lSoundObjectTypeMenu;
 SND_tduRefEvt gs_uMenuEvent = {0};                  /* 0x006286E0 */
 SND_tduRefEvt gs_uSavedTheme = {0};                 /* 0x006286E4 */
 int gs_lThemeSaved = 0;                           /* 0x006286E8 */
-
-extern long g_lSoundObjectTypeMenu;
-
-/* 0x004F3230 */
 
 /* 0x004F3230 */
 tdstNodeInterpret* fn_p_stSoundProcedureSendRequest(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
@@ -512,10 +374,6 @@ tdstNodeInterpret* fn_p_stSoundProcedureSetVolume(HIE_tdstSuperObject* p_SuperOb
 
     return p_stTree;
 }
-
-
-
-/* 0x004F3A80 */
 
 /* 0x004F3A80 */
 tdstNodeInterpret* fn_p_stSetRollOffDistances(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)

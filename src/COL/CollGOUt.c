@@ -1,6 +1,4 @@
-#include "cpa_std.h"
 #include "COL/CollGOUt.h"
-#include "GEO.h"
 #include "COL/CollObj.h"
 
 /* 0x00569E70 */

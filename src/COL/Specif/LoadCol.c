@@ -1,8 +1,5 @@
 /* COL/Specif/LoadCol.c -- collide objects from the image of an area */
-#include "cpa_std.h"
-#include "GEO.h"
 #include "COL/CollObj.h"
-#include "COL/OctreeGO.h"
 #include "COL/Specif/LoadCol.h"
 #include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
@@ -94,7 +91,6 @@ static long fn_lSizeOfFaceIndexList(MNC_tdxAddress xList)
         lSize += MNC_fn_ucRead(xList + lSize) & 0x80 ? 2 : 1;
     return lSize;
 }
-
 
 /* COL_tdstOctreeNode, 0x20 bytes */
 static void fn_vLoadOctreeNode(void *_p_vObject, MNC_tdxAddress _xAddress)

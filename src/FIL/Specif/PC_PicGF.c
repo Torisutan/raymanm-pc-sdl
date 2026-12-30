@@ -1,13 +1,10 @@
-#include "FIL/FIL_Pub.h"
-#include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_MemFile.h"
 #include "FIL/Specif/PC_Picture.h"
-#include "ERM/CpaError.h"
 #include "GLI/Memory.h"
-#include <stdio.h>
-#include <string.h>
 #include "FIL/Specif/PC_PicGF.h"
 #include "FIL/Specif/PC_Path.h"
+#include <stdio.h>
+#include <string.h>
 
 #pragma pack(push, 1)
 typedef struct FIL_tdstRMGFFileHeader_
@@ -215,8 +212,6 @@ void FUN_0044CD40(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
         }
     }
 }
-
-extern void FUN_0044CFD0(FIL_tdxHandleToConcatFile, char *, char *, FIL_tdstGF *);
 
 /* 0x0044CFA0 */
 void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)

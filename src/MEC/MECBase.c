@@ -1,31 +1,18 @@
-#include <stddef.h>
-
-#include "acp_base.h"
-#include "HDL/HDL.h"
 #include "GAM.h"
 #include "SPO/HieExt.h"
-#include "GAM/STRUCTUR/Engmode.h"
 #include "MEC/MecBase.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 #include "MEC/MECBhv.h"
 #include "MEC/MECCol.h"
 #include "MEC/MECPfm.h"
-#include "MEC.h"
-#include "SPO.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "POS.h"
 
-#include "MEC/MECDef.h"
 #include "MEC/DNMSurSt.h"
-#include "MEC/DNMMth.h"
-#include "MEC/mbase.h"
 #include "Mat/MatPriv.h"
 #include "Mat/matsp.h"
 #include "Mat/matsprot.h"
 #include "Mat/matspscl.h"
-
+#include <stddef.h>
 
 DNM_tdstMecReport g_stReport;
 
@@ -42,12 +29,6 @@ long g_iNewMecaTribe = 1;
 #define MEC_C_lNbFrame	1
 
 extern long lZWaterValidity;
-
-#include "GAM/Actions/CollSet.h"
-
-
-
-
 
 int g_iNewImpulseTribe = 1;
 

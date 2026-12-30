@@ -1,24 +1,16 @@
 #include "COL/COL.h"
-#include "TMR/errTmr.h"
-#include "TMR/TMR.h"
-#include <stddef.h>
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
 
 ACP_tdxBool INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector *p_stVertex1,
                                                          MTH3D_tdstVector *p_stVect12,
                                                          MTH3D_tdstVector *p_stSphereCenter,
                                                          MTH_tdxReal       xSphereRadius);
-#include "MTH/MTH_flt.h"
 #include "COL/Inters.h"
 #include "COL/Futil.h"
 #include "COL/Box.h"
 #include "INT/Inters.h"
+#include <stddef.h>
 
 static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector *p_stVertex1, MTH3D_tdstVector *p_stVect12, MTH3D_tdstVector *p_stMinPoint, MTH3D_tdstVector *p_stMaxPoint, MTH_tdxReal xT, char cFace);
-
-
 
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
@@ -79,7 +71,6 @@ INT_fn_xTrinomeResolution(MTH_tdxReal xA, MTH_tdxReal xB, MTH_tdxReal xC,
     return INT_C_xNoSolution;
 }
 
-
 /* 0x005073F0 */
 ACP_tdxBool
 INT_fn_bIntersectBoxWithBox(MTH3D_tdstVector *p_stMinPoint1,
@@ -100,7 +91,6 @@ INT_fn_bIntersectBoxWithBox(MTH3D_tdstVector *p_stMinPoint1,
                              )
            );
 }
-
 
 /* 0x005074C0 */
 ACP_tdxBool
@@ -131,7 +121,6 @@ INT_fn_bIntersectSphereWithBox(MTH3D_tdstVector *p_stCenter,
     return (MTH_M_bLess(xDist, MTH_M_xSqr(xRadius)));
 }
 
-
 /* 0x00507580 */
 ACP_tdxBool
 INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector *p_stCenter1,
@@ -142,8 +131,6 @@ INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector *p_stCenter1,
     return MTH_M_bLessEqual( MTH3D_M_xVectorGapSqr(p_stCenter1, p_stCenter2),
                              MTH_M_xSqr(MTH_M_xAdd(xRadius1, xRadius2)) );
 }
-
-
 
 /* 0x005075D0 */
 unsigned long
@@ -176,7 +163,6 @@ INT_fn_ulGetPositionPointWithBox(MTH3D_tdstVector *p_stPoint,
 
     return ulOutCode;
 }
-
 
 /* 0x00507660 */
 ACP_tdxBool
@@ -232,7 +218,6 @@ INT_fn_bInXZRange(MTH3D_tdstVector *p_stPoint,
     return TRUE;
 }
 
-
 /* 0x00507790 */
 ACP_tdxBool
 INT_fn_bGetInclusionPointInBox(MTH3D_tdstVector *p_stPoint,
@@ -254,7 +239,6 @@ INT_fn_bGetInclusionPointInBox(MTH3D_tdstVector *p_stPoint,
 
     return TRUE;
 }
-
 
 /* 0x00507820 */
 ACP_tdxBool
@@ -355,7 +339,6 @@ INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
 
     return FALSE;
 }
-
 
 /* 0x00507B00 */
 ACP_tdxBool
@@ -465,9 +448,6 @@ INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
     return FALSE;
 }
 
-
-
-
 /* 0x00507DD0 */
 static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 										   MTH3D_tdstVector	*p_stVect12,
@@ -555,8 +535,6 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 	}
 	return 2;
 }
-
-
 
 /* 0x00507FB0 */
 ACP_tdxBool
@@ -682,7 +660,6 @@ INT_fn_bFastRejectIntersectSegmentWithTriangle(MTH3D_tdstVector *p_stVertexA,
     return TRUE;
 }
 
-
 /* 0x005085A0 */
 ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stVertexA,
                                                    MTH3D_tdstVector *p_stVectAB,
@@ -735,9 +712,6 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stVertexA
 		return FALSE;
 	}
 }
-
-
-
 
 /* 0x00508700 */
 ACP_tdxBool
@@ -827,7 +801,6 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stV
   }
 }
 
-
 /* 0x005089B0 */
 ACP_tdxBool
 INT_fn_bGetInclusionPointInSphere(MTH3D_tdstVector *p_stPoint,
@@ -837,7 +810,6 @@ INT_fn_bGetInclusionPointInSphere(MTH3D_tdstVector *p_stPoint,
     return MTH_M_bLessEqual(MTH3D_M_xVectorGapSqr(p_stPoint, p_stSphereCenter),
                             MTH_M_xSqr(xSphereRadius));
 }
-
 
 /* 0x00508A00 */
 ACP_tdxBool
@@ -889,7 +861,6 @@ INT_fn_bFastRejectIntersectSegmentWithSphere(MTH3D_tdstVector *p_stVertex1,
 
     return TRUE;
 }
-
 
 /* 0x00508BE0 */
 ACP_tdxBool
@@ -961,7 +932,6 @@ INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector *p_stVertex1,
 
     return FALSE;
 }
-
 
 /* 0x00508E60 */
 ACP_tdxBool
@@ -1172,8 +1142,6 @@ INT_fn_bIntersectSegmentWithCylinder(MTH3D_tdstVector *p_stVertex1,
         return FALSE;
     }
 }
-
-
 
 /* 0x00509750 */
 double INT_fn_xDistancePointToLine ( MTH3D_tdstVector *p_stPoint,

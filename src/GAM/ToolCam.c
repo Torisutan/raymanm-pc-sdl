@@ -1,21 +1,10 @@
 #include "GAM.h"
-#include <string.h>
-#include "GAM/GameITF.h"
-#include "GAM/Actions/cineinfo.h"
-#include "SPO.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
-#include "GLI/Camera.h"
-#include "GLI/Specif/PC_DisplayMode.h"
 
 #include "GAM/ToolCam.h"
 
-#include "GAM/ZeMem.h"
 #include "GEO/Culling.h"
 #include "Mat/matsprot.h"
 #define CAM_p_pGameMallocInHLM(sz)   fnp_vGameMallocInHLM((unsigned int)(sz))
-
-
 
 /* 0x004376E0 */
 tdstViewportManagement *CAM_fn_p_stGetViewPortManagement(long lViewport)
@@ -43,7 +32,6 @@ void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, HIE_tdxHandleToSuper
 	hViewport->hCamera = _hCamera;
 	hViewport->bValid = TRUE;
 }
-
 
 /* 0x00437790 */
 void CAM_fn_vInitCameras(void)
@@ -99,7 +87,6 @@ ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj)
     return FALSE;
 }
 
-
 /* 0x004379B0 */
 HIE_tdxHandleToSuperObject fn_hGetDebugCamera(long index)
 {
@@ -120,9 +107,9 @@ HIE_tdxHandleToSuperObject fn_hGetDebugCamera(long index)
     return NULL;
 }
 
-/* 0x00437A00 */
 extern unsigned short g_DEMO_KeybTest;
-void CAM_fn_vActualizeAViewport(long _lViewport);
+
+/* 0x00437A00 */
 void CAM_fn_vCameraManagement(void)
 {
     struct tdstInternalStructurCineinfo_ *hIntCineinfo;

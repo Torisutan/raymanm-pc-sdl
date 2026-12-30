@@ -1,24 +1,7 @@
-#include "acp_base.h"
-#include "MEC.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "MEC/MecBase.h"
 #include "MEC/MECTools.h"
-#include "GMT/GmtFunct.h"
-
 
 #define MEC_M_hGetMechanicsMaterial(_hGameMat) \
     GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)(_hGameMat))
-
-#include "MEC/MECDef.h"
-#include "HIE/HieSpObj.h"
-#include "GAM.h"
-
-#include "GAM/Actions/StdGame.h"
-
-
-#include <string.h>
 
 #include "MEC/dnmdynam.h"
 /* 0x0052CBB0 */
@@ -64,12 +47,8 @@ void DNM_fn_vDynamicsInitDefault(DNM_tdstDynamics *_p_stDynamic)
     memset(&g_stReport, 0, sizeof(DNM_tdstMecReport));
 }
 
-
 #include "MEC/mbase.h"
-#include "MEC/dnmdynam.h"
-
-#include "HDL/HDL.h"
-
+#include <string.h>
 
 /* 0x0052CC60 */
 void DNM_fn_vInitBaseMechanic (DNM_tdstDynamics *p_stDynamic)
@@ -127,8 +106,6 @@ void DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToMecIdenti
     }
 }
 
-
-
 /* 0x0052CEE0 */
 void DNM_fn_vChangeIdCard (DNM_tdstDynamics *_p_stDynamics,DNM_tdxHandleToMecIdentityCard _hNewIdCard)
 {
@@ -140,7 +117,6 @@ void DNM_fn_vChangeIdCard (DNM_tdstDynamics *_p_stDynamics,DNM_tdxHandleToMecIde
 #define DNM_C_xCloneAdvancedBytes  0x1DC
 #define DNM_C_xCloneBaseBytes      0x154
 #define DNM_C_xCloneReportBytes    sizeof(DNM_tdstReport)
-
 
 /* 0x0052CF10 */
 void DNM_fn_vDynamicsCopyClone ( DNM_tdstDynamics *_p_stDst, DNM_tdstDynamics *_p_stSrc )

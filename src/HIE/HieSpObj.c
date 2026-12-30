@@ -1,12 +1,5 @@
-#include "SPO.h"
-#include "GMT/GmtVProt.h"
 #include "SPO/HieExt.h"
-#include "POS.h"
 
-#include <stdlib.h>
-#include <string.h>
-#include "GEO/GeoMem.h"
-#include "GLI/Specif/PC_Globals.h"
 #include "GAM/Actions/StdGame.h"
 
 POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInStack + 1];
@@ -17,26 +10,7 @@ unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 unsigned char g_ucContext = 0 ;
 long HIE_gs_lCurrentFrame;
 
-
-#include "SPO/Specif/HieFunc.h"
-
-#include "GLI.h"
-#include "MMG/CpaMmg.h"
-#include "MMG/ErrMmg.h"
-#include "ERM/CpaError.h"
-#include "GEO/GeoMem.h"
-#include <stdlib.h>
-#include <string.h>
-#include "LST/LstDef2.h"
-#include "SPO/HieDef.h"
-
-
-#include "GLD/GLD_Pub.h"
-#include "GLI/Vpt3D.h"
-#include "SPO/HieMtStk.h"
-
 #undef HIE_fn_bIsSuperObjectValid
-unsigned char HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
 
 #undef HIE_fn_vSetSuperObjectObjectAndType
 
@@ -135,7 +109,6 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
     }
 }
 
-
 /* 0x0040AAE0 */
 void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
 {
@@ -172,8 +145,6 @@ void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
     }
 }
 
-
-
 /* 0x0040ABF0 */
 void HIE_fn_vSetSuperObjectExcluLight(HIE_tdstSuperObject *_hSprObj,
                                       unsigned char _bExcluLight)
@@ -193,10 +164,6 @@ void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_M_vIsolate(_hSprObj);
 }
-
-
-
-
 
 /* 0x0040AC80 */
 HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize)
@@ -254,7 +221,6 @@ void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
 }
 
 /* 0x0040ADD0 */
-void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
 {
     g_pstMatrix = HIE_g_a_hMatrixStack[0];
@@ -326,7 +292,6 @@ void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
         HIE_gs_lCurrentFrame = lValue + 1;
 }
 
-
 /* 0x0040AE90 */
 void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
 {
@@ -345,14 +310,11 @@ void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
     }
 }
 
-
-
 /* 0x0040AEF0 */
 void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
 }
-
 
 /* 0x0040AF00 */
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj)
@@ -364,7 +326,6 @@ void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj)
                             &stTemp,
                             (POS_tdstCompletePosition *)_hSprObj->hGlobalMatrix);
 }
-
 
 /* 0x0040AF40 */
 void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj,

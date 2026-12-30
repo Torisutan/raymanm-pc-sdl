@@ -1,19 +1,11 @@
-#include "cpa_std.h"
-#include "AI/StrIntel.h"
-#include "HIE/HieSpObj.h"
-#include "AI/Operator.h"
 #include "AI/ConvCond.h"
 #include "AI/Intell.h"
-#include "GAM/STRUCTUR/State.h"
 #include "AI/AIMacros.h"
 #include "IPT/IPT_Main.h"
-#include "GAM/STRUCTUR/Objects.h"
 #include "GAM/Actions/3dData.h"
 #include "GAM/MainChar.h"
 #include "GAM/GamSave2.h"
 #include "GAM/PlayAnim/PlayAnim.h"
-
-extern tdstEngineStructure g_stEngineStructure;
 
 #include "AI/AI_Erm.h"
 
@@ -152,7 +144,6 @@ tdstNodeInterpret* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject* p_SuperObjPerso, 
         return p_stTree;
     }
 }
-
 
 /* 0x00504E80 */
 tdstNodeInterpret* fn_p_stAJoypadIsConnected(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)

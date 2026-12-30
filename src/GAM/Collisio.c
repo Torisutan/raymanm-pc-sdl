@@ -1,21 +1,10 @@
-#include "SND/SND.h"
-#include <stddef.h>
-#include <string.h>
-#include <math.h>
-
-#include "COL/COL.h"
 #include "COL/CollGO.h"
 #include "GAM.h"
 #include "GAM/ToolCam.h"
 #include "GAM/ZdxStuff.h"
-#include "GEO/GeoObj.h"
-#include "ERM/CpaError.h"
-#include "HIE/HieSpObj.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/CollSet.h"
 #include "GAM/Collisio.h"
 #include "GAM/MainChar.h"
-
 
 long COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
 
@@ -34,25 +23,17 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
 #define COL_PC_C_wStaticObject         0
 #define COL_PC_C_wMobileObject         1
 
-
 #include "PO/POProto.h"
 
 #define PCS_MAIN
-#include "PCS/PCS_Str.h"
-#include "PCS/PCS_Hdl.h"
-#include "PCS/PCS_Mcr.h"
 #include "PCS/PCS_Prt.h"
 #include "PCS/PCS_Fct.h"
 
 #include "IPO/IPOFunct.h"
-#include "PO/POStruc.h"
 
 #include "SCT/SectExt.h"
-
-#include "GAM/ZdxStuff.h"
-
-#include "GAM/Always.h"
-
+#include <stddef.h>
+#include <string.h>
 
 #define COL_PC_C_ucTypeZdm        1u
 #define COL_M_hGetMechanicsMaterial(_hGameMat) \
@@ -60,8 +41,6 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
 extern COL_tdstCollisionCase *COL_g_stCollisionCaseReal;
 
 #define COL_PC_C_ulCustomBit_Projectile  0x00000008u
-
-
 
 #define COL_PC_HIE_C_ulPO                0x00000008u
 #define COL_PC_HIE_C_Flag_ulHidden       0x00000002u
@@ -325,7 +304,6 @@ void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
 
     hCollSet = M_GetMSHandle(_hCharacter, CollSet);
 
-
     MTH3D_M_vSubVector(&stMove, (MTH3D_tdstVector *)&_p_stEndMatrix->stTransformMatrix.stCol_3, (MTH3D_tdstVector *)&_p_stStartMatrix->stTransformMatrix.stCol_3);
 
     if (HIE_fn_SO_bHasABoxBoundingVolume(_hCharacter))
@@ -353,7 +331,6 @@ void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
         xBackupSphereRadius = hBoundingSphereStatic->xRadius;
         hBoundingSphereStatic->xRadius = MTH_M_xAdd(hBoundingSphereStatic->xRadius, MTH3D_M_xNormVector(&stMove));
     }
-
 
     if (! fn_bCollSetGetCharacterNoCollisionWithProjectile         (hCollSet) ||
         ! fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter (hCollSet) ||

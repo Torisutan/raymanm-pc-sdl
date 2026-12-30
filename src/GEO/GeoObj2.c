@@ -1,17 +1,6 @@
 #include "GEO.h"
-#include "GEO/GeoObj.h"
-#include "GEO/Element.h"
-#include "GEO/GeoMem.h"
-#include "TMP/Tmp_Ext.h"
-#include "MTH/MTH3D.h"
-#include "GMT/GmtFunct.h"
-#include <string.h>
 
-#include "GEO/Fmd.h"
-
-#include "GLI/Material.h"
 #include "GEO/GeoObj2.h"
-
 
 /* 0x005098C0 */
 void GEO_fn_vUpdateMinMaxBoxWithPoint(
@@ -46,7 +35,6 @@ void GEO_fn_vUpdateMinMaxBoxWithPoint(
         MTH3D_M_vSetZofVector( p_stMaxPoint,  MTH3D_M_xGetZofVector( p_stPointToTest ) );
     }
 }
-
 
 /* 0x0050F870 */
 void GEO_vComputeObjectParallelBox(
@@ -195,7 +183,6 @@ void GEO_vComputeObjectParallelBox(
         }
     }
 }
-
 
 /* 0x00510070 */
 void GEO_xGetFaceMapDescriptorGameMaterial(ACP_tdxHandleOfFMD hFmd, GMT_tdxHandleToGameMaterial *p_hMaterial)

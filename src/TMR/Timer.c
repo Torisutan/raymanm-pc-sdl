@@ -1,10 +1,6 @@
-#include "acp_base.h"
-#include "ERM/CpaError.h"
-
 #define __DeclareGlobalVariableErrTmr_h__
 #include "TMR/errTmr.h"
 #undef __DeclareGlobalVariableErrTmr_h__
-#include "TMR/TMR.h"
 #include "TMR/Specif/SDL_Timer.h"
 #include "app/regress.h"
 
@@ -17,14 +13,10 @@ typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
 unsigned long a3_ulTimerFrequency[3];
 unsigned long a3_ulEventFrequency[3];
 
-
 tdstTimer   a_stTimerTab[C_uwTimerMaxCount];
 short       wTimerCount = 0;
 short       TimerLibOk = 0;
 short       TMR_g_wErmOK = 0;
-
-
-
 
 /* 0x0053E570 */
 void fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)

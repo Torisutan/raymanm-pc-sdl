@@ -1,6 +1,5 @@
 #include "NET/netgamelan.hpp"
 #include <string.h>
-#include "NET/netsession.h"
 
 /* 0x004B0B90 */
 clLobbyLanSockets::clLobbyLanSockets(void)

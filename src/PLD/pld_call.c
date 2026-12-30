@@ -1,33 +1,21 @@
-#include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include <stdio.h>
-#include <string.h>
-#include "GAM.h"
-#include "HMU.h"
-#include "GAM/GameEng.h"
 #include "GAM/Family.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "FON/fonfont.h"
 #include "GAM/ObjType.h"
-#include "GAM/Always.h"
-#include "GAM/Initeng.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/Specif/PC_Init.h"
 #include "GAM/Actions/3dData.h"
 #include "SAI/SAI.h"
 #include "FIL/Specif/PC_File.h"
-#include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLI_BigGlobals.h"
 #define D_RND_Input_StructureDefine
 #include "RND/RND.h"
 #include "IPT/IPT_Str.h"
 #include "TXT/DisplayText.h"
-#include "GAM/PlayAnim/Interpol/a3x_int.h"
 #include "GAM/STRUCTUR/Input_s.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/Material.h"
 #include "GLI/Specif/PC_Texture.h"
-#include "MNC/load/loadobj.h"
 #include "PLD/pld_call.h"
 #include "PLD/pld_path.h"
 #include "SHW/ShadDraw.h"
@@ -53,6 +41,8 @@
 #include "SND/Specif/LoadSnd.h"
 #include "VID/VID_Pub.h"
 #include "VID/Specif/LoadVid.h"
+#include <stdio.h>
+#include <string.h>
 
 extern tdstStackInfos g_tdstStackInfos[100][13];
 extern void *g_ax_pA3dGENERAL[100];
@@ -76,7 +66,6 @@ typedef struct PLD_tdstLinksOfSuperObject_
     HIE_tdstSuperObject *a6_hLinks[6];
 } PLD_tdstLinksOfSuperObject;
 PLD_tdstLinksOfSuperObject *g_a_LinksOfSuperObjectInFix;
-
 
 /* 0x0042A3F0 */
 MNC_tdxAddress PLD_fn_xLoadArea(long lType, char *szName)
@@ -118,27 +107,16 @@ typedef struct _tdstFixInfo_
 } _tdstFixInfo;
 
 extern _tdstFixInfo g_stFixInfo;
-extern void PLD_fn_vLoadFix(void);
-extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 extern VID_tdstGeneral VID_g_stGeneralVideos;
 
 extern long DAT_00879BE0;
 extern unsigned char g_bFrozenWhenStart;
-extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
-extern HIE_tdstSuperObject *gp_stActualWorld;
-extern HIE_tdstSuperObject *gp_stInactiveDynamicWorld;
-extern HIE_tdstSuperObject *SECT_hFatherSector;
-extern HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 extern unsigned char IPO_g_ucNumberOfRLITables;
 extern long COL_g_lMaxNumberOfTaggedFaces;
 extern unsigned long GLI_g_ulNbUnknown6152A0;
 extern void **GLI_g_d_vUnknown61529C;
 extern void **GLI_g_d_vUnknown6152A4;
 extern void *g_hDemoSOList;
-extern unsigned char g_bBeginMapSoundEventFlag;
-extern void FUN_0042ACF0(char *, unsigned char);
-extern char *FUN_0042A460(unsigned char);
 
 /* the head of an area, one element after the other */
 #define PLD_M_ulRead(_ulDest) \

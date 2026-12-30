@@ -1,11 +1,9 @@
 /* FIL/Specif/PC_Directory.c -- lists of files and folders. Retail: 0x0044D570..0x0044D9A0 over _findfirst. */
-#include <string.h>
 #include <SDL3/SDL.h>
-#include "ERM/CpaError.h"
 #include "GLI/Memory.h"
-#include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_Directory.h"
 #include "FIL/Specif/PC_Path.h"
+#include <string.h>
 
 /* the order of the names on a Windows disk */
 static int SDLCALL fn_iCompareNames(const void *p_vA, const void *p_vB)

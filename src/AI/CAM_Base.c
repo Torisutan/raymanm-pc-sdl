@@ -1,12 +1,4 @@
-#include "IPT/IPT.h"
-#include "Safe.h"
-#include <stddef.h>
-
 #include "AI/CAM_Base.h"
-#include "POS.h"
-#include "GAM.h"
-#include "GAM/ChanList.h"
-#include "MTH/MTH_flt.h"
 #include "AI/CAM_Tool.h"
 
 #define CAM_C_xEpsilonRefAxis  ((MTH_tdxReal)1.0e-4f)
@@ -17,15 +9,8 @@ char cNoDynChangeTheta;
 
 #include "GAM/PlayAnim.h"
 
-
-void CAM_fn_vComputeTargetedPersoPos( CAM_tdstUpdateCamera *_p_stStruct, HIE_tdstSuperObject *_hPerso, MTH3D_tdstVector *_p_stTargetedPersoPos, MTH3D_tdstVector *_p_stTargetedPersoRealPos);
 #include "AI/CAM_Vis.h"
-
-#include "MEC/DNMRepor.h"
-#include "MEC/ParsData.h"
-
-#include "MEC.h"
-#include "MEC/DNMMth.h"
+#include <stddef.h>
 
 char cJustBetterPos = 0;
 

@@ -1,8 +1,5 @@
 #define D_MainChar_StructureDefine
-#include "cpa_std.h"
 #include "GAM.h"
-#include "GAM/GameEng.h"
-#include "GAM/STRUCTUR/Engmode.h"
 #include "GAM/MainChar.h"
 
 /* 0x0043E9D0 */

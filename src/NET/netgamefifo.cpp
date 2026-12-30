@@ -1,5 +1,4 @@
 #include "NET/netgamesocket.hpp"
-#include "NET/netsession.h"
 
 /* 0x00576530 */
 clMemoryElement::clMemoryElement(void)

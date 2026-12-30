@@ -1,32 +1,16 @@
-#include "GAM.h"
 #include "GAM/PlayAnim.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "GAM/STRUCTUR/State.h"
 #include "GAM/Actions/3dData.h"
 #include "GAM/Family.h"
-#include "SAI/SAI.h"
-#include "ERM/CpaError.h"
 #include "RND/RND.h"
 
-#include <string.h>
-#include "TMP/Tmp_Ext.h"
-#include "GAM/InitEnum.h"
-
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
-#include "HIE/HieSpObj.h"
 
 #define C3D_M_h3dData(p) ((MS_tdxHandleTo3dData)(p)->h_3dData)
 
-
-
-#include "GAM/ChanList.h"
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/Actions/CollSet.h"
+#include <string.h>
 
 float g_fGlobalAccelerationFactorForAnims = 1.0f;
 
@@ -42,7 +26,6 @@ void fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)
     p_stObject->h_3dData = fn_h_3dDataRealAlloc();
     fn_v3dDataInitValueSAI(p_stObject->h_3dData);
 }
-
 
 /* 0x00436520 */
 unsigned long fn_ul3dDataSizeOf(void)
@@ -193,8 +176,6 @@ void fn_v3dDataDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeI
 }
 
 /* 0x00436090 */
-
-/* 0x00436090 */
 void fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     tdxHandleToObjectsTablesList hOTLE;
@@ -332,7 +313,6 @@ void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned long _ulF
     }
 }
 
-
 /* 0x00436700 */
 void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor)
 {
@@ -384,7 +364,6 @@ void fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsig
         h_3dData->cLightCounter = 0;
 }
 
-
 /* 0x004367D0 */
 void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject hSprObj)
 {
@@ -400,7 +379,6 @@ void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject hSprObj)
     }
 }
 
-
 /* 0x00436810 */
 int fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFlagIndex, MTH3D_tdstVector *_p_stPosition  )
 {
@@ -409,7 +387,6 @@ int fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucF
         *_p_stPosition = h_3dData->stLastEventGlobalPosition;
     return (h_3dData->ucUserEventFlags & ucMask);
 }
-
 
 /* 0x00436860 */
 void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _ucFlagIndex, int _bSet, MTH3D_tdstVector *_p_stPosition )
@@ -422,7 +399,6 @@ void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _uc
     if ( _p_stPosition )
         h_3dData->stLastEventGlobalPosition = *_p_stPosition;
 }
-
 
 /* 0x004368B0 */
 void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumberOfElts3d)
@@ -440,7 +416,6 @@ void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumb
         fn_v3dDataSetSizeOfArrayOfElts3d(h_3dData, _wNumberOfElts3d);
     }
 }
-
 
 /* 0x00436910 */
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)

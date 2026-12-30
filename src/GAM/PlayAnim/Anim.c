@@ -1,15 +1,9 @@
-#include "GAM.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/3dData.h"
-#include "GAM/STRUCTUR/State.h"
 #include "GAM/PlayAnim/Anim.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "FON/fonfont.h"
 #include "FON/fontext.h"
-
-
-extern FON_tdstGeneral FON_g_stGeneral;
 
 /* 0x00449F00 */
 char* FON_fn_szGetTextPointerForHandle(FON_tdxHandleOfText hString)
@@ -25,7 +19,6 @@ void ANI_fn_vFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
     if (fn_uc3dDataGetFrameRate(h_Current3dData))
         fn_v3dDataSetFrameRate(h_Current3dData, 0);
 }
-
 
 /* 0x00541500 */
 void ANI_fn_vUnFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)

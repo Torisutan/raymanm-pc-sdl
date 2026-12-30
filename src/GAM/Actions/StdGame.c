@@ -1,26 +1,15 @@
-#include <stddef.h>
-
-#include "GAM.h"
-#include "ERM/CpaError.h"
-#include "SAI/SAI.h"
 #include "GAM/PlayAnim.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
-#include "GAM/InitEnum.h"
-#include "GAM/Always.h"
 #include "GAM/Actions/StdGame.h"
-#include "GAM/Actions/SectInfo.h"
-#include <string.h>
 
-#include "GAM/Actions/3dData.h"
 #include "GAM/MainChar.h"
+#include <stddef.h>
+#include <string.h>
 
 #define C_TRANSPARENCY_ZONE_MIN     70
 #define C_TRANSPARENCY_ZONE_MAX     80
 #define C_TOOFARLIMIT_INIT          70
-
 
 unsigned long fn_ulStdGameSizeOf()
 {
@@ -40,9 +29,7 @@ void fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
 }
 
-
 void fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
-
 
 void fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 
@@ -166,7 +153,6 @@ void fn_vStdGameInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIni
     {
         MS_tdxHandleToStandardGame h_StdGame = p_stObject->h_StandardGame;
 
-        
         if (fn_ulStandardGameGetCustomBits(h_StdGame) & GAM_C_CustBitRayman)
         {
             
@@ -211,7 +197,6 @@ void fn_vStdGameDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTree
     }
 }
 
-
 /* 0x0042F7F0 */
 void fn_vStdGameInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
@@ -230,7 +215,6 @@ void fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
     }
 }
 
-
 /* 0x0042F840 */
 void fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
@@ -246,7 +230,6 @@ void fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
         SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
     }
 }
-
 
 /* 0x0042F8A0 */
 void fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
@@ -276,14 +259,12 @@ void fn_vStdGameCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
            fn_ulStdGameSizeOf());
 }
 
-
 /* 0x0042F930 */
 struct HIE_tdstSuperObject_ *fn_h_StandardGameGetSuperObject(
     MS_tdxHandleToStandardGame h_StdGame)
 {
     return h_StdGame ? h_StdGame->h_SuperObject : NULL;
 }
-
 
 /* 0x0042F940 */
 void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct HIE_tdstSuperObject_* h_SuperObject)
@@ -295,13 +276,11 @@ void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct 
     }
 }
 
-
 /* 0x0042F960 */
 unsigned long fn_ulStandardGameGetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj)
 {
     return fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSupObj,StandardGame));
 }
-
 
 /* 0x0042F970 */
 void fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj, unsigned long ulCustomBits)
@@ -309,13 +288,11 @@ void fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj, unsig
     fn_vStandardGameSetCustomBits(M_GetMSHandle(hSupObj,StandardGame),ulCustomBits);
 }
 
-
 /* 0x0042F990 */
 ACP_tdxBool fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_ *hSupObj)
 {
     return (ACP_tdxBool) (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hSupObj,StandardGame))==C_ucPlatFormType_StandardPlatForm);
 }
-
 
 /* 0x0042F9B0 */
 unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(struct HIE_tdstSuperObject_ *hSupObj)
@@ -330,7 +307,6 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObje
     MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(hSupObj,StandardGame);
     return (unsigned char)(hStdGame ? fn_ucStandardGameGetTransparencyZoneMax(hStdGame) : C_TRANSPARENCY_ZONE_MAX);
 }
-
 
 /* 0x0042F9F0 */
 float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex)

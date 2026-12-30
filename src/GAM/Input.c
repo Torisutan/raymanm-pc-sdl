@@ -1,27 +1,12 @@
 #include "AI.h"
-#include "RND/RND_Rand.h"
-#include "SND/sndtype.h"
 #include "SND/sound3D.h"
 #include "AI/Specif/PC_Procedur.h"
 
-#include <stdlib.h>
-#include "MTH/MTH3D.h"
-#include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
-#include "SAI/SAI.h"
-#include "GAM/ZdxStuff.h"
 #include "GAM/Family.h"
-#include "GAM/InitEnum.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/ZeMem.h"
-#include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 #include "IPT/IPT_Main.h"
 #include "GAM/Demos.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "SND/sndactor.h"
-
-
 
 /* 0x0042B850 */
 void fn_vLastDesinitEngine(void)
@@ -48,7 +33,6 @@ void fnInvertPad(void)
     AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
 }
 
-
 /* 0x0043F3A0 */
 void fnRandomPad(void)
 {
@@ -59,13 +43,6 @@ void fnRandomPad(void)
     AI_PAD_lCurXValue *= Test;
     AI_PAD_lCurYValue *= Test;
 }
-
-
-
-#include "TMR/TMR.h"
-#include "GAM.h"
-#include "GAM/PlayAnim.h"
-
 
 /* 0x0043F3E0 */
 void fnIncDeltaTime(void)
@@ -97,25 +74,18 @@ void fnIncDeltaTime(void)
 				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart--;
 		}
 }
-#include "IPT/IPT.h"
-#include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/PlayAnim/Specif/PC_Playevts.h"
 #include "GAM/STRUCTUR/Input_s.h"
 
-
-#include "GAM/STRUCTUR/Engmode.h"
 #include "GAM/Input.h"
-
 
 unsigned char g_ucDisplayWaypoints = 0;
 
 int				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};
 
-#include <string.h>
 #include "GAM/ToolCam.h"
-#include "GAM/Actions/cineinfo.h"
 #include "GAM/Chat.h"
 #include "GAM/Specif/PC/SnapShot.h"
+#include <string.h>
 
 unsigned char DAT_008528CC;
 

@@ -1,9 +1,5 @@
 #include "AI.h"
-#include "AI/AI_Proto.h"
-#include "AI/StrIntel.h"
 #include "AI/WParc.h"
-#include "AI/AIMacros.h"
-
 
 /* 0x004ED9B0 */
 WP_tdHandleOfListOfArc WPARCLST_fn_hInit(void)

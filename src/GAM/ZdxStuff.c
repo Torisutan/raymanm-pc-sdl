@@ -1,18 +1,8 @@
 #include "COL/CollObj.h"
-#include "GAM.h"
-#include "GAM/Actions/StdGame.h"
-#include "GEO/GeoObj.h"
-#include "GEO/Element.h"
-#include "LST/LstDef2.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/SectInfo.h"
 #include "SCT/SectExt.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "INT/IntersGO.h"
-#include "GAM/ObjsTbls.h"
-
 
 #define C_ucNbPointsInGeometricAccelerator   30
 #define C_ucNbElementsInGeometricAccelerator 4
@@ -21,10 +11,8 @@
 COL_tdstCollideObject *g_hCollisionGeoObj;
 COL_tdstCollideObject *g_hStaticCollisionGeoObj;
 
-#include "GAM/PhysiCol.h"
 #define D_ZdxStuff_StructureDefine
 #include "GAM/ZdxStuff.h"
-
 
 #include "PO/POProto.h"
 #include "PCS/PCS_Prt.h"
@@ -34,30 +22,14 @@ COL_tdstCollideObject *g_hStaticCollisionGeoObj;
 
 ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
 
-void fn_vGetAllObjectsInModuleZdd( HIE_tdstSuperObject *hSuperObj, unsigned char _ucChannelNumber, HIE_tdstSuperObject * * p_hSuperObjTable, long _lNumberMaxOfObjects, long * _p_lCurrentNumberOfObjects);
-
 void fn_vDetectAllObjectsInThisModule( HIE_tdstSuperObject *_hCharacter, COL_tdstCollideObject *_hModule, POS_tdstCompletePosition * _p_stMatrix, HIE_tdstSuperObject * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
-
 
 void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdstSuperObject *_hSuperObj, COL_tdstCollideObject *_hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
 
-
-#include "GAM/ChanList.h"
-#include "GAM/Collisio.h"
-
-
-
-
 #include "GAM/Family.h"
-#include "GAM/Actions/3dData.h"
-#include "GAM/ZeMem.h"
-#include "GAM/Macros.h"
-#include "GAM/STRUCTUR/Anim_s.h"
 #include "COL/CollElts.h"
 
 void fn_vGetAllCharactersInContactWithThisModuleZde( HIE_tdstSuperObject *_hSuperObj, unsigned char _ucChannelNumber, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
-
-
 
 /* 0x0042FB10 */
 COL_tdstCollideObject *fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
@@ -106,7 +78,6 @@ COL_tdstCollideObject *fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
     }
     return NULL;
 }
-
 
 /* 0x0042FBF0 */
 GMT_tdstGameMaterial* fn_hIsTypeExistsInGeoObj(COL_tdstCollideObject* _hGeoObj, unsigned short _wMaterialMask)
@@ -177,7 +148,6 @@ ACP_tdxBool fn_bIsCharacterInZdd(COL_tdstCollideObject *_hGeoObj,POS_tdstComplet
    return( INT_fn_bGetInclusionPointInCollideObject(&stPosition,_hGeoObj) );
 }
 
-
 /* 0x0042FD60 */
 ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj)
 {
@@ -185,9 +155,6 @@ ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneT
       return( fn_hGetCurrentZoneSetOfType(ucZoneType,M_GetMSHandle(hSuperObj,CollSet)) );
    return NULL;
 }
-
-
-ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
 
 /* 0x0042FD90 */
 void fn_vUpdateCurrentActivationForCharacter(HIE_tdstSuperObject *_hCharacter)
@@ -248,8 +215,6 @@ void fn_vUpdateCurrentActivationForCharacter(HIE_tdstSuperObject *_hCharacter)
       fn_vSetCurrentZoneSetOfType(C_ucTypeZdm,hCollSet,(ZDX_tdxHandleToZoneSetList)NULL);
    }
 }
-
-ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
 
 /* 0x0042FEC0 */
 long fn_bHadToCorrectActivationList(tdstCsaList *_p_stCsaList, long _lNumberOfState)
@@ -330,7 +295,6 @@ unsigned short fn_uwGetIndexFromZdxIndexList(tdstZdxIndexList * p_stZdxIndexList
    return( p_stZdxIndexList->uwZdxIndex );
 }
 
-
 /* 0x00430070 */
 COL_tdstCollideObject *fn_hGetGeometricZdxOfTypeAtIndex(
                   unsigned char ucZoneType,
@@ -346,7 +310,6 @@ COL_tdstCollideObject *fn_hGetGeometricZdxOfTypeAtIndex(
    LST2_M_StaticGetElementNumber(&p_stZdxList->hGeoZdxList,p_stGeoZdxList,uwIndex,uwI);
    return(p_stGeoZdxList->hGeoObj);
 }
-
 
 /* 0x004300A0 */
 void fn_vGetAllCharactersInContactWithThisZde(HIE_tdstSuperObject *_hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,HIE_tdstSuperObject **_hSuperObjTable,unsigned short *_p_uwNumber,GMT_tdxMask _wMaterialMask)
@@ -370,9 +333,7 @@ void fn_vGetAllCharactersInContactWithThisZde(HIE_tdstSuperObject *_hSuperObj,un
    *_p_uwNumber = (unsigned short)lCurrentNumberOfObjects;
 }
 
-
 ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject *_hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject *_hCharacter, GMT_tdxMask _wMaterialMask);
-
 
 /* 0x00430140 */
 void fn_vGetAllCharacterInContactWithThisGeoObj(
@@ -458,7 +419,6 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
     }
 }
 
-
 /* 0x00430330 */
 void fn_vGetAllCharactersInContactWithThisModuleZde(
  HIE_tdstSuperObject *_hSuperObj,
@@ -490,7 +450,6 @@ void fn_vGetAllCharactersInContactWithThisModuleZde(
 
     fn_vGetAllCharacterInContactWithThisGeoObj(_hSuperObj,hGeoObj,HIE_fn_hGetSuperObjectGlobalMatrix(hModule),_hSuperObjTable,_wMaterialMask,_lMaxNumberOfObjects,_p_lCurrentNumberofObjects);
 }
-
 
 /* 0x004303C0 */
 ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject *_hGeoObj,
@@ -618,7 +577,6 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject *_
     return FALSE;
 }
 
-
 /* 0x00430690 */
 COL_tdstCollideObject *ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
             HIE_tdstSuperObject *_hCharacter,
@@ -671,7 +629,6 @@ COL_tdstCollideObject *ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
     return NULL;
 }
 
-
 /* 0x00430750 */
 ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
             HIE_tdstSuperObject *_hCharacterONE,
@@ -688,7 +645,6 @@ ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
       return FALSE;
    return( fn_bIsThisZdeInClashWithCharacterZdeOfTypes(hGeoObj,p_stMatrix,_hCharacterTWO,_wMaterialMask) );
 }
-
 
 /* 0x00430790 */
 ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
@@ -712,7 +668,6 @@ ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
    else
       return FALSE;
 }
-
 
 /* 0x00430800 */
 void fn_vThisTypeVsThisType(
@@ -776,7 +731,6 @@ void fn_vThisTypeVsThisType(
    }
    *_p_uwNumber = uwCurrentNumber;
 }
-
 
 /* 0x00430970 */
 ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
@@ -881,7 +835,6 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     return FALSE;
 }
 
-
 /* 0x00430B80 */
 ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
             HIE_tdstSuperObject *_hCharacterONE,
@@ -897,7 +850,6 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
       return FALSE;
    return( fn_bIsCharacterInZdd(hGeoObj,p_stMatrix,_hCharacterTWO) );
 }
-
 
 /* 0x00430BC0 */
 ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
@@ -980,7 +932,6 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	return FALSE;
 }
 
-
 /* 0x00430D30 */
 void fn_vGetAllObjectsInModuleZdd(
    HIE_tdstSuperObject *hSuperObj,
@@ -1010,7 +961,6 @@ void fn_vGetAllObjectsInModuleZdd(
 	p_stMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hModule);
 	fn_vDetectAllObjectsInThisModule(hSuperObj,hGeoObj,p_stMatrix,p_hSuperObjTable,_lNumberMaxOfObjects,_p_lCurrentNumberOfObjects);
 }
-
 
 /* 0x00430DC0 */
 void fn_vDetectAllObjectsInThisModule(
@@ -1074,7 +1024,6 @@ void fn_vDetectAllObjectsInThisModule(
 	}
 }
 
-
 /* 0x00430EF0 */
 void fn_vGetAllObjectsInZdd(HIE_tdstSuperObject *_hSuperObj,
 							unsigned char _ucModuleOrCharacter,
@@ -1104,13 +1053,11 @@ void fn_vGetAllObjectsInZdd(HIE_tdstSuperObject *_hSuperObj,
    *_p_uwNumber = (unsigned short)lCurrentNumberOfObjects;
 }
 
-
 /* 0x00430F80 */
 COL_tdstCollideObject *fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HIE_tdxHandleToSuperObject _hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter, g_hCollisionGeoObj);
 }
-
 
 /* 0x00430FA0 */
 COL_tdstCollideObject *fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter)
@@ -1206,7 +1153,6 @@ ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char uc
 
    return TRUE;
 }
-
 
 /* 0x00431230 */
 long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj)

@@ -1,5 +1,4 @@
 #include "NET/netlanway.hpp"
-#include <fstream>
 
 static CClientWay *gs_poClientWay;
 

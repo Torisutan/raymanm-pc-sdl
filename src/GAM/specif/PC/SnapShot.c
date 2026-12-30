@@ -1,12 +1,6 @@
-#include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include <stdio.h>
-#include <string.h>
 #include "GAM.h"
-#include "GLI/Memory.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Path.h"
-#include "FIL/Specif/PC_Picture.h"
 #include "FIL/Specif/PC_PicBMP.h"
 #include "FIL/Specif/PC_PicGF.h"
 #include "FIL/Specif/PC_PicJPG.h"
@@ -14,9 +8,10 @@
 #include "GAM/Specif/PC/LoadGame.h"
 #include "GAM/Specif/PC/SnapShot.h"
 #include "GLI/Specif/PC_Surface.h"
+#include <stdio.h>
+#include <string.h>
 
 unsigned long g_ulUnknown006264F4 = 0;   /* 0x006264F4 */
-
 
 /* 0x00449F40 */
 void FUN_00449F40(void)

@@ -1,7 +1,5 @@
 /* HIE/Specif/LoadHie.c -- super objects from the image of an area */
-#include "cpa_std.h"
 #include "HIE/HieSpObj.h"
-#include "SPO/HieConst.h"
 #include "GAM/Specif/LoadObj.h"
 #include "HIE/Specif/LoadHie.h"
 #include "IPO/Specif/LoadIPO.h"

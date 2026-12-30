@@ -1,6 +1,4 @@
-#include "NET/netgame.hpp"
 #include "NET/netgamelan.hpp"
-#include "NET/netsession.h"
 
 /* 0x004A6770 */
 bool clOnlineSession::fn_bTakeMessage(unsigned char ucType)

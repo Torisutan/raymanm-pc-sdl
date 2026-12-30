@@ -1,11 +1,6 @@
-#include <SDL3/SDL_stdinc.h>
 #include "GAM/Edition.h"
 #include "TMR/Specif/SDL_Timer.h"
-#include "cpa_std.h"
-#include <stdio.h>
-#include <string.h>
 #include "AI/GSParam.h"
-#include "FIL/FIL_Pub.h"
 #include "GAM/GamSave2.h"
 #include "GAM/Specif/PC_Basic.h"
 #include "MMG/CpaMmg.h"
@@ -14,24 +9,14 @@
 #include "GAM/GamOpt.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Path.h"
+#include <stdio.h>
+#include <string.h>
 
-extern void SAV2_fn_vFreeAnElement(SAV2_tdstElement* p_stElement);
-extern void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
-extern void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk = NULL;
 unsigned char SAV2_ExitCode = 0;
-extern SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType);
-extern void FUN_004406e0(void *p_vData);
 unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned char SAV2_g_ulSizeByType[7];
 SAV2_tdstList SAV2_g_stList;
-extern void* SAV2_fn_p_vMalloc(unsigned int ulSize);
-extern void FUN_004408b0(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-extern unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement);
-extern unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType);
-extern SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-extern void SAV2_fn_vDeletePipelineElement(char *p_szElementName);
-extern SAV2_tdstElement* SAV2_fn_p_stFindElementByName(char* p_szElementName);
 
 /* 0x00440610 */
 void FUN_00440610(void)
@@ -533,8 +518,6 @@ void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam)
     SAV2_fn_vSetASingleValue(p_szElementName, p_stParam);
 }
 
-void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam);
-
 /* 0x00441200 */
 void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
 {
@@ -542,10 +525,6 @@ void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
     SAV2_fn_vDeclareAField(p_szElementName, (unsigned char)SAV2_fn_eGiveElementTypeFromAIType(((tdstGetSetParam*)p_stParam)->eType), 1, GAM_g_eEdition == GAM_eRaymanArena, 0);
     SAV2_fn_vSetASingleValue(p_szElementName, p_stParam);
 }
-
-extern void FUN_00440ca0(void);
-extern void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
-extern unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
 
 /* 0x00441280 */
 unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
@@ -826,10 +805,6 @@ unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
     }
     return 0;
 }
-
-extern void FUN_00440ca0(void);
-extern void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
-extern unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
 
 /* 0x00441B40 */
 char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)

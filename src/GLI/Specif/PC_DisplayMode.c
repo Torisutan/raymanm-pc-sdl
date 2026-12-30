@@ -1,21 +1,14 @@
-#include "GLI/GLD.h"
-#include "GLD/GLD_Pub.h"
-#include "GLD/GLD_Pu1.h"
 #include "GLI/Specif/SDL_Render.h"
-#include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/PixFmt.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "GAM/GameITF.h"
 #include "GLI/Specif/PC_DrawObj.h"
-#include "GLI/Specif/PC_Surface.h"
 
 unsigned long GLI_g_ulFadeCurrentFrameOut;           /* 0x0084B65C */
 unsigned long GLI_g_ulFadeNumberOfFrameOut;          /* 0x0084B660 */
 unsigned long GLI_g_ulFadeCurrentFrameIn;            /* 0x0084B664 */
 unsigned long GLI_g_ulFadeNumberOfFrameIn;           /* 0x0084B668 */
 extern struct GLI_tdstMaterial_ *DAT_00847AB4;
-
 
 /* 0x0040F620 */
 long GLI_fn_lIsFullScreenMode(void)
@@ -50,8 +43,6 @@ long GLI_fn_lGetBrightness(void)
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 void FUN_0040F7E0(unsigned long ulNumberOfFrame);
 void FUN_0040F800(void);
-void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame);
-void FUN_0040FAA0(void);
 
 /* 0x0040F670 */
 void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)

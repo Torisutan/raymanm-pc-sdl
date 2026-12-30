@@ -1,7 +1,6 @@
 #include "COL/OctreeGO.h"
 #include "COL/Box.h"
 #include "COL/Inters.h"
-#include "MTH/MTH3D.h"
 
 ACP_tdxIndex COL_g_xDepth;
 ACP_tdxIndex COL_g_xSelectedDepth;
@@ -10,7 +9,6 @@ long COL_g_lFacesTagCounter;
 
 long *COL_g_d_lTaggedFacesTable;
 long COL_g_lMaxNumberOfTaggedFaces;
-
 
 /* 0x0050C020 */
 void 
@@ -54,7 +52,6 @@ COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,
     COL_g_xDepth--;
 }
 
-
 /* 0x0050C150 */
 void 
 COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
@@ -73,7 +70,6 @@ COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
                                               d_pstSelectedNode, p_xNumberOfSelectedNodes);
     }
 }
-
 
 /* 0x0050C180 */
 void COL_fn_vViewAndAddSelectedNode(COL_tdpstOctreeNode p_stNodeToBeExplored,
@@ -105,7 +101,6 @@ void COL_fn_vViewAndAddSelectedNode(COL_tdpstOctreeNode p_stNodeToBeExplored,
         }
     }
 }
-
 
 /* 0x0050C200 */
 void COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdpstOctreeNode p_stNodeToBeExplored,
@@ -144,7 +139,6 @@ void COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdpstOctreeNode p_stNodeToBeE
     }
     COL_g_xDepth--;
 }
-
 
 /* 0x0050C360 */
 void COL_fn_vExploreOctreeWithSegment(COL_tdpstOctree    p_stOctree,

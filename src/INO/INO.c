@@ -12,25 +12,19 @@
 
 #define __ERROR_STRINGS__
 #include <SDL3/SDL.h>
-#include <stdlib.h>
-#include <string.h>
 #include <time.h>
 #include "INO/INO.h"
-#include "RND/RND_Rand.h"
 #include "GEO.h"
 #include "GLI.h"
 #include "INO/Specif/PC_INO.h"
 #include "INO/Keyboard.h"
 #include "INO/Joystick.h"
-#include "MMG/CpaMmg.h"
 #include "MMG/ErrMmg.h"
 #define __DeclareGlobalVariableErrINO_h__
 #include "INO/errino.h"
-#include "GLI/GLD.h"       /* GLD_bIsDeviceHandleValid */
-#include "GLD/GLD_Pub.h"
-#include "IPT/IPT.h"
-#include "IPT/Specif/PC_Anal.h"
 #include "app/regress.h"
+#include <stdlib.h>
+#include <string.h>
 
 INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];
 
@@ -919,7 +913,6 @@ short INO_PC_ReadMouse(INO_tdstDevice *pDevice)
     else if (ucDraw > 122)                                                                  \
         (lInput) = 0;
 
-
 /* 0x004C4CB0 */
 short INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
 {
@@ -1113,7 +1106,6 @@ short INO_fn_wAddActiveKey(short wKey)
     return 0;
 }
 
-
 short INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice);
 short INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice);
 
@@ -1155,7 +1147,6 @@ short INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
     return sRead;
 }
 
-
 /* 0x004C5700 */
 short INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
 {
@@ -1168,7 +1159,6 @@ short INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
     pstKbd->wCurrentTab = 1 - pstKbd->wCurrentTab;
     return 1;
 }
-
 
 /* 0x004C5740 */
 short INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)

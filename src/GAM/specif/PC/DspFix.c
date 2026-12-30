@@ -1,16 +1,11 @@
-#include "cpa_std.h"
-#include "GLD/GLD_Pub.h"
 #include "GAM/Specif/PC/DspFix.h"
 #include "GAM.h"
 #include "GAM/ErrGame.h"
-#include "ERM/CpaError.h"
 #include "GEO/Culling.h"
 #include "SPO/HieDraw.h"
-#include "GLI/GLI_Defn.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/send.h"
 #include "AGO/AGO.h"
-#include "AGO/AGO_pub.h"
 #include "GAM/DspFix.h"
 #include "VIG/Specif/PC_Vignette.h"
 
@@ -24,7 +19,6 @@ unsigned int GAM_g_dwOldBottom;
 unsigned int GAM_g_dwOldRight;
 
 extern tdstDisplayVignetteDuringPlaying g_stDisplayVignetteDuringPlaying;
-
 
 /* 0x00436CB0 */
 void fn_vDisplayFix(unsigned char _ucVPIndex)

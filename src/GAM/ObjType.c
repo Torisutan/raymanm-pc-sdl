@@ -1,14 +1,6 @@
-#include "acp_base.h"
-#include <stddef.h>
 #include "GAM/ObjType.h"
-#include "GAM/Options/Options.h"
-#include "GAM/Macros.h"
-#include "GAM/ErrGame.h"
-#include "GAM/STRUCTUR/MemGame.h"
 #include "GAM/STRUCTUR/Objects.h"
-#include "GAM/STRUCTUR/StdObjSt.h"
-#include "GAM/ZeMem.h"
-
+#include <stddef.h>
 
 /* 0x00438B40 */
 void fn_vFirstInitObjectTypeStructure(void)
@@ -17,9 +9,6 @@ void fn_vFirstInitObjectTypeStructure(void)
     LST2_M_DynamicInitAnchor(&g_stObjectTypes.hModelType);
     LST2_M_DynamicInitAnchor(&g_stObjectTypes.hPersonalType);
 }
-
-
-/* 0x00438B70 */
 
 /* 0x00438B70 */
 struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPersonalType,HIE_tdxHandleToSuperObject p_stSuperObject)
@@ -45,7 +34,6 @@ struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPers
 
  return(p_stEngineObject);
 }
-
 
 /* 0x00438BC0 */
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)

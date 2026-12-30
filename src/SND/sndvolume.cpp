@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include "SND/sndclink.hpp"
+#include <stdio.h>
 
 /* 0x005B19A8 */
 double dB[128] =

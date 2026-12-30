@@ -1,22 +1,9 @@
-#include <stdio.h>
-#include "AI.h"
 #include "AI/CFast.h"
-#include "AI/ProtKey.h"
-#include "ERM/CpaError.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
 #include "GAM.h"
 #include "AI/ActConst.h"
-#include "AI/StrIntel.h"
-#include "AI/EnumKey.h"
-#include "AI/WP_Handl.h"
-#include "FON/FonPub.h"
 
-
-#include "GAM/Macros.h"
 #include "GAM/MainChar.h"
 #include "AI/Keyword.h"
-
 
 tdst_WhileInfo a_stWhileInfo[50];
 int iNumWhile = 0;
@@ -26,8 +13,7 @@ tdstNodeInterpret *fn_p_stSkipThenElseParameter(
 char gcSimulateRelease = 1;
 char gcSimulateNotU64 = 0;
 #include "GAM/ObjType.h"
-#include "GAM/Macros.h"
-#include "AI/AI_Struc.h"
+#include <stdio.h>
 
 /* 0x005019A0 */
 tdstNodeInterpret* fn_p_stNoActionKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)

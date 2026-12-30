@@ -1,4 +1,3 @@
-#include "SND/sndresdata.hpp"
 #include "SND/sndrestype.hpp"
 
 using namespace usnd;

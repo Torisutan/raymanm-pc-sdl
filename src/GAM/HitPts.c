@@ -1,7 +1,5 @@
 #include "GAM/HitPts.h"
 #include "GAM.h"
-#include "GAM/Actions/StdGame.h"
-
 
 /* 0x00541290 */
 unsigned char fn_ucGetHitPoints(struct tdstEngineObject_ *_p_stObject)
@@ -36,7 +34,6 @@ void fn_vAddHitPoints(struct tdstEngineObject_ *_p_stObject,unsigned char _ucVal
   fn_vStandardGameSetHitPoints(_p_stObject->h_StandardGame,fn_ucStandardGameGetHitPointsMax(_p_stObject->h_StandardGame));
 }
 
-
 /* 0x00541310 */
 unsigned char fn_ucSubHitPoints(struct tdstEngineObject_ *_p_stObject,unsigned char _ucValue)
 {
@@ -48,7 +45,6 @@ unsigned char fn_ucSubHitPoints(struct tdstEngineObject_ *_p_stObject,unsigned c
 	}
 	return(fn_ucStandardGameGetHitPoints(_p_stObject->h_StandardGame));
 }
-
 
 /* 0x00541360 */
 unsigned char fn_ucGetHitPointsMax(tdstEngineObject* _p_stObject)

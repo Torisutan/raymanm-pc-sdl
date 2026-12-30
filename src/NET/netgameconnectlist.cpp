@@ -1,5 +1,4 @@
 #include "NET/netgamesocket.hpp"
-#include <iostream>
 
 /* 0x0056D160 */
 clConnectList::clConnectList(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)

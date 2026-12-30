@@ -1,6 +1,6 @@
 #include "NET/netgamelan.hpp"
-#include <string.h>
 #include "NET/netgamesocket.h"
+#include <string.h>
 
 clLobbyLan *NET_g_poLobbyLan;
 

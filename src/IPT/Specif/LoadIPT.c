@@ -1,5 +1,4 @@
 /* IPT/Specif/LoadIPT.c -- devices, keys and entry actions from the image of an area */
-#include "cpa_std.h"
 #include "IPT/IPT_Str.h"
 #include "IPT/Specif/LoadIPT.h"
 

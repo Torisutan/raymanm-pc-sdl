@@ -1,5 +1,3 @@
-#include "cpa_std.h"
-#include "MTH/MTH4D.h"
 #include "Mat/matsprot.h"
 #include "Mat/MatPriv.h"
 #include "Mat/matsp.h"

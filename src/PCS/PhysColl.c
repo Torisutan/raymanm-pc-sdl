@@ -2,7 +2,6 @@
 #include "PCS/PCS_Str.h"
 #include "PCS/PCS_Hdl.h"
 #include "PCS/PCS_Mcr.h"
-#include "PCS/PCS_Prt.h"
 
 /* 0x0053B4C0 */
 struct COL_tdstCollideObject_ *PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(PCS_tdxHandleToPhysicalCollSet _hPhyCollSet)
@@ -26,7 +25,6 @@ struct COL_tdstCollideObject_ *PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(PCS_tdxHand
 }
 #include "GAM/ZdxStuff.h"
 #include "GAM.h"
-
 
 /* 0x0053B4D0 */
 struct COL_tdstCollideObject_ *PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneType,PCS_tdxHandleToPhysicalCollSet _hPhyCollSet)

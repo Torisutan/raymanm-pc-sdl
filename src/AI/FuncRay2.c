@@ -1,30 +1,13 @@
 #define ONLY4DEBUG
-#include "cpa_std.h"
-#include "AI/StrIntel.h"
-#include "HIE/HieSpObj.h"
-#include "AI/GSParam.h"
-#include "MTH/MTH3D.h"
 #include "AI/Intell.h"
-#include "GAM/ChanList.h"
-#include "PCS/PCS_Str.h"
-#include "COL/CollObj.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/Actions/3dData.h"
-#include "PO/POProto.h"
-#include "PCS/PCS_Prt.h"
 #include "AI/WPgraphe.h"
 #include "AI/WPWayPt.h"
 #include "AI/AIMacros.h"
-#include "GAM/Actions/MSWay.h"
 #include "AI/ConvFunc.h"
-#include "GAM/Caps.h"
-#include "POS/PosPubSt.h"
-#include "AI/EnumFunc.h"
-#include "AI/VarType.h"
 #include "AI/AITools.h"
 #include "AI/FuncRay2.h"
-#include "GAM/TextFrmt.h"
-#include "MEC/dnmdynam.h"
 #include "SCT/SectExt.h"
 #include "AI/AI_Struc.h"
 #include "GAM/CineDef.h"
@@ -37,7 +20,6 @@ extern HIE_tdstSuperObject* g_hCharacterMaskedForResearch;
 
 #include "AI/AI_Erm.h"
 
-#include "AI/AI_Erm.h"
 #include "AGO/AGO.h"
 #include "AI/Function.h"
 #include "SHW/ShadDraw.h"
@@ -85,13 +67,11 @@ void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject* hCharacter)
     g_hCharacterMaskedForResearch = hCharacter;
 }
 
-
 /* 0x004DD420 */
 long fn_lIsCharacterMaskedForResearch(HIE_tdstSuperObject *hCharacter)
 {
     return g_hCharacterMaskedForResearch == hCharacter;
 }
-
 
 /* 0x004DD440 */
 HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
@@ -381,7 +361,6 @@ tdstNodeInterpret *fn_p_stGetCloserNetwork(HIE_tdstSuperObject *p_SuperObjPerso,
 		return p_stTree;
 	}
 }
-
 
 /* 0x004DEC40 */
 tdstNodeInterpret *fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)

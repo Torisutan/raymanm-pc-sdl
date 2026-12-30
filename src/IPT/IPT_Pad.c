@@ -1,10 +1,7 @@
-#include "cpa_std.h"
 #include "IPT/IPT_Str.h"
+#include <stddef.h>
 #include "IPT/IPT_Def.h"
-#include "IPT/IPT_KDef.h"
 #include "IPT/IPT_Pad.h"
-
-extern IPT_tdstInput IPT_g_hInputStructure;
 
 /* 0x00521160 */
 unsigned char IPT_fn_ucGetFirstValidJoystick(void)
@@ -205,7 +202,6 @@ void IPT_fn_vSetRotationAngleForPadNumber(unsigned char ucPadNumber, float xRota
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle = xRotationAngle;
 }
-
 
 /* 0x00521690 */
 float IPT_fn_xGetRotationAngleForPadNumber(unsigned char ucPadNumber)

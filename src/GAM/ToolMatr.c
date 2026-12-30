@@ -1,7 +1,3 @@
-#include "cpa_std.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
-#include "POS/PosProto.h"
 #include "GAM/ToolMatr.h"
 
 #define CAM_C_xAngleEpsilon  ((MTH_tdxReal)1.0e-4f)

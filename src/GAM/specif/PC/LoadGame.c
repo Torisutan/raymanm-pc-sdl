@@ -1,21 +1,17 @@
-#include "cpa_std.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "GAM.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/GameITF.h"
-#include "GAM/GameITF.h"
 #include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Texture.h"
-#include "ERM/Specif/cpaer.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 extern long g_iSoundOnHD;
 extern long g_iComplete;
 unsigned char DAT_00879BB0;
-
 
 /* 0x0042D270 */
 void FUN_0042D270(void)

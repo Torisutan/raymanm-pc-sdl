@@ -1,8 +1,7 @@
-#include <string.h>
 #include "COL/CollObj.h"
 #include "GEO/Specif/PC_GeoBdVol.h"
-#include "HMU.h"
 #include "GEO/GeoObj2.h"
+#include <string.h>
 
 /* 0x00509940 */
 COL_tdstCollideObject *FUN_00509940(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
@@ -276,7 +275,6 @@ void COL_fn_vAddObjectToSphere(
         }
     }
 }
-
 
 /* 0x0050A250 */
 COL_tdstCollideObject* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdstCollideObject* _hGeoObj, COL_tdstCollideObject** a_hTableOfGeoObj, short xNbOfObjects)

@@ -1,26 +1,11 @@
 #define D_SectInfo_StructureDefine
-#include <SDL3/SDL_stdinc.h>
 #include "GAM.h"
-#include "GAM/Specif/PC_Init.h"
 #include "GAM/Specif/PC_Basic.h"
 #include "SPO/HieExt.h"
 #include "GAM/Basic.h"
-#include "SCT/Sector.h"
-#include "GAM/Actions/SectInfo.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
 #include "GAM/Actions/Specif/PC_SectInfo.h"
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "ERM/CpaError.h"
-#include "TMR/TMR.h"
-#include "GLI/Camera.h"
-#include <stdlib.h>
-#include <string.h>
 #include "AI/CAM_Tool.h"
 #include "GAM/ErrGame.h"
-#include "GAM/GamSave.h"
-#include "GAM/Macros.h"
-#include "TMR/TimerPrv.h"
 #include "GAM/ToolCam.h"
 #include "RND/RND_Main.h"
 #include "FIL/Specif/PC_File.h"
@@ -79,30 +64,11 @@ long fn_lAToI(char *szString)
     return atoi(szString);
 }
 
-#include "SND/sound3D.h"
-#include "AI/AI_Proto.h"
 #include "GAM/MainChar.h"
 #include "GAM/PlayAnim.h"
 #include "AI/Specif/PC_Function.h"
-#include "GAM/Objinit.h"
 #include "MEC/MecBase.h"
-#include "GAM/Actions/cineinfo.h"
-#include "SAI/SAI.h"
-#include "FIL/FIL_Pub.h"
-#include "FIL/Specif/PC_File.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "GLD/Specif/DevVpt.h"
-#include "GLI/GLD.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI.h"
-#include "GLI/Specif/PC_Texture.h"
-#include "GEO/GeoMem.h"
-#include "GAM/ZeMem.h"
-#include "SAI/Sai_main.h"
-#include "MMG/CpaMmg.h"
 #include "GLI/Init_Gli.h"
-#include "GAM/GameITF.h"
-#include "GAM/Actions/Specif/PC_MSPrtSrc.h"
 #include "AGO/AGO.h"
 #include "FIL/Specif/PC_PicBMP.h"
 #include "FIL/Specif/PC_PicGF.h"
@@ -113,9 +79,8 @@ long fn_lAToI(char *szString)
 #include "GLI/Specif/PC_Surface.h"
 #include "TXT/DisplayText.h"
 #include "VIG/Specif/PC_Vignette.h"
-
-/* 0x0042BD80 */
-
+#include <stdlib.h>
+#include <string.h>
 
 /* 0x0042D360 */
 void FUN_0042D360(void)
@@ -135,11 +100,7 @@ char* fn_p_szGetFirstLevelName(void)
     return g_stEngineStructure.szFirstLevelName;
 }
 
-extern char SAV2_g_LevelNameToSave[20];
-extern int g_BlackScreenUntilNextMap;
-
 /* 0x0042D3A0 */
-long fn_lAToI(char* _szNumber);
 void fn_vSetLevelName(char* _szName)
 {
     char* p_cDelimiter;
@@ -265,7 +226,6 @@ void fn_vSetGLIDisplayFlag(unsigned long* p_DisplayMode, tdeEngineDisplayMode ul
 static long GAM_gs_tdeLoadingMode = 0;
 
 /* 0x0042D5A0 */
-long fn_lAToI(char* _szNumber);
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool _bAskForAutosave)
 {
     long lSubMapNumber;
@@ -411,7 +371,6 @@ tdeEngineMode fn_eGetEngineMode(void)
 }
 
 /* 0x0042DF50 */
-extern long HIE_gs_lCurrentFrame;
 long g_lCurrentFrameSave = 0;
 void fn_vSetEngineInPaused(void)
 {
@@ -448,8 +407,6 @@ void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
         *pp_cDemoName = g_stEngineStructure.a_szDemoName[lRandomValue];
     }
 }
-
-#include "GLI/PixFmt.h"
 
 /* 0x0042E0F0 */
 unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMemoryAddress, unsigned char ucType, long NumeroVp, MTH3D_tdstVector *p_stVect1, MTH3D_tdstVector *p_stVect2)

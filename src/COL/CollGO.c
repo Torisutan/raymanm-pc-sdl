@@ -1,10 +1,7 @@
-#include "cpa_std.h"
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
 #include "COL/CollGOUt.h"
 #include "COL/CsSphElt.h"
-#include "COL/Box.h"
-#include "POS.h"
 
 /* 0x00569EB0 */
 void COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p_stGV)
@@ -27,7 +24,6 @@ void COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p
         p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEltWithStaticEdg;
         p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEltWithStaticElt;
     }
-
 
     p_stGV->p_stOctree = p_stGV->p_stStaticColObj->p_stOctree;
 

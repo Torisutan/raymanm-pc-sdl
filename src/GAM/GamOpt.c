@@ -1,4 +1,3 @@
-#include "cpa_std.h"
 #include "GAM/GamOpt.h"
 #include "VID/VID_Pub.h"
 #include "SND/sndslider.h"
@@ -8,12 +7,6 @@ extern long g_lSoundVolumeLineSound;
 extern long g_lSoundVolumeLineVoices;
 extern long g_lSoundVolumeLineAmbiance;
 extern long g_lSoundVolumeLineMenu;
-void fn_vChangeDetailsValue(unsigned long _ulValue);
-void GAM_fn_vSetVolumeMusic(long s32_Value);
-void GAM_fn_vSetVolumeSound(long s32_Value);
-void GAM_fn_vSetVolumeVoice(long s32_Value);
-void GAM_fn_vSetVolumeAmbiance(long s32_Value);
-void GAM_fn_vSetVolumeMenu(long s32_Value);
 
 tdstGameOptions g_stGameOptions;
 
@@ -44,18 +37,7 @@ void fn_vInitDefaultValuesForSoundVolumes(void)
     GAM_fn_vSetVolumeMenu(127);
 }
 
-extern long g_lSoundVolumeLineMusic;
-extern long g_lSoundVolumeLineSound;
-extern long g_lSoundVolumeLineVoices;
-extern long g_lSoundVolumeLineAmbiance;
-extern long g_lSoundVolumeLineMenu;
 #define M_ClampVolume(s32_Value) ((0 > (127 < (s32_Value) ? 127 : (s32_Value))) ? 0 : (127 < (s32_Value) ? 127 : (s32_Value)))
-void fn_vChangeDetailsValue(unsigned long _ulValue);
-void GAM_fn_vSetVolumeMusic(long s32_Value);
-void GAM_fn_vSetVolumeSound(long s32_Value);
-void GAM_fn_vSetVolumeVoice(long s32_Value);
-void GAM_fn_vSetVolumeAmbiance(long s32_Value);
-void GAM_fn_vSetVolumeMenu(long s32_Value);
 
 /* 0x004404D0 */
 void GAM_fn_vSetVolumeMusic(long s32_Value)

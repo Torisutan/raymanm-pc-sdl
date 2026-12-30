@@ -1,6 +1,4 @@
 #include "SND/sndcunknown0046db60.hpp"
-#include "SND/SND.h"
-#include "SND/sndfile.h"
 #include "SND/sndunknown004621d0.h"
 
 using namespace usnd;

@@ -1,24 +1,16 @@
-#include "cpa_std.h"
-#include "RND/RND_Rand.h"
 #include "AGO/AGO2.h"
 #include "HIE/HieSpObj.h"
-#include "GLD/GLD_Pub.h"
 #include "GLI/Object.h"
-#include "MTH/MTH3D.h"
-#include "GLI/mater_st.h"
 #include "AGO/AGO2_Mem.h"
-#include <stdlib.h>
-#include <math.h>
 #include "AGO/AGO.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Quads.h"
 #include "GLI/u_Draw.h"
+#include <math.h>
 
 unsigned int g_ulNumberOfAgos2 = 0;
 AGO2_Part g_pAGO2Parts[300];
 int g_AGO2_p_stViewport;
-extern float g_fTimeDifference;
-extern void DisplayIcePic(AGO2_Part* p, float radius, float smallRadius, MTH3D_tdstVector* Temp1, MTH3D_tdstVector* Temp2, MTH3D_tdstVector* Temp3);
 extern unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber);
 extern unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber);
 extern unsigned char AGO2_CreateFire(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber);
@@ -47,9 +39,7 @@ extern void AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLim
 extern void AGO2_ProcessSimpleParticleWithSpeedAndGravity(AGO2_Part *p);
 extern void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2_Part *p);
 AGO2_Types g_pAGO2Types[50];
-extern float g_ffFrameTime;
 unsigned char g_pAGO2TypesDisplayed[50];
-extern float g_AGO_AnimTimeScale;
 extern unsigned int AGO2_MEM_Alloc(unsigned int Size);
 AGO_V4D AGO_g_CameraCoordinatesForRain;
 AGO_V4D AGO_g_CameraDirectionForRain;
@@ -61,12 +51,6 @@ extern AGO2_MEM_FreeZone g_AGO2_MEM_FreeZones[1000];
 extern AGO2_MEM_HandleDescriptors g_AGO2_MEM_HandleDescriptors[5000];
 extern unsigned int g_AGO2_MEM_CurrentHandle;
 
-
-void FUN_0051a270(void);
-void AGO2_vDestroyAllParts(void);
-void AGO2_vProcessAllParts(void);
-void AGO2_vClearParticlesOfThatType(unsigned int PartType);
-void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned int Channel);
 void AGO2_DisplayOrdinarySprite(AGO2_Part* p);
 void AGO2_FadeNormal(AGO2_Part* p);
 void AGO2_ShrinkNormal(AGO2_Part* p);
@@ -85,11 +69,8 @@ unsigned char AGO2_CreateIce(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D 
 void AGO2_DisplayIce(AGO2_Part* p);
 unsigned char AGO2_CreateCylinder(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pParam1, void *pParam2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject *hSuperObject, unsigned int ulChannel);
 void AGO2_ProcessDieAtOnce(AGO2_Part* p);
-void FUN_0051a240(void);
 
 #define AGO2_M_xRand(x, y) MTH_M_xRandom(x, y)
-
-/* 0x0051A270 */
 
 extern void AGO2_FadeFlow(AGO2_Part *p);
 extern void AGO2_ProcessIce(AGO2_Part *p);
@@ -161,8 +142,6 @@ AGO2_Part *AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D *Position, AGO_
 }
 
 extern void AGO2_ProcessLightning(AGO2_Part *p);
-extern void AGO2_FadeFlow(AGO2_Part *p);
-extern void AGO2_ProcessIce(AGO2_Part *p);
 
 /* 0x0051A290 */
 void AGO2_vFirstInitAndRegisterAGO2Types(void)
@@ -534,7 +513,6 @@ void AGO2_ShrinkNormal(AGO2_Part* p)
         p->ulType |= 1;
 }
 
-
 /* 0x0051ADD0 */
 void AGO2_ProcessFlow(AGO2_Part *p)
 {
@@ -639,8 +617,6 @@ void AGO2_DisplayFlow(AGO2_Part* p)
 }
 
 /* 0x0051AEF0 */
-
-/* 0x0051AEF0 */
 void AGO2_DisplayFlowMotionBlur(AGO2_Part *p)
 {
     AGO2_FlowParticle *pParticleArray;
@@ -679,7 +655,6 @@ void AGO2_DisplayLightning(AGO2_Part* p)
                             (struct GLI_tdstMaterial_ *)pPart->pMaterial1, pPart->xSize[0]);
     pPart->ulType |= 1;
 }
-
 
 /* 0x0051AF80 */
 unsigned char AGO2_CreateSerialCameraParticleRain(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
@@ -1271,7 +1246,6 @@ void AGO2_DisplayBees(AGO2_Part* p)
     }
 }
 
-
 /* 0x0051CD80 */
 unsigned char AGO2_CreateFire(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
 {
@@ -1407,7 +1381,6 @@ void AGO2_ShrinkFire(AGO2_Part* p)
 
         p->ulType |= 1;
 }
-
 
 /* 0x0051D070 */
 unsigned char AGO2_CreateFireWall(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
@@ -1567,8 +1540,6 @@ unsigned char AGO2_CreateFFRing(unsigned int ulParticleType, AGO2_Part *p, AGO_V
     return 1;
 }
 
-
-
 /* 0x0051D910 */
 void AGO2_DisplayFFRing(AGO2_Part *p)
 {
@@ -1664,8 +1635,6 @@ void AGO2_DisplayFFRing(AGO2_Part *p)
     }
     p->ulType |= 1;
 }
-
-extern void FUN_0051ec00(MTH3D_tdstVector *p_stDest, MTH3D_tdstVector *p_stSource);
 
 /* 0x0051DD40 */
 void AGO2_DisplayFFWhirl(AGO2_Part *p)
@@ -2135,7 +2104,6 @@ void DisplayIcePic(AGO2_Part *p, float radius, float smallRadius, MTH3D_tdstVect
     GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (MTH3D_tdstVector *)&SourceVtx2, (MTH3D_tdstVector *)&SourceVtx1, (MTH3D_tdstVector *)&DestVtx, (MTH3D_tdstVector *)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
 }
 
-
 /* 0x0051EE00 */
 void AGO2_DisplayIce(AGO2_Part* p)
 {
@@ -2444,7 +2412,6 @@ void AGO2_DisplayAuraStorm(AGO2_Part *p)
     MTH3D_tdstVector base;
     float fi;
     int HalfSphere;
-
 
     time = 0.1f * g_ffFrameTime;
     fi = 0.0f;

@@ -1,5 +1,4 @@
 /* PCS/Specif/LoadPCS.c -- physical collision sets from the image of an area */
-#include "cpa_std.h"
 #define PCS_MAIN
 #include "PCS/PCS_Str.h"
 #include "COL/Specif/LoadCol.h"

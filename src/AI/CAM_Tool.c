@@ -1,28 +1,6 @@
-#include "COL/COL.h"
-#include "PO/POProto.h"
-#include "SND/SND.h"
 #include "AI/CAM_Tool.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/ChanList.h"
-#include "GAM.h"
-#include "SPO.h"
-#include "POS.h"
-#include "MEC.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
 #include "AI/CAM_Base.h"
-#include <string.h>
 #include "AI/AITools.h"
-
-#include "MEC/DNMRepor.h"
-
-#include "MEC/ParsData.h"
-
-#include "GAM/Actions/SectInfo.h"
-
-#include "MEC/macdpid.h"
-
-#include "MEC/dnmdynam.h"
 
 #include "MEC/DNMSurSt.h"
 
@@ -31,7 +9,7 @@
 extern char cRefAxisIsAlreadyComputed;
 extern char cNoDynChangeTheta;
 #include "AI/CAM_Vis.h"
-
+#include <string.h>
 
 /* 0x004DA060 */
 void CAM_memcpy(void *dest, void *src, long size)
@@ -50,8 +28,6 @@ void CAM_memcpy(void *dest, void *src, long size)
 		lsize--;
 	}
 }
-
-
 
 /* 0x004DA0B0 */
 void CAM_fn_vSetResetInternalFlag(
@@ -87,7 +63,6 @@ void CAM_fn_vSetResetInternalFlag(
 		}
 	}
 }
-
 
 /* 0x004DA120 */
 void CAM_fn_vForceCameraPos(HIE_tdstSuperObject *_hSuperObjCamera, MTH3D_tdstVector *_p_stPosition)
@@ -419,13 +394,11 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVect
 	}
 	p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hPerso);
 
-
 	MAT_fn_vGetRotationVectors(p_stPersoGlobalMatrix, &stTmpVector1, _p_stAxis, &stTmpVector2);
 	if (_p_stAxisZ)
 		MTH3D_M_vCopyVector(_p_stAxisZ, &stTmpVector2);
 	MTH3D_M_vNegVector(_p_stAxis, _p_stAxis);
 }
-
 
 /* 0x004DA9B0 */
 double Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *_p_stTargetedPersoPos,
@@ -470,7 +443,6 @@ double Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *_p_stTargetedPersoPos,
 
     return (MTH3D_M_xVectorGap(&stProjectedPoint, _p_stTargetedPersoPos));
 }
-
 
 /* 0x004DABA0 */
 void Cam_fn_vComputeMovingOnRail
@@ -575,8 +547,6 @@ void Cam_fn_vComputeMovingOnRail
 		}
 	}
 }
-
-
 
 /* 0x004DB180 */
 void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject *_hSuperObjPerso, CAM_tdstUpdateCamera *_p_stStruct)
@@ -730,7 +700,6 @@ void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera *_p_stStruct)
 }
 
 extern char cCanTestStatic;
-
 
 /* 0x004DB5F0 */
 void CAM_fn_vForceBestPosition(HIE_tdstSuperObject *_hCamera)

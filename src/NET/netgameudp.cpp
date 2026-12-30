@@ -1,6 +1,5 @@
 #include "NET/netgamelan.hpp"
 #include "NET/netgamesocket.h"
-#include "NET/netsession.h"
 
 extern char *NET_g_szLocalAddress;
 void NET_fn_vInitLocalAddress(void);

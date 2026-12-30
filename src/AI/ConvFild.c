@@ -1,6 +1,4 @@
 #include "AI.h"
-#include "AI/EnumFild.h"
-#include "AI/VarType.h"
 #include "AI/ConvFild.h"
 #include "AI/ProtFild.h"
 

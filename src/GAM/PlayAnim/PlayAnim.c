@@ -1,37 +1,20 @@
-#include <stdlib.h>
 #include "GAM/PlayAnim.h"
 #include "SPO/HieExt.h"
-#include "POS.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GAM/PlayAnim/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_intn.h"
-#include "GAM/Actions/3dData.h"
-#include "TMP/Tmp_Ext.h"
-#include "GEO/GeoMem.h"
-#include "GEO.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
-#include "GAM/GameEng.h"
 #include "GAM/CINE.h"
 #include "GAM/LipsSync.h"
 #include "MOR/MOR.h"
 
-
 #include "GAM/ZdxStuff.h"
-#include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/ia_dnm.h"
 
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
-#include "PO/POStruc.h"
-#include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/ToolCam.h"
 #include "Mat/matsp.h"
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "MOR/u_morph.h"
-#include "Mat/MatPriv.h"
 
 static unsigned int gulSwapAllocationIndex = 0;
 static unsigned int gulVectorAllocationIndex = 0;
@@ -40,11 +23,9 @@ HIE_tdstSuperObject *gp_stActorSO = NULL;                    /* 0x006262E0 */
 unsigned int gulNumberOfChannels = 0;                        /* 0x006262E4 */
 tdst3dData *gh_st3dData = NULL;
 
-
 int g_bAnimConstantSpeed=FALSE;
 
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "GAM/Actions/StdGame.h"
 
 unsigned long g_Randomhandle;
 unsigned long PLA_g_ulMaxOccupationOfSupObjHeap;
@@ -99,21 +80,14 @@ static HIE_tdxHandleToSuperObject PLA_g_d_stSupObjHeap;
     (hElement)->hFatherDyn = NULL;                                                              \
 }
 
-#include "SPO/HieMacro.h"
-
-#include "GAM/Actions/3dData.h"
-
 #include "GAM/Family.h"
 #include "GAM/Edition.h"
+#include <stdlib.h>
 
 #define PLA_M_pFamilyStateFirstOf3dData(_h3d) \
     LST2_M_StaticGetFirstElement(&(((tdxHandleToFamilyList)((MS_tdxHandleTo3dData)(_h3d))->h_Family)->hForStateArray))
 
-
-HIE_tdxHandleToSuperObject PLA_fn_hFindNextFreeSupObj(void);
-
 void PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj);
-
 
 /* 0x004324A0 */
 double FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam)
@@ -130,7 +104,6 @@ double FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam)
 }
 
 /* 0x00432550 */
-extern double FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
 ACP_tdxBool PLA_bCheckDistForMorph(HIE_tdstSuperObject *p_stActorSO)
 {
     unsigned char i;
@@ -150,7 +123,6 @@ ACP_tdxBool PLA_bCheckDistForMorph(HIE_tdstSuperObject *p_stActorSO)
 }
 
 /* 0x004325E0 */
-extern double FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
 unsigned char PLA_bCheckDistForDEnv(HIE_tdstSuperObject *p_stActorSO)
 {
     unsigned char i;
@@ -170,7 +142,6 @@ unsigned char PLA_bCheckDistForDEnv(HIE_tdstSuperObject *p_stActorSO)
 }
 
 /* 0x00432670 */
-extern double FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
 ACP_tdxBool PLA_bCheckDistForInterpol(HIE_tdstSuperObject *p_stActorSO)
 {
     unsigned char i;
@@ -200,7 +171,6 @@ int fn_iCompareMorphData(const tdstMorphData *p_stFirstElement, const tdstMorphD
         return -1;
     return p_stFirstElement->uwFrameNumber > p_stSecondElement->uwFrameNumber;
 }
-
 
 /* 0x00432740 */
 tdstMorphData *FUN_00432740(tdstAnim3d *p_stAnim, int uwChannel, unsigned short uwFrame)
@@ -305,7 +275,6 @@ unsigned char PLA_fn_bSkipCurrentFrame(HIE_tdstSuperObject* p_stSuperObject)
 }
 
 /* 0x004334A0 */
-extern int g_bAnimConstantSpeed;
 void PLA_fn_vRefreshFrameNumber(HIE_tdstSuperObject *p_stSuperObject)
 {
     tdst3dData *h_Current3dData;
@@ -349,8 +318,6 @@ void PLA_fn_vRefreshFrameNumber(HIE_tdstSuperObject *p_stSuperObject)
     if (!h_Current3dData->ucRepeatAnimation && (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames && fn_hGetNextStateInState(h_CurrentState) == NULL)
         h_Current3dData->ucFlagEndState = 1;
 }
-
-extern void PLA_fn_vComputeNextFrame(HIE_tdstSuperObject *p_stSuperObject);
 
 /* 0x00432860 */
 void PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, float xCurrentFrame, HIE_tdstSuperObject *p_stSuperObject)
@@ -979,7 +946,6 @@ void PLA_fn_vInitMatrixHeap(void)
 #endif
 }
 
-
 /* 0x00434090 */
 void PLA_fn_vCreateMatrixHeap(void)
 {
@@ -1022,16 +988,12 @@ void PLA_fn_vInitSupObjHeap(void)
 	PLA_g_ulNbAllocInSupObjHeap = 0L;
 }
 
-
-
-
 /* 0x00434100 */
 void PLA_fn_vCreateSupObjHeap(void)
 {
     PLA_g_d_stSupObjHeap = HIE_fn_p_stCreateSuperObjectTab(__PLA_NB_MAX_SUPOBJ__ + 1);
     g_Randomhandle = 0;
 }
-
 
 /* 0x00434120 */
 void PLA_fn_vInitHeaps(void)
@@ -1114,7 +1076,6 @@ void PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj)
 	PLA_g_ulNbAllocInSupObjHeap--;
 }
 
-
 /* 0x004342A0 */
 void PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject *p_stSuperObject)
 {
@@ -1141,9 +1102,6 @@ void PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject *p_stSuperObject)
         p_stChannel = p_stChannel->p_stNextActiveChannel;
     }
 }
-
-
-
 
 static __inline void PLA_fn_vSuperObjectAddTailInlined(HIE_tdstSuperObject* _hNewFather, HIE_tdstSuperObject* _hSprObj)
 {
@@ -1423,7 +1381,6 @@ void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdstSuperObject *_hSprObj)
         PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(hChild);
 }
 
-
 extern unsigned char FUN_00435540(HIE_tdxHandleToSuperObject _hSprObj);
 
 /* 0x00434A90 */
@@ -1645,7 +1602,6 @@ unsigned short PLA_fn_uwGetNbFrameInCurrAnim(HIE_tdstSuperObject *p_stSuperObjec
     return fn_h3dDataGetCurrentState(h_Current3dData)->p_stAnim->uwNumberOfFrames;
 }
 
-
 /* 0x00434F50 */
 int PLA_fn_vInitNewState(HIE_tdxHandleToSuperObject p_stSuperObject, tdxHandleToState h_State)
 {
@@ -1706,8 +1662,6 @@ int PLA_fn_bTestCurrentAction(HIE_tdxHandleToSuperObject p_stSuperObject,tdxHand
 
     return FALSE;
 }
-
-
 
 /* 0x00435070 */
 MTH3D_tdstVector *PLA_fn_stGetLinearSpeedVector(HIE_tdstSuperObject *p_stSuperObject, short sLastFrame)
@@ -1817,7 +1771,6 @@ int PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj)
 	}
 	return(FALSE);
 }
-
 
 /* 0x00435500 */
 int PLA_fn_bTestIfEndOfAnim(HIE_tdstSuperObject* p_stSuperObject)

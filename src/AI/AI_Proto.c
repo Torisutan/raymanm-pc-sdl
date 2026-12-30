@@ -1,32 +1,17 @@
-#include <string.h>
-
 #include "AI.h"
 #include "AI/Action.h"
-#include "AI/AI_Struc.h"
-#include "AI/AI_Mmg.h"
-#include "AI/AIMacros.h"
 #include "AI/DsgMem.h"
 #include "AI/AI_Proto.h"
-#include "AI/ActConst.h"
 #include "AI/ActTable.h"
-#include "AI/StrIntel.h"
 #include "AI/ConvVar.h"
 #include "SAI/SAI.h"
 #include "GAM.h"
-#include "ERM/CpaError.h"
-#include "MMG/CpaMmg.h"
 #include "AI/List.h"
+#include <string.h>
 
 unsigned char AI_g_ucMemoryBlockUsed;
 
-
-#include "AI/EnumVar.h"
-#include "AI/AI_Erm.h"
-
-
-
 unsigned char AI_g_ucDynamicAlloc = FALSE;
-
 
 /* 0x004C6250 */
 AI_tdstMind* fn_pstAllocMind(void)
@@ -81,7 +66,6 @@ ACP_tdxBool fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
     else
         return FALSE;
 }
-
 
 /* 0x004C62F0 */
 void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind* p_stMind, tdeObjectTreeInit eObjIniType)
@@ -183,8 +167,6 @@ void ReinitDesignerVariables(AI_tdstMind *p_stMind)
         }
     }
 }
-
-
 
 /* 0x004C6510 */
 void fn_vInsertOneDsgVarInSAI(void *p_vAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags)
@@ -290,8 +272,6 @@ void fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjI
     eObjIniType = eObjIniType;
     fn_vReinitAIComport(p_stMind);
 }
-
-void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType);
 
 /* 0x004C66F0 */
 void fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)

@@ -1,19 +1,9 @@
-#include "GLI/GLD.h"
-#include "GLI/Camera.h"
-#include "GLI/Memory.h"
-#include "GLI/Specif/PC_Globals.h"
 #include "GLI/Specif/PC_DevVpt.h"
 #include "GAM.h"
-#include "MMG/CpaMmg.h"
-#include "ERM/CpaError.h"
 #include "GLD/ErrGLD.h"
-#include "TMR/TMR.h"
-#include "TMR/TimerPrv.h"
 
-#include "GLD/GLD_Pub.h"
 #include "GLD/Specif/DevVpt.h"
 #include "GLD/Specif/MacroGLD.h"
-#include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/PC_Device.h"
 
 GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];
@@ -36,18 +26,13 @@ tdstGliCaps GLI_g_stCaps;
 
 static unsigned char g_ucSynchroLowLimit = 70;
 
-#include <string.h>
-#include <stdlib.h>
-#include "GLI/Vpt3D.h"
 #include "GLI/DevVpt.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/u_Draw.h"
-
+#include <stdlib.h>
+#include <string.h>
 
 static int     fn_bGetVPHandle( GLD_tdhDevice, GLD_tdhViewport * );
-
-
-void GLD_vCloseErr(void);
 
 /* 0x0040CD80 */
 void GLD_vCloseErr(void)
@@ -85,9 +70,6 @@ long GLD_fn_bInitGLD(void)
     return 1;
 }
 
-
-
-
 /* 0x0040CE40 */
 int GLD_bIsDeviceHandleValid(GLD_tdhDevice hDev)
 {
@@ -116,18 +98,12 @@ int GLD_bClearDevice(short hDev)
     return GLD_bClearDeviceWithChoice(hDev, 3);
 }
 
-
-static int fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
-
 /* 0x0040CEF0 */
 int GLD_bClearViewportWithChoice(GLD_tdhDevice hDev_unused, GLD_tdhViewport hViewport_unused, short choice)
 {
     FUN_0040E320(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
     return 1;
 }
-
-extern void fn_vUpdateViewportSizesInPixels(GLD_tdpstDevice p_stDev, GLD_tdpstViewport pstView);
-extern void FUN_0040D980(GLD_tdpstViewportAttributes pstViewAttrib);
 
 /* 0x0040CEB0 */
 int GLD_bClearDeviceWithChoice(GLD_tdhDevice hNotUsed, short choice)
@@ -143,7 +119,6 @@ int GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
     GLD_tdpstDevice pDevice;
     unsigned char  ucChannel;
     static  int   bFirstTime = TRUE;
-
 
     if ( bFirstTime )
     {
@@ -205,12 +180,9 @@ long GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
     return 0;
 }
 
-
 /* 0x0040D050 */
 void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport *p_stVP )
 {
-
-
 
     int    iLeft, iTop, iRight, iBottom, iClipLeft, iClipRight, iClipTop, iClipBottom, iWidth, iHeight;
     iWidth = 1 + (p_stVP->stViewAttrib.dwWidthInPercent * (p_stDev->stDevAttrib.dwWidth-1)) / 100;
@@ -223,9 +195,6 @@ void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport 
     p_stVP->stViewAttrib.dwLeftInPixForClip = 0;
     p_stVP->stViewAttrib.dwBottomInPixForClip = iHeight - 1;
     p_stVP->stViewAttrib.dwRightInPixForClip = iWidth - 1;
-
-
-
 
     iLeft = p_stVP->stViewAttrib.dwLeftInPixForClip + p_stVP->stViewAttrib.iOffsetPosX;
     iRight = p_stVP->stViewAttrib.dwRightInPixForClip + p_stVP->stViewAttrib.iOffsetPosX;
@@ -270,8 +239,6 @@ void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport 
         }
     }
 
-
-
     iClipTop = (iHeight * p_stVP->stViewAttrib.dwClipTopInPerMille) / 1000;
     iClipBottom = (iHeight * p_stVP->stViewAttrib.dwClipBottomInPerMille) / 1000;
     iClipLeft = (iWidth * p_stVP->stViewAttrib.dwClipLeftInPerMille) / 1000;
@@ -291,12 +258,10 @@ void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport 
     if(iClipBottom > (int) (p_stDev->stDevAttrib.dwHeight))
         iClipBottom = (p_stDev->stDevAttrib.dwHeight);
 
-
     p_stVP->stViewAttrib.dwClipTopInPix = iClipTop;
     p_stVP->stViewAttrib.dwClipBottomInPix = iClipBottom;
     p_stVP->stViewAttrib.dwClipLeftInPix = iClipLeft;
     p_stVP->stViewAttrib.dwClipRightInPix = iClipRight;
-
 
     p_stVP->bIsLocked = 0;
 
@@ -357,8 +322,6 @@ int GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
     GLD_tdpstDevice     p_stDev;
     GLD_tdpstViewport   pstView;
 
-
-
     hDev = M_GLD_ParentDeviceHandle( hVP );
     p_stDev = GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle( hVP );
@@ -367,15 +330,12 @@ int GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
     *pbCanWrite = TRUE;
     memcpy(pstViewAttrib, &pstView->stViewAttrib, sizeof(GLD_tdstViewportAttributes));
 
-
     p_stDev->lWriteInProgress = 1;
     GLI_vSetScissors(pstViewAttrib);
     FUN_00413040(((GLI_tdstSpecificAttributesFor3D *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 
     return TRUE;
 }
-
-extern unsigned long GLD_RenderingCounter;
 
 /* 0x0040D260 */
 int GLD_bCreateViewport(GLD_tdhDevice  hDev,
@@ -395,7 +355,6 @@ int GLD_bCreateViewport(GLD_tdhDevice  hDev,
         return 0;
     }
 
-
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic,Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
     pstView = (GLD_tdpstViewport)fn_p_vGenAlloc(
                   sizeof(GLD_tdstViewport), Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
@@ -404,7 +363,6 @@ int GLD_bCreateViewport(GLD_tdhDevice  hDev,
         memset(pstViewAttrib, 0xCC, sizeof(GLD_tdstViewportAttributes));
         return 0;
     }
-
 
     memset(pstView, 0, sizeof(GLD_tdstViewport));
     memcpy(&pstView->stViewAttrib, pstViewAttrib, sizeof(GLD_tdstViewportAttributes));
@@ -420,9 +378,7 @@ int GLD_bCreateViewport(GLD_tdhDevice  hDev,
     pstView->bIsLocked = 0;
     memcpy(pstViewAttrib, &pstView->stViewAttrib, sizeof(GLD_tdstViewportAttributes));
 
-
     g_pstGLDDevices[hDev]->pstViewports[hOldVP] = pstView;
-
 
     *p_hVP = M_GLD_NewViewportHandleFromOld(hDev, hOldVP);
     return 1;
@@ -432,7 +388,6 @@ static int fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP )
 {
     GLD_tdhViewport   hVP;
     GLD_tdpstDevice   pstDevice;
-
 
     pstDevice = GLD_pGetDevice(hDev);
 
@@ -461,10 +416,6 @@ int GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     return TRUE;
 }
 
-
-#include "GLD/GLD_Pu1.h"
-#include "ERM/Specif/cpaer.h"
-
 /* 0x0040D540 */
 void GLD_PC_fn_vRestartFrameTimer(void)
 {
@@ -482,7 +433,6 @@ void GLD_PC_fn_vRestartFrameTimer(void)
     TMR_fn_wStartTimer((short)GLD_gs_wTimerForSmoothSyncro);
 }
 
-
 /* 0x0040D5C0 */
 int GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum Synchro eSynchro)
 {
@@ -493,8 +443,6 @@ int GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum Synchro eSynchro)
     return 1;
 }
 
-/* 0x0040D610 */
-
 /* 0x0040D6A0 */
 int GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 {
@@ -503,15 +451,12 @@ int GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     GLD_tdpstDevice     p_stDev;
     GLD_tdpstViewport   pstView;
 
-
-
     hDev = M_GLD_ParentDeviceHandle( hVP );
     p_stDev = GLD_pGetDevice(hDev);
     hOldVP = M_GLD_OldViewportHandle( hVP );
     pstView = GLD_pGetViewport(hDev, hOldVP);
 
     memset(pstView, 0xCC, sizeof(GLD_tdstViewport));
-
 
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
     fn_vGenFree(pstView, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
@@ -565,9 +510,6 @@ int GLD_bDeleteDevice(short hDev)
     g_pstGLDDevices[hDev] = NULL;
     return 1;
 }
-
-
-
 
 /* 0x0040D8F0 */
 int GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,

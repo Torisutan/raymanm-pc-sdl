@@ -1,50 +1,8 @@
 #include "SPO.h"
-#include "HIE/HieSpObj.h"
-#include "POS.h"
-#include "POS/PosProto.h"
-#include "MTH/MTH_flt.h"
-#include "GEO.h"
-#include "GEO/GeoBdVol.h"
-#include "GLI/light.h"
-#include "GLI.h"
-#include "GLI/sprite.h"
-#include "GLI/watrplan.h"
-#include "GLI/Object.h"
-#include "PO/POProto.h"
 #include "ISI/Specif/PC_Func.h"
-#include "SPO/HieDraw.h"
-#include "IPO/IPOFunct.h"
-#include "GLI/VisuSet.h"
-#include "MMG/CpaMmg.h"
-#include "ERM/CpaError.h"
-#include "GEO/ErrGEO.h"
-#include "GLD/GLD_Pub.h"
-#include "GEO/Culling.h"
-#include "GLI/Vpt3D.h"
-#include "HDL/HDL.h"
-#include "GLI/GLI_BigGlobals.h"
-#include "SPO/HieDrw.h"
-#include "GLI/GLI_Defn.h"
 
-#include "GAM/Actions/StdGame.h"
-
-
-
-#include "SPO/HieExt.h"
-
-#include "GEO/MMGGEO.h"
-#include "MMG/ErrMmg.h"
-
-#include "ISI/ISI_Ext.h"
 #include "ISI/ISI_Func.h"
-
-#include "GLI/VisuSet.h"
-
-#include "GLI/VisuS_st.h"
-
-#include "GAM.h"
-#include "SPO/HieMtStk.h"
-
+#include <math.h>
 
 /* 0x00521A60 */
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
@@ -88,8 +46,6 @@ void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
         psDst += 4;
     }
 }
-
-#include <math.h>
 
 /* 0x00521C00 */
 void FUN_00521C00(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
@@ -149,14 +105,6 @@ void FUN_00521D30(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
         p_fLightMap++;
     }
 }
-
-
-#include "GAM/Actions/MSlight.h"
-#include "GLI/light.h"
-
-
-#include "GAM/Actions/3dData.h"
-
 
 #define SPO_M_UpdateLightsBeforeSending(_hSO,_hLight,_hVpt) \
 {                                                           \

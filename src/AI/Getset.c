@@ -1,13 +1,8 @@
-#include <string.h>
-#include "acp_base.h"
-#include "MTH/MTH_flt.h"
 #include "AI.h"
 #include "AI/ConvFild.h"
 #include "AI/Getset.h"
 #include "AI/AITools.h"
-#include "AI/ProtFild.h"
 #include "AI/EnumVar.h"
-
 
 /* 0x004EB570 */
 unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNbElt)
@@ -87,7 +82,6 @@ unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject 
     return(p_fn_cSetFieldFunction(hSuperObjPerso,p_stGetSetParam));
 }
 
-
 /* 0x004F1EA0 */
 void fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
 {
@@ -96,7 +90,6 @@ void fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
 	M_Full_GetSetParam_Float(p_stGetSetParam,MTH_M_xLongToReal(M_GetSetParam_lValue(p_stGetSetParam)));
   }
 }
-
 
 /* 0x004F1EC0 */
 void fn_vGetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)

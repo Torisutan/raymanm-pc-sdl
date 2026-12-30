@@ -1,7 +1,6 @@
 #include "NET/netgamelobby.hpp"
-#include <SDL3/SDL_stdinc.h>
-#include <string.h>
 #include <iostream>
+#include <string.h>
 
 clLobbyServer *NET_g_poLobbyServer;
 

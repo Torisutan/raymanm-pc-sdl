@@ -1,8 +1,5 @@
 /* GEO/Specif/LoadGeo.c -- geometric objects from the image of an area */
-#include "cpa_std.h"
 #include "GEO.h"
-#include "GEO/GeoObj.h"
-#include "GEO/Element.h"
 #include "GEO/GeoSprit.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GAM/Edition.h"

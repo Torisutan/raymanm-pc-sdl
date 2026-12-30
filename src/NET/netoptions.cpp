@@ -2,10 +2,8 @@
 #include "NET/netsharedserver.hpp"
 #include "NET/netserverway.hpp"
 #include "NET/netlanway.hpp"
-#include <stdio.h>
 #include <SDL3/SDL.h>
 #include <string.h>
-#include "NET/netsession.h"
 
 CNetOptions NET_g_oOptions;
 CNetOptions *NET_g_poOptions = NULL;

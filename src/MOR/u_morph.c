@@ -1,31 +1,13 @@
-#include <string.h>
-#include <stdlib.h>
-#include "COL/CollGO.h"
-#include "PO/POProto.h"
 #include "MOR/MOR.h"
-#include "SPO.h"
-#include "GEO.h"
-#include "GEO/GeoObj.h"
-#include "MTH/MTH3D.h"
-#include "TMP/Tmp_Ext.h"
-#include "GAM.h"
-#include "GAM/ChanList.h"
 
 MOR_tdstMorphStruct g_MorphTasksList[MAX_MORPH_TASKS];
 int MaxMorphTask = -1;
 
-#include "PO/POStruc.h"
 #include "GLI/VisuS_st.h"
 
-#include "GLI/VisuSet.h"
-
-#include "GAM/PlayAnim.h"
-
-#include "GLI/VisuSet.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "MOR/u_morph.h"
-
-
+#include <string.h>
 
 /* 0x005398A0 */
 ACP_tdxIndex MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float *_axStart, float *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
@@ -519,7 +501,6 @@ void  fn_vLastDeinitMorphTaskList()
 	}
 }
 
-
 /* 0x0053AB50 */
 ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObject , unsigned short _xChannelIndex)
 {
@@ -590,7 +571,6 @@ unsigned char MOR_fn_bRemoveMorphedObjectFromHierarchy(HIE_tdstSuperObject *hSup
 
     return FALSE;
 }
-
 
 /* 0x0053AD20 */
 void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
@@ -763,10 +743,6 @@ void MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObjec
     TMP_M_Free(_pPhysicalObject->_hVisualSet);
     TMP_M_Free(_pPhysicalObject);
 }
-
-
-
-
 
 /* 0x00539C10 */
 ACP_tdxIndex MOR_fn_xStopMorph(HIE_tdxHandleToSuperObject _hActorSuperObject, unsigned short _xChannelIndex)

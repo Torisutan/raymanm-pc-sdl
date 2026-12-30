@@ -1,19 +1,10 @@
-#include "cpa_std.h"
-#include "GEO/color.h"
-#include "GEO/GeoObj.h"
 #include "GLI/Material.h"
-#include "GLD/GLD_Pub.h"
 #include "HIE/HieSpObj.h"
-#include "GAM/Actions/StdGame.h"
 #include "GLI/light.h"
-#include "SPO/HieDrw.h"
 #include "GLI/watrplan.h"
-#include "GAM/Collisio.h"
-#include "MTH/MTH3D.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GAM/Specif/PC/DspFix.h"
 #include "HIE/HieDraw.h"
-#include "SHW/ShwFunct.h"
 
 extern int gd_hFixSPO[32];
 extern void HIE_fn_vSendSPOToFixViewport(GLD_tdstViewportAttributes* _hVpt, HIE_tdstSuperObject* _hSprObj, int _DrawMask, int _lCullingResult);
@@ -23,7 +14,6 @@ extern GLD_tdstDeviceAttributes g_stDevAttrib;
 extern GLI_tdstTexture* g_p_stTextureOfTextureShadow;
 extern GEO_tdstGeometricObject* g_p_hHandleOfGeometricShadowObject[10];
 extern short g_p_hHandleOfElementForShadow[10];
-extern unsigned char g_ucCurrentViewport;
 
 /* 0x00408290 */
 void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)

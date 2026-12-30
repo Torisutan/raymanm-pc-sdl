@@ -1,54 +1,28 @@
 #include "GAM/Always.h"
-#include "GAM/GameEng.h"
 #include "GAM/MainChar.h"
-#include "GAM/STRUCTUR/Objects.h"
-
 
 extern int g_bMinimalLoading;
 static int g_swAlwaysNumber = -1;
 
-#include "GAM/Macros.h"
-
-#include "GAM/InitEnum.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/TextFrmt.h"
-#include "GAM/Specif/PC_Session.h"
-#include "GLI.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include <stddef.h>
-
-#include "SPO/HieDef.h"
-
-#include "GAM/Actions/3dData.h"
 
 #include "AI.h"
-#include "AI/AI_Proto.h"
 #include "MNC/load/loadobj.h"
 
 #include "GAM/Family.h"
 
 #include "SND/SND.h"
-#include "MGT/MGT.h"
-#include "GAM/PlayAnim.h"
-#include "GAM/ChanList.h"
-#include "ERM/CpaError.h"
 #include "GAM/Micros.h"
-#include "MEC.h"
 
-#include "GAM.h"
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "GAM/Actions/StdGame.h"
-#include "HIE/HieSpObj.h"
 #include "SPO/HieExt.h"
-#include "GAM/Actions/MSMag.h"
 
-#include "GAM/Actions/SectInfo.h"
 #include "SCT/SectExt.h"
 
-#include "GAM/Always.h"
 #include "GAM/Actions/MSUnk2C.h"
-#include "SND/sndactor.h"
+#include <stddef.h>
 
 /* 0x0043EA10 */
 void fn_vLastDesinitAlwaysStructure(void)
@@ -62,7 +36,6 @@ void fn_vLastDesinitAlwaysStructure(void)
         g_stAlways.d_hAlwaysGenerator         = NULL;
     }
 }
-
 
 /* 0x0043EA40 */
 void fn_vKillAllAlwaysModel(void)
@@ -148,7 +121,6 @@ unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
 
 	return( FALSE );
 }
-
 
 /* 0x0043EB20 */
 HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSuperObject* p_stFatherSuperObject, HIE_tdstSuperObject* _hGenerator, unsigned short uwAction, MAT_tdstTransformation* p_stMatrix, short wAlwaysNumber)
@@ -333,7 +305,6 @@ void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     M_ObjectSetModelType(p_stEngineObject,C_InvalidObjectType);
     M_ObjectSetPersonalType(p_stEngineObject,C_AlwaysObjectType);
 
-
     PLA_fn_vDesInitAllChildOfCharacter(h_SuperObject,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(h_SuperObject));
     fn_vFreeMorphList((CHN_tdxHandleToMorphList *)&(p_stEngineObject->h_3dData->hMorphChannelList));
 
@@ -386,7 +357,6 @@ void fn_vKillAllAlways()
 	}
 }
 
-
 /* 0x0043F100 */
 unsigned long fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerator)
 {
@@ -409,7 +379,6 @@ unsigned long fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerat
 	}
 	return ulReturn;
 }
-
 
 /* 0x0043F150 */
 void fn_vKillAllAlwaysInNonActiveSectors(void)

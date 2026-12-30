@@ -1,14 +1,12 @@
-#include <math.h>
 #include "SND/sndceventactormap.hpp"
-
 
 extern unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context);
 
-/* 0x00466EE0 */
-#include <string.h>
 #include "SND/sndcobjectvartypes.hpp"
-#include "SND/sndactor.h"
+#include <math.h>
+#include <string.h>
 
+/* 0x00466EE0 */
 CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, int e_ExtraCoeff,
     float f_CoeffA, float f_CoeffB, float f_CoeffC, float f_CoeffD)
     : mpoActorObj(po_ActorObj), mpoVolumeModifier(NULL), mpoPitchModifier(NULL), mpoActorType(po_ActorType), ms32ACPObjectId(s32_ACPObjectId),

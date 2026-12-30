@@ -1,28 +1,19 @@
-#include <stddef.h>
 #include "GLI/VisuSet.h"
 #include "ISI/Specif/PC_Func.h"
 #include "SPO/HieDraw.h"
 #include "TMP/Tmp_Ext.h"
 
-#include "acp_base.h"
 #include "GLI/VisuS_st.h"
-
 
 #include "GLI/Vpt3D.h"
 #include "GLI/matstack.h"
-#include "SPO.h"
 #include "GLI/Object.h"
-#include "POS.h"
-#include "GAM.h"
-#include "ISI/ISI_Func.h"
-#include "HIE/HieSpObj.h"
-#include "HDL/HDL.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/VisuaSet.h"
 #include "ISI/ISI.h"
-
+#include <stddef.h>
 
 /* 0x00416330 */
 GEO_tdxHandleToVisualSet GLI_p_stCreateTMPVisualSet(long lNbLOD)
@@ -98,7 +89,6 @@ void GLI_vGetVisualSetLOD ( GEO_tdxHandleToVisualSet p_stVisualSet, long lNumber
     }
 }
 
-
 /* 0x00416870 */
 void FUN_00416870(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask)
 {
@@ -118,7 +108,6 @@ void FUN_00416870(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *
     if (_hVS->d_p_stLodDefinitions[sIndex] != NULL)
         GLI_xSendObjectToViewportWithLights(_hVpt, _hVS->d_p_stLodDefinitions[sIndex], _lDrawMask);
 }
-
 
 /* 0x00416470 */
 void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask, ACP_tdxHandleToRadiosity hISI)
@@ -230,10 +219,6 @@ ACP_tdxHandleToRadiosity GLI_hGetRLI(GEO_tdxHandleToVisualSet hVisualSet, unsign
         return hVisualSet->d_hRLI[ucIndex];
     return NULL;
 }
-
-#include "ISI/ISI_Ext.h"
-#include "GLI/Specif/PC_Globals.h"
-
 
 /* 0x00416940 */
 void* GLI_hComputeBlendRLI(GEO_tdstVisualSet* hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, float xPercent)

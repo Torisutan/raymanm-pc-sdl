@@ -1,5 +1,5 @@
-#include <string.h>
 #include "SND/sndcunknown0046bc90.hpp"
+#include <string.h>
 
 using namespace usnd;
 

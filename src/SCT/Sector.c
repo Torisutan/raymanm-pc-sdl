@@ -1,21 +1,8 @@
 #include "SCT/Sector.h"
-#include "GAM/GameEng.h"
-#include "GLI/watrplan.h"
-#include "POS.h"
-#include "MTH/MTH3D.h"
-#include "GAM.h"
-#include "HIE/HieSpObj.h"
-#include "GEO/GeoMem.h"
-
-#include "GLI/GLI_Defn.h"
 
 #include "SCT/SectExt.h"
 #include "SCT/SectList.h"
 #include "SCT/Sectdraw.h"
-
-
-extern int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject* _hSectorObject);
-extern int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject* _hSectorObject);
 
 /* 0x0053C3D0 */
 void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject  _hSector,
@@ -38,7 +25,6 @@ void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
     MTH3D_M_vAddVector(_p_stCenter, &_hSector->stMinMaxPoints[0], &_hSector->stMinMaxPoints[1]);
     MTH3D_M_vDivScalarVector(_p_stCenter, _p_stCenter, MTH_C_2);
 }
-
 
 /* 0x0053C480 */
 struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
@@ -210,7 +196,6 @@ void SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *hSector,
     LST2_M_DynamicAddHead(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfCharacters, hNode);
 }
 
-
 /* 0x0053C910 */
 void SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *hSector,
                                                SECT_tdxHandleOfElementLstDNMLights hNode)
@@ -224,14 +209,11 @@ ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject *_hSprObjSector)
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector))->xVirtual;
 }
 
-
 /* 0x0053C9C0 */
 char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
 {
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
 }
-
-
 
 /* 0x0053C9D0 */
 int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject* _hSectorObject, char _cWantedActivity)

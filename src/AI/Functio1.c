@@ -1,24 +1,10 @@
-#include "cpa_std.h"
-#include "AI/StrIntel.h"
-#include "HIE/HieSpObj.h"
-#include "AI/GSParam.h"
-#include "COL/CollObj.h"
 #include "AI/Intell.h"
 #include "AI/ConvFunc.h"
 #include "AI/AIMacros.h"
 #include "AI/AITools.h"
-#include "GAM/Actions/MSSound.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/STRUCTUR/Objects.h"
-#include "POS/PosPubSt.h"
-#include "MTH/MTH3D.h"
-#include "GAM/STRUCTUR/Engmode.h"
 #include "MEC/dnmdynam.h"
 #include "AI/AI_Struc.h"
-#include "SCT/SectExt.h"
-#include "COL/Inters.h"
-#include "SCT/Sector.h"
-#include "GMT/GmtProto.h"
 
 #include "AI/AI_Erm.h"
 #include "AI/DsgMem.h"
@@ -185,7 +171,6 @@ tdstNodeInterpret *fn_p_GetMechanicParameter(
     double                xNulValue = MTH_C_ZERO;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-
 
     h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
     if (!h_Dynam)
@@ -651,7 +636,6 @@ tdstNodeInterpret *fn_p_stMiscFunction(
 		return p_stTree;
 		break;
 
-
 	case eFunc_CastIntegerToChannel:
 		M_EvalNextParameter(p_stValue);
 		M_GetSetParam_Type(p_stValue) = E_vt_Module;
@@ -669,7 +653,6 @@ tdstNodeInterpret *fn_p_stMiscFunction(
 
 			M_EvalNextParameter(p_stValue);
 			p_stVertex = &M_GetSetParam_stVertexValue(p_stValue);
-
 
 			if (p_stEngineObject!= NULL)
 			{

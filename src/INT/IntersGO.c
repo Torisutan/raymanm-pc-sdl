@@ -1,25 +1,9 @@
 #include "COL/COL.h"
 #include "INT/IntersGO.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "MEC/DNMMth.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
 #include "COL/Inters.h"
 #include "COL/Box.h"
-#include "COL/CollGOCo.h"
-#include "POS.h"
 #include "GLI.h"
-#include "GEO/Element.h"
 #include <string.h>
-
-#include "COL/OctreeGO.h"
-
 
 unsigned long g_xMask = 0;
 
@@ -61,9 +45,6 @@ void INT_fn_vViewAndAddFaceElementInList ( ACP_tdxIndex xNbMaxElements,
     }
   }
 }
-
-
-
 
 /* 0x0050A6B0 */
 ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( MTH3D_tdstVector *p_stVertexA,
@@ -295,7 +276,6 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( MTH3D_tdstVector *
 						}
 						break;
 
-
 					case GEO_C_xElementSpheres :
 						p_stElementSpheres = (GEO_tdstElementSpheres *)(p_stGeomObj->d_stListOfElements[xElementIndex]);
 
@@ -379,7 +359,6 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfGeometricObject ( MTH3D_tdstVector
 	MTH_tdxReal xT;
 	MTH3D_tdstVector stHit;
 
-
 	*p_xNbElements = 0;
 
 		for ( xElementIndex = 0 ; xElementIndex < p_stGeomObj->xNbElements ; xElementIndex++ )
@@ -387,7 +366,6 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfGeometricObject ( MTH3D_tdstVector
 			switch ( p_stGeomObj->d_xListOfElementsTypes[xElementIndex] )
 			{
 			case GEO_C_xElementIndexedTriangles :
-
 
 				p_stElementIndexedTriangles = (GEO_tdstElementIndexedTriangles *)(p_stGeomObj->d_stListOfElements[xElementIndex]);
 
@@ -492,7 +470,6 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject
     MTH3D_tdstVector                     *p_stMinPoint;
     MTH3D_tdstVector                     *p_stMaxPoint;
 
-
         for ( xElementIndex = 0 ; xElementIndex < p_stGeomObj->xNbElements ; xElementIndex++ )
         {
             switch ( p_stGeomObj->d_xListOfElementsTypes[xElementIndex] )
@@ -500,8 +477,6 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject
             case GEO_C_xElementIndexedTriangles :
 
                 p_stElementIndexedTriangles = (GEO_tdstElementIndexedTriangles *)(p_stGeomObj->d_stListOfElements[xElementIndex]);
-
-                
 
                 for ( xDataElementIndex = 0 ; xDataElementIndex < p_stElementIndexedTriangles->xNbFaces ; xDataElementIndex++ )
                 {
@@ -533,8 +508,6 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject
                 {
                     p_stIndexedSphere = p_stElementSpheres->d_stListOfSpheres + xDataElementIndex;
 
-                    
-
                     p_stCenter = p_stGeomObj->d_stListOfPoints + p_stIndexedSphere->xCenterPoint;
 
                     if
@@ -559,8 +532,6 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject
                 for ( xDataElementIndex = 0 ; xDataElementIndex < p_stElementAlignedBoxes->xNbAlignedBoxes ; xDataElementIndex++ )
                 {
                     p_stIndexedAlignedBox = p_stElementAlignedBoxes->d_stListOfAlignedBoxes + xDataElementIndex;
-
-                    
 
                     p_stMinPoint = p_stGeomObj->d_stListOfPoints + p_stIndexedAlignedBox->xMinPoint;
                     p_stMaxPoint = p_stGeomObj->d_stListOfPoints + p_stIndexedAlignedBox->xMaxPoint;

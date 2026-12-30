@@ -1,62 +1,38 @@
-#include "GLI.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/SDL_Render.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"
-#include "GEO/GeoObj.h"
-#include "GEO/Element.h"
 #include "IPO/IPOFunct.h"
 #include "PO/POProto.h"
-#include "GLI/VisuSet.h"
-#include "GLI/Texture.h"
-#include "GLI/Specif/PC_DrawList.h"
-#include "MTH/MTH2D.h"
 #include "GEO/GeoSprit.h"
-#include "GLI/matstack.h"
-#include "GEO/Element.h"
-#include "GLI/Camera.h"
 #include "GLI/light_st.h"
-#include "GAM.h"
 #include "GAM/Family.h"
-#include "GAM/ObjsTbls.h"
 #include "GLI/watrplan.h"
-#include "IPO/IPOHandl.h"
 #include "GLI/Specif/PC_DrawObj.h"
-#include "GLI/Object.h"
-#include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Particle.h"
 #include "GLI/Specif/PC_Quads.h"
-#include "GLI/Specif/PC_Surface.h"
 #include "GLI/u_Draw.h"
 #include "ISI/ISI.h"
 #include "ISI/ISI_Func.h"
 #include "Mat/matspscl.h"
-
+#include <math.h>
 
 long                     GLI_g_lUnknown611254 = 0;               /* 0x00611254 */
 ISI_tdstColor           *DAT_008483A4;   /* 0x008483A4 */
 extern struct GLD_tdstViewportAttributes_ *DAT_00845220;
 ACP_tdxHandleOfMaterial  DAT_00847AB4;              /* 0x00847AB4 */
 
-long FUN_00412020(ACP_tdxHandleOfObject hObject, void *p_v, short xElement, short *d_xIndex, long lNbPoints, unsigned char ucParam);
 long FUN_00412900(ACP_tdxHandleOfObject hObject, short xElement);
 void FUN_00412B30(ACP_tdxHandleOfObject hObject, short xElement);
-void FUN_00412C40(short xElement, ACP_tdxHandleOfObject hObject);
-void FUN_00412E10(short xElement, ACP_tdxHandleOfObject hObject, char bNormals);
 void FUN_00413280(short xElement);
 long              GLI_g_lUnknown5AE7FC = 100;            /* 0x005AE7FC */
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 long FUN_00412810(ACP_tdxHandleOfObject hObject);
-long FUN_00412850(ACP_tdxHandleOfObject hObject, short xElement);
 
 struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;  /* 0x0084B650 */
 long GLI_g_CurrentSkinIndex;                         /* 0x0084B654 */
 extern long DAT_005C0248;                         /* 0x005C0248 */
-void FUN_00414B70(void);
 void FUN_00414BB0(void);
 void FUN_00417B50(void);
-long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, short xElement, void *p_vUnknown);
 static __inline unsigned char GLI_fn_bIsScaledMatrix(MAT_tdstTransformation *p)
 {
     return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);
@@ -120,7 +96,6 @@ unsigned long FUN_004106A0(GEO_tdstElementIndexedTriangles *p_stElement)
     return ulNbVertices;
 }
 
-
 /* 0x00410840 */
 long FUN_00410840(GLI_tdstElementBuffers **d_p_stBuffers, long lNbElements)
 {
@@ -152,20 +127,16 @@ extern POS_tdstCompletePosition *g_p_stCurrentMatrix;    /* 0x0084E014 */
 MAT_tdstTransformation DAT_0084B5A0; /* 0x0084B5A0 */
 void FUN_00414520(void);
 void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
-void GLI_vEndWorldSprites(void);
 struct GLI_tdstMultiMaterial_ *DAT_008473D0; /* 0x008473D0 */
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial; /* 0x008483A0 */
 extern void FUN_00415A70(void);
-extern void FUN_00415B20(void);
 extern void FUN_004226A0(unsigned long ulParam);
-extern void FUN_004223A0(unsigned long ulParam);
 extern void FUN_00413AB0(void *p_vElement);
 extern void FUN_00417C70(GLI_tdstDrawQuad *p_stQuad);
 extern void FUN_0041E880(void);
 extern void FUN_0041E8E0(void);
 extern void FUN_00417D70(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, GEO_tdstIndexedSprite *p_stSprite, GLI_tdstDrawMatrix *p_stMatrix);
 extern void FUN_004170A0(struct GLI_tdstLight_ **d_p_stLight, ACP_tdxHandleOfObject hObject, long lNbLights, long lParam);
-extern void FUN_00413380(long lParam2, struct GLD_tdstViewportAttributes_ *p_stVpt);
 extern void FUN_004169B0(void);
 extern struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[300];
 extern long gs_CurrentNumberOfLightInViewport;
@@ -184,20 +155,17 @@ GLI_tdstDrawMatrix DAT_005AE798 =        /* 0x005AE798 */
 unsigned char DAT_005C02F4 = 0;               /* 0x005C02F4 */
 unsigned long GLI_g_ulUnknown5AE7F0 = 0xFFFF0000;    /* 0x005AE7F0 */
 float GLI_g_xUnknown5AE7F4 = 1.5f;                  /* 0x005AE7F4 */
-extern void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *hIPO);
 extern void FUN_00417460(void);
-extern void FUN_0041F900(void);
 unsigned long DAT_008475AC;                  /* 0x008475AC */
 unsigned long DAT_00611244 = 0;                 /* 0x00611244 */
 GLI_tdstSpriteVertex DAT_008475A8[4000];     /* 0x008475A8 */
 struct GLI_tdstMaterial_ *DAT_0061123C = NULL;         /* 0x0061123C */
 unsigned char DAT_0084B658;                     /* 0x0084B658 */
 struct GLI_tdstTexture_ *DAT_00611240 = NULL;                    /* 0x00611240 */
-void FUN_00414200(void *p_vElement, long lType);
-void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
+
+extern unsigned char DAT_00879BF4;                       /* 0x00879BF4 */
 
 /* 0x004109A0 */
-extern unsigned char DAT_00879BF4;                       /* 0x00879BF4 */
 void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, float **d_dfVertexTransparency);
 
 long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass)
@@ -898,7 +866,6 @@ long FUN_00412850(ACP_tdxHandleOfObject hObject, short xElement)
 }
 
 extern void FUN_0041D400(void);
-long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_ucTableOfActiveLightsForChar[300];          /* 0x00847AC0 */
 float DAT_005C02BC = 0.0f;                          /* 0x005C02BC */
 extern void FUN_00418820(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
@@ -1249,8 +1216,6 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
     GLI_xSendObjectToViewportWithLights(p_stVpt, p_stObj, lDrawModeMask);
 }
 
-void FUN_004141A0(void);
-
 /* 0x00413740 */
 void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
@@ -1453,9 +1418,6 @@ void FUN_00414660(unsigned long ulColor)
     GLI_DRAW_LIST->stStates.p_stCurrent->ulAmbientColor = ulColor;
 }
 
-#include <math.h>
-#include <float.h>
-
 /* 0x00414680 */
 void FUN_00414680(void)
 {
@@ -1607,7 +1569,6 @@ void FUN_00414B70(void)
 }
 
 extern unsigned long AGO_g_ulNbLights;                   /* 0x006152E8 */
-extern void FUN_00413000(ACP_tdxHandleOfObject hObject, char bNormals);
 extern long FUN_00422960(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, unsigned long ulParam);
 /* 0x00413AB0 */
 void FUN_00413AB0(void *p_vElement)
@@ -1910,7 +1871,6 @@ void FUN_004169B0(void)
     }
 }
 
-long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC */
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */
@@ -1931,7 +1891,6 @@ long FUN_00417300(struct GLI_tdstLight_ *p_stLight)
     return 0;
 }
 
-long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC */
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */
@@ -2180,7 +2139,6 @@ void FUN_00412C10(ACP_tdxHandleOfObject hObject)
     }
 }
 
-
 /* 0x00412FD0 */
 void FUN_00412FD0(ACP_tdxHandleOfObject hObject)
 {
@@ -2248,7 +2206,6 @@ void FUN_00417650(void)
     DAT_00847AB4->a_stMultiMaterial[0].c_Operator = 3;
 }
 
-long FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char g_bHasTextureAnimationFinished;               /* 0x005C02DC */
 extern unsigned char g_bTakeCareOfAnimationCoordination;               /* 0x005C02DD */
 extern unsigned char g_bOneShotAnim;               /* 0x005C02DE */
@@ -2400,7 +2357,6 @@ void GLI_vEndWorldSprites(void)
     DAT_00611244 = DAT_008475AC;
 }
 
-extern void GLI_vEndWorldSprites(void);
 long DAT_0061125C = 0;                  /* 0x0061125C */
 /* room for a number of sprite vertices (names of these helpers not known) */
 #define GLI_M_vTestSpriteVertices(_lNb) \
@@ -3285,7 +3241,6 @@ void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_st
         GLI_vFogOn();
 }
 
-
 unsigned char DAT_00611266 = 0;           /* 0x00611266 */
 GLI_tdstDrawMatrix DAT_005AE820 =          /* 0x005AE820 */
 {
@@ -3793,14 +3748,10 @@ unsigned char DAT_00879BF4;
 ACP_tdxHandleOfObject DAT_0087AC00[GLI_C_lMaxObjectsInList];
 void *DAT_0087A400[GLI_C_lMaxObjectsInList];
 void *DAT_00879C00[GLI_C_lMaxObjectsInList];
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
-extern HIE_tdstSuperObject *SECT_hFatherSector;
 extern void **GLI_g_d_vUnknown61529C;                     /* 0x0061529C */
 extern unsigned long GLI_g_ulNbUnknown6152A0;              /* 0x006152A0 */
 extern void **GLI_g_d_vUnknown6152A4;                     /* 0x006152A4 */
 extern void FUN_0050F710(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects);
-extern long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass);
 
 /* 0x004205E0 */
 void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, float **d_dfVertexTransparency)
@@ -3900,7 +3851,6 @@ void FUN_00421EA0(void)
     GLI_vSetTextureMatrix(0);
     GLI_M_vSetTextureStage(1, GLI_C_lOpOff, GLI_C_lArgTexture, GLI_C_lArgDiffuse, GLI_C_lOpOff, GLI_C_lArgTexture, GLI_C_lArgDiffuse);
 }
-
 
 /* 0x004223A0 */
 void FUN_004223A0(unsigned long ulParam)

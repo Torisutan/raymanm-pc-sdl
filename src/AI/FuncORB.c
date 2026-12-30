@@ -1,13 +1,5 @@
 #include "COL/COL.h"
 #include "AI.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
-#include "AI/StrIntel.h"
-#include "AI/GSParam.h"
-#include "GAM.h"
-#include "GAM/Always.h"
-#include "GAM/Objinit.h"
-#include "SPO.h"
 #include "ORB/ORBApi.h"
 
 #define M_ORB_lNumber(stValue) ((stValue).eType == 8 ? (long)(stValue).uParam.xValue : (stValue).uParam.lValue)

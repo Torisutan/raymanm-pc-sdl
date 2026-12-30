@@ -1,6 +1,5 @@
 #include "NET/netgamesocket.hpp"
 #include "NET/netgamesocket.h"
-#include "NET/netsession.h"
 
 /* 0x0056DC80 */
 clConnectSocket::clConnectSocket(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)

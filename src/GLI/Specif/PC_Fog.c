@@ -1,23 +1,14 @@
-#include <string.h>
-#include "POS.h"
-#include "RND/RND_Rand.h"
 #include "GLI/light.h"
 #include "GLI/Specif/PC_Fog.h"
-#include "GLI/light_st.h"
 #include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLI_BigGlobals.h"
+#include <string.h>
 
 tdstFogParams GLI_ga_stFogTable[ GLI_C_lMaxFog ];
 tdstFogParams *GLI_gp_stCurrentFog = GLI_ga_stFogTable;
 tdstFogParams *GLI_gp_stLastFog    = GLI_ga_stFogTable + GLI_C_lMaxFog;
 
 char			GLI_cGlobalFogIsOn = 0;
-
-
-
-#include "GLI/light_st.h"
-#include <stdlib.h>
-
 
 extern unsigned char g_bForceWhiteFog;                   /* 0x0062885C */
 
@@ -26,8 +17,6 @@ void GLI_vFogOn(void)
 {
     GLI_BIG_GLOBALS->xFogIsOn = 1;
 }
-
-
 
 /* 0x00417810 */
 void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd,

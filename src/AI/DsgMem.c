@@ -1,27 +1,14 @@
-#include <string.h>
 #include "AI.h"
-#include "AI/AI_Struc.h"
 #include "AI/ConvVar.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
 #include "GAM.h"
-#include "HIE/HieSpObj.h"
 #include "AI/DsgMem.h"
 #include "AI/List.h"
 #include "FON/FonPub.h"
 
 #include "AI/AITools.h"
+#include <string.h>
 
 #define M_TEST_TRUNCATED(p_stGetSetParam,expression,a,b) (void) fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam)
-
-
-#include "AI/ProtVar.h"
-
 
 /* 0x004EB650 */
 unsigned char fn_ucGetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -31,7 +18,6 @@ unsigned char fn_ucGetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 	M_Full_GetSetParam_Float(p_stGetSetParam,xValue);
 	return(C_VALID_GET);
 }
-
 
 /* 0x004EB670 */
 unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -43,7 +29,6 @@ unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 		return(C_INVALID_GET);
 	return(C_VALID_GET);
 }
-
 
 /* 0x004EB6C0 */
 unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, tdstGetSetParam* p_stGetSetParam)
@@ -90,7 +75,6 @@ unsigned char fn_ucGetDsgVarSuperObject(void *pMyVarAddr,unsigned char ucIndex,t
     return(C_VALID_GET);
 }
 
-
 /* 0x004EB740 */
 unsigned char fn_ucGetDsgVarSOLinks(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -112,7 +96,6 @@ unsigned char fn_ucGetDsgVarVector(void *pMyVarAddr,unsigned char ucIndex,tdstGe
 	return(C_VALID_GET);
 }
 
-
 /* 0x004EB790 */
 unsigned char fn_ucGetDsgVarCaps(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -133,7 +116,6 @@ unsigned char fn_ucGetDsgVarGraph(void *pMyVarAddr,unsigned char ucIndex,tdstGet
     return(C_VALID_GET);
 }
 
-
 /* 0x004EB7D0 */
 unsigned char fn_ucGetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -143,7 +125,6 @@ unsigned char fn_ucGetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,tdst
 
     return(C_VALID_GET);
 }
-
 
 /* 0x004EB7F0 */
 unsigned char fn_ucGetDsgVarAction(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -156,7 +137,6 @@ unsigned char fn_ucGetDsgVarAction(void *pMyVarAddr,unsigned char ucIndex,tdstGe
     return(C_VALID_GET);
 }
 
-
 /* 0x004EB810 */
 unsigned char fn_ucGetDsgVarComport(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -167,7 +147,6 @@ unsigned char fn_ucGetDsgVarComport(void *pMyVarAddr,unsigned char ucIndex,tdstG
        return(C_INVALID_GET);
     return(C_VALID_GET);
 }
-
 
 /* 0x004EB830 */
 unsigned char fn_ucGetDsgVarText(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -180,7 +159,6 @@ unsigned char fn_ucGetDsgVarText(void *pMyVarAddr,unsigned char ucIndex,tdstGetS
     return(C_VALID_GET);
 }
 
-
 /* 0x004EB850 */
 unsigned char fn_ucGetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -188,7 +166,6 @@ unsigned char fn_ucGetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,tdstGetS
     M_Full_GetSetParam_List(p_stGetSetParam,((C_TypeOfList1 *)pMyVarAddr) );
     return(C_VALID_GET);
 }
-
 
 /* 0x004EB870 */
 unsigned char fn_ucGetDsgVarBoolean(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -207,7 +184,6 @@ unsigned char fn_ucGetDsgVar_128To127(void *pMyVarAddr,unsigned char ucIndex,tds
     return(C_VALID_GET);
 }
 
-
 /* 0x004EB890 */
 unsigned char fn_ucGetDsgVar0To255(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -216,7 +192,6 @@ unsigned char fn_ucGetDsgVar0To255(void *pMyVarAddr,unsigned char ucIndex,tdstGe
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
 }
-
 
 /* 0x004EB8B0 */
 unsigned char fn_ucGetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -227,7 +202,6 @@ unsigned char fn_ucGetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex
 	return(C_VALID_GET);
 }
 
-
 /* 0x004EB8D0 */
 unsigned char fn_ucGetDsgVar0To65535(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -236,7 +210,6 @@ unsigned char fn_ucGetDsgVar0To65535(void *pMyVarAddr,unsigned char ucIndex,tdst
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
 }
-
 
 /* 0x004EB8F0 */
 unsigned char fn_ucGetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -254,7 +227,6 @@ unsigned char fn_ucGetDsgVarPositiveInteger(void *pMyVarAddr,unsigned char ucInd
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
 }
-
 
 /* 0x004EB910 */
 unsigned char fn_ucGetDsgVarGameMaterial(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -294,7 +266,6 @@ unsigned char fn_ucGetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 	return(ret);
 }
 
-
 /* 0x004EB9B0 */
 unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
                                      AI_tdstMind *p_stMind, tdstGetSetParam *p_stGetSetParam)
@@ -303,14 +274,12 @@ unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
                                 M_GetDsgVarType(p_stMind, ucId), p_stGetSetParam));
 }
 
-
 /* 0x004EB9F0 */
 unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,tdeDsgVarTypeId eDsgVarTypeId,tdstGetSetParam *p_stGetSetParam)
 {
 	tdp_fn_ucGetDsgVarFunctionPtr p_fn_ucGetDsgVar=fn_p_fn_pGetDsgVarGetFunctionPtr(eDsgVarTypeId);
 	return(p_fn_ucGetDsgVar(pMyVarAddr,ucIndex,p_stGetSetParam));
 }
-
 
 /* 0x004EBA10 */
 unsigned char fn_ucSetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -319,7 +288,6 @@ unsigned char fn_ucSetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGet
   *((C_TypeOfFloat *)pMyVarAddr) = (C_TypeOfFloat)  M_ReturnParam_xValue(p_stGetSetParam);
   return(C_VALID_SET);
 }
-
 
 /* 0x004EBA30 */
 unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char ucValue, tdstGetSetParam* p_stGetSetParam)
@@ -368,7 +336,6 @@ unsigned char fn_ucSetDsgVarComport(void *pMyVarAddr,unsigned char ucIndex,tdstG
    return(C_VALID_SET);
 }
 
-
 /* 0x004EBAA0 */
 unsigned char fn_ucSetDsgVarVector(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -403,7 +370,6 @@ unsigned char fn_ucSetDsgVarGraph(void *pMyVarAddr,unsigned char ucIndex,tdstGet
     return(C_VALID_SET);
 }
 
-
 /* 0x004EBA70 */
 unsigned char fn_ucSetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -412,7 +378,6 @@ unsigned char fn_ucSetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,tdst
 	*((C_TypeOfWayPoint *)pMyVarAddr) = (C_TypeOfWayPoint) hWayPoint;
     return(C_VALID_SET);
 }
-
 
 /* 0x004EBAC0 */
 unsigned char fn_ucSetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -452,7 +417,6 @@ unsigned char fn_ucSetDsgVar0To255(void *pMyVarAddr,unsigned char ucIndex,tdstGe
 	return(C_VALID_SET);
 }
 
-
 /* 0x004EBB30 */
 unsigned char fn_ucSetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -469,7 +433,6 @@ unsigned char fn_ucSetDsgVar0To65535(void *pMyVarAddr,unsigned char ucIndex,tdst
 	*((C_TypeOf0To65535 *)(pMyVarAddr)) = (C_TypeOf0To65535) M_GetSetParam_Dsg__32768To32767(p_stGetSetParam);
 	return(C_VALID_SET);
 }
-
 
 /* 0x004EBB50 */
 unsigned char fn_ucSetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
@@ -498,7 +461,6 @@ unsigned char fn_ucSetDsgVarGameMaterial(void *pMyVarAddr,unsigned char ucIndex,
 	return(C_VALID_SET);
 }
 
-
 /* 0x004EBB70 */
 unsigned char fn_ucSetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -514,10 +476,6 @@ unsigned char fn_ucSetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 
 	return(ret);
 }
-
-
-
-
 
 /* 0x004EBBC0 */
 unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex,

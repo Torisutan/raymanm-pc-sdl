@@ -1,87 +1,39 @@
 #include <SDL3/SDL_misc.h>
 #include "GAM/Edition.h"
 #include "COL/COL.h"
-#include <string.h>
 #include "AI.h"
-#include "AI/Specif/PC_Procedur.h"
 #include "AI/Action.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "GAM.h"
 #include "GAM/ZdxStuff.h"
-#include "GAM/Actions/StdGame.h"
-#include "GLI/Specif/PC_Globals.h"
 
-#include "AI/ProtVar.h"
 #include "GAM/LipsSync.h"
 #include "TXT/DisplayText.h"
 
-#include "GAM/GameEng.h"
-#include "AI/StrIntel.h"
-#include "AI/EnumType.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
 #include <ctype.h>
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "AI/DataRay2.h"
 #include "AI/Procedur.h"
-#include "AI/GSParam.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/ToolCam.h"
-#include "AI/CAM_Tool.h"
-#include "GAM/TYPECAM.H"
-#include "SPO.h"
-#include "GAM/Actions/MSMag.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/effect.h"
-#include "GAM/Actions/MSSound.h"
-#include "SND/sndtype.h"
 #include "SND/sndreal.h"
 #include "GAM/HitPts.h"
 #include "GAM/Caps.h"
-#include "GLI/Camera.h"
 #include "GLI/light.h"
 #include "GAM/Micros.h"
 #include "MEC/MECPfm.h"
 #include "AI/WPgraphe.h"
-#include "GAM/Actions/MSlight.h"
-#include "AI/CAM_Tool.h"
-#include "GEO/GeoObj.h"
 #include "MEC/DNMSurSt.h"
 #include "MEC/MECTools.h"
-#include "GMT/GmtFunct.h"
-#include "SCT/Sector.h"
 #include "SCT/SectExt.h"
-#include "MTH/MTH_flt.h"
 
 #include "AI/ActTable.h"
-#include "AI/Intell.h"
 
 #include "MEC/MecBase.h"
 
-#include "GAM/Clock.h"
-
 #include "IPT/IPT_Main.h"
-#include "IPT/IPT_Def.h"
-#include "GAM/STRUCTUR/State.h"
 #include "GAM/PlayAnim/Anim.h"
 #include "GAM/MainChar.h"
 #include "GAM/Family.h"
-#include "GAM/Actions/Brain.h"
 #include "FIL/Specif/PC_File.h"
 #include "GAM/GamSave2.h"
-#include "AI/Array.h"
 #include "AGO/AGO.h"
 #include "GAM/AlwAct.h"
 #include "GAM/BlackBox.h"
@@ -90,7 +42,6 @@
 #include "GAM/MultiVP.h"
 #include "GAM/Specif/PC/DspFix.h"
 #include "GAM/State.h"
-#include "GAM/Specif/PC/LoadGame.h"
 #include "IPO/IPO_RLI.h"
 #include "VID/VID_Pub.h"
 
@@ -101,38 +52,15 @@ tdstNodeInterpret *fn_p_stSetHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso,
 tdstNodeInterpret *fn_p_stAddHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 tdstNodeInterpret *fn_p_stSubHitPointsMax( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 
-
 extern int bChangedGamedataDirectory;
 
 extern unsigned short GAM_g_uwLoadingLevel;
 
-extern unsigned char g_bInGameMenu;
-
-extern HIE_tdstSuperObject *g_hLastSPOWithChangedFlag;
-
 HIE_tdstSuperObject *g_hMagicBoxPerso = NULL;
 
-
-
-#include "AI/AI_Struc.h"
 #include "AI/List.h"
-#include "HIE/HieSpObj.h"
-#include "SPO/HieDef.h"
-#include "GAM/Actions/3dData.h"
-
 
 #include "AI/AITools.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
 
 #define TEXT_MAX_PARAMETERS 10
 int		TEXT_gai_IntParameters[TEXT_MAX_PARAMETERS];
@@ -142,92 +70,34 @@ long AI_PAD_lCurXValue;
 
 long AI_PAD_lCurYValue;
 
-#include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
 
 #define AI_MAGNET_ON           1
 #define AI_MAGNET_GROWING      2
 #define AI_MAGNET_RECOVERING   3
 
-#include "MGT/MGTProto.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
-
-
-
-extern HIE_tdstSuperObject *g_hCurrentSuperObjPerso;
-
 extern unsigned long g_ulOverRideRayTraceSpoMask;
-
 
 #include "GLI/watrplan.h"
 
-
-
-
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "MEC.h"
 
 tdstNodeInterpret *GlobalLoopInit[50];
 int                   GlobalLoopCpt[50];
 tdstNodeInterpret *GlobalLoopTree[50];
 
-#include "GAM/Objinit.h"
-#include "GAM/ia_dnm.h"
-
-#include "GAM/ObjsTbls.h"
-
-#include "GAM/ChanList.h"
-
 #define AI_C_EM_ModeStoppingProgram  2
-
-#include "GAM/Actions/3dData.h"
 
 #include "AI/ActConst.h"
 #define AI_C_VALID_GET  1
-#include "AI/DsgMem.h"
 
 #include "GLI/Material.h"
 
-#include "AGO/AGO_pub.h"
-
-#include "GAM/GamOpt.h"
-
-#include "AI/GSParam.h"
-
-
-#include "SND/sound3D.h"
-
-#include "GAM/Basic.h"
-
-#include "GAM/Actions/SectInfo.h"
-#include "GLD/GLD_Pub.h"
-
-#include "GEO/Element.h"
-
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "GAM/PlayAnim.h"
-#include "AI/CAM_Base.h"
-#include "HIE/HieSpObj.h"
-
-#include "RAY/Specif/PC_Light.h"
 #include "SPO/HieExt.h"
-
 
 #include "GAM/TextFrmt.h"
 
-#include "MOR/MOR.h"
-
-#include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/InitRast.h"
-#include "GAM/STRUCTUR/Engmode.h"
-
-#include "MEC/dnmdynam.h"
-
-#include "GAM/Micros.h"
-#include "SND/sndldbin.h"
-#include "SND/Specif/PC_Sndldbin.h"
 
 IPT_tdxHandleToEntryElement g_xJoystickAxeX=0;
 IPT_tdxHandleToEntryElement g_xJoystickAxeY=0;
@@ -254,62 +124,19 @@ unsigned char g_bCancelKeyboardInertia = 0;
 
 #include "GAM/Input.h"
 
-#include "MTH/MTH_Real.h"
-
-
-
-
 static void fn_vInternalChangeComportProcedure(tdstIntelligence *p_stAimedPersoIntelligenceOrReflex, tdstComport *p_stComport, ACP_tdxBool _bContinueExecution);
-
-
-
-
-
-
 
 extern MTH_tdxReal MEC_g_xBaseCoeff;
 
 extern MTH_tdxReal MEC_g_xWalkCoeff;
-extern tdstNodeInterpret *fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#include "GAM/STRUCTUR/Engmode.h"
-
-
-
-
-#include "GAM/PlayAnim/PlayAnim.h"
-
 
 int iNumLoop = 0;
-tdstNodeInterpret *fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit);
 ACP_tdxBool  g_bInGameMenu=FALSE;
 
-
-#include "IPO/IPOHandl.h"
-#include "IPO/IPOFunct.h"
-#include "PO/POProto.h"
 char	TEXT_gc_ViewportFixed = 1;
 
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "GLI/Memory.h"
 extern unsigned char g_bSectorDisplayPriorityFixed;
 extern unsigned char g_a4_ucSectorDisplayPriority[4];
-
-
-extern int iNumLoop;
 
 /* 0x004C6A10 */
 /* 0x004C6AB0 */
@@ -1606,12 +1433,10 @@ tdstNodeInterpret *fn_p_stChangeComportIntelligenceProcedure(
 	p_stMind = AI_M_stGetMindOfSuperObj(p_stAimedObject) ;
 	bTest = (p_stAimedObject != p_SuperObjPerso) || !AI_M_bGetDoingIntel(p_stMind);
 
-
 	fn_vInternalChangeComportProcedure(AI_M_p_stGetIntelligence(p_stMind),M_GetSetParam_pComport(&stParam),bTest);
 
     return(p_stTree);
 }
-
 
 static void fn_vInternalChangeComportProcedure(
 	tdstIntelligence *p_stAimedPersoIntelligenceOrReflex,
@@ -1680,7 +1505,6 @@ tdstNodeInterpret *fn_p_stChangeMyComportReflexProcedure(
 
 	M_EvalNextParameter(&stParam);
 
-
 	fn_vInternalChangeComportProcedure(AI_M_p_stGetReflex(p_stMind),M_GetSetParam_pComport(&stParam),AI_M_bGetDoingIntel(p_stMind));
 
 	return(p_stTree);
@@ -1714,7 +1538,6 @@ tdstNodeInterpret *fn_p_stTurnProcedure(
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 	DNM_tdstDynamics *p_stDynamics;
 	MS_tdxHandleToDynam hDynam;
-
 
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -2098,7 +1921,6 @@ void AI_vProcessSetPersoOrientation(AI_tdstBatchOrder* p_stBatchOrder)
         MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(h_Dynam), hMatrix);
 }
 
-
 /* 0x004CAB40 */
 void AI_vProcessSetPersoWithPerso(AI_tdstBatchOrder* p_stBatchOrder)
 {
@@ -2127,7 +1949,6 @@ void AI_vProcessSetPersoWithPerso(AI_tdstBatchOrder* p_stBatchOrder)
     }
     HIE_fn_vRefreshHierarchy(hPersoToMove);
 }
-
 
 /* 0x004CBDB0 */
 tdstNodeInterpret *fn_p_stWorldMapProc(
@@ -2371,7 +2192,6 @@ tdstNodeInterpret *fn_p_SetMechanicOption(
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
-
 
 	M_EvalNextParameter(&stValue);
 
@@ -2678,7 +2498,6 @@ tdstNodeInterpret *fn_p_SetMechanicVectorParameter(
 	{
 		return(p_stTree);
 	}
-
 
 	pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
@@ -3363,7 +3182,6 @@ tdstNodeInterpret *fn_p_SetMechanicListParameter(
 	unsigned long ulMaxList, ulCounter;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
-
 	M_EvalNextParameter(&stValue);
 	p_stList=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
 
@@ -3442,13 +3260,11 @@ tdstNodeInterpret *fn_p_SetMechanic3Real(
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-
 	h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
 	if (!h_Dynam)
 	{
 		return(p_stTree);
 	}
-
 
 	pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 	if (!pstDynamic) return p_stTree;
@@ -3742,7 +3558,6 @@ tdstNodeInterpret *fn_p_LinkControl(
 		return(p_stTree);
 	}
 
-
 	pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 	if (!pstDynamic)
 		return p_stTree;
@@ -3762,7 +3577,6 @@ tdstNodeInterpret *fn_p_stSetBooleanInArray(
 	unsigned long				ulIndex;
 	ACP_tdxBool					bState;
 	AI_tdstMind *				p_stMind;
-
 
   M_vEvalNextVarId(p_stMind, ucArrayId);
 
@@ -3958,7 +3772,6 @@ tdstNodeInterpret *fn_p_stCode4ChangeCaractere(
 
   M_EvalNextParameter(&stParam);
   ucLetter = M_GetSetParam_ucValue(&stParam);
-
 
   switch ( eProcedureId )
   {
@@ -4185,7 +3998,6 @@ tdstNodeInterpret *fn_p_stRLIProcedure(
 	long lPercent = -1;
   HIE_tdstSuperObject *hNewSuperObjPerso;
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
-
 
 	hMSLight = M_GetMSHandle(hNewSuperObjPerso,MSLight);
 
@@ -4552,7 +4364,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
     M_EvalNextParameter(&stParam);
     h_WantedState=M_GetSetParam_ActionValue(&stParam);
 
-
     if ( eProcedureId == eProc_ChangeActionSmooth || eProcedureId == eProc_ChangeActionForceSmooth
     || eProcedureId == eProc_ChangeActionRandomSmooth || eProcedureId == eProc_ChangeActionWithEventsSmooth )
     {
@@ -4796,7 +4607,6 @@ tdstNodeInterpret *fn_p_stTransparenceProcedure(
     }
     return(p_stTree);
 }
-
 
 /* 0x004D5A70 */
 tdstNodeInterpret *fn_p_stVisualMaterialProcedure(
@@ -5496,7 +5306,6 @@ typedef struct _stMenuPause_
 
 _stMenuPause myMenuPause;
 
-
 /* 0x004D6AD0 */
 tdstNodeInterpret *fn_p_stJFFTXTProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -6050,6 +5859,9 @@ tdstNodeInterpret* fn_p_stDisplaySegment(HIE_tdstSuperObject* p_SuperObjPerso, t
 
 #include "GAM/CINE.h"
 #include "SND/snd3d.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 /* 0x004D7D70 */
 tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -6364,7 +6176,6 @@ tdstNodeInterpret* fn_p_stDoNotLoadTextures(HIE_tdstSuperObject* p_SuperObjPerso
 
     return p_stTree;
 }
-
 
 /* 0x004D85F0 */
 tdstNodeInterpret *fn_p_stSAV2SaveProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)

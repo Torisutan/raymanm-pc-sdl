@@ -1,144 +1,16 @@
-#include "COL/COL.h"
-#include "RND/RND_Rand.h"
-#include <string.h>
 #include "AI.h"
-#include "AI/Specif/PC_Procedur.h"
-#include "AI/Action.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
-#include "AI/DsgMem.h"
 #include "GAM.h"
-#include "GAM/ZdxStuff.h"
-#include "GAM/Actions/StdGame.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "AI/ProtVar.h"
-#include "GAM/GameEng.h"
-#include "AI/StrIntel.h"
-#include "AI/EnumType.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
-#include <ctype.h>
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "AI/DataRay2.h"
-#include "AI/Procedur.h"
-#include "AI/GSParam.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/PlayAnim.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/ToolCam.h"
-#include "AI/CAM_Tool.h"
-#include "GAM/TYPECAM.H"
-#include "SPO.h"
-#include "GAM/Actions/MSMag.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/effect.h"
-#include "GAM/Actions/MSSound.h"
-#include "SND/sndtype.h"
-#include "SND/sndreal.h"
-#include "GAM/HitPts.h"
-#include "GAM/Caps.h"
-#include "GLI/Camera.h"
-#include "GLI/light.h"
-#include "GAM/Micros.h"
-#include "MEC/MECPfm.h"
-#include "AI/WPgraphe.h"
-#include "GAM/Actions/MSlight.h"
-#include "AI/CAM_Tool.h"
-#include "GEO/GeoObj.h"
-#include "MEC/DNMSurSt.h"
-#include "MEC/MECTools.h"
-#include "GMT/GmtFunct.h"
-#include "SCT/Sector.h"
-#include "SCT/SectExt.h"
-#include "MTH/MTH_flt.h"
-#include "AI/ActTable.h"
-#include "AI/Intell.h"
-#include "MEC/MecBase.h"
-#include "GAM/Clock.h"
-#include "IPT/IPT_Main.h"
-#include "IPT/IPT_Def.h"
-#include "GAM/STRUCTUR/State.h"
-#include "GAM/PlayAnim/Anim.h"
-#include "GAM/MainChar.h"
-#include "GAM/Family.h"
-#include "GAM/Actions/Brain.h"
-#include "FIL/Specif/PC_File.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "HIE/HieSpObj.h"
-#include "SPO/HieDef.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/AITools.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
-#include "AI/CFast.h"
-#include "MGT/MGTProto.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
-#include "GLI/watrplan.h"
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "MEC.h"
-#include "GAM/Objinit.h"
-#include "GAM/ia_dnm.h"
-#include "GAM/ObjsTbls.h"
-#include "GAM/ChanList.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/ActConst.h"
-#include "AI/DsgMem.h"
-#include "GLI/Material.h"
 #include "AGO/AGO_pub.h"
-#include "GAM/GamOpt.h"
-#include "AI/GSParam.h"
-#include "SND/sound3D.h"
-#include "GAM/Basic.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GLD/GLD_Pub.h"
-#include "GEO/Element.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "GAM/PlayAnim.h"
-#include "AI/CAM_Base.h"
-#include "HIE/HieSpObj.h"
-#include "RAY/Specif/PC_Light.h"
-#include "SPO/HieExt.h"
-#include "GAM/TextFrmt.h"
-#include "MOR/MOR.h"
-#include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Specif/InitRast.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "MEC/dnmdynam.h"
-#include "GAM/Micros.h"
-#include "SND/sndldbin.h"
-#include "SND/Specif/PC_Sndldbin.h"
-#include "MTH/MTH_Real.h"
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "GLI/Memory.h"
 #include "AI/LNK_Proc.h"
 #include "AI/Function.h"
+#include <math.h>
+#include <string.h>
 
 LinkActorType linkStructure[8];
 
 MTH3D_tdstVector vNullVector;
 extern LinkActorType* fn_p_SPO2Link(HIE_tdstSuperObject* hSPO);
 extern void fn_NetSendEvent(LinkActorType* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, MTH3D_tdstVector* vV, float fV);
-extern void fn_MoveCutPoint(LinkActorType* p_link, unsigned short k);
 int bSendStatus;
 
 unsigned short ui_BCPindexWrite;
@@ -160,10 +32,7 @@ extern MTH3D_tdstVector g_stCollideResultPoint;
 extern MTH3D_tdstVector g_stCollideResultVector;
 extern void fn_ChangeLinkState(LinkActorType* p_link, LinkState eState, int bInit);
 extern LinkActorType* fn_p_NewLink(HIE_tdstSuperObject* hSPO);
-extern float fn_GetLinkLength(LinkActorType* p_link, unsigned char ucFirst, unsigned char ucLast);
 extern void fn_CheckStraightLink(LinkActorType* p_link);
-extern void fn_CheckNewCutPoint(LinkActorType* p_link, unsigned short k);
-extern int fn_CheckDeletedCutPoint(LinkActorType* p_link, int k);
 extern void fn_CheckNewCutPoints(LinkActorType* p_link);
 extern void fn_CheckDeletedCutPoints(LinkActorType* p_link);
 extern void fn_SaveCutPointPositions(LinkActorType* p_link);
@@ -174,16 +43,12 @@ extern void fn_NetReceiveEvents(LinkActorType* p_link);
 extern int fn_IsCircularLink(LinkActorType* p_link);
 extern void fn_DisplayLink(LinkActorType* p_link, int displayMode);
 extern void fn_DeleteCutPoint(LinkActorType* p_link, unsigned char uiStart, unsigned char uiEnd);
-extern void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode);
 extern void fn_Mechanics(LinkActorType* p_link);
 typedef struct IntersectionPoint_
 {
 	float xDist;
 	MTH3D_tdstVector Point;
 } IntersectionPoint;
-extern IntersectionPoint* fn_stSegmentDistance(LinkActorType* p_link, unsigned short k, unsigned short i);
-extern void fn_InsertCutPoint(LinkActorType* p_link, MTH3D_tdstVector* p_vPosition, MTH3D_tdstVector* p_vNormal, MTH3D_tdstVector* p_vSpeed, int uc_index);
-extern void fn_StateConstructor(LinkActorType* p_link);
 
 /* 0x004F4810 */
 tdstNodeInterpret* LNK_fn_p_InitAll(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)

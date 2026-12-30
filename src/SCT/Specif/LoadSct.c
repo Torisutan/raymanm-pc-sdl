@@ -1,5 +1,4 @@
 /* SCT/Specif/LoadSct.c -- sectors from the image of an area */
-#include "cpa_std.h"
 #include "SCT/Sector.h"
 #include "GLI/Specif/LoadGli.h"
 #include "HIE/Specif/LoadHie.h"

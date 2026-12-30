@@ -6,11 +6,9 @@ unsigned int g_AGO2_MEM_NbOfAllocatedBlocs = 0;
 AGO2_MEM_HandleDescriptors g_AGO2_MEM_HandleDescriptors[5000] = {0};
 unsigned int g_AGO2_MEM_NumberOfFreeZones = 1;
 AGO2_MEM_FreeZone g_AGO2_MEM_FreeZones[1000] = {0};
-extern void AGO2_MEM_Shrink(void);
 
 char g_AGO2_Main_Memory[1048576] = {0};
 
-extern void FUN_0051fe50(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize);
 unsigned int g_AGO2_MEM_CurrentHandle = 1;
 
 /* 0x0051FE50 */

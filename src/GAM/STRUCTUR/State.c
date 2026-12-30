@@ -1,9 +1,6 @@
 #include "GAM/STRUCTUR/State.h"
 #include "HMU.h"
 
-tdxHandleToState fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition);
-
-
 /* 0x00447F20 */
 tdxHandleToState fn_hGetNextStateInState(tdxHandleToState h_State)
 {
@@ -32,8 +29,6 @@ tdxHandleToState fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transiti
 {
  return(h_Transition->h_TargetState);
 }
-
-/* 0x00447FB0 */
 
 /* 0x00447FB0 */
 tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState  h_State, tdxHandleToState h_TargetState)
@@ -72,9 +67,10 @@ long fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_Tar
   return(0);
 }
 
-/* 0x00448010 */
 #include <string.h>
 #include "GAM/State.h"
+
+/* 0x00448010 */
 tdxHandleToState fn_h_TmpStateAlloc(void)
 {
     tdxHandleToState h_State;

@@ -1,13 +1,10 @@
 #define _CRTIMP
-#include <stdio.h>
-#include <string.h>
 #include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include "SND/SND.h"
-#include "SND/sndfile.h"
 #include "SND/sndstdio.h"
 #include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_Path.h"
+#include <stdio.h>
+#include <string.h>
 
 /**** Sound.cnt of Rayman Arena: the files Rayman M has under World\Sound, by the same names ****/
 

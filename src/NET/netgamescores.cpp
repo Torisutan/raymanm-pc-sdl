@@ -1,7 +1,6 @@
 #include "NET/netgamehostlists.hpp"
 #include <string.h>
 #include <time.h>
-#include "NET/netsession.h"
 
 /* 0x00560F60 */
 clScore::clScore(unsigned short uwId, const char *p_cData, int iSize)

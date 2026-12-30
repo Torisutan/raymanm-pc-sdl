@@ -1,40 +1,14 @@
-#include <SDL3/SDL_stdinc.h>
-#include "GLI/Material.h"
 #include "GLI/Cache.h"
-#include "MTH/MTH3D.h"
-#include "GLI/Texture.h"
 #include "GLI/Specif/PC_Texture.h"
-#include "FIL/FIL_Pub.h"
-#include "GLI/Specif/PC_Globals.h"
-#include <string.h>
-#include <stdio.h>
 
-
-
-#include "ERM/CpaError.h"
-#include "GLI/Init_Gli.h"
-#include "GLI/Specif/PC_InitGli.h"
 #include "GAM/GameITF.h"
 #include "GLI.h"
 #include "FIL/Specif/PC_Picture.h"
 #include "FIL/Specif/PC_PicGF.h"
-#include "GLI/Specif/PC_Surface.h"
 #include "GLI/Tex.h"
-
-#include "GAM/GameITF.h"
 
 long g_lTextureMode = 6;
 
-#include "GLI/Texture.h"
-#include "GLI/Memory.h"
-#include "GLI/load.h"
-#include "GLI/GLD.h"
-#include "GEO/MMGGEO.h"
-#include "ERM/CpaError.h"
-#include "GEO/ErrGEO.h"
-
-#include "GAM.h"
-#include "MMG/Specif/PC_DscFile.h"
 #include "GLI/Specif/SDL_Render.h"
 #include "GAM/Edition.h"
 
@@ -48,7 +22,6 @@ unsigned long         GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 unsigned long         GLI_gsCurrentMemoryChannel;
 
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
-
 
 /* 0x0040E910 */
 void GLI_PC_fn_vParseTexturesMemIni(char *szValue)
@@ -70,7 +43,6 @@ void GLI_PC_fn_vParseTexturesMemIni(char *szValue)
     else
         g_lTextureMode = 6;
 }
-
 
 /* 0x0040E9F0 */
 long GLI_lGetTextureMode(void)
@@ -121,7 +93,6 @@ long GLI_lGetLog2n(long lSize)
     return (lSize > 2);
 }
 
-
 #define GLI_M_vAveragePair32Chroma(Dst, ulA, ulB, ulChroma)                 \
     if ((((ulA) ^ (ulChroma)) & 0x00ffffffu) != 0) { \
         if ((((ulB) ^ (ulChroma)) & 0x00ffffffu) != 0) { \
@@ -146,30 +117,21 @@ long GLI_lGetLog2n(long lSize)
         xB += (double)((_ulPixel) & GLI_PC_C_ulBlueMask) * (float)(1.0f / 9.0f);                 \
     }
 
-#include "GLI.h"
-#include "GLI/Specif/PC_DevInfo.h"
-
 #define GLI_PC_C_ulEvenChannelMask  0xfefefefeUL
 
 #define GLI_PC_M_MixNeighbourColor(_ulPixel)                                    \
     if ((_ulPixel) & GLI_PC_C_ulAlphaMask)                                      \
         ulColor = (((_ulPixel) & GLI_PC_C_ulEvenChannelMask) >> 1) + ((ulColor & GLI_PC_C_ulEvenChannelMask) >> 1);
 
-#include "GLI/Cache.h"
-#include "GLI/PixFmt.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "TEX.H"
-#include "GLI/Specif/PC_TextureCompression.h"
-#include "GLI/Init_Gli.h"
 
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 
 #include "GLI/mater_st.h"
 #include "ERM/Specif/cpaer.h"
-
-
-
-
+#include <stdio.h>
+#include <string.h>
 
 /* 0x0040EAF0 */
 void GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
@@ -211,7 +173,6 @@ void FUN_0040EC30(GLI_tdstTexture *p_stTexture)
 {
     HMU_fn_vFree((void **)&p_stTexture, 1);
 }
-
 
 /* 0x0040EC40 */
 long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
@@ -353,9 +314,6 @@ void TEX_fn_vComputeLODForAllTextures(void)
 }
 
 extern void FUN_0040F250(long lNumber, long lTextureMode, int bReload);
-
-void FUN_0040F560(void);
-void GLI_vUnloadTexture(void);
 
 /* 0x0040F010 */
 void GLI_vComputeTextures(void)

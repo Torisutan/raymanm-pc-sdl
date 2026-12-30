@@ -1,6 +1,6 @@
-#include <math.h>
 #include "SND/sndcwavresdata.hpp"
 #include "SND/sndclink.hpp"
+#include <math.h>
 
 using namespace usnd;
 

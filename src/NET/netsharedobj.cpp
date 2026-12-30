@@ -1,12 +1,9 @@
 #include "NET/netshared.hpp"
-#include <stdlib.h>
 
 extern "C"
 {
-#include "GAM/Always.h"
 #include "GAM/Chat.h"
 #include "GAM/ObjType.h"
-#include "NET/netsession.h"
 }
 
 CChatPort *NET_g_poChatPort = NULL;

@@ -1,13 +1,7 @@
-#include "cpa_std.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "POS.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
-#include "HMU.h"
 #include "GAM/PlayAnim/a3x_intn.h"
-#include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "GAM/Edition.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/PlayAnim/PlayAnim.h"
@@ -16,11 +10,8 @@
 
 extern void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, tdstFrame3d* _p_stFrame, tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame);
 extern MTH3D_tdstVector* fn_p_stGetLinearSpeedVectorForInterAnim(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame);
-extern unsigned char g_bNoSpeedForIntermAnim;
-extern void fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel *, POS_tdxHandleToPosition, unsigned short, float);
 extern void fn_vUpdateFrameMatrixForInterAnim(void *, tdstFrame3d *, tdstAnim3d *, float, unsigned char, tdstAChannel *);
 extern SEB_xReal xEps;
-extern signed short ax_SinTab[];
 
 /* Rayman Arena 0x00448260 and 0x00449FC0, for one pose: the key frames as tdstFileKeyFrame has them. The pivot taken away is the one of the
    main animation, for a sub-animation too */
@@ -682,7 +673,6 @@ tdstCouple* fn_p_stGetHierarchy(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame
         return &gp_stHierarchies[p_stCurrentOnlyFrame->uwNumOfFirstHierarchyCouple];
     return NULL;
 }
-
 
 /* 0x00446D40 */
 tdstAnim3d* fn_p_stCreateIntermediateAnimation(tdstAnim3d* p_stPreviousAnim, tdstAnim3d* p_stNextAnim, unsigned short uwPreviousFrame, unsigned int ulNumberOfFramesForIntermAnim, float xNLParameter)

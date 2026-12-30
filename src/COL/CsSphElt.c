@@ -1,13 +1,6 @@
-#include "cpa_std.h"
 #include "COL/CsSphElt.h"
-#include "COL/CsEltEdg.h"
-#include "COL/OctreeGO.h"
 #include "COL/CollObj.h"
 #include "COL/Inters.h"
-#include "COL/Box.h"
-#include "POS.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
 
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
@@ -17,7 +10,6 @@ ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_td
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations = 0;
@@ -31,13 +23,10 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
-void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
-void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB
 #define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #endif
@@ -45,13 +34,10 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
-void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
-void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB
 #define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #endif
@@ -59,13 +45,10 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
-void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
-void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB
 #define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #endif
@@ -73,13 +56,10 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
-void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
-void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB
 #define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #endif
@@ -87,13 +67,10 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
-void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
-void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB
 #define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #endif
@@ -101,146 +78,13 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
 MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
-void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
-void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB
 #define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #endif
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056AAC0 */
-
-/* 0x0056B090 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056BBC0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056AAC0 */
-
-/* 0x0056B090 */
-
-/* 0x0056B2D0 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056BBC0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056AAC0 */
-
-/* 0x0056B090 */
-
-/* 0x0056B2D0 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056BBC0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056BF50 */
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056AAC0 */
-
-/* 0x0056B090 */
-
-/* 0x0056B2D0 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056B7C0 */
-
-/* 0x0056BBC0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056BF50 */
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056AAC0 */
-
-/* 0x0056B090 */
-
-/* 0x0056B2D0 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056BBC0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056BF50 */
-
-/* 0x0056A070 */
-
-/* 0x0056A160 */
-
-/* 0x0056A1D0 */
-
-/* 0x0056A240 */
-
-/* 0x0056AAC0 */
-
-/* 0x0056B090 */
-
-/* 0x0056B2D0 */
-
-/* 0x0056B6A0 */
-
-/* 0x0056B7C0 */
-
-/* 0x0056BBC0 */
-
-/* 0x0056BD00 */
-
-/* 0x0056BF50 */
 
 /* 0x0056A070 */
 void COL_fn_vEnlargeSphereIfNecessary(COL_tdstGVForCollision *p_stGV)
@@ -450,7 +294,6 @@ COL_fn_vCollideStaticSphereWithStaticEdge(COL_tdstGVForCollision *p_stGV,
 
                     MAT_fn_vApplyOnVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, &stTempHit);
 
-                    
                     if (MTH_M_bLess(MTH3D_M_xDotProductVector(&stTempNormal, p_stNormal), COL_g_xEdgeCoeffForNewComputations))
                     {
                         MTH3D_M_vMulAddVector(&stTempDistance, p_stGV->xDynamicRadius, COL_g_p_stEdgeNormalForNewComputations, &stTempDistance);

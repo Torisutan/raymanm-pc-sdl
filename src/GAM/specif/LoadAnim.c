@@ -1,5 +1,4 @@
 /* GAM/Specif/LoadAnim.c -- storage banks of the animations from the image of an area */
-#include "cpa_std.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/Edition.h"

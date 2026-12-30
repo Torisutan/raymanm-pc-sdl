@@ -1,47 +1,11 @@
 #define D_SectInfo_StructureDefine
 #include "GAM/Edition.h"
 #include "GAM.h"
-#include "SCT/Sector.h"
-#include "GAM/Actions/SectInfo.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
 #include "TMR/Specif/SDL_Timer.h"
-#include "GAM/Specif/PC_SaveSlot.h"
 #include "GAM/Input.h"
-#include "ERM/CpaError.h"
-#include "TMR/TMR.h"
-#include "GLI/Camera.h"
 
-#include <stdlib.h>
-#include <string.h>
-#include "AI/CAM_Tool.h"
-#include "ERM/CpaError.h"
-#include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
-
-#include "TMR/TimerPrv.h"
-
-
-
-#include "GAM/PlayAnim.h"
-#include "AI/AI_Proto.h"
-#include "GAM/Objinit.h"
-#include "MEC/MecBase.h"
-#include "GAM/Actions/cineinfo.h"
-#include "SAI/SAI.h"
-#include "FIL/FIL_Pub.h"
-#include "GLI/Specif/PC_Globals.h"
 #include "GLI/Specif/PC_DevVpt.h"
-#include "GLD/Specif/DevVpt.h"
-#include "GLI/GLD.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI.h"
-#include "GEO/GeoMem.h"
-#include "GAM/ZeMem.h"
-#include "SAI/Sai_main.h"
-#include "MMG/CpaMmg.h"
-#include "GLI/Init_Gli.h"
-#include "GAM/Basic.h"
+#include <math.h>
 char DAT_0062647C = 0;
 /* 0x00437A80 */
 void fn_vFirstInitEngineClock(void)
@@ -55,7 +19,6 @@ void fn_vFirstInitEngineClock(void)
     g_stEngineStructure.stEngineTimer.ulTickPerMS = ulTimerFreq / 1000;
 }
 
-
 /* 0x00437AB0 */
 void fn_vInitFrameLenght(void)
 {
@@ -64,11 +27,6 @@ void fn_vInitFrameLenght(void)
     xTicks = (double)GLI_g_ulFrameLength;
     g_stEngineStructure.stEngineTimer.xFrameLength = xTicks / (double)fn_ulTimerTickPerSecond(1);
 }
-
-
-unsigned long fn_ulDetermineUsefulDT(void);
-
-#include <math.h>
 
 float GAM_g_a_xMat[5];          /* 0x0085AEC0 */
 unsigned long GAM_g_ulMatc = 0;     /* 0x00626304 */
@@ -132,8 +90,6 @@ void fn_vStartEngineClock(void)
     for (i = 1; i < C_NumberOfCounter; i++)
         g_stEngineStructure.stEngineTimer.a_ulCounter[i] = 0;
 }
-
-
 
 /* 0x00437C70 */
 void fn_vStopEngineClock(void)

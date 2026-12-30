@@ -1,18 +1,11 @@
-#include "GLI.h"
 #include "TMR/Specif/SDL_Timer.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/SDL_Render.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "GLI/Init_Gli.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
-#include "GLI/Specif/PC_Surface.h"
-#include "ERM/Specif/cpaer.h"
+#include <stdlib.h>
+#include <string.h>
 
 GLI_tdstDisplayMode  DAT_0084B680;          /* 0x0084B680 */
 GLI_tdstDisplayMode  DAT_0084B690;                /* 0x0084B690 */

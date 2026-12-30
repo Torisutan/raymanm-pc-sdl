@@ -1,15 +1,8 @@
 #include "GLI/Camera.h"
 #include "GLI/util.h"
-#include "MTH/MTH_flt.h"
-#include "GEO/GeoMem.h"
-#include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/GLD.h"
 
-
-#include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"
 #include "GLI/watrplan.h"
-#include "GLI/Specif/PC_WatrPlan.h"
 #include "GLI/GLI_Defn.h"
 #include "GEO/GeoObj.h"
 #include "GLI/Specif/PC_BigGlobals.h"
@@ -344,10 +337,7 @@ void GLI_xGetViewportCamera(short hDevice, short hViewport, struct GLI_tdstCamer
     (*p_stCam) = p_stSpecAttrib3D->p_stCam ;
 }
 
-
-
 static struct GLI_tdstCamera_ *p_stCamAntiBug;
-
 
 /* 0x0040FBD0 */
 void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
@@ -368,17 +358,6 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 
 	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
 }
-
-
-#include "GEO/GeoObj.h"
-#include "GLI/Object.h"
-#include "GLI/mater_st.h"
-#include "GLI/u_Draw.h"
-#include "SCT/Sector.h"
-#include "GLI/Proj.h"
-#include "GLI/Specif/PC_Proj.h"
-#include "GLI/GLI_BigGlobals.h"
-
 
 /* 0x0040FC40 */
 void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes *p_stVpt, MTH3D_tdstVector *p_stPos3D, MTH_tdxReal xRatioX, MTH_tdxReal xRatioY, MTH_tdxReal xSize)

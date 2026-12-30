@@ -1,10 +1,8 @@
 #define __ERROR_STRINGS__
 #include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include <string.h>
 #include "IPT/IPT.h"
-#include "IPT/IPT_KDef.h"
 #include "IPT/ErrIPT.h"
+#include <string.h>
 
 /* 0x00407700 */
 signed short IPT_fn_swConvertAZERTYtoQWERTY(signed short _swKeyValue)

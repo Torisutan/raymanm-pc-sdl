@@ -1,26 +1,8 @@
-#include "cpa_std.h"
-#include "GAM/Options/Options.h"
-#include "GAM/Macros.h"
-#include "GAM/STRUCTUR/MemGame.h"
-#include "GAM/ErrGame.h"
 #include "GAM/STRUCTUR/Objects.h"
-#include "GAM/STRUCTUR/StdObjSt.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "GAM/Basic.h"
-#include "GAM/GameEng.h"
-#include "GAM/Objinit.h"
-#include "GAM/ZeMem.h"
 #include "GAM/Micros.h"
-#include "GAM/ObjsTbls.h"
 #include "GAM/LipsSync.h"
 #include "GAM/PlayAnim.h"
 #include "SND/SND.h"
-#include "SND/snd3d.h"
-#include "SND/sndactor.h"
-
-/* 0x00447EA0 */
-
-/* 0x00447EE0 */
 
 /* 0x00447AF0 */
 void fn_vSetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable,long handle)
@@ -29,13 +11,10 @@ void fn_vSetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable,long handle)
 }
 
 /* 0x00447B00 */
-
-/* 0x00447B00 */
 long fn_lGetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable)
 {
 	return hLSTable->lSoundHandle;
 }
-
 
 /* 0x00447E40 */
 void fn_vStartLipsSynchro(HIE_tdxHandleToSuperObject hSOM,tdxHandleOfLipsSynchroTable hLipsTable)
@@ -51,7 +30,6 @@ void fn_vStartLipsSynchro(HIE_tdxHandleToSuperObject hSOM,tdxHandleOfLipsSynchro
 	hLipsTable->iIndex=-1;
 }
 
-extern long fn_lGetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable);
 long fn_lLSGetSpeed(tdxHandleOfLipsSynchroTable hLSTable)
 {
 	return hLSTable->lSpeed;
@@ -61,8 +39,6 @@ long fn_lLSGetNumberOfFrame(tdxHandleOfLipsSynchroTable hLSTable)
 {
 	return hLSTable->lNumberOfFrames;
 }
-
-/* 0x00447B10 */
 
 /* 0x00447EE0 */
 int fn_bIsDiscussionOver(HIE_tdxHandleToSuperObject hSOM)

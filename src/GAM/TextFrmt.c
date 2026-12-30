@@ -1,16 +1,11 @@
 #include "GAM.h"
-#include "HIE/HieSpObj.h"
 #include "GAM/TextFrmt.h"
-#include <string.h>
-#include <stdlib.h>
-#include "POS.h"
 #include "RND/RND.h"
-#include "GAM/ObjsTbls.h"
 #include "GAM/Family.h"
 #include "GAM/PlayAnim.h"
-#include "SPO/HieDef.h"
-#include "MTH/MTH_flt.h"
 #include "GAM/PlayAnim/PlayAnim.h"
+#include <stdlib.h>
+#include <string.h>
 
 HIE_tdxHandleToSuperObject   gp_SuperObjPersoGenerated[MAX_TEXTAFFICHE];
 int g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
@@ -37,7 +32,6 @@ static const unsigned long TFMT_C_xEpsilon_bits  = 0x38D1B717u;
 
 MTH_tdxReal TFMT_ga_fLetterSpacing[TFMT_MAX_WIDTHTABLEELMENT] ;
 
-
 static __inline unsigned char fn_ucToTableElement ( int _n )
 {
 	if ( _n < ' ' )
@@ -54,18 +48,10 @@ static __inline unsigned char fn_ucToTableElement ( int _n )
 	return ( unsigned char ) _n ;
 }
 
-
-
-#include "GAM/Actions/3dData.h"
-
-
 MTH_tdxReal TFMT_ga_fLetterScale[TFMT_MAX_SCALEDPATTERN] ;
 unsigned long TFMT_ga_ulNbScale = 0 ;
 
 #define GetLetterSpacing(n) (TFMT_ga_fLetterSpacing[(n)])
-
-
-void fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex, short wSourceObject, MTH_tdxReal xBaseCharX, MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth, MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom);
 
 /* 0x0043B560 */
 void TFMT_vSetDefaultValuesCharacter(
@@ -869,11 +855,9 @@ void TFMT_vChangeLetter
 
 	short wSourceObject = 0 , wNbObjectsInSourceTable = 0 ;
 
-
 	h_Current3dData         = M_GetMSHandle(hSuperObjPerso,3dData);
 	d_stCurrentObjectsTable = fn_h3dDataGetCurrentObjectsTable(h_Current3dData)->d_stObjectsTable;
 	hChannelArray           = h_Current3dData->hArrayOfChannels;
-
 
 	wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements( fn_hGetObjectsTableOfFamilyByIndex( fn_h3dDataGetFamily(h_Current3dData), 0 ) );
 

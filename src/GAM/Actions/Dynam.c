@@ -1,38 +1,17 @@
-#include <stddef.h>
-#include <string.h>
-
 #include "MEC.h"
-#include "SPO.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "POS.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
-#include "GAM/InitEnum.h"
 
 #define DNM_C_xCloneComplexBytes   0x338
 #define DNM_C_xCloneAdvancedBytes  0x1DC
 #define DNM_C_xCloneBaseBytes      0x154
 #define DNM_C_xCloneReportBytes    sizeof(DNM_tdstReport)
 
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
 #include "TMP/Tmp_Ext.h"
 
-
-#include "MEC/dnmdynam.h"
-
-
-
 #include "GAM.h"
-#include "MEC/dnmdynam.h"
+#include <stddef.h>
+#include <string.h>
 
 unsigned long fn_ulDynamSizeOf()
 {
@@ -53,7 +32,6 @@ void fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 	fn_v_DynamicAlloc ( p_stObject->h_Dynam, eDynamicSizeBase, FALSE, (ACP_tdxBool)fn_ucIsAnAlwaysObject(p_stObject)  );
 }
 
-
 /* 0x004451D0 */
 MS_tdxHandleToDynam fn_h_DynamRealAlloc(void)
 {
@@ -63,7 +41,6 @@ MS_tdxHandleToDynam fn_h_DynamRealAlloc(void)
 	fn_vDynamSetParsingDatas(h_Dynam,(struct DNM_stParsingDatas *)M_p_GameMallocInHLM(sizeof(DNM_tdstParsingDatas)));
 	return(h_Dynam);
 }
-
 
 /* 0x00445200 */
 void fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
@@ -123,7 +100,6 @@ void fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
 
     DNM_M_vDynamicsSetCollisionReport ( p_stDynamic, bCollision );
 }
-
 
 /* 0x00445340 */
 void fn_v_DynamicFree(MS_tdxHandleToDynam h_Dynam)
@@ -247,7 +223,6 @@ void fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEn
 
     DNM_M_vDynamicsSetAlways(hDest->p_stDynamics, bAlways);
 }
-
 
 /* 0x004455E0 */
 DNM_tdstDynamics * fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject *hSupObj)

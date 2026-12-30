@@ -1,7 +1,4 @@
-#include <string.h>
-#include "POS.h"
 #include "GLI/light.h"
-#include "GLI/Specif/PC_Light.h"
 
 GEO_tdstColor GLI_stFogColor;
 MTH_tdxReal GLI_xFogNear;
@@ -12,28 +9,17 @@ MTH_tdxReal GLI_xFogBlendFar;
 ACP_tdxBool	GLI_g_bSaveFog;
 tdstFogParams	GLI_g_stSaveFog;
 
-
 #include "GLI/light_st.h"
 
+#include "GLI.h"
+#include "SAI/SAI.h"
 #include <math.h>
 #include <string.h>
-#include "GLI.h"
-#include "GAM.h"
-#include "SAI/SAI.h"
-#include "GEO/GeoMem.h"
 
 struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
 long gs_CurrentNumberOfLightInViewport;
 
 unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
-
-#include "GLI/Object.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "GLI/GLI_BigGlobals.h"
-
-#include "GLI/light_st.h"
-#include "GLI/GLI_BigGlobals.h"
-#include "GLI/light.h"
 
 /* Table sqrt: MTH_fn_fSquareRootOpt (MTH/MTH_fopt.h), inlined by retail. */
 
@@ -42,26 +28,6 @@ MTH3D_tdstVector GLI_PC_g_stLocalOrigin = { 0 };
 float        *GLI_PC_g_pxLightColour = NULL;
 float        *GLI_PC_g_pxAccumCursor = NULL;
 float         GLI_PC_g_xLightFactor = 0.0f;
-
-#include "MTH/MTH_fopt.h"
-
-
-
-
-#include "GLI/Proj.h"
-#include "GLI/Specif/PC_Proj.h"
-
-#include "GLI/watrplan.h"
-#include "GLI/Object.h"
-#include "GLI/Texture.h"
-#include "ISI/ISI_Ext.h"
-#include "ISI/Specif/PC_Func.h"
-
-
-#include "GLI/GLI_BigGlobals.h"
-#include "SAI/SAI.h"
-#include "Mat/MatPriv.h"
-
 
 /* 0x00416A00 */
 void GLI_vResetTableOfActiveLightsForChar(char _cValue)
@@ -74,9 +40,6 @@ void GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 {
     g_ucTableOfActiveLightsForChar[iNum] = ucState;
 }
-
-#include "GLI/light_st.h"
-
 
 /* 0x00416A30 */
 unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stCenter, MTH_tdxReal xRadius)   
@@ -145,11 +108,6 @@ void GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt
     gs_CurrentNumberOfLightInViewport = 0;
 }
 
-
-
-
-
-
 /* 0x00416BC0 */
 void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
 {
@@ -181,7 +139,6 @@ void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *
 {
     memcpy(p_stLightDst, p_stLightSrc, sizeof(struct GLI_tdstLight_));
 }
-
 
 /* 0x00416E60 */
 void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff)
@@ -289,7 +246,6 @@ void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, floa
     *p_xFar = p_stLight->xFar;
 }
 
-
 /* 0x00416FA0 */
 void GLI_vSetLightAlphas(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xLittleAlpha, MTH_tdxReal xBigAlpha)
 {
@@ -305,13 +261,6 @@ void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha
     *p_xLittleAlpha = p_stLight->xLittleAlpha;
     *p_xBigAlpha = p_stLight->xBigAlpha;
 }
-
-
-
-
-
-
-/* 0x00417000 */
 
 /* 0x00417000 */
 short GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight)
@@ -337,7 +286,6 @@ void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObj
     p_stLight->ucObjectLighted = ucObjectLighted;
 }
 
-
 /* 0x00417070 */
 float GLI_fn_xFogGetInfinite(struct GLI_tdstLight_* p_stLight)
 {
@@ -356,14 +304,11 @@ MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
     return p_stLight->xIntensity_Min;
 }
 
-
 /* 0x00417010 */
 void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, long lNewType)
 {
     p_stLight->lTypeOfLight = (unsigned short)lNewType;
 }
-
-/* 0x004173C0 */
 
 /* 0x004173C0 */
 void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor)

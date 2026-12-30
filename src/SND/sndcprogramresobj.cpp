@@ -1,5 +1,4 @@
 #include "SND/sndproginstrs.hpp"
-#include "SND/sndcresobjstate.hpp"
 
 using namespace usnd;
 

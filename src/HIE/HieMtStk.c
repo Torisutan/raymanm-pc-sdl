@@ -1,13 +1,4 @@
-#include "SPO.h"
-#include "POS.h"
-#include <string.h>
-
-#include "MMG/CpaMmg.h"
-
-#include "GEO/GeoMem.h"
-#include "GLI/Specif/PC_Globals.h"
 #include "GLI/matstack.h"
-#include "GLD/GLD_Pub.h"
 #include "SPO/HieMtStk.h"
 #include "GLI/Vpt3D.h"
 #include "HIE/HieMtStk.h"
@@ -17,7 +8,6 @@ GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[HIE_C_lMaxMatrixInStack];
 GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix;
 long HIE_g_lNbMatrixInStack = 0;
 long HIE_g_lNbMatrixInCameraStack;
-
 
 /* 0x00408E20 */
 void HIE_fn_vCreateMatrixStack(void)
@@ -31,7 +21,6 @@ void HIE_fn_vCreateMatrixStack(void)
 	g_p_stCurrentMatrix=HIE_g_hCurrentMatrix=HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack-1];\
 }
 
-
 /* 0x00408E40 */
 void HIE_fn_vInitMatrixStack(void)
 {
@@ -40,7 +29,6 @@ void HIE_fn_vInitMatrixStack(void)
 	HIE_g_lNbMatrixInStack++;
 	HIE_M_vUpdateStack();
 }
-
 
 /* 0x00408E80 */
 ACP_tdxBool HIE_fn_bLoadIdentity(void)
@@ -54,7 +42,6 @@ ACP_tdxBool HIE_fn_bLoadIdentity(void)
 	return 1;
 }
 
-
 /* 0x00408EC0 */
 ACP_tdxBool HIE_fn_bPopMatrix(void)
 {
@@ -65,7 +52,6 @@ ACP_tdxBool HIE_fn_bPopMatrix(void)
 	HIE_M_vUpdateStack();
 	return 1;
 }
-
 
 /* 0x00408EF0 */
 ACP_tdxBool HIE_fn_bStoreMatrix( GEO_tdxHandleToMatrix _hMatrix )
@@ -80,11 +66,6 @@ ACP_tdxBool HIE_fn_bStoreMatrix( GEO_tdxHandleToMatrix _hMatrix )
 	return 1;
 }
 
-
-
-
-
-
 extern POS_tdstCompletePosition  *g_p_stCurrentInCamCoordsMatrix;
 
 extern POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInStack + 1];
@@ -93,7 +74,6 @@ extern POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInSt
 {\
 	g_p_stCurrentInCamCoordsMatrix = &HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack-1];	\
 }
-
 
 /* 0x00408F30 */
 ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVpt)
@@ -104,8 +84,6 @@ ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVp
 	HIE_M_vUpdateCameraMatrixStack();
 	return OK;
 }
-
-
 
 /* 0x00408F70 */
 ACP_tdxBool HIE_fn_bPushOnCameraMatrixStack( GEO_tdxHandleToMatrix _hMatrix )
@@ -120,7 +98,6 @@ ACP_tdxBool HIE_fn_bPushOnCameraMatrixStack( GEO_tdxHandleToMatrix _hMatrix )
 
 	return 1;
 }
-
 
 /* 0x00408FD0 */
 ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void)

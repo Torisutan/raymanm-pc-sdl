@@ -1,7 +1,4 @@
 #include "AI.h"
-#include "AI/EnumCond.h"
-#include "AI/EnumFunc.h"
-#include "AI/EnumProc.h"
 #include "AI/Specif/ConvEdit.h"
 #include "GAM/Edition.h"
 

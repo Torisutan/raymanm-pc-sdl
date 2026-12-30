@@ -24,30 +24,22 @@
  * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
  */
 #include <SDL3/SDL.h>
-#include "acp_base.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 #include "app/regress.h"
 #include "app/Specif/turns.h"
 #include "GAM.h"
-#include "GAM/GameEng.h"
-#include "GAM/Actions/StdGame.h"
-#include "HIE/HieSpObj.h"
-#include "POS/PosPubSt.h"
 #define D_RND_Input_StructureDefine /* the table and the indices are read */
 #include "RND/RND.h"
 #undef D_RND_Input_StructureDefine
 #include "AI.h"
-#include "AI/GSParam.h"
-#include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "GAM/GamSave2.h"
 #include "HMU/HMU_Priv.h"
 #include "MEC/MecBase.h"
-#include "MEC.h"
 #include "NET/netsession.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define REGRESS_C_lMaxLines 4096
 #define REGRESS_C_lMaxShots 32

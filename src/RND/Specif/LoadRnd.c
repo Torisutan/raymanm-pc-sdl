@@ -1,5 +1,4 @@
 /* RND/Specif/LoadRnd.c -- the table of random numbers from the image of an area */
-#include "cpa_std.h"
 #define D_RND_Input_StructureDefine
 #include "RND/RND.h"
 #include "RND/Specif/LoadRnd.h"

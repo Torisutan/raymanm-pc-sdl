@@ -1,13 +1,10 @@
 #include <math.h>
-#include "acp_base.h"
-#include "MTH/MTH_flt.h"
 
 unsigned long MTH_g_a2048_fInvSquareRootTable[2048];
 unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
 unsigned long MTH_g_a1024_fInverse[1024];
 
 unsigned char MTH_g_bTablesInitialised = 0;
-
 
 /* 0x0053B340 */
 void MTH_PC_vBuildSquareRootTable(void)
@@ -36,11 +33,6 @@ void MTH_PC_vBuildInverseTable(void)
     }
     MTH_g_a1024_fInverse[0] = 0x800000;
 }
-
-
-void MTH_PC_vBuildSquareRootTable(void);
-
-void MTH_PC_vBuildInvSquareRootTable(void);
 
 /* 0x0053B400 */
 void MTH_PC_vBuildInvSquareRootTable(void)

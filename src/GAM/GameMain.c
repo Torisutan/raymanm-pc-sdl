@@ -1,23 +1,9 @@
 #define D_GameGlobals
 
-#include "ERM/CpaError.h"
 #include "GAM.h"
 #include "GAM/ObjType.h"
 #include "GAM/STRUCTUR/Input_s.h"
-#include "GAM/GameEng.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/ErrGame.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/Actions/Dynam.h"
-#include "GAM/Actions/Brain.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSlight.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GAM/Actions/MS_Micro.h"
-#include "GAM/Actions/MSSound.h"
-#include "GAM/Always.h"
 #include "GAM/Specif/PC/DspFix.h"
 #include "GAM/Actions/MSUnk2C.h"
 

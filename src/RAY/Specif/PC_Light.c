@@ -1,22 +1,13 @@
-#include "AI.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
-#include "SPO/HieConst.h"
 #include "SPO/HieExt.h"
-#include "SCT/SectHand.h"
 #include "SCT/Sector.h"
 #include "GLI/light.h"
-#include "GLI/VisuSet.h"
 #include "ISI/Specif/PC_Func.h"
 #include "GLI/Object.h"
-#include "ISI/ISI_Ext.h"
-#include "IPO/IPOHandl.h"
 #include "IPO/IPOFunct.h"
 #include "PO/POProto.h"
 #include "RAY/Specif/PC_Light.h"
 #include "IPO/IPO_RLI.h"
 #include "ISI/ISI.h"
-
 
 static GEO_tdstColor DAT_0073F098[10000];   /* 0x0073F098 */
 

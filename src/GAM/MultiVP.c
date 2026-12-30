@@ -1,13 +1,9 @@
-#include "cpa_std.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/ToolCam.h"
-#include "GLI/Camera.h"
 #include "GAM/STRUCTUR/Objects.h"
 #include "GAM/MainChar.h"
 #include "GAM/MultiVP.h"
-#include "Mat/MatPriv.h"
 #include "Mat/matsprot.h"
-
 
 extern void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 extern void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1, unsigned char _ucIndex2);
@@ -130,7 +126,6 @@ void GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts(void)
 }
 
 /* 0x0042E680 */
-#include <string.h>
 void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
 {
     memset(g_stEngineStructure.a_hSO_CurrentMainPlayers, 0, sizeof(g_stEngineStructure.a_hSO_CurrentMainPlayers));
@@ -258,7 +253,6 @@ void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1,
     }
 }
 
-
 /* 0x0042EBD0 */
 void GAM_fn_vCreateGameDeviceAndViewPorts(void)
 {
@@ -279,12 +273,10 @@ void FUN_0042EE60(unsigned char _ucIndex)
     ((GLI_tdstSpecificAttributesFor3D *)g_stEngineStructure.a_stFixViewportAttr[_ucIndex].p_vSpecificToXD)->p_stCam = p_stCam;
 }
 
-/* 0x0042EBE0 */
 #include "GAM/ErrGame.h"
-#include "ERM/CpaError.h"
-#include "GAM/Macros.h"
-#include "GLD/GLD_Pub.h"
-void FUN_0042EE60(unsigned char _ucIndex);
+#include <string.h>
+
+/* 0x0042EBE0 */
 void fn_vCreateGameViewPort(unsigned char _ucIndex);
 void fn_vCreateViewPort(unsigned char _ucIndex)
 {
@@ -310,10 +302,6 @@ void fn_vCreateViewPort(unsigned char _ucIndex)
 }
 
 /* 0x0042ED50 */
-#include "GAM/ErrGame.h"
-#include "ERM/CpaError.h"
-#include "GAM/Macros.h"
-#include "GLD/GLD_Pub.h"
 void fn_vCreateGameViewPort(unsigned char _ucIndex)
 {
     g_stEngineStructure.a_stViewportAttr[_ucIndex].dwWidthInPercent = 100;
@@ -363,7 +351,6 @@ void FUN_0042EFB0(void)
 }
 
 /* 0x0042EFA0 */
-void FUN_0042EFB0(void);
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
     FUN_0042EFB0();
@@ -403,10 +390,6 @@ void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned long ulMode, flo
 }
 
 /* 0x0042F030 */
-#include "GAM/ErrGame.h"
-#include "ERM/CpaError.h"
-#include "GAM/Macros.h"
-#include "GLD/GLD_Pub.h"
 void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, int _lPosX, int _lPosY)
 {
     GLD_tdstViewportAttributes stViewAttrib;

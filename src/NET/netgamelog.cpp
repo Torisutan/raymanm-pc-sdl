@@ -1,6 +1,5 @@
 #include "FIL/Specif/PC_Path.h"
 #include "NET/netgamelog.hpp"
-#include "NET/netsession.h"
 
 /* 0x0056EDA0 */
 clTraces::clTraces(const char *szName, int iLevel, unsigned char ucMode)

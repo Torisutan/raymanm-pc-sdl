@@ -1,14 +1,6 @@
-#include <stdlib.h>
-#include <math.h>
-
 #include "AGO/AGO.h"
-#include "RND/RND_Rand.h"
-#include "GAM.h"
 #include "GLI/u_Draw.h"
-#include "GLI/Specif/PC_UDraw.h"
 #include "GLI/Object.h"
-#include "MTH/MTH3D.h"
-#include "GLI/mater_st.h"
 #include "AGO/AGO2.h"
 #include "COL/Inters.h"
 #include "GAM/MultiVP.h"
@@ -22,7 +14,6 @@
 #include "VIG/Specif/PC_Vignette.h"
 
 #define AGO_MAX_NUMBER_OF_AGOS		500
-
 
 #define AGO_TYPEMASK		0x000000FF
 #define AGO_STILL			0x00000000
@@ -62,7 +53,6 @@
 #define AGO_BIG_RANDOM_SCALE	0x00000E00
 #define AGO_SMALL_RANDOM_SCALE	0x00000F00
 
-
 #define AGO_SHADEMASK		0x0000F000
 #define AGO_SHADE_SLOW		0x00001000
 #define AGO_SHADE_MID 		0x00002000
@@ -84,7 +74,6 @@
 #define AGO_LOOPANIM		0x04000000
 #define AGO_BASEDSCALE		0x08000000
 
-
 #define AGO_GEOMETRY_TYPE_MASK	0xF0000000
 #define AGO_XYPLAN				0x10000000
 #define AGO_ORTHOPLAN			0x20000000
@@ -93,10 +82,8 @@
 #define AGO_REMANANCE2			0x50000000
 #define AGO_REMANANCE3			0x60000000
 
-
 #define AGO_G				MTH_M_xConstFloatToReal(9.81f)
 #define AGO_G_SLOW			MTH_M_xConstFloatToReal(3.50f)
-
 
 #define AGO_RAYMAN_PLOUF (AGO_STILL | AGO_XYPLAN | AGO_SCALING_FAST   |  AGO_SHADE_FAST)
 #define AGO_RAYMAN_SMALL_PLOUF (AGO_STILL | AGO_XYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_FAST)
@@ -105,10 +92,7 @@
 #define AGO_NAISSANCE_OBUS (AGO_MOVING | AGO_SCALING_SLOW | AGO_SHADE_SLOW)
 #define AGO_APPARITION_FUMEE (AGO_MOVING | AGO_SCALING_FAST | AGO_SHADE_FAST)
 
-
-
 #define MAX_NUMBER_OF_ZELDA_AGOS	35
-
 
 char AGO_bPrevAGOWasExtraParam = 0;
 
@@ -135,7 +119,6 @@ typedef struct AGO_Icone_
 #define MAX_ICONES 200
 #define MAX_GAUGES 40
 
-
 #define MAX_AGO_TRIANGLES	200
 
 #define AGO_TRI_FADE 0x00002
@@ -152,12 +135,8 @@ typedef struct AGO_Triangles_
 
 } AGO_Triangles;
 
-
-
 AGO_Gauge g_TheGauges[MAX_GAUGES];
 AGO_Icone g_TheIcones[MAX_ICONES];
-
-#include "AGO/AGO_pub.h"
 
 #define M_vSetZValueForSprites(Z) (GLI_g_fZValueForSprite = (Z))
 
@@ -198,7 +177,6 @@ MTH3D_tdstVector g_AGO355_OldPosition = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
 char g_bForceWhiteFog = 0;
 char g_DoSmallPlouf = 0;
 
-
 MTH_tdxReal g_ffFrameTime = MTH_C_ZERO;
 MTH_tdxReal g_ffLastFrameTime = MTH_C_ZERO;
 MTH_tdxReal g_fTimeDifference = MTH_C_ZERO;
@@ -207,13 +185,10 @@ int g_NumberOfZeldaAgos = 0;
 
 MTH_tdxReal g_fNextPlouf = MTH_C_ZERO;
 
-
 void *LogoMaterials[6 * 3];
 MTH_tdxReal g_LogoTransparency = 0;
 MTH_tdxReal g_LogoPosition[4];
 
-void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat);
-void AddIcone(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat);
 void CreateType72AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
                      void *hVisualMaterial, MTH_tdxReal parameter);
 void CreateType83AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
@@ -225,17 +200,12 @@ void CreateType158AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDire
 void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial);
 void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal parameter);
 
-#include "GLD/GLD_Pub.h"
-extern unsigned char g_GLI_ForcedAAAColor[3];
-#include "GLI/Material.h"
 #include "SND/snd3d.h"
+#include <math.h>
 
 void InitGauges(void);
 void InitIcones(void);
 
-
-AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal TimeLimit, MTH_tdxReal fScaleX, MTH_tdxReal fScaleY, void *pVisualMaterial);
-void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection,MTH3D_tdstVector *p_stV1,MTH3D_tdstVector *p_stV2);
 void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
 
 void AGO_vTrianglesInit(void);
@@ -251,22 +221,8 @@ void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
 
 void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
 
-void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt);
-void AGO_vDestroyAllParts(void);
 void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *pPos,
                            MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction);
-void CreateType5AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType8AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType15AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType21AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType28AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType35AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType52AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType60AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType62AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType65AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
-void CreateType67AGO(MTH3D_tdstVector *pPos, MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
 #define EXPLOSION_SPEED           MTH_M_xLongToReal(3)
 static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
 {
@@ -296,27 +252,15 @@ static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal 
 
 AGO_Triangles g_pAGO_Triangles[MAX_AGO_TRIANGLES];
 
-
 extern float gs_fCoefOfMultiplicationForAnimatedTexture;
 
-
-
 extern ACP_tdxBool g_bInGameMenu;
-
 
 unsigned long AGO_g_CurrentFrame;
 unsigned long AGO_g_PreviousCurrentFrame;
 
-extern int g_NumberOfZeldaAgos;
-extern float g_ffLastFrameTime;
-extern unsigned char g_bUsingMapMondeAGOs;
-extern float g_LogoTransparency;
 void *g_pHeatSFXMaterial = NULL;
-extern int g_AGO_MustReinitStaticVars;
 extern void FUN_00519c00(void);
-extern void InitGauges(void);
-extern void InitIcones(void);
-extern void AGO_vTrianglesInit(void);
 extern void LUM_vInit(void);
 extern void FUN_0051a230(void);
 extern void FUN_00510650(void);
@@ -392,8 +336,6 @@ extern void FUN_00519d10(void);
 extern void FUN_00519dc0(GLD_tdstViewportAttributes *_p_stViewport);
 extern void FUN_00519ff0(GLD_tdstViewportAttributes *_p_stViewport);
 extern void FUN_0051a1e0(GLD_tdstViewportAttributes *_p_stViewport);
-extern void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
-extern void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
 
 /* 0x005101D0 */
 AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition,
@@ -608,20 +550,11 @@ void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xN
     }
 }
 
-
-extern float g_AGO_AnimTimeScale;
-extern float g_ffFrameTime;
-extern double AGO_fGetTimeInSeconds(void);
-extern void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection, MTH3D_tdstVector *p_stV1, MTH3D_tdstVector *p_stV2);
 extern unsigned char g_ucCurrentViewport;
 int AGO_g_iIndexOfClippedSprite = -1;
 char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
 unsigned long AGO_g_b_DisplayingAGOs = 0;
-extern float g_fTimeDifference;
 extern void *GLI_g_AnimatedTextureToUse;
-extern void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
-extern float g_LogoTransparency;
-extern void FUN_0051a230(void);
 
 /* 0x00510710 */
 void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat)
@@ -916,17 +849,6 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
     g_AGO_MustReinitStaticVars = 0;
 }
 
-extern unsigned char g_bHasTextureAnimationFinished;
-extern unsigned char g_bOneShotAnim;
-extern unsigned char g_bTakeCareOfAnimationCoordination;
-extern float g_BaseTimeForParticleAnimation;
-extern void FUN_00519d10(void);
-extern void FUN_00519dc0(GLD_tdstViewportAttributes *_p_stViewport);
-extern void FUN_00519ff0(GLD_tdstViewportAttributes *_p_stViewport);
-extern void FUN_0051a1e0(GLD_tdstViewportAttributes *_p_stViewport);
-extern void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
-extern void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
-
 /* 0x00510DF0 */
 void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
 {
@@ -1115,7 +1037,6 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
 }
 
 float g_a3f_WindDirection[3] = { -0.5f, 0.5f, 0.0f };
-extern int GLI_vDrawWorldSpriteWithUVAnimation(void *hMaterial, MTH3D_tdstVector *p_stPosition, float fScaleX, float fScaleY, float fAnimTime);
 #define AGO2_M_xRand(x, y) MTH_M_xRandom(x, y)
 
 int GLI_vDrawWorldSpriteWithUVAnimation(void *hMaterial, MTH3D_tdstVector *p_stPosition, float fScaleX, float fScaleY, float fAnimTime)
@@ -2284,9 +2205,6 @@ extern void FUN_00519c20(unsigned long ulRibbon, float *p_fPosition, void *hMate
 extern unsigned long LUM_TestPosition(float *pPosition);
 extern void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance);
 extern void FUN_0051a060(MTH3D_tdstVector *p_stPosition, void *hMaterial, long lNb);
-extern void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat, MTH_tdxReal *UV1, MTH_tdxReal *UV2);
-extern void LUM_vInit(void);
-extern void FUN_00513d40(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
 void *AGO_g_VisualMaterialForAuras = NULL;
 void *AGO_g_SuperObjectForAuras;
 extern void *AGO_g_SuperObjectForAGOs;
@@ -2403,10 +2321,6 @@ void CreateType104AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDire
 	}
 }
 
-extern float AGO_gExtraParameter1[3];
-extern float AGO_gExtraParameter2[3];
-extern float AGO_gExtraFloatParameter;
-extern void *AGO_gExtraMaterial;
 /* 0x00514440 */
 void CreateType1202AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
 {
@@ -2508,7 +2422,6 @@ int AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
 	return 1;
 }
 
-
 /* 0x005148A0 */
 void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
 {
@@ -2524,10 +2437,6 @@ void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
 	Position[0] = Position[0] + (double)other[0] * MTH_M_xConstFloatToReal(0.3f);
 	Position[1] = Position[1] + (double)other[1] * MTH_M_xConstFloatToReal(0.3f);
 }
-
-
-
-
 
 /* 0x00514B80 */
 void FUN_00514b80(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
@@ -2710,24 +2619,8 @@ float DAT_005BBDC0[16] =
     0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f,
     0.125f, 0.135f, 0.115f, 0.145f, 0.125f, 0.133f, 0.115f, 0.115f
 };
-extern void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites *p_stGroup);
 
 int DAT_0062889C = 0;
-extern void *g_AGO_PloufMaterial;
-extern float AGO_gExtraParameter1[3];
-extern float AGO_gExtraParameter2[3];
-extern float AGO_gExtraFloatParameter;
-extern void *AGO_gExtraMaterial;
-extern void CreateType3AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void CreateType6AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void CreateType17AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void CreateType18AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void CreateType22AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void CreateType24AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void CreateType25AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void FUN_00514b80(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void FUN_00514ee0(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
 
 /* 0x00514EE0 */
 void FUN_00514ee0(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
@@ -4249,9 +4142,6 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
     g_LogoTransparency = parameter;
 }
 
-
-
-
 #define BLUE_R 110
 #define BLUE_G 190
 #define BLUE_B 255
@@ -4266,11 +4156,6 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
 
 unsigned long   g_NbAGO_Triangles=0;
 unsigned long g_AGO_NbEngineFramesSinceStart=0;
-
-
-/* 0x00519850 */
-
-/* 0x005199B0 */
 
 /* 0x00519850 */
 void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt)
@@ -4350,9 +4235,6 @@ void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
     if (Parameter & 0x02)
         p->type |= AGO_TRI_FADE;
 }
-
-
-
 
 /* 0x00519AB0 */
 void AGO_vDisplayTriangles(GLD_tdstViewportAttributes *p_stVpt)

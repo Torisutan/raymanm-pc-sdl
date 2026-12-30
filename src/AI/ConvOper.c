@@ -1,5 +1,4 @@
 #include "AI.h"
-#include "AI/EnumOper.h"
 #include "AI/ProtOper.h"
 #include "AI/CFast.h"
 

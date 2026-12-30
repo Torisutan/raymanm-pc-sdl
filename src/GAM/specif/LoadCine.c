@@ -1,5 +1,4 @@
 /* GAM/Specif/LoadCine.c -- the manager of the cutscenes from the image of an area; only the files of Rayman Arena have one */
-#include "cpa_std.h"
 #include "GAM.h"
 #include "GAM/CINE.h"
 #include "GAM/Specif/LoadCine.h"

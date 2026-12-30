@@ -1,5 +1,4 @@
 #include "NET/netgame.hpp"
-#include "NET/netsession.h"
 
 /* 0x00566D20 */
 static int SDLCALL fn_iPingThread(void *p_vPing)

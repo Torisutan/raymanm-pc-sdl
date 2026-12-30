@@ -1,36 +1,8 @@
-#include <stddef.h>
-#include "acp_base.h"
-#include "MTH/MTH_flt.h"
-
 #include "AI.h"
-#include "FON/fontext.h"
-#include "GAM.h"
-#include "MEC.h"
-#include "MEC/MecBase.h"
-
-#include "AI/AITools.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
 #undef _WP_D_WAYPOINT_FRIEND_
-
-#include "GAM/Actions/cineinfo.h"
-
 
 float g_DistanceWaypointMin = 0.0f;
 float g_DistanceWaypointMax = 0.0f;
@@ -75,7 +47,6 @@ void WP_fnv_WayPoint_GetVertex
 {
  WP_M_vWayPointGetVertex(_hWayPoint,_pstVector);
 }
-
 
 /* 0x004E8590 */
 void WP_fnv_WayPoint_SetVertex(WP_tdhWayPoint _hWayPoint, MTH3D_tdstVector *_pstNewVector)

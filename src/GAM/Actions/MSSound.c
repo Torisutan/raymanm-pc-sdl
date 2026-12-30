@@ -1,34 +1,21 @@
 #define D_MSSound_StructureDefine
 #include "GAM.h"
 #include "SND/SND.h"
-#include "SND/sound3D.h"
 #include "GAM/Actions/MSSound.h"
-
-
-#include "GAM/Actions/MS_Micro.h"
 
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
 
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
 
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 
 void fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
 
-
 void fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
 
-
-#include "GAM/InitEnum.h"
-#include "SND/sndspace.h"
-#include "SND/sndactor.h"
-
 void fn_vMSSoundSavedValueSAI(MS_tdxHandleToMSSound h_MSSound);
-
 
 /* 0x00443C70 */
 void fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)

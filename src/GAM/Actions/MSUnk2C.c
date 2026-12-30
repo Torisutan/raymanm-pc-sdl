@@ -1,40 +1,12 @@
-#include "cpa_std.h"
-#include "GAM.h"
-#include "HMU.h"
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
-#include "GAM/InitEnum.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/Actions/MSUnk2C.h"
 #include "ERM/Specif/cpaer.h"
 #include "NET/netsession.h"
 
-
 #define C_MSUnk2C_SAIInitFlags ((unsigned short)0x0032)
 
-
-
 #define C_MSUnk2C_SAIInitFlags ((unsigned short)0x0032)
-
-
-/* 0x00443990 */
-
-/* 0x004439E0 */
-
-/* 0x004439A0 */
-MS_tdxHandleToMSUnk2C FUN_004439e0(void);
-
-/* 0x004439F0 */
-
-/* 0x00443B00 */
-
-/* 0x00443B30 */
-
-/* 0x00443B70 */
-
-/* 0x00443BD0 */
-
-/* 0x00443C30 */
 
 /* 0x00443990 */
 unsigned long FUN_00443990(void)
@@ -49,7 +21,6 @@ MS_tdxHandleToMSUnk2C FUN_004439e0(void)
 }
 
 /* 0x004439A0 */
-MS_tdxHandleToMSUnk2C FUN_004439e0(void);
 void FUN_004439a0(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)

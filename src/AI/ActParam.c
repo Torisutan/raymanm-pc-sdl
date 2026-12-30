@@ -1,6 +1,5 @@
 #include "AI/ActParam.h"
 #include "GAM.h"
-#include "AI/AI_Struc.h"
 #include "AI/ActTable.h"
 
 #ifndef D_THROW_COMPLEX_ACTION_TABLE
@@ -25,7 +24,6 @@ return(AccesMacro(&M_ActionParam(p_stIntellOrReflex).a_uParam[(ucN)]));
 
 #define M_GetActionParam(p_SuperObjPerso, ucN, DefaultReturnValue, AccesMacro) M_InternalGetActionParam(p_SuperObjPerso, ucN, AccesMacro);
 
-
 /* 0x004F1FA0 */
 void fn_vSetActionParamxValue(unsigned char ucN,
                                       HIE_tdstSuperObject *p_SuperObjPerso, float xValue)
@@ -33,16 +31,12 @@ void fn_vSetActionParamxValue(unsigned char ucN,
   M_SetActionParam(p_SuperObjPerso, ucN, xValue, M_tduGetSetParam_xValue);
 }
 
-
 /* 0x004F1FF0 */
 MTH_tdxReal fn_xGetActionParamxValue(unsigned char ucN,
                                              HIE_tdstSuperObject *p_SuperObjPerso)
 {
   M_GetActionParam(p_SuperObjPerso, ucN, MTH_M_xLongToReal(0), M_tduGetSetParam_xValue);
 }
-
-
-
 
 /* 0x004F2090 */
 long fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso)
@@ -60,7 +54,6 @@ void fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObj
     p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].lValue = lValue;
 }
 
-
 /* 0x004F20E0 */
 void fn_vSetActionParamp_stVertex(unsigned char ucN,
                                           HIE_tdstSuperObject *p_SuperObjPerso,
@@ -69,7 +62,6 @@ void fn_vSetActionParamp_stVertex(unsigned char ucN,
     tdstIntelligence *p_stIntellOrReflex = M_GetIntellOrReflex(AI_M_stGetMindOfSuperObj(p_SuperObjPerso));
     MTH3D_M_vCopyVector( &M_tduGetSetParam_stVertexValue(&M_ActionParam(p_stIntellOrReflex).a_uParam[ucN]), p_stVertex );
 }
-
 
 /* 0x004F2170 */
 MTH3D_tdstVector *fn_p_stGetActionParamp_stVertex(unsigned char ucN,

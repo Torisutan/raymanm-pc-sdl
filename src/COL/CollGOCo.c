@@ -1,10 +1,4 @@
-#include "cpa_std.h"
 #include "COL/CollGOCo.h"
-#include "COL/CollObj.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
 
 COL_tdstCollisionCase COL_g_stCollisionCase[COL_C_xMaxNumberOfCollisions];
 COL_tdstCollisionCase *COL_g_stCollisionCaseReal = COL_g_stCollisionCase;

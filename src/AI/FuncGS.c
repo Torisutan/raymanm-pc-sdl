@@ -1,27 +1,10 @@
-#include "COL/COL.h"
 #include "AI.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
-#include "AI/StrIntel.h"
-#include "AI/GSParam.h"
-#include "AI/Operator.h"
-#include "AI/ConvProc.h"
-#include "AI/Intell.h"
-#include "AI/DsgMem.h"
-#include "GAM.h"
-#include "MEC.h"
 #include "GAM/Family.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/Actions/Dynam.h"
-#include "GAM/STRUCTUR/State.h"
-#include "SPO.h"
-#include <string.h>
-#include <stdlib.h>
 #include "FON/fontext.h"
 #include "NET/netonline.h"
 #include "NET/netsession.h"
 #include "SND/snd3d.h"
-
 
 #define M_GS_vGetVariableOwner(hOwner) \
     if (p_stTree->eType == 2) \

@@ -1,6 +1,6 @@
-#include <string.h>
 #include "SND/sndclink.hpp"
 #include "SND/sndslider.h"
+#include <string.h>
 
 RollOffParam  CLinkTypeActorCont::moACPRolloff;
 CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
@@ -99,7 +99,6 @@ static inline int fn_bUnknownInlinedIsComplete(const tdstAllRetObjectSound *pst_
         && pst_IActor->pfnPosition && pst_IActor->pfnVelocity && pst_IActor->pfnMicroLink
         && pst_IActor->pfnRollOff && pst_IActor->pfnInfo;
 }
-
 
 /* 0x00463990 */
 CLinkTypeActorCont::CLinkTypeActorCont()

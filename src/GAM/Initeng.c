@@ -1,81 +1,23 @@
-#include <stdio.h>
 #include "GAM/Edition.h"
-#include <string.h>
-#include <malloc.h>
-#include "GAM/GameEng.h"
-#include "AI/Specif/PC_Procedur.h"
 #include "AI.h"
 #include "SPO/HieExt.h"
-#include "GAM/Specif/PC_Init.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "VIG/Specif/PC_Vignette.h"
-#include "MMG/Specif/PC_DscFile.h"
 #include "GAM/Micros.h"
-#include "GAM/GamOpt.h"
-#include "GAM/Specif/PC_Session.h"
-#include "MGT/Specif/PC_MGT.h"
 #include "GAM/MultiVP.h"
 #include "IPO/IPO_RLI.h"
-#include "SCT/Sector.h"
-#include "GAM.h"
-#include "GLI/Specif/PC_DevVpt.h"
 #include "GAM/ToolCam.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/effect.h"
 #include "GAM/TextFrmt.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "GEO/GeoBdVol.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/GameITF.h"
-#include "SPO.h"
-#include "POS.h"
-#include "GAM/PlayAnim.h"
-#include "SAI/SAI.h"
-#include "GLI/Init_Gli.h"
-#include "SHW/ShwFunct.h"
 #include "GLI/watrplan.h"
 #include "GLI/light.h"
-#include "GLI/Camera.h"
-#include "FON/fonfont.h"
 
-#include "GAM/Always.h"
-#include "GAM/ZeMem.h"
-#include "SND/sndtype.h"
-#include "SND/sndfile.h"
-#include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/Vpt3D.h"
-#include "GAM/Family.h"
-#include "GAM/ObjType.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "MTH/MTH3D.h"
-#include "COL/OctreeGO.h"
-#include "FIL/FIL_Pub.h"
-#include "FIL/Specif/PC_File.h"
-#include "GLI.h"
-#include "GAM/Basic.h"
 #include "SND/SND.h"
 #include "AGO/AGO_pub.h"
-#include "GEO/GeoMem.h"
-#include "TMP/Tmp_Ext.h"
-#include "GAM/Actions/Dynam.h"
 #include "MOR/MOR.h"
-#include "GAM/ZdxStuff.h"
-#include "GAM/Actions/MS_Micro.h"
-#include "MGT/MGTProto.h"
-#include "GLI/Object.h"
 
 HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 
 #include "GAM/MainChar.h"
-
 
 typedef struct _tdstFixInfo_
 {
@@ -87,47 +29,11 @@ _tdstFixInfo g_stFixInfo;
 ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
 SND_tduRefEvt g_stBeginMapSoundEvent;
 
-
-#include "AI/AI_Proto.h"
-#include "GAM/GamSave.h"
-#include "GAM/Specif/PC_GamSave.h"
-
-#include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
-#include "GAM/STRUCTUR/Input_s.h"
 
-
-#include "FON/FonPub.h"
-#include "SND/sound3D.h"
-#include "SND/sndldbin.h"
-
-#include "GLI/GLI_Defn.h"
-
-#include "GAM/STRUCTUR/Engmode.h"
-#include "GAM/Micros.h"
-
-#include "IPT/IPT_Str.h"
-
-
-#include "GAM/Basic.h"
-#include "IPT/IPT_Main.h"
-#include "SCT/SectExt.h"
-#include "SND/sound3D.h"
-#include "GAM/Actions/3dData.h"
-#include "GLD/GLD_Pub.h"
-#include "MOR/MOR.h"
 #include "AI/WPgraphe.h"
 #include "GAM/AlwAct.h"
-#include "GAM/GameITF.h"
 #include "GLI/Specif/PC_DisplayMode.h"
-#include "MOR/u_morph.h"
-#include "NET/netsession.h"
-#include "SND/snd3d.h"
-#include "SND/sndactor.h"
-
-extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
-
-
 
 /* 0x0042BBF0 */
 void fn_vInitDeadLoop(void)
@@ -308,11 +214,6 @@ void fn_vInitGameLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
 }
 
-void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject);
-
-extern int iNumLoop;
-
-
 /* 0x0042BF30 */
 void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
 {
@@ -324,7 +225,6 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
         fn_vReinitTheStaticHierarchie(hChild);
     }
 }
-
 
 /* 0x0042BF60 */
 void fn_vVerifySomeProgramVariables()
@@ -341,39 +241,13 @@ void fn_vVerifySomeProgramVariables()
 	}
 }
 
-
-#include "CMP/Specif/PC_Codec.h"
-
-
 static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
-
-extern tdstEngineObject *g_AlphabetCharacterPointer;
-#include "GAM/Objinit.h"
-#include "GAM/Macros.h"
 #include "GAM/Initeng.h"
-#include "SCT/SectExt.h"
-#include "GAM/Actions/SectInfo.h"
-#include "SHW/ShwConst.h"
-extern ACP_tdxHandleOfMaterial     g_hShadowPolygonVisualMaterial;
-extern GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterialInit;
-extern GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
-
-extern ACP_tdxHandleOfElement      g_p_hHandleOfElementForShadow[SHW_C_xNbMaxOfShadows];
-extern ACP_tdxHandleOfObject       g_p_hHandleOfGeometricShadowObject[SHW_C_xNbMaxOfShadows];
-#include "SND/sndldbin.h"
-#include "GLI/Specif/PC_Texture.h"
-#include "GAM/GamSave.h"
-
-extern ACP_tdxBool g_bInGameMenu;
-
-
-
-
-#include "acp_base.h"
 #include <stddef.h>
+
 #define GAM_M_AssertEngineOffset(field, off) \
     typedef char GAM_ct_assert_eng_##field[(offsetof(tdstEngineStructure, field) == (off)) ? 1 : -1]
 GAM_M_AssertEngineOffset(eEngineMode,        0x000);

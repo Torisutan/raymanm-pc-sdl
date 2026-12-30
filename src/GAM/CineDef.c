@@ -1,23 +1,13 @@
-#include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include <string.h>
 #include "GAM.h"
 #include "GAM/CINE.h"
 #include "SPO/HieExt.h"
-#include "HIE/HieSpObj.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/ChanList.h"
 #include "GAM/Micros.h"
-#include "MEC.h"
-#include "GAM/Actions/Brain.h"
 #include "MEC/MecBase.h"
 #include "SND/SND.h"
 #include "AI/AI_Struc.h"
 #include "AI/StrIntel.h"
 #include "GAM/CineDef.h"
-#include "SND/snd3d.h"
-
 
 /* 0x004421C0 */
 unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine *hCine)

@@ -1,11 +1,6 @@
-#include "GAM/Actions/StdGame.h"
-#include "PO/POStruc.h"
-#include "PO/POProto.h"
 #include "GLI/watrplan.h"
-#include "GLI/Specif/PC_WatrPlan.h"
 #include "GLI/Specif/PC_Globals.h"
 #include "GLI/GLI_BigGlobals.h"
-
 #include <math.h>
 
 long				a3_lSinEffectFreqSaved[3];
@@ -15,9 +10,7 @@ char				g_cSinusEffectFlagSaved;
 long  a3_lSinEffectFreq[3];
 MTH3D_tdstVector stSinEffectAmp;
 
-
 char g_cSinusEffectState;
-
 
 char g_cSinusEffectFlag;
 MTH_tdxReal a3_lSinRLIBase[3];
@@ -30,7 +23,6 @@ MTH3D_tdstVector	stSinEffectVectorSaved;
 long				xSinusEffectDepthStart;
 long				xSinusEffectDepthStartSaved;
 
-
 MTH_tdxReal gs_xFactor;
 
 MTH_tdxReal          GLI_fSinEffectBase = 0.0f;
@@ -42,9 +34,6 @@ MTH_tdxReal          GLI_gsfWaterPlaneFogStart = 2.0f;
 static unsigned char GLI_PC_s_bCosTableNotInit = 1;
 static long gs_lXBase;
 static long gs_lYBase;
-#include "GLI.h"
-#include "GLI/VisuSet.h"
-#include "GLI/VisuS_st.h"
 
 GLI_tdstColor GLI_gsfWaterPlaneFogColor;
 
@@ -55,8 +44,6 @@ MTH3D_tdstVector stWaterPlaneNormale;
 MTH_tdxReal      fWaterPlaneDistance;
 
 float a64_fSinTable[64];
-
-
 
 int a3_lSinEffectFreqRLI[3];
 
@@ -97,8 +84,6 @@ void GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq)
     a3_lSinEffectFreq[1] = _lYFreq;
     a3_lSinEffectFreq[2] = _lZFreq;
 }
-#include "MTH/MTH3D.h"
-
 
 /* 0x00415E50 */
 void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
@@ -114,16 +99,7 @@ void GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector *_p_stAmpVector)
     MTH3D_M_vCopyVector(&stSinEffectAmp, _p_stAmpVector);
 }
 
-#include "GLI/Object.h"
-#include "GEO/GeoObj.h"
-
 static float GLI_PC_xSinusPhaseScale = 1.0f;
-
-
-
-
-
-
 
 /* 0x00415E90 */
 void GLI_vSetSinEffetBase(float xBase)
@@ -131,7 +107,6 @@ void GLI_vSetSinEffetBase(float xBase)
     GLI_fSinEffectBase = xBase;
 }
 
-extern long a3_lSinEffectFreq[3];
 /* 0x005AE7DC */
 float g_xSinusSizeMulx = 1.0f;
 float g_xSinusSizeMuly = 1.0f;

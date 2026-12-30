@@ -1,12 +1,9 @@
 /* AI/Specif/LoadWP.c -- way points and graphs from the image of an area */
-#include "cpa_std.h"
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
-#include "AI/WParc.h"
 #include "AI/WPgraphe.h"
 #include "AI/Specif/LoadWP.h"
 #include "HIE/Specif/LoadHie.h"
-#include "IPT/Specif/LoadIPT.h"
 
 static MNC_tdfnLoad fn_vLoadWayPoint;
 static MNC_tdfnLoad fn_vLoadGraph;

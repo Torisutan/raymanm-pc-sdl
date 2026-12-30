@@ -1,17 +1,5 @@
-#include <stddef.h>
-#include <stdlib.h>
-#include <string.h>
-
 #include "AI/CAM_Base.h"
 #include "GAM.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/StdGame.h"
-#include "SPO.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
-
-
-#include "MEC/DNMMth.h"
 
 #include "SCT/SectExt.h"
 
@@ -22,20 +10,17 @@
 	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xMul(MTH_M_xLongToReal(_iTemp_), (float)(1.0f / 1000.0f)));\
 }
 
-#include "GAM/Actions/SectInfo.h"
-#include "GAM/Actions/CollSet.h"
-
 #include "AI/CAM_Vis.h"
 
 #define CAM_C_xEpsilonLastMove  ((MTH_tdxReal)1.0e-4f)
 
 #include "AI/CAM_Tool.h"
+#include <stdlib.h>
+#include <string.h>
 
 struct tdstInternalStructurCineinfo_		gst_Ideal;
 
-
 char	cCanTestStatic = 1;
-
 
 unsigned short		guw_NbVectorArrayCpt = 0;
 typedef struct
@@ -44,8 +29,6 @@ typedef struct
 	MTH_tdxReal			xPound;
 } tdst_PosPound;
 tdst_PosPound gast_VectorArrayCpt[256];
-
-#include "MEC/DNMRepor.h"
 
 char CAM_fn_cCameraCantGoFailure ( CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stSourcePos, MTH3D_tdstVector *_p_stTargetPos );
 
@@ -698,7 +681,6 @@ void CAM_fn_vFillVectorArray(CAM_tdstUpdateCamera *_p_stStruct, char _cMode)
 		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
 		ulCounter++;
 
-
 		xAngle += xBaseAngle;
 	}
 	guw_NbVectorArrayCpt = ulCounter;
@@ -881,7 +863,6 @@ void CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera	*_p_stStruct)
 
         if(MTH_M_bLess(_p_stStruct->hCineinfo->xCounter2 , CAM_C_xTickTimeTestVisibility))
             return;
-
 
         _p_stStruct->hCineinfo->xCounter2 = MTH_C_ZERO;
 

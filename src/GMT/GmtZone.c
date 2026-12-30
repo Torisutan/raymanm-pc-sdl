@@ -1,13 +1,4 @@
 #include "GEO.h"
-#include <stddef.h>
-
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
 
 /* 0x00403000 */
 GMT_tdxMask GMT_fn_hGetCollideMaterialIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat)
@@ -48,5 +39,4 @@ ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifier(GMT_tdxHandleToCollideMaterial
     else
         return FALSE;
 }
-
 

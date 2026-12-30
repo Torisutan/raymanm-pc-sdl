@@ -1,8 +1,6 @@
-#include "cpa_std.h"
 #include "HIE/HieSpObj.h"
 #include "GAM/Specif/PC/DspFix.h"
 #include "SPO/HieSpObj.h"
-
 
 /* 0x0040AA50 */
 void HIE_fn_SO_vSetOutLineMode(HIE_tdstSuperObject * _hSO, char bMode, unsigned int ulColor)

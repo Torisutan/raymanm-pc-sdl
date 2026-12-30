@@ -1,7 +1,4 @@
-#include "NET/netshared.hpp"
 #include "NET/netserverway.hpp"
-#include <malloc.h>
-#include "GAM/GameITF.h"
 #include "NET/netsession.h"
 
 extern "C" long NET_fn_lGetClientOfPlayer(long lPlayer);

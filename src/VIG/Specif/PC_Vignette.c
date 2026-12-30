@@ -1,28 +1,11 @@
-#include "cpa_std.h"
-#include "TMP/Tmp_Ext.h"
 #include "ERM/CpaError.h"
-#include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_File.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/GLD.h"
-#include <string.h>
-#include "GLI.h"
-#include "GLI/Specif/PC_DllInterface.h"
 
 #include "GEO/color.h"
-#include "GLI/PixFmt.h"
 #include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Memory.h"
 #include "GLI/Specif/PC_Texture.h"
-#include "GLI/Gli_Vig.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include <ctype.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 
-#include "GLI/Specif/PC_Globals.h"
-#include "GLI/Init_Gli.h"
 #include "GAM/GameITF.h"
 #include "FIL/Specif/PC_PicBMP.h"
 #include "FIL/Specif/PC_PicJPG.h"
@@ -43,9 +26,7 @@ struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
 char DAT_0080F420[100];
 
 #include "NET/netsession.h"
-
-
-
+#include <string.h>
 
 char DAT_0080F320[256];
 
@@ -72,8 +53,6 @@ void VIG_fn_vOpenBigFileVignette(char *path)
 }
 
 /* 0x0040C160 */
-
-/* 0x0040C160 */
 void VIG_fn_vCloseBigFileVignette(void)
 {
     FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
@@ -85,21 +64,6 @@ void GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2)
     VIG_g_hGLDDevice   = p_uArg1;
     VIG_g_hGLDViewport = p_uArg2;
 }
-
-
-
-
-/* 0x0040C1A0 */
-
-/* 0x0040C1C0 */
-
-/* 0x0040C270 */
-
-/* 0x0040C2A0 */
-
-/* 0x0040C590 */
-
-/* 0x0040C5B0 */
 
 /* 0x0040C6D0 */
 void VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress)
@@ -133,14 +97,6 @@ void VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_
         FUN_004240B0(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
     }
 }
-
-/* 0x0040C930 */
-
-/* 0x0040C9C0 */
-
-/* 0x0040CD40 */
-
-/* 0x0040CD50 */
 
 /* 0x0040C1A0 */
 void VIG_fn_vRefreshActualVignette(void)

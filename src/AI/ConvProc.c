@@ -1,6 +1,4 @@
-#include "AI.h"
 #include "AI/CFast.h"
-#include "AI/EnumProc.h"
 
 #include "AI/ProtProc.h"
 
@@ -12,13 +10,11 @@ tdstProcedureEntry a_stProcedureTable[eNbProcedure] =
 };
 typedef char AI_PC_ac_CheckNbProcedure[(eNbProcedure == 908) ? 1 : -1];
 
-
 /* 0x004ECAF0 */
 unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId)
 {
     return (a_stProcedureTable[eProcId].bUltraProcedureFlag);
 }
-
 
 /* 0x004ECB00 */
 tdp_fn_p_stProcedureFunctionPtr fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId)

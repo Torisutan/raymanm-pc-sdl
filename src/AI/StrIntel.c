@@ -1,16 +1,5 @@
-#include <stddef.h>
-
-#include "acp_base.h"
-#include "HDL/HDL.h"
 #include "AI.h"
 #include "AI/StrIntel.h"
-#include "ERM/CpaError.h"
-#include "MMG/ErrMmg.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
-#include "HIE/HieSpObj.h"
-#include "AI/List.h"
-
 
 /* 0x004E8640 */
 void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg)
@@ -26,6 +15,7 @@ void fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 }
 
 #include "AI/ActTable.h"
+#include <stddef.h>
 
 /* 0x004E8690 */
 unsigned char fn_ucChangeComportIntell(

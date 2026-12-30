@@ -1,11 +1,3 @@
-#include "GLI.h"
-#include "MEC.h"
-#include "COL/Box.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
 #include "COL/Box.h"
 
 MTH3D_tdstVector COL_g_a6_stBoxSidesNormal[COL_C_xNbSidesPerBox] =
@@ -33,9 +25,6 @@ GEO_tdstDoubledIndex COL_g_a12_stBoxEdges[COL_C_xNbEdgesPerBox] =
   { { COL_C_xXMaxYMinZMin, COL_C_xXMaxYMinZMax } },
   { { COL_C_xXMaxYMaxZMin, COL_C_xXMaxYMaxZMax } }
 };
-
-#include "COL/Box.h"
-#include "COL/CollGOCo.h"
 
 /* 0x0050C7F0 */
 void COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,

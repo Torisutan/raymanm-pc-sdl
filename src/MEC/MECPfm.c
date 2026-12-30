@@ -1,22 +1,11 @@
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MEC.h"
-#include "POS.h"
-#include "MTH/MTH3D.h"
-#include "SPO.h"
 #include "SPO/HieExt.h"
-#include "HIE/HieSpObj.h"
 #include "MEC/MECTools.h"
-#include "MEC/MecBase.h"
 #include "MEC/MECPfm.h"
-
 
 #include "MEC/DNMSurSt.h"
 
 #include "GAM/Actions/StdGame.h"
 
-
-#include "GAM/GameEng.h"
 #include "Mat/matsp.h"
 #include "Mat/matsprot.h"
 
@@ -74,7 +63,6 @@ ACP_tdxBool MEC_fn_vBasePlatformManagement ( DNM_tdstDynamics *p_stDynamic, HIE_
 		}
 		else if (!MEC_fn_bGroundObstacle (p_stDynamic,p_stObstacle)) return FALSE;
 
-
 		if (HIE_fn_bIsSuperObjectValid(hGeomSuperObject))
 		{
 
@@ -115,7 +103,6 @@ void MEC_fn_vSetPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject
 	HIE_fn_vSuperObjectAddTail(hFatherSupObj, hSupObj);
 }
 
-
 /* 0x0052D1A0 */
 void MEC_fn_vCutPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj)
 {
@@ -123,7 +110,6 @@ void MEC_fn_vCutPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject
 	HIE_fn_vInvalidateSuperObject (&DNM_M_hDynamicsGetPlatformSO (p_stDynamic));
 	fn_vReputCharacterSuperObjectAtTheWorld (hSupObj);
 }
-
 
 /* 0x0052D1D0 */
 void MEC_fn_vForcePlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, HIE_tdstSuperObject *hFatherSupObj)
@@ -138,7 +124,6 @@ void MEC_fn_vFreePlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObjec
 	DNM_M_bDynamicsSetLockPlatform (p_stDynamic, FALSE);
 	MEC_fn_vCutPlatformLink ( p_stDynamic, hSupObj );
 }
-
 
 /* 0x0052D220 */
 void MEC_fn_vDynamicComputeAbsoluteMatrix (

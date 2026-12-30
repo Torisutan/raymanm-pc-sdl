@@ -1,14 +1,8 @@
 #include "FIL/Specif/PC_Path.h"
-#include "cpa_std.h"
-#include <stdio.h>
-#include <string.h>
-#include "GAM.h"
-#include "GAM/Actions/3dData.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/MainChar.h"
 #include "SPO/HieExt.h"
 #include "AGO/AGO.h"
-#include "AGO/AGO_pub.h"
 #include "FON/fontext.h"
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/SOL.h"
@@ -31,10 +25,7 @@ char g_szMapNameToLoadWhenDemoFinished[20];
 
 LST2_M_StaticAnchorDeclaration(DEMO_tdxHandleToDemoSOElement) *g_hDemoSOList = NULL;
 
-
 #include "GAM/Family.h"
-#include "TMR/TMR.h"
-#include "TMR/Timer.h"
 extern int g_bAnimConstantSpeed;
 char *g_aRemindedMoveModule[20];
 int g_iNbMoveModule = 0;
@@ -42,19 +33,14 @@ int gl_DEMO_ConstantSpeed = 0;
 unsigned long gl_DEMO_NumberOfFrames = 0;
 unsigned long gl_DEMO_CurrentFrame = 0;
 unsigned long g_ulDEMO_ElapsedDemoTimerCount = 0;
-extern void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *);
-extern void fn_vDecompressTransform(MAT_tdstTransformation *, tdstDemoCompressedTransform *);
-extern void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag);
 extern void FUN_0043B4F0(void);
-void DEMO_fn_vReadAndChangeActivationDesactivation(HIE_tdstSuperObject *hSO);
-void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject *hSO);
 tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO);
-#include "MTH/MTH4D.h"
 #include "GLI/watrplan.h"
 #include "SND/SND.h"
 #include "SCT/SectExt.h"
-#include "SND/snd3d.h"
 #include "SND/sndunknown00460430.h"
+#include <stdio.h>
+#include <string.h>
 static __inline float fn_fUncompressNumber(short sValue);
 
 /* 0x00438D40 */

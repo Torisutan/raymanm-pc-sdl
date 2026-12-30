@@ -1,14 +1,7 @@
-#include "cpa_std.h"
-#include <SDL3/SDL.h>
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
 #include <libavutil/imgutils.h>
-#include <stdio.h>
-#include <string.h>
-#include "ERM/CpaError.h"
 #include "TMR/Specif/SDL_Timer.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI/PixFmt.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "IPT/IPT_Main.h"
 #include "IPT/IPT_Anal.h"
@@ -17,10 +10,10 @@
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/GameITF.h"
-#include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/SDL_Render.h"
 #include "SND/sndactor.h"
+#include <string.h>
 
 extern VID_tdstGeneral VID_g_stGeneralVideos;
 

@@ -1,25 +1,13 @@
-#include "GAM/Actions/cineinfo.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
 #include "AI.h"
-#include "AI/ProtProc.h"
-#include "AI/StrIntel.h"
-#include "AI/GSParam.h"
 #include "GAM.h"
 #include "AI/CAM_Base.h"
 #include "AI/CAM_Tool.h"
 #include "AI/WPWayPt.h"
-#include "GAM/Actions/MSWay.h"
 #include "MEC/MecBase.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "GAM/Macros.h"
 #include "GAM/Edition.h"
 #include "Mat/matsprot.h"
 
 HIE_tdstSuperObject *g_hOldTargetedPerso = NULL;
-
-
-
 
 /* 0x004E8720 */
 tdstNodeInterpret *CAM_fn_p_stUpdatePosition(
@@ -47,7 +35,6 @@ tdstNodeInterpret *CAM_fn_p_stUpdatePosition(
         || ((g_hOldTargetedPerso) && (g_hOldTargetedPerso != hCineinfo->hWork->hSuperObjectTargeted)))
             CAM_fn_vUpdateTargetPosition(hCineinfo);
 
-
     if( ((h_Dynam = M_GetMSHandle(stStruct.hCineinfoWork->hSuperObjectTargeted, Dynam)) == NULL) ||
         ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)  )
     {
@@ -61,7 +48,6 @@ tdstNodeInterpret *CAM_fn_p_stUpdatePosition(
     {
         hCineinfo->bCanDoBestPos = TRUE;
     }
-
 
     if (!MTH3D_M_bIsNullVector(MTH_M_p_stMoveGetLinear(DNM_M_p_stReportGetAbsoluteCurrPosition(DNM_M_p_stDynamicsGetReport(p_stDynamics)))))
     {
@@ -125,7 +111,6 @@ void CAM_fn_vChangeARealParameter
 		*_p_xWorkValue = xActualValue;
 	}
 }
-
 
 /* 0x004E8980 */
 void CAM_fn_vActivateCamera
@@ -224,7 +209,6 @@ void CAM_fn_vChangeAVectorParameter
 	}
 }
 
-
 /* 0x004E8B10 */
 tdstNodeInterpret *CAM_fn_p_stChangeVectorParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -286,7 +270,6 @@ tdstNodeInterpret *CAM_fn_p_stChangeVectorParameter(
     );
     return (p_stTree);
 }
-
 
 /* 0x004E8BD0 */
 tdstNodeInterpret *CAM_fn_p_stChangeRealParameter(
@@ -457,7 +440,6 @@ tdstNodeInterpret *CAM_fn_p_stChangeRealParameter(
     return p_stTree;
 }
 
-
 /* 0x004E8F10 */
 tdstNodeInterpret *CAM_fn_p_stChangeTgtPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -521,7 +503,6 @@ tdstNodeInterpret *CAM_fn_p_stChangeTgtPerso(
 
     return p_stTree;
 }
-
 
 /* 0x004E8FF0 */
 tdstNodeInterpret *CAM_fn_p_stChangeSecondTgtPerso(
@@ -595,7 +576,6 @@ tdstNodeInterpret *CAM_fn_p_stChangeSecondTgtPerso(
     return p_stTree;
 }
 
-
 /* 0x004E9100 */
 tdstNodeInterpret *CAM_fn_p_stChangeChannel(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -655,7 +635,6 @@ tdstNodeInterpret *CAM_fn_p_stChangeChannel(
     return p_stTree;
 }
 
-
 void CAM_fn_vActivateCamera ( MS_tdxHandleToCineinfo _hCineInfo, long _lTypeOfChange, ACP_tdxBool _bActive );
 
 /* 0x004E91C0 */
@@ -689,10 +668,7 @@ tdstNodeInterpret *CAM_fn_p_stActivate(
     return p_stTree;
 }
 
-
 #include "GAM/ToolCam.h"
-#include "GAM/Actions/MS_Micro.h"
-
 
 /* 0x004E9240 */
 tdstNodeInterpret* CAM_fn_p_stAssociateViewport(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
@@ -879,10 +855,6 @@ tdstNodeInterpret *CAM_fn_p_stSetIAFlags(
     return p_stTree;
 }
 
-
-#include "AI/EnumProc.h"
-
-
 /* 0x004E9510 */
 tdstNodeInterpret *CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -1016,7 +988,6 @@ tdstNodeInterpret *CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, 
     return (p_stTree);
 }
 
-
 /* 0x004E96D0 */
 tdstNodeInterpret *CAM_fn_p_stShowInfo(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -1042,7 +1013,6 @@ tdstNodeInterpret *CAM_fn_p_stShowInfo(
 
     return p_stTree;
 }
-
 
 /* 0x004E9740 */
 tdstNodeInterpret *CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -1120,9 +1090,6 @@ tdstNodeInterpret *CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPer
 	return p_stTree;
 }
 
-
-
-
 /* 0x004E98A0 */
 tdstNodeInterpret *CAM_fn_p_stConstants(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -1143,7 +1110,6 @@ tdstNodeInterpret *CAM_fn_p_stConstants(
     }
     return p_stTree;
 }
-
 
 /* 0x004E98F0 */
 tdstNodeInterpret *CAM_fn_p_stSetForce(
@@ -1220,10 +1186,8 @@ tdstNodeInterpret *CAM_fn_p_stSetForce(
     return (p_stTree);
 }
 
-
 extern char	cRefAxisIsAlreadyComputed;
 extern char	cNoDynChangeTheta;
-
 
 /* 0x004E9A60 */
 tdstNodeInterpret *CAM_fn_p_stReset(
@@ -1242,11 +1206,9 @@ tdstNodeInterpret *CAM_fn_p_stReset(
     return p_stTree;
 }
 
-
 #include "AI/CAM_Vis.h"
 
 extern char cCanTestStatic;
-
 
 /* 0x004E9AA0 */
 tdstNodeInterpret *CAM_fn_p_stForceBestPos(
@@ -1300,7 +1262,6 @@ tdstNodeInterpret *CAM_fn_p_stForceBestPos(
 
     return (p_stTree);
 }
-
 
 /* 0x004E9BE0 */
 tdstNodeInterpret *CAM_fn_p_stForceNormalState(
@@ -1478,7 +1439,6 @@ tdstNodeInterpret *CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjP
 			}
 			xDist3 = Cam_fn_xComputeProjectionRail(&stStruct.stTargetedPersoPos, &stNextWpPosition, &stWpPosition);
 
-
 			if (xDist3 <= xDist1)
 			{
 				if (xDist3 <= xDist2)
@@ -1555,8 +1515,6 @@ tdstNodeInterpret *CAM_fn_p_stCameraMode(
     return (p_stTree);
 }
 
-
-
 /* 0x004EA250 */
 tdstNodeInterpret * CAM_fn_p_stCameraSetTransparencyFlag(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
@@ -1572,7 +1530,6 @@ tdstNodeInterpret * CAM_fn_p_stCameraSetTransparencyFlag(HIE_tdstSuperObject * p
     CAM_fn_vSetTransparencyFlag(hCineinfo, stValue.uParam.ucValue);
     return p_stTree;
 }
-
 
 /* 0x004EA2B0 */
 tdstNodeInterpret *CAM_fn_p_stUpdatePosition2(HIE_tdstSuperObject *_hSuperObjPerso, tdstNodeInterpret *p_stTree)

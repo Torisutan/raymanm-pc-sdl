@@ -1,13 +1,10 @@
-#include "cpa_std.h"
-#include <string.h>
-#include <limits.h>
 #include "IPT/IPT.h"
-#include "IPT/IPT_KDef.h"
 #include "IPT/IPT_Hist.h"
 #include "IPT/IPT_Scpt.h"
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
 #include "INO/Joystick.h"
+#include <limits.h>
 
 /* 0x00407170 */
 unsigned long IPT_fn_ulSizeOfHistoric(void)

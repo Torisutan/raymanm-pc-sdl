@@ -1,42 +1,24 @@
 #define D_MSLight_StructureDefine
-#include <string.h>
 #include "GAM.h"
-#include "HIE/HieSpObj.h"
-#include "SPO.h"
-#include "POS.h"
 #include "GAM/ToolMatr.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
-#include "GEO/GeoObj.h"
 #include "GLI/light.h"
-#include "MEC.h"
 #include "SAI/SAI.h"
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
-#include "GEO/Element.h"
 #include "GLI/Material.h"
 
 #include "GAM/ZeMem.h"
 
 #include "GAM/Actions/MSlight.h"
 
-
 #define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
-
-#include "GLI/light_st.h"
-
-
-#include "GEO/color.h"
 
 #include "SCT/SectExt.h"
 
-#include "GLI/Object.h"
 #include "Mat/matsprot.h"
 #include <math.h>
+#include <string.h>
 
 static unsigned char g_bShowLight;
-
 
 /* 0x00431270 */
 struct GLI_tdstLight_ **fn_pp_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight)
@@ -235,7 +217,6 @@ MS_tdxHandleToMSLight fn_h_LightRealAlloc(void)
 }
 
 /* 0x00431780 */
-void fn_vLightFreeInitValueSAI(MS_tdxHandleToMSLight _h_MSLight);
 void fn_vLightFree(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)
@@ -254,7 +235,6 @@ MTH_tdxReal fn_xMSLightGetOffsetZ(MS_tdxHandleToMSLight h_MSLight)
 {
     return h_MSLight->stOffsetVect.xZ;
 }
-void fn_vLightInitValueSAI(MS_tdxHandleToMSLight _h_MSLight);
 void fn_vLightSavedValueSAI(MS_tdxHandleToMSLight _h_MSLight);
 void fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -484,8 +464,6 @@ void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,M
 	*p_xZ=MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
 }
 
-
-
 /* 0x00431E00 */
 float fn_xComputeAngleOfPerso(HIE_tdstSuperObject* p_SuperObjPerso)
 {
@@ -659,7 +637,6 @@ void fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNbRLI, lon
         hMSLight->ucBlendPercent = (unsigned char)lPercent;
     }
 }
-
 
 /* 0x00432470 */
 struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject* p_SuperObjPerso)

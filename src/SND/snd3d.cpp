@@ -1,8 +1,7 @@
-#include <string.h>
 #include "SND/sndclink.hpp"
 #include "SND/snd3d.h"
-#include "SND/sndactor.h"
 #include "SND/sndunknown00467fa0.h"
+#include <string.h>
 
 /* 0x00461690 */
 long FUN_00461690(long bSet, long lHandle)
@@ -357,7 +356,6 @@ extern "C" void SND_fn_vGetTargetLabelSound(char *name, int nb_char)
 {
     strncpy(name, "SNDHARMONX", nb_char);
 }
-
 
 /* 0x00462030 */
 extern "C" void SND_fn_vDisplayError(unsigned short uwErrNum, char *message)

@@ -1,7 +1,4 @@
 #include "COL/COL.h"
-#include "acp_base.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH_flt.h"
 #include "COL/Inters.h"
 #include "COL/IntersEd.h"
 

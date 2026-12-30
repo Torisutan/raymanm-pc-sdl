@@ -1,5 +1,4 @@
 #include "HMU/HMU_Priv.h"
-#include "MMG/CpaMmg.h"
 
 unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
 HMU_tdstMemoryStructure HMU_g_stMemoryStructure;

@@ -1,5 +1,4 @@
 /* IPO/Specif/LoadIPO.c -- instances of physical objects from the image of an area */
-#include "cpa_std.h"
 #include "IPO/IPOStruc.h"
 #include "HIE/Specif/LoadHie.h"
 #include "IPO/Specif/LoadIPO.h"

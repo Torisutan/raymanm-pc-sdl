@@ -1,7 +1,5 @@
-#include "cpa_std.h"
 #include "GEO/GeoObj.h"
 #include "GEO/GEO_Ed/ElemEd.h"
-
 
 /* 0x0050CCE0 */
 void GEO_vGetFaceOfIndexedTriangles(GEO_tdstGeometricObject* hObject, short hElement, short xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3)

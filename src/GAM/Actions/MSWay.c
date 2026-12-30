@@ -1,17 +1,12 @@
-#include <string.h>
 #include "AI/WPgraphe.h"
 #define D_MSWay_StructureDefine
 #include "GAM/Actions/MSWay.h"
-#include "ERM/CpaError.h"
 #include "GAM.h"
 
-
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 
 #include "GAM/ZeMem.h"
-
+#include <string.h>
 
 unsigned long fn_ulMSWaySizeOf()
 {
@@ -58,8 +53,6 @@ void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
 
 }
 
-
-
 void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject)
 {
   MS_tdxHandleToMSWay hMSWay;
@@ -97,7 +90,6 @@ void fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEn
     MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
 }
 
-
 /* 0x004440D0 */
 void MSWay_fn_vInitPath (MS_tdxHandleToMSWay hWay)
 {
@@ -134,7 +126,6 @@ void MSWay_fn_vSetPath(MS_tdxHandleToMSWay hWay, WP_tdHandleOfGraph hPath, char 
   }
 }
 
-
 /* 0x00444150 */
 long MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
 {
@@ -142,8 +133,6 @@ long MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
     return (LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode)) ;
   return (-1) ;
 }
-
-
 
 /* 0x00444170 */
 long MSWay_fn_lGetCurrentIndexInPath (MS_tdxHandleToMSWay hWay)
@@ -242,8 +231,6 @@ long MSWay_fn_lIncrementCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int iStep)
   return (-1) ;
 }
 
-
-
 /* 0x004442A0 */
 struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
 {
@@ -275,7 +262,6 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
     return NULL;
 }
 
-
 /* 0x004442F0 */
 unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
 {
@@ -306,7 +292,6 @@ unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay,
   return (0) ;
 }
 
-
 /* 0x00444370 */
 long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, unsigned long ulNewCaps, long lValue)
 {
@@ -333,7 +318,6 @@ long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iI
   }
   return (-1) ;
 }
-
 
 /* 0x004443F0 */
 long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
@@ -364,8 +348,6 @@ long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIn
   }
   return (0) ;
 }
-
-
 
 /* 0x00444470 */
 long MSWay_fn_lChangeWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, long lWeight)

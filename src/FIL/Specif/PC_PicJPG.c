@@ -1,16 +1,13 @@
-#include "FIL/FIL_Pub.h"
-#include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_MemFile.h"
-#include "FIL/Specif/PC_Picture.h"
-#include "ERM/CpaError.h"
-#include "GLI/Memory.h"
-#include <stdio.h>
-#include <string.h>
 #include <setjmp.h>
-#include <limits.h>
+#include "FIL/Specif/PC_Picture.h"
+#include "GLI/Memory.h"
 
 #include <jpeglib.h>
 #include "FIL/Specif/PC_PicJPG.h"
+#include <limits.h>
+#include <stdio.h>
+#include <string.h>
 
 struct my_error_mgr
 {

@@ -1,6 +1,5 @@
 #include "NET/netgameplayers.hpp"
 #include <string.h>
-#include "NET/netsession.h"
 
 CGameClient *NET_g_poGameClient;
 

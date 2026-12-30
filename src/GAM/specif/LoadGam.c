@@ -1,13 +1,8 @@
 /* GAM/Specif/LoadGam.c -- cameras, main characters, always objects and types from the image of an area */
-#include "cpa_std.h"
 #define D_AlwAct_StructureDefine
 #define D_MainChar_StructureDefine
-#include "GAM.h"
-#include "GAM/STRUCTUR/Engmode.h"
 #include "GAM/STRUCTUR/Input_s.h"
-#include "GAM/Always.h"
 #include "GAM/AlwAct.h"
-#include "GAM/Family.h"
 #include "GAM/MainChar.h"
 #include "GAM/ObjType.h"
 #include "GAM/ToolCam.h"

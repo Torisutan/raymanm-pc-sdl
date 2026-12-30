@@ -1,11 +1,7 @@
 #include "FIL/Specif/PC_File.h"
-#include "ERM/CpaError.h"
 #include "GLI/Memory.h"
 
-#include <stdio.h>
-#include <string.h>
 #include <SDL3/SDL.h>
-
 
 #define s_fseek       fseek
 #define s_fread       fread
@@ -30,13 +26,12 @@ unsigned char g_stInternalGeneral;
 #define FIL_g_aucRiffTypeScratch   ((char *)FIL_g_stRiffHeaderScratch.aucType)
 #define FIL_g_aucRiffChunkScratch  ((char *)&FIL_g_stRiffChunkScratch)
 
-#include "FIL/FIL_Pub.h"
-
 unsigned char g_ucFILModuleId = 0xFF;
 
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/Specif/PC/LoadGame.h"
-
+#include <stdio.h>
+#include <string.h>
 
 #pragma pack(push, 1)
 typedef struct
@@ -98,9 +93,6 @@ void fn_vSetEngineDLLPath(char *szDirectory)
 {
     strcpy(FIL_PATH_BUFFER(1), szDirectory);
 }
-
-
-
 
 /* 0x0050CA40 */
 char *fn_szGetEngineDLLPath(void)
@@ -187,13 +179,11 @@ void FIL_fn_vFirstInit(void)
     g_stInternalGeneral = 0xff;
 }
 
-
 /* 0x0044D320 */
 unsigned char FIL_fn_bIsFileExist(char *_szFileName)
 {
     return FIL_fn_bIsPathExist(_szFileName);
 }
-
 
 /* 0x0044D350 */
 unsigned char FIL_fn_bValidatePath(char *_p_szFileName)
@@ -207,7 +197,6 @@ unsigned char FIL_fn_bValidatePath(char *_p_szFileName)
     *strrchr(szFolder, '/') = 0;
     return SDL_CreateDirectory(szFolder);
 }
-
 
 /* 0x0044D530 */
 unsigned long FIL_fn_ulGetFileSize(char *szFileName)

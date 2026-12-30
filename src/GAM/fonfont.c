@@ -1,13 +1,8 @@
-#include "RND/RND.h"
-
 #define FON_MainFile
 
-#include "FON/fonmem.h"
 #include "FON/fonerm.h"
 
-#include "FON/FonPub.h"
 #include "FON/fonfont.h"
-#include "FON/fontext.h"
 
 /* 0x00437E30 */
 void FON_fn_vInitFonts(void)

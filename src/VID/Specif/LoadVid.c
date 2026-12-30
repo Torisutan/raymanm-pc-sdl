@@ -1,5 +1,4 @@
 /* VID/Specif/LoadVid.c -- names of the videos from the image of an area */
-#include "cpa_std.h"
 #include "VID/VID_Pub.h"
 #include "VID/Specif/LoadVid.h"
 

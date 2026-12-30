@@ -1,12 +1,10 @@
 #include "NET/netgamehost.hpp"
 #include "NET/netgameconfig.hpp"
 #include "NET/netgamelobby.hpp"
-#include <stdio.h>
-#include <string.h>
-#include "NET/netgameplayers.hpp"
-#include <iostream>
 #include "NET/netgamehostapi.hpp"
 #include "NET/netgamesocket.h"
+#include <stdio.h>
+#include <string.h>
 
 clTraces *NET_g_poTraces = NULL;
 

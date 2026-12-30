@@ -1,41 +1,23 @@
-#include "SND/SND.h"
-#include "SPO.h"
-#include "HIE/Specif/PC_HiePick.h"
-#include "MTH/MTH_flt.h"
-#include "AI.h"
 #include "COL/Inters.h"
 #include "INT/IntersGO.h"
 #include "PO/POProto.h"
 #include "IPO/IPOFunct.h"
 #include "PCS/PCS_Prt.h"
-#include "GLI/VisuSet.h"
 
 MTH_tdxReal VoidReal;
 ACP_tdxHandleOfObject GeoHandle;
 
 unsigned long g_ulSpoMask = 0;
 
-#include "HIE/HieSpObj.h"
-
 #include "GAM/ZdxStuff.h"
 
 #include "GAM/Actions/StdGame.h"
-#include "GAM/ToolCam.h"
 
 #include "SPO/HieExt.h"
 
-
 #include "PIC/Picking.h"
 
-#include "GEO/GeoObj.h"
-#include "GEO/GeoBdVol.h"
-#include "SCT/SectExt.h"
-
-#include "SCT/Sector.h"
-#include "GAM.h"
-#include "GAM/Actions/SectInfo.h"
 #include "SPO/HiePick.h"
-#include "GMT/GmtFunct.h"
 #include "COL/CollObj.h"
 #include "HIE/HiePick.h"
 
@@ -51,10 +33,6 @@ static __inline void HiePick_vCopyTranslationVector(MTH3D_tdstVector *_p_stTrs, 
 
 short fn_xIntersectSegmentWithRepositioningSuperObject( MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, HIE_tdstPickInfo *p_stPickInfo, short *p_xNbPickInfo);
 extern unsigned char SHW_g_bCurrentlyDrawingShadow;      /* 0x005C00A0 */
-
-ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject( MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, HIE_tdstSuperObject *hSprObj, MTH3D_tdstVector *_p_stHit, MTH3D_tdstVector *_p_stNormal, HIE_tdstSuperObject **_p_hSprObjHit, struct GMT_tdstCollideMaterial_ **_p_hColMat);
-
-
 
 /* 0x00409010 */
 ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(GEO_tdxHandleToMatrix _p_stCurrentMatrix, MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, GEO_tdxHandleToBoundingSphere _hBoundingSphere)
@@ -364,7 +342,6 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector* p_stVer
     HIE_fn_bPopMatrix();
     return *p_xNbPickInfo;
 }
-
 
 /* 0x00409470 */
 ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, HIE_tdstSuperObject *hSprObj, MTH3D_tdstVector *_p_stHit, MTH3D_tdstVector *_p_stNormal, HIE_tdstSuperObject **_p_hSprObjHit, struct GMT_tdstCollideMaterial_ **_p_hColMat)

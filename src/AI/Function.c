@@ -1,41 +1,14 @@
-#include "AI/ConvCst.h"
-#include "AI/ConvAct.h"
-#include "AI/ConvFild.h"
-
-#include <stddef.h>
-#include <string.h>
-#include "GAM/GameEng.h"
-#include <malloc.h>
-#include <math.h>
-#include <stdlib.h>
-
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "GAM.h"
 #include "GAM/ZdxStuff.h"
 #include "MEC.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/MSSound.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH4D.h"
-#include "SPO.h"
-#include "HIE/HieSpObj.h"
 #include "AI.h"
-#include "AI/Specif/PC_Function.h"
 #include "AI/Function.h"
-#include "AI/ProtFunc.h"
 #include "IPT/IPT_Main.h"
 #include "SCT/SectExt.h"
-#include "IPT/IPT_Hdl.h"
-#include "AI/EnumType.h"
-#include "FON/fontext.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Init_Gli.h"
 #include "AI/DataRay2.h"
-#include "MTH/MTH_flt.h"
 #include "MEC/DNMSurSt.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/MainChar.h"
 
 extern unsigned long g_xMask;
@@ -53,19 +26,9 @@ char                 AI_PC_szSlotNameBuf[8];
 
 #include "GAM/TextFrmt.h"
 
-#include <math.h>
 #include "GAM/HitPts.h"
 #include "GAM/Caps.h"
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include "POS.h"
-#include "GLI/Camera.h"
-#include "GAM/Actions/MSWay.h"
-#include "GEO.h"
-#include "GAM/PlayAnim.h"
 
-#include "SPO/HieDef.h"
 #include "AI/FuncRay2.h"
 #include "GAM/BlackBox.h"
 #include "GAM/MultiVP.h"
@@ -76,18 +39,12 @@ char                 AI_PC_szSlotNameBuf[8];
 #include "Mat/matsprot.h"
 #include "Mat/matspscl.h"
 
-
-
-
 unsigned long g_ulTypeMode = 0;
 static __inline void POS_fn_vGetTranslationVectorInlined(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs)
 {
 	MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3;
 	MTH3D_M_vCopyVector(_p_stTrs, p_stTrans);
 }
-
-
-
 
 HIE_tdstSuperObject *g_hCharacterMaskedForResearch;
 
@@ -97,68 +54,35 @@ HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
     unsigned long _ulFilterCustomBits,
     long _lFuncId);
 
-
-static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperObject_ *_hSprObj);
-
 #define AI_FR2_xNormOne     (1.0f)
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 
-#include "AI/GSParam.h"
 #include "TMR/TimerPrv.h"
-#include "AI/StrIntel.h"
 
 struct WP_tdstGraph_;
 struct WP_tdstWayPoint_;
 
-#include "HIE/HieSpObj.h"
-
 #include "AI/WPgraphe.h"
 
-#include <string.h>
-#include <math.h>
-#include "AI/StrIntel.h"
 #include "AI/AITools.h"
 
 unsigned long g_ulCollideTimeCounter=0;
 
 #include "RND/RND_Main.h"
 
-#include "AI/AI_Proto.h"
 #include "SPO/HieExt.h"
 
 void fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj);
 
-
-
-#include "SCT/Sector.h"
 #include "COL/Inters.h"
 
-#include "GAM/ia_dnm.h"
 #define C_ucPlanxOy 0
 #define C_ucPlanyOz 1
 #define C_ucPlanzOx 2
 
-#include "GEO/GeoObj.h"
-#include "GEO/Element.h"
-
-
-#include "GAM/ZdxStuff.h"
-
 #define AI_VPAX_xEpsilon  (1.0e-4f)
 
-#include "AI/GSParam.h"
-#include "AI/StrIntel.h"
-
-
-#include "GAM/Actions/3dData.h"
-
-#include "GAM/STRUCTUR/Engmode.h"
-
 #include "SND/SND.h"
-#include "GAM/Micros.h"
-#include "GAM/Basic.h"
-
-#include "AI/AITools.h"
 
 #define AI_C_WOT_ulNoObstacle  0x00000000UL
 #define AI_C_WOT_ulGround      0x00000001UL
@@ -175,48 +99,22 @@ void fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj);
         (_acc).xZ += _p_stN->xZ;                                                         \
     } while (0)
 
-extern unsigned short fn_xMaskOfObstacle(DNM_tdstObstacle *_p_stObstacle);
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-
 #define AI_C_xDegToRad_f1   0.017453292f
 
 #define AI_DNM_OBS_xRate            0x00
 #define AI_DNM_OBS_stContact        0x10
 #define AI_DNM_OBS_hCollidedMat     0x20
 
-
-
 #include "AI/DsgMem.h"
 #define AI_GBA_C_VALID_GET  1
-
-#include "IPT/IPT.h"
-
-#include "GAM/Specif/PC_SaveSlot.h"
-
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
 
-#include "GAM/Actions/SectInfo.h"
-
-
-#include "GAM/ia_dnm.h"
-
-#include "GEO/Element.h"
 #include "COL/CollObj.h"
-#include "GEO/GeoObj.h"
 
-#include "GAM/ZdxStuff.h"
-
-#include "HIE/HieSpObj.h"
-
-#include "POS/PosProto.h"
 #include "PO/POProto.h"
 #include "PCS/PCS_Prt.h"
-
 
 #define AI_FR2_xDegToRad     (0.017453292f)
 #define AI_FR2_xHalf         (0.5f)
@@ -226,8 +124,6 @@ extern unsigned short fn_xMaskOfObstacle(DNM_tdstObstacle *_p_stObstacle);
 #define AI_FR2_xInfinitMinus (-1.70141102e38f)
 #define AI_FR2_xBigNeg       (-3.40282205e38f)
 
-#include "SCT/SectExt.h"
-
 #define AI_FR2_vCross(r, a, b) do {                  \
     float _cx = (a)[1] * (b)[2] - (a)[2] * (b)[1];   \
     float _cy = (a)[2] * (b)[0] - (a)[0] * (b)[2];   \
@@ -235,38 +131,21 @@ extern unsigned short fn_xMaskOfObstacle(DNM_tdstObstacle *_p_stObstacle);
     (r)[0] = _cx; (r)[1] = _cy; (r)[2] = _cz;        \
 } while (0)
 
-
 extern char		TEXT_gc_ViewportFixed;
-#include "GLD/GLD_Pub.h"
 
 #define AI_TA_xInv640  (0.0015625f)
 #define AI_TA_xInv480  (0.0020833334f)
 #define AI_TA_xInv1000 (0.001f)
 #define AI_TA_xHalf    (0.5f)
 
-#include "GAM/TextFrmt.h"
-#include "GAM/Always.h"
-#include "GAM/Macros.h"
 #include "MEC/MecBase.h"
-
-void fn_vInternGetZDxCenter( HIE_tdstSuperObject *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, MTH3D_tdstVector *_p_stReturnVector );
 
 ACP_tdxBool fn_vGetZoneCenter(COL_tdstCollideObject *_hGeoObj, MTH3D_tdstVector *_hZoneCenter);
 
-
-
-
-
 #define _WP_D_WAYPOINT_FRIEND_
-#include "AI/WPWayPt.h"
-
 
 #define AI_FUNC_ulInfinitPlus   (0x7F7FFFF8u)
 
-
-#include "GAM/HitPts.h"
-
-#include "HIE/HieSpObj.h"
 #include "AI/List.h"
 
 long fn_lAddColor(long color1, long color2);
@@ -277,16 +156,7 @@ tdstNodeInterpret *fn_p_stEvalRGB( HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 
 tdstNodeInterpret *fn_p_stEvalAlpha( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
-#include "GMT/GmtFunct.h"
 #include "GLI/Material.h"
-#include "MTH/MTH2D.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
-
-#include "GAM/Always.h"
 
 GMT_tdxHandleToCollideMaterial g_hColMatHit;
 extern unsigned long g_ulSpoMask;
@@ -384,25 +254,8 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
     g_hColMatHit = hColMatHit;
 }
 
-#include "HIE/HieSpObj.h"
-#include "GAM/Macros.h"
-
-#include "GAM/GamSave.h"
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "GAM/GamOpt.h"
-
-#include "SAI/SAI_Enum.h"
-#include "SAI/SAI_Pub.h"
-
 #define AI_GMT_C_ulInvalidHandle        ((unsigned long)0xCDCDCDCD)
 #define AI_GMT_C_InvalidCollideMaterial ((unsigned long)0xFFFFFFFF)
-#include "AI/GSParam.h"
-
-#include "GAM/STRUCTUR/Engmode.h"
-
-#include "AI/AI_Struc.h"
-#include "AI/DsgMem.h"
-#include "AI/EnumType.h"
 
 tdstNodeInterpret *fn_p_stEvalRGBA( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
@@ -410,24 +263,13 @@ tdstNodeInterpret *fn_p_stEvalRed( HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 tdstNodeInterpret *fn_p_stEvalGreen( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 tdstNodeInterpret *fn_p_stEvalBlue( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
 
-
-extern unsigned long g_ulSpoMask;
-
-
 extern int		TEXT_gai_IntParameters[10];
 
 extern float	TEXT_gaf_FloatParameters[10];
-#include "AI/Specif/PC_Procedur.h"
-
-
 
 /* MTH_M_xQuickSqrt on PC = MTH_fn_fSquareRootOpt (MTH/MTH_fopt.h). */
 
-
 unsigned long g_bReInitAllDynamicActors = 0;
-
-
-extern int fn_iGetActiveMainActors(HIE_tdstSuperObject** pp_SuperObjArray);
 
 /* 0x004DB970 */
 tdstNodeInterpret *fn_p_stCode4VitessePadAnalogique(
@@ -488,12 +330,10 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
 
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
-
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
 
     M_EvalNextParameter( &stParam );
     lZoneNumber = (long) M_GetSetParam_lZDMIdValue( &stParam );
-
 
     switch( eFuncId )
     {
@@ -571,12 +411,10 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
 
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
-
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
 
     M_EvalNextParameter( &stParam );
     lZoneNumber = (long) M_GetSetParam_lZDMIdValue( &stParam );
-
 
     switch( eFuncId )
     {
@@ -665,7 +503,6 @@ tdstNodeInterpret *fn_p_stCode4LitAxeZDx(
 
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
-
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
 
     M_EvalNextParameter( &stParam );
@@ -744,7 +581,6 @@ tdstNodeInterpret *fn_p_stCode4LitAxeZDx(
     {
       MTH3D_M_vNullVector( &stVectorMin );
     }
-
 
     if ( lLocalGlobal == TRUE )
     {
@@ -874,12 +710,10 @@ tdstNodeInterpret *fn_p_stCode4LitPositionZDx(
 
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
-
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
 
     M_EvalNextParameter( &stParam );
     lZoneNumber = (long) M_GetSetParam_lZDMIdValue( &stParam );
-
 
     switch( eFuncId )
     {
@@ -903,7 +737,6 @@ tdstNodeInterpret *fn_p_stCode4LitPositionZDx(
         }
     }
 
-
     if( hGeoObj )
     {
         switch( *hGeoObj->d_xListOfElementsTypes )
@@ -912,7 +745,6 @@ tdstNodeInterpret *fn_p_stCode4LitPositionZDx(
             M_Full_GetSetParam_p_stVertex( p_stValue, &hGeoObj->d_stListOfPoints[0] );
             return(p_stTree);
             break;
-
 
         case GEO_C_xElementAlignedBoxes:
             COL_vGetMinMaxPointOfIndexedAlignedBox ( hGeoObj, 0, 0, &xMinPoint, &xMaxPoint );
@@ -959,7 +791,6 @@ tdstNodeInterpret *fn_p_stCode4VitesseHorizontaleDuPerso(
         return p_stTree;
     }
 }
-
 
 /* 0x004DC700 */
 tdstNodeInterpret *fn_p_stCode4TextAffiche(
@@ -1050,7 +881,6 @@ tdstNodeInterpret *fn_p_stCode4TextAffiche(
         M_Full_GetSetParam_Integer(p_stValue, ulEvent );
         return fn_p_stSkipThisArgument(p_stTree) ;
     }
-    
 
     strcpy(szCopy, p_szString);
 
@@ -1430,7 +1260,6 @@ tdstNodeInterpret *fn_p_stCode4PointsDeMagie(
   M_Full_GetSetParam_Integer(p_stValue, lValue );
   return(p_stTree);
 }
-
 
 /* 0x004DDA20 */
 void fn_vInternGetZDxCenter(
@@ -2037,7 +1866,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
     MTH3D_tdstVector			stWpPosition;
     MTH3D_tdstVector			stPersoPosition;
 
-
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewPerso);
 
     M_EvalNextParameter(&stParam);
@@ -2078,7 +1906,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
         xDist = WP_fnx_WayPoint_GetRadius(hWayPoint);
 
     POS_fn_vGetTranslationVectorInlined(HIE_fn_hGetSuperObjectMatrix(hNewPerso), &stPersoPosition);
-
 
     WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
 
@@ -2859,7 +2686,6 @@ tdstNodeInterpret *fn_p_st3DFunc(
     return p_stTree;
 }
 
-
 /* 0x004E1690 */
 tdstNodeInterpret *fn_p_stNamesFunc(
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -3287,7 +3113,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
     M_EvalNextParameter(p_stValue);
     ulMode=M_GetSetParam_ulValue (p_stValue);
 
-
     M_EvalNextParameter(p_stValue);
     xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
 
@@ -3489,14 +3314,12 @@ tdstNodeInterpret *fn_p_GetHierarchyLink(
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-
     h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
 
     if (!h_Dynam)
     {
         return (p_stTree);
     }
-
 
     pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
 
@@ -3768,7 +3591,6 @@ tdstNodeInterpret *fn_p_stGetNameResolution(
 {
 	long	lValue;
 	static char	szName[60];
-
 
     M_EvalNextParameter(p_stValue);
     lValue = M_GetSetParam_lValue(p_stValue);
@@ -4697,7 +4519,6 @@ tdstNodeInterpret *fn_p_stVectorFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
                 }
             }
 
-
             M_EvalNextParameter(p_stValue);
             MTH3D_M_vSubVector(&stVCurrent, &stVCurrent, p_stVector);
             MTH3D_M_vMulScalarVector(&stVCurrent, xScalar, &stVCurrent);
@@ -5400,7 +5221,6 @@ void fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj)
     HIE_tdxHandleToSuperObject hChild, hNextChild;
     long i;
 
-
     if( (HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor) )
     {
         p_stEngineObject = (tdstEngineObject *)M_GetEngineObject(hSuperObj);
@@ -5614,6 +5434,11 @@ tdstNodeInterpret* fn_p_st_TXT_Function(HIE_tdstSuperObject* p_SuperObjPerso, td
 }
 
 #include "GAM/GamSave2.h"
+#include <math.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 /* 0x004E7A60 */
 tdstNodeInterpret *fn_p_stSAV2SaveFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)

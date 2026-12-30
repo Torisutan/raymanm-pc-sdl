@@ -1,5 +1,4 @@
 #include "GLI/matstack.h"
-#include "MTH/MTH3D.h"
 #include "POS/PosProto.h"
 
 POS_tdstCompletePosition g_aDEF_stMatrixStack [ GLI_C_lMaxMatrixInStack ] ;

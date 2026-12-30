@@ -1,33 +1,17 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #ifdef _WIN32
 #include <direct.h>
 #else
 #include <unistd.h>
 #endif
-#include <SDL3/SDL.h>
-#include "acp_base.h"
 #include "app/regress.h"
 #include "GAM.h"
 #include "GAM/Edition.h"
 #include "GAM/GameITF.h"
-#include "GAM/Initeng.h"
-#include "GAM/engine.h"
-#include "ERM/CpaError.h"
-#include "ERM/Specif/cpaer.h"
 #include "FIL/Specif/PC_Path.h"
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
 #include "IPT/IPT_Main.h"
-#include "MMG/CpaMmg.h"
 #include "MMG/ErrMmg.h"
-#include "GLD/GLD_Pub.h"
-#include "GLD/Specif/DevVpt.h"
-#include "GLI.h"
-#include "GLI/Camera.h"
-#include "GLI/DevVpt.h"
-#include "GLI/GLD.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/Tex.h"
 #include "GLI/Specif/PC_Device.h"
@@ -37,11 +21,13 @@
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
 #include "SND/SND.h"
-#include "SND/sndactor.h"
 #include "TMR/Specif/SDL_Timer.h"
 #include "VID/Specif/VID_Specif.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "r2common.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define GAM_C_szTitle       "Rayman M"
 #define GAM_C_ulNoPause     2000        /* ms after the focus came back in which its loss does not pause */

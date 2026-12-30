@@ -1,54 +1,14 @@
-#include <stddef.h>
-#include <string.h>
-#include "MEC/mbase.h"
-#include "COL/Futil.h"
-#include "COL/Box.h"
-#include "COL/Inters.h"
-#include "COL/OctreeGO.h"
-#include "COL/CollGOUt.h"
-#include "COL/CollGOCo.h"
-#include "COL/CsEltEdg.h"
-#include "COL/CsSphElt.h"
-#include "COL/CollGO.h"
-#include "PCS/PCS_Hdl.h"
-#include "PCS/PCS_Str.h"
-#include "PCS/PCS_Mcr.h"
-#include "PCS/PCS_Prt.h"
-#include "PCS/PCS_Fct.h"
-#include "SCT/SectHand.h"
-#include "SCT/Sector.h"
-#include "SCT/SectExt.h"
-#include "FIL/FIL_Pub.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtEnv.h"
-#include "PRT/PrtMeca.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "POS.h"
 #include "GAM.h"
-#include "AI.h"
-#include "MEC.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECCol.h"
-
-#include "MEC/MECDef.h"
 
 MTH_tdxReal g_xZWater = MTH_C_ZERO;
 long lZWaterValidity = 0;
 
 #include "GAM/Collisio.h"
 
-#include "GAM/Actions/Brain.h"
-
 #include "MEC/DNMSurSt.h"
-
-
+#include <stddef.h>
 
 ACP_tdxBool MEC_bSoftActorCollision = TRUE;
 
@@ -165,7 +125,6 @@ ACP_tdxBool MEC_fn_bCollision ( long* p_lObstacle, DNM_tdstMecObstacle *p_stObst
 						if (MTH_M_bGreater(MTH3D_M_xGetZofVector(DNM_M_p_stObstacleGetNorm(p_stTmpObstacle)),MTH_C_ZERO))
 							bCollisionOk = FALSE;
 
-
 					}
 					else
 					{
@@ -206,7 +165,6 @@ ACP_tdxBool MEC_fn_bCollision ( long* p_lObstacle, DNM_tdstMecObstacle *p_stObst
 		}
 	}
 
-
 	if (xDotProdMax != MTH_C_MinusONE)
 		MEC_fn_vReportCollision (p_stDynamic, p_stSupObj, 1, &stHandObstacle, 0);
 
@@ -242,11 +200,6 @@ void MEC_fn_vReportCollideActor (HIE_tdstSuperObject *hCollideSupObj, DNM_tdstMe
 	DNM_M_vObstacleSetCollidedMaterial (p_stObstacle,DNM_M_hObstacleGetMyMaterial(p_stCollideObstacle));
 	DNM_M_vObstacleSetMyMaterial (p_stObstacle,DNM_M_hObstacleGetCollidedMaterial(p_stCollideObstacle));
 }
-
-
-#include "MEC/DNMRepor.h"
-#include "MEC/DNMObsta.h"
-
 
 /* 0x00538210 */
 void MEC_fn_vReportCollision (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj,
@@ -752,6 +705,5 @@ void MEC_fn_vCrashAnalysis (DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_t
 			DNM_M_vDynamicsSetCrash(p_stDynamic,TRUE);
 }
 
-#include "acp_base.h"
 typedef char DNM_ct_assert_Obstacle[(sizeof(DNM_tdstObstacle) == 0x28) ? 1 : -1];
 typedef char DNM_ct_assert_MecObstacle[(sizeof(DNM_tdstMecObstacle) == 0x68) ? 1 : -1];

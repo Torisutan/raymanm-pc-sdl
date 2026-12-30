@@ -1,8 +1,8 @@
 #include "cpa_std.h"
-#include <string.h>
 #include "GAM/Chat.h"
 #include "IPT/IPT_Main.h"
 #include "NET/netsession.h"
+#include <string.h>
 
 #define CHAT_C_NbLines 5
 #define CHAT_C_xLineDuration 15000.0f
@@ -19,8 +19,6 @@ char DAT_008528A0[0x20 + 1];
 unsigned char DAT_00626480 = 0;
 unsigned char DAT_00626481 = 0;
 
-unsigned char FUN_00440280(void);
-char *FUN_00440290(void);
 void FUN_004402a0(void);
 void FUN_00440370(void);
 

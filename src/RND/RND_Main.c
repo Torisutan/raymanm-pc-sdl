@@ -1,6 +1,3 @@
-#include <stdlib.h>
-#include <string.h>
-
 #include "ERM/CpaError.h"
 
 #define D_RND_Input_StructureDefine
@@ -8,14 +5,8 @@
 #include "RND/RND.h"
 #undef D_RND_Input_StructureDefine
 #undef D_RND_Input_VariableDefine
-#include "MTH/MTH_flt.h"
 
 #include "MMG/CpaMmg.h"
-#include "RND/MemRND.h"
-
-#include "GAM.h"
-#include "MMG/Specif/PC_DscFile.h"
-
 
 unsigned int RND_BaseSeed = 0;
 
@@ -38,7 +29,6 @@ RND_tdxHandleToRandomIndex RND_fn_hReserveANewHandleIndex(void)
     RND_g_stRandomStructure.hLastUsedIndex++;
     return (RND_g_stRandomStructure.hLastUsedIndex - 1);
 }
-
 
 /* 0x0053BB30 */
 void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, long _lNewSeed)

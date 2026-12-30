@@ -1,6 +1,5 @@
 #include "NET/netgame.hpp"
 #include <time.h>
-#include "NET/netsession.h"
 
 typedef std::map<int, clArena, std::less<int>, ExtAlloc::Allocator<std::pair<const int, clArena> > > tArenas;
 typedef std::map<int, clGroupEnd *, std::less<int>, ExtAlloc::Allocator<std::pair<const int, clGroupEnd *> > > tEnds;

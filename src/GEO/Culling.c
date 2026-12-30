@@ -1,20 +1,7 @@
 #include "GEO.h"
-#include "GEO/GeoObj.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-#include "POS.h"
-#include "SPO.h"
 #include "SPO/HieDraw.h"
-#include "MMG/CpaMmg.h"
-#include "GEO/GeoMem.h"
-#include "GEO/MMGGEO.h"
-#include "GLD/GLD_Pub.h"
 #include "GEO/Culling.h"
-#include "GEO/GeoBdVol.h"
 #include "GLI/Vpt3D.h"
-#include "POS/PosProto.h"
-#include "HDL/HDL.h"
-#include "AI/List.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/Material.h"
 #include "Mat/matsprot.h"
@@ -32,10 +19,7 @@ static MTH3D_tdstVector gs_stGlobalNormPlaneDown;
 static MTH3D_tdstVector gs_stGlobalNormPlaneNear;
 static MTH3D_tdstVector gs_stCameraPosInGlobal;
 
-
-
 long GEO_lMainCullingSphere ( GLD_tdstViewportAttributes *p_stVpt , MTH3D_tdstVector *p_stShereCenter , MTH_tdxReal xRadius, POS_tdstCompletePosition *p_stMatrix, POS_tdstCompletePosition *p_stMatrixW, long _lCullingResult );
-
 
 /* 0x0050E100 */
 void GEO_vSetZFar(float _xZ)
@@ -90,7 +74,6 @@ long _lCullingResult
 
         xRadius = MTH_M_xMul(xRadius,FUN_00527EB0(p_stMatrix));
     }
-
 
     p_stSpecifAttrib3D = (GLI_tdstSpecificAttributesFor3D *) p_stVpt -> p_vSpecificToXD;
     hCamera = p_stSpecifAttrib3D->p_stCam;
@@ -250,7 +233,6 @@ long						_lCullingResult)
     MTH_tdxReal xValue1, xValue2, xValue3, xValue4, xValue5;
     GLI_tdxHandleToCamera			hCamera;
     ACP_tdxBool						bComputed = FALSE;
-
 
     hCamera = ((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam;
     MTH3D_M_vSubVector( &stMinWithCamera, p_stMin, &gs_stCameraPosInGlobal );

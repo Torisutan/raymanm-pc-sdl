@@ -1,11 +1,8 @@
 #include "NET/netgamehostlists.hpp"
 #include "NET/netgamelog.hpp"
-#include "NET/netgamedb.hpp"
+#include "NET/netgamesocket.h"
 #include <stdio.h>
 #include <string.h>
-#include <iostream>
-#include "NET/netgamesocket.h"
-#include "NET/netsession.h"
 
 extern clTraces *NET_g_poTraces;
 

@@ -1,5 +1,4 @@
 #include "SND/sndclink.hpp"
-#include "SND/snd3d.h"
 
 /* 0x00460150 */
 CSoundSemaphoreCont::CSoundSemaphoreCont()

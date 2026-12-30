@@ -1,7 +1,6 @@
 #include "NET/netgamedb.hpp"
 #include "NET/netgamelog.hpp"
 #include "NET/netgamesocket.h"
-#include <SDL3/SDL_stdinc.h>
 #include <stdio.h>
 #include <time.h>
 

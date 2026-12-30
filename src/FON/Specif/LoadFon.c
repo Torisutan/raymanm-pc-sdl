@@ -1,5 +1,4 @@
 /* FON/Specif/LoadFon.c -- texts from the image of an area */
-#include "cpa_std.h"
 #include "FON/FonPub.h"
 #include "FON/fonfont.h"
 #include "FON/Specif/LoadFon.h"

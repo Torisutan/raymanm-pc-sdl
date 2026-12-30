@@ -1,13 +1,8 @@
 /* GLI/Specif/LoadGli.c -- materials, textures, lights and visual sets from the image of an area */
-#include "cpa_std.h"
-#include "GEO.h"
-#include "GEO/GeoObj.h"
 #include "GLI/Camera.h"
 #include "GLI/light_st.h"
 #include "GLI/mater_st.h"
 #include "GLI/VisuS_st.h"
-#include "GLI/Specif/PC_Material.h"
-#include "GLI/Specif/textu_st.h"
 #include "GAM/Edition.h"
 #include "GEO/Specif/LoadGeo.h"
 #include "GLI/Specif/LoadGli.h"

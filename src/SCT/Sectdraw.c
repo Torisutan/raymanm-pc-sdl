@@ -1,26 +1,8 @@
-#include "SPO/HieExt.h"
-#include <malloc.h>
 #include "GLI/light.h"
-#include "GLI/Specif/PC_Light.h"
 #include "GEO/Culling.h"
-#include "GEO/GeoBdVol.h"
-#include "MTH/MTH3D.h"
 #include "GAM.h"
-#include "GAM/Actions/StdGame.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "SCT/Sector.h"
 #include "SCT/SectExt.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "HIE/HieSpObj.h"
 #include "SPO/HieDraw.h"
-#include "GLI/Object.h"
-#include "SPO/HieMtStk.h"
 #include "COL/CollObj.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "SCT/Sectdraw.h"
@@ -29,23 +11,17 @@
 
 static int bNotCreateDefaultMaterial = TRUE;
 
-
 extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Tail;
 extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Head;
 extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
 
 #define SCT_PC_C_xBorderEpsilon 0.01f
 
-
-#include "GLI/light.h"
-#include "GEO/Culling.h"
 #include "SHW/ShwFunct.h"
 
-#include "GLI/GLI_Defn.h"
 #include "ERM/Specif/cpaer.h"
 
 extern ACP_tdxBool g_bInGameMenu;
-
 
 /* 0x0053DD10 */
 void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
@@ -82,7 +58,6 @@ void FUN_0053DE90(void)
 {
     DAT_005BC500 = 1;
 }
-
 
 /* 0x0053DEA0 */
 void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)

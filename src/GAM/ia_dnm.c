@@ -1,27 +1,11 @@
-#include "GAM.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/3dData.h"
-#include "GAM/STRUCTUR/State.h"
 #include "AI.h"
-#include "AI/CFast.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
 #include "MEC.h"
-#include "MTH/MTH3D.h"
 #include "MEC/dnmcame.h"
-#include "GMT/GmtFunct.h"
-#include "GLI/VisuSet.h"
 #include "PO/POProto.h"
 #include "IPO/IPOFunct.h"
-#include "POS.h"
-#include "GLI.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "MEC/DNMRepor.h"
 
 #include "MEC/DNMSurSt.h"
-#include "MEC/dnmdynam.h"
-#include "HIE/HieSpObj.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
 
@@ -30,10 +14,7 @@
 #include "AI/FuncRay2.h"
 #include "AI/WPWayPt.h"
 
-
-#include "GLI/Material.h"
 #include "INT/IntersGO.h"
-#include "GEO/GeoObj.h"
 
 char gcGlobAleat = 0;
 

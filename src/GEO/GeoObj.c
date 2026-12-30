@@ -1,23 +1,10 @@
-#include "MEC.h"
-#include "GEO.h"
 #include "GEO/GeoObj.h"
-#include "GEO/Element.h"
-#include "GEO/GeoMem.h"
 #include "TMP/Tmp_Ext.h"
-#include "MTH/MTH3D.h"
-#include "GMT/GmtFunct.h"
-#include <string.h>
 #include "GEO/GeoBdVol.h"
 
-#include <stdio.h>
-#include "ERM/CpaError.h"
-#include "GEO/Fmd.h"
 #include "Mat/matsprot.h"
 
-
 #include "GLI/Material.h"
-
-
 
 /* 0x0050CE10 */
 void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages)
@@ -50,7 +37,6 @@ void GEO_xComputeNormalWeightedBySurf(
 
     MTH3D_M_vCrossProductVector(p_stPResult, &stEdgeAB, &stEdgeAC);
 }
-
 
 /* 0x0050D220 */
 void GEO_xComputeObjectNormals(GEO_tdstGeometricObject *p_stObj)
@@ -133,11 +119,6 @@ void GEO_xComputeObjectNormals(GEO_tdstGeometricObject *p_stObj)
             MTH3D_M_vNormalizeVector(p_stVertex, p_stVertex);
     }
 }
-
-
-
-extern ACP_tdxHandleOfObject GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
-extern void GEO_vInitGeometricObject(ACP_tdxHandleOfObject p_stObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
 
 /* 0x0050D7A0 */
 void GEO_xComputeIndexUsedByElements(GEO_tdstGeometricObject *p_stObj)
@@ -269,9 +250,7 @@ void GEO_vGetPointOfObject(
     *p_stPoint = *(hObject->d_stListOfPoints + xIndexOfPoint);
 }
 
-
 /* 0x0050DB80 */
-extern void GEO_xComputeIndexUsedByElements(ACP_tdxHandleOfObject hObject);
 void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject)
 {
     GEO_xComputeObjectNormals(hObject);
@@ -314,7 +293,6 @@ GEO_vGetNormalOfGeometricObjectElement
     break;
   }
 }
-
 
 /* 0x0050DC60 */
 ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
@@ -367,7 +345,6 @@ ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
 	p_uvB = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[1];
 	p_uvC = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[2];
 
-
 	{
 		MTH2D_tdstMatrix mUVToABC,mABCToUV;
 		MTH2D_tdstVector vUVSpeed,vAB,vAC;
@@ -394,7 +371,6 @@ ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
 	return 1;
 }
 
-
 /* 0x0050DF70 */
 void GEO_vCreateObjectListOfParallelBox(
     ACP_tdxHandleOfObject hObject,
@@ -416,9 +392,6 @@ void GEO_vCreateObjectListOfParallelBox(
     }
 }
 
-
-
-
 /* 0x0050E000 */
 void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
 {
@@ -430,7 +403,6 @@ void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
         GEO_vComputeObjectParallelBox(hObject, xIndex);
 }
 
-
 /* 0x0050E040 */
 GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
     ACP_tdxHandleOfObject hObject,
@@ -441,10 +413,9 @@ GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
     return NULL;
 }
 
-
 #include "GLI/Vpt3D.h"
-#include "POS/PosProto.h"
-
+#include <stdio.h>
+#include <string.h>
 
 /* 0x0050E060 */
 short GEO_xGetParallelBoxIndexOfElement(GEO_tdstGeometricObject* hObject, short xIndexElement)
@@ -556,7 +527,6 @@ ACP_tdxBool GEO_bIsLookAt(GEO_tdstGeometricObject *p_stObj)
 {
     return (ACP_tdxBool)p_stObj->ulType;
 }
-
 
 /* 0x0050F230 */
 void GEO_vTurnLookAt(GEO_tdstGeometricObject *p_stObj, struct GLD_tdstViewportAttributes_ *hVpt, struct GLI_tdstCamera_ *_pstCameraFromPushBuffer, MAT_tdstTransformation *p_stCurrentMatrix)

@@ -1,136 +1,9 @@
-#include "COL/COL.h"
-#include <string.h>
 #include "AI.h"
-#include "AI/Specif/PC_Procedur.h"
-#include "AI/Action.h"
-#include "AI/ProtProc.h"
-#include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
 #include "GAM.h"
-#include "GAM/ZdxStuff.h"
-#include "GAM/Actions/StdGame.h"
-#include "GLI/Specif/PC_Globals.h"
-#include "AI/ProtVar.h"
-#include "GAM/GameEng.h"
-#include "AI/StrIntel.h"
-#include "AI/EnumType.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
-#include <ctype.h>
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "AI/DataRay2.h"
-#include "AI/Procedur.h"
-#include "AI/GSParam.h"
-#include "GAM/Actions/StdGame.h"
-#include "GAM/PlayAnim.h"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/ToolCam.h"
 #include "AI/CAM_Tool.h"
-#include "GAM/TYPECAM.H"
-#include "SPO.h"
-#include "GAM/Actions/MSMag.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MSPrtSrc.h"
-#include "GAM/effect.h"
-#include "GAM/Actions/MSSound.h"
-#include "SND/sndtype.h"
-#include "SND/sndreal.h"
-#include "GAM/HitPts.h"
-#include "GAM/Caps.h"
-#include "GLI/Camera.h"
-#include "GLI/light.h"
-#include "GAM/Micros.h"
 #include "MEC/MECPfm.h"
-#include "AI/WPgraphe.h"
-#include "GAM/Actions/MSlight.h"
-#include "AI/CAM_Tool.h"
-#include "GEO/GeoObj.h"
-#include "MEC/DNMSurSt.h"
-#include "MEC/MECTools.h"
-#include "GMT/GmtFunct.h"
-#include "SCT/Sector.h"
-#include "SCT/SectExt.h"
-#include "MTH/MTH_flt.h"
-#include "AI/ActTable.h"
-#include "AI/Intell.h"
-#include "MEC/MecBase.h"
-#include "GAM/Clock.h"
-#include "IPT/IPT_Main.h"
-#include "IPT/IPT_Def.h"
-#include "GAM/STRUCTUR/State.h"
-#include "GAM/PlayAnim/Anim.h"
-#include "GAM/MainChar.h"
-#include "GAM/Family.h"
-#include "GAM/Actions/Brain.h"
-#include "FIL/Specif/PC_File.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "HIE/HieSpObj.h"
-#include "SPO/HieDef.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/AITools.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
-#include "AI/CFast.h"
-#include "MGT/MGTProto.h"
-#include "AI/AI_Erm.h"
-#include "AI/AIMacros.h"
-#include "GLI/watrplan.h"
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "MEC.h"
-#include "GAM/Objinit.h"
-#include "GAM/ia_dnm.h"
-#include "GAM/ObjsTbls.h"
-#include "GAM/ChanList.h"
-#include "GAM/Actions/3dData.h"
-#include "AI/ActConst.h"
-#include "AI/DsgMem.h"
-#include "GLI/Material.h"
-#include "AGO/AGO_pub.h"
 #include "GAM/Edition.h"
-#include "GAM/GamOpt.h"
-#include "AI/GSParam.h"
-#include "SND/sound3D.h"
-#include "GAM/Basic.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GLD/GLD_Pub.h"
-#include "GEO/Element.h"
-#include "AI/AI_Struc.h"
-#include "AI/List.h"
-#include "GAM/PlayAnim.h"
-#include "AI/CAM_Base.h"
-#include "HIE/HieSpObj.h"
-#include "RAY/Specif/PC_Light.h"
-#include "SPO/HieExt.h"
-#include "GAM/TextFrmt.h"
-#include "MOR/MOR.h"
-#include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Specif/InitRast.h"
-#include "GAM/STRUCTUR/Engmode.h"
-#include "MEC/dnmdynam.h"
-#include "GAM/Micros.h"
-#include "SND/sndldbin.h"
-#include "SND/Specif/PC_Sndldbin.h"
-#include "MTH/MTH_Real.h"
-#include "GAM/Specif/PC_SaveSlot.h"
-#include "GLI/Memory.h"
-#include "GLI/mater_st.h"
 #include "AI/CAM_Shooter.h"
 #include "AI/CAM_Proc.h"
 #include "AGO/AGO.h"
@@ -155,7 +28,6 @@ int lInputAxisY;
 
 extern void fn_InitCSH_Common(void);
 float xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
-extern void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs);
 int bMovedCameraX;
 int lInputAxisV;
 int bMovedCameraY;
@@ -165,12 +37,6 @@ int bMovedY;
 extern MTH3D_tdstVector g_stCollideResultPoint;
 extern MTH3D_tdstVector vVectorZ;
 extern MTH3D_tdstVector g_stCollideResultVector;
-extern float xCameraDelayAlign;
-void fn_GetTheoreticalPosition_UsingRealPosition(MTH3D_tdstVector* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode);
-void fn_GetTheoreticalPosition_UsingRefAxis(MTH3D_tdstVector* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode);
-float fn_GetDistanceFromTheta(struct CAM_Shooter_* pcs);
-void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, MTH3D_tdstVector* p_vOrigin, float xDistanceToTarget);
-void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, MTH3D_tdstVector* vRayCastDirection, MTH3D_tdstVector* vCentralSegment, MTH3D_tdstVector* p_vShift);
 void fn_MarioMode_ComputeSpeeds(struct CAM_Shooter_* pcs);
 void fn_MarioMode_UpdateTheta(struct CAM_Shooter_* pcs);
 static void fn_MarioMode_ShiftTarget(struct CAM_Shooter_* pcs);
@@ -181,10 +47,6 @@ void fn_MarioMode_ApplyParameters(struct CAM_Shooter_* pcs);
 void fn_MarioMode_UpdateViewFinder(struct CAM_Shooter_* pcs);
 void fn_MarioMode_CheckCollision(struct CAM_Shooter_* pcs);
 
-/* 0x004F9320 */
-/* 0x004F9510 */
-extern void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, tdeProcedureId eProcedureId, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stValue);
-extern void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, tdeProcedureId eProcedureId, int lTypeOfChange, int lChangingMode, float xValue);
 extern unsigned char fn_BackMode(struct CAM_Shooter_ *pcs);
 extern unsigned char fn_MarioMode(struct CAM_Shooter_ *pcs);
 extern unsigned char fn_StrafeLockMode(struct CAM_Shooter_ *pcs);
@@ -195,12 +57,6 @@ extern void fn_ResetBooleans(struct CAM_Shooter_ *pcs);
 #define CSH_M_SetFlagOnce(uwFlags, lMode, uwFlag)	CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwFlags, &hCineInfo->hVisibility->uwFlags, &hCineInfo->hWork->uwFlags, 1, lMode, uwFlag)
 
 extern void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xInitialValue, float* _p_xCurrentValue, float* _p_xVisibilityValue, float* _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, float _xValue);
-
-/* 0x004F8930 */
-
-/* 0x004F8C90 */
-
-/* 0x004F90E0 */
 
 /* 0x004F8930 */
 tdstNodeInterpret* fn_p_BackMode(HIE_tdstSuperObject* hCamera, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
@@ -237,12 +93,6 @@ tdstNodeInterpret* fn_p_StrafeLockMode(HIE_tdstSuperObject* hCamera, tdstNodeInt
     p_stValue->eType = 6;
     return p_stTree;
 }
-static __inline void CSH_vCheckRestart(struct CAM_Shooter_* pcs);
-static __inline void CSH_vUpdateMouseAlpha(struct CAM_Shooter_* pcs);
-void fn_ForceRefAxis(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stMin, MTH3D_tdstVector* p_stMax);
-void fn_ForcePosition(struct CAM_Shooter_* pcs, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stVector);
-int fn_IsInComport(HIE_tdstSuperObject* hPerso, tdstComport* p_stComport);
-void fn_ChangeTarget(struct tdstCineinfo_* hCineInfo, HIE_tdstSuperObject* hTarget);
 static __inline void fn_InitBackMode(struct CAM_Shooter_* pcs);
 void fn_BackMode_UpdateTheta(struct CAM_Shooter_* pcs);
 void fn_BackMode_UpdateAlpha(struct CAM_Shooter_* pcs);

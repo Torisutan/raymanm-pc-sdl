@@ -1,4 +1,3 @@
-#include <math.h>
 #include "SND/sndcwavresdata.hpp"
 
 using namespace usnd;

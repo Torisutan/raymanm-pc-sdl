@@ -1,5 +1,4 @@
 /* ISI/Specif/LoadISI.c -- light of the vertices from the image of an area */
-#include "cpa_std.h"
 #include "ISI/ISI.h"
 #include "ISI/Specif/LoadISI.h"
 

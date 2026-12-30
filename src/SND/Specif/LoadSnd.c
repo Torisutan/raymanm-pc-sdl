@@ -1,5 +1,4 @@
 /* SND/Specif/LoadSnd.c -- sound events in the image of an area */
-#include "cpa_std.h"
 #include "SND/Specif/LoadSnd.h"
 #include "SND/sndunknown00460430.h"
 

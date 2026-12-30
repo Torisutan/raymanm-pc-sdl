@@ -1,17 +1,12 @@
 #define __ERROR_STRINGS__
-#include <math.h>
-#include <stddef.h>
 #include "IPT/IPT.h"
-#include "IPT/Specif/PC_Kwan.h"
-#include "IPT/Specif/PC_Main.h"
 #include "IPT/IPT_Anal.h"
 #include "IPT/Specif/PC_Anal.h"
 #include "IPT/ErrIPT.h"
-#include "IPT/IPT_KDef.h"
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
-
-
+#include <math.h>
+#include <stddef.h>
 
 #define IPT_PC_M_pKbState(hDev)       ((INO_tdstKeyboardState *)(hDev)->m_p_stState)
 #define IPT_PC_M_wKbTab(hDev)         (IPT_PC_M_pKbState(hDev)->wCurrentTab)
@@ -21,7 +16,6 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
     (IPT_PC_M_pKbState(hDev)->a_ucTabKey[wTab][IPT_g_hNextParameter->u_ElementUnion.swKey])
 #define IPT_PC_M_ucKbKeyNow(hDev)     IPT_PC_M_ucKbKey(hDev, IPT_PC_M_wKbTab(hDev))
 #define IPT_PC_M_ucKbKeyBefore(hDev)  IPT_PC_M_ucKbKey(hDev, 1 - IPT_PC_M_wKbTab(hDev))
-
 
 #define IPT_PC_pfnPadReadDirs(pDev, n) \
     INO_PC_uwGetHistoricRecordSecondWord((pDev), (short)(n))
@@ -42,12 +36,10 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 #define IPT_PC_M_uwPadDirs(pState)      ((pState)->uwDirection)
 #define IPT_PC_M_ulPadButtons(pState)   ((pState)->ulButtons)
 
-
 #define IPT_KW_xJoyAxisScale  (100.0f)
 
 #define IPT_PC_M_lJoyPos(hDev, n)    (((INO_PC_tdstJoyState *)(hDev)->m_p_stState)->a_lAxis[n])
 #define IPT_PC_M_lJoyRange(hDev, n)  (((INO_PC_tdstAxisDeviceCaps *)(hDev)->m_p_stCaps)->a_stAxis[n].m_lRange)
-
 
 #define IPT_M_JoyOrPadActive(n) \
     (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+(n)].ucValideAndActiveDevice == IPT_C_ActivateDevice)
@@ -74,15 +66,6 @@ unsigned long IPT_g_ulSequenceAnalyseNumber;
 
 unsigned long IPT_g_ulAnyDeviceInputFlag;
 
-
-
-
-
-
-
-
-
-
 #define IPT_C_KeyWordElementSize 8
 enum { IPT_C_lAxisCapsRangeOffset = offsetof(INO_PC_tdstAxisDeviceCaps, a_stAxis)
                                   + offsetof(INO_tdstAxisCaps, m_lRange) };
@@ -101,8 +84,6 @@ unsigned char IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement)
         ucIsValid = IPT_fn_bIsKeyWordValid(IPT_g_hNextParameter);
     return ucIsValid;
 }
-#include "ERM/CpaError.h"
-
 
 /* 0x00404840 */
 unsigned char IPT_fn_bIsKeyWordValid(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -132,7 +113,6 @@ unsigned char IPT_fn_bIsKeyWordValid_And(IPT_tdstKeyWordElement *_hKeyWordElemen
     return (ucReturn);
 }
 
-
 /* 0x004048E0 */
 unsigned char IPT_fn_bIsKeyWordValid_Or(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
@@ -146,7 +126,6 @@ unsigned char IPT_fn_bIsKeyWordValid_Or(IPT_tdstKeyWordElement *_hKeyWordElement
     return (ucReturn);
 }
 
-
 /* 0x00404920 */
 unsigned char IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
@@ -157,7 +136,6 @@ unsigned char IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement *_hKeyWordElemen
 
     return (ucReturn);
 }
-
 
 /* 0x00404940 */
 unsigned char IPT_fn_bIsKeyWordValid_KeyJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -190,7 +168,6 @@ unsigned char IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdstKeyWordElement *_hK
     IPT_g_hNextParameter++;
     return (ucReturn);
 }
-
 
 /* 0x00404A00 */
 unsigned char IPT_fn_bIsKeyWordValid_KeyPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -231,7 +208,6 @@ unsigned char IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdstKeyWordElement *_hKeyWo
     IPT_g_hNextParameter++;
     return (ucReturn);
 }
-
 
 /* 0x00404AC0 */
 unsigned char IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -822,8 +798,6 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdstKeyWordE
         dAngle = atan2(fabs(xAxisB), fabs(xAxisA));
         xNorm = sqrt((double)xAxisA * xAxisA + xAxisB * xAxisB) * 100.0;
 
-
-
         xAngle = 7.853981633974482E-1 - fabs(dAngle - 7.853981633974482E-1);
         lIndex = (long)(xAngle * -MTH_C_180ByPi);
         xValue = xNorm / IPT_KW_a_xCorrectionTable[-lIndex];
@@ -901,7 +875,6 @@ unsigned char IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdstKeyWordElement 
     return (ucReturn);
 }
 
-
 /* 0x00405EE0 */
 unsigned char IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
@@ -915,7 +888,6 @@ unsigned char IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdstKeyWordElement *_hK
 
     return (ucReturn);
 }
-
 
 /* 0x00405F10 */
 unsigned char IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -931,7 +903,6 @@ unsigned char IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdstKeyWordElemen
     return (ucReturn);
 }
 
-
 /* 0x00405F40 */
 unsigned char IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
@@ -945,34 +916,6 @@ unsigned char IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdstKeyWordElement *_
 
     return (ucReturn);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* 0x00405F70 */
 unsigned char IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -988,7 +931,6 @@ unsigned char IPT_fn_bIsKeyWordValid_Sequence(IPT_tdstKeyWordElement *_hKeyWordE
 
     return (ucReturn);
 }
-
 
 /* 0x00405FB0 */
 unsigned char IPT_fn_bIsKeyWordValid_SequenceKey(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -1011,7 +953,6 @@ unsigned char IPT_fn_bIsKeyWordValid_SequenceKey(IPT_tdstKeyWordElement *_hKeyWo
     return (ucReturn);
 }
 
-
 /* 0x00406030 */
 unsigned char IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
@@ -1032,7 +973,6 @@ unsigned char IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdstKeyWordElement *_hKe
 
     return (ucReturn);
 }
-
 
 /* 0x004060B0 */
 unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -1058,7 +998,6 @@ unsigned char IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdstKeyWordElement *_hKeyWo
     return (ucReturn);
 }
 
-
 /* 0x00406130 */
 unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
@@ -1082,7 +1021,6 @@ unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordElement *_hKe
 
     return (ucReturn);
 }
-
 
 /* 0x00406290 */
 unsigned char IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdstKeyWordElement *_hKeyWordElement)
@@ -1200,22 +1138,6 @@ unsigned char IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordElement *_h
     return IPT_C_FALSE;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define IPT_PC_M_ulMouseButtons(hDev)  (((INO_PC_tdstMouseState *)(hDev)->m_p_stState)->ulButtons)
 #define IPT_PC_M_ulMousePrevButtons(hDev)                                              \
     (((INO_PC_tdstMouseRecord *)(hDev)->m_pvHistoric)                                    \
@@ -1225,7 +1147,6 @@ unsigned char IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordElement *_h
 #define IPT_PC_M_bMouseCounterInRange(uwAction)                                      \
     (IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucPadAndJoyCounter[uwAction] >= IPT_g_hNextParameter->ucMinCounterInput \
      && IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucPadAndJoyCounter[uwAction] <= IPT_g_hNextParameter->ucMaxCounterInput)
-
 
 /* 0x00406360 */
 unsigned char IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)

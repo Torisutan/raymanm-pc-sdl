@@ -2,11 +2,11 @@
  *
  * The data and the code spell names in their own way: '\\' between folders, any mixture of upper and lower case. Windows
  * does not care, other systems do. */
+#include <SDL3/SDL.h>
+#include "FIL/Specif/PC_Path.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <SDL3/SDL.h>
-#include "FIL/Specif/PC_Path.h"
 
 #define C_lPathSize 1024
 

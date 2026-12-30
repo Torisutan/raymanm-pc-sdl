@@ -1,8 +1,5 @@
-
 #include "ERM/CpaError.h"
 #include "ERM/PrivErm.h"
-#include "GLI/Init_Gli.h"
-#include "GAM/GameITF.h"
 #include <stdlib.h>
 
 tdstLastErrorInfo g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
@@ -15,7 +12,6 @@ void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
 {
     p_fn_ExitAppliCallBack = _p_fn_ExitAppliCallBack;
 }
-
 
 /* 0x00402B50 */
 unsigned char Erm_fn_ucInitErrMsg(void)
@@ -33,7 +29,6 @@ unsigned char Erm_fn_ucInitErrMsg(void)
 
     return (g_ucErmNbOfModule++);
 }
-
 
 /* 0x00402B80 */
 unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId)
@@ -62,7 +57,6 @@ unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulCha
     }
 }
 
-
 /* 0x00402C30 */
 tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
 {
@@ -82,7 +76,6 @@ tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
         return g_stErmTheLastErrorInfo + ucI;
     }
 }
-
 
 /* 0x00402C90 */
 void Erm_fn_ClearLastError(unsigned long ulChannelId)
@@ -159,7 +152,6 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
         if ((*p_stMyLastErrorInfo).uwLastErr < uwStartOfWarningsId)
         {
 
-
             if (szPersonalMsg == NULL)
             {
 
@@ -183,12 +175,10 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
         else
         {
 
-
             if (szPersonalMsg == NULL)
             {
 
                 Erm_fn_v_PrintErrMsg("Warning error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)));
-
 
                 if (ucOpenInfoWindow)
 

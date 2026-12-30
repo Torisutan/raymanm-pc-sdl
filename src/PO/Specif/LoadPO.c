@@ -1,5 +1,4 @@
 /* PO/Specif/LoadPO.c -- physical objects from the image of an area */
-#include "cpa_std.h"
 #include "PO/POStruc.h"
 #include "GLI/Specif/LoadGli.h"
 #include "PCS/Specif/LoadPCS.h"

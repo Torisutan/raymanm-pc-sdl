@@ -1,27 +1,12 @@
-#include <stddef.h>
-
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "SPO.h"
 #include "AI.h"
-#include "AI/AI_Proto.h"
 #include "GAM/Actions/Brain.h"
 #include "GAM.h"
-#include "MMG/Specif/PC_DscFile.h"
-#include "GAM/Actions/StdGame.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
 
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
-#include "GAM/InitEnum.h"
 #include "PLD/pld_call.h"
 #include "SAI/Sai_Priv.h"
+#include <stddef.h>
 
 void fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 
@@ -120,7 +105,6 @@ void fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,
     hMindDest = M_pstGetMindOfBrain(p_stObjectDest->h_Brain);
     fn_vSimulateMindAllocationFromAnotherMind(hMindSrc, hMindDest);
 }
-
 
 /* 0x004421A0 */
 void fn_vFreeLevelAllowedMemory(void)

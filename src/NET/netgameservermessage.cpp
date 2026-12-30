@@ -1,6 +1,5 @@
 #include "NET/netgamehost.hpp"
 #include <string.h>
-#include "NET/netsession.h"
 
 /* 0x0055BBE0 */
 clServerMessage::clServerMessage(unsigned short uwPlayer, unsigned char ucType, const char *p_cData, int iSize)

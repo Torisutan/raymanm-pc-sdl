@@ -1,5 +1,4 @@
 #include "NET/netsharedserver.hpp"
-#include "NET/netplayers.hpp"
 
 /* 0x00548C80 */
 tdstServerSlotDescription::tdstServerSlotDescription(unsigned long ulType) : m_ulType(ulType), m_ulKind(0), m_ulNbBits(0)

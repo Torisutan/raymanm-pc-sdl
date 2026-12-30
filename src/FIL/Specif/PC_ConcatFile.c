@@ -1,18 +1,10 @@
-#include <SDL3/SDL_stdinc.h>
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_ConcatFile.h"
-#include "ERM/CpaError.h"
 #include "GLI/Memory.h"
 
 #ifdef WIN32
 #include <direct.h>
 #endif
-#include <fcntl.h>
-#include <limits.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/stat.h>
-
 
 typedef struct {
     unsigned int   attrib;
@@ -46,13 +38,13 @@ FIL_tdstRiffChunkScratch  FIL_g_stRiffChunkScratch;
 #define FIL_g_aucRiffHeaderScratch ((char *)&FIL_g_stRiffHeaderScratch)
 #define FIL_g_aucRiffTypeScratch   ((char *)FIL_g_stRiffHeaderScratch.aucType)
 #define FIL_g_aucRiffChunkScratch  ((char *)&FIL_g_stRiffChunkScratch)
-#include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_Path.h"
+#include <stdio.h>
+#include <string.h>
 
 FIL_tdxHandleToFileInConcatFile FIL_g_hHandleToFileInConcatFile = NULL;
 
 #define FIL_g_szSearchPathPrefix ("")
-
 
 #pragma pack(push, 1)
 typedef struct
@@ -85,13 +77,11 @@ typedef struct
 } FIL_tdstPcBmpHeader;
 #pragma pack(pop)
 
-
 typedef struct
 {
     FIL_tdstPcBmpHeader stHeader;
     unsigned char      *p_ucPixels;
 } FIL_tdstPcBmp;
-
 
 /* 0x0044A150 */
 FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles)
@@ -180,7 +170,6 @@ void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
     }
 }
 
-
 /* 0x0044A350 */
 long fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
@@ -220,7 +209,6 @@ long fn_lCheckForFileinAVI(FILE *pFile,
     }
     return lResult;
 }
-
 
 /* 0x0044A4F0 */
 FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
@@ -269,7 +257,6 @@ FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
     }
     return pFile;
 }
-
 
 /* 0x0044A630 */
 FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
@@ -346,7 +333,6 @@ FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
     return hConcatFile;
 }
 
-
 /* 0x0044A880 */
 void FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
 {
@@ -356,13 +342,6 @@ void FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
         *hConcatFile = NULL;
     }
 }
-
-
-
-
-
-
-
 
 /* 0x0044A8B0 */
 FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(

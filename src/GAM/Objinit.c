@@ -1,36 +1,18 @@
-#include "GAM.h"
-#include "MMG/Specif/PC_DscFile.h"
-#include "GAM/InitEnum.h"
 #include "GAM/Family.h"
 #include "GAM/Micros.h"
 #include "GAM/PlayAnim.h"
 #include "SND/SND.h"
-#include "ERM/CpaError.h"
 #include "GLI/matstack.h"
-#include "SAI/SAI.h"
-#include <string.h>
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
-#include "GAM/Actions/StdGame.h"
 
-#include "GAM/Always.h"
-#include "GAM/ZeMem.h"
-#include "GAM/Actions/SectInfo.h"
 #include "GAM/MainChar.h"
-#include "MTH/MTH3D.h"
-#include "POS/PosPubSt.h"
-#include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/ObjType.h"
-#include "Mat/MatPriv.h"
-
 
 struct stListOfFamiliesToLoad_
 {
     unsigned char a_ucId[16];
     unsigned int  u32NbElements;
 };
-extern void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
@@ -39,29 +21,10 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 #define HIE_C_ulMaskSuperObjOrNoAction  0x101
 
 #include "SPO/HieExt.h"
-#include "MEC.h"
-
-#include "SPO/HieMtStk.h"
-#include "HIE/HieSpObj.h"
-
-
-
-#include "SCT/Sector.h"
-
 
 #include "SCT/SectExt.h"
 
-
-
-#include "GAM/Actions/3dData.h"
-
 extern unsigned short g_DEMO_KeybTest;
-extern GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[];
-#include "TEX.H"
-#include "MMG/CpaMmg.h"
-#include "GEO/GeoMem.h"
-#include "AI/AI_Proto.h"
-#include "SND/sndactor.h"
 
 /* 0x00438030 */
 void fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
@@ -250,8 +213,6 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
 }
 
-extern unsigned short g_DEMO_KeybTest;
-
 /* 0x004385C0 */
 void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdstSuperObject *_hSector)
 {
@@ -338,9 +299,6 @@ void fn_vSnifThePlayerIsDead(void)
     SND_fn_vKillAllObjectSound();
     fn_vChangeEngineMode(8);
 }
-
-extern long g_lSoundObjectTypeAnim;
-extern long g_lSoundObjectTypeVoice;
 
 /* 0x00438710 */
 void fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdstSuperObject *_hCharacterPositionOne, HIE_tdstSuperObject *_hCharacterPositionTwo)

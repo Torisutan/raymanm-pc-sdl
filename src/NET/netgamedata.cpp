@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 #define NET_NETGAMEDATA_CPP
 #include "NET/netgame.hpp"
 
@@ -722,3 +720,5 @@ bool clDataSerialize::fn_bWriteBytes(const clDataBin *po_Data, clDataBin *po_Des
 }
 
 #include "NET/netgamedatainl.hpp"
+#include <stdlib.h>
+#include <string.h>

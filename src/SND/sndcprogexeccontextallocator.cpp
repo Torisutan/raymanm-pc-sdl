@@ -1,5 +1,4 @@
 #include "SND/sndproginstrs.hpp"
-#include "SND/sndresdata.hpp"
 
 using namespace usnd;
 

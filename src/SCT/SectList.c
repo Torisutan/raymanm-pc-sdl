@@ -1,5 +1,3 @@
-#include "cpa_std.h"
-#include "HIE/HieSpObj.h"
 #include "SCT/Sector.h"
 #include "SCT/SectList.h"
 
@@ -7,7 +5,6 @@ HIE_tdstSuperObject *SECT_g_hActiveSectorList_Head = NULL;
 HIE_tdstSuperObject *SECT_g_hActiveSectorList_Tail = NULL;
 
 unsigned short SECT_g_uwActiveSectorList_NumberOfElements = 0;
-
 
 /* 0x0053DD80 */
 void SECT_fn_vActivateSector(HIE_tdstSuperObject* _hSectorSO)
@@ -69,7 +66,6 @@ HIE_tdstSuperObject* SECT_fn_hGetActiveSectorListHead(void)
 {
     return (HIE_tdstSuperObject *)SECT_g_hActiveSectorList_Head;
 }
-
 
 /* 0x0053DE70 */
 HIE_tdstSuperObject* SECT_fn_hGetActiveSectorListNext(HIE_tdstSuperObject* _hCurrentSO)

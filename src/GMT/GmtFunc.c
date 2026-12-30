@@ -1,8 +1,7 @@
-#include "cpa_std.h"
 #include "GMT/GmtProto.h"
+#include <stddef.h>
 #include "HMU.h"
 #include "GMT/GmtFunc.h"
-
 
 /* 0x00402EE0 */
 GMT_tdstGameMaterial* GMT_fn_hCreateFor3DOS(void)

@@ -1,76 +1,26 @@
 #include "AI.h"
 #include "AI/DsgMem.h"
-#include "AI/ProtCond.h"
-#include "AI/StrIntel.h"
-#include "AI/AI_Struc.h"
-#include "AI/EnumType.h"
-#include "GAM.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/cineinfo.h"
 #include "GAM/Caps.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
 #include "AI/List.h"
-#include "GAM/GameEng.h"
-#include "GAM/Always.h"
-#include "GAM/STRUCTUR/State.h"
 #include "MOR/MOR.h"
-#include "IPT/IPT.h"
-#include "GAM/Actions/MSMag.h"
 #include "MEC/MECTools.h"
-
-#include "AI/EnumCond.h"
-
-#include "GAM/Macros.h"
 
 #include "AI/AITools.h"
 
-ACP_tdxBool fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask);
-
 #include "MEC/DNMSurSt.h"
-
-#include "AI/GSParam.h"
-
 
 #include "GAM/ZdxStuff.h"
 
 typedef unsigned short AI_GMT_tdxMask;
 
-#include "GAM/ZdxStuff.h"
-
-
-ACP_tdxBool fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_tdxMask xTestMask);
-
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "GAM/PlayAnim/PlayEvts.h"
 
 #define AI_LME_INVALID  0xffff
 
-#include "GAM/PlayAnim/PlayAnim.h"
-#include "AI/AI_Erm.h"
-
-
-
-#include "GAM/Actions/MSlight.h"
-
-
-
-#include "GAM/Actions/SectInfo.h"
-
 #include "SCT/SectExt.h"
-
-#include "MEC.h"
-
-
 
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
 
-#include "GAM/PlayAnim.h"
 #include "GAM/AlwAct.h"
 #include "GAM/LipsSync.h"
 #include "AI/FuncRay2.h"
@@ -79,38 +29,12 @@ ACP_tdxBool fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_tdxMask xT
 #include "IPO/IPO_RLI.h"
 #include "IPT/IPT_Pad.h"
 
-
-
-
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
-#include "FON/FonPub.h"
-#include "SPO/HieExt.h"
 #undef _WP_D_WAYPOINT_FRIEND_
-
-
-#include "GAM/Actions/3dData.h"
-
-#include "GAM/Actions/3dData.h"
-
-#include "SND/sound3D.h"
-
-#include "MEC/dnmcame.h"
-
-
-
-
-
-
-
 
 #if !defined(_AI_EXCLUDE_NEVER_USED_)
 #endif
-
-
-#include "AI/ActParam.h"
-#include "AI/CAM_Tool.h"
-#include "MEC/DNMMth.h"
 
 /* 0x00502690 */
 ACP_tdxBool fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat,
@@ -1316,8 +1240,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValu
 
     enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 
-
-
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     if ((p_stDynamReport=fn_pstGetDNMReport(hNewSuperObjPerso))==NULL)
     {
@@ -1330,7 +1252,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValu
 
     xTestMask = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
     *p_lValue = FALSE;
-
 
     switch (eCondId)
     {
@@ -1424,7 +1345,6 @@ tdstNodeInterpret *fn_p_stCollisionWP(
 		return(p_stTree);
 	}
 
-
 	if (hWP->m_hSuperObject)
 	{
 		WP_fnv_WayPoint_ComputeLocation(hWP,&stPosWP);
@@ -1432,7 +1352,6 @@ tdstNodeInterpret *fn_p_stCollisionWP(
 	}
 	else
 		MTH3D_M_vSubVector(&stPosWP,&hWP->m_stVertex, POS_fn_vGetTranslationVectorReadOnly(hPerso->hGlobalMatrix));
-
 
 	if (MTH_M_bGreaterZero(MTH_M_xSub(MTH3D_M_xSqrVector(&stPosWP),MTH_M_xSqr(hWP->m_xRadius))))
 		*p_lValue=FALSE;

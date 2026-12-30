@@ -1,11 +1,6 @@
-#include "GAM.h"
-#include "MTH/MTH3D.h"
 #include "GAM/Actions/CollSet.h"
-#include "ERM/CpaError.h"
-#include "SAI/SAI.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/Family.h"
-#include "GAM/InitEnum.h"
 #include "GAM/Actions/3dData.h"
 
 #define C_ucCollSet_NO_COLLISION_WITH_MAP                  0x01
@@ -21,12 +16,7 @@
 
 #define CS_M_SAIInitFlags            0x13u
 
-#include "GAM/ZeMem.h"
-
-
-#include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
-#include "GAM/Macros.h"
 
 /* 0x004444E0 */
 unsigned long fn_ulCollSetSizeOf()
@@ -75,7 +65,6 @@ struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
 
     return h_CollSet;
 }
-
 
 /* 0x004445B0 */
 void fn_vCollSetFree(tdstEngineObject* p_stObject)
@@ -148,7 +137,6 @@ void fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTree
     }
 }
 
-
 /* 0x00444760 */
 void fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
                                       struct tdstEngineObject_ * _p_stObjectSrc)
@@ -157,8 +145,6 @@ void fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
            _p_stObjectSrc->h_CollSet,
            fn_ulCollSetSizeOf() - sizeof(struct stColliderInfo_));
 }
-
-
 
 /* 0x00444790 */
 unsigned char fn_ucCollSetGetColliderPriority(tdstCollSet* _hCollSet)
@@ -248,7 +234,6 @@ unsigned char fn_bCollSetGetCharacterNoCollisionWithMap(tdstCollSet* _hCollSet)
     return _hCollSet->ucCollisionFlag & 1;
 }
 
-
 /* 0x004447D0 */
 MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
 {
@@ -266,7 +251,6 @@ MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _w
 	? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex]
 	: MTH_C_ZERO;
 }
-
 
 /* 0x00444880 */
 void fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
@@ -307,7 +291,6 @@ ZDX_tdxHandleToZdxList CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdxHandle
       break;
    }
 }
-
 
 /* 0x00444A00 */
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile (MS_tdxHandleToCollSet _hCollSet)
@@ -391,14 +374,11 @@ ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving (HIE_tdxHandleToSuperObj
     return (ACP_tdxBool) (h_CollSet ? h_CollSet -> ucCollisionFlag & C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING : FALSE);
 }
 
-
 /* 0x00444B30 */
 void fn_vCollSetSetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet,unsigned char _ucFrequency)
 {
     _hCollSet -> ucCollComputeFrequency = _ucFrequency;
 }
-
-
 
 /* 0x00444B40 */
 unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet)
@@ -413,11 +393,6 @@ unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdxHandleToSuperObject h
 
     return (unsigned char)( h_CollSet ? fn_ucCollSetGetCollComputeFrequency( h_CollSet ) : 1 );
 }
-
-
-
-
-/* 0x00444B90 */
 
 /* 0x00444B90 */
 void fn_vCorrectAllActivationLists(struct tdstEngineObject_ *_p_stObject)

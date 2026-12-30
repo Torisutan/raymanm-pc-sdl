@@ -1,7 +1,4 @@
 #include <SDL3/SDL.h>
-#include "cpa_std.h"
-#include "SND/SND.h"
-#include "SND/snderr.h"
 #include "SND/sndfile.h"
 
 /* 0x00462A00 */

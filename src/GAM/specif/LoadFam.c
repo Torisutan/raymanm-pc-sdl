@@ -1,10 +1,6 @@
 /* GAM/Specif/LoadFam.c -- families, their states, animations and tables of objects from the image of an area */
-#include "cpa_std.h"
 #include "GAM/Family.h"
-#include "GAM/ObjsTbls.h"
 #include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/STRUCTUR/Anim_s.h"
-#include "GAM/STRUCTUR/State.h"
 #include "GAM/Specif/LoadFam.h"
 #include "GAM/Specif/LoadGam.h"
 #include "MEC/Specif/LoadMec.h"

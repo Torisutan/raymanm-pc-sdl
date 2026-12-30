@@ -1,9 +1,8 @@
-#include "cpa_std.h"
-#include <stdio.h>
-#include <string.h>
 #include "FIL/Specif/PC_File.h"
 #include "GAM.h"
 #include "PLD/pld_path.h"
+#include <stdio.h>
+#include <string.h>
 
 char PLD_g_szAreaFileName[4 * FIL_PATH_BUFFER_SIZE];
 unsigned char bUseMultiPath = 1;

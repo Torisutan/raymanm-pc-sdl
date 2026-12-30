@@ -1,15 +1,15 @@
 /* MNC/load/loadobj.c -- the engine's structures built from the image of an area (see the header) */
 #include "cpa_std.h"
 #include "HMU.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "ERM/CpaError.h"
 #include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/Edition.h"
 #include "GAM/GameITF.h"
 #include "MNC/load/loadobj.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define MNC_C_lNbAreas          20              /* the fixed one, the level, the storage banks of the families */
 #define MNC_C_ulAreaSize        0x4000000       /* an address is (area + 1) * this + offset */

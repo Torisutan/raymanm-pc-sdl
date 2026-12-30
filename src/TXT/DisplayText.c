@@ -1,16 +1,9 @@
-#include "cpa_std.h"
-#include "MTH/MTH3D.h"
-#include "GEO.h"
-#include "GLD/GLD_Pub.h"
-#include "GLI.h"
 #include "GAM.h"
 #include "GAM/Edition.h"
 #include "TXT/DisplayText.h"
 #include "GLI/u_Draw.h"
 #include "GLI/Object.h"
 #include "GLI/Material.h"
-#include <stdlib.h>
-#include "AGO/AGO_pub.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_TextureFormat.h"
@@ -45,9 +38,6 @@ _tdstBitmapFont g_TabBitmapFont[50];
 unsigned char g_NbFont = 0;
 unsigned char g_ucNbFontBitmap = 0;
 
-extern void TXT_ChangeDefaultColor(float xR, float xG, float xB);
-extern void TXT_vInit(void);
-
 /* 0x0053F3F0 */
 void fn_vInitFont(void)
 {
@@ -78,12 +68,7 @@ void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber)
 extern unsigned char g_ucCurrentViewport;
 extern char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
 extern void TXT_vDrawString(GLD_tdstViewportAttributes* p_stVpt, _JFFTXT_* p);
-extern double TXT_fn_fGetKerning(unsigned char ucFont, unsigned char ucFirst, unsigned char ucSecond, _tdstDefCharacter* p_stDefC);
 static int TXT_bFirstAlert = 1;
-extern void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
-extern double TXT_fn_fGetCharPixelWidth(unsigned char cChar, unsigned char ucFont, float fSizeW);
-extern double TXT_fn_fGetCharPixelHeight(unsigned char cChar, unsigned char ucFont, float fSizeH);
-extern void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, _JFFTXT_* p);
 extern void TXT_vReinitStates(void);
 extern unsigned char GLI_g_bUnknown6152EC;
 

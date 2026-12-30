@@ -1,5 +1,5 @@
-#include <math.h>
 #include "SND/sndc3dparam.hpp"
+#include <math.h>
 
 /* 0x0047F670 */
 float usnd::C3DParam::f_fGetObjectPan(const V3Ds &ro_Pos) const

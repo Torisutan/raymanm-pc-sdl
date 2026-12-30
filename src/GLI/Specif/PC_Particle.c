@@ -1,17 +1,9 @@
 #include "GLI.h"
-#include "RND/RND_Rand.h"
-#include "HMU.h"
-#include <stdlib.h>
-#include "MTH/MTH4D.h"
-#include "GLI/Material.h"
-#include "GLI/Camera.h"
+#include <stddef.h>
 
 #define GLI_C_lNbNoiseValues 2052
 
 float *DAT_006152F0 = NULL;                                   /* 0x006152F0 */
-
-double FUN_00429C70(float xValue);
-long FUN_00429C90(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB);
 
 unsigned long AGO_g_ulNbLights = 0;
 
@@ -54,7 +46,6 @@ void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_
     }
 }
 
-#include "GEO/GeoObj.h"
 #include "ISI/ISI.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "COL/Inters.h"

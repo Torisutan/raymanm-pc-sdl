@@ -1,8 +1,6 @@
 #include <string>
 #include "NET/netgamesocket.hpp"
 #include <math.h>
-#include <iostream>
-#include "NET/netsession.h"
 
 /* 0x0056FD60 */
 void NET_fn_vGetTimeOfDay(struct timeval *p_stTime)

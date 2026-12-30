@@ -1,24 +1,15 @@
-#include "cpa_std.h"
-#include "POS/PosPubSt.h"
-#include "MTH/MTH3D.h"
-#include "HMU.h"
-#include "HIE/HieSpObj.h"
 #include "SPO/HieExt.h"
 #include "MEC/dnmdynam.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/SOL.h"
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
-#include "Mat/MatPriv.h"
 
 #define SOL_C_ucMaxNbMovedOnes 150
 
 unsigned char GAM_g_ucNbMovedOnes;
 int GAM_a_hSolTableOfMovedOnesInTrame[SOL_C_ucMaxNbMovedOnes];
 MTH3D_tdstVector GAM_a_stSolTableOfMoves[SOL_C_ucMaxNbMovedOnes];
-extern void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL);
-extern void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL);
-
 
 /* 0x00448EF0 */
 void GAM_fn_vInitTableOfMovedOnes(void)
@@ -175,9 +166,6 @@ void fn_v_SetOneSpoImmediateTeleportation(HIE_tdstSuperObject* _hLinkedSpo, MTH3
 }
 
 /* 0x004492E0 */
-void fn_v_TranslateOneSpoImmediateTeleportation(HIE_tdstSuperObject* _hLinkedSpo, MTH3D_tdstVector* _p_stTranslation);
-void FUN_004492E0(WP_tdstWayPoint* _hWP, MTH3D_tdstVector* _p_stPosition);
-void FUN_00449480(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK);
 void FUN_004492E0(WP_tdstWayPoint* _hWP, MTH3D_tdstVector* _p_stPosition)
 {
     if (_hWP->m_hSuperObject)
@@ -262,7 +250,6 @@ void FUN_00449550(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stI, MTH3D_
 
 /* 0x00449580 */
 void FUN_00449500(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK);
-void FUN_00449550(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK);
 void fn_v_SetRotationOneCharacterImmediateTeleportation(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
@@ -416,7 +403,6 @@ void fn_v_TranslateOneCharacterImmediateTeleportation(HIE_tdstSuperObject* _hPer
 
 /* 0x00449C30 */
 void FUN_00449AF0(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation);
-void fn_v_RotateOneSpoLinkedToOneSPO(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation);
 void fn_v_RotateOneCharacterLinkedToOneSPO(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
@@ -456,7 +442,6 @@ void FUN_00449B40(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stTranslati
 }
 
 /* 0x00449A30 */
-void fn_v_TranslateMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynamic, MTH3D_tdstVector* _p_stVector);
 void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stTranslation)
 {
     DNM_tdstDynamics* p_stDynamics;

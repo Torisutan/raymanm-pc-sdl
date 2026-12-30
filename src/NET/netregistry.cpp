@@ -1,5 +1,4 @@
 #include "NET/netshared.hpp"
-#include <stdlib.h>
 
 CSlotPort *NET_g_poSlotPort = NULL;
 

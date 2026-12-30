@@ -1,6 +1,5 @@
 #include "NET/netgameplayers.hpp"
 #include <string.h>
-#include "NET/netsession.h"
 
 /* 0x0055B540 */
 CPlayer::CPlayer(const char *szName, unsigned short uwId)

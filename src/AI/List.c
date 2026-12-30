@@ -1,17 +1,8 @@
-#include <string.h>
-#include "AI.h"
-#include "AI/AI_Struc.h"
-#include "AI/AI_Erm.h"
 #include "AI/List.h"
-#include "ERM/CpaError.h"
-#include "MTH/MTH_flt.h"
-#include "GAM.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/Actions/3dData.h"
 #include "GAM/PhysiCol.h"
 #include "GAM/ZdxStuff.h"
 #include "AI/ActTable.h"
-#include "GAM/Family.h"
 
 extern tdstNodeInterpret* g_p_stTreeMacro;
 extern unsigned char g_ucIsInMacro;
@@ -23,7 +14,6 @@ tdstNodeInterpret* fn_p_stEvalSubRoutine(HIE_tdstSuperObject* p_SuperObjPerso, t
     unsigned char ucIndTabAction;
     tdstNodeInterpret* p_stTreeSave;
     unsigned char ucActionReturn;
-
 
     p_stTreeSave = g_p_stTreeMacro;
     g_p_stTreeMacro = p_stTree;
@@ -331,7 +321,6 @@ void fn_vAffectZddInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
         fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
 }
 
-
 /* 0x004ED550 */
 void fn_vAffectZdeInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
 						 unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId, GMT_tdxMask xMask)
@@ -346,7 +335,6 @@ void fn_vAffectZdeInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
         fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
 }
 
-
 /* 0x004ED5C0 */
 void fn_vAffectTypeZdeWithTypeZdeInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso, GMT_tdxMask xPersoMask, GMT_tdxMask xOthersMask)
 {
@@ -360,7 +348,6 @@ void fn_vAffectTypeZdeWithTypeZdeInList(tdstList *p_List, HIE_tdxHandleToSuperOb
         fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
 }
 
-
 /* 0x004ED620 */
 unsigned char fn_ucAtLeastOnePersoInZdd(HIE_tdxHandleToSuperObject p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {
@@ -369,7 +356,6 @@ unsigned char fn_ucAtLeastOnePersoInZdd(HIE_tdxHandleToSuperObject p_stPerso, un
 	return((unsigned char) (uwNbDetectedPerso!=0));
 }
 
-
 /* 0x004ED660 */
 unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdxHandleToSuperObject p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId, GMT_tdxMask xMask)
 {
@@ -377,7 +363,6 @@ unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdxHandleToSuperObject p_stPerso, un
     fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, (unsigned char)xZoneId, g_a_hPersoInZone, &uwNbDetectedPerso, (unsigned short) xMask);
 	return((unsigned char) (uwNbDetectedPerso!=0));
 }
-
 
 /* 0x004ED6A0 */
 HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPosition)

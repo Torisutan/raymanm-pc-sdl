@@ -1,23 +1,9 @@
-#include "AI.h"
 #include "AI/ActConst.h"
-#include "AI/CFast.h"
-#include "AI/ConvAct.h"
 #include "AI/Action.h"
-#include "AI/ProtAct.h"
 #include "AI/ActParam.h"
-#include "GAM.h"
 #include "GAM/PlayAnim.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
-#include "AI/Specif/AIOption.h"
-#include "AI/AIMacros.h"
-#include "AI/AI_Erm.h"
-#include "AI/Intell.h"
-#include "AI/WPWayPt.h"
-#include "AI/AITools.h"
-#include "AI/Procedur.h"
-#include "AI/EnumProc.h"
-#include "Safe.h"
 #include "GAM/LipsSync.h"
 
 /* 0x00506220 */

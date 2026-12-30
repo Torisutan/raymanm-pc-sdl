@@ -1,9 +1,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
-#include "GLI/Specif/PC_DllInterface.h"
+#include <stddef.h>
 #include "GLI/Specif/PC_Globals.h"
-#include "GLI/GLD.h"
-#include "GLI/PixFmt.h"
-#include <string.h>
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -19,14 +16,12 @@
     (((x) & 0x80000000) + (((x) & 0xf80000) >> 3) + (((x) & 0xf800) << 10) + (((x) & 0xf8) << 23))
 
 #include "GLI.h"
-#include "GLI/Texture.h"
 
 /* 0x00424CB0 */
 void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode)
 {
     _p_stTexture->ucCyclingMode = _ucNewCyclingMode;
 }
-
 
 /* 0x00424C50 */
 long TEX_fn_lGetTextureRealHeight(GLI_tdstTexture *p_stTexture)

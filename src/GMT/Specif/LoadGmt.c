@@ -1,5 +1,4 @@
 /* GMT/Specif/LoadGmt.c -- game materials from the image of an area */
-#include "cpa_std.h"
 #include "GMT/GmtProto.h"
 #include "GMT/Specif/LoadGmt.h"
 

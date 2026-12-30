@@ -1,12 +1,7 @@
 /* AI/Specif/LoadAI.c -- minds, scripts and their variables from the image of an area */
-#include "cpa_std.h"
-#include "AI.h"
-#include "AI/AI_Struc.h"
-#include "AI/StrIntel.h"
 #include "AI/ActTable.h"
 #include "AI/DsgMem.h"
 #include "AI/List.h"
-#include "AI/Array.h"
 #include "AI/Specif/ConvEdit.h"
 #include "AI/Specif/LoadAI.h"
 #include "AI/Specif/LoadWP.h"

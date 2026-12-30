@@ -1,18 +1,13 @@
 #include "GLI.h"
-#include "GLD/GLD_Pub.h"
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/SDL_Render.h"
 #include "GLI/Material.h"
-#include "GEO/color.h"
-#include "TEX.H"
-#include <stdio.h>
-#include <string.h>
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Tex.h"
-#include "VIG/Specif/PC_Vignette.h"
+#include <string.h>
 
 GLI_tdstTexture          *DAT_00611268 = NULL;         /* 0x00611268 */
 ACP_tdxHandleOfMaterial   DAT_0061126C = 0;           /* 0x0061126C */
@@ -151,7 +146,6 @@ void FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, l
         p_ucDst += 2;
     }
 }
-
 
 /* 0x00424B50 */
 int FUN_00424B50(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)

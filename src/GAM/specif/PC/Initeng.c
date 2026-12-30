@@ -1,15 +1,6 @@
-#include <SDL3/SDL_stdinc.h>
-#include "cpa_std.h"
-#include <stdio.h>
-#include <string.h>
 #include "GAM.h"
-#include "HMU.h"
-#include "GLD/GLD_Pub.h"
 #include "GLI/Material.h"
-#include "GAM/GameEng.h"
 #include "GAM/ErrGame.h"
-#include "ERM/CpaError.h"
-#include "GAM/Macros.h"
 #include "GAM/ToolCam.h"
 #include "GAM/Family.h"
 #include "FIL/Specif/PC_File.h"
@@ -26,7 +17,6 @@
 #include "GAM/ObjType.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "GAM/GameITF.h"
 #include "GAM/TextFrmt.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/ZeMem.h"
@@ -44,14 +34,11 @@
 #include "GLI/Texture.h"
 #include "GLI/watrplan.h"
 #include "INT/Inters.h"
-#include "IPT/IPT_Anal.h"
 #include "IPT/IPT_Main.h"
 #include "MOR/u_morph.h"
-#include "Mat/MatPriv.h"
 #include "Mat/matspscl.h"
 #include "PLD/pld_call.h"
 #include "RND/RND_Main.h"
-#include "SAI/SAI_Pub.h"
 #include "SAI/Sai_main.h"
 #include "SCT/SectList.h"
 #include "SCT/Sectdraw.h"
@@ -66,24 +53,20 @@
 #include "SND/sndunknown00460430.h"
 #include "SND/sndunknown004621d0.h"
 #include "SND/sndstdio.h"
+#include <stdio.h>
+#include <string.h>
 
 extern void FUN_0056FD50(void *);
-extern void FUN_0042BFD0(void);
 long DAT_00879BE0;
 extern char g_szTrueExePath[];
 extern char DAT_0080F320[];
-extern unsigned char g_ucIsEdInGhostMode;
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern long g_AlphabetCharacterPointer;
 extern unsigned char GLI_g_bSaveFog;
 extern unsigned char g_bInGameMenu;
-extern unsigned char g_bBeginMapSoundEventFlag;
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 long DAT_005AF790 = 1;
 extern long AGO_g_iIndexOfClippedSprite;
-extern unsigned long GLI_g_ulNbUnknown6152A0;
-extern void **GLI_g_d_vUnknown61529C;
-extern long g_lSoundObjectTypeMusic;
 extern char GLI_cGlobalFogIsOn;
 extern float *DAT_006152F0;
 extern struct GLI_tdstMaterial_ *DAT_006152DC;

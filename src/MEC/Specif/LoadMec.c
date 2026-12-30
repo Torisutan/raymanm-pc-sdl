@@ -1,9 +1,5 @@
 /* MEC/Specif/LoadMec.c -- dynamics and identity cards from the image of an area */
-#include "cpa_std.h"
 #include "HIE/HieSpObj.h"
-#include "MTH/MTH3D.h"
-#include "MEC/dnmdynam.h"
-#include "MEC/ParsData.h"
 #include "MEC/mbase.h"
 #include "MEC/dnmcame.h"
 #include "MEC/Specif/LoadMec.h"

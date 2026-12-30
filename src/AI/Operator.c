@@ -1,14 +1,8 @@
 #include "AI.h"
-#include "AI/ProtOper.h"
-#include "AI/EnumType.h"
 #include "GAM.h"
-#include "AI/AI_Struc.h"
 #include "AI/DsgMem.h"
-#include "AI/ConvVar.h"
 
 #include "AI/Getset.h"
-
-#include <math.h>
 
 static const unsigned long AI_OPER_xDivEpsilon_bits = 0x00800005u;
 static const unsigned long AI_OPER_xOne_bits        = 0x3F800000u;
@@ -16,11 +10,9 @@ static const unsigned long AI_OPER_xOne_bits        = 0x3F800000u;
 #define AI_OPER_xOne         (*(const float *)&AI_OPER_xOne_bits)
 
 #include "AI/AITools.h"
-#include "AI/StrIntel.h"
 
 extern void fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
                                           HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stValue);
-#include "AI/EnumFild.h"
 extern void fn_vOperatorGetField(tdeFieldId eFieldId, HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stValue);
 
 extern void fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,
@@ -37,19 +29,8 @@ extern void fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, tdstGetSet
 static const unsigned long AI_OPER_xZero_bits = 0x00000000u;
 #define AI_OPER_xZero        (*(const float *)&AI_OPER_xZero_bits)
 
-#include <stddef.h>
-
-
-#include <stddef.h>
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH3D.h"
-
-#include "AI/EnumOper.h"
-#include "AI/StrIntel.h"
 #include "AI/ActConst.h"
-#include "AI/AI_Erm.h"
-#include "AI/StrIntel.h"
-#include "HIE/HieSpObj.h"
+#include <stddef.h>
 
 #define AI_MTH_M_lAdd(A,B) ( (A)+(B) )
 #define AI_MTH_M_lSub(A,B) ( (A)-(B) )
@@ -79,13 +60,7 @@ else \
     ); \
 }
 
-void fn_vOperatorSetDsgVar(unsigned char ucVarId,unsigned char ucIndex,HIE_tdstSuperObject *hSuperObjPerso,tdstGetSetParam *p_stValue);
-void fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,tdeTypeInterpret eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,tdeFieldId eFieldId,tdstGetSetParam *p_stValue);
-void fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,tdeTypeInterpret eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,tdeFieldId eFieldId,tdstGetSetParam *p_stValue);
-void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag,MTH3D_tdstVector *p_stVector,MTH_tdxReal xReal);
-void fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag,tdstGetSetParam *p_stParam,MTH_tdxReal xReal);
 void fn_vOperatorSetField(enum tdeFieldId_ eFieldId,HIE_tdstSuperObject *hSuperObjPerso,tdstGetSetParam *p_stValue);
-
 
 HIE_tdstSuperObject *g_hCurrentSuperObjPerso=NULL;
 
@@ -434,7 +409,6 @@ tdstNodeInterpret *fn_p_stAffectOperator(HIE_tdstSuperObject *p_SuperObjPerso, t
 		eTypeInterpret = E_ti_DsgVarRef;
   }
 
-
   if ( eOperatorId == eOperator_Affect )
   {
 		if ( ucXYZflag )
@@ -671,7 +645,6 @@ tdstNodeInterpret *fn_p_stAffectOperator(HIE_tdstSuperObject *p_SuperObjPerso, t
 			}
 		}
   }
-
 
 	fn_vSetFieldOrDsgVarForAffectOperator(hSuperObjPerso,eTypeInterpret,ucVarId,ucIndex,eFieldId,p_stValue);
 

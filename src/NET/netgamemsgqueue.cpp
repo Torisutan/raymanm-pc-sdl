@@ -1,7 +1,5 @@
 #include "NET/netgamesocket.hpp"
-#include "NET/netgame.hpp"
 #include "NET/netgamesocket.h"
-#include "NET/netsession.h"
 
 /* 0x005727C0 */
 clRcvElement::clRcvElement(unsigned char ucKind, unsigned char ucPriority, short wSender, clMessage *po_Message)

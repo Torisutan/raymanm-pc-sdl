@@ -1,7 +1,3 @@
-#include <stddef.h>
-#include "acp_base.h"
-#include "MTH/MTH_flt.h"
-
 #include "AI.h"
 #include "FON/fontext.h"
 #include "GAM.h"
@@ -9,31 +5,14 @@
 #include "MEC/MecBase.h"
 
 #include "AI/AITools.h"
-#include "HDL/HDL.h"
-#include "MTH/MTH3D.h"
-#include "MTH/MTH2D.h"
-#include "GEO.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "POS.h"
-#include "PRT/PrtSrc.h"
-#include "PRT/PrtSyst.h"
-#include "PRT/PointPrt.h"
-#include "PRT/SegmtPrt.h"
-#include "PRT/SprtPrt.h"
 #include "Mat/matsprot.h"
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
 #undef _WP_D_WAYPOINT_FRIEND_
 
-#include "GAM/Actions/cineinfo.h"
 #include "GAM/Collisio.h"
-#include "MTH/MTH_Real.h"
-
+#include <stddef.h>
 
 /* 0x004E7E10 */
 char *fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
@@ -52,7 +31,6 @@ char *fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
   }
   return pszString;
 }
-
 
 /* 0x004E7E40 */
 void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector* p_stVertex)
@@ -167,7 +145,6 @@ double fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
     return (xAngle);
 }
 
-
 /* 0x004E81C0 */
 double fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
 {
@@ -190,7 +167,6 @@ double fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxRea
     return (xDeltaAngle);
 }
 
-
 /* 0x004E8220 */
 DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
 {
@@ -203,7 +179,6 @@ DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
         return NULL;
     return DNM_M_p_stDynamicsGetReport(p_stDynamics);
 }
-
 
 /* 0x004E8250 */
 double fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxReal xValue)
@@ -226,7 +201,6 @@ double fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxReal x
 
 	return(xResult);
 }
-
 
 /* 0x004E82A0 */
 unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stParam)
@@ -273,7 +247,6 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
 	return(ucIsThereFloat);
 }
 
-
 /* 0x004E8340 */
 unsigned char fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
 {
@@ -294,7 +267,6 @@ unsigned char fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxRea
     }
     return FALSE;
 }
-
 
 /* 0x004E8370 */
 void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor)
@@ -338,7 +310,6 @@ void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstC
 		fValue = MTH_M_xMul(lValue, fFactor);
 	p_stColor->xA = fValue;
 }
-
 
 /* 0x004E84B0 */
 void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetParam_ *p_stParam)

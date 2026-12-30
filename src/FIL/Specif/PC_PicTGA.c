@@ -1,12 +1,10 @@
-#include "FIL/FIL_Pub.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_MemFile.h"
 #include "FIL/Specif/PC_Picture.h"
-#include "ERM/CpaError.h"
 #include "GLI/Memory.h"
+#include "FIL/Specif/PC_PicTGA.h"
 #include <stdio.h>
 #include <string.h>
-#include "FIL/Specif/PC_PicTGA.h"
 
 #pragma pack(push, 1)
 typedef struct tdstUnknown0044C330_
@@ -32,7 +30,6 @@ typedef struct tdstUnknown0044C3B0_
     unsigned char *p_ucPalette;
     unsigned char *p_ucBitMap;
 } tdstUnknown0044C3B0;
-extern unsigned char g_ucFILModuleId;
 extern unsigned char g_stInternalGeneral;
 
 extern void FUN_0044C330(char *, char *, FIL_tdstGF *);

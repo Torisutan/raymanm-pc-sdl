@@ -1,11 +1,9 @@
 #include "NET/netgamelan.hpp"
+#include "NET/netgamesocket.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "NET/netgamesocket.hpp"
-#include "NET/netgamesocket.h"
-#include "NET/netsession.h"
 
 /* 0x004AF1A0 */
 clLobbyLan::clLobbyLan(void)

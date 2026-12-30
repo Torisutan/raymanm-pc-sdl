@@ -1,6 +1,6 @@
-#include <math.h>
 #include "SND/sndcmicromanager.hpp"
 #include "SND/sndsingleinst.hpp"
+#include <math.h>
 
 using namespace usnd;
 

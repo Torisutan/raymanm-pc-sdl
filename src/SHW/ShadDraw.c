@@ -1,20 +1,6 @@
 #include "GAM.h"
-#include "MMG/Specif/PC_DscFile.h"
-#include "SHW/ShwFunct.h"
-#include "GLI/Material.h"
-#include "GEO/color.h"
 #include "GEO/Culling.h"
-#include "acp_base.h"
-#include "HDL/HDL.h"
-#include "HDL/GmtHandl.h"
-#include "MEC/hMecMatC.h"
-#include "GMT/GmtProto.h"
-#include "GMT/GmtStruc.h"
-#include "GMT/GmtFunct.h"
-#include "GEO/GeoObj.h"
-#include "GEO/Element.h"
 
-#include "GLI/GLD.h"
 #include "SHW/ShwConst.h"
 
 GLD_tdstDeviceAttributes    g_stDevAttrib;
@@ -27,33 +13,19 @@ ACP_tdxHandleOfElement      g_p_hHandleOfElementForShadow[SHW_C_xNbMaxOfShadows]
 
 GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 
-
-#include "SCT/Sector.h"
 #include "SCT/SectExt.h"
 #include "GLI/watrplan.h"
 extern MTH3D_tdstVector	stSinEffectAmp;
-#include "POS.h"
-#include "MTH/MTH3D.h"
-#include "HIE/HieSpObj.h"
-#include "GAM/Actions/StdGame.h"
 #include "GLI/Object.h"
-#include "GLI/GLI_Defn.h"
 #include "GAM/PlayAnim.h"
-#include "SPO/HieExt.h"
 #include "COL/Inters.h"
-
 
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
-#include "AI.h"
-#include "GLI/mater_st.h"
-#include "SPO/HiePick.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "SHW/ShadDraw.h"
 
-
 HIE_tdstSuperObject *p_hHandleOfShadowedSuperObject[10];  /* 0x007D10A0 */
-
 
 /* 0x004083F0 */
 void FUN_004083F0(short hDevice)
@@ -73,7 +45,6 @@ void SHW_fn_vInitShadowCounter(void)
 {
     g_xIndexOfShadow = 0;
 }
-
 
 /* 0x00408430 */
 void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *_p_stVpt,
@@ -130,9 +101,7 @@ double SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 		   );
 }
 
-
 extern unsigned long g_ulSpoMask;
-
 
 /* 0x00408550 */
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdstSuperObject* _hHandleOfCharacter)
