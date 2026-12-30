@@ -24,7 +24,6 @@ public:
     int           m_iSession;
     tdNetString   m_oAddress;
     int           m_iPort;
-    int           m_iUnused;
     tdNetString   m_oMaster;
     int           m_iMasterPort;
     unsigned long m_ulAdmin;

@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "NET/netonline.h"
 
-void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *);
+void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int, int, int, int, char *, int, char *, char *, char *);
 
 CNetService *NET_g_poService = NULL;
 
@@ -112,21 +112,12 @@ void NET_fn_vOnlineLobbyEntered(unsigned char ucResult, int iError)
 }
 
 /* 0x0049E310 */
-void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *)
+void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int, int, int, int, char *, int, char *, char *, char *)
 {
     tdstOnlineSession *p_stSession = new tdstOnlineSession;
 
     p_stSession->m_iId = iId;
-    p_stSession->m_iUnknown4 = 0;
     p_stSession->m_oName = szName;
-    p_stSession->m_iUnknown20 = iUnknown20;
-    p_stSession->m_iUnknown24 = iUnknown24;
-    p_stSession->m_iUnknown28 = iUnknown28;
-    p_stSession->m_iUnknown2C = iUnknown2C;
-    p_stSession->m_oUnknown30 = szUnknown30;
-    p_stSession->m_iUnknown3C = iUnknown3C;
-    p_stSession->m_oUnknown40 = szUnknown40;
-    p_stSession->m_oUnknown4C = szUnknown4C;
 
     COnlineService *po_Online = M_poOnline;
     po_Online->m_oById[iId] = p_stSession;
@@ -299,8 +290,7 @@ extern "C" void NET_fn_vDisconnectOnline(void)
     if (NET_g_poService)
     {
         NET_g_poService->fv_vDisconnect();
-        if (NET_g_poService)
-            delete NET_g_poService;
+        delete NET_g_poService;
     }
 }
 

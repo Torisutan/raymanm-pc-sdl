@@ -134,7 +134,7 @@ extern "C" long NET_fn_lGetMode(void)
 /* 0x0049B680 */
 extern "C" long NET_fn_lOpenSession(void)
 {
-    return NET_fn_poGetOptions()->fn_bOpenSession(1);
+    return NET_fn_poGetOptions()->fn_bOpenSession();
 }
 
 /* 0x0049B6A0 */
@@ -197,28 +197,16 @@ extern "C" long NET_fn_lNeedDataDescription(HIE_tdstSuperObject *hPerso)
     return 0;
 }
 
-inline bool fn_bHasPersoPort(void)
-{
-    return NET_g_poSession && NET_g_poPersoPort;
-}
-
-inline CPersoPort *fn_poGetPersoPort(void)
-{
-    if (NET_g_poSession)
-        return NET_g_poPersoPort;
-    return NULL;
-}
-
 /* 0x0049B780 */
 extern "C" void NET_fn_vEndDataDescription(HIE_tdstSuperObject *hPerso)
 {
-    fn_poGetPersoPort()->fn_vEndDescription(hPerso);
+    NET_g_poPersoPort->fn_vEndDescription(hPerso);
 }
 
 /* 0x0049B7A0 */
 extern "C" void NET_fn_vActivateVar(HIE_tdstSuperObject *hPerso, unsigned char ucVarId, unsigned short uwValue)
 {
-    CSharedVar *po_Var = fn_poGetPersoPort()->fn_poGetVar(hPerso, ucVarId);
+    CSharedVar *po_Var = NET_g_poPersoPort->fn_poGetVar(hPerso, ucVarId);
 
     if (po_Var)
         po_Var->m_bActive = uwValue > 0;
@@ -227,7 +215,7 @@ extern "C" void NET_fn_vActivateVar(HIE_tdstSuperObject *hPerso, unsigned char u
 /* 0x0049B7E0 */
 extern "C" void NET_fn_vAddVar(HIE_tdstSuperObject *hPerso, void *p_vVar)
 {
-    fn_poGetPersoPort()->fn_vAddVar(hPerso, (CSharedVar *)p_vVar);
+    NET_g_poPersoPort->fn_vAddVar(hPerso, (CSharedVar *)p_vVar);
 }
 
 /* 0x0049B810 */
@@ -256,7 +244,7 @@ extern "C" void NET_fn_vSetDeadReckoningType(HIE_tdstSuperObject *hPerso, unsign
 /* 0x0049C7F0 */
 extern "C" long NET_fn_lGetPersoRole(HIE_tdstSuperObject *hPerso)
 {
-    if (!fn_bHasPersoPort())
+    if (!NET_g_poSession || !NET_g_poPersoPort)
         return 1;
 
     CPersoSlot *po_Shared = M_poGetShared(hPerso);

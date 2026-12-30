@@ -18,17 +18,7 @@ struct tdstOnlineSession
     NET_M_NewDelete
     tdstOnlineSession(void) {}
     int         m_iId;
-    int         m_iUnknown4;
-    CNetVector<int> m_oUnknown8;
     tdNetString m_oName;
-    int         m_iUnknown20;
-    int         m_iUnknown24;
-    int         m_iUnknown28;
-    int         m_iUnknown2C;
-    tdNetString m_oUnknown30;
-    int         m_iUnknown3C;
-    tdNetString m_oUnknown40;
-    tdNetString m_oUnknown4C;
 };
 
 class COnlineService : public CNetService

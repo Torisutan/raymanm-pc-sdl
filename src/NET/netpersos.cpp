@@ -10,7 +10,7 @@ extern "C"
 CPersoPort *NET_g_poPersoPort = NULL;
 
 /* 0x004A1580 */
-CPersoPort::CPersoPort(void) : CSlotPort(0), m_poVars(NULL), m_hPerso(NULL), m_poNewAlways(NULL)
+CPersoPort::CPersoPort(void) : m_poVars(NULL), m_hPerso(NULL), m_poNewAlways(NULL)
 {
     NET_g_poPersoPort = this;
     fn_vAddFactory(0, new CAlwaysSlotFactory);
@@ -70,9 +70,9 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
         fn_vAddVar(hPerso, new CMatrixVar((unsigned long)-1, hPerso, iType));
     }
     if (p_stObject->h_Unknown_2C->lUnknown00 & 2)
-        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulCustomBits), (unsigned long)-2, 0, 0, 0, 0));
+        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulCustomBits), (unsigned long)-2, 0, 0, 0));
     if (p_stObject->h_Unknown_2C->lUnknown00 & 4)
-        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulAICustomBits), (unsigned long)-3, 0, 0, 0, 0));
+        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulAICustomBits), (unsigned long)-3, 0, 0, 0));
     return true;
 }
 

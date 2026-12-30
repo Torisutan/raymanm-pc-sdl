@@ -31,10 +31,10 @@ void CControlServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits
             unsigned long     ulClient = NET_fn_lReadLong(po_Bits);
             unsigned long     ulNumber = NET_fn_lReadLong(po_Bits);
             char              a256_cText[256];
-            CMessageBits *po_New;
+            CBitWriter *po_New;
 
             NET_fn_vReadLongText(po_Bits, a256_cText, sizeof(a256_cText));
-            po_New = new CMessageBits(72);
+            po_New = new CBitWriter(72);
             po_New->fn_vWrite(4, 3);
             po_New->fn_vWrite(ulClient, 32);
             po_New->fn_vWrite(ulNumber, 32);
@@ -48,7 +48,7 @@ void CControlServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits
 /* 0x00547680 */
 void CControlServerPort::fv_vUpdate(unsigned long ulTime)
 {
-    CMessageBits *po_Bits = new CMessageBits(8);
+    CBitWriter *po_Bits = new CBitWriter(8);
 
     po_Bits->fn_vWrite(0, 3);
     fn_vSendUnreliableTo(0, po_Bits, 1, 0);
@@ -59,11 +59,11 @@ void CControlServerPort::fv_vAddClient(unsigned long ulPlayer, unsigned long ulN
 {
     CServerPortOfClients<CClientGroups>::fv_vAddClient(ulPlayer, ulNumber);
 
-    CMessageBits *po_Bits = new CMessageBits(8);
+    CBitWriter *po_Bits = new CBitWriter(8);
 
     po_Bits->fn_vWrite(2, 3);
     fn_vSendReliableTo(ulPlayer, po_Bits);
-    po_Bits = new CMessageBits(72);
+    po_Bits = new CBitWriter(72);
     po_Bits->fn_vWrite(3, 3);
     po_Bits->fn_vWrite(ulPlayer, 32);
     po_Bits->fn_vWrite(ulNumber, 32);

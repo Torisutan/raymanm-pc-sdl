@@ -17,9 +17,10 @@ public:
     CUnknownList(void) {}
 };
 
-class CORBButton : public CNetMemory
+class CORBButton
 {
 public:
+    NET_M_NewDelete
     CORBButton(long lId, long lButtonSet);
     virtual ~CORBButton();
     void fn_vSetStatusFlag(unsigned char ucFlag);
@@ -47,9 +48,10 @@ public:
     MTH3D_tdstVector m_stIconBasePoint;
 };
 
-class CORBButtonSet : public CNetMemory
+class CORBButtonSet
 {
 public:
+    NET_M_NewDelete
     CORBButtonSet(long lId, long lDisc);
     virtual ~CORBButtonSet();
     CORBButton *fn_poAddButton(long lId);
@@ -69,9 +71,10 @@ public:
     CUnknownList<CORBButton *>::iterator m_oIt;
 };
 
-class CORBDisc : public CNetMemory
+class CORBDisc
 {
 public:
+    NET_M_NewDelete
     CORBDisc(long lId, long lOrbit);
     virtual ~CORBDisc();
     CORBButtonSet *fn_poAddButtonSet(long lId);
@@ -96,9 +99,10 @@ public:
     MTH2D_tdstVector                         m_a108_stIcon[108];
 };
 
-class CORBOrbit : public CNetMemory
+class CORBOrbit
 {
 public:
+    NET_M_NewDelete
     CORBOrbit(long lId, long lPage);
     virtual ~CORBOrbit();
     CORBDisc *fn_poAddDisc(long lId);
@@ -117,9 +121,10 @@ public:
     CUnknownList<CORBDisc *>::iterator m_oIt;
 };
 
-class CORBPage : public CNetMemory
+class CORBPage
 {
 public:
+    NET_M_NewDelete
     CORBPage(long lId, long lBackPage);
     virtual ~CORBPage();
     CORBOrbit *fn_poAddOrbit(long lId);
@@ -136,9 +141,10 @@ public:
     CORBOrbit *m_poOrbit;
 };
 
-class CORBWindow : public CNetMemory
+class CORBWindow
 {
 public:
+    NET_M_NewDelete
     CORBWindow(long lId);
     virtual ~CORBWindow();
     void fn_vSetStatusFlag(unsigned char ucFlag);

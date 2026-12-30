@@ -1,58 +1,27 @@
 #include "NET/netshared.hpp"
 #include "NET/netvars.h"
 
-inline void fn_vWriteVector(CBitWriter *po_Bits, const MTH3D_tdstVector &r_stVector, int iBitsX, int iDecimalsX, int iBitsY, int iDecimalsY, int iBitsZ, int iDecimalsZ)
+/* a variable that is sent when it changes (flag 1), or else each time its period is over */
+static void *fn_p_vNewVar(CVarValue *po_Value, unsigned long ulVarId, unsigned long ulFlag, unsigned long ulPriority, long lTimeOut)
 {
-    NET_fn_vWriteReal(po_Bits, r_stVector.xX, iBitsX, iDecimalsX);
-    NET_fn_vWriteReal(po_Bits, r_stVector.xY, iBitsY, iDecimalsY);
-    NET_fn_vWriteReal(po_Bits, r_stVector.xZ, iBitsZ, iDecimalsZ);
-}
-
-inline void fn_vReadVector(CBitReader *po_Bits, MTH3D_tdstVector &r_stVector, int iBitsX, int iDecimalsX, int iBitsY, int iDecimalsY, int iBitsZ, int iDecimalsZ)
-{
-    r_stVector.xX = NET_fn_dReadReal(po_Bits, iBitsX, iDecimalsX);
-    r_stVector.xY = NET_fn_dReadReal(po_Bits, iBitsY, iDecimalsY);
-    r_stVector.xZ = NET_fn_dReadReal(po_Bits, iBitsZ, iDecimalsZ);
-}
-
-inline float fn_fReadReal(CBitReader *po_Bits, int iBits, int iDecimals)
-{
-    return NET_fn_dReadReal(po_Bits, iBits, iDecimals);
-}
-
-inline void fn_vWriteInteger(CBitWriter *po_Bits, unsigned long ulValue, unsigned int uiBits)
-{
-    if (uiBits > 24)
-        NET_fn_vWriteLong(po_Bits, ulValue);
-    else
-        NET_fn_vWriteSigned(po_Bits, ulValue, uiBits);
+    if (lTimeOut == 0)
+        lTimeOut = 50;
+    if (ulFlag & 1)
+        return new CChangedVar(po_Value, ulVarId, ulFlag, 0, lTimeOut);
+    return new CPermanentVar(po_Value, ulVarId, ulFlag, (unsigned char)ulPriority, lTimeOut);
 }
 
 /* 0x0049B880 */
 extern "C" void *NET_fn_p_vNewVectorVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulNumber, unsigned long ulMode, long l1, long lTimeOut, MTH3D_tdstVector *p_stVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-    {
-        switch (ulNumber)
-        {
-        case 1:
-            return new CChangedVar(new CVectorValue(14, 6, 14, 6, 14, 6, p_stVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        case 2:
-            return new CChangedVar(new CVectorValue(4, 10, 4, 10, 4, 10, p_stVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        default:
-            return new CChangedVar(new CVectorValue(8, 8, 8, 8, 8, 8, p_stVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        }
-    }
     switch (ulNumber)
     {
     case 1:
-        return new CPermanentVar(new CVectorValue(14, 6, 14, 6, 14, 6, p_stVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CVectorValue(14, 6, 14, 6, 14, 6, p_stVariable), ulVarId, ulFlag, 0, lTimeOut);
     case 2:
-        return new CPermanentVar(new CVectorValue(4, 10, 4, 10, 4, 10, p_stVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CVectorValue(4, 10, 4, 10, 4, 10, p_stVariable), ulVarId, ulFlag, 0, lTimeOut);
     default:
-        return new CPermanentVar(new CVectorValue(8, 8, 8, 8, 8, 8, p_stVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CVectorValue(8, 8, 8, 8, 8, 8, p_stVariable), ulVarId, ulFlag, 0, lTimeOut);
     }
 }
 
@@ -77,8 +46,8 @@ void CVarValue::fv_vRead(CBitReader *po_Bits)
 }
 
 /* 0x0049BB30 */
-CPermanentVar::CPermanentVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iUnused, int iTimeOut)
-    : CSharedVar(ulVarId, oFlag, ucPriority, iUnused, iTimeOut), m_poValue(po_Value)
+CPermanentVar::CPermanentVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
+    : CSharedVar(ulVarId, oFlag, ucPriority, iTimeOut), m_poValue(po_Value)
 {
 }
 
@@ -108,13 +77,12 @@ void CPermanentVar::fv_vRead(CBitReader *po_Bits)
 /* 0x0049BBD0 */
 CPermanentVar::~CPermanentVar()
 {
-    if (m_poValue)
-        delete m_poValue;
+    delete m_poValue;
 }
 
 /* 0x0049BC00 */
-CChangedVar::CChangedVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iUnused, int iTimeOut)
-    : CSharedVar(ulVarId, oFlag, ucPriority, iUnused, iTimeOut), m_poValue(po_Value)
+CChangedVar::CChangedVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
+    : CSharedVar(ulVarId, oFlag, ucPriority, iTimeOut), m_poValue(po_Value)
 {
 }
 
@@ -145,8 +113,7 @@ void CChangedVar::fv_vRead(CBitReader *po_Bits)
 /* 0x0049BCA0 */
 CChangedVar::~CChangedVar()
 {
-    if (m_poValue)
-        delete m_poValue;
+    delete m_poValue;
 }
 
 /* 0x0049BCD0 */
@@ -165,50 +132,36 @@ bool CVectorValue::fv_bHasChanged(void)
 void CVectorValue::fv_vWrite(CBitWriter *po_Bits)
 {
     m_stOld = *m_p_stVector;
-    fn_vWriteVector(po_Bits, *m_p_stVector, m_iBitsX, m_iDecimalsX, m_iBitsY, m_iDecimalsY, m_iBitsZ, m_iDecimalsZ);
+    NET_fn_vWriteReal(po_Bits, m_p_stVector->xX, m_iBitsX, m_iDecimalsX);
+    NET_fn_vWriteReal(po_Bits, m_p_stVector->xY, m_iBitsY, m_iDecimalsY);
+    NET_fn_vWriteReal(po_Bits, m_p_stVector->xZ, m_iBitsZ, m_iDecimalsZ);
 }
 
 /* 0x0049BDB0 */
 void CVectorValue::fv_vRead(CBitReader *po_Bits)
 {
-    fn_vReadVector(po_Bits, *m_p_stVector, m_iBitsX, m_iDecimalsX, m_iBitsY, m_iDecimalsY, m_iBitsZ, m_iDecimalsZ);
+    m_p_stVector->xX = NET_fn_dReadReal(po_Bits, m_iBitsX, m_iDecimalsX);
+    m_p_stVector->xY = NET_fn_dReadReal(po_Bits, m_iBitsY, m_iDecimalsY);
+    m_p_stVector->xZ = NET_fn_dReadReal(po_Bits, m_iBitsZ, m_iDecimalsZ);
 }
 
 /* 0x0049BE10 */
 extern "C" void *NET_fn_p_vNewVectorVarWithSize(unsigned long ulVarId, unsigned long ulFlag, long l1a, long l1b, long l2a, long l2b, long l3a, long l3b, unsigned long ulMode, long l4, long lTimeOut, MTH3D_tdstVector *p_stVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-        return new CChangedVar(new CVectorValue(l1a, l1b, l2a, l2b, l3a, l3b, p_stVariable), ulVarId, ulFlag, 0, l4, lTimeOut);
-    return new CPermanentVar(new CVectorValue(l1a, l1b, l2a, l2b, l3a, l3b, p_stVariable), ulVarId, ulFlag, ulMode, l4, lTimeOut);
+    return fn_p_vNewVar(new CVectorValue(l1a, l1b, l2a, l2b, l3a, l3b, p_stVariable), ulVarId, ulFlag, ulMode, lTimeOut);
 }
 
 /* 0x0049BF80 */
 extern "C" void *NET_fn_p_vNewRealVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulNumber, unsigned long ulMode, long l1, long lTimeOut, float *p_fVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-    {
-        switch (ulNumber)
-        {
-        case 1:
-            return new CChangedVar(new CRealValue(14, 6, p_fVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        case 2:
-            return new CChangedVar(new CRealValue(4, 10, p_fVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        default:
-            return new CChangedVar(new CRealValue(8, 8, p_fVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        }
-    }
     switch (ulNumber)
     {
     case 1:
-        return new CPermanentVar(new CRealValue(14, 6, p_fVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CRealValue(14, 6, p_fVariable), ulVarId, ulFlag, 0, lTimeOut);
     case 2:
-        return new CPermanentVar(new CRealValue(4, 10, p_fVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CRealValue(4, 10, p_fVariable), ulVarId, ulFlag, 0, lTimeOut);
     default:
-        return new CPermanentVar(new CRealValue(8, 8, p_fVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CRealValue(8, 8, p_fVariable), ulVarId, ulFlag, 0, lTimeOut);
     }
 }
 
@@ -234,44 +187,26 @@ void CRealValue::fv_vWrite(CBitWriter *po_Bits)
 /* 0x0049C240 */
 void CRealValue::fv_vRead(CBitReader *po_Bits)
 {
-    *m_p_fValue = fn_fReadReal(po_Bits, m_iBits, m_iDecimals);
+    *m_p_fValue = NET_fn_dReadReal(po_Bits, m_iBits, m_iDecimals);
 }
 
 /* 0x0049C270 */
 extern "C" void *NET_fn_p_vNewRealVarWithSize(unsigned long ulVarId, unsigned long ulFlag, long l1, long l2, unsigned long ulMode, long l3, long lTimeOut, float *p_fVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-        return new CChangedVar(new CRealValue(l1, l2, p_fVariable), ulVarId, ulFlag, 0, l3, lTimeOut);
-    return new CPermanentVar(new CRealValue(l1, l2, p_fVariable), ulVarId, ulFlag, 0, l3, lTimeOut);
+    return fn_p_vNewVar(new CRealValue(l1, l2, p_fVariable), ulVarId, ulFlag, 0, lTimeOut);
 }
 
 /* 0x0049C380 */
 extern "C" void *NET_fn_p_vNewIntegerVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-    {
-        switch (lNbBits)
-        {
-        case 8:
-            return new CChangedVar(new CIntegerValue(8, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        case 16:
-            return new CChangedVar(new CIntegerValue(16, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        default:
-            return new CChangedVar(new CIntegerValue(32, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-        }
-    }
     switch (lNbBits)
     {
     case 8:
-        return new CPermanentVar(new CIntegerValue(8, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CIntegerValue(8, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
     case 16:
-        return new CPermanentVar(new CIntegerValue(16, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CIntegerValue(16, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
     default:
-        return new CPermanentVar(new CIntegerValue(32, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+        return fn_p_vNewVar(new CIntegerValue(32, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
     }
 }
 
@@ -291,7 +226,10 @@ bool CIntegerValue::fv_bHasChanged(void)
 void CIntegerValue::fv_vWrite(CBitWriter *po_Bits)
 {
     m_lOld = *m_p_lValue;
-    fn_vWriteInteger(po_Bits, *m_p_lValue, m_uiBits);
+    if (m_uiBits > 24)
+        NET_fn_vWriteLong(po_Bits, *m_p_lValue);
+    else
+        NET_fn_vWriteSigned(po_Bits, *m_p_lValue, m_uiBits);
 }
 
 /* 0x0049C630 */
@@ -306,11 +244,7 @@ void CIntegerValue::fv_vRead(CBitReader *po_Bits)
 /* 0x0049C670 */
 extern "C" void *NET_fn_p_vNewIntegerVarWithSize(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-        return new CChangedVar(new CIntegerValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-    return new CPermanentVar(new CIntegerValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+    return fn_p_vNewVar(new CIntegerValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
 }
 
 /* Rayman Arena, 0x004B3BF0 */
@@ -335,11 +269,7 @@ void CUnsignedValue::fv_vRead(CBitReader *po_Bits)
 /* Rayman Arena, 0x004B3A20 */
 extern "C" void *NET_fn_p_vNewUnsignedVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
 {
-    if (lTimeOut == 0)
-        lTimeOut = 50;
-    if (ulFlag & 1)
-        return new CChangedVar(new CUnsignedValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
-    return new CPermanentVar(new CUnsignedValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, l1, lTimeOut);
+    return fn_p_vNewVar(new CUnsignedValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
 }
 
 /* 0x0049C770 */

@@ -4,7 +4,7 @@
 CSlotPort *NET_g_poSlotPort = NULL;
 
 /* 0x00545770 */
-CSlotPort::CSlotPort(int iUnused) : m_iUnused(iUnused)
+CSlotPort::CSlotPort(void)
 {
     NET_g_poSlotPort = this;
 }
@@ -111,7 +111,7 @@ void CSlotPort::fn_vAddType(CSlotType oType, tdstSlotDescription *p_stType)
 {
     m_oDescriptions[oType] = p_stType;
 
-    CMessageBits *po_Bits = new CMessageBits(p_stType->m_oSections.size() * 48 + 66);
+    CBitWriter *po_Bits = new CBitWriter(p_stType->m_oSections.size() * 48 + 66);
     unsigned long     ulNb = p_stType->m_oSections.size();
 
     NET_fn_vWriteBits(po_Bits, 0, 3);
@@ -289,7 +289,7 @@ tdstSlotDescription::tdstSlotDescription(unsigned long ulKind, CNetGroups oFlags
 }
 
 /* 0x00546390 */
-int tdstSlotDescription::fn_iAddSection(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulPriority, int iUnused)
+int tdstSlotDescription::fn_iAddSection(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulPriority)
 {
     m_oSections.push_back(tdstSection(ulNbBits, ulFlags, ulPriority));
     return m_oSections.size() - 1;

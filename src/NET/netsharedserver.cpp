@@ -1,9 +1,8 @@
 #include "NET/netsharedserver.hpp"
 #include "NET/netplayers.hpp"
 
-
 /* 0x00548C80 */
-tdstServerSlotDescription::tdstServerSlotDescription(unsigned long ulType) : m_ulType(ulType), m_ulKind(0), m_ulUnused(0), m_ulNbBits(0)
+tdstServerSlotDescription::tdstServerSlotDescription(unsigned long ulType) : m_ulType(ulType), m_ulKind(0), m_ulNbBits(0)
 {
 }
 
@@ -13,16 +12,11 @@ tdstServerSlot::tdstServerSlot(void) : m_ulOwner(0), m_ulNbBits(0)
     fn_vClear();
 }
 
-inline void fn_vFreeData(void *p_vMem)
-{
-    NET_fn_vFree(p_vMem);
-}
-
 /* 0x00548E40 */
 tdstServerSlot::~tdstServerSlot()
 {
-    fn_vFreeData(m_p_ucData);
-    fn_vFreeData(m_p_ucVars);
+    NET_fn_vFree(m_p_ucData);
+    NET_fn_vFree(m_p_ucVars);
 }
 
 /* 0x00548F90 */
@@ -82,36 +76,6 @@ void CSlotServerPort::fn_vSendNewSlot(unsigned long ulSlot, tdstServerSlot *p_st
     p_stObject->m_oClients.insert(oPlayers.begin(), oPlayers.end());
 }
 
-inline void fn_vReadNumber(CBitReader *po_Bits, unsigned long &r_ulValue, unsigned int uiNbBits)
-{
-    r_ulValue = po_Bits->fn_ulRead(uiNbBits);
-}
-
-inline void fn_vReadLongPieces(CBitReader *po_Bits, unsigned long &r_ulValue, unsigned int uiNbBits)
-{
-    int           iShift = 0;
-    unsigned long ulValue = 0;
-
-    do
-    {
-        ulValue |= po_Bits->fn_ulRead(uiNbBits) << iShift;
-        iShift += uiNbBits;
-    } while (NET_fn_ulReadBits(po_Bits, 1));
-    r_ulValue = ulValue;
-}
-
-inline unsigned char *fn_p_ucAllocData(unsigned long ulNbBytes)
-{
-    return (unsigned char *)NET_fn_p_vMalloc(ulNbBytes);
-}
-
-inline void fn_vReadData(CBitReader *po_Bits, unsigned char *p_ucData, unsigned long ulNbBits)
-{
-    NET_fn_vReadData(po_Bits, p_ucData, ulNbBits);
-}
-
-inline void fn_vSkipVars(CBitReader *po_Bits, tdstServerSlotDescription *p_stType) { NET_fn_vSkipBits(po_Bits, p_stType->m_ulNbBits); }
-
 /* 0x005499B0 */
 void CSlotServerPort::fn_vReadNewSlot(unsigned long ulPlayer, CBitReader *po_Bits)
 {
@@ -126,18 +90,19 @@ void CSlotServerPort::fn_vReadNewSlot(unsigned long ulPlayer, CBitReader *po_Bit
     CBitNumber<8> oLocal = po_Bits->fn_ulRead(8);
 
     oType.m_ulNumber = po_Bits->fn_ulRead(8);
-    fn_vReadNumber(po_Bits, oObject->m_oMode.m_ulNumber, 8);
-    fn_vReadLongPieces(NET_fn_poReadGroups(po_Bits, oObject->m_oFlags), oObject->m_ulNbBits, 6);
+    oObject->m_oMode.m_ulNumber = po_Bits->fn_ulRead(8);
+    NET_fn_poReadGroups(po_Bits, oObject->m_oFlags);
+    oObject->m_ulNbBits = NET_fn_ulReadLongPieces(po_Bits, 6);
 
     CNetMap<unsigned long, tdstServerSlotDescription *>::iterator oIt = m_oDescriptions.find(oType.m_ulNumber);
 
     if (oIt == m_oDescriptions.end())
         return;
     oObject->m_p_stDescription = (*oIt).second;
-    oObject->m_p_ucData = fn_p_ucAllocData(oObject->m_ulNbBits);
-    fn_vReadData(po_Bits, oObject->m_p_ucData, oObject->m_ulNbBits);
-    oObject->m_p_ucVars = fn_p_ucAllocData(oObject->m_p_stDescription->fn_ulGetNbBytes());
-    fn_vReadData(po_Bits, oObject->m_p_ucVars, oObject->m_p_stDescription->m_ulNbBits);
+    oObject->m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(oObject->m_ulNbBits);
+    NET_fn_vReadData(po_Bits, oObject->m_p_ucData, oObject->m_ulNbBits);
+    oObject->m_p_ucVars = (unsigned char *)NET_fn_p_vMalloc(oObject->m_p_stDescription->fn_ulGetNbBytes());
+    NET_fn_vReadData(po_Bits, oObject->m_p_ucVars, oObject->m_p_stDescription->m_ulNbBits);
 
     std::pair<CNetMap<unsigned long, tdstServerSlot *>::iterator, bool> oResult = m_oSlots.insert(std::pair<const unsigned long, tdstServerSlot *>(ulSlot, oObject.get()));
 
@@ -195,8 +160,8 @@ void CSlotServerPort::fn_vReadNamedSlot(unsigned long ulPlayer, CBitReader *po_B
         p_stObject->fn_vSetMode(ulMode);
         p_stObject->m_oName = a256_cName;
         p_stObject->m_oFlags = oFlags;
-        p_stObject->m_p_ucVars = fn_p_ucAllocData(p_stObject->m_p_stDescription->fn_ulGetNbBytes());
-        fn_vReadData(po_Bits, p_stObject->m_p_ucVars, p_stObject->m_p_stDescription->m_ulNbBits);
+        p_stObject->m_p_ucVars = (unsigned char *)NET_fn_p_vMalloc(p_stObject->m_p_stDescription->fn_ulGetNbBytes());
+        NET_fn_vReadData(po_Bits, p_stObject->m_p_ucVars, p_stObject->m_p_stDescription->m_ulNbBits);
         p_stObject->m_ulOwner = (ulMode & 1) ? ulPlayer : 0;
         fn_vSendSlotAccepted(ulPlayer, ulSlot, oLocal, p_stObject);
 
@@ -210,7 +175,7 @@ void CSlotServerPort::fn_vReadNamedSlot(unsigned long ulPlayer, CBitReader *po_B
     }
     else
     {
-        fn_vSkipVars(po_Bits, (*oIt).second);
+        NET_fn_vSkipBits(po_Bits, (*oIt).second->m_ulNbBits);
         ulSlot = (*oName.first).second;
 
         tdstServerSlot *p_stObject = (*m_oSlots.find(ulSlot)).second;
@@ -275,7 +240,7 @@ void CSlotServerPort::fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>:
 {
     unsigned long        ulSlot = (*oObject).first;
     tdstServerSlot *p_stObject = (*oObject).second;
-    unsigned long        ulPlayer = NET_g_poServerSession->fn_ulGetAdministrator();
+    unsigned long        ulPlayer = NET_g_poServerSession->m_ulAdministrator;
 
     if (p_stObject->m_oClients.size() == 1 && p_stObject->m_oClients.find(ulPlayer) != p_stObject->m_oClients.end())
     {
@@ -355,9 +320,6 @@ void CSlotServerPort::fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Ol
         }
     }
 
-    CNetGroups oOld = *po_Old;
-
-    oOld.fn_vRemoveDefault();
     CServerPortOfClients<CSlotClientGroups>::fv_vSetGroups(ulPlayer, po_Old, po_New);
 }
 
@@ -485,11 +447,11 @@ void CSlotServerPort::fn_vSendSection(unsigned long ulPlayer, unsigned long ulSl
 }
 
 /* 0x0054B640 */
-CMessageBits *tdstSectionMessage::fn_po_Bits(void) const
+CBitWriter *tdstSectionMessage::fn_po_Bits(void) const
 {
     unsigned long     ulFirst = m_p_stSection[0].m_ulFirstBit;
     unsigned long     ulNbBits = m_p_stSection[1].m_ulFirstBit - ulFirst;
-    CMessageBits *po_Bits = new CMessageBits(ulNbBits + 0x18);
+    CBitWriter *po_Bits = new CBitWriter(ulNbBits + 0x18);
 
     po_Bits->fn_vWrite(4, 3);
     po_Bits->fn_vWrite(m_ulSlot, 16);

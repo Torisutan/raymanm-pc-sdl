@@ -8,7 +8,6 @@
 #include "ERM/Specif/cpaer.h"
 #include "NET/netsession.h"
 
-
 CNetOptions NET_g_oOptions;
 CNetOptions *NET_g_poOptions = NULL;
 
@@ -122,11 +121,7 @@ void CNetOptions::fn_vCloseMode(int iMode)
     switch (iMode)
     {
     case 1:
-        FUN_004A3EB0();
-        break;
     case 2:
-        FUN_004A3EB0();
-        break;
     case 3:
         FUN_004A3EB0();
         break;
@@ -140,95 +135,64 @@ void CNetOptions::fn_vOpenMode(int iMode)
     switch (iMode)
     {
     case 1:
-        FUN_004A3E60(m_szOwnAddress);
-        break;
     case 2:
         FUN_004A3E60(m_szOwnAddress);
         break;
     case 3:
         FUN_004A3E60(m_szOwnAddress);
-        if (NET_g_poService)
-            delete NET_g_poService;
+        delete NET_g_poService;
         new CLanService;
         break;
     }
 }
 
+void CNetOptions::fn_vNewSession(void)
+{
+    if (m_cHost)
+    {
+        CHostSession *po_Server = new CHostSession(new CServerWay("RAYMANMP", "Session_RaymanMP", 0, m_szAddress, m_iPort, m_szPlayerName, false, 0));
+
+        m_iPort = ((CServerWay *)po_Server->m_poWay)->m_iPort;
+        po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
+        po_Server->fn_vAddPorts(2, new CSlotServerPort, new CPersoPort);
+        po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
+        NET_g_poSession = po_Server;
+    }
+    else
+    {
+        CClientSession *po_Session = new CClientSession(new CClientWay(m_szAddress, m_iPort, m_szPlayerName));
+
+        po_Session->fn_vAddPort(1, new CControlPort(NULL));
+        po_Session->fn_vAddPort(2, new CPersoPort);
+        po_Session->fn_vAddPort(3, new CChatPort);
+        NET_g_poSession = po_Session;
+    }
+}
+
 /* 0x0049D210 */
-bool CNetOptions::fn_bOpenSession(int iUnused)
+bool CNetOptions::fn_bOpenSession(void)
 {
     if (m_cSessionChosen)
     {
         if (NET_g_poService)
             NET_g_poService->fv_vSessionOpening();
-        if (NET_g_poSession)
-            delete NET_g_poSession;
+        delete NET_g_poSession;
         NET_g_poSession = NULL;
         try
         {
-            switch (m_iMode)
-            {
-            case 2:
-            case 3:
-                {
-    if (m_cHost)
-    {
-        CHostSession *po_Server = new CHostSession(new CServerWay("RAYMANMP", "Session_RaymanMP", 0, m_szAddress, m_iPort, m_szPlayerName, false, 0));
-
-        m_iPort = ((CServerWay *)po_Server->m_poWay)->m_iPort;
-        po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
-        po_Server->fn_vAddPorts(2, new CSlotServerPort, new CPersoPort);
-        po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
-        NET_g_poSession = po_Server;
-    }
-    else
-    {
-        CClientSession *po_Session = new CClientSession(new CClientWay(m_szAddress, m_iPort, m_szPlayerName));
-
-        po_Session->fn_vAddPort(1, new CControlPort(NULL));
-        po_Session->fn_vAddPort(2, new CPersoPort);
-        po_Session->fn_vAddPort(3, new CChatPort);
-        NET_g_poSession = po_Session;
-    }
-                }
-                break;
-            case 1:
-                if (m_cSessionChosen)
-                    {
-    if (m_cHost)
-    {
-        CHostSession *po_Server = new CHostSession(new CServerWay("RAYMANMP", "Session_RaymanMP", 0, m_szAddress, m_iPort, m_szPlayerName, false, 0));
-
-        m_iPort = ((CServerWay *)po_Server->m_poWay)->m_iPort;
-        po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
-        po_Server->fn_vAddPorts(2, new CSlotServerPort, new CPersoPort);
-        po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
-        NET_g_poSession = po_Server;
-    }
-    else
-    {
-        CClientSession *po_Session = new CClientSession(new CClientWay(m_szAddress, m_iPort, m_szPlayerName));
-
-        po_Session->fn_vAddPort(1, new CControlPort(NULL));
-        po_Session->fn_vAddPort(2, new CPersoPort);
-        po_Session->fn_vAddPort(3, new CChatPort);
-        NET_g_poSession = po_Session;
-    }
-                }
-                break;
-            }
+            fn_vNewSession();
         }
         catch (int iError)
         {
         }
         if (NET_g_poSession)
-            return fn_bWaitForSession(iUnused);
+            return fn_bWaitForSession();
     }
     return false;
 }
 
 /* 0x0049D970 */
-bool CNetOptions::fn_bWaitForSession(int iUnused)
+bool CNetOptions::fn_bWaitForSession(void)
 {
     char cState = 0;
     int  iState;
@@ -269,16 +233,14 @@ bool CNetOptions::fn_bWaitForSession(int iUnused)
         }
         else
         {
-            if (NET_g_poSession)
-                delete NET_g_poSession;
+            delete NET_g_poSession;
             NET_g_poSession = NULL;
             return false;
         }
         if (SDL_GetKeyboardState(NULL)[SDL_SCANCODE_ESCAPE])
         {
             NET_g_poSession->fv_bDisconnect();
-            if (NET_g_poSession)
-                delete NET_g_poSession;
+            delete NET_g_poSession;
             NET_g_poSession = NULL;
             return false;
         }
@@ -292,17 +254,12 @@ void CNetOptions::fn_vCloseSession(void)
     {
         if (NET_g_poSession->m_iState != 0)
             NET_g_poSession->fv_bDisconnect();
-        if (NET_g_poSession)
-            delete NET_g_poSession;
+        delete NET_g_poSession;
         NET_g_poSession = NULL;
         if (NET_g_poService)
             NET_g_poService->fv_vSessionClosed();
-        switch (m_iMode)
-        {
-        case 1:
+        if (m_iMode == 1)
             FUN_004AE720();
-            break;
-        }
     }
 }
 

@@ -38,7 +38,7 @@ void CControlPort::fn_vSetGroups(const CNetGroups &r_oFlags)
 {
     if (m_oFlags.m_ulFlags != r_oFlags.m_ulFlags)
     {
-        CMessageBits *po_Bits = new CMessageBits(40);
+        CBitWriter *po_Bits = new CBitWriter(40);
 
         m_oFlags = r_oFlags;
         NET_fn_vWriteBits(po_Bits, 1, 3);
@@ -52,7 +52,7 @@ void CControlPort::fv_vUpdate(unsigned long ulTime)
 {
     if (m_bConnected)
     {
-        CMessageBits *po_Bits = new CMessageBits(8);
+        CBitWriter *po_Bits = new CBitWriter(8);
 
         NET_fn_vWriteBits(po_Bits, 0, 3);
         fn_vSendUnreliable(po_Bits, 0, 0);
@@ -93,7 +93,7 @@ void CControlPort::fv_vReceive(CBitReader *po_Bits)
                 CClientSession *po_Session = m_poSession;
                 CWay *po_Way = po_Session->m_poWay;
                 const char *szName = po_Way->m_oName.c_str();
-                CMessageBits *po_New = new CMessageBits(104);
+                CBitWriter *po_New = new CBitWriter(104);
 
                 NET_fn_vWriteBits(po_New, 4, 3);
                 NET_fn_vWriteLong(po_New, lOther);

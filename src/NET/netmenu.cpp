@@ -10,8 +10,7 @@ extern "C"
 #include "NET/netsession.h"
 }
 
-
-static long                gs_lGameLaunched;
+static long gs_lGameLaunched;
 
 /* 0x0049CDA0 */
 extern "C" void NET_fn_vInitLauncher(void)
@@ -55,10 +54,10 @@ extern "C" void NET_fn_vWaitForLauncher(void)
     NET_fn_poGetOptions()->fn_vSetAddress(szAddress2);
     NET_fn_poGetOptions()->fn_vSetPort(iPort);
     NET_fn_poGetOptions()->fn_vSetPlayerName(szName);
-    if (!NET_fn_poGetOptions()->fn_bOpenSession(0))
+    if (!NET_fn_poGetOptions()->fn_bOpenSession())
     {
         NET_fn_poGetOptions()->fn_vSetAddress(szAddress);
         NET_fn_poGetOptions()->fn_vSetPort(iPort2);
-        NET_fn_poGetOptions()->fn_bOpenSession(1);
+        NET_fn_poGetOptions()->fn_bOpenSession();
     }
 }

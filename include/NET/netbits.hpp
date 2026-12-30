@@ -26,28 +26,16 @@ public:
     int            m_iNbCurrent;
 };
 
-class CNetMemory
+class CBitWriter
 {
 public:
-    void *operator new(size_t uiSize) { return NET_fn_p_vMalloc(uiSize); }
-    void operator delete(void *p_vMem) { NET_fn_vFree(p_vMem); }
-};
-
-class CBitWriter : public CNetMemory
-{
-public:
+    NET_M_NewDelete
     CBitWriter(unsigned int uiNbBits);
     void fn_vWrite(unsigned long ulValue, unsigned int uiNbBits);
     void fn_vWriteFrom(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits);
     CNetVector<unsigned char> m_oData;
     unsigned long               m_ulCurrent;
     unsigned int                m_uiNbCurrent;
-};
-
-class CMessageBits : public CBitWriter
-{
-public:
-    CMessageBits(unsigned int uiNbBits) : CBitWriter(uiNbBits) {}
 };
 
 extern "C"

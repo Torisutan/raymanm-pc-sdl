@@ -21,7 +21,6 @@ struct tdstServerSlotDescription
     tdstServerSlotDescription(unsigned long ulType);
     unsigned long m_ulType;
     unsigned long m_ulKind;
-    unsigned long m_ulUnused;
     unsigned long m_ulNbBits;
     void fn_vAddSection(unsigned long ulFirstBit, unsigned long ulFlags, unsigned long ulPriority)
     {
@@ -70,9 +69,9 @@ struct tdstNewSlotMessage
 {
     tdstNewSlotMessage(unsigned long ulSlot, tdstServerSlot *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
     /* 0x005498C0 */
-    CMessageBits *fn_po_Bits(void) const
+    CBitWriter *fn_po_Bits(void) const
     {
-        CMessageBits *po_Bits = new CMessageBits(m_p_stObject->m_ulNbBits + 0x61);
+        CBitWriter *po_Bits = new CBitWriter(m_p_stObject->m_ulNbBits + 0x61);
         unsigned long     ulOwner = m_p_stObject->fn_ulGetOwner();
 
         po_Bits->fn_vWrite(1, 3);
@@ -95,9 +94,9 @@ struct tdstSlotAcceptedMessage
 {
     tdstSlotAcceptedMessage(unsigned long ulSlot, unsigned long ulLocal, tdstServerSlot *p_stObject) : m_oSlot(ulSlot), m_oLocal(ulLocal), m_p_stObject(p_stObject) {}
     /* 0x0054A180 */
-    CMessageBits *fn_po_Bits(void) const
+    CBitWriter *fn_po_Bits(void) const
     {
-        CMessageBits *po_Bits = new CMessageBits(0x43);
+        CBitWriter *po_Bits = new CBitWriter(0x43);
 
         po_Bits->fn_vWrite(2, 3);
         po_Bits->fn_vWrite(m_p_stObject->m_oTime, 32);
@@ -115,9 +114,9 @@ struct tdstAllSectionsMessage
 {
     tdstAllSectionsMessage(unsigned long ulSlot, tdstServerSlot *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
     /* 0x0054A220 */
-    CMessageBits *fn_po_Bits(void) const
+    CBitWriter *fn_po_Bits(void) const
     {
-        CMessageBits *po_Bits = new CMessageBits(m_p_stObject->m_p_stDescription->m_ulNbBits + 0x18);
+        CBitWriter *po_Bits = new CBitWriter(m_p_stObject->m_p_stDescription->m_ulNbBits + 0x18);
         unsigned long     ulLast = m_p_stObject->m_p_stDescription->m_oSections.size() - 1;
 
         po_Bits->fn_vWrite(3, 3);
@@ -134,9 +133,9 @@ struct tdstDeleteSlotMessage
 {
     tdstDeleteSlotMessage(unsigned long ulSlot) : m_ulSlot(ulSlot) {}
     /* 0x0054A670 */
-    CMessageBits *fn_po_Bits(void) const
+    CBitWriter *fn_po_Bits(void) const
     {
-        CMessageBits *po_Bits = new CMessageBits(0x13);
+        CBitWriter *po_Bits = new CBitWriter(0x13);
 
         po_Bits->fn_vWrite(5, 3);
         po_Bits->fn_vWrite(m_ulSlot, 16);
@@ -148,9 +147,9 @@ struct tdstDeleteSlotMessage
 struct tdstOwnerMessage
 {
     tdstOwnerMessage(unsigned long ulSlot, unsigned long ulOwner) : m_ulSlot(ulSlot), m_ulOwner(ulOwner) {}
-    CMessageBits *fn_po_Bits(void) const
+    CBitWriter *fn_po_Bits(void) const
     {
-        CMessageBits *po_Bits = new CMessageBits(0x1B);
+        CBitWriter *po_Bits = new CBitWriter(0x1B);
 
         po_Bits->fn_vWrite(6, 3);
         po_Bits->fn_vWrite(m_ulSlot, 16);
@@ -168,19 +167,7 @@ struct tdstSectionMessage
     {
         m_p_stSection = &m_p_stObject->m_p_stDescription->m_oSections[m_ulSection];
     }
-    CMessageBits           *fn_po_Bits(void) const;
-    CMessageBits           *fn_po_NewBits(void) const
-    {
-        unsigned long     ulFirst = m_p_stSection[0].m_ulFirstBit;
-        unsigned long     ulNbBits = m_p_stSection[1].m_ulFirstBit - ulFirst;
-        CMessageBits *po_Bits = new CMessageBits(ulNbBits + 0x18);
-
-        po_Bits->fn_vWrite(4, 3);
-        po_Bits->fn_vWrite(m_ulSlot, 16);
-        po_Bits->fn_vWrite(m_ulSection, 5);
-        po_Bits->fn_vWriteFrom(m_p_stObject->m_p_ucVars, ulFirst, ulNbBits);
-        return po_Bits;
-    }
+    CBitWriter           *fn_po_Bits(void) const;
     unsigned long               m_ulSlot;
     tdstServerSlot        *m_p_stObject;
     unsigned long               m_ulSection;
@@ -191,7 +178,6 @@ class CSlotClientGroups : public CNetGroups
 {
 public:
     CSlotClientGroups(void) {}
-    void fn_vSet(CClientGroups *po_Old, CNetGroups *po_New) { fn_vSetGroups(po_Old, po_New); }
     void fn_vSetGroups(CClientGroups *po_Old, CNetGroups *po_New);
 };
 
@@ -234,14 +220,14 @@ public:
     }
     template <class M> void fn_vSendToAll(CNetSet<unsigned long> &r_oPlayers, const M &r_stMessage)
     {
-        CMessageBits *po_Bits = NULL;
+        CBitWriter *po_Bits = NULL;
 
         for (CNetSet<unsigned long>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
         {
             if (po_Bits == NULL)
                 po_Bits = r_stMessage.fn_po_Bits();
             else
-                po_Bits = new CMessageBits(*po_Bits);
+                po_Bits = new CBitWriter(*po_Bits);
             fn_vSendReliableTo(*oIt, po_Bits);
         }
     }
@@ -252,7 +238,7 @@ public:
         for (CNetSet<unsigned long>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
         {
             if (po_Bits == NULL)
-                po_Bits = r_stMessage.fn_po_NewBits();
+                po_Bits = r_stMessage.fn_po_Bits();
             else
                 po_Bits = new CBitWriter(*po_Bits);
             fn_vSendUnreliableTo(*oIt, po_Bits, ulPriority, 0);
@@ -262,7 +248,6 @@ public:
     CNetMap<unsigned long, tdstServerSlotDescription *>  m_oDescriptions;
     CNetMap<unsigned long, tdstServerSlot *>  m_oSlots;
     CNetMap<tdNetString, unsigned long>            m_oNames;
-    CNetSet<unsigned long>                         m_oUnused;
 };
 
 #endif

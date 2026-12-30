@@ -43,7 +43,6 @@ public:
     virtual void fv_vRemoveAdministrator(unsigned long ulPlayer);
     long fn_lGiveNumber(unsigned long ulPlayer);
     void fn_vTakeNumberBack(unsigned long ulPlayer);
-    unsigned long fn_ulGetAdministrator(void) { return m_ulAdministrator; }
     void fn_vAddServerPort(unsigned long ulType, CServerPort *po_Handler);
     void fn_vSendUnreliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife);
     void fn_vSendReliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits);
@@ -118,7 +117,7 @@ class CClientGroups : public CNetGroups
 {
 public:
     CClientGroups(void) {}
-    void fn_vSet(CClientGroups *po_Old, CNetGroups *po_New) { m_ulFlags = po_New->m_ulFlags; }
+    void fn_vSetGroups(CClientGroups *po_Old, CNetGroups *po_New) { m_ulFlags = po_New->m_ulFlags; }
 };
 
 extern CServerSession *NET_g_poServerSession;
@@ -156,7 +155,7 @@ public:
         delete (*oIt).second;
         m_oClients.erase(oIt);
     }
-    virtual void fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New) { fn_poGetClient(ulPlayer)->fn_vSet(po_Old, po_New); }
+    virtual void fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New) { fn_poGetClient(ulPlayer)->fn_vSetGroups(po_Old, po_New); }
     T *fn_poGetClient(unsigned long ulPlayer) { return (*m_oClients.find(ulPlayer)).second; }
     CNetMap<unsigned long, T *> m_oClients;
 };

@@ -8,12 +8,11 @@
 
 struct tdstDeleteBits
 {
-    template <class _Tp> void operator()(_Tp &r_stMessage) { delete r_stMessage.m_po_Bits; }
+    template <class M> void operator()(M &r_stMessage) { delete r_stMessage.m_po_Bits; }
 };
 
 /* 0x00541C80 */
 CReliableLink::CReliableLink(void)
-    : m_oUnused(1)
 {
     m_oNbAcknowledged = 0;
     m_oNbReceived = 0;
@@ -48,14 +47,11 @@ unsigned long CReliableLink::fn_ulGetTime(void)
 /* 0x00541DA0 */
 void CReliableLink::fn_vReset(void)
 {
-    m_oUnused = 1;
     m_oNbAcknowledged = 0;
     m_oNbReceived = 0;
     m_ulLastTimeReceived = 0;
 
-    CNetVector<tdstReliableMessage> &r_oReliable = m_oReliable;
-
-    std::for_each(r_oReliable.begin(), r_oReliable.end(), tdstDeleteBits());
+    std::for_each(m_oReliable.begin(), m_oReliable.end(), tdstDeleteBits());
     std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstDeleteBits());
     m_oReliable.clear();
     m_oUnreliable.clear();
@@ -89,29 +85,6 @@ struct tdstCountDown
     }
 };
 
-struct tdstDeleteUnreliableBits
-{
-    void operator()(tdstUnreliableMessage &r_stMessage) { r_stMessage.fn_vDeleteBits(); }
-};
-
-typedef CNetVector<tdstUnreliableMessage> tdoUnreliableMessages;
-
-inline tdoUnreliableMessages::iterator fn_oRemoveTooOld(tdoUnreliableMessages::iterator oFirst, tdoUnreliableMessages::iterator oLast)
-{
-    return std::remove_if(oFirst, oLast, tdstIsTooOld());
-}
-
-inline void fn_vEraseFirst(tdoUnreliableMessages &r_oMessages, tdoUnreliableMessages::iterator oLast)
-{
-    r_oMessages.erase(r_oMessages.begin(), oLast);
-}
-
-inline void fn_vWriteType(CBitWriter *po_Bits, CNetNumber oType) { po_Bits->fn_vWrite(oType.m_ulNumber, 4); }
-
-inline void fn_vAppend(CBitWriter *po_Bits, CBitWriter *po_From) { NET_fn_vAppendBits(po_Bits, po_From); }
-
-template <unsigned int N> inline void fn_vWriteNumber(CBitWriter *po_Bits, CBitNumber<N> oValue) { po_Bits->fn_vWrite(oValue, N); }
-
 inline void CReliableLink::fn_vCountSentBits(CBitWriter *po_Bits)
 {
     if (!m_ulSendStart)
@@ -128,19 +101,19 @@ void CReliableLink::fn_vSendMessages(void)
         return;
     if (m_ulSendPeriod && ulTime - m_ulLastSend < m_ulSendPeriod)
     {
-        std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstDeleteUnreliableBits());
+        std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstDeleteBits());
         m_oUnreliable.clear();
         return;
     }
     m_ulLastSend = ulTime;
     {
-        std::unique_ptr<CMessageBits> oBits;
+        std::unique_ptr<CBitWriter> oBits;
         unsigned long                    ulNbMessages = 0;
         unsigned long                    ulNbBits = 0;
 
         if (!m_oReliable.empty())
         {
-            oBits.reset(new CMessageBits(0x2000));
+            oBits.reset(new CBitWriter(0x2000));
             for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != m_oReliable.end(); ++oIt)
             {
                 unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
@@ -150,18 +123,18 @@ void CReliableLink::fn_vSendMessages(void)
                     break;
                 ulNbBits = ulNew;
                 NET_fn_vWriteLongPieces(oBits.get(), ulSize, 8);
-                fn_vWriteType(oBits.get(), (*oIt).m_oType);
-                fn_vAppend(oBits.get(), (*oIt).m_po_Bits);
+                NET_fn_vWriteBits(oBits.get(), (*oIt).m_oType, 4);
+                NET_fn_vAppendBits(oBits.get(), (*oIt).m_po_Bits);
                 ulNbMessages++;
             }
         }
         if (!m_oUnreliable.empty())
         {
             if (!oBits.get())
-                oBits.reset(new CMessageBits(0x2000));
+                oBits.reset(new CBitWriter(0x2000));
             std::stable_sort(m_oUnreliable.begin(), m_oUnreliable.end(), tdstComparePriority());
 
-            tdoUnreliableMessages::iterator oIt = m_oUnreliable.begin();
+            CNetVector<tdstUnreliableMessage>::iterator oIt = m_oUnreliable.begin();
 
             for (; oIt != m_oUnreliable.end(); ++oIt)
             {
@@ -171,24 +144,24 @@ void CReliableLink::fn_vSendMessages(void)
                 if (ulNew > 0x2000)
                     break;
                 ulNbBits = ulNew;
-                fn_vWriteType(oBits.get(), (*oIt).m_oType);
-                fn_vAppend(oBits.get(), (*oIt).m_po_Bits);
-                (*oIt).fn_vDelete();
+                NET_fn_vWriteBits(oBits.get(), (*oIt).m_oType, 4);
+                NET_fn_vAppendBits(oBits.get(), (*oIt).m_po_Bits);
+                delete (*oIt).m_po_Bits;
             }
-            fn_vEraseFirst(m_oUnreliable, oIt);
-            m_oUnreliable.erase(fn_oRemoveTooOld(m_oUnreliable.begin(), m_oUnreliable.end()), m_oUnreliable.end());
+            m_oUnreliable.erase(m_oUnreliable.begin(), oIt);
+            m_oUnreliable.erase(std::remove_if(m_oUnreliable.begin(), m_oUnreliable.end(), tdstIsTooOld()), m_oUnreliable.end());
             std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstCountDown());
         }
         if (oBits.get())
         {
-            CMessageBits oMessage(NET_fn_uiGetNbBytes(oBits.get()) + 8);
+            CBitWriter oMessage(NET_fn_uiGetNbBytes(oBits.get()) + 8);
 
-            fn_vWriteNumber(&oMessage, CBitNumber<32>(NET_fn_ulGetTicks()));
-            fn_vWriteNumber(&oMessage, CBitNumber<32>(m_ulLastTimeReceived));
-            fn_vWriteNumber(&oMessage, m_oNbReceived);
-            fn_vWriteNumber(&oMessage, m_oNbAcknowledged);
+            NET_fn_vWriteLong(&oMessage, NET_fn_ulGetTicks());
+            NET_fn_vWriteLong(&oMessage, m_ulLastTimeReceived);
+            NET_fn_vWriteBits(&oMessage, m_oNbReceived, 24);
+            NET_fn_vWriteBits(&oMessage, m_oNbAcknowledged, 24);
             NET_fn_vWriteLongPieces(&oMessage, ulNbMessages, 6);
-            fn_vAppend(&oMessage, oBits.get());
+            NET_fn_vAppendBits(&oMessage, oBits.get());
             NET_fn_vFillLastByte(&oMessage);
             fv_vSendPacket(&oMessage);
             fn_vCountSentBits(&oMessage);
@@ -196,16 +169,13 @@ void CReliableLink::fn_vSendMessages(void)
     }
 }
 
-inline void fn_vDeleteMessage(tdstReliableMessage &r_stMessage) { delete r_stMessage.m_po_Bits; }
-
-inline void CReliableLink::fn_vRemoveReceived(CMessageNumber oNumber)
+void CReliableLink::fn_vRemoveReceived(CMessageNumber oNumber)
 {
     if (oNumber > m_oNbAcknowledged)
     {
         CNetVector<tdstReliableMessage>::iterator oEnd = m_oReliable.begin() + std::min<unsigned int>((unsigned int)(oNumber - m_oNbAcknowledged), m_oReliable.size());
 
-        for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != oEnd; ++oIt)
-            fn_vDeleteMessage(*oIt);
+        std::for_each(m_oReliable.begin(), oEnd, tdstDeleteBits());
         m_oReliable.erase(m_oReliable.begin(), oEnd);
         m_oNbAcknowledged = oNumber;
     }
@@ -240,17 +210,7 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
         m_ulNbPings++;
     }
 
-    unsigned long ulReceived = NET_fn_ulReadBits(po_Bits, 24);
-
-    if (ulReceived > m_oNbAcknowledged)
-    {
-        CNetVector<tdstReliableMessage>::iterator oEnd = m_oReliable.begin() + std::min<unsigned int>((unsigned int)(ulReceived - m_oNbAcknowledged), m_oReliable.size());
-
-        for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != oEnd; ++oIt)
-            fn_vDeleteMessage(*oIt);
-        m_oReliable.erase(m_oReliable.begin(), oEnd);
-        m_oNbAcknowledged = ulReceived;
-    }
+    fn_vRemoveReceived(NET_fn_ulReadBits(po_Bits, 24));
 
     unsigned long ulFirst = NET_fn_ulReadBits(po_Bits, 24);
     unsigned long ulNbMessages = NET_fn_ulReadPieces(po_Bits, 6);
@@ -268,17 +228,14 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
         NET_fn_vSkipBits(po_Bits, ulNbBits);
         m_ulNbBitsRepeated += ulNbBits;
     }
-    if (ulNbMessages)
+    for (; ulNbMessages; ulNbMessages--)
     {
-        do
-        {
-            NET_fn_ulReadPieces(po_Bits, 8);
+        NET_fn_ulReadPieces(po_Bits, 8);
 
-            unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
+        unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
 
-            fv_vReceiveMessage(ulType, po_Bits);
-            ++m_oNbReceived;
-        } while (--ulNbMessages);
+        fv_vReceiveMessage(ulType, po_Bits);
+        ++m_oNbReceived;
     }
     while (true)
     {

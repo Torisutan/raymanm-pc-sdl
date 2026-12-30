@@ -80,7 +80,7 @@ class CSharedVar
 {
 public:
     NET_M_NewDelete
-    CSharedVar(unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iUnused, int iTimeOut);
+    CSharedVar(unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
     virtual bool fv_bHasChanged(void) { return true; }
     virtual void fv_vWrite(CBitWriter *po_Bits) = 0;
     virtual void fv_vRead(CBitReader *po_Bits) = 0;
@@ -99,7 +99,6 @@ public:
     unsigned long    m_ulVarId;
     CNetNumber m_oFlag;
     int              m_iPriority;
-    int              m_iUnused;
     int              m_iTimeOut;
     int              m_iLastTime;
     bool             m_bUpdated;
@@ -109,7 +108,7 @@ public:
 class CPermanentVar : public CSharedVar
 {
 public:
-    CPermanentVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iUnused, int iTimeOut);
+    CPermanentVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
@@ -121,7 +120,7 @@ public:
 class CChangedVar : public CSharedVar
 {
 public:
-    CChangedVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iUnused, int iTimeOut);
+    CChangedVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);

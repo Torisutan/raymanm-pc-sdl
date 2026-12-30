@@ -13,7 +13,7 @@ void CTextServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
     NET_fn_uiReadText(po_Bits, szText, sizeof(szText), 8);
 
     CClient *po_Player = NET_g_poServerSession->CSession::fv_poGetClient(ulPlayer);
-    CMessageBits *po_New = new CMessageBits(strlen(szText) + po_Player->m_oName.size() + 4);
+    CBitWriter *po_New = new CBitWriter(strlen(szText) + po_Player->m_oName.size() + 4);
 
     NET_fn_vWriteText(po_New, po_Player->m_oName.c_str(), 8);
     NET_fn_vWriteText(po_New, szText, 8);

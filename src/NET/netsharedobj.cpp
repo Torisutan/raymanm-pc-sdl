@@ -282,7 +282,7 @@ CAlwaysSlot::CAlwaysSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPe
     m_lAlways = p_stObject->h_StandardGame->otObjectPersonalType - 0x10000;
 
     HIE_tdxHandleToSuperObject hGenerator = (HIE_tdxHandleToSuperObject)g_stAlways.d_hAlwaysGenerator[m_lAlways];
-    CMessageBits           oBits(512);
+    CBitWriter           oBits(512);
     unsigned long              ulNbBits = po_Vars->fn_ulGetNbBits();
     MAT_tdstTransformation    *p_stMatrix = hPerso->hLocalMatrix;
     CBitWriter          *po_Bits = NET_fn_poWritePerso(NET_fn_poWriteMatrix(&oBits, *p_stMatrix), hGenerator);

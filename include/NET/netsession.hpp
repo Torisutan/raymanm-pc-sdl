@@ -15,10 +15,6 @@ extern "C"
 }
 
 /* the network objects live in the memory of the network code */
-#define NET_M_NewDelete \
-    void *operator new(size_t uiSize) { return NET_fn_p_vMalloc(uiSize); } \
-    void operator delete(void *p_vMem) { NET_fn_vFree(p_vMem); }
-
 struct tdstClientNumber
 {
     tdstClientNumber(unsigned long ulValue) : m_ulValue(ulValue) {}
@@ -44,8 +40,9 @@ public:
     void  fn_vReset(void);
     void  fn_vCloseMode(int iMode);
     void  fn_vOpenMode(int iMode);
-    bool  fn_bOpenSession(int iUnused);
-    bool  fn_bWaitForSession(int iUnused);
+    bool  fn_bOpenSession(void);
+    void  fn_vNewSession(void);
+    bool  fn_bWaitForSession(void);
     void  fn_vCloseSession(void);
     void  fn_vSetSessionChosen(int iChosen);
     void  fn_vSetPort(int iPort);
@@ -153,7 +150,6 @@ struct tdstReliableMessage
     CNetNumber        m_oType;
     class CBitWriter *m_po_Bits;
     void fn_vCopyBits(void);
-    void fn_vDelete(void) { delete m_po_Bits; }
 };
 
 struct tdstUnreliableMessage
@@ -167,8 +163,6 @@ struct tdstUnreliableMessage
     CNetNumber        m_oPriority;
     CBitNumber<4>  m_oLife;
     void fn_vCopyBits(void);
-    void fn_vDeleteBits(void) { delete m_po_Bits; }
-    void fn_vDelete(void) { fn_vDeleteBits(); }
 };
 
 typedef CBitNumber<24> CMessageNumber;
@@ -195,13 +189,11 @@ public:
     double fn_dGetSendRate(void);
     CNetVector<tdstReliableMessage>  m_oReliable;
     CNetVector<tdstUnreliableMessage>  m_oUnreliable;
-    CMessageNumber m_oUnused;
     CMessageNumber m_oNbAcknowledged;
     CMessageNumber m_oNbReceived;
     unsigned long m_ulLastTimeReceived;
     unsigned long m_ulClockOffset;
     unsigned long m_ulRoundTrip;
-    int           m_iUnused38;
     unsigned long m_ulSendPeriod;
     unsigned long m_ulLastSend;
     unsigned long m_ulPingSum;
@@ -210,7 +202,6 @@ public:
     unsigned long m_ulNbBitsReceived;
     unsigned long m_ulNbBitsRepeated;
     unsigned long m_ulReceiveStart;
-    unsigned long m_ulUnused5C;
     double        m_dReceiveRate;
     unsigned long m_ulReceiveLastRead;
     unsigned long m_ulSendLastRead;
@@ -362,7 +353,7 @@ struct tdstSlotDescription
 {
     NET_M_NewDelete
     tdstSlotDescription(unsigned long ulKind, CNetGroups oFlags);
-    int fn_iAddSection(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulPriority, int iUnused);
+    int fn_iAddSection(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulPriority);
     unsigned long                            m_ulKind;
     CNetGroups                         m_oFlags;
     CNetVector<tdstSection> m_oSections;
@@ -514,7 +505,7 @@ public:
 class CSlotPort : public CPort
 {
 public:
-    CSlotPort(int iUnused);
+    CSlotPort(void);
     virtual void fv_vUpdate(unsigned long ulTime);
     virtual void fv_vReceive(class CBitReader *po_Bits);
     virtual void fv_vReset(void);
@@ -541,7 +532,6 @@ public:
     CNetMap<CNetNumber, CSlot *>    m_oWaitingSlots;
     CNetMap<CSlotType, tdstSlotDescription *> m_oDescriptions;
     CNetNumber                                m_oLastNumber;
-    int                                             m_iUnused;
 };
 
 class CPersoPort : public CSlotPort

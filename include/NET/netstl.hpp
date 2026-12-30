@@ -17,6 +17,10 @@ extern "C"
 #include "NET/netsession.h"   /* NET_fn_p_vMalloc, NET_fn_vFree */
 }
 
+#define NET_M_NewDelete \
+    void *operator new(size_t uiSize) { return NET_fn_p_vMalloc(uiSize); } \
+    void operator delete(void *p_vMem) { NET_fn_vFree(p_vMem); }
+
 template <class T> class CNetAllocator
 {
 public:

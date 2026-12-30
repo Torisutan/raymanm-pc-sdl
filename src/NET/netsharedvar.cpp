@@ -7,8 +7,8 @@ extern "C"
 }
 
 /* 0x004A2060 */
-CSharedVar::CSharedVar(unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iUnused, int iTimeOut)
-    : m_ulVarId(ulVarId), m_oFlag(oFlag), m_iPriority(ucPriority), m_iUnused(iUnused), m_iTimeOut(iTimeOut), m_iLastTime(0), m_bUpdated(false), m_bActive(true)
+CSharedVar::CSharedVar(unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
+    : m_ulVarId(ulVarId), m_oFlag(oFlag), m_iPriority(ucPriority), m_iTimeOut(iTimeOut), m_iLastTime(0), m_bUpdated(false), m_bActive(true)
 {
 }
 
@@ -23,7 +23,7 @@ void CSharedVar::fv_vUpdate(void)
 
 /* 0x004A20E0 */
 CPersoVar::CPersoVar(unsigned long ulVarId, CNetNumber oFlag, HIE_tdxHandleToSuperObject *p_hValue)
-    : CSharedVar(ulVarId, oFlag, 0, 0, 0), m_p_hValue(p_hValue), m_hOld(*p_hValue)
+    : CSharedVar(ulVarId, oFlag, 0, 0), m_p_hValue(p_hValue), m_hOld(*p_hValue)
 {
 }
 
@@ -56,7 +56,7 @@ void CPersoVar::fv_vRead(CBitReader *po_Bits)
 
 /* 0x004A21C0 */
 CBooleanVar::CBooleanVar(unsigned long ulVarId, CNetNumber oFlag, char *p_cValue)
-    : CSharedVar(ulVarId, oFlag, 0, 0, 0), m_p_cValue(p_cValue), m_cOld(*p_cValue)
+    : CSharedVar(ulVarId, oFlag, 0, 0), m_p_cValue(p_cValue), m_cOld(*p_cValue)
 {
 }
 
@@ -89,7 +89,7 @@ int CBooleanVar::fv_iGetNbBits(void)
 
 /* 0x004A2280 */
 CMatrixVar::CMatrixVar(unsigned long ulVarId, HIE_tdxHandleToSuperObject hSuperObject, int iType)
-    : CSharedVar(ulVarId, 0, 0, 0, 0), m_hSuperObject(hSuperObject), m_iType(iType)
+    : CSharedVar(ulVarId, 0, 0, 0), m_hSuperObject(hSuperObject), m_iType(iType)
 {
     m_stOld = *m_hSuperObject->hGlobalMatrix;
 }
@@ -182,7 +182,7 @@ void CMatrixVar::fv_vRead(CBitReader *po_Bits)
 
 /* 0x004A24D0 */
 CDeadReckoningVar::CDeadReckoningVar(unsigned char ucVarId, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stSpeed, MTH3D_tdstVector *p_stDirection)
-    : CSharedVar(ucVarId, 0, 0, 0, 0), m_oPosition(p_stPosition), m_oSpeed(p_stSpeed), m_oDirection(p_stDirection)
+    : CSharedVar(ucVarId, 0, 0, 0), m_oPosition(p_stPosition), m_oSpeed(p_stSpeed), m_oDirection(p_stDirection)
 {
 }
 

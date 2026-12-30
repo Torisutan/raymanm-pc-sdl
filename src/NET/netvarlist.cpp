@@ -57,7 +57,7 @@ void CSharedVarList::fn_vUpdate(void)
 void CSharedVarList::fn_vAdd(CSharedVar *po_Var)
 {
     tdstSlotDescription *p_stType = m_p_stDescription.get();
-    unsigned long        ulIndex = p_stType->fn_iAddSection(po_Var->fv_iGetNbBits(), po_Var->m_oFlag.m_ulNumber, po_Var->m_iPriority, po_Var->m_iUnused);
+    unsigned long        ulIndex = p_stType->fn_iAddSection(po_Var->fv_iGetNbBits(), po_Var->m_oFlag.m_ulNumber, po_Var->m_iPriority);
 
     po_Var->m_iSection = ulIndex;
     fn_vSetSectionOf(po_Var->m_ulVarId, ulIndex);

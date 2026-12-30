@@ -33,7 +33,7 @@ void CSlot::fn_vDelete(void)
 /* 0x005451A0 */
 void CSlot::fn_vSendDelete(void)
 {
-    CBitWriter *po_Bits = new CMessageBits(19);
+    CBitWriter *po_Bits = new CBitWriter(19);
     unsigned long     ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 4, 3);
@@ -48,7 +48,7 @@ void CSlot::fn_vCreateNamed(CNetNumber oType, CNetNumber oMode, CNetGroups &r_oF
     m_ulType = oType.m_ulNumber;
 
     CNetNumber  oRank = NET_g_poSlotPort->fn_oAddWaitingSlot(this);
-    CBitWriter *po_Bits = new CMessageBits(strlen(szName) * 8 + 91);
+    CBitWriter *po_Bits = new CBitWriter(strlen(szName) * 8 + 91);
     unsigned long     ulTime = m_ulTime;
 
     NET_fn_vWriteBits(po_Bits, 2, 3);
@@ -68,7 +68,7 @@ void CSlot::fn_vCreate(CNetNumber oType, CNetNumber oMode, CNetGroups &r_oFlags,
     m_ulType = oType.m_ulNumber;
 
     CNetNumber  oRank = NET_g_poSlotPort->fn_oAddWaitingSlot(this);
-    CBitWriter *po_Bits = new CMessageBits(385);
+    CBitWriter *po_Bits = new CBitWriter(385);
     unsigned long     ulNbBits = NET_fn_uiGetNbBits(po_Data);
     unsigned long     ulTime = m_ulTime;
 
@@ -95,7 +95,7 @@ void CSlot::fn_vWriteAllSections(CBitWriter *po_Bits)
 /* 0x005454E0 */
 void CSlot::fn_vSendSection(CNetNumber oVar)
 {
-    CBitWriter *po_Bits = new CMessageBits(280);
+    CBitWriter *po_Bits = new CBitWriter(280);
     unsigned long     ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 3, 3);
@@ -114,7 +114,7 @@ void CSlot::fn_vSendSection(CNetNumber oVar)
 /* 0x005455D0 */
 void CSlot::fn_vTakeOwnership(void)
 {
-    CBitWriter *po_Bits = new CMessageBits(20);
+    CBitWriter *po_Bits = new CBitWriter(20);
     unsigned long     ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 5, 3);
@@ -126,7 +126,7 @@ void CSlot::fn_vTakeOwnership(void)
 /* 0x00545660 */
 void CSlot::fn_vGiveUpOwnership(void)
 {
-    CBitWriter *po_Bits = new CMessageBits(21);
+    CBitWriter *po_Bits = new CBitWriter(21);
     unsigned long     ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 5, 3);
