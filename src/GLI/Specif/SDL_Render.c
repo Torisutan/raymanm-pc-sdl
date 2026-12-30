@@ -167,6 +167,7 @@ void GLI_fn_vStartRender(void *_p_vWindow, long lWidth, long lHeight)
 
     gs_p_stWindow = p_stWindow;
     ulProperties = SDL_CreateProperties();
+    SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false); /* SDL has it on */
     SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
     SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
     /* everything is clipped at the near and the far end: a card need not be able to clamp there (Raspberry Pi 4) */
