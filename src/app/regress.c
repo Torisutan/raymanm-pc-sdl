@@ -135,6 +135,11 @@ static void fn_vReadLine(char *szLine)
     gs_iNbLines++;
 }
 
+int REGRESS_fn_bNetMenu(void)
+{
+    return gs_bNetMenu;
+}
+
 int REGRESS_fn_bActive(void)
 {
     char *sz, szLine[256];

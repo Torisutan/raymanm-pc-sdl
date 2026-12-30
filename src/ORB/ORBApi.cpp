@@ -887,6 +887,11 @@ extern "C" long ORB_fn_lButtonGetData(void)
     return ORB_g_poMenu->m_poButton->m_lData;
 }
 
+extern "C" void *ORB_fn_hButtonGetIcon(void)
+{
+    return ORB_g_poMenu->m_poButton->m_hIcon;
+}
+
 /* 0x00550E40 */
 extern "C" MTH3D_tdstVector *ORB_fn_p_stButtonGetIconBasePoint(void)
 {

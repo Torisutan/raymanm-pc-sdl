@@ -72,7 +72,7 @@ Read in the scripts of `MenuBin/menu/menu.lvl`; the numbers are places in that f
   is set; the page before wakes it by clearing the bit. The main menu is page 2.
 - A page's script makes its disc with the `ORB_*` commands: button sets, in each a button with number, texts and icon, then
   `ORB_Disc_GenerateSeparators` and `ORB_Page_Update`. The main menu's (0x18C994) has the buttons 5 "NEW GAME", 6 "LOAD GAME", 3 "OPTIONS" and
-  1001 (text 441, icon `icona_quit`).
+  1001 (text 441, icon `icona_quit`). A button of type 1 leads to the page its last number names ("OPTIONS": 7), one of type 0 is left to the script.
 - The page then waits (0x18D220) for the manager's sign that a button was confirmed (actor 0xA4D44, variable 18). The button's number
   is in the manager's variable 30. It plays sound event 53, sets status 2 of the button, wakes the next page's actor and sets the
   manager's variables 42 and 43 to 1; the sign is set back to 0.

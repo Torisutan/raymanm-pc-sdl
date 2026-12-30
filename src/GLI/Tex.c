@@ -459,3 +459,16 @@ void TEX_fn_vSetTextureCaps(GLI_tdstTexture *p_stTexture, int _lTextureCaps)
 {
     p_stTexture->ulTextureCaps = _lTextureCaps;
 }
+
+GLI_tdstTexture *GLI_fn_p_stFindTexture(const char *szFileName)
+{
+    long i;
+
+    for (i = 0; i < 1024; i++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_TEXIsUnallocated && GLI_gs_aDEFTableOfTextureAlreadyRead[i] &&
+            SDL_strcasecmp(GLI_gs_aDEFTableOfTextureAlreadyRead[i]->szFileName, szFileName) == 0)
+            return GLI_gs_aDEFTableOfTextureAlreadyRead[i];
+    }
+    return NULL;
+}

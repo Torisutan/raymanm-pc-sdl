@@ -1,6 +1,7 @@
 #include "AI.h"
 #include "GAM.h"
 #include "AI/AITools.h"
+#include "GAM/MenuLan.h"
 #include "ORB/ORBApi.h"
 
 HIE_tdxHandleToSuperObject fn_hORBAllocateAlways(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel);
@@ -555,6 +556,7 @@ tdstNodeInterpret *fn_p_stORBDiscGenerateSeparatorsProcedure(HIE_tdxHandleToSupe
     {
         p_stNext = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         p_stModel = stValue.uParam.p_stEngObjValue;
+        GAM_fn_vAddLanButton();
         i = ORB_fn_lDiscGetNumberOfButtonSets();
         if (i >= 2)
         {

@@ -16,6 +16,7 @@ extern "C" {
 #endif
 
 int           REGRESS_fn_bActive(void);
+int           REGRESS_fn_bNetMenu(void); /* the scenario uses the LAN menu */
 /* once per engine frame, before the input is read: writes the line of the frame before, ends the run after the last one */
 void          REGRESS_fn_vFrame(void);
 unsigned long REGRESS_fn_ulFrame(void);

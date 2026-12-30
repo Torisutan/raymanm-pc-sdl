@@ -96,6 +96,7 @@ long ORB_fn_lButtonGetStatus(void);
 long ORB_fn_lButtonGetType(void);
 long ORB_fn_lButtonGetFather(void);
 long ORB_fn_lButtonGetData(void);
+void *ORB_fn_hButtonGetIcon(void);
 MTH3D_tdstVector *ORB_fn_p_stButtonGetIconBasePoint(void);
 long ORB_fn_lButtonGetStatusFlag(unsigned char ucFlag);
 MTH3D_tdstVector *ORB_fn_p_stWindowGetTopLeftCorner(void);
