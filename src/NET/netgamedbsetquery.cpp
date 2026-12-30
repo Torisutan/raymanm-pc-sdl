@@ -1,4 +1,5 @@
 #include "NET/netgamedb.hpp"
+#include <SDL3/SDL_stdinc.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -6,55 +7,54 @@
 clBaseList::clBaseList(void)
 {
     strcpy(m_a33_cName, "");
-    m_ucMode = 3;
+    m_ucState = NET_eBase_None;
     m_poMain = NULL;
-    m_poBackup = NULL;
     m_iDelay = 10;
+    m_iTime = 0;
 }
 
 /* 0x00563BA0 */
 clSetInfoQuery::clSetInfoQuery(const char *szPlayer, clFieldList *po_Fields)
 {
-    if (strcmp(po_Fields->m_a30_cSetProc, "") != 0)
-    {
-        char szText[1024];
+    char szText[64];
 
-        m_ucMode = 2;
-        sprintf(szText, "{call %s(", po_Fields->m_a30_cSetProc);
-        fn_iAddText(szText);
-        fn_iAddText("?", szPlayer, 1, 1, strlen(szPlayer), 16);
-        for (clFieldList::iterator oIt = po_Fields->begin(); oIt != po_Fields->end(); ++oIt)
+    m_bAnswer = false;
+    if (strcmp(po_Fields->m_a30_cSetProc, "") == 0)
+        return;
+    sprintf(szText, "{call %s(", po_Fields->m_a30_cSetProc);
+    fn_vAddText(szText);
+    fn_vAddText("?", szPlayer, NET_eC_Char, NET_eSql_Char, (int)strlen(szPlayer), 16);
+    for (clFieldList::iterator oIt = po_Fields->begin(); oIt != po_Fields->end(); ++oIt)
+    {
+        clField *po_Field = *oIt;
+
+        switch (po_Field->m_iType)
         {
-            switch ((*oIt)->m_iType)
-            {
-            case 1:
-                fn_iAddText(", ?", (*oIt)->m_p_cData, 4, 4, 4, 0);
-                break;
-            case 2:
-                fn_iAddText(", ?", (*oIt)->m_p_cData, 7, 6, 4, 0);
-                break;
-            case 3:
-                fn_iAddText(", ?", (*oIt)->m_p_cData, 1, 12, strlen((*oIt)->m_p_cData), (*oIt)->m_iSize);
-                break;
-            case 4:
-                fn_iAddText(", ?", (*oIt)->m_p_cData, -2, -3, (*oIt)->m_iSize, (*oIt)->m_iSize);
-                break;
-            }
+        case NET_eField_Long:
+            fn_vAddText(", ?", po_Field->m_p_cData, NET_eC_Long, NET_eSql_Integer, 4, 0);
+            break;
+        case NET_eField_Float:
+            fn_vAddText(", ?", po_Field->m_p_cData, NET_eC_Float, NET_eSql_Float, 4, 0);
+            break;
+        case NET_eField_String:
+            fn_vAddText(", ?", po_Field->m_p_cData, NET_eC_Char, NET_eSql_VarChar, (int)SDL_strnlen(po_Field->m_p_cData, po_Field->m_iSize), po_Field->m_iSize);
+            break;
+        case NET_eField_Bin:
+            fn_vAddText(", ?", po_Field->m_p_cData, NET_eC_Binary, NET_eSql_VarBinary, po_Field->m_iSize, po_Field->m_iSize);
+            break;
         }
-        fn_iAddText(")}");
     }
+    fn_vAddText(")}");
 }
 
 /* 0x00563D40 */
 clGetInfoQuery::clGetInfoQuery(int iPlayer, const char *szPlayer, clFieldList *po_Fields)
 {
-    if (strcmp(po_Fields->m_a30_cGetProc, "") != 0)
-    {
-        char szText[1024];
+    char szText[64];
 
-        m_iPlayer = iPlayer;
-        m_ucMode = 1;
-        sprintf(szText, "{call %s(?)}", po_Fields->m_a30_cGetProc);
-        fn_iAddText(szText, szPlayer, 1, 1, strlen(szPlayer), 16);
-    }
+    m_iPlayer = iPlayer;
+    if (strcmp(po_Fields->m_a30_cGetProc, "") == 0)
+        return;
+    sprintf(szText, "{call %s(?)}", po_Fields->m_a30_cGetProc);
+    fn_vAddText(szText, szPlayer, NET_eC_Char, NET_eSql_Char, (int)strlen(szPlayer), 16);
 }

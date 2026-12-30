@@ -37,7 +37,6 @@ public:
     bool fn_bIsExpected(const char *szName);
     int  fn_iCheckEnd(void);
     bool fn_bAddQuery(clAsyncDBQuery *po_Query);
-    bool fn_bAddResult(clSimpleResultSet *po_Result);
     bool fn_bUpdatePlayers(void);
     bool fn_bReadMessage(unsigned short uwPlayer, clGameMessage *po_Message);
     char *fn_p_cGetMessage(unsigned short *p_uwPlayer, unsigned char *p_ucType, int *p_iSize);
@@ -66,8 +65,7 @@ public:
     bool fn_bSendPlayerLeft(unsigned short uwId);
     bool fn_bSendNewMaster(unsigned short uwId);
     bool fn_bUpdateBases(void);
-    bool fn_bUpdateProcQueries(void);
-    bool fn_bUpdateScoreQueries(void);
+    void fn_vUpdateScoreQueries(void);
     char           m_a33_cName[33];
     char           m_a33_cGame[33];
     char           m_a128_cDirectory[128];
@@ -76,15 +74,12 @@ public:
     clBaseList    *m_poBases;
     clPlayerFields *m_poValues;
     clScoreList   *m_poScores;
-    clStoredProcList *m_poProcs;
     unsigned short m_uwMaster;
     char           m_a18_cMaster[18];
     clPointerList<clServerMessage *> m_oMessages;
     bool           m_bKeepMessages;
     clExpectedPlayers m_oExpected;
     clPointerList<clAsyncDBQuery *>    m_oQueries;
-    clPointerList<clAsyncDBQuery *>    m_oProcQueries;
-    clPointerList<clSimpleResultSet *> m_oResults;
     int            m_iFlags;
     unsigned short m_uwNbMax;
     unsigned short m_uwNb;

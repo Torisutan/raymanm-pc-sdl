@@ -20,7 +20,6 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
     char          szAddress[129];
     char          szGetInfo[30];
     char          szUpdate[30];
-    char          szArg[33];
     char          szSection[33];
     char          szField[33];
     char          szType[33];
@@ -28,7 +27,6 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
     int           iSize;
     int           iType;
     int           iTimeout;
-    clStoredProc *po_Proc;
     bool          bArena;
 
     strcpy(m_a33_cName, szName);
@@ -84,7 +82,7 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
         sprintf(szDBText, "creating DB object name= %s address=%s port=%d", szDBName, szAddress, iDBPort);
         NET_g_poTraces->fn_bTraceText(0, "", "DATABASE", "COMMENTS", szDBText);
         m_poBases = new clBaseList;
-        m_poBases->fn_bAdd(szDBName, szAddress, iDBPort, true);
+        m_poBases->fn_vAdd(szDBName, szAddress, iDBPort, NET_eBase_Main);
         m_poValues = new clPlayerFields(szUpdate, szGetInfo);
         m_poScores = new clScoreList;
         iIndex = 1;
@@ -93,13 +91,13 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
             sprintf(szSection, "FIELD%d", iIndex);
             oConfig.fn_vGetText(szSection, "Name", "", szField, 33);
             oConfig.fn_vGetText(szSection, "Type", "LONG", szType, 32);
-            iType = 1;
+            iType = NET_eField_Long;
             if (strcmp(szType, "FLOAT") == 0)
-                iType = 2;
+                iType = NET_eField_Float;
             if (strcmp(szType, "STRING") == 0)
-                iType = 3;
+                iType = NET_eField_String;
             if (strcmp(szType, "BIN") == 0)
-                iType = 4;
+                iType = NET_eField_Bin;
             iSize = oConfig.fn_iGetInt(szSection, "Size", 0);
             oConfig.fn_vGetText(szSection, "Default", "", szText, 4090);
             if (strcmp(szField, "") != 0)
@@ -109,48 +107,6 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
             }
             iIndex++;
         } while (strcmp(szField, "") != 0);
-        m_poProcs = new clStoredProcList;
-        iIndex = 1;
-        do
-        {
-            sprintf(szSection, "PROC%d", iIndex);
-            oConfig.fn_vGetText(szSection, "Name", "", szField, 33);
-            if (strcmp(szField, "") != 0)
-            {
-                po_Proc = m_poProcs->fn_poAdd(szField);
-                NET_fn_vPrintDebug("Stored proc: %d) %s\tArguments: ", iIndex, szField);
-
-                int iArg = 1;
-
-                do
-                {
-                    iType = 0;
-                    sprintf(szArg, "Type%d", iArg);
-                    oConfig.fn_vGetText(szSection, szArg, "", szType, 33);
-                    if (strcmp(szType, "") != 0)
-                    {
-                        if (strcmp(szType, "LONG") == 0)
-                            iType = 1;
-                        if (strcmp(szType, "FLOAT") == 0)
-                            iType = 2;
-                        if (strcmp(szType, "STRING") == 0)
-                            iType = 3;
-                        if (strcmp(szType, "BIN") == 0)
-                            iType = 4;
-                    }
-                    sprintf(szArg, "Size%d", iArg);
-                    iSize = oConfig.fn_iGetInt(szSection, szArg, 0);
-                    if (iType && iSize)
-                    {
-                        po_Proc->fn_vAddArg(iType, iSize);
-                        NET_fn_vPrintDebug("%s (%d)\t", szType, iSize);
-                    }
-                    iArg++;
-                } while (iType || iSize);
-            }
-            iIndex++;
-        } while (strcmp(szField, "") != 0);
-        m_poProcs->fn_vPrint();
     }
     else
     {
@@ -158,7 +114,6 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
         m_poValues = NULL;
         m_poBases = NULL;
         m_poScores = NULL;
-        m_poProcs = NULL;
     }
     m_poPlayers = new clPlayerList(0x1A, 0, 0, 4, iTimeout);
     m_uwPort = m_poPlayers->fn_uwListen(m_uwPort);
@@ -211,7 +166,6 @@ clGameModule::clGameModule(const char *szGame, const char *szName, const char *s
     m_poValues = NULL;
     m_poBases = NULL;
     m_poScores = NULL;
-    m_poProcs = NULL;
     strcpy(m_a18_cMaster, "");
     m_uwMaster = 0;
     m_uwNbMax = 0;
@@ -227,7 +181,6 @@ clGameModule::~clGameModule()
     delete m_poScores;
     delete m_poValues;
     delete m_poBases;
-    delete m_poProcs;
     delete NET_g_poTraces;
     NET_g_poTraces = NULL;
     NET_fn_bLobbyClose();
@@ -304,12 +257,5 @@ int clGameModule::fn_iCheckEnd(void)
 bool clGameModule::fn_bAddQuery(clAsyncDBQuery *po_Query)
 {
     m_oQueries.push_back(po_Query);
-    return true;
-}
-
-/* 0x0055D280 */
-bool clGameModule::fn_bAddResult(clSimpleResultSet *po_Result)
-{
-    m_oResults.push_back(po_Result);
     return true;
 }

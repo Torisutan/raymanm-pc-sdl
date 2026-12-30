@@ -62,43 +62,6 @@ public:
     unsigned short m_uwNb;
 };
 
-class clProcArg : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    clProcArg(int iType, int iSize) { m_iType = iType; m_iSize = iSize; }
-    void fn_vPrint(void);
-    int m_iType;
-    int m_iSize;
-};
-
-class clProcArgList : public clPointerList<clProcArg *>
-{
-public:
-    clProcArgList(void) {}
-    void fn_vAdd(int iType, int iSize);
-    void fn_vPrint(void);
-};
-
-class clStoredProc : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    clStoredProc(const char *szName);
-    ~clStoredProc() { delete m_poArgs; }
-    void fn_vAddArg(int iType, int iSize);
-    void fn_vPrint(void);
-    char           m_a32_cName[32];
-    int            m_iNbArgs;
-    clProcArgList *m_poArgs;
-};
-
-class clStoredProcList : public clPointerList<clStoredProc *>
-{
-public:
-    clStoredProcList(void) {}
-    clStoredProc *fn_poAdd(const char *szName);
-    void fn_vPrint(void);
-};
-
 class clScore : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
@@ -140,7 +103,6 @@ class clExpectedPlayer : public virtual ExtAlloc::OverrideAllocOperators
 public:
     clExpectedPlayer(const char *szName);
     char m_a16_cName[16];
-    int  m_iUnknown14;
 };
 
 class clExpectedPlayers : public clPointerList<clExpectedPlayer *>

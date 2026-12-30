@@ -22,14 +22,14 @@ void clPlayerFields::fn_vAdd(const char *szName, int iType, const char *szValue,
 }
 
 /* 0x00560E70 */
-clAsyncDBQuery *clPlayerFields::fn_poNewSetQuery(clBaseList *po_Bases, int iPlayer, const char *szPlayer, const char *p_cData)
+clAsyncDBQuery *clPlayerFields::fn_poNewSetQuery(const char *szPlayer, const char *p_cData, int iSize)
 {
-    m_poSet->fn_bSetData(p_cData);
+    m_poSet->fn_vSetData(p_cData, iSize);
     return new clSetInfoQuery(szPlayer, m_poSet);
 }
 
 /* 0x00560EF0 */
-clAsyncDBQuery *clPlayerFields::fn_poNewGetQuery(clBaseList *po_Bases, int iPlayer, const char *szPlayer)
+clAsyncDBQuery *clPlayerFields::fn_poNewGetQuery(int iPlayer, const char *szPlayer)
 {
     return new clGetInfoQuery(iPlayer, szPlayer, m_poGet);
 }

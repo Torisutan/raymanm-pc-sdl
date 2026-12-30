@@ -1,116 +1,85 @@
-#define WIN32_LEAN_AND_MEAN
-#include <exception>
 #include "NET/netgamedb.hpp"
 #include "NET/netgamelog.hpp"
-#include <stdio.h>
-#include <string.h>
-#include <time.h>
-#include <iostream>
 #include "NET/netgamesocket.h"
+#include <SDL3/SDL_stdinc.h>
+#include <stdio.h>
+#include <time.h>
 
 extern clTraces *NET_g_poTraces;
-
-static bool gs_bConnectAtOnce = true;
 
 /* 0x00561960 */
 clDBInfo::clDBInfo(const char *szName, const char *szAddress, int iPort, int iType, const char *szUser)
 {
-    strncpy(m_a32_cName, szName, sizeof(m_a32_cName));
-    strncpy(m_a129_cAddress, szAddress, sizeof(m_a129_cAddress));
-    strncpy(m_a33_cUser, szUser, sizeof(m_a33_cUser));
+    SDL_strlcpy(m_a32_cName, szName, sizeof(m_a32_cName));
+    SDL_strlcpy(m_a129_cAddress, szAddress, sizeof(m_a129_cAddress));
+    SDL_strlcpy(m_a33_cUser, szUser, sizeof(m_a33_cUser));
     m_iType = iType;
     m_iPort = iPort;
 }
 
 /* 0x005619D0 */
-clDBConnection::clDBConnection(const char *szName, const char *szAddress, int iPort, int iType, const char *szUser) : clConnectElem(2, 45, 1, 6, 90)
+clDBConnection::clDBConnection(const clDBInfo *po_Info) : clConnectElem(2, 45, 1, 6, 90), m_oInfo(*po_Info)
 {
-    strncpy(m_a32_cName, szName, sizeof(m_a32_cName));
-    strncpy(m_a129_cAddress, szAddress, sizeof(m_a129_cAddress));
-    strncpy(m_a33_cUser, szUser, sizeof(m_a33_cUser));
-    m_iDBPort = iPort;
     m_bConnected = false;
-    if (gs_bConnectAtOnce)
-        fn_bOpen();
-    m_iDBPort = iPort;
+    fn_vOpen();
 }
 
 /* 0x00561B10 */
-bool clDBConnection::fn_bOpen(void)
+void clDBConnection::fn_vOpen(void)
 {
     clDataList oList;
+    char       szText[256];
 
-    NET_fn_vPrintDebug("m_szAddress=%s\n", m_a129_cAddress);
-
-    bool bOk = fn_bConnect(m_a129_cAddress, m_iDBPort);
-
-    if (bOk)
-    {
-        char szText[1024];
-
-        oList.fn_vAddText(m_a33_cUser);
-        oList.fn_vAddText(m_a32_cName);
-        fn_iSend(2, 2, &oList);
-        sprintf(szText, "Connection with database (address=%s port=%d name=%s)", m_a129_cAddress, m_iDBPort, m_a32_cName);
-        NET_g_poTraces->fn_bTraceText(0, m_a32_cName, "DATABASE", "COMMENTS", szText);
-        m_bConnected = true;
-    }
-    return bOk;
+    NET_fn_vPrintDebug("m_szAddress=%s\n", m_oInfo.m_a129_cAddress);
+    if (!fn_bConnect(m_oInfo.m_a129_cAddress, m_oInfo.m_iPort))
+        return;
+    oList.fn_vAddText(m_oInfo.m_a33_cUser);
+    oList.fn_vAddText(m_oInfo.m_a32_cName);
+    fn_iSend(false, NET_eGS_CONNECTIONREQUEST, &oList);
+    sprintf(szText, "Connection with database (address=%s port=%d name=%s)", m_oInfo.m_a129_cAddress, m_oInfo.m_iPort, m_oInfo.m_a32_cName);
+    NET_g_poTraces->fn_bTraceText(0, m_oInfo.m_a32_cName, "DATABASE", "COMMENTS", szText);
+    m_bConnected = true;
 }
 
 /* 0x00561CD0 */
-int clDBConnection::fn_iSend(unsigned char ucMode, unsigned char ucType, clDataList *po_Data)
+/* gives the number the answer will have; without an answer its highest bit is set */
+int clDBConnection::fn_iSend(bool bAnswer, unsigned char ucType, clDataList *po_Data)
 {
+    static int s_iId = 1;
     clDataList oList;
-    int        iId = fn_iNewId(ucMode);
+    int        iId;
 
+    if (++s_iId > 1000000)
+        s_iId = 1;
+    iId = bAnswer ? s_iId : s_iId | 0x80000000;
     oList.fn_vAddBytes(&iId, sizeof(iId));
     oList.fn_vAddList(po_Data);
-    NET_g_poTraces->fn_bTraceGSMessage(5, m_a32_cName, "DATABASE", "SEND", ucType, 1, 6, &oList);
+    NET_g_poTraces->fn_bTraceGSMessage(5, m_oInfo.m_a32_cName, "DATABASE", "SEND", ucType, 1, 6, &oList);
     fn_bSendGSMessage(ucType, 1, 6, &oList);
     return iId;
 }
 
-/* 0x00561E40 */
-int clDBConnection::fn_iNewId(unsigned char ucMode)
-{
-    static int s_iId = 1;
-
-    if (++s_iId > 1000000)
-        s_iId = 1;
-    switch (ucMode)
-    {
-    case 2:
-        return s_iId | 0x80000000;
-    }
-    return s_iId;
-}
-
 /* 0x00561E80 */
-bool clDBConnection::fn_bReceive(void)
+void clDBConnection::fn_vReceive(void)
 {
     clGSMessage *po_Message;
-    clDBMessage *po_New = NULL;
 
     while ((po_Message = (clGSMessage *)fn_poReceiveByTCP()) != NULL)
     {
         if (po_Message->m_ucKind == 0)
         {
-            NET_g_poTraces->fn_bTraceMessage(5, m_a32_cName, "DATABASE", "RCV", po_Message);
-            if (po_Message->m_ucType != 0x3A)
-            {
-                clDataList oList;
-                int        iId;
+            clDataList oList;
+            int        iId;
 
-                po_Message->m_poData->fn_bGetBytes(&iId, sizeof(iId), 0);
+            NET_g_poTraces->fn_bTraceMessage(5, m_oInfo.m_a32_cName, "DATABASE", "RCV", po_Message);
+            if (po_Message->m_ucType != NET_eGS_STILLALIVE && po_Message->m_poData->fn_bGetBytes(&iId, sizeof(iId), 0))
+            {
                 po_Message->m_poData->fn_bGetList(&oList, 1);
-                po_New = new clDBMessage(iId, po_Message->m_ucType, &oList);
-                m_oAnswers.push_back(po_New);
+                m_oAnswers.push_back(new clDBMessage(iId, po_Message->m_ucType, &oList));
             }
         }
         delete po_Message;
     }
-    return true;
 }
 
 /* 0x00562070 */
@@ -147,190 +116,119 @@ void clDBConnection::fn_vDeleteOldAnswers(void)
 /* 0x005621B0 */
 clBaseList::~clBaseList()
 {
-    if (m_poMain)
-        delete m_poMain;
-    if (m_poBackup)
-        delete m_poBackup;
+    delete m_poMain;
 }
 
 /* 0x005622C0 */
-bool clBaseList::fn_bUpdate(void)
+void clBaseList::fn_vUpdate(void)
 {
-    static int s_iTime;
+    bool bTry = time(NULL) - m_iTime > m_iDelay;
 
-    switch (m_ucMode)
+    switch (m_ucState)
     {
-    case 4:
-        m_ucMode = 1;
+    case NET_eBase_Lost:
+        m_ucState = NET_eBase_Main;
         break;
-    case 3:
-        if (m_poMain)
-            fn_bClose(&m_poMain);
-        if (time(NULL) - s_iTime > m_iDelay)
+    case NET_eBase_None:
+        fn_vClose();
+        if (bTry)
         {
-            s_iTime = time(NULL);
-            m_poMain = fn_poConnect(1);
-            if (m_poMain)
-            {
-                m_ucMode = 1;
-                break;
-            }
-            m_poMain = fn_poConnect(2);
-            if (m_poMain)
-                m_ucMode = 2;
+            m_iTime = time(NULL);
+            if (!fn_bConnect(NET_eBase_Main))
+                fn_bConnect(NET_eBase_Backup);
         }
         break;
-    case 2:
-        if (!fn_bCheck(m_poMain))
-            m_ucMode = 4;
-        if (time(NULL) - s_iTime > m_iDelay)
+    case NET_eBase_Backup:
+        if (!fn_bCheck())
+            m_ucState = NET_eBase_Lost;
+        if (bTry)
         {
-            s_iTime = time(NULL);
-            m_poBackup = fn_poConnect(1);
-            if (m_poBackup)
-            {
-                fn_bClose(&m_poBackup);
-                m_poMain = fn_poConnect(1);
-                if (m_poMain)
-                    m_ucMode = 1;
-            }
+            m_iTime = time(NULL);
+            fn_bConnect(NET_eBase_Main);
         }
-        fn_vDeleteOldAnswers();
         break;
-    case 1:
-        if (!fn_bCheck(m_poMain))
-            m_ucMode = 3;
-        fn_vDeleteOldAnswers();
+    case NET_eBase_Main:
+        if (!fn_bCheck())
+            m_ucState = NET_eBase_None;
         break;
     }
-    return true;
-}
-
-/* 0x00562420 */
-unsigned char clBaseList::fn_ucGetState(void)
-{
-    return m_ucMode;
-}
-
-/* 0x00562430 */
-void clBaseList::fn_vSetState(unsigned char ucMode)
-{
-    m_ucMode = ucMode;
+    if (m_poMain)
+        m_poMain->fn_vDeleteOldAnswers();
 }
 
 /* 0x00562440 */
-bool clBaseList::fn_bReceive(void)
+void clBaseList::fn_vReceive(void)
 {
     if (m_poMain)
-        m_poMain->fn_bReceive();
-    return true;
+        m_poMain->fn_vReceive();
 }
 
 /* 0x00562450 */
-bool clBaseList::fn_bAdd(const char *szName, const char *szAddress, int iPort, int iType)
+void clBaseList::fn_vAdd(const char *szName, const char *szAddress, int iPort, int iType)
 {
-    clDBInfo *po_Info = new clDBInfo(szName, szAddress, iPort, iType, m_a33_cName);
-
-    push_back(po_Info);
-    return true;
+    push_back(new clDBInfo(szName, szAddress, iPort, iType, m_a33_cName));
 }
 
 /* 0x005624C0 */
-int clBaseList::fn_iSend(unsigned char ucMode, unsigned char ucType, clDataList *po_Data)
+int clBaseList::fn_iSend(bool bAnswer, unsigned char ucType, clDataList *po_Data)
 {
     if (m_poMain)
-        return m_poMain->fn_iSend(ucMode, ucType, po_Data);
+        return m_poMain->fn_iSend(bAnswer, ucType, po_Data);
     return 0;
 }
 
 /* 0x005624F0 */
 bool clBaseList::fn_bGetAnswer(int iId, unsigned char *p_ucType, clDataList *po_Data)
 {
-    if (m_poMain)
-        return m_poMain->fn_bGetAnswer(iId, p_ucType, po_Data);
-    return false;
-}
-
-/* 0x00562510 */
-clDBInfo *clBaseList::fn_poFindFirst(int iFirst, int iType)
-{
-    m_iPos = 0;
-    if (iFirst > (int)size())
-        return NULL;
-
-    iterator oIt = begin();
-
-    while (m_iPos < iFirst)
-    {
-        m_iPos++;
-        ++oIt;
-    }
-    for (; oIt != end(); ++oIt)
-    {
-        m_iPos++;
-        if ((*oIt)->m_iType == iType)
-            return *oIt;
-    }
-    return NULL;
-}
-
-/* 0x00562590 */
-clDBInfo *clBaseList::fn_poFindNext(int iType)
-{
-    return fn_poFindFirst(m_iPos, iType);
+    return m_poMain && m_poMain->fn_bGetAnswer(iId, p_ucType, po_Data);
 }
 
 /* 0x005625B0 */
-bool clBaseList::fn_bCheck(clDBConnection *po_Base)
+bool clBaseList::fn_bCheck(void)
 {
-    if (po_Base == NULL)
+    if (m_poMain == NULL)
         return false;
-    if (!po_Base->fn_bUpdate())
-    {
-        if (po_Base->m_bConnected)
-        {
-            NET_g_poTraces->fn_bTraceText(0, po_Base->m_a32_cName, "DATABASE", "ERROR", "Disconnection with database");
-            po_Base->m_bConnected = false;
-        }
-        return false;
-    }
-    return true;
-}
-
-/* 0x00562620 */
-clDBConnection *clBaseList::fn_poConnect(int iType)
-{
-    clDBInfo *po_Info = fn_poFindFirst(0, iType);
-
-    while (po_Info)
-    {
-        clDBConnection *po_Base = new clDBConnection(po_Info->m_a32_cName, po_Info->m_a129_cAddress, po_Info->m_iPort, po_Info->m_iType, po_Info->m_a33_cUser);
-
-        if (po_Base->fn_bUpdate())
-            return po_Base;
-        delete po_Base;
-        po_Info = fn_poFindNext(iType);
-    }
-    return NULL;
-}
-
-/* 0x00562730 */
-bool clBaseList::fn_bClose(clDBConnection **p_po_Base)
-{
-    if (*p_po_Base)
-    {
-        (*p_po_Base)->fn_bEmptyQueues();
-        (*p_po_Base)->fn_bClose();
-        delete *p_po_Base;
-        *p_po_Base = NULL;
+    if (m_poMain->fn_bUpdate())
         return true;
+    if (m_poMain->m_bConnected)
+    {
+        NET_g_poTraces->fn_bTraceText(0, m_poMain->m_oInfo.m_a32_cName, "DATABASE", "ERROR", "Disconnection with database");
+        m_poMain->m_bConnected = false;
     }
     return false;
 }
 
-/* 0x00562820 */
-void clBaseList::fn_vDeleteOldAnswers(void)
+/* 0x00562620 */
+/* the first base of this kind that answers takes the place of the one in use */
+bool clBaseList::fn_bConnect(int iType)
+{
+    for (iterator oIt = begin(); oIt != end(); ++oIt)
+    {
+        if ((*oIt)->m_iType == iType)
+        {
+            clDBConnection *po_Base = new clDBConnection(*oIt);
+
+            if (po_Base->fn_bUpdate())
+            {
+                fn_vClose();
+                m_poMain = po_Base;
+                m_ucState = iType;
+                return true;
+            }
+            delete po_Base;
+        }
+    }
+    return false;
+}
+
+/* 0x00562730 */
+void clBaseList::fn_vClose(void)
 {
     if (m_poMain)
-        m_poMain->fn_vDeleteOldAnswers();
+    {
+        m_poMain->fn_bEmptyQueues();
+        m_poMain->fn_bClose();
+        delete m_poMain;
+        m_poMain = NULL;
+    }
 }

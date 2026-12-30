@@ -6,59 +6,22 @@ bool clGameModule::fn_bUpdateBases(void)
 {
     if (m_poBases == NULL)
         return false;
-    m_poBases->fn_bUpdate();
-    m_poBases->fn_bReceive();
-    if (!fn_bUpdateScoreQueries())
-        return false;
-    return fn_bUpdateProcQueries();
-}
-
-/* 0x0055F710 */
-bool clGameModule::fn_bUpdateProcQueries(void)
-{
-    clPointerList<clAsyncDBQuery *>::iterator oIt = m_oProcQueries.begin();
-
-    while (oIt != m_oProcQueries.end())
-    {
-        clDBResult oResult;
-
-        switch ((*oIt)->fn_iUpdate(m_poBases, &oResult))
-        {
-        case -1:
-            oIt = m_oProcQueries.erase(oIt);
-            break;
-        case -2:
-            m_poBases->fn_vSetState(4);
-            oIt = m_oProcQueries.erase(oIt);
-            break;
-        case 1:
-            fn_bAddResult(new clSimpleResultSet((*oIt)->fn_iGetQuery(), &oResult));
-            oIt = m_oProcQueries.erase(oIt);
-            break;
-        case 0:
-            ++oIt;
-            break;
-        default:
-            ++oIt;
-            break;
-        }
-    }
+    m_poBases->fn_vUpdate();
+    m_poBases->fn_vReceive();
+    fn_vUpdateScoreQueries();
     return true;
 }
 
 /* 0x0055F870 */
-bool clGameModule::fn_bUpdateScoreQueries(void)
+void clGameModule::fn_vUpdateScoreQueries(void)
 {
     char  szName[16];
     int   iSize;
-    int   iPlayer;
     char *p_cData;
 
-    if (m_poScores == NULL)
-        return false;
     while ((p_cData = m_poScores->fn_p_cGetFinishedPlayer(szName, &iSize)) != NULL)
     {
-        fn_bAddQuery(m_poValues->fn_poNewSetQuery(m_poBases, 0, szName, p_cData));
+        fn_bAddQuery(m_poValues->fn_poNewSetQuery(szName, p_cData, iSize));
         NET_fn_vFree(p_cData);
     }
 
@@ -67,55 +30,36 @@ bool clGameModule::fn_bUpdateScoreQueries(void)
     while (oIt != m_oQueries.end())
     {
         clDBResult oResult;
+        bool       bAnswer = (*oIt)->m_bAnswer;
+        int        iAnswer = (*oIt)->fn_iUpdate(m_poBases, &oResult);
 
-        if ((*oIt)->m_ucMode == 2)
+        if (bAnswer)
         {
-            (*oIt)->fn_iUpdate(m_poBases, &oResult);
-            oIt = m_oQueries.erase(oIt);
-        }
-        else
-        {
-            iPlayer = ((clGetInfoQuery *)*oIt)->fn_iGetPlayer();
-            switch ((*oIt)->fn_iUpdate(m_poBases, &oResult))
-            {
-            case -1:
-                p_cData = m_poValues->m_poGet->fn_p_cGetData(&iSize);
-                oIt = m_oQueries.erase(oIt);
-                break;
-            case -2:
-                p_cData = m_poValues->m_poGet->fn_p_cGetData(&iSize);
-                m_poBases->fn_vSetState(4);
-                oIt = m_oQueries.erase(oIt);
-                break;
-            case 1:
-                if (oResult.m_uiNbRows > 0)
-                {
-                    clData *po_Row = oResult.fn_poGetRow(0);
+            int iPlayer = ((clGetInfoQuery *)*oIt)->m_iPlayer;
 
-                    m_poValues->m_poSet->fn_vReadRow((clDataList *)po_Row, szName);
-                    p_cData = m_poValues->m_poSet->fn_p_cGetData(&iSize);
-                }
-                else
-                    p_cData = m_poValues->m_poGet->fn_p_cGetData(&iSize);
-                oIt = m_oQueries.erase(oIt);
-                break;
-            case 0:
-                ++oIt;
-                break;
-            default:
-                ++oIt;
-                break;
-            }
-            if (p_cData)
+            if (iAnswer == 0)
             {
-                printf("Player:ID: %d SIZE=%d\n", iPlayer, iSize);
-                m_poScores->fn_bSetScore(iPlayer, iPlayer, p_cData, iSize);
-                fn_bSendPlayerInfos(iPlayer, iPlayer);
-                fn_vAddMessage(0, NET_eEvent_PlayerInfos, (char *)&iPlayer, sizeof(unsigned short));
-                NET_fn_vFree(p_cData);
-                p_cData = NULL;
+                ++oIt;
+                continue;
             }
+            if (iAnswer == -2)
+                m_poBases->fn_vSetState(NET_eBase_Lost);
+
+            clDataList *po_Row = iAnswer == 1 ? oResult.fn_poGetRow(0) : NULL;
+
+            /* without an answer the player gets the default values */
+            if (po_Row)
+            {
+                m_poValues->m_poSet->fn_vReadRow(po_Row);
+                p_cData = m_poValues->m_poSet->fn_p_cGetData(&iSize);
+            }
+            else
+                p_cData = m_poValues->m_poGet->fn_p_cGetData(&iSize);
+            m_poScores->fn_bSetScore(iPlayer, iPlayer, p_cData, iSize);
+            fn_bSendPlayerInfos(iPlayer, iPlayer);
+            fn_vAddMessage(0, NET_eEvent_PlayerInfos, (char *)&iPlayer, sizeof(unsigned short));
+            NET_fn_vFree(p_cData);
         }
+        oIt = m_oQueries.erase(oIt);
     }
-    return true;
 }
