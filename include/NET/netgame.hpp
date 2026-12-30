@@ -73,7 +73,6 @@ public:
     virtual void fv_vGroupSzData(int iId, char *szData);
     virtual ~clSessionCB();
     void fn_vSetBeginGame(void (*pf_vCallback)(unsigned char, int, int));
-    void FUN_004A6370(void (*pf_vCallback)(unsigned char, int, int, char *, char *, char *, int));
     void fn_vSetCreateSession(void (*pf_vCallback)(unsigned char, int, char *, int));
     void fn_vSetDeleteBasicGroup(void (*pf_vCallback)(int));
     void fn_vSetGroupData(void (*pf_vCallback)(int, char *, int));
@@ -125,70 +124,6 @@ public:
     void (*m_pf_vDisconnected)(void);
     void (*m_pf_vSetGroupSzData)(unsigned char, int, int);
     void (*m_pf_vGroupSzData)(int, char *);
-};
-
-class clFriendsCallbacks
-{
-public:
-    virtual void fv_vUnknown0(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown4(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown5(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, int iUnknown7, int iUnknown8, int iUnknown9, int iUnknown10, int iUnknown11, int iUnknown12, int iUnknown13) = 0;
-    virtual void fv_vUnknown6(int iUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown7(int iUnknown0) = 0;
-    virtual void fv_vUnknown8(int iUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown9(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown10(int iUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown11(unsigned char ucUnknown0, int iUnknown1, int iUnknown2) = 0;
-    virtual void fv_vUnknown12(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown13(unsigned char ucUnknown0, int iUnknown1) = 0;
-    virtual void fv_vUnknown14(int iUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4) = 0;
-    virtual void fv_vUnknown15(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, int iUnknown3) = 0;
-    virtual void fv_vUnknown16(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4) = 0;
-};
-
-class clFriendsCB : public virtual ExtAlloc::OverrideAllocOperators, public clFriendsCallbacks
-{
-public:
-    clFriendsCB(void);
-    virtual void fv_vUnknown0(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown4(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown5(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, int iUnknown7, int iUnknown8, int iUnknown9, int iUnknown10, int iUnknown11, int iUnknown12, int iUnknown13);
-    virtual void fv_vUnknown6(int iUnknown0, int iUnknown1);
-    virtual void fv_vUnknown7(int iUnknown0);
-    virtual void fv_vUnknown8(int iUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown9(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown10(int iUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown11(unsigned char ucUnknown0, int iUnknown1, int iUnknown2);
-    virtual void fv_vUnknown12(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown13(unsigned char ucUnknown0, int iUnknown1);
-    virtual void fv_vUnknown14(int iUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4);
-    virtual void fv_vUnknown15(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, int iUnknown3);
-    virtual void fv_vUnknown16(unsigned char ucUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4);
-    virtual ~clFriendsCB();
-
-    void (*m_pf_vUnknown0)(unsigned char, int);
-    void (*m_pf_vUnknown1)(unsigned char, int, int);
-    void (*m_pf_vUnknown2)(unsigned char, int, int);
-    void (*m_pf_vUnknown3)(unsigned char, int, int);
-    void (*m_pf_vUnknown4)(unsigned char, int, int);
-    void (*m_pf_vUnknown5)(unsigned char, int, int, int, int, int, int, int, int, int, int, int, int, int);
-    void (*m_pf_vUnknown6)(int, int);
-    void (*m_pf_vUnknown7)(int);
-    void (*m_pf_vUnknown8)(int, int, int);
-    void (*m_pf_vUnknown9)(unsigned char, int, int);
-    void (*m_pf_vUnknown10)(int, int, int);
-    void (*m_pf_vUnknown11)(unsigned char, int, int);
-    void (*m_pf_vUnknown12)(unsigned char, int);
-    void (*m_pf_vUnknown13)(unsigned char, int);
-    void (*m_pf_vUnknown14)(int, int, int, int, int);
-    void (*m_pf_vUnknown15)(unsigned char, int, int, int);
-    void (*m_pf_vUnknown16)(unsigned char, int, int, int, int);
 };
 
 class clLoginCallbacks
@@ -742,24 +677,6 @@ public:
     clLoginCB        *m_poCallbacks;
 };
 
-class clOnlineFriends : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    clOnlineFriends(void) : m_poMessage(NULL), m_poConnection(NULL)
-    {
-        m_poCallbacks = new clFriendsCB;
-    }
-    ~clOnlineFriends()
-    {
-        delete m_poMessage;
-        delete m_poCallbacks;
-    }
-    CCurMessage *m_poMessage;
-    CConnection *m_poConnection;
-    CMsgQueue        *m_poQueue;
-    clFriendsCB      *m_poCallbacks;
-};
-
 class CConnectionList : public clPointerList<CConnection *>
 {
 public:
@@ -1043,8 +960,6 @@ public:
     CCurMessage *m_poMessage;
     CMsgQueue        *m_poLoginQueue;
     clOnlineLogin *m_poLogin;
-    CMsgQueue         m_oFriendsQueue;
-    clOnlineFriends *m_poFriends;
     CMsgQueue         m_oSessionQueue;
     clOnlineSession *m_poSession;
 };

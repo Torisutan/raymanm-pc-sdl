@@ -13,7 +13,6 @@ clOnlineClient::clOnlineClient(void)
     strcpy(m_a16_cName, "");
     m_poLoginQueue = new CMsgQueue;
     m_poLogin = new clOnlineLogin;
-    m_poFriends = new clOnlineFriends;
     m_poSession = new clOnlineSession;
 }
 
@@ -24,7 +23,6 @@ clOnlineClient::~clOnlineClient()
     delete m_poMessage;
     delete m_poLoginQueue;
     delete m_poLogin;
-    delete m_poFriends;
     delete m_poSession;
 }
 
@@ -151,26 +149,6 @@ int clOnlineClient::fn_iSortMessage(void)
     case NET_eGS_LOGIN:
     case NET_eGS_SYSTEMPAGE:
         m_poLoginQueue->fn_vAddMessage(m_poMessage);
-        m_poMessage = NULL;
-        break;
-    case NET_eGS_SEARCHPLAYER:
-    case NET_eGS_UPDATEFRIEND:
-    case NET_eGS_ADDFRIEND:
-    case NET_eGS_DELFRIEND:
-    case NET_eGS_LOGINFRIENDS:
-    case NET_eGS_ADDIGNOREFRIEND:
-    case NET_eGS_DELIGNOREFRIEND:
-    case NET_eGS_STATUSCHANGE:
-    case NET_eGS_IGNOREFRIEND:
-    case NET_eGS_GETSESSION:
-    case NET_eGS_PAGEPLAYER:
-    case NET_eGS_PEERMSG:
-    case NET_eGS_PEERPLAYER:
-    case NET_eGS_PAGER:
-    case NET_eGS_CHANGEFRIEND:
-    case 152:       /* no name in the program */
-    case 200:
-        m_oFriendsQueue.fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
     case NET_eGS_GROUPINFO:
