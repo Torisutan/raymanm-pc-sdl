@@ -810,66 +810,34 @@ class CServerPingEx : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     CServerPingEx(void);
-    virtual ~CServerPingEx();
-    int fn_iPing(unsigned long ulAddress, unsigned long ulTimeout, SDL_Semaphore *hStop);
+    ~CServerPingEx();
+    void fn_vStart(const char *szAddress, int *p_iResult);
+    void fn_vStop(void);
+    int          *m_p_iResult;
+    unsigned long m_ulAddress;
+    SDL_Thread   *m_hThread;
 };
 
-class clPingThread : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    clPingThread(void);
-    ~clPingThread();
-    bool fn_bStart(void);
-    bool fn_bRelease(void);
-    bool fn_bInit(const char *szAddress, int *p_iResult);
-    bool fn_bFindAddress(const char *szAddress);
-    bool fn_bEnd(int iResult);
-    bool fn_bStop(void);
-    bool           m_bStarted;
-    SDL_Semaphore *m_hMutex;    /* of 1: a mutex that can be waited for with a time limit */
-    SDL_Semaphore *m_hStop;
-    SDL_Semaphore *m_hStopped;
-    int           *m_p_iResult;
-    unsigned long  m_ulAddress;
-    SDL_Thread    *m_hThread;
-};
+/* the answers of one server: the last NET_C_iNbPings, in milliseconds, or below 0 */
+#define NET_C_iNbPings  5
 
 class clPingServer : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    clPingServer(int iNb, const char *szAddress, const char *szName, int iId);
-    ~clPingServer();
-    bool fn_bPing(void);
-    tString           m_oName;
-    int               m_iId;
-    tString           m_oAddress;
-    int               m_iValue20;
-    int               m_iCurrent;
-    int               m_iNb;
-    int              *m_p_iResults;
-    clPingThread *m_p_oThreads;
+    clPingServer(const char *szAddress);
+    void fn_vPing(void);
+    tString       m_oAddress;
+    int           m_iCurrent;
+    int           m_a_iResults[NET_C_iNbPings];
+    CServerPingEx m_a_oPings[NET_C_iNbPings];
 };
 
-class clPingList : public ExtAlloc::map<tString, clPingServer *>
+/* by the number of the arena */
+class clPingList : public clPointerMap<int, clPingServer *>
 {
 public:
-    clPingList(void);
-    ~clPingList();
-    bool fn_bAdd(char *szName, char *szAddress, int iId);
-    void fn_vDeleteAll(void);
+    void fn_vAdd(int iId, const char *szAddress, int iNb);
     void fn_vPingAll(void);
-    void fn_vClear(void);
-    void fn_vRemoveId(int iId);
-    void fn_vRemove(const char *szName);
-    bool fn_bPingId(int iId, int iNb);
-    bool fn_bPing(const char *szName, int iNb);
-    ExtAlloc::map<int, tString> m_oNames;
-};
-
-class clArenaPingList : public clPingList
-{
-public:
-    clArenaPingList(void) {}
 };
 
 class CArenaConnectionList : public CConnectionList
@@ -899,7 +867,7 @@ public:
     ExtAlloc::list<clArenaMessage *>      m_oWaiting;
     ExtAlloc::map<int, clGroupEnd *>  m_oEnds;
     ExtAlloc::list<int>                     m_oEnded;
-    clArenaPingList                        m_oPings;
+    clPingList                             m_oPings;
     ExtAlloc::map<int, clArena>    m_oArenas;
     char                                    m_a36_cName[36];
     CConnection                       *m_poConnection;

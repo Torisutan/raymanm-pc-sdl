@@ -67,6 +67,9 @@
 | 63 | `NET/netgameclient.cpp`, `netgamequeue.cpp`, `netgamelobby.cpp`, answers of the online service and names given to it | An answer without the number of the message it belongs to is sorted by whatever stands in memory, and a name that fills its place has no end. | Such an answer belongs to nothing and is deleted; names are cut with their end. |
 | 64 | `NET/netgamearena.cpp` `fn_bUpdateArenas`, second session of the online service | The time since when there is no arena is kept when a session is stopped: the next one, begun more than 15 seconds later, is given up at once. | A new list of arenas starts its own time. |
 | 65 | `NET/netgamelogin.cpp`, `netgamesession.cpp`, answers of the online service | When the service refuses, the callback gets the texts and numbers of the good answer all the same, and nobody has filled them: texts without an end. | They are empty and 0. |
+| 66 | `NET/netgameping.cpp`, ping of the arenas | The servers are looked up by name: of two arenas with one name the second is lost, with its memory. A ping that is given up takes its object away while its thread still uses it. | They are looked up by number; the end of the thread is waited for, 2 seconds at most. |
+| 67 | `NET/netgamedb*.cpp`, `netgamehostdb.cpp`, players' values in the data base | An answer without a row is read all the same; values shorter than their place are read on behind their end, both from the settings and from the answer; names and numbers without an end. | What is missing is 0, what is too long is cut. Without a row the player gets the default values. |
+| 68 | `NET/netgameconfig.cpp`, settings file of the library | Names and values of up to 1023 letters are copied into places of 128; an empty value (`Key=`) is cut from before its start on. | They keep their length; an empty value is empty. |
 
 # Original bugs still open
 

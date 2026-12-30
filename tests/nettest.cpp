@@ -7,6 +7,8 @@
 #include "NET/netsharedserver.hpp"
 #include "NET/netshared.hpp"
 #include "NET/netgamesocket.hpp"
+#include "NET/netgamedb.hpp"
+#include "NET/netgameconfig.hpp"
 #include "NET/netsession.h"
 #include <stdlib.h>
 #include <map>
@@ -109,18 +111,98 @@ static void fn_vTestNumbers(void)
 /* the ping of the servers: five threads that ask this computer */
 static void fn_vTestPing(void)
 {
-    clPingServer oServer(5, "127.0.0.1", "local", 1);
+    clPingServer oServer("127.0.0.1");
     int              iPing;
     int              iWait;
 
     for (iPing = 0; iPing < 5; iPing++)
-        oServer.fn_bPing();
+        oServer.fn_vPing();
     for (iPing = 0; iPing < 5; iPing++)
     {
-        for (iWait = 0; iWait < 500 && oServer.m_p_iResults[iPing] == -1; iWait++)
+        for (iWait = 0; iWait < 500 && oServer.m_a_iResults[iPing] == -1; iWait++)
             SDL_Delay(10);
-        M_CHECK(oServer.m_p_iResults[iPing] >= 0 && oServer.m_p_iResults[iPing] < 2000, iPing, oServer.m_p_iResults[iPing]);
+        M_CHECK(oServer.m_a_iResults[iPing] >= 0 && oServer.m_a_iResults[iPing] < 2000, iPing, oServer.m_a_iResults[iPing]);
     }
+}
+
+/* a player's values in the data base of the service: from their default texts, into a query, back from an answer */
+static void fn_vTestFields(void)
+{
+    static const unsigned char a16_ucBytes[16] = { 42, 0, 0, 0, 0, 0, 0xC0, 0x3F, 'a', 'b', 'c', 'd', 1, 2, 255, 0 };
+    clFieldList oFields("SetInfo", "GetInfo");
+    clDataList  oQuery, oValues, oRow, oShort;
+    clDataBin   oText;
+    clDBResult  oResult;
+    int         iSize, iValue;
+    char       *p_cData;
+
+    oFields.fn_vAdd("Wins", NET_eField_Long, "42", 0);
+    oFields.fn_vAdd("Best", NET_eField_Float, "1.5", 0);
+    oFields.fn_vAdd("Team, with a name that is longer than its place", NET_eField_String, "abcdefgh", 4);
+    oFields.fn_vAdd("Flags", NET_eField_Bin, "1-2--255", 4);
+    p_cData = oFields.fn_p_cGetData(&iSize);
+    M_CHECK(iSize == 16 && memcmp(p_cData, a16_ucBytes, 16) == 0, iSize, 0);
+    NET_fn_vFree(p_cData);
+
+    clSetInfoQuery oSet("Rayman", &oFields);
+
+    M_CHECK(!oSet.m_bAnswer && oSet.m_oText == "{call SetInfo(?, ?, ?, ?, ?)}", oSet.m_oText.size(), 0);
+    oSet.fn_vGetData(&oQuery);
+    M_CHECK(oQuery.fn_bGetDataBin(&oText, 2) && oQuery.fn_bGetList(&oValues, 3) && oValues.size() == 25, oValues.size(), 0);
+    M_CHECK(oValues.fn_bGetInt(&iValue, 17) && iValue == 4, iValue, 0);      /* a text that fills its place */
+    M_CHECK(oValues.fn_bGetDataBin(&oText, 24) && oText.size() == 4 && memcmp(oText.data(), a16_ucBytes + 12, 4) == 0, oText.size(), 0);
+
+    clFieldList    oNone("", "");
+    clSetInfoQuery oNoSet("Rayman", &oNone);
+
+    M_CHECK(!oNoSet.m_bAnswer && oNoSet.m_oText.empty(), 0, 0);
+
+    /* an answer with too much and too little */
+    oRow.fn_vAddBytes("Rayman", 6);
+    oRow.fn_vAddBytes("-7", 2);
+    oRow.fn_vAddBytes("0.25", 4);
+    oRow.fn_vAddBytes("abcdefgh", 8);
+    oRow.fn_vAddBytes("\5", 1);
+    oFields.fn_vReadRow(&oRow);
+    p_cData = oFields.fn_p_cGetData(&iSize);
+    M_CHECK(*(int *)p_cData == -7 && *(float *)(p_cData + 4) == 0.25f, *(int *)p_cData, 0);
+    M_CHECK(memcmp(p_cData + 8, "abcd\5\0\0", 8) == 0, p_cData[8], p_cData[12]);
+    NET_fn_vFree(p_cData);
+    oFields.fn_vReadRow(&oShort);
+    oFields.fn_vSetData((const char *)a16_ucBytes, 6);
+    p_cData = oFields.fn_p_cGetData(&iSize);
+    M_CHECK(memcmp(p_cData, a16_ucBytes, 6) == 0 && p_cData[8] == 0 && p_cData[12] == 0, p_cData[8], p_cData[12]);
+    NET_fn_vFree(p_cData);
+    M_CHECK(!oResult.fn_bRead(&oRow) && oResult.fn_poGetRow(0) == NULL, 0, 0);
+    fn_vCount("data base: fields");
+}
+
+/* a settings file: values that are empty, too long, or in no section */
+static void fn_vTestConfig(void)
+{
+    std::string oLong(600, 'v');
+    char        szFile[40], szText[16];
+    FILE       *p_stFile;
+
+    sprintf(szFile, "nettest%lx.ini", (unsigned long)SDL_GetPerformanceCounter());
+    p_stFile = fopen(szFile, "w");
+    fprintf(p_stFile, "Lost=1\n[First]\nEmpty=\n=\nNumber=12 \nLong=%s\n%s=5\n[%s]\nNumber=3\n[Open\n", oLong.c_str(), oLong.c_str(), oLong.c_str());
+    fclose(p_stFile);
+
+    clConfigFile oConfig(szFile);
+
+    remove(szFile);
+    M_CHECK(oConfig.fn_iGetInt("First", "Number", 0) == 12, 0, 0);
+    M_CHECK(oConfig.fn_iGetInt("First", "Empty", 8) == 8 && oConfig.fn_iGetInt("First", "Lost", 9) == 9, 0, 0);
+    M_CHECK(oConfig.fn_iGetInt("First", oLong.c_str(), 0) == 5 && oConfig.fn_iGetInt(oLong.c_str(), "Number", 0) == 3, 0, 0);
+    oConfig.fn_vGetText("First", "Long", "", szText, sizeof(szText));
+    M_CHECK(strcmp(szText, "vvvvvvvvvvvvvvv") == 0, strlen(szText), 0);
+    oConfig.fn_vGetText("None", "Long", oLong.c_str(), szText, sizeof(szText));
+    M_CHECK(strcmp(szText, "vvvvvvvvvvvvvvv") == 0, strlen(szText), 0);
+    oConfig.fn_vSetText("None", "Key", "new");
+    oConfig.fn_vGetText("None", "Key", "", szText, sizeof(szText));
+    M_CHECK(strcmp(szText, "new") == 0, 0, 0);
+    fn_vCount("settings file");
 }
 
 static void fn_vTestSections(void)
@@ -1207,6 +1289,8 @@ int main(void)
     fn_vTestNumbers();
     fn_vTestSections();
     fn_vTestPing();
+    fn_vTestFields();
+    fn_vTestConfig();
     fn_vTestData();
     fn_vTestMessages();
     fn_vTestOnline();
