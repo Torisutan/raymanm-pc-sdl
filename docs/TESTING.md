@@ -10,8 +10,8 @@ actors their matrices, game values and designer variables). Time is virtual, 1/6
 others and take neither focus nor mouse. The harness is `src/app/regress.c`; it does nothing without `RM_REGRESS_OUT`.
 Runs use a copy of the game data in `build/game` and a folder of their own in `build/run`, without the videos.
 
-Rayman Arena: `--arena` takes the data in `build/arena` and the scenarios `race` and `battle` of `tools/scenarios/arena`; `levels` visits
-its 29 levels. There are no lines of the original program yet: one compiler's (`--save DIR`) are compared with the others' (`--against DIR`).
+Rayman Arena: `--arena` takes the data in `build/arena` and the scenarios of `tools/scenarios/arena`; `levels` visits
+its 29 levels. `tests/baseline/arena` holds the lines of the original program, for the LAN scenarios the port's own.
 
 Not covered: sound output (runs are silent but do play; how it was compared: State in `docs/PLAN.md`), the picture (look at `--shots`), saving. Sound plays in real time while the engine runs faster.
 The sound library's own random draws are therefore kept apart from the engine's (`tools/ref/hook.c`), and an AI script
@@ -25,7 +25,8 @@ menu. `level-NAME` is one level alone. Not reached: the game modes other than ra
 through the menus of `race`. At the change of level the harness does what the developers' menu does (`docs/NETWORK.md`): opens a
 game, finds it by broadcast, joins, and starts the level with `itribe_gamemode` 6. From there on the instances take turns, a
 frame each, so that a run gives the same lines every time. Each instance has its own loopback address, and each run its own
-group of them, so runs side by side do not meet. `build/run/BUILD.lan-N.K/packets.txt` holds every packet sent and received.
+group of them, so runs side by side do not meet: packets from another group's addresses are dropped.
+`build/run/BUILD.lan-N.K/packets.txt` holds every packet sent and received.
 
 | LAN scenario | What happens |
 |---|---|
@@ -34,9 +35,19 @@ group of them, so runs side by side do not meet. `build/run/BUILD.lan-N.K/packet
 | `lan-lost` | the client's program ends without a word at frame 3000 |
 | `lan-nohost` | the same for the host |
 
-They record what the original does, its bugs included (`docs/BUGS.md`). Leaving by the pause menu has no scenario: the
+Those of Rayman M record what the original does, its bugs included (`docs/BUGS.md`). Leaving by the pause menu has no scenario: the
 reference crashes there. For the laps the script places the players around the finish line (`FRAME =X_Y_Z`); `I:` before a line
 is for one instance only, and `FRAME END` ends an instance like a crash.
+
+Rayman Arena has a LAN menu, so its scenarios need no help of the harness ("net 2 menu" in the first line): the menu creates, finds and
+joins the session. The instances take turns from the first frame on. While the client waits to join, its frames stand still and the host's go
+on: from then on its clock is about 0.65 s ahead of the host's at the same frame. The original program cannot run them (`docs/NETWORK.md`, type 4),
+their lines are the port's own.
+
+| LAN scenario of Rayman Arena | What happens |
+|---|---|
+| `lan-race` | two races of three laps in First Ruins, one after the other: the host wins the first, the client the second; result, podium, back to the list each time |
+| `lan-battle` | a battle for five lums in Shadow Plain to its result, back to the list |
 
 `--peer EXE` runs another build as the client: the port and the reference play together and give the lines of the baseline,
 whichever of them is the host.
@@ -138,7 +149,7 @@ later it uses SDL, which VC6 cannot read.
 
 For Rayman Arena the reference is its original program, `build/arena/R_Arena.exe`, unchanged: `python -I tools/ref/arena.py` makes the
 harness a `dinput8.dll`, a library the program loads by itself, which `regress.py` puts beside it. The harness reads the engine at the
-addresses in `tools/ref/arena.h`; no LAN games yet. `tests/baseline/arena` are its lines.
+addresses in `tools/ref/arena.h`; no LAN games. `tests/baseline/arena` are its lines, those of `lan-*` excepted.
 
     python -I tools/regress.py build/arena/R_Arena.exe --arena race battle levels --against tests/baseline/arena
 

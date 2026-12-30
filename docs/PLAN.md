@@ -187,7 +187,12 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] names: `AI`, `GLI`, `FIL`, the small ones, `GAM`, `SND`; declarations nothing defines
   - [x] clean-up of `GAM` and `SND`: values nothing reads, functions without content, members nobody uses
   - [x] branches of compile switches nothing sets (debug memory, editor, N64, DS and other systems)
-- [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
+- [x] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
+  - [x] the commands of its LAN menu: each player's value (the characters chosen), number of players, the game's parameters as numbers, numbers shared out anew
+  - [x] the change of level: every machine clears its shared objects before the next level loads (procedure 769, condition 183); the common time
+  - [x] the results of a match (procedure 771, function 443): the answer of Ubi's service, which is gone, is always "not accepted"
+  - [x] a session of the other edition is not listed and not joined
+  - [x] LAN scenarios for Arena: a race and a battle from the menu to the end, a second race; the same in all builds and between them
 - [x] calls of SDL and of the system (its texts and numbers, `SDL_stdinc.h`, count as C library and may stay) moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [x] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/Render.h` (textures, pictures), so that another system's
       renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
@@ -201,6 +206,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] LAN entry in the main menu, in the front end's own style (see State)
 - [ ] ping without `ICMP.dll`
 - [ ] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
+- [ ] the original's network bugs still open in `docs/BUGS.md` repaired: the host never hears that a player has left, leaving by the pause menu
+      ends no session, "Restart the level" waits for ever (Rayman M's race, Rayman Arena's battle)
 - [ ] behaviour under delay, loss and disconnects measured
 - [ ] proof: Windows against Linux LAN game; fuzz run without findings; retail compatibility stated either way
 
@@ -232,11 +239,12 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 3: its network code and LAN menu. Step 2 is done: all 29 levels run; ten runs equal the original program's in every frame. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, LAN packets the same on every system. Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu
+  plays a race, a second one and a battle and comes back to its list; "Restart the level" after a battle does not work yet. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
-  `docs/BUGS.md`: the host never hears that a player has left, a second race does not start.
+  `docs/BUGS.md`: the host never hears that a player has left, a second race of Rayman M does not start.
 - **SSE bit-identical:** the precision stands in the source (`double` where the original kept a value on the FPU stack, a rounding where
   it stored one), so no compiler option is needed. MSVC and clang give the reference's line in every frame of the 12 scenario runs
   and the sweep of all 29 levels, and `tools/mathtest.py` compares 68 functions and tables with the original compiler's code, 20000 records
@@ -253,7 +261,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   allocation of its own: no findings.
   The crash of the sound thread seen on Linux was never caught again: two faults were found where it happened and repaired (`docs/BUGS.md`),
   and 36 of 36 runs passed after that. If it comes back, it had another cause.
-- Tests need the computer to themselves: next to a compiler build all 12 scenario runs ran into their time limit.
+- Tests are slow next to other programs, but right: a run counts as hung when it stands still, not when it takes long.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
   the PC version of Rayman Arena had a LAN menu, its pages are described in `docs/NETWORK.md`. The Xbox version
   of Arena has none. An earlier main menu of Rayman M had "OFFLINE", "OPTIONS" and "ONLINE" (`docs/NETWORK.md`): the entry goes there. So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'
