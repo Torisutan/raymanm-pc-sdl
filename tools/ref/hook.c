@@ -513,15 +513,21 @@ static int WINAPI fn_WSAIoctl(SOCKET s, DWORD c, LPVOID in, DWORD n, LPVOID out,
                               LPWSAOVERLAPPED_COMPLETION_ROUTINE f)
 {
     INTERFACE_INFO *p_st = (INTERFACE_INFO *)out;
+    int i, iNb;
     REAL("ws2_32.dll", "WSAIoctl", int, WSAAPI, (SOCKET, DWORD, LPVOID, DWORD, LPVOID, DWORD, LPDWORD, LPWSAOVERLAPPED, LPWSAOVERLAPPED_COMPLETION_ROUTINE));
 
     if (!REGRESS_fn_bActive() || REGRESS_fn_ulNetAddress() == 0 || c != SIO_GET_INTERFACE_LIST)
         return pfn(s, c, in, n, out, m, p_ul, o, f);
-    memset(p_st, 0, sizeof(*p_st));
-    p_st->iiAddress.AddressIn.sin_family = p_st->iiNetmask.AddressIn.sin_family = AF_INET;
-    p_st->iiAddress.AddressIn.sin_addr.s_addr = REGRESS_fn_ulNetAddress();
-    p_st->iiNetmask.AddressIn.sin_addr.s_addr = 0x000000FF;
-    *p_ul = sizeof(*p_st);
+    iNb = getenv("RM_REGRESS_NETWORKS") != NULL ? 2 : 1; /* the second: the same address + 100 */
+    memset(p_st, 0, iNb * sizeof(*p_st));
+    for (i = 0; i < iNb; i++)
+    {
+        p_st[i].iiFlags = IFF_UP;
+        p_st[i].iiAddress.AddressIn.sin_family = p_st[i].iiNetmask.AddressIn.sin_family = AF_INET;
+        p_st[i].iiAddress.AddressIn.sin_addr.s_addr = REGRESS_fn_ulNetAddress() + (i * 100UL << 24);
+        p_st[i].iiNetmask.AddressIn.sin_addr.s_addr = 0x000000FF;
+    }
+    *p_ul = iNb * sizeof(*p_st);
     WSASetLastError(0);
     return 0;
 }

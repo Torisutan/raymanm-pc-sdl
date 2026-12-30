@@ -43,7 +43,7 @@ public:
     bool  fn_bOpen(unsigned short uwPort);
     bool  fn_bOpenShared(unsigned short uwPort, const char *szAddress);
     bool  fn_bConnect(const char *szAddress, unsigned short uwPort);
-    bool  fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort);
+    bool  fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort, const char *szOwnAddress);
     bool  fn_bClose(void);
     bool  fn_bSend(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort);
     char *fn_p_cReceive(unsigned long *p_ulAddress, unsigned short *p_uwPort, int *p_iSize);

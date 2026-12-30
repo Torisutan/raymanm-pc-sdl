@@ -50,8 +50,8 @@ bool NET_fn_bOnlineSetArenasLost(void (*pf_vCallback)(void));
 void NET_fn_vOnlineCreate(void);
 bool NET_fn_bOnlineDelete(void);
 
-typedef void (*tdfnLanGame)(char *szSessionName, char *szGameName, char *szAddress, unsigned short uwPort, char *szParameters, int iNbPlayers, int iReserved1, int iNbMaxPlayers, int iReserved2);
-int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddress, const char *szMask);
+typedef void (*tdfnLanGame)(char *szHost, char *szSessionName, char *szGameName, char *szAddress, unsigned short uwPort, char *szParameters, int iNbPlayers, int iReserved1, int iNbMaxPlayers, int iReserved2);
+int NET_fn_iLanInit(unsigned short uwPort);
 int NET_fn_iLanClose(void);
 int NET_fn_iLanUpdate(void);
 int NET_fn_iLanStartAnnouncing(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved, unsigned short uwPort, int iInterval);
@@ -59,6 +59,7 @@ int NET_fn_iLanStopAnnouncing(void);
 int NET_fn_iLanSetGame(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved);
 int NET_fn_iLanSetNbPlayers(int iNbPlayers);
 int NET_fn_iLanAskForGames(void);
+int NET_fn_iLanAskAddress(const char *szAddress);
 int NET_fn_iLanSetGameFound(tdfnLanGame pfnGameFound);
 int NET_fn_iLanSendGame(void);
 }

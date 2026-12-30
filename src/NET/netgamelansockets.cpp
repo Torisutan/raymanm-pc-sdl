@@ -23,10 +23,14 @@ clLobbyLanSockets::~clLobbyLanSockets()
 }
 
 /* 0x004B0D00 */
-int clLobbyLanSockets::fn_iOpen(const char *szBroadcast, const char *szAddress, unsigned short uwPort)
+int clLobbyLanSockets::fn_iOpen(const tdstNetwork *p_stNetwork, unsigned short uwPort)
 {
-    strncpy(m_a129_cBroadcast, szBroadcast, 128);
-    strncpy(m_a129_cAddress, szAddress, 128);
+    struct in_addr stAddress;
+
+    stAddress.s_addr = p_stNetwork->m_ulAddress;
+    strncpy(m_a129_cAddress, inet_ntoa(stAddress), 128);
+    stAddress.s_addr = p_stNetwork->m_ulAddress | ~p_stNetwork->m_ulMask;
+    strncpy(m_a129_cBroadcast, inet_ntoa(stAddress), 128);
     m_uwPort = uwPort;
     return fn_iOpenPort(uwPort) != 0;
 }
@@ -42,7 +46,7 @@ int clLobbyLanSockets::fn_iOpenPort(unsigned short uwPort)
         return 0;
     if (m_poBroadcast->m_iState != 0)
         m_poBroadcast->fn_bClose();
-    if (m_poReceive->fn_bOpenShared(uwPort, m_a129_cAddress) && m_poBroadcast->fn_bConnectBroadcast(m_a129_cBroadcast, uwPort))
+    if (m_poReceive->fn_bOpenShared(uwPort, m_a129_cAddress) && m_poBroadcast->fn_bConnectBroadcast(m_a129_cBroadcast, uwPort, m_a129_cAddress))
         return 1;
     return 0;
 }

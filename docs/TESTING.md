@@ -65,6 +65,12 @@ taken apart by the game's own code and put together again, which must give the s
 does not send: objects made while playing, deletion, chat, dead reckoning, small variables. The order of the bytes in packets is
 checked against fixed bytes, so that a build for a big-endian system shows a mistake: run once so for 32-bit PowerPC (gcc, emulated),
 with the network code alone and stand-ins for the rest of the game.
+
+    tools/lantest.sh build/linux-gcc/nettest
+
+(Linux, half a minute, without root) hosts, finds and joins LAN games between made computers with several networks: two networks in
+common behind one where nobody is, and a router between them. `RM_REGRESS_NETWORKS=2` gives each instance of a LAN scenario on Windows two
+networks: the host's lines stay the same; the client's differ in the 14 frames around the game's appearance in its list.
 The messages of the online service go through its queues: each whole, cut off and with fields of a wrong kind. Not checked there: what the game does
 with a message, and messages 2, 3 and 4 about players beyond the recordings.
 

@@ -18,8 +18,8 @@ Where the names come from: `docs/NAMES.md`; those of the library (`netgame*`) ar
 
 ## Life cycle on a LAN
 
-1. Mode 3 (`NetSetMode` -> `fn_vSetMode`): `WSAStartup`, LAN list on UDP port 41000 (0xA028, confirmed as the port). The own address is that of
-   the first interface, or of the second if the first is 127.0.0.1.
+1. Mode 3 (`NetSetMode` -> `fn_vSetMode`): `WSAStartup`, LAN list on UDP port 41000 (0xA028, confirmed as the port). The list has sockets in
+   every network of the computer (original: in the first only). The own address is that of the network, with several 0.0.0.0, which is all.
 2. `NetSetPlayerName` sets the player's name. `NetSearchGames` empties the list of games and broadcasts a request; only games whose session name
    equals the given one are listed.
 3. Host: `NetCreateGame` announces the game, then `fn_bOpenSession(1)` makes the server (way `CServerWay`, "RAYMANMP",
@@ -97,7 +97,7 @@ All three are virtual in the harness.
 
 | What | Port |
 |---|---|
-| LAN list | UDP 41000, bound to the own address with `SO_REUSEADDR`; a second socket broadcasts, a third answers |
+| LAN list | UDP 41000, in each network bound to the address there with `SO_REUSEADDR`; a second socket broadcasts, a third answers |
 | Game | TCP from 41500 up, the first that can be bound (also with `SO_REUSEADDR`), and UDP on the TCP port + 1 |
 | Client | connects to both from any port |
 
@@ -105,10 +105,11 @@ The host drops a player after 90 s without TCP data. The client sends a keep-ali
 
 ## LAN list messages
 
-A 3-byte size (big endian), then a list `["counter-address", [type, [values]]]` in the library's list form: `[` ... `]` list,
+A 3-byte size (big endian), then a list `["address-counter", [type, [values]]]` (the port: `address-host-counter`) in the library's list form: `[` ... `]` list,
 `s` text with a final 0, `L` 32 bits in network order, `b` 32-bit size and bytes. Numbers are sent as text.
 
-- 4 and 5: request with address and port for the answer.
+- 4 and 5: request with address and port for the answer. With port 0, as the original always sends it, the answer is a broadcast; the port asks
+  the addresses of `LanAddresses` with port 41000.
 - 6: a game: session name, second text, address, port, settings (`A=B|C=D|`), four numbers (0, 0, most players, 0).
 
 ## Library messages

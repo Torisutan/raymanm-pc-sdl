@@ -3,94 +3,55 @@
 
 extern char *NET_g_szLocalAddress;
 
-/* the address of the sockets, if the options gave none: that of the network. An empty one, or 0.0.0.0 without a network, is all */
-void NET_fn_vInitLocalAddress(void)
+/* 0x005542A0 */
+bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask)
 {
-    unsigned long ulAddress = 0;
-    unsigned long ulMask;
+    tdstNetwork stNetwork;
 
-    if (NET_g_szLocalAddress != NULL)
-        return;
-    NET_fn_bGetNetwork(&ulAddress, &ulMask);
-    NET_g_szLocalAddress = (char *)NET_fn_p_vMalloc(129);
-    strncpy(NET_g_szLocalAddress, inet_ntoa(*(struct in_addr *)&ulAddress), 129);
-}
-
-/* 0x00554380 */
-bool NET_fn_bGetNetworkText(char *p_cAddress, char *p_cMask)
-{
-    unsigned long ulAddress;
-    unsigned long ulMask;
-
-    if (NET_fn_bGetNetwork(&ulAddress, &ulMask))
-    {
-        strncpy(p_cAddress, inet_ntoa(*(struct in_addr *)&ulAddress), 128);
-        strncpy(p_cMask, inet_ntoa(*(struct in_addr *)&ulMask), 128);
-        return true;
-    }
-    strcpy(p_cAddress, "");
-    strcpy(p_cMask, "");
-    return false;
-}
-
-/* 0x00554410 */
-bool NET_fn_bMakeBroadcast(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadcast)
-{
-    char  a5_a4_cResult[5][4]; /* 1 to 4 are the parts */
-    char  a5_a4_cMask[5][4];
-    char  a5_a4_cAddress[5][4];
-    char  a129_cMask[129];
-    char  a129_cAddress[129];
-    char *p_cPart;
-    int   i;
-
-    strcpy(p_cBroadcast, "");
-    ulMask = ~ulMask;
-    strncpy(a129_cMask, inet_ntoa(*(struct in_addr *)&ulMask), 128);
-    strncpy(a129_cAddress, inet_ntoa(*(struct in_addr *)&ulAddress), 128);
-    p_cPart = strtok(a129_cMask, ".");
-    strncpy(a5_a4_cMask[0], p_cPart, 4);
-    i = 1;
-    while (p_cPart != NULL)
-    {
-        strncpy(a5_a4_cMask[i++], p_cPart, 4);
-        p_cPart = strtok(NULL, ".");
-    }
-    p_cPart = strtok(a129_cAddress, ".");
-    strncpy(a5_a4_cAddress[0], p_cPart, 4);
-    i = 1;
-    while (p_cPart != NULL)
-    {
-        strncpy(a5_a4_cAddress[i++], p_cPart, 4);
-        p_cPart = strtok(NULL, ".");
-    }
-    for (i = 1; i < 5; i++)
-    {
-        if (strcmp(a5_a4_cMask[i], "0") == 0)
-            strncpy(a5_a4_cResult[i], a5_a4_cAddress[i], 4);
-        else
-            strncpy(a5_a4_cResult[i], a5_a4_cMask[i], 4);
-    }
-    for (i = 1; i < 4; i++)
-    {
-        strncat(p_cBroadcast, a5_a4_cResult[i], 4);
-        strncat(p_cBroadcast, ".", 1);
-    }
-    strncat(p_cBroadcast, "255", 3);
+    if (NET_fn_iGetNetworks(&stNetwork, 1) == 0)
+        return false;
+    *p_ulAddress = stNetwork.m_ulAddress;
+    *p_ulMask = stNetwork.m_ulMask;
     return true;
 }
 
-/* 0x00554580 */
-bool NET_fn_bMakeBroadcastText(const char *szAddress, const char *szMask, char *p_cBroadcast)
+/* the address of the game's sockets: that of the network, with several networks (or none) 0.0.0.0, which is all */
+void NET_fn_vGetOwnAddress(char *p_cAddress)
 {
-    unsigned long ulAddress;
-    unsigned long ulMask;
+    tdstNetwork    a_stNetworks[2];
+    struct in_addr stAddress;
 
-    ulAddress = inet_addr(szAddress);
-    ulMask = inet_addr(szMask);
-    if (ulAddress != INADDR_NONE && ulMask != INADDR_NONE)
-        return NET_fn_bMakeBroadcast(ulAddress, ulMask, p_cBroadcast);
-    NET_fn_bGetNetwork(&ulAddress, &ulMask);
-    NET_fn_bMakeBroadcast(ulAddress, ulMask, p_cBroadcast);
-    return false;
+    stAddress.s_addr = NET_fn_iGetNetworks(a_stNetworks, 2) == 1 ? a_stNetworks[0].m_ulAddress : 0;
+    strcpy(p_cAddress, inet_ntoa(stAddress));
+}
+
+/* the address under which another computer reaches this one: with several networks the system knows the way there */
+void NET_fn_vGetAddressFor(const char *szPeer, char *p_cAddress)
+{
+    struct sockaddr_in stAddress;
+    socklen_t          iSize = sizeof(stAddress);
+    NET_tdhSocket      hSocket;
+
+    NET_fn_vGetOwnAddress(p_cAddress);
+    if (inet_addr(p_cAddress) != 0)
+        return;
+    hSocket = socket(AF_INET, SOCK_DGRAM, 0);
+    if (hSocket == NET_C_hNoSocket)
+        return;
+    memset(&stAddress, 0, sizeof(stAddress));
+    stAddress.sin_family = AF_INET;
+    stAddress.sin_addr.s_addr = inet_addr(szPeer);
+    stAddress.sin_port = htons(1);      /* any: nothing is sent */
+    if (connect(hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == 0 && getsockname(hSocket, (struct sockaddr *)&stAddress, &iSize) == 0)
+        strcpy(p_cAddress, inet_ntoa(stAddress.sin_addr));
+    NET_fn_iCloseSocket(hSocket);
+}
+
+/* the address of the sockets, if the options gave none */
+void NET_fn_vInitLocalAddress(void)
+{
+    if (NET_g_szLocalAddress != NULL)
+        return;
+    NET_g_szLocalAddress = (char *)NET_fn_p_vMalloc(129);
+    NET_fn_vGetOwnAddress(NET_g_szLocalAddress);
 }

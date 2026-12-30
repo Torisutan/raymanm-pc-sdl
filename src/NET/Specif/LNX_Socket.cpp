@@ -54,27 +54,24 @@ bool NET_fn_bIsConnectionLost(int iError)
         || iError == EPIPE || iError == ETIMEDOUT;
 }
 
-/* the first network that is not the computer itself, as NET_fn_bGetNetwork of PC_Socket.cpp */
-/* 0x005542A0 */
-bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask)
+int NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax)
 {
     struct ifaddrs *p_stFirst;
     struct ifaddrs *p_st;
-    bool            bFound = false;
+    int             iNb = 0;
 
     if (getifaddrs(&p_stFirst) != 0)
-        return false;
-    for (p_st = p_stFirst; p_st != NULL && !bFound; p_st = p_st->ifa_next)
+        return 0;
+    for (p_st = p_stFirst; p_st != NULL && iNb < iMax; p_st = p_st->ifa_next)
     {
         if (p_st->ifa_addr == NULL || p_st->ifa_addr->sa_family != AF_INET || p_st->ifa_netmask == NULL
             || !(p_st->ifa_flags & IFF_UP) || (p_st->ifa_flags & IFF_LOOPBACK))
             continue;
-        *p_ulAddress = ((struct sockaddr_in *)p_st->ifa_addr)->sin_addr.s_addr;
-        *p_ulMask = ((struct sockaddr_in *)p_st->ifa_netmask)->sin_addr.s_addr;
-        bFound = true;
+        a_stNetworks[iNb].m_ulAddress = ((struct sockaddr_in *)p_st->ifa_addr)->sin_addr.s_addr;
+        a_stNetworks[iNb++].m_ulMask = ((struct sockaddr_in *)p_st->ifa_netmask)->sin_addr.s_addr;
     }
     freeifaddrs(p_stFirst);
-    return bFound;
+    return iNb;
 }
 
 int NET_fn_iPing(unsigned long ulAddress, unsigned long ulTimeout)

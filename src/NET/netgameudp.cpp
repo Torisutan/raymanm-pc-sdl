@@ -129,13 +129,11 @@ bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
 }
 
 /* 0x00554D00 */
-bool clUDPSocket::fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort)
+bool clUDPSocket::fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort, const char *szOwnAddress)
 {
     unsigned long   ulNonBlocking;
     int             iBroadcast;
     unsigned long   ulAddress;
-    unsigned long   ulLocal;
-    unsigned long   ulMask;
 
     if (m_iState == 1)
         return false;
@@ -152,11 +150,9 @@ bool clUDPSocket::fn_bConnectBroadcast(const char *szAddress, unsigned short uwP
     m_stRemote.sin_addr.s_addr = ulAddress;
     m_stRemote.sin_port = htons(uwPort);
     /* the network that the broadcast belongs to. Retail: the first address of the computer's own name, or no value at all */
-    ulLocal = 0;
-    NET_fn_bGetNetwork(&ulLocal, &ulMask);
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
-    m_stLocal.sin_addr.s_addr = ulLocal;
+    m_stLocal.sin_addr.s_addr = inet_addr(szOwnAddress);
     m_stLocal.sin_port = htons(0);
     if (!m_oSocket.fv_bBindAddress((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
     {

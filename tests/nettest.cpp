@@ -20,6 +20,7 @@ extern "C"
 {
 #include "HMU/HMU_Priv.h"
 #include "MMG/ErrMmg.h"
+#include "FIL/Specif/PC_Path.h"
 }
 #undef min
 #undef max
@@ -1303,7 +1304,45 @@ static void fn_vTestOnline(void)
     delete gs_poOnline;
 }
 
-int main(void)
+/* "lan host" opens a game for ten seconds, "lan join" finds it, joins it and wants to see the host there: tools/lantest.sh */
+static int fn_iLan(bool bHost)
+{
+    char          a256_c[256];
+    unsigned long ulEnd = NET_fn_ulGetTicks() + (bHost ? 10000 : 5000);
+    long          lNbGames, lGame, lJoined = 0;
+
+    FIL_fn_vInitUserFolder("RaymanM");
+    NET_fn_vSetMode(3);
+    NET_fn_vSetPlayerName((char *)(bHost ? "Host" : "Client"));
+    if (bHost)
+    {
+        if (!NET_fn_lCreateGame((char *)"Test", (char *)"RaymanM", 4))
+            return 1;
+    }
+    else
+        NET_fn_vSearchGames((char *)"RaymanM");
+    while (NET_fn_ulGetTicks() < ulEnd)
+    {
+        NET_fn_vUpdate();
+        SDL_Delay(5);
+        if (!bHost && !lJoined && NET_fn_ulGetTicks() + 2000 > ulEnd)
+        {
+            lNbGames = NET_fn_lGetNumberOfGames();
+            printf("%ld games:", lNbGames);
+            for (lGame = 0; lGame < lNbGames; lGame++)
+                printf(" %s", NET_fn_lGetGameParameter(lGame, (char *)"IP", a256_c) ? a256_c : "?");
+            lJoined = NET_fn_lJoinGame(0);
+            printf(", joined: %ld", lJoined);
+            if (!lJoined)
+                break;
+        }
+    }
+    printf("%s%ld players\n", bHost ? "host: " : ", ", NET_fn_lGetNumberOfPlayers());
+    fflush(stdout);
+    return NET_fn_lGetNumberOfPlayers() == 2 ? 0 : 1;
+}
+
+int main(int argc, char **argv)
 {
     static char s_szLine[0x10000];
     tdBytes     a2_oStream[2];              /* TCP: sent, received */
@@ -1315,6 +1354,8 @@ int main(void)
     Mmg_fn_vFirstInitMmgModule(10);
     HMU_fn_vFirstInit();
     HMU_fn_vInitTempFixMemory(15000000);
+    if (argc == 3 && strcmp(argv[1], "lan") == 0)
+        _Exit(fn_iLan(strcmp(argv[2], "host") == 0));
     gs_poSession = new tdSession;
 
     fn_vTestNumbers();

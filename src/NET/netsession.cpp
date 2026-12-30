@@ -80,6 +80,7 @@ extern "C" long NET_fn_lCreateGame(char *szText1, char *szText2, long lNbPlayers
     {
         NET_fn_poGetOptions()->fn_vSetMaxPlayers((char)lNbPlayers);
         NET_fn_poGetOptions()->fn_vSetHost(1);
+        NET_fn_poGetOptions()->fn_vSetAddress(((CLanService *)NET_g_poService)->m_oOwnAddress.c_str());    /* not that of a game joined before */
         NET_fn_poGetOptions()->fn_vSetSessionChosen(1);
         if (NET_fn_lOpenSession())
         {

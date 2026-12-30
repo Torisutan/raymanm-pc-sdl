@@ -1,5 +1,6 @@
 #include "NET/netgamelan.hpp"
 #include "NET/netgamesocket.h"
+#include <SDL3/SDL_stdinc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,11 +9,9 @@
 /* 0x004AF1A0 */
 clLobbyLan::clLobbyLan(void)
 {
-    m_poSockets = new clLobbyLanSockets;
+    m_iNbNetworks = 0;
+    m_uiHost = SDL_rand_bits();
     m_poSerialize = new clDataSerialize;
-    memset(m_a129_cAddress, 0, sizeof(m_a129_cAddress));
-    memset(m_a129_cBroadcast, 0, sizeof(m_a129_cBroadcast));
-    memset(m_a129_cMask, 0, sizeof(m_a129_cMask));
     m_llInterval = 0;
     m_bInterval = FALSE;
     m_llTime = time(NULL);
@@ -20,7 +19,6 @@ clLobbyLan::clLobbyLan(void)
     m_pfnGameFound = NULL;
     memset(m_a33_cSessionName, 0, sizeof(m_a33_cSessionName));
     memset(m_a33_cGameName, 0, sizeof(m_a33_cGameName));
-    memset(m_a129_cGameAddress, 0, sizeof(m_a129_cGameAddress));
     m_uwGamePort = 0;
     memset(m_a1025_cParameters, 0, sizeof(m_a1025_cParameters));
     m_iNbPlayers = 0;
@@ -36,79 +34,60 @@ clLobbyLan::clLobbyLan(void)
 /* 0x004AF430 */
 clLobbyLan::~clLobbyLan()
 {
-    delete m_poSockets;
+    for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
+        delete m_a_poSockets[iNetwork];
     delete m_poSerialize;
 }
 
 /* 0x004AF570 */
+/* in every network of the computer. Retail: only the first one */
 int clLobbyLan::fn_iOpenSockets(void)
 {
-    return m_poSockets->fn_iOpen(m_a129_cBroadcast, m_a129_cAddress, m_uwBroadcastPort);
-}
+    tdstNetwork a_stNetworks[NET_C_iMaxNetworks];
+    int         iNb = NET_fn_iGetNetworks(a_stNetworks, NET_C_iMaxNetworks);
 
-/* 0x004AF5A0 */
-bool clLobbyLan::fn_bSetNetwork(const char *szAddress, const char *szMask)
-{
-    if (szAddress == NULL)
+    for (int iNetwork = 0; iNetwork < iNb; iNetwork++)
     {
-        unsigned long ulAddress = 0;
-        unsigned long ulMask = 0;
+        clLobbyLanSockets *po_Sockets = new clLobbyLanSockets;
 
-        if (szMask != NULL || !NET_fn_bGetNetworkText(m_a129_cAddress, m_a129_cMask))
-            return false;
-        NET_fn_bGetNetwork(&ulAddress, &ulMask);
-        NET_fn_bMakeBroadcast(ulAddress, ulMask, m_a129_cBroadcast);
-        return true;
+        if (po_Sockets->fn_iOpen(&a_stNetworks[iNetwork], m_uwBroadcastPort))
+            m_a_poSockets[m_iNbNetworks++] = po_Sockets;
+        else
+            delete po_Sockets;
     }
-    if (szMask == NULL)
-    {
-        char a129_cAddress[129];
-
-        NET_fn_bGetNetworkText(a129_cAddress, m_a129_cMask);
-    }
-    else
-        strncpy(m_a129_cMask, szMask, 128);
-    strncpy(m_a129_cAddress, szAddress, 128);
-    if (NET_fn_bMakeBroadcastText(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast))
-        return true;
-    if (!NET_fn_bGetNetworkText(m_a129_cAddress, m_a129_cMask))
-        return false;
-    return NET_fn_bMakeBroadcastText(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast);
+    return m_iNbNetworks;
 }
 
-/* 0x004AF700 */
-int clLobbyLan::fn_iAskForGames(void)
-{
-    char a161_cId[161];
-
-    fn_llMakeId(a161_cId);
-
-    clDataList  oMessage;
-    clDataList  oValues;
-    clDataList *po_New = new clDataList;
-
-    oValues.fn_vAddText(m_a129_cAddress);
-    oValues.fn_vAddNumber(m_uwPort);
-    oMessage.fn_vAddNumber(eLan_AskForGames);
-    oMessage.fn_vAddList(&oValues);
-    po_New->fn_vAddText(a161_cId);
-    po_New->fn_vAddList(&oMessage);
-    m_oToBroadcast.push_back(po_New);
-    return 1;
-}
-
-/* 0x004AF900 */
-int clLobbyLan::fn_iSendGame(const char *szAddress, unsigned short uwPort)
+/* the answer goes to this address and port; without a port it is broadcast */
+clDataList *clLobbyLan::fn_poMakeAsk(const char *szAddress, unsigned short uwPort)
 {
     char        a161_cId[161];
     clDataList  oMessage;
     clDataList  oValues;
     clDataList *po_New = new clDataList;
 
-    fn_llMakeId(a161_cId);
+    fn_llMakeId(a161_cId, szAddress);
+    oValues.fn_vAddText(szAddress);
+    oValues.fn_vAddNumber(uwPort);
+    oMessage.fn_vAddNumber(eLan_AskForGames);
+    oMessage.fn_vAddList(&oValues);
+    po_New->fn_vAddText(a161_cId);
+    po_New->fn_vAddList(&oMessage);
+    return po_New;
+}
+
+/* the own game, which the others reach at this address */
+clDataList *clLobbyLan::fn_poMakeGame(const char *szAddress)
+{
+    char        a161_cId[161];
+    clDataList  oMessage;
+    clDataList  oValues;
+    clDataList *po_New = new clDataList;
+
+    fn_llMakeId(a161_cId, szAddress);
     oValues.fn_vAddText(m_a33_cSessionName);
     oValues.fn_vAddText(m_a33_cGameName);
-    oValues.fn_vAddText(m_a129_cGameAddress);
+    oValues.fn_vAddText(szAddress);
     oValues.fn_vAddNumber(m_uwGamePort);
     oValues.fn_vAddText(m_a1025_cParameters);
     oValues.fn_vAddNumber(m_iNbPlayers);
@@ -117,23 +96,65 @@ int clLobbyLan::fn_iSendGame(const char *szAddress, unsigned short uwPort)
     oValues.fn_vAddNumber(m_iReserved2);
     oMessage.fn_vAddNumber(eLan_Game);
     oMessage.fn_vAddList(&oValues);
+    po_New->fn_vAddText(a161_cId);
+    po_New->fn_vAddList(&oMessage);
+    return po_New;
+}
+
+void clLobbyLan::fn_vSendTo(clDataList *po_Message, const char *szAddress, unsigned short uwPort)
+{
+    clDataList *po_New = new clDataList;
+
+    po_New->fn_vAddText(szAddress);
+    po_New->fn_vAddNumber(uwPort);
+    po_New->fn_vAddList(po_Message);
+    delete po_Message;
+    m_oToSend.push_back(po_New);
+}
+
+void clLobbyLan::fn_vBroadcast(clDataList *po_Message, int iNetwork)
+{
+    clDataList *po_New = new clDataList;
+
+    po_New->fn_vAddNumber(iNetwork);
+    po_New->fn_vAddList(po_Message);
+    delete po_Message;
+    m_oToBroadcast.push_back(po_New);
+}
+
+/* 0x004AF700 */
+int clLobbyLan::fn_iAskForGames(void)
+{
+    for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
+        fn_vBroadcast(fn_poMakeAsk(m_a_poSockets[iNetwork]->m_a129_cAddress, m_uwPort), iNetwork);
+    return 1;
+}
+
+/* asks one computer, which may be where no broadcast goes */
+int clLobbyLan::fn_iAskAddress(const char *szAddress)
+{
+    char a129_cOwn[129];
+
+    if (inet_addr(szAddress) == INADDR_NONE)
+        return 0;
+    NET_fn_vGetAddressFor(szAddress, a129_cOwn);
+    fn_vSendTo(fn_poMakeAsk(a129_cOwn, m_uwBroadcastPort), szAddress, m_uwBroadcastPort);
+    return 1;
+}
+
+/* 0x004AF900 */
+int clLobbyLan::fn_iSendGame(const char *szAddress, unsigned short uwPort)
+{
+    char a129_cOwn[129];
+
     if (szAddress != NULL && uwPort != 0)
     {
-        clDataList oSend;
-
-        oSend.fn_vAddText(a161_cId);
-        oSend.fn_vAddList(&oMessage);
-        po_New->fn_vAddText(szAddress);
-        po_New->fn_vAddNumber(uwPort);
-        po_New->fn_vAddList(&oSend);
-        m_oToSend.push_back(po_New);
+        NET_fn_vGetAddressFor(szAddress, a129_cOwn);
+        fn_vSendTo(fn_poMakeGame(a129_cOwn), szAddress, uwPort);
     }
     else
-    {
-        po_New->fn_vAddText(a161_cId);
-        po_New->fn_vAddList(&oMessage);
-        m_oToBroadcast.push_back(po_New);
-    }
+        for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
+            fn_vBroadcast(fn_poMakeGame(m_a_poSockets[iNetwork]->m_a129_cAddress), iNetwork);
     return 1;
 }
 
@@ -153,47 +174,68 @@ int clLobbyLan::fn_iSendWaiting(void)
         (*oIt)->fn_bGetShort((short *)&uwPort, 1);
         (*oIt)->fn_bGetList(&oList, 2);
         p_cData = fn_p_cWriteList(&oList, &iSize);
-        m_poSockets->fn_iSend(p_cData, iSize, a129_cAddress, uwPort);
+        m_a_poSockets[0]->fn_iSend(p_cData, iSize, a129_cAddress, uwPort);
         NET_fn_vFree(p_cData);
         oIt = m_oToSend.erase(oIt);
     }
     for (clPointerList<clDataList *>::iterator oIt = m_oToBroadcast.begin(); oIt != m_oToBroadcast.end();)
     {
-        p_cData = fn_p_cWriteList(*oIt, &iSize);
-        m_poSockets->fn_iBroadcast(p_cData, iSize);
+        int iNetwork = 0;
+
+        (*oIt)->fn_bGetInt(&iNetwork, 0);
+        (*oIt)->fn_bGetList(&oList, 1);
+        p_cData = fn_p_cWriteList(&oList, &iSize);
+        m_a_poSockets[iNetwork]->fn_iBroadcast(p_cData, iSize);
         NET_fn_vFree(p_cData);
         oIt = m_oToBroadcast.erase(oIt);
     }
     return 1;
 }
 
+/* the host in the number of a message: "address-counter", from the port "address-host-counter" */
+static char *fn_szGetHost(char *szId)
+{
+    char *szHost = strchr(szId, '-');
+    char *szCounter = strrchr(szId, '-');
+
+    if (szCounter != NULL)
+        *szCounter = 0;
+    return szHost != szCounter ? szHost + 1 : szId;
+}
+
 /* 0x004AFF40 */
+/* one message of each network */
 int clLobbyLan::fn_iReceive(void)
 {
-    int        iSize = 0;
-    char      *p_cData = m_poSockets->fn_p_cReceive(&iSize);
-    clDataList oList;
-    char       a161_cId[161];
-    bool       bRead;
+    int iResult = 1;
 
-    if (p_cData == NULL)
-        return 1;
-    bRead = fn_bReadList(p_cData, iSize, &oList);
-    NET_fn_vFree(p_cData);
-    if (!bRead)
-        return 0;
-    if (oList.fn_bGetTextCut(a161_cId, 0, 160))
+    for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
     {
-        clDataList oMessage;
+        int        iSize = 0;
+        char      *p_cData = m_a_poSockets[iNetwork]->fn_p_cReceive(&iSize);
+        clDataList oList;
+        char       a161_cId[161];
+        bool       bRead;
 
-        oList.fn_bGetList(&oMessage, 1);
-        fn_iReadMessage(&oMessage);
+        if (p_cData == NULL)
+            continue;
+        bRead = fn_bReadList(p_cData, iSize, &oList);
+        NET_fn_vFree(p_cData);
+        if (!bRead)
+            iResult = 0;
+        else if (oList.fn_bGetTextCut(a161_cId, 0, 160))
+        {
+            clDataList oMessage;
+
+            oList.fn_bGetList(&oMessage, 1);
+            fn_iReadMessage(&oMessage, fn_szGetHost(a161_cId));
+        }
     }
-    return 1;
+    return iResult;
 }
 
 /* 0x004B0160 */
-int clLobbyLan::fn_iReadMessage(clDataList *po_Message)
+int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost)
 {
     int        iType;
     char       a129_cAddress[129];
@@ -221,7 +263,7 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message)
             }
             break;
         case eLan_Game:
-            fn_iReadGame(&oValues);
+            fn_iReadGame(&oValues, szHost);
             break;
         default:
             NET_fn_vPrintDebug("Bad message type.\n");
@@ -234,7 +276,7 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message)
 }
 
 /* 0x004B0350 */
-int clLobbyLan::fn_iReadGame(clDataList *po_Message)
+int clLobbyLan::fn_iReadGame(clDataList *po_Message, char *szHost)
 {
     char           a33_cSessionName[33];
     char           a33_cGameName[33];
@@ -262,7 +304,7 @@ int clLobbyLan::fn_iReadGame(clDataList *po_Message)
             && po_Message->fn_bGetTextCut(a1025_cParameters, 4, 1024) && po_Message->fn_bGetInt(&iNbPlayers, 5)
             && po_Message->fn_bGetInt(&iReserved1, 6) && po_Message->fn_bGetInt(&iNbMaxPlayers, 7) && po_Message->fn_bGetInt(&iReserved2, 8))
         {
-            m_pfnGameFound(a33_cSessionName, a33_cGameName, a129_cAddress, uwPort, a1025_cParameters, iNbPlayers, iReserved1, iNbMaxPlayers, iReserved2);
+            m_pfnGameFound(szHost, a33_cSessionName, a33_cGameName, a129_cAddress, uwPort, a1025_cParameters, iNbPlayers, iReserved1, iNbMaxPlayers, iReserved2);
             return 1;
         }
     }
@@ -281,7 +323,11 @@ int clLobbyLan::fn_iStartAnnouncing(unsigned short uwPort, int iInterval)
         }
         m_uwOnline = 1;
         m_uwPort = uwPort;
-        return m_poSockets->fn_iOpenPort(m_uwBroadcastPort);
+        int iNbOpen = 0;
+
+        for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
+            iNbOpen += m_a_poSockets[iNetwork]->fn_iOpenPort(m_uwBroadcastPort);
+        return iNbOpen != 0;
     }
     return 0;
 }
@@ -295,7 +341,6 @@ int clLobbyLan::fn_iStopAnnouncing(void)
         m_bInterval = FALSE;
         memset(m_a33_cSessionName, 0, sizeof(m_a33_cSessionName));
         memset(m_a33_cGameName, 0, sizeof(m_a33_cGameName));
-        memset(m_a129_cGameAddress, 0, sizeof(m_a129_cGameAddress));
         m_uwGamePort = 0;
         memset(m_a1025_cParameters, 0, sizeof(m_a1025_cParameters));
         m_iNbPlayers = 0;
@@ -313,7 +358,6 @@ int clLobbyLan::fn_iSetGame(const char *szGameName, const char *szSessionName, c
 {
     if (m_uwOnline == 0)
         return 0;
-    strncpy(m_a129_cGameAddress, m_a129_cAddress, 128);
     strncpy(m_a33_cGameName, szGameName, 32);
     strncpy(m_a33_cSessionName, szSessionName, 32);
     strncpy(m_a1025_cParameters, szParameters, 1024);
@@ -361,39 +405,14 @@ void clLobbyLan::fn_vSetBroadcastPort(unsigned short uwPort)
     m_uwBroadcastPort = uwPort;
 }
 
-/* 0x004B0770 */
-char *clLobbyLan::fn_p_cGetAddress(void)
-{
-    return m_a129_cAddress;
-}
-
-/* 0x004B0780 */
-char *clLobbyLan::fn_p_cGetMask(void)
-{
-    return m_a129_cMask;
-}
-
-/* 0x004B0790 */
-char *clLobbyLan::fn_p_cGetBroadcast(void)
-{
-    return m_a129_cBroadcast;
-}
-
-/* 0x004B07B0 */
-unsigned short clLobbyLan::fn_uwGetBroadcastPort(void)
-{
-    return m_uwBroadcastPort;
-}
-
 /* 0x004B07C0 */
-long long clLobbyLan::fn_llMakeId(char *p_cId)
+long long clLobbyLan::fn_llMakeId(char *p_cId, const char *szAddress)
 {
     char a32_cNumber[32];
 
-    strncpy(p_cId, m_a129_cAddress, 129);
-    strncat(p_cId, "-", 2);
+    strncpy(p_cId, szAddress, 129);
     m_llNbIds++;
-    sprintf(a32_cNumber, "%lld", m_llNbIds);
+    sprintf(a32_cNumber, "-%08X-%lld", m_uiHost, m_llNbIds);
     strncat(p_cId, a32_cNumber, 31);
     return m_llNbIds;
 }

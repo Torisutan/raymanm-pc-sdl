@@ -1,11 +1,10 @@
 #include "NET/netgamelan.hpp"
 #include "NET/netgamesocket.h"
-#include <string.h>
 
 clLobbyLan *NET_g_poLobbyLan;
 
 /* 0x004AEF20 */
-int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddress, const char *szMask)
+int NET_fn_iLanInit(unsigned short uwPort)
 {
     NET_fn_bLibraryInit(NULL);
     if (uwPort > 0x401)
@@ -13,11 +12,9 @@ int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddre
         if (NET_g_poLobbyLan == NULL)
             NET_g_poLobbyLan = new clLobbyLan;
         NET_g_poLobbyLan->fn_vSetBroadcastPort(uwPort);
-        if (NET_g_poLobbyLan->fn_bSetNetwork(szAddress, szMask) && NET_g_poLobbyLan->fn_iOpenSockets())
+        if (NET_g_poLobbyLan->fn_iOpenSockets())
         {
-            NET_fn_vPrintDebug("\nLobbyLan library initialised successfully.\nLocal ip: %s\nBroadcast ip: %s:%hd\nNetmask: %s\n", NET_g_poLobbyLan->fn_p_cGetAddress(),
-                NET_g_poLobbyLan->fn_p_cGetBroadcast(), NET_g_poLobbyLan->fn_uwGetBroadcastPort(), NET_g_poLobbyLan->fn_p_cGetMask());
-            strncpy(p_cAddress, NET_g_poLobbyLan->fn_p_cGetAddress(), 128);
+            NET_fn_vPrintDebug("\nLobbyLan library initialised successfully in %d networks.\n", NET_g_poLobbyLan->m_iNbNetworks);
             return 1;
         }
         NET_fn_vPrintDebug("\nLobbyLan library initialisation failure.\n");
@@ -78,6 +75,13 @@ int NET_fn_iLanAskForGames(void)
     if (NET_g_poLobbyLan == NULL)
         return 0;
     return NET_g_poLobbyLan->fn_iAskForGames();
+}
+
+int NET_fn_iLanAskAddress(const char *szAddress)
+{
+    if (NET_g_poLobbyLan == NULL)
+        return 0;
+    return NET_g_poLobbyLan->fn_iAskAddress(szAddress);
 }
 
 /* Rayman Arena, 0x004C4E20 */

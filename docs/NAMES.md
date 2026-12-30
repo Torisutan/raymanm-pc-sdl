@@ -989,9 +989,6 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_00572360` | `NET_fn_poReadGameMessage` | inferred |
 | `FUN_00576520` | `NET_fn_vPrintDebug` | inferred |
 | `FUN_005542A0` | `NET_fn_bGetNetwork` | inferred |
-| `FUN_00554380` | `NET_fn_bGetNetworkText` | inferred |
-| `FUN_00554410` | `NET_fn_bMakeBroadcast` | inferred |
-| `FUN_00554580` | `NET_fn_bMakeBroadcastText` | inferred |
 | `FUN_00555430` | `fv_bCreate` | inferred |
 | `FUN_00555520` | `fv_bBind` | inferred |
 | `FUN_005554E0` | `fv_bBindAddress` | inferred |
@@ -1333,7 +1330,6 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_0056FBF0` | `fn_vOpenFile` | inferred |
 | `FUN_0056FC90` | `fn_vCheckAge` | inferred |
 | `FUN_004AF570` | `fn_iOpenSockets` | inferred |
-| `FUN_004AF5A0` | `fn_bSetNetwork` | inferred |
 | `FUN_004AF700` | `fn_iAskForGames` | inferred |
 | `FUN_004AF900` | `fn_iSendGame` | inferred |
 | `FUN_004AFD50` | `fn_iSendWaiting` | inferred |
@@ -1349,10 +1345,7 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_004B0750` | `fn_vSetPort` | inferred |
 | `FUN_004B0760` | `fn_vSetBroadcastPort` | inferred |
 | `FUN_004B0770` | `fn_p_cGetAddress` | inferred |
-| `FUN_004B0780` | `fn_p_cGetMask` | inferred |
-| `FUN_004B0790` | `fn_p_cGetBroadcast` | inferred |
 | `FUN_004B07A0` | `fn_uwGetPort` | inferred |
-| `FUN_004B07B0` | `fn_uwGetBroadcastPort` | inferred |
 | `FUN_004B07C0` | `fn_llMakeId` | inferred |
 | `FUN_004B0850` | `fn_p_cWriteList` | inferred |
 | `FUN_004B0970` | `fn_bReadList` | inferred |

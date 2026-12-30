@@ -68,6 +68,7 @@ public:
     int         m_iNbMaxPlayers;
     int         m_iNbPlayers;
     tdNetString m_oAddress;
+    tdNetString m_oHost;
     tdNetString m_oParameters;
     int         m_iPort;
     unsigned long m_ulTimeHeard;
@@ -113,6 +114,7 @@ public:
     void                 fn_vGetOwnGame(CLanGame *po_Game);
     void                 fn_vClear(void);
     int                  fn_iSearchGames(void);
+    void                 fn_vAskAddresses(void);
     CLanGame    *fn_poFindGame(const char *szName);
     int                  fn_iStopAnnouncing(void);
     void                 fn_vAnnounce(char *szText1, char *szText2, int iNbPlayers);
@@ -120,6 +122,8 @@ public:
     void                 fn_vSendParameters(void);
     tdstGameParameter *fn_p_stFindParameter(const char *szName);
     tdNetString                           m_oOwnAddress;
+    tdNetString                           m_oAddresses;    /* of the settings */
+    unsigned long                         m_ulTimeAsked;
     int                                   m_iPort;
     CNetVector<CLanGame *>    m_oGames;
     tdNetString                           m_oSessionName;

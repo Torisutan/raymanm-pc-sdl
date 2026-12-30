@@ -45,49 +45,26 @@ bool NET_fn_bIsConnectionLost(int iError)
         || iError == WSAENOTCONN || iError == WSAESHUTDOWN || iError == WSAETIMEDOUT || iError == WSANOTINITIALISED;
 }
 
-/* 0x005542A0 */
-bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask)
+int NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax)
 {
-    SOCKET          hSocket;
-    INTERFACE_INFO *a_stInterfaces;
-    int             iNb;
-    int             iResult;
-    int             iError;
-    unsigned long   ulSize;
-    bool            bFound;
+    INTERFACE_INFO a_stInterfaces[64];
+    unsigned long  ulSize = 0;
+    int            iNb = 0;
+    SOCKET         hSocket = socket(AF_INET, SOCK_DGRAM, 0);
 
-    hSocket = socket(AF_INET, SOCK_DGRAM, 0);
     if (hSocket == INVALID_SOCKET)
-        return false;
-    iNb = 2;
-    a_stInterfaces = NULL;
-    do
-    {
-        if (a_stInterfaces != NULL)
-            delete [] a_stInterfaces;
-        iNb *= 2;
-        a_stInterfaces = new INTERFACE_INFO[iNb];
-        iResult = WSAIoctl(hSocket, SIO_GET_INTERFACE_LIST, NULL, 0, a_stInterfaces, iNb * sizeof(INTERFACE_INFO), &ulSize, NULL, NULL);
-        iError = WSAGetLastError();
-    } while (iError == WSAENOBUFS);
-    if (iError == 0 && iResult == 0)
-    {
-        *p_ulAddress = a_stInterfaces[0].iiAddress.AddressIn.sin_addr.s_addr;
-        if (*p_ulAddress == 0x0100007F)
-        {
-            *p_ulAddress = a_stInterfaces[1].iiAddress.AddressIn.sin_addr.s_addr;
-            *p_ulMask = a_stInterfaces[1].iiNetmask.AddressIn.sin_addr.s_addr;
-        }
-        else
-            *p_ulMask = a_stInterfaces[0].iiNetmask.AddressIn.sin_addr.s_addr;
-        bFound = true;
-    }
-    else
-        bFound = false;
-    if (a_stInterfaces != NULL)
-        delete [] a_stInterfaces;
+        return 0;
+    if (WSAIoctl(hSocket, SIO_GET_INTERFACE_LIST, NULL, 0, a_stInterfaces, sizeof(a_stInterfaces), &ulSize, NULL, NULL) != 0)
+        ulSize = 0;
     closesocket(hSocket);
-    return bFound;
+    for (unsigned long i = 0; i < ulSize / sizeof(INTERFACE_INFO) && iNb < iMax; i++)
+    {
+        if (!(a_stInterfaces[i].iiFlags & IFF_UP) || (a_stInterfaces[i].iiFlags & IFF_LOOPBACK) || a_stInterfaces[i].iiAddress.AddressIn.sin_addr.s_addr == 0)
+            continue;
+        a_stNetworks[iNb].m_ulAddress = a_stInterfaces[i].iiAddress.AddressIn.sin_addr.s_addr;
+        a_stNetworks[iNb++].m_ulMask = a_stInterfaces[i].iiNetmask.AddressIn.sin_addr.s_addr;
+    }
+    return iNb;
 }
 
 int NET_fn_iPing(unsigned long ulAddress, unsigned long ulTimeout)

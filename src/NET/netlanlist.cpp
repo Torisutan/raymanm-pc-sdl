@@ -1,12 +1,17 @@
 #include <SDL3/SDL_stdinc.h>
 #include "NET/netonline.hpp"
+#include "NET/netgamelan.hpp"
+extern "C"
+{
+#include "GAM/Specif/PC/LoadGame.h"
+}
 #include <stdlib.h>
 #include <string.h>
 
 #define M_poLan ((CLanService *)NET_g_poService)
 
 /* 0x0049F030; the name, the players and the end of a game as in Rayman Arena (0x004B7E70) */
-void NET_fn_vLanGameFound(char *szGame, char *szName, char *szAddress, unsigned short uwPort, char *szSettings, int iNbPlayers, int, int iNbMaxPlayers, int)
+void NET_fn_vLanGameFound(char *szHost, char *szGame, char *szName, char *szAddress, unsigned short uwPort, char *szSettings, int iNbPlayers, int, int iNbMaxPlayers, int)
 {
     tdNetString oValue;
 
@@ -18,10 +23,14 @@ void NET_fn_vLanGameFound(char *szGame, char *szName, char *szAddress, unsigned 
 
     if (po_Game == NULL)
     {
+        for (CNetVector<CLanGame *>::iterator oIt = po_Lan->m_oGames.begin(); oIt != po_Lan->m_oGames.end(); ++oIt)
+            if ((*oIt)->m_oHost.compare(szHost) == 0)
+                return;                     /* in the list already, with its address in another network */
         po_Game = new CLanGame;
         po_Lan->fn_vAddGame(po_Game);
         po_Game->m_oAddress = szAddress;
     }
+    po_Game->m_oHost = szHost;
     po_Game->m_iNbMaxPlayers = iNbMaxPlayers;
     po_Game->m_iNbPlayers = iNbPlayers == 0 ? 1 : iNbPlayers;
     po_Game->m_iPort = uwPort;
@@ -35,11 +44,12 @@ void NET_fn_vLanGameFound(char *szGame, char *szName, char *szAddress, unsigned 
 /* 0x0049F290 */
 CLanService::CLanService(void) : m_iPort(0xA028)
 {
-    char szSessionName[129];
+    char a129_cAddress[129];
 
-    NET_fn_iLanInit(szSessionName, m_iPort, NULL, NULL);
-    m_oOwnAddress = szSessionName;
-    NET_fn_poGetOptions()->fn_vSetAddress(szSessionName);
+    NET_fn_iLanInit(m_iPort);
+    NET_fn_vGetOwnAddress(a129_cAddress);
+    m_oOwnAddress = a129_cAddress;
+    NET_fn_poGetOptions()->fn_vSetAddress(a129_cAddress);
     NET_fn_iLanSetGameFound(NET_fn_vLanGameFound);
     m_bAnnounced = false;
 }
@@ -93,6 +103,8 @@ void CLanService::fn_vRemoveGame(CLanGame *po_Game)
 void CLanService::fv_vUpdate(void)
 {
     NET_fn_iLanUpdate();
+    if (NET_g_poSession == NULL && !m_oAddresses.empty() && NET_fn_ulGetTicks() - m_ulTimeAsked > 10000)
+        fn_vAskAddresses();
     if (m_bAnnounced)
         NET_fn_iLanSetNbPlayers(NET_fn_lGetNumberOfPlayers());
     for (CNetVector<CLanGame *>::iterator oIt = m_oGames.begin(); oIt != m_oGames.end(); ++oIt)
@@ -114,7 +126,23 @@ bool CLanService::fv_bGetEvent(int *, int *, tdNetString *)
 /* 0x0049F760 */
 int CLanService::fn_iSearchGames(void)
 {
+    char a256_cAddresses[256] = "";
+
+    GAM_fn_vReadStringInUbiIniFile("LanAddresses", sizeof(a256_cAddresses), a256_cAddresses);
+    m_oAddresses = a256_cAddresses;
+    fn_vAskAddresses();
     return NET_fn_iLanAskForGames();
+}
+
+/* the computers named in the settings: their games are found where no broadcast goes, and need no other way to be joined */
+void CLanService::fn_vAskAddresses(void)
+{
+    char a256_cAddresses[256];
+
+    m_ulTimeAsked = NET_fn_ulGetTicks();
+    SDL_strlcpy(a256_cAddresses, m_oAddresses.c_str(), sizeof(a256_cAddresses));
+    for (char *szAddress = strtok(a256_cAddresses, ", ;"); szAddress != NULL; szAddress = strtok(NULL, ", ;"))
+        NET_fn_iLanAskAddress(szAddress);
 }
 
 /* 0x0049F770 */
