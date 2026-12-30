@@ -266,7 +266,7 @@ int clInternetSocket::FUN_00555900(const tBytes &r_oData, int iFlags)
     int   iSent;
     int   iError;
 
-    p_cData = (char *)FUN_0049CB30(r_oData.size());
+    p_cData = (char *)NET_fn_p_vMalloc(r_oData.size());
     std::copy(r_oData.begin(), r_oData.end(), p_cData);
     iSent = send(m_hSocket, p_cData, r_oData.size(), iFlags);
     if (iSent == NET_C_iSocketError)
@@ -275,7 +275,7 @@ int clInternetSocket::FUN_00555900(const tBytes &r_oData, int iFlags)
         if (!NET_fn_bIsWaiting(iError))
             m_iError = iError;
     }
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return iSent;
 }
 
@@ -316,12 +316,12 @@ int clInternetSocket::FUN_00555A10(const tBytes &r_oData, const tString &r_oAddr
 
     if (FUN_00556630(r_oAddress.c_str(), uwPort, &stAddress))
     {
-        p_cData = (char *)FUN_0049CB30(r_oData.size());
+        p_cData = (char *)NET_fn_p_vMalloc(r_oData.size());
         std::copy(r_oData.begin(), r_oData.end(), p_cData);
         iSent = sendto(m_hSocket, p_cData, r_oData.size(), iFlags, (struct sockaddr *)&stAddress, sizeof(stAddress));
         if (iSent == NET_C_iSocketError)
             m_iError = NET_fn_iGetSocketError();
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
         return iSent;
     }
     m_iError = NET_fn_iGetSocketError();
@@ -334,12 +334,12 @@ int clInternetSocket::FUN_00555AB0(const tBytes &r_oData, const struct sockaddr 
     char *p_cData;
     int   iSent;
 
-    p_cData = (char *)FUN_0049CB30(r_oData.size());
+    p_cData = (char *)NET_fn_p_vMalloc(r_oData.size());
     std::copy(r_oData.begin(), r_oData.end(), p_cData);
     iSent = sendto(m_hSocket, p_cData, r_oData.size(), iFlags, p_stAddress, iAddressSize);
     if (iSent == NET_C_iSocketError)
         m_iError = NET_fn_iGetSocketError();
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return iSent;
 }
 
@@ -588,7 +588,7 @@ bool clInternetSocket::FUN_005563A0(void)
 
     if (FUN_00556560(NET_C_iBothWays))
     {
-        tdSocketClosed *p_stClosed = (tdSocketClosed *)FUN_0049CB30(sizeof(tdSocketClosed));
+        tdSocketClosed *p_stClosed = (tdSocketClosed *)NET_fn_p_vMalloc(sizeof(tdSocketClosed));
 
         p_stClosed->m_hSocket = m_hSocket;
         p_stClosed->m_iTime = time(NULL) + 30;

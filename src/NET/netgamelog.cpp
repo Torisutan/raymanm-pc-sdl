@@ -30,7 +30,7 @@ CUnknown0056EDA0::~CUnknown0056EDA0()
     if (m_p_stFile)
         fclose(m_p_stFile);
     if (m_p_iTypes)
-        FUN_0049CB70(m_p_iTypes);
+        NET_fn_vFree(m_p_iTypes);
 }
 
 /* 0x0056EEA0 */

@@ -60,7 +60,7 @@ bool CUnknown0055BC50::FUN_0055F870(void)
     while ((p_cData = m_poScores->FUN_00561610(szName, &iSize)) != NULL)
     {
         FUN_0055D240(m_poValues->FUN_00560E70(m_poBases, 0, szName, p_cData));
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
     }
 
     clPointerList<clAsyncDBQuery *>::iterator oIt = m_oQueries.begin();
@@ -113,7 +113,7 @@ bool CUnknown0055BC50::FUN_0055F870(void)
                 m_poScores->FUN_005615B0(iPlayer, iPlayer, p_cData, iSize);
                 FUN_0055F4B0(iPlayer, iPlayer);
                 FUN_0055EA70(0, 0xEF, (char *)&iPlayer, sizeof(unsigned short));
-                FUN_0049CB70(p_cData);
+                NET_fn_vFree(p_cData);
                 p_cData = NULL;
             }
         }

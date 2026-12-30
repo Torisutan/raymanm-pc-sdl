@@ -2,6 +2,6 @@
 #ifndef NET_NETPLAYERS_HPP
 #define NET_NETPLAYERS_HPP
 
-void FUN_0054E500(const char *szText);
+void NET_fn_vThrowError(const char *szText);
 
 #endif

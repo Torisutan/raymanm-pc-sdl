@@ -137,7 +137,7 @@ clSendElement::clSendElement(unsigned char ucUnknown4, unsigned char ucUnknown5,
 clSendElement::~clSendElement()
 {
     if (m_p_cData)
-        FUN_0049CB70(m_p_cData);
+        NET_fn_vFree(m_p_cData);
 }
 
 /* 0x00572B40 */
@@ -241,7 +241,7 @@ char *clSendMsgQueue::FUN_00572DB0(int iMaxSize, int *p_iSize)
     }
     if (iTotal != 0)
     {
-        p_cData = (char *)FUN_0049CB30(iTotal);
+        p_cData = (char *)NET_fn_p_vMalloc(iTotal);
         int   iPos = 0;
         short wIndex = 0;
 

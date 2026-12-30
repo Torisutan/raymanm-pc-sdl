@@ -14,7 +14,7 @@ void NET_fn_vInitLocalAddress(void)
     if (DAT_006276C8 != NULL)
         return;
     FUN_005542A0(&ulAddress, &ulMask);
-    DAT_006276C8 = (char *)FUN_0049CB30(129);
+    DAT_006276C8 = (char *)NET_fn_p_vMalloc(129);
     strncpy(DAT_006276C8, inet_ntoa(*(struct in_addr *)&ulAddress), 129);
 }
 

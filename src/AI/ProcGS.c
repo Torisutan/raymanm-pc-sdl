@@ -32,7 +32,7 @@
         hOwner = p_SuperObjPerso;
 
 /* 0x004F3C20 */
-tdstNodeInterpret *FUN_004F3C20(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     unsigned char ucVarId;
@@ -62,10 +62,10 @@ tdstNodeInterpret *FUN_004F3C20(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
     lTimeOut = stParam.uParam.lValue;
     switch (eProcedureId)
     {
-    case eProc_RM731:
-        FUN_0049B7E0(p_SuperObjPerso, FUN_0049B880(ucVarId, ulFlag, ulNumber, ulMode, 0, lTimeOut, p_vVariable));
+    case eProc_NetNewVectorVar:
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewVectorVar(ucVarId, ulFlag, ulNumber, ulMode, 0, lTimeOut, p_vVariable));
         break;
-    case eProc_RM736:
+    case eProc_NetNewVectorVarWithSize:
         {
             long l1a, l1b, l2a, l2b, l3a, l3b;
             char *szText;
@@ -85,23 +85,23 @@ tdstNodeInterpret *FUN_004F3C20(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
             l3a = atoi(szText);
             szText = strchr(szText, ':');
             l3b = szText != NULL ? atoi(szText + 1) : 0;
-            FUN_0049B7E0(p_SuperObjPerso, FUN_0049BE10(ucVarId, ulFlag, l1a, l1b, l2a, l2b, l3a, l3b, ulMode, 0, lTimeOut, p_vVariable));
+            NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewVectorVarWithSize(ucVarId, ulFlag, l1a, l1b, l2a, l2b, l3a, l3b, ulMode, 0, lTimeOut, p_vVariable));
             break;
         }
-    case eProc_RM732:
-        FUN_0049B7E0(p_SuperObjPerso, FUN_0049BF80(ucVarId, ulFlag, ulNumber, ulMode, 0, lTimeOut, p_vVariable));
+    case eProc_NetNewRealVar:
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewRealVar(ucVarId, ulFlag, ulNumber, ulMode, 0, lTimeOut, p_vVariable));
         break;
-    case eProc_RM734:
+    case eProc_NetNewRealVarWithSize:
         {
             long l1;
 
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             l1 = stParam.uParam.lValue;
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            FUN_0049B7E0(p_SuperObjPerso, FUN_0049C270(ucVarId, ulFlag, l1, stParam.uParam.lValue, ulMode, 0, lTimeOut, p_vVariable));
+            NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewRealVarWithSize(ucVarId, ulFlag, l1, stParam.uParam.lValue, ulMode, 0, lTimeOut, p_vVariable));
             break;
         }
-    case eProc_RM733:
+    case eProc_NetNewIntegerVar:
         {
             long lNbBits;
 
@@ -123,16 +123,16 @@ tdstNodeInterpret *FUN_004F3C20(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
                 lNbBits = 0;
                 break;
             }
-            FUN_0049B7E0(p_SuperObjPerso, FUN_0049C380(ucVarId, ulFlag, ulMode, 0, lTimeOut, lNbBits, p_vVariable));
+            NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewIntegerVar(ucVarId, ulFlag, ulMode, 0, lTimeOut, lNbBits, p_vVariable));
             break;
         }
-    case eProc_RM735:
+    case eProc_NetNewIntegerVarWithSize:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B7E0(p_SuperObjPerso, FUN_0049C670(ucVarId, ulFlag, ulMode, 0, lTimeOut, stParam.uParam.lValue, p_vVariable));
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewIntegerVarWithSize(ucVarId, ulFlag, ulMode, 0, lTimeOut, stParam.uParam.lValue, p_vVariable));
         break;
-    case eProc_RA751:
+    case eProc_NetNewUnsignedVarWithSize:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B7E0(p_SuperObjPerso, NET_fn_p_vNewUnsignedVar(ucVarId, ulFlag, ulMode, 0, lTimeOut, stParam.uParam.lValue, p_vVariable));
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewUnsignedVar(ucVarId, ulFlag, ulMode, 0, lTimeOut, stParam.uParam.lValue, p_vVariable));
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -153,7 +153,7 @@ tdstNodeInterpret *fn_p_stNetFourNumbers(HIE_tdstSuperObject *p_SuperObjPerso, t
 }
 
 /* 0x004F3FB0 */
-tdstNodeInterpret *FUN_004F3FB0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetVarProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hOwner;
@@ -169,18 +169,18 @@ tdstNodeInterpret *FUN_004F3FB0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
     p_vVariable = M_GetDsgVarAddr(p_stMind, ucVarId);
     switch (eProcedureId)
     {
-    case eProc_RM741:
-        FUN_0049B7E0(p_SuperObjPerso, FUN_0049C770(ucVarId, 1, p_vVariable));
+    case eProc_NetNewPersoVar:
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewPersoVar(ucVarId, 1, p_vVariable));
         break;
-    case eProc_RM742:
-        FUN_0049B7E0(p_SuperObjPerso, FUN_0049C7B0(ucVarId, 1, p_vVariable));
+    case eProc_NetNewBooleanVar:
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewBooleanVar(ucVarId, 1, p_vVariable));
         break;
-    case eProc_RM737:
-    case eProc_RM738:
-    case eProc_RM739:
-    case eProc_RM740:
+    case eProc_NetActivateVar737:
+    case eProc_NetActivateVar738:
+    case eProc_NetActivateVar739:
+    case eProc_NetActivateVar740:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B7A0(p_SuperObjPerso, ucVarId, stParam.uParam.ucValue);
+        NET_fn_vActivateVar(p_SuperObjPerso, ucVarId, stParam.uParam.ucValue);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -190,14 +190,14 @@ tdstNodeInterpret *FUN_004F3FB0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F40D0 */
-tdstNodeInterpret *FUN_004F40D0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetNewDeadReckoningProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     void *p_vVariable1, *p_vVariable2, *p_vVariable3;
     unsigned char ucVarId1;
     struct AI_tdstMind_ *p_stMind;
     unsigned char ucVarId;
 
-    if (M_eProcedureIdInterpret(p_stTree - 1) != eProc_RM753)
+    if (M_eProcedureIdInterpret(p_stTree - 1) != eProc_NetNewDeadReckoning)
     {
         fn_vOnAIErm_M_UpdateLastError(40, 0);
     }
@@ -239,17 +239,17 @@ tdstNodeInterpret *FUN_004F40D0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
             p_stTree++;
             p_vVariable3 = M_GetDsgVarAddr(p_stMind, ucVarId);
         }
-        FUN_0049B7E0(p_SuperObjPerso, FUN_0049B810(ucVarId1, p_vVariable1, p_vVariable2, p_vVariable3));
+        NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewDeadReckoning(ucVarId1, p_vVariable1, p_vVariable2, p_vVariable3));
     }
     return p_stTree;
 }
 
 /* 0x004F4220 */
-tdstNodeInterpret *FUN_004F4220(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetEndDataDescriptionProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM743)
+    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetEndDataDescription)
     {
-        FUN_0049B780(p_SuperObjPerso);
+        NET_fn_vEndDataDescription(p_SuperObjPerso);
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -257,15 +257,15 @@ tdstNodeInterpret *FUN_004F4220(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4250 */
-tdstNodeInterpret *FUN_004F4250(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetOwnershipProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM744)
+    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetTakeOwnership)
     {
-        FUN_0049C8A0(p_SuperObjPerso);
+        NET_fn_vTakeOwnership(p_SuperObjPerso);
     }
-    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM745)
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetGiveUpOwnership)
     {
-        FUN_0049C8C0(p_SuperObjPerso);
+        NET_fn_vGiveUpOwnership(p_SuperObjPerso);
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -273,7 +273,7 @@ tdstNodeInterpret *FUN_004F4250(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F42A0 */
-tdstNodeInterpret *FUN_004F42A0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stACTSetStateNumberProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -285,7 +285,7 @@ tdstNodeInterpret *FUN_004F42A0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (eProcedureId == eProc_RM746)
+    if (eProcedureId == eProc_ACT_SetStateNumber)
     {
         hState = LST2_M_StaticGetFirstElement(&h_UltraAbleObject->hLinkedObject.p_stCharacter->h_3dData->h_Family->hForStateArray);
         for (i = stParam.uParam.ulValue; i > 0; i--)
@@ -313,7 +313,7 @@ tdstNodeInterpret *FUN_004F42A0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4380 */
-tdstNodeInterpret *FUN_004F4380(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetConnectOnlineProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -327,9 +327,9 @@ tdstNodeInterpret *FUN_004F4380(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
     l3 = stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     l4 = stParam.uParam.lValue;
-    if (eProcedureId == eProc_RM747)
+    if (eProcedureId == eProc_NetConnectOnline)
     {
-        FUN_0049EE80((char *)l1, l2, (char *)l3, (char *)l4);
+        NET_fn_vConnectOnline((char *)l1, l2, (char *)l3, (char *)l4);
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -337,12 +337,12 @@ tdstNodeInterpret *FUN_004F4380(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4420 */
-tdstNodeInterpret *FUN_004F4420(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetDisconnectOnlineProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM748)
+    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetDisconnectOnline)
     {
-        FUN_0049B700();
-        FUN_0049EEC0();
+        NET_fn_vCloseSession();
+        NET_fn_vDisconnectOnline();
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -350,7 +350,7 @@ tdstNodeInterpret *FUN_004F4420(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4450 */
-tdstNodeInterpret *FUN_004F4450(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetGetOnlineSessionProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -369,9 +369,9 @@ tdstNodeInterpret *FUN_004F4450(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
     ucVarId = p_stTree->uParam.ucValue;
     p_stTree++;
     p_vVariable = M_GetDsgVarAddr(p_stMind, ucVarId);
-    if (eProcedureId == eProc_RM749)
+    if (eProcedureId == eProc_NetGetOnlineSession)
     {
-        FUN_0049EFB0(l1, FON_fn_szGetTextPointerForHandle(lText), p_vVariable);
+        NET_fn_vGetOnlineSession(l1, FON_fn_szGetTextPointerForHandle(lText), p_vVariable);
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -379,13 +379,13 @@ tdstNodeInterpret *FUN_004F4450(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4520 */
-tdstNodeInterpret *FUN_004F4520(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stTEXTEmptyProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (eProcedureId == eProc_RM752)
+    if (eProcedureId == eProc_TEXT_Empty)
     {
         *FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue) = 0;
     }
@@ -395,13 +395,13 @@ tdstNodeInterpret *FUN_004F4520(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4580 */
-tdstNodeInterpret *FUN_004F4580(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetNothingWithNumberProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (eProcedureId == eProc_RM750)
+    if (eProcedureId == eProc_NetNothingWithNumber)
     {
         FUN_00402EA0(stParam.uParam.lValue);
     }
@@ -411,9 +411,9 @@ tdstNodeInterpret *FUN_004F4580(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F45E0 */
-tdstNodeInterpret *FUN_004F45E0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetNothingProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM751)
+    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetNothing)
     {
         FUN_00402EA0();
     }
@@ -423,7 +423,7 @@ tdstNodeInterpret *FUN_004F45E0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F4610 */
-tdstNodeInterpret *FUN_004F4610(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetPersoProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     unsigned char ucVarId;
     tdstGetSetParam stParam;
@@ -431,14 +431,14 @@ tdstNodeInterpret *FUN_004F4610(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
     HIE_tdstSuperObject *h_UltraAbleObject;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
-    if (eProcedureId == eProc_RM754)
+    if (eProcedureId == eProc_NetPersoNothing)
     {
     }
-    else if (eProcedureId == eProc_RM755)
+    else if (eProcedureId == eProc_NetPersoNothingWithNumber)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     }
-    else if (eProcedureId == eProc_RM756)
+    else if (eProcedureId == eProc_NetSetDeadReckoningType)
     {
 
         {
@@ -448,7 +448,7 @@ tdstNodeInterpret *FUN_004F4610(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
         ucVarId = p_stTree->uParam.ucValue;
         p_stTree++;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B840(p_SuperObjPerso, ucVarId, stParam.uParam.lValue);
+        NET_fn_vSetDeadReckoningType(p_SuperObjPerso, ucVarId, stParam.uParam.lValue);
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);
@@ -456,38 +456,38 @@ tdstNodeInterpret *FUN_004F4610(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x004F46E0 */
-tdstNodeInterpret *FUN_004F46E0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+tdstNodeInterpret *fn_p_stNetLanProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     long lText;
 
-    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM757)
+    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetMode)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B380(stParam.uParam.lValue);
+        NET_fn_vSetMode(stParam.uParam.lValue);
     }
-    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM758)
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSearchGames)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lText = stParam.uParam.lValue;
-        if (FUN_0049B660() == 3)
-            FUN_0049B3A0(FON_fn_szGetTextPointerForHandle(lText));
+        if (NET_fn_lGetMode() == 3)
+            NET_fn_vSearchGames(FON_fn_szGetTextPointerForHandle(lText));
     }
-    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM759)
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetPlayerName)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B450(FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue));
+        NET_fn_vSetPlayerName(FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue));
     }
-    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM760)
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetGameParameter)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lText = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        FUN_0049B5B0(FON_fn_szGetTextPointerForHandle(lText), FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue));
+        NET_fn_vSetGameParameter(FON_fn_szGetTextPointerForHandle(lText), FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue));
     }
-    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_RM761)
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetCloseSession)
     {
-        FUN_0049B700();
+        NET_fn_vCloseSession();
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);

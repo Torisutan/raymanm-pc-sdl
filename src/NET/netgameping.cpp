@@ -143,7 +143,7 @@ CUnknown005663E0::CUnknown005663E0(int iNb, const char *szAddress, const char *s
     m_iId = iId;
     m_iNb = iNb;
     m_iCurrent = 0;
-    m_p_iResults = (int *)FUN_0049CB30(iNb * sizeof(int));
+    m_p_iResults = (int *)NET_fn_p_vMalloc(iNb * sizeof(int));
     m_p_oThreads = new CUnknown00565ED0[iNb];
     for (int iResult = 0; iResult < m_iNb; iResult++)
         m_p_iResults[iResult] = -1;
@@ -153,7 +153,7 @@ CUnknown005663E0::CUnknown005663E0(int iNb, const char *szAddress, const char *s
 CUnknown005663E0::~CUnknown005663E0()
 {
     delete [] m_p_oThreads;
-    FUN_0049CB70(m_p_iResults);
+    NET_fn_vFree(m_p_iResults);
 }
 
 /* 0x005663E0 */

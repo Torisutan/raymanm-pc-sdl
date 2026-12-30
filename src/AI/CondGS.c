@@ -56,14 +56,14 @@
         hOwner = p_SuperObjPerso;
 
 /* 0x00502330 */
-tdstNodeInterpret *FUN_00502330(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *fn_p_stNetIsPlayerConnectedCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	tdstGetSetParam stParam;
 
 	if (M_eCondIdInterpret(p_stTree-1) == eCond_NetIsPlayerConnected)
 	{
 		M_EvalNextParameter(&stParam);
-		*p_lValue = FUN_0049C9A0(M_GetSetParam_lValue(&stParam));
+		*p_lValue = NET_fn_cIsPlayerConnected(M_GetSetParam_lValue(&stParam));
 		return p_stTree;
 	}
 
@@ -79,11 +79,11 @@ tdstNodeInterpret *fn_p_stNetIsEveryoneReady(HIE_tdstSuperObject *p_SuperObjPers
 }
 
 /* 0x005020C0 */
-tdstNodeInterpret *FUN_005020C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *fn_p_stNetNeedDataDescriptionCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	if (M_eCondIdInterpret(p_stTree-1) == eCond_NetNeedDataDescription)
 	{
-		*p_lValue = FUN_0049B750(p_SuperObjPerso);
+		*p_lValue = NET_fn_lNeedDataDescription(p_SuperObjPerso);
 		return p_stTree;
 	}
 
@@ -93,7 +93,7 @@ tdstNodeInterpret *FUN_005020C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x00502100 */
-tdstNodeInterpret *FUN_00502100(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *fn_p_stNetWasUpdatedCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree-1);
@@ -102,7 +102,7 @@ tdstNodeInterpret *FUN_00502100(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 
 	if (eCondId == eCond_NetWasPersoUpdated)
 	{
-		*p_lValue = FUN_0049C840(hNewSuperObjPerso);
+		*p_lValue = NET_fn_lWasUpdated(hNewSuperObjPerso);
 		return p_stTree;
 	}
 
@@ -112,7 +112,7 @@ tdstNodeInterpret *FUN_00502100(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x00502160 */
-tdstNodeInterpret *FUN_00502160(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *fn_p_stNetWasVarUpdatedCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	struct AI_tdstMind_ *p_stMind;
@@ -125,7 +125,7 @@ tdstNodeInterpret *FUN_00502160(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 
 	if (eCondId >= eCond_NetWasBooleanUpdated && eCondId <= eCond_NetWasRealUpdated)
 	{
-		*p_lValue = FUN_0049C870(p_SuperObjPerso, ucVarId);
+		*p_lValue = NET_fn_lWasVarUpdated(p_SuperObjPerso, ucVarId);
 		return p_stTree;
 	}
 
@@ -134,7 +134,7 @@ tdstNodeInterpret *FUN_00502160(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	return p_stTree;
 }
 /* 0x00502200 */
-tdstNodeInterpret *FUN_00502200(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+tdstNodeInterpret *fn_p_stNetGetEventCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
 	struct AI_tdstMind_ *p_stMind;
 	unsigned char ucVarId;
@@ -151,7 +151,7 @@ tdstNodeInterpret *FUN_00502200(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	{
 		const char *szText;
 
-		*p_lValue = FUN_0049EEE0(p_vVariable1, p_vVariable2, &szText);
+		*p_lValue = NET_fn_lGetEvent(p_vVariable1, p_vVariable2, &szText);
 		return p_stTree;
 	}
 

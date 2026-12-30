@@ -275,7 +275,7 @@ void fn_vInitEngineWhenInitApplication(void)
     GAM_fn_vReadUbiIniFileForGame();
     FUN_00441BA0();
     GAM_fn_vTreatExeParameters();
-    g_stEngineStructure.eEngineMode = FUN_0049CE00() ? 10 : 1;
+    g_stEngineStructure.eEngineMode = NET_fn_lIsGameLaunched() ? 10 : 1;
     GEO_xInitGEOError();
     IPT_fn_vFirstInitInput();
     RND_fn_vFirstInitRandom();

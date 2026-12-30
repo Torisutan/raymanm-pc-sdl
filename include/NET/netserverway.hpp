@@ -3,32 +3,32 @@
 
 #include "NET/netserver.hpp"
 
-class CUnknown00598630 : public CUnknown0059852C
+class CServerWay : public CWay
 {
 public:
-    CUnknown00598630(const char *szUnknown14, const char *szUnknown20, int iUnknown2C, const char *szUnknown30, int iPort, const char *szName, bool bUnknown58, int iUnknown50);
-    virtual ~CUnknown00598630();
-    virtual void fv_vUnknown4(CUnknown00598678 *po_Session);
-    virtual void fv_vUnknown8(void);
-    virtual void fv_vUnknownC(void) {}
-    virtual bool fv_bUnknown10(void);
-    virtual void fv_vUnknown14(void);
-    virtual void fv_vUnknown18(void) {}
-    virtual void fv_vUnknown1C(unsigned long ulPlayer);
-    virtual void fv_vUnknown28(unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
-    virtual void fv_vUnknown2C(unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
-    void FUN_0054D8A0(unsigned long ulPlayer);
-    void FUN_0054D950(unsigned long ulPlayer);
-    tdNetString   m_oUnknown14;
-    tdNetString   m_oUnknown20;
-    int           m_iUnknown2C;
-    tdNetString   m_oUnknown30;
+    CServerWay(const char *szGame, const char *szSessionName, int iSession, const char *szAddress, int iPort, const char *szName, bool bOnline, int iMasterPort);
+    virtual ~CServerWay();
+    virtual void fv_vOpen(CSession *po_Session);
+    virtual void fv_vClose(void);
+    virtual void fv_vStartConnection(void) {}
+    virtual bool fv_bConnect(void);
+    virtual void fv_vUpdate(void);
+    virtual void fv_vDisconnect(void) {}
+    virtual void fv_vRemoveClient(unsigned long ulPlayer);
+    virtual void fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits);
+    virtual void fv_vSendGuaranteedTo(unsigned long ulPlayer, CBitWriter *po_Bits);
+    void fn_vClientJoined(unsigned long ulPlayer);
+    void fn_vClientLeft(unsigned long ulPlayer);
+    tdNetString   m_oGame;
+    tdNetString   m_oSessionName;
+    int           m_iSession;
+    tdNetString   m_oAddress;
     int           m_iPort;
-    int           m_iUnknown40;
-    tdNetString   m_oUnknown44;
-    int           m_iUnknown50;
+    int           m_iUnused;
+    tdNetString   m_oMaster;
+    int           m_iMasterPort;
     unsigned long m_ulAdmin;
-    bool          m_bUnknown58;
+    bool          m_bOnline;
 };
 
 #endif

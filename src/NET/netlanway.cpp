@@ -1,83 +1,83 @@
 #include "NET/netlanway.hpp"
 #include <fstream>
 
-static CUnknown005984E8 *DAT_007661E8;
+static CClientWay *gs_poClientWay;
 
 /* 0x00548500 */
-void FUN_00548500(int iError)
+void NET_fn_vThrowErrorNumber(int iError)
 {
     throw iError;
 }
 
 /* 0x00548520 */
-CUnknown005984E8::CUnknown005984E8(const char *szAddress, unsigned long ulPort, const char *szName) : m_ulOwn(0), m_ulPort(ulPort)
+CClientWay::CClientWay(const char *szAddress, unsigned long ulPort, const char *szName) : m_ulAdmin(0), m_ulPort(ulPort)
 {
-    DAT_007661E8 = this;
+    gs_poClientWay = this;
     m_oAddress = szAddress;
     m_oName = szName;
 }
 
 /* 0x00548770 */
-CUnknown005984E8::~CUnknown005984E8()
+CClientWay::~CClientWay()
 {
-    DAT_007661E8 = NULL;
+    gs_poClientWay = NULL;
 }
 
 /* 0x005488A0 */
-void FUN_005488A0(unsigned short uwPlayer, unsigned short uwUnknown1, unsigned short uwUnknown2)
+void NET_fn_vClientConnected(unsigned short uwPlayer, unsigned short uwUnused, unsigned short uwMaster)
 {
-    DAT_007661E8->fv_vUnknown30(uwPlayer, (unsigned char)uwUnknown1, (unsigned char)uwUnknown2 != 0);
+    gs_poClientWay->fv_vConnected(uwPlayer, (unsigned char)uwUnused, (unsigned char)uwMaster != 0);
 }
 
 /* 0x005488D0 */
-void FUN_005488D0(unsigned short uwPlayer, const char *szName)
+void NET_fn_vClientJoined(unsigned short uwPlayer, const char *szName)
 {
-    DAT_007661E8->fv_vUnknown34(uwPlayer, szName);
+    gs_poClientWay->fv_vClientJoined(uwPlayer, szName);
 }
 
 /* 0x005488F0 */
-void FUN_005488F0(unsigned short uwPlayer)
+void NET_fn_vClientLeft(unsigned short uwPlayer)
 {
-    DAT_007661E8->fv_vUnknown38(uwPlayer);
+    gs_poClientWay->fv_vClientLeft(uwPlayer);
 }
 
 /* 0x00548910 */
-void FUN_00548910(void)
+void NET_fn_vConnectionLost(void)
 {
-    DAT_007661E8->fv_vUnknown3C();
+    gs_poClientWay->fv_vConnectionLost();
 }
 
 /* 0x00548920 */
-void FUN_00548920(unsigned short uwPlayer, void *p_vData, int iSize)
+void NET_fn_vDataReceived(unsigned short uwPlayer, void *p_vData, int iSize)
 {
-    DAT_007661E8->fv_vUnknown40(uwPlayer, (unsigned char *)p_vData, iSize);
+    gs_poClientWay->fv_vDataReceived(uwPlayer, (unsigned char *)p_vData, iSize);
 }
 
 /* 0x005487D0 */
-void CUnknown005984E8::fv_vUnknown4(CUnknown00598678 *po_Session)
+void CClientWay::fv_vOpen(CSession *po_Session)
 {
-    CUnknown0059852C::fv_vUnknown4(po_Session);
+    CWay::fv_vOpen(po_Session);
     if (FUN_0055A020() != 1)
-        FUN_00548500(6);
-    if (FUN_0055A200(FUN_005488A0) != 1 || FUN_0055A210(FUN_005488D0) != 1 || FUN_0055A220(FUN_005488F0) != 1 || FUN_0055A230(FUN_00548910) != 1 || FUN_0055A240(FUN_00548920, 1) != 1)
-        FUN_00548500(6);
+        NET_fn_vThrowErrorNumber(6);
+    if (FUN_0055A200(NET_fn_vClientConnected) != 1 || FUN_0055A210(NET_fn_vClientJoined) != 1 || FUN_0055A220(NET_fn_vClientLeft) != 1 || FUN_0055A230(NET_fn_vConnectionLost) != 1 || FUN_0055A240(NET_fn_vDataReceived, 1) != 1)
+        NET_fn_vThrowErrorNumber(6);
 }
 
 /* 0x00548850 */
-void CUnknown005984E8::fv_vUnknown8(void)
+void CClientWay::fv_vClose(void)
 {
     FUN_0055A0C0();
-    CUnknown0059852C::fv_vUnknown8();
+    CWay::fv_vClose();
 }
 
 /* 0x00548870 */
-void CUnknown005984E8::fv_vUnknown14(void)
+void CClientWay::fv_vUpdate(void)
 {
     FUN_0055A110();
 }
 
 /* 0x00548880 */
-void CUnknown005984E8::fv_vUnknown18(void)
+void CClientWay::fv_vDisconnect(void)
 {
     FUN_0055A280();
     FUN_0055A260(1);
@@ -85,52 +85,52 @@ void CUnknown005984E8::fv_vUnknown18(void)
 }
 
 /* 0x00548940 */
-void CUnknown005984E8::fv_vUnknown30(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown)
+void CClientWay::fv_vConnected(unsigned short uwPlayer, unsigned char ucUnused, bool bMaster)
 {
-    m_poSession->m_ulUnknown8 = uwPlayer;
-    m_poSession->m_bUnknown10 = bUnknown;
+    m_poSession->m_ulClientID = uwPlayer;
+    m_poSession->m_bMaster = bMaster;
 }
 
 /* 0x00548960 */
-void CUnknown005984E8::fv_vUnknown34(unsigned short uwPlayer, const char *szName)
+void CClientWay::fv_vClientJoined(unsigned short uwPlayer, const char *szName)
 {
     if (strcmp(szName, "ADMIN") != 0)
-        m_poSession->fv_vUnknown3C(uwPlayer, szName);
+        m_poSession->fv_vAddClient(uwPlayer, szName);
     else
-        m_ulOwn = uwPlayer;
+        m_ulAdmin = uwPlayer;
 }
 
 /* 0x005489B0 */
-void CUnknown005984E8::fv_vUnknown38(unsigned short uwPlayer)
+void CClientWay::fv_vClientLeft(unsigned short uwPlayer)
 {
-    if (uwPlayer != m_ulOwn)
-        m_poSession->fv_vUnknown44(uwPlayer);
+    if (uwPlayer != m_ulAdmin)
+        m_poSession->fv_vRemoveClient(uwPlayer);
 }
 
 /* 0x005489D0 */
-void CUnknown005984E8::fv_vUnknown3C(void)
+void CClientWay::fv_vConnectionLost(void)
 {
     m_poSession->m_iState = 0;
-    m_poSession->fv_vUnknown48();
+    m_poSession->fv_vConnectionLost();
 }
 
 /* 0x005489F0 */
-void CUnknown005984E8::fv_vUnknown40(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
+void CClientWay::fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
 {
-    CUnknown00544800 oBits(p_ucData, ulNbBytes);
+    CBitReader oBits(p_ucData, ulNbBytes);
 
-    FUN_0054E4A0(uwPlayer, &oBits);
+    fn_vReceive(uwPlayer, &oBits);
 }
 
 /* 0x00548A30 */
-bool CUnknown005984E8::fv_bUnknown10(void)
+bool CClientWay::fv_bConnect(void)
 {
     int iResult = FUN_0055A0F0(m_oAddress.c_str(), (unsigned short)m_ulPort);
 
     if (iResult != -6)
     {
         if (iResult != 1)
-            FUN_00548500(7);
+            NET_fn_vThrowErrorNumber(7);
         iResult = FUN_0055A120(m_oName.c_str(), 0);
         FUN_0055A110();
         while (iResult == -6)
@@ -141,7 +141,7 @@ bool CUnknown005984E8::fv_bUnknown10(void)
         if (iResult != 1)
         {
             FUN_0055A100();
-            FUN_00548500(7);
+            NET_fn_vThrowErrorNumber(7);
         }
         return true;
     }
@@ -149,17 +149,17 @@ bool CUnknown005984E8::fv_bUnknown10(void)
 }
 
 /* 0x00548AB0 */
-void CUnknown005984E8::fv_vUnknown20(CUnknown00544A40 *po_Bits)
+void CClientWay::fv_vSend(CBitWriter *po_Bits)
 {
-    unsigned char *p_ucData = fn_p_ucUnknown00544A40Data(po_Bits);
+    unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055A140(1, 4, p_ucData, FUN_00544DC0(po_Bits));
+    FUN_0055A140(1, 4, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }
 
 /* 0x00548AE0 */
-void CUnknown005984E8::fv_vUnknown24(CUnknown00544A40 *po_Bits)
+void CClientWay::fv_vSendGuaranteed(CBitWriter *po_Bits)
 {
-    unsigned char *p_ucData = fn_p_ucUnknown00544A40Data(po_Bits);
+    unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055A140(1, 1, p_ucData, FUN_00544DC0(po_Bits));
+    FUN_0055A140(1, 1, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }

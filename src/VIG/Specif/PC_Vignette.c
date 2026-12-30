@@ -260,7 +260,7 @@ void VIG_fn_vAddToProgressBar(long lIncrement)
     unsigned long ulSpan;
 
     ulSpan = VIG_g_stActualVignette.ulBarXEnd - VIG_g_stActualVignette.ulBarXStart - 3;
-    FUN_0049B6A0();
+    NET_fn_vUpdate();
     if (VIG_g_stActualVignette.ucProgressBarEnabled)
     {
         VIG_g_stActualVignette.ulProgressBarAccum += lIncrement;

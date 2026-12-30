@@ -2,13 +2,13 @@
 #include <math.h>
 
 /* 0x00544800 */
-CUnknown00544800::CUnknown00544800(unsigned char *p_ucData, unsigned int uiNbBytes)
+CBitReader::CBitReader(unsigned char *p_ucData, unsigned int uiNbBytes)
     : m_p_ucData(p_ucData), m_iNbBits(uiNbBytes * 8), m_ulCurrent(0), m_iNbCurrent(0)
 {
 }
 
 /* 0x00544830 */
-long FUN_00544830(CUnknown00544800 *po_Bits)
+long NET_fn_lReadLong(CBitReader *po_Bits)
 {
     if (po_Bits->m_iNbBits < 32)
     {
@@ -16,19 +16,19 @@ long FUN_00544830(CUnknown00544800 *po_Bits)
         return 0;
     }
 
-    return (FUN_005448A0(po_Bits, 16) << 16) | FUN_005448A0(po_Bits, 16);
+    return (NET_fn_ulReadBits(po_Bits, 16) << 16) | NET_fn_ulReadBits(po_Bits, 16);
 }
 
 /* 0x00544870 */
-long FUN_00544870(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
+long NET_fn_lReadSigned(CBitReader *po_Bits, unsigned int uiNbBits)
 {
     int iShift = 32 - uiNbBits;
 
-    return (long)(FUN_005448A0(po_Bits, uiNbBits) << iShift) >> iShift;
+    return (long)(NET_fn_ulReadBits(po_Bits, uiNbBits) << iShift) >> iShift;
 }
 
 /* 0x005448A0 */
-unsigned long FUN_005448A0(CUnknown00544800 *po_Bits, int iNbBits)
+unsigned long NET_fn_ulReadBits(CBitReader *po_Bits, int iNbBits)
 {
     unsigned long ulValue;
 
@@ -61,7 +61,7 @@ unsigned long FUN_005448A0(CUnknown00544800 *po_Bits, int iNbBits)
 }
 
 /* 0x00544920 */
-void FUN_00544920(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned int uiNbBytes)
+void NET_fn_vReadBytes(CBitReader *po_Bits, unsigned char *p_ucData, unsigned int uiNbBytes)
 {
     if (po_Bits->m_iNbBits < (int)(uiNbBytes * 8))
     {
@@ -71,11 +71,11 @@ void FUN_00544920(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned i
     unsigned char *p_ucByte = p_ucData;
 
     while (uiNbBytes--)
-        *p_ucByte++ = (unsigned char)FUN_005448A0(po_Bits, 8);
+        *p_ucByte++ = (unsigned char)NET_fn_ulReadBits(po_Bits, 8);
 }
 
 /* 0x00544970 */
-void FUN_00544970(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned int uiNbBits)
+void NET_fn_vReadData(CBitReader *po_Bits, unsigned char *p_ucData, unsigned int uiNbBits)
 {
     if (po_Bits->m_iNbBits < (int)uiNbBits)
     {
@@ -86,15 +86,15 @@ void FUN_00544970(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned i
     unsigned int uiNbBytes = uiNbBits >> 3;
     unsigned int uiRest = uiNbBits & 7;
 
-    FUN_00544920(po_Bits, p_ucData, uiNbBytes);
+    NET_fn_vReadBytes(po_Bits, p_ucData, uiNbBytes);
     if (uiRest)
-        p_ucData[uiNbBytes] = (unsigned char)FUN_005448A0(po_Bits, uiRest);
+        p_ucData[uiNbBytes] = (unsigned char)NET_fn_ulReadBits(po_Bits, uiRest);
 }
 
 /* 0x005449C0 */
-unsigned int FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSize, int iNbBits)
+unsigned int NET_fn_uiReadText(CBitReader *po_Bits, char *szText, unsigned int uiSize, int iNbBits)
 {
-    unsigned int uiLength = FUN_005448A0(po_Bits, iNbBits);
+    unsigned int uiLength = NET_fn_ulReadBits(po_Bits, iNbBits);
     unsigned int uiNb = uiLength < uiSize ? uiLength : uiSize - 1;
 
     szText[0] = 0;
@@ -103,16 +103,16 @@ unsigned int FUN_005449C0(CUnknown00544800 *po_Bits, char *szText, unsigned int 
         po_Bits->m_iNbBits = 0;
         return 0;
     }
-    FUN_00544920(po_Bits, (unsigned char *)szText, uiNb);
+    NET_fn_vReadBytes(po_Bits, (unsigned char *)szText, uiNb);
     szText[uiNb] = 0;
-    FUN_005449F0(po_Bits, (uiLength - uiNb) * 8);
+    NET_fn_vSkipBits(po_Bits, (uiLength - uiNb) * 8);
     return uiNb;
 }
 
-/* a text as fn_vWriteLongText writes it, cut to its buffer; nothing if the message is shorter than it says */
-void fn_vReadLongText(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSize)
+/* a text as NET_fn_vWriteLongText writes it, cut to its buffer; nothing if the message is shorter than it says */
+void NET_fn_vReadLongText(CBitReader *po_Bits, char *szText, unsigned int uiSize)
 {
-    unsigned long ulLength = FUN_00544830(po_Bits);
+    unsigned long ulLength = NET_fn_lReadLong(po_Bits);
     unsigned int  uiNb = ulLength < uiSize ? ulLength : uiSize - 1;
 
     szText[0] = 0;
@@ -121,13 +121,13 @@ void fn_vReadLongText(CUnknown00544800 *po_Bits, char *szText, unsigned int uiSi
         po_Bits->m_iNbBits = 0;
         return;
     }
-    FUN_00544920(po_Bits, (unsigned char *)szText, uiNb);
+    NET_fn_vReadBytes(po_Bits, (unsigned char *)szText, uiNb);
     szText[uiNb] = 0;
-    FUN_005449F0(po_Bits, (ulLength * 8 - uiNb) * 8);
+    NET_fn_vSkipBits(po_Bits, (ulLength * 8 - uiNb) * 8);
 }
 
 /* 0x005449F0 */
-void FUN_005449F0(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
+void NET_fn_vSkipBits(CBitReader *po_Bits, unsigned int uiNbBits)
 {
     if (po_Bits->m_iNbBits < (int)uiNbBits)
     {
@@ -143,11 +143,11 @@ void FUN_005449F0(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
         uiNbBits -= uiNbBytes * 8;
     }
     if (uiNbBits)
-        FUN_005448A0(po_Bits, uiNbBits);
+        NET_fn_ulReadBits(po_Bits, uiNbBits);
 }
 
 /* 0x00544A40 */
-CUnknown00544A40::CUnknown00544A40(unsigned int uiNbBits)
+CBitWriter::CBitWriter(unsigned int uiNbBits)
 {
     m_oData.reserve((uiNbBits + 7) >> 3);
     m_ulCurrent = 0;
@@ -155,20 +155,20 @@ CUnknown00544A40::CUnknown00544A40(unsigned int uiNbBits)
 }
 
 /* 0x00544B00 */
-void FUN_00544B00(CUnknown00544A40 *po_Bits, unsigned long ulValue)
+void NET_fn_vWriteLong(CBitWriter *po_Bits, unsigned long ulValue)
 {
-    FUN_00544B60(po_Bits, ulValue >> 16, 16);
-    FUN_00544B60(po_Bits, ulValue & 0xFFFF, 16);
+    NET_fn_vWriteBits(po_Bits, ulValue >> 16, 16);
+    NET_fn_vWriteBits(po_Bits, ulValue & 0xFFFF, 16);
 }
 
 /* 0x00544B30 */
-void FUN_00544B30(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+void NET_fn_vWriteSigned(CBitWriter *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
 {
-    FUN_00544B60(po_Bits, ulValue & (0xFFFFFFFF >> (32 - uiNbBits)), uiNbBits);
+    NET_fn_vWriteBits(po_Bits, ulValue & (0xFFFFFFFF >> (32 - uiNbBits)), uiNbBits);
 }
 
 /* 0x00544B60 */
-void FUN_00544B60(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+void NET_fn_vWriteBits(CBitWriter *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
 {
     uiNbBits += po_Bits->m_uiNbCurrent;
     ulValue = (ulValue << (32 - uiNbBits)) | po_Bits->m_ulCurrent;
@@ -183,74 +183,74 @@ void FUN_00544B60(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int
 }
 
 /* 0x00544C90 */
-void FUN_00544C90(CUnknown00544A40 *po_Bits, const unsigned char *p_ucData, unsigned int uiNbBytes)
+void NET_fn_vWriteBytes(CBitWriter *po_Bits, const unsigned char *p_ucData, unsigned int uiNbBytes)
 {
     const unsigned char *p_ucByte = p_ucData;
 
     while (uiNbBytes--)
-        FUN_00544B60(po_Bits, *p_ucByte++, 8);
+        NET_fn_vWriteBits(po_Bits, *p_ucByte++, 8);
 }
 
 /* 0x00544CC0 */
-void FUN_00544CC0(CUnknown00544A40 *po_Bits, const unsigned char *p_ucData, unsigned int uiNbBits)
+void NET_fn_vWriteData(CBitWriter *po_Bits, const unsigned char *p_ucData, unsigned int uiNbBits)
 {
     unsigned int uiNbBytes = uiNbBits >> 3;
     unsigned int uiRest = uiNbBits & 7;
 
     while (uiNbBytes--)
-        FUN_00544B60(po_Bits, *p_ucData++, 8);
+        NET_fn_vWriteBits(po_Bits, *p_ucData++, 8);
     if (uiRest)
-        FUN_00544B60(po_Bits, *p_ucData >> (8 - uiRest), uiRest);
+        NET_fn_vWriteBits(po_Bits, *p_ucData >> (8 - uiRest), uiRest);
 }
 
 /* a text with its length in 32 bits; eight bytes for each letter as in the original, which took bits for bytes: zero behind the text */
-void fn_vWriteLongText(CUnknown00544A40 *po_Bits, const char *szText)
+void NET_fn_vWriteLongText(CBitWriter *po_Bits, const char *szText)
 {
     unsigned int uiLength = strlen(szText);
 
-    FUN_00544B00(po_Bits, uiLength);
-    FUN_00544C90(po_Bits, (const unsigned char *)szText, uiLength);
+    NET_fn_vWriteLong(po_Bits, uiLength);
+    NET_fn_vWriteBytes(po_Bits, (const unsigned char *)szText, uiLength);
     for (uiLength *= 7; uiLength != 0; uiLength--)
-        FUN_00544B60(po_Bits, 0, 8);
+        NET_fn_vWriteBits(po_Bits, 0, 8);
 }
 
 /* 0x00544D20 */
-void FUN_00544D20(CUnknown00544A40 *po_Bits, const char *szText, unsigned int uiNbBits)
+void NET_fn_vWriteText(CBitWriter *po_Bits, const char *szText, unsigned int uiNbBits)
 {
     unsigned int uiLength = strlen(szText);
 
-    FUN_00544B60(po_Bits, uiLength, uiNbBits);
-    FUN_00544C90(po_Bits, (const unsigned char *)szText, uiLength);
+    NET_fn_vWriteBits(po_Bits, uiLength, uiNbBits);
+    NET_fn_vWriteBytes(po_Bits, (const unsigned char *)szText, uiLength);
 }
 
 /* 0x00544D60 */
-void FUN_00544D60(CUnknown00544A40 *po_Bits, CUnknown00544A40 *po_Other)
+void NET_fn_vAppendBits(CBitWriter *po_Bits, CBitWriter *po_Other)
 {
-    FUN_00544C90(po_Bits, po_Other->m_oData.data(), po_Other->m_oData.size());
+    NET_fn_vWriteBytes(po_Bits, po_Other->m_oData.data(), po_Other->m_oData.size());
     if (po_Other->m_uiNbCurrent)
-        FUN_00544B60(po_Bits, po_Other->m_ulCurrent >> (32 - po_Other->m_uiNbCurrent), po_Other->m_uiNbCurrent);
+        NET_fn_vWriteBits(po_Bits, po_Other->m_ulCurrent >> (32 - po_Other->m_uiNbCurrent), po_Other->m_uiNbCurrent);
 }
 
 /* 0x00544DA0 */
-unsigned int FUN_00544DA0(CUnknown00544A40 *po_Bits)
+unsigned int NET_fn_uiGetNbBits(CBitWriter *po_Bits)
 {
     return po_Bits->m_oData.size() * 8 + po_Bits->m_uiNbCurrent;
 }
 
 /* 0x00544DC0 */
-unsigned int FUN_00544DC0(CUnknown00544A40 *po_Bits)
+unsigned int NET_fn_uiGetNbBytes(CBitWriter *po_Bits)
 {
     return po_Bits->m_oData.size() + (po_Bits->m_uiNbCurrent ? 1 : 0);
 }
 
 /* 0x00544DE0 */
-int FUN_00544DE0(CUnknown00544800 *po_Bits)
+int NET_fn_iGetNbBitsLeft(CBitReader *po_Bits)
 {
     return po_Bits->m_iNbBits + po_Bits->m_iNbCurrent;
 }
 
 /* 0x00544DF0 */
-void FUN_00544DF0(CUnknown00544A40 *po_Bits)
+void NET_fn_vFillLastByte(CBitWriter *po_Bits)
 {
     if (po_Bits->m_uiNbCurrent)
     {
@@ -260,30 +260,30 @@ void FUN_00544DF0(CUnknown00544A40 *po_Bits)
 }
 
 /* 0x00544EC0 */
-double FUN_00544EC0(CUnknown00544800 *po_Bits, unsigned int uiNbBits, unsigned int uiNbDecimalBits)
+double NET_fn_dReadReal(CBitReader *po_Bits, unsigned int uiNbBits, unsigned int uiNbDecimalBits)
 {
     long lValue;
 
     if (uiNbBits + uiNbDecimalBits < 24)
-        lValue = FUN_00544870(po_Bits, uiNbBits + uiNbDecimalBits);
+        lValue = NET_fn_lReadSigned(po_Bits, uiNbBits + uiNbDecimalBits);
     else
-        lValue = FUN_00544830(po_Bits);
+        lValue = NET_fn_lReadLong(po_Bits);
     return (double)ldexp(lValue, -(int)uiNbDecimalBits);
 }
 
 /* 0x00544F10 */
-void FUN_00544F10(CUnknown00544A40 *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits)
+void NET_fn_vWriteReal(CBitWriter *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits)
 {
     long lValue = (long)ldexp(fValue, uiNbDecimalBits);
 
     if (uiNbBits + uiNbDecimalBits < 24)
-        FUN_00544B30(po_Bits, lValue, uiNbBits + uiNbDecimalBits);
+        NET_fn_vWriteSigned(po_Bits, lValue, uiNbBits + uiNbDecimalBits);
     else
-        FUN_00544B00(po_Bits, lValue);
+        NET_fn_vWriteLong(po_Bits, lValue);
 }
 
 /* 0x00544F60 */
-void CUnknown00544800::FUN_00544F60(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits)
+void CBitReader::fn_vReadAt(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits)
 {
     unsigned char *p_ucByte = p_ucData + (uiFirstBit >> 3);
     unsigned int   uiBit = uiFirstBit & 7;
@@ -295,26 +295,26 @@ void CUnknown00544800::FUN_00544F60(unsigned char *p_ucData, unsigned int uiFirs
         *p_ucByte &= ~((1 << uiRest) - 1);
         if (uiRest <= uiNbBits)
         {
-            *p_ucByte++ |= FUN_005448A0(this, uiRest);
+            *p_ucByte++ |= NET_fn_ulReadBits(this, uiRest);
             uiNbBits -= uiRest;
         }
         else
         {
-            *p_ucByte |= FUN_005448A0(this, uiNbBits) << (uiRest - uiNbBits);
+            *p_ucByte |= NET_fn_ulReadBits(this, uiNbBits) << (uiRest - uiNbBits);
             return;
         }
     }
     while (uiNbBits > 8)
     {
-        *p_ucByte++ = (unsigned char)FUN_005448A0(this, 8);
+        *p_ucByte++ = (unsigned char)NET_fn_ulReadBits(this, 8);
         uiNbBits -= 8;
     }
     if (uiNbBits)
-        *p_ucByte = (unsigned char)FUN_005448A0(this, uiNbBits) << (8 - uiNbBits);
+        *p_ucByte = (unsigned char)NET_fn_ulReadBits(this, uiNbBits) << (8 - uiNbBits);
 }
 
 /* 0x00545010 */
-void CUnknown00544A40::FUN_00545010(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits)
+void CBitWriter::fn_vWriteFrom(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits)
 {
     unsigned char *p_ucByte = p_ucData + (uiFirstBit >> 3);
     unsigned int   uiBit = uiFirstBit & 7;
@@ -326,25 +326,25 @@ void CUnknown00544A40::FUN_00545010(unsigned char *p_ucData, unsigned int uiFirs
 
         if (uiRest <= uiNbBits)
         {
-            FUN_00544B60(this, uiValue, uiRest);
+            NET_fn_vWriteBits(this, uiValue, uiRest);
             uiNbBits -= uiRest;
         }
         else
         {
-            FUN_00544B60(this, uiValue >> (uiRest - uiNbBits), uiNbBits);
+            NET_fn_vWriteBits(this, uiValue >> (uiRest - uiNbBits), uiNbBits);
             return;
         }
     }
     while (uiNbBits >= 8)
     {
-        FUN_00544B60(this, *p_ucByte++, 8);
+        NET_fn_vWriteBits(this, *p_ucByte++, 8);
         uiNbBits -= 8;
     }
     if (uiNbBits)
-        FUN_00544B60(this, *p_ucByte >> (8 - uiNbBits), uiNbBits);
+        NET_fn_vWriteBits(this, *p_ucByte >> (8 - uiNbBits), uiNbBits);
 }
 
-unsigned char *fn_p_ucUnknown00544A40Data(CUnknown00544A40 *po_Bits)
+unsigned char *NET_fn_p_ucGetData(CBitWriter *po_Bits)
 {
     return po_Bits->m_oData.data();
 }

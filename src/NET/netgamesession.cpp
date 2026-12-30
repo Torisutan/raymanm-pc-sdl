@@ -826,7 +826,7 @@ bool CUnknown005958F0::FUN_004A9060(void (*pf_vUnknown)(int))
 /* 0x004A9080 */
 bool CUnknown005958F0::FUN_004A9080(void (*pf_vUnknown)(unsigned char, int))
 {
-    m_poCallbacks->FUN_004A5EA0(pf_vUnknown);
+    m_poCallbacks->fn_vSetPort(pf_vUnknown);
     return true;
 }
 
@@ -1014,14 +1014,14 @@ bool CUnknown005958F0::FUN_004A93F0(void)
 
     if (FUN_004A78A0(&iUnknown0, NULL, &iSize))
     {
-        szText = (char *)FUN_0049CB30(iSize);
+        szText = (char *)NET_fn_p_vMalloc(iSize);
         if (FUN_004A78A0(&iUnknown0, szText, &iSize))
         {
             m_poCallbacks->fv_vUnknown4(iUnknown0, szText, iSize);
-            FUN_0049CB70(szText);
+            NET_fn_vFree(szText);
             return true;
         }
-        FUN_0049CB70(szText);
+        NET_fn_vFree(szText);
     }
     return false;
 }

@@ -178,14 +178,14 @@ int CUnknown0055A290::FUN_0055A930(unsigned char ucType, unsigned char ucFlags, 
         return -6;
 
     unsigned char ucUnknown = bUnknown ? 0x20 : 0;
-    char         *p_cData = (char *)FUN_0049CB30(iSize + 1);
+    char         *p_cData = (char *)NET_fn_p_vMalloc(iSize + 1);
 
     p_cData[0] = ucType;
     if (p_vData)
         memcpy(p_cData + 1, p_vData, iSize);
     ucUnknown |= ucFlags;
     m_poConnection->FUN_0056CE70(4, m_uwId, ucUnknown, p_cData, iSize + 1);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return 1;
 }
 
@@ -428,7 +428,7 @@ int CUnknown0055A290::FUN_0055AEC0(const char *szName, unsigned char ucUnknown)
 
         strcpy(m_a17_cName, szName);
 
-        char *p_cData = (char *)FUN_0049CB30(17);
+        char *p_cData = (char *)NET_fn_p_vMalloc(17);
 
         memset(p_cData, 0, 17);
         memcpy(p_cData, szName, strlen(szName));
@@ -436,7 +436,7 @@ int CUnknown0055A290::FUN_0055AEC0(const char *szName, unsigned char ucUnknown)
 
         int iResult = FUN_0055A930(0xFA, 0, false, p_cData, 17);
 
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
         return iResult;
     }
     return -6;

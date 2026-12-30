@@ -2,64 +2,64 @@
 #include <stdlib.h>
 
 /* 0x004A1F30 */
-unsigned long CUnknown004A1F30::FUN_004A1F30(void)
+unsigned long CSharedVarList::fn_ulGetNbBits(void)
 {
     unsigned long ulNbBits = 0;
 
-    for (CUnknown004A2060 **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
-        ulNbBits += (*p_poVar)->fv_iUnknown10();
+    for (CSharedVar **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
+        ulNbBits += (*p_poVar)->fv_iGetNbBits();
     return ulNbBits;
 }
 
 /* 0x004A1F60 */
-void CUnknown004A1F30::FUN_004A1F60(CUnknown00544A40 *po_Bits)
+void CSharedVarList::fn_vWrite(CBitWriter *po_Bits)
 {
-    for (CUnknown004A2060 **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
-        (*p_poVar)->fv_vUnknown4(po_Bits);
+    for (CSharedVar **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
+        (*p_poVar)->fv_vWrite(po_Bits);
 }
 
 /* 0x004A1F90 */
-void CUnknown004A1F30::FUN_004A1F90(CUnknown00544800 *po_Bits)
+void CSharedVarList::fn_vRead(CBitReader *po_Bits)
 {
-    for (CUnknown004A2060 **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
+    for (CSharedVar **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
     {
-        CUnknown004A2060 *po_Var = *p_poVar;
+        CSharedVar *po_Var = *p_poVar;
 
-        po_Var->fv_vUnknown8(po_Bits);
-        po_Var->m_bUnknown20 = true;
+        po_Var->fv_vRead(po_Bits);
+        po_Var->m_bUpdated = true;
     }
 }
 
 /* 0x004A1FC0 */
-void CUnknown004A1F30::FUN_004A1FC0(CUnknown005450F0 *po_Object, unsigned long ulTime)
+void CSharedVarList::fn_vSendChanged(CSlot *po_Object, unsigned long ulTime)
 {
-    for (CUnknown004A2060 **p_poVar = m_oVars.data(); p_poVar != m_oVars.data() + m_oVars.size(); ++p_poVar)
+    for (CSharedVar **p_poVar = m_oVars.data(); p_poVar != m_oVars.data() + m_oVars.size(); ++p_poVar)
     {
-        CUnknown004A2060 *po_Var = *p_poVar;
+        CSharedVar *po_Var = *p_poVar;
 
-        if (abs((int)(ulTime - po_Var->m_iUnknown1C)) >= po_Var->m_iTimeOut)
+        if (abs((int)(ulTime - po_Var->m_iLastTime)) >= po_Var->m_iTimeOut)
         {
-            po_Var->m_iUnknown1C = ulTime;
+            po_Var->m_iLastTime = ulTime;
             if (po_Var->fv_bHasChanged())
-                po_Object->FUN_005454E0(po_Var->FUN_004A2030());
+                po_Object->fn_vSendSection(po_Var->fn_ulGetSection());
         }
     }
 }
 
 /* 0x004A2040 */
-void CUnknown004A1F30::FUN_004A2040(void)
+void CSharedVarList::fn_vUpdate(void)
 {
-    for (CUnknown004A2060 **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
-        (*p_poVar)->fv_vUnknown14();
+    for (CSharedVar **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
+        (*p_poVar)->fv_vUpdate();
 }
 
 /* 0x004A1DD0 */
-void CUnknown004A1F30::FUN_004A1DD0(CUnknown004A2060 *po_Var)
+void CSharedVarList::fn_vAdd(CSharedVar *po_Var)
 {
-    tdstUnknown00545740 *p_stType = m_p_stType.get();
-    unsigned long        ulIndex = p_stType->FUN_00546390(po_Var->fv_iUnknown10(), po_Var->m_oFlag.m_ulFlag, po_Var->m_iNumber, po_Var->m_iUnknown14);
+    tdstSlotDescription *p_stType = m_p_stDescription.get();
+    unsigned long        ulIndex = p_stType->fn_iAddSection(po_Var->fv_iGetNbBits(), po_Var->m_oFlag.m_ulNumber, po_Var->m_iPriority, po_Var->m_iUnused);
 
-    po_Var->m_iUnknown4 = ulIndex;
-    fn_vUnknownInlined(po_Var->m_ulVarId, ulIndex);
+    po_Var->m_iSection = ulIndex;
+    fn_vSetSectionOf(po_Var->m_ulVarId, ulIndex);
     m_oVars.push_back(po_Var);
 }

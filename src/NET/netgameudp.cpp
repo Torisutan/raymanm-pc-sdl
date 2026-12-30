@@ -218,7 +218,7 @@ char *CUnknown005545F0::FUN_00555050(unsigned long *p_ulAddress, unsigned short 
         *p_iSize = m_oSocket.FUN_00555C90(a1024_cData, sizeof(a1024_cData), (struct sockaddr *)&stAddress, &iAddressSize, 0);
         if (*p_iSize > 0)
         {
-            p_cData = (char *)FUN_0049CB30(*p_iSize);
+            p_cData = (char *)NET_fn_p_vMalloc(*p_iSize);
             memcpy(p_cData, a1024_cData, *p_iSize);
             *p_ulAddress = ntohl(stAddress.sin_addr.s_addr);
             *p_uwPort = ntohs(stAddress.sin_port);

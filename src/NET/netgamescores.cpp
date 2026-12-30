@@ -9,7 +9,7 @@ clScore::clScore(unsigned short uwId, const char *p_cData, int iSize)
     m_uwId = uwId;
     if (p_cData)
     {
-        m_p_cData = (char *)FUN_0049CB30(iSize);
+        m_p_cData = (char *)NET_fn_p_vMalloc(iSize);
         memcpy(m_p_cData, p_cData, iSize);
         m_iSize = iSize;
     }
@@ -23,7 +23,7 @@ clScore::clScore(unsigned short uwId, const char *p_cData, int iSize)
 clScore::~clScore()
 {
     if (m_p_cData)
-        FUN_0049CB70(m_p_cData);
+        NET_fn_vFree(m_p_cData);
 }
 
 /* 0x00560FD0 */
@@ -35,7 +35,7 @@ void clScore::FUN_00560FD0(const char *p_cData, int iSize)
         {
             if (m_p_cData)
             {
-                FUN_0049CB70(m_p_cData);
+                NET_fn_vFree(m_p_cData);
                 m_p_cData = NULL;
             }
         }
@@ -43,13 +43,13 @@ void clScore::FUN_00560FD0(const char *p_cData, int iSize)
             memcpy(m_p_cData, p_cData, iSize);
         return;
     }
-    FUN_0049CB70(m_p_cData);
+    NET_fn_vFree(m_p_cData);
     if (iSize == 0)
     {
         m_p_cData = NULL;
         m_iSize = 0;
     }
-    m_p_cData = (char *)FUN_0049CB30(iSize);
+    m_p_cData = (char *)NET_fn_p_vMalloc(iSize);
     memcpy(m_p_cData, p_cData, iSize);
     m_iSize = iSize;
 }
@@ -118,7 +118,7 @@ char *clPlayerInfo::FUN_00561280(int *p_iSize)
         }
         if (bSame)
         {
-            char *p_cCopy = (char *)FUN_0049CB30(*p_iSize);
+            char *p_cCopy = (char *)NET_fn_p_vMalloc(*p_iSize);
 
             memcpy(p_cCopy, p_cData, *p_iSize);
             return p_cCopy;

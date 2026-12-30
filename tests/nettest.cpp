@@ -55,9 +55,9 @@ static unsigned long fn_ulRandom(void)
 
 static unsigned long fn_ulMask(unsigned int uiNbBits) { return 0xFFFFFFFF >> (32 - uiNbBits); }
 
-static tdBytes fn_oBytes(CUnknown00544A40 *po_Bits)
+static tdBytes fn_oBytes(CBitWriter *po_Bits)
 {
-    FUN_00544DF0(po_Bits);
+    NET_fn_vFillLastByte(po_Bits);
     return tdBytes(po_Bits->m_oData.begin(), po_Bits->m_oData.end());
 }
 
@@ -68,38 +68,38 @@ static void fn_vTestNumbers(void)
     {
         for (int i = 0; i < 2000; i++)
         {
-            CUnknown005451A0 oWrite(64);
+            CMessageBits oWrite(64);
             unsigned long    ulValue = fn_ulRandom();
             unsigned int     uiNb = 1 + fn_ulRandom() % 24;
             unsigned long    ulBefore = uiBefore ? fn_ulRandom() & fn_ulMask(uiBefore) : 0;
             float            fValue = (long)(ulValue << 12) / 4096 / 64.0f;     /* 14:6 */
 
             if (uiBefore)
-                FUN_00544B60(&oWrite, ulBefore, uiBefore);
-            FUN_00544B60(&oWrite, ulValue & fn_ulMask(uiNb), uiNb);
-            FUN_00544B30(&oWrite, ulValue, uiNb);
-            FUN_00544B00(&oWrite, ulValue);
-            fn_vUnknownInlinedPieces(&oWrite, ulValue, 5);
-            fn_vUnknownInlinedPiecesOf(&oWrite, ulValue, 8);
-            FUN_00544F10(&oWrite, fValue, 14, 6);
-            FUN_00544F10(&oWrite, fValue, 20, 12);
-            fn_vUnknownInlinedBit(&oWrite, true);
+                NET_fn_vWriteBits(&oWrite, ulBefore, uiBefore);
+            NET_fn_vWriteBits(&oWrite, ulValue & fn_ulMask(uiNb), uiNb);
+            NET_fn_vWriteSigned(&oWrite, ulValue, uiNb);
+            NET_fn_vWriteLong(&oWrite, ulValue);
+            NET_fn_vWritePieces(&oWrite, ulValue, 5);
+            NET_fn_vWriteLongPieces(&oWrite, ulValue, 8);
+            NET_fn_vWriteReal(&oWrite, fValue, 14, 6);
+            NET_fn_vWriteReal(&oWrite, fValue, 20, 12);
+            NET_fn_vWriteBit(&oWrite, true);
 
-            unsigned int     uiNbBits = FUN_00544DA0(&oWrite);
+            unsigned int     uiNbBits = NET_fn_uiGetNbBits(&oWrite);
             tdBytes          oData = fn_oBytes(&oWrite);
-            CUnknown00544800 oRead(oData.data(), oData.size());
+            CBitReader oRead(oData.data(), oData.size());
 
             M_CHECK(oData.size() == (uiNbBits + 7) / 8, oData.size(), uiNbBits);
             if (uiBefore)
-                M_CHECK(FUN_005448A0(&oRead, uiBefore) == ulBefore, uiBefore, i);
-            M_CHECK(FUN_005448A0(&oRead, uiNb) == (ulValue & fn_ulMask(uiNb)), uiNb, uiBefore);
-            M_CHECK(FUN_00544870(&oRead, uiNb) == (long)(ulValue << (32 - uiNb)) >> (32 - uiNb), uiNb, uiBefore);
-            M_CHECK((unsigned long)FUN_00544830(&oRead) == ulValue, uiBefore, i);
-            M_CHECK(fn_ulUnknownInlinedPiecesOf(&oRead, 5) == ulValue, uiBefore, i);
-            M_CHECK(fn_ulUnknownInlinedPieces(&oRead, 8) == ulValue, uiBefore, i);
-            M_CHECK((float)FUN_00544EC0(&oRead, 14, 6) == fValue, uiBefore, i);
-            M_CHECK((float)FUN_00544EC0(&oRead, 20, 12) == fValue, uiBefore, i);
-            M_CHECK(FUN_005448A0(&oRead, 1) == 1, uiBefore, i);
+                M_CHECK(NET_fn_ulReadBits(&oRead, uiBefore) == ulBefore, uiBefore, i);
+            M_CHECK(NET_fn_ulReadBits(&oRead, uiNb) == (ulValue & fn_ulMask(uiNb)), uiNb, uiBefore);
+            M_CHECK(NET_fn_lReadSigned(&oRead, uiNb) == (long)(ulValue << (32 - uiNb)) >> (32 - uiNb), uiNb, uiBefore);
+            M_CHECK((unsigned long)NET_fn_lReadLong(&oRead) == ulValue, uiBefore, i);
+            M_CHECK(NET_fn_ulReadPieces(&oRead, 5) == ulValue, uiBefore, i);
+            M_CHECK(NET_fn_ulReadLongPieces(&oRead, 8) == ulValue, uiBefore, i);
+            M_CHECK((float)NET_fn_dReadReal(&oRead, 14, 6) == fValue, uiBefore, i);
+            M_CHECK((float)NET_fn_dReadReal(&oRead, 20, 12) == fValue, uiBefore, i);
+            M_CHECK(NET_fn_ulReadBits(&oRead, 1) == 1, uiBefore, i);
             fn_vCount("bits: numbers");
         }
     }
@@ -132,22 +132,22 @@ static void fn_vTestSections(void)
     {
         for (unsigned int uiNb = 1; uiNb <= 80; uiNb++)
         {
-            CUnknown005451A0 oWrite(128);
+            CMessageBits oWrite(128);
 
             for (int i = 0; i < 16; i++)
                 a_ucSource[i] = (unsigned char)fn_ulRandom();
             memset(a_ucDest, 0, sizeof(a_ucDest));
-            oWrite.FUN_00545010(a_ucSource, uiFirst, uiNb);
-            if (FUN_00544DA0(&oWrite) != uiNb)
+            oWrite.fn_vWriteFrom(a_ucSource, uiFirst, uiNb);
+            if (NET_fn_uiGetNbBits(&oWrite) != uiNb)
             {
                 fn_vError("a section has another number of bits: first, number", uiFirst, uiNb);
                 continue;
             }
 
             tdBytes          oData = fn_oBytes(&oWrite);
-            CUnknown00544800 oRead(oData.data(), oData.size());
+            CBitReader oRead(oData.data(), oData.size());
 
-            oRead.FUN_00544F60(a_ucDest, uiFirst, uiNb);
+            oRead.fn_vReadAt(a_ucDest, uiFirst, uiNb);
             for (unsigned int ui = uiFirst; ui < uiFirst + uiNb; ui++)
                 M_CHECK(!((a_ucSource[ui >> 3] ^ a_ucDest[ui >> 3]) & (0x80 >> (ui & 7))), uiFirst, uiNb);
             fn_vCount("bits: sections");
@@ -159,8 +159,8 @@ static void fn_vTestData(void)
 {
     for (unsigned int uiNb = 0; uiNb < 200; uiNb++)
     {
-        CUnknown005451A0 oInner(8);
-        CUnknown005451A0 oWrite(8);
+        CMessageBits oInner(8);
+        CMessageBits oWrite(8);
         unsigned char    a_ucData[32];
         unsigned char    a_ucRead[32];
         char             a256_cText[256];
@@ -168,58 +168,58 @@ static void fn_vTestData(void)
 
         for (int i = 0; i < 32; i++)
             a_ucData[i] = (unsigned char)fn_ulRandom();
-        FUN_00544B60(&oInner, 5, 3);
-        FUN_00544CC0(&oInner, a_ucData, uiNb);
-        FUN_00544D20(&oInner, oText.c_str(), 8);
-        FUN_00544B60(&oWrite, 1, 1);
-        FUN_00544D60(&oWrite, &oInner);
-        fn_vUnknownInlinedBit(&oWrite, true);
+        NET_fn_vWriteBits(&oInner, 5, 3);
+        NET_fn_vWriteData(&oInner, a_ucData, uiNb);
+        NET_fn_vWriteText(&oInner, oText.c_str(), 8);
+        NET_fn_vWriteBits(&oWrite, 1, 1);
+        NET_fn_vAppendBits(&oWrite, &oInner);
+        NET_fn_vWriteBit(&oWrite, true);
 
         tdBytes          oData = fn_oBytes(&oWrite);
-        CUnknown00544800 oRead(oData.data(), oData.size());
-        CUnknown00544800 oSkip(oData.data(), oData.size());
+        CBitReader oRead(oData.data(), oData.size());
+        CBitReader oSkip(oData.data(), oData.size());
 
-        M_CHECK(FUN_005448A0(&oRead, 4) == 13, uiNb, 0);
-        FUN_00544970(&oRead, a_ucRead, uiNb);
+        M_CHECK(NET_fn_ulReadBits(&oRead, 4) == 13, uiNb, 0);
+        NET_fn_vReadData(&oRead, a_ucRead, uiNb);
         M_CHECK(!memcmp(a_ucRead, a_ucData, uiNb / 8), uiNb, 0);
         if (uiNb & 7)           /* the last bits are read to the bottom of the byte and written from its top */
             M_CHECK(a_ucRead[uiNb / 8] == a_ucData[uiNb / 8] >> (8 - (uiNb & 7)), uiNb, 0);
-        M_CHECK(FUN_005449C0(&oRead, a256_cText, sizeof(a256_cText), 8) == uiNb && oText == a256_cText, uiNb, 0);
-        M_CHECK(FUN_005448A0(&oRead, 1) == 1, uiNb, 0);
-        FUN_005449F0(&oSkip, 4 + uiNb);
-        M_CHECK(FUN_005448A0(&oSkip, 8) == uiNb, uiNb, 0);
+        M_CHECK(NET_fn_uiReadText(&oRead, a256_cText, sizeof(a256_cText), 8) == uiNb && oText == a256_cText, uiNb, 0);
+        M_CHECK(NET_fn_ulReadBits(&oRead, 1) == 1, uiNb, 0);
+        NET_fn_vSkipBits(&oSkip, 4 + uiNb);
+        M_CHECK(NET_fn_ulReadBits(&oSkip, 8) == uiNb, uiNb, 0);
         fn_vCount("bits: data and text");
     }
 
     /* texts longer than the buffer are cut, and what follows them is still found */
     for (unsigned int uiNb = 0; uiNb < 256; uiNb++)
     {
-        CUnknown005451A0 oWrite(8);
+        CMessageBits oWrite(8);
         std::string      oText(uiNb, 'x');
         std::string      oCut(uiNb < 16 ? uiNb : 15, 'x');
         char             a17_cText[17];
 
         a17_cText[16] = 'e';
-        FUN_00544D20(&oWrite, oText.c_str(), 8);
-        fn_vWriteLongText(&oWrite, oText.c_str());
-        FUN_00544B60(&oWrite, 5, 3);
+        NET_fn_vWriteText(&oWrite, oText.c_str(), 8);
+        NET_fn_vWriteLongText(&oWrite, oText.c_str());
+        NET_fn_vWriteBits(&oWrite, 5, 3);
 
         tdBytes          oData = fn_oBytes(&oWrite);
-        CUnknown00544800 oRead(oData.data(), oData.size());
+        CBitReader oRead(oData.data(), oData.size());
 
         M_CHECK(oData.size() == 1 + uiNb + 4 + uiNb * 8 + 1, uiNb, 0);
-        M_CHECK(FUN_005449C0(&oRead, a17_cText, 16, 8) == oCut.size() && oCut == a17_cText, uiNb, 0);
-        fn_vReadLongText(&oRead, a17_cText, 16);
+        M_CHECK(NET_fn_uiReadText(&oRead, a17_cText, 16, 8) == oCut.size() && oCut == a17_cText, uiNb, 0);
+        NET_fn_vReadLongText(&oRead, a17_cText, 16);
         M_CHECK(oCut == a17_cText && a17_cText[16] == 'e', uiNb, 0);
-        M_CHECK(FUN_005448A0(&oRead, 3) == 5, uiNb, 0);
+        M_CHECK(NET_fn_ulReadBits(&oRead, 3) == 5, uiNb, 0);
         if (uiNb)               /* a message that is shorter than it says */
         {
-            CUnknown00544800 oShort(oData.data(), uiNb);
-            CUnknown00544800 oShortLong(oData.data() + 1 + uiNb, 4 + uiNb * 8 - 1);
+            CBitReader oShort(oData.data(), uiNb);
+            CBitReader oShortLong(oData.data() + 1 + uiNb, 4 + uiNb * 8 - 1);
 
-            M_CHECK(FUN_005449C0(&oShort, a17_cText, 16, 8) == 0 && !a17_cText[0], uiNb, 0);
+            M_CHECK(NET_fn_uiReadText(&oShort, a17_cText, 16, 8) == 0 && !a17_cText[0], uiNb, 0);
             a17_cText[0] = 'x';
-            fn_vReadLongText(&oShortLong, a17_cText, 16);
+            NET_fn_vReadLongText(&oShortLong, a17_cText, 16);
             M_CHECK(!a17_cText[0] && oShortLong.m_iNbBits == 0, uiNb, 0);
         }
         fn_vCount("bits: texts cut to their buffer");
@@ -227,42 +227,42 @@ static void fn_vTestData(void)
 
     /* the end: nothing is read behind it */
     unsigned char    a_ucEnd[2] = { 0xFF, 0xFF };
-    CUnknown00544800 oEnd(a_ucEnd, 1);
+    CBitReader oEnd(a_ucEnd, 1);
 
-    M_CHECK(FUN_005448A0(&oEnd, 5) == 31, 0, 0);
-    M_CHECK(FUN_005448A0(&oEnd, 4) == 0, 0, 0);
-    M_CHECK(FUN_00544830(&oEnd) == 0, 0, 0);
+    M_CHECK(NET_fn_ulReadBits(&oEnd, 5) == 31, 0, 0);
+    M_CHECK(NET_fn_ulReadBits(&oEnd, 4) == 0, 0, 0);
+    M_CHECK(NET_fn_lReadLong(&oEnd) == 0, 0, 0);
 }
 
 /* ---- the variables ---- */
 
-class tdWay : public CUnknown0059852C
+class tdWay : public CWay
 {
 public:
-    virtual void fv_vUnknownC(void) {}
-    virtual bool fv_bUnknown10(void) { return true; }
-    virtual void fv_vUnknown14(void) {}
-    virtual void fv_vUnknown18(void) {}
+    virtual void fv_vStartConnection(void) {}
+    virtual bool fv_bConnect(void) { return true; }
+    virtual void fv_vUpdate(void) {}
+    virtual void fv_vDisconnect(void) {}
 };
 
 /* the session, for its time */
-class tdSession : public CUnknown00598480
+class tdSession : public CClientSession
 {
 public:
-    tdSession(void) : CUnknown00598480(new tdWay), m_ulNow(0) {}
-    virtual long fv_lUnknown38(void) { return m_ulNow; }
+    tdSession(void) : CClientSession(new tdWay), m_ulNow(0) {}
+    virtual long fv_lGetTime(void) { return m_ulNow; }
     unsigned long m_ulNow;
 };
 
 static tdSession *gs_poSession;
 
 /* reads a variable's bits with the class that has this size and writes them again; a type's description says only the size */
-static void fn_vVariable(CUnknown00544800 *po_Bits, unsigned long ulNbBits, CUnknown00544A40 *po_New)
+static void fn_vVariable(CBitReader *po_Bits, unsigned long ulNbBits, CBitWriter *po_New)
 {
     MTH3D_tdstVector  stVector = { 0, 0, 0 };
     MTH3D_tdstVector  stSpeed = { 0, 0, 0 };
     MTH3D_tdstVector  stThird = { 0, 0, 0 };
-    CUnknown00595640 *po_Value = NULL;
+    CVarValue *po_Value = NULL;
     float             fValue = 0;
     long              lValue = 0;
     char              cValue = 0;
@@ -272,60 +272,60 @@ static void fn_vVariable(CUnknown00544800 *po_Bits, unsigned long ulNbBits, CUnk
     {
     case 200:
         {
-            CUnknown004A24D0 oReckon(0, &stVector, &stSpeed, &stThird);
+            CDeadReckoningVar oReckon(0, &stVector, &stSpeed, &stThird);
             unsigned long    ulTime;
 
             {
-                CUnknown00544800 oTime = *po_Bits;
+                CBitReader oTime = *po_Bits;
 
-                FUN_005449F0(&oTime, 168);
-                ulTime = FUN_00544830(&oTime);
+                NET_fn_vSkipBits(&oTime, 168);
+                ulTime = NET_fn_lReadLong(&oTime);
             }
             gs_poSession->m_ulNow = 0;              /* as if no time had passed: the point does not move on */
-            oReckon.fv_vUnknown8(po_Bits);
-            oReckon.fv_vUnknown14();
+            oReckon.fv_vRead(po_Bits);
+            oReckon.fv_vUpdate();
             gs_poSession->m_ulNow = ulTime;
-            oReckon.fv_vUnknown4(po_New);
+            oReckon.fv_vWrite(po_New);
             return;
         }
     case 1:
         {
-            CUnknown004A21C0 oFlag(0, 0ul, &cValue);
+            CBooleanVar oFlag(0, 0ul, &cValue);
 
-            oFlag.fv_vUnknown8(po_Bits);
-            oFlag.fv_vUnknown4(po_New);
+            oFlag.fv_vRead(po_Bits);
+            oFlag.fv_vWrite(po_New);
             return;
         }
     case 60:
-        po_Value = new CUnknown00595630(14, 6, 14, 6, 14, 6, &stVector);
+        po_Value = new CVectorValue(14, 6, 14, 6, 14, 6, &stVector);
         break;
     case 48:
-        po_Value = new CUnknown00595630(8, 8, 8, 8, 8, 8, &stVector);
+        po_Value = new CVectorValue(8, 8, 8, 8, 8, 8, &stVector);
         break;
     case 42:
-        po_Value = new CUnknown00595630(4, 10, 4, 10, 4, 10, &stVector);
+        po_Value = new CVectorValue(4, 10, 4, 10, 4, 10, &stVector);
         break;
     case 20:
-        po_Value = new CUnknown00595680(14, 6, &fValue);
+        po_Value = new CRealValue(14, 6, &fValue);
         break;
     case 14:
-        po_Value = new CUnknown00595680(4, 10, &fValue);
+        po_Value = new CRealValue(4, 10, &fValue);
         break;
     default:
         if (ulNbBits <= 32)
-            po_Value = new CUnknown00595690(ulNbBits, &lValue);
+            po_Value = new CIntegerValue(ulNbBits, &lValue);
         else
         {
             while (ulNbBits--)
-                FUN_00544B60(po_New, FUN_005448A0(po_Bits, 1), 1);
+                NET_fn_vWriteBits(po_New, NET_fn_ulReadBits(po_Bits, 1), 1);
             fn_vCount("variable copied, not decoded");
             return;
         }
         break;
     }
-    M_CHECK(po_Value->fv_iUnknown0() == (int)ulNbBits, ulNbBits, 0);
-    po_Value->fv_vUnknownC(po_Bits);
-    po_Value->fv_vUnknown8(po_New);
+    M_CHECK(po_Value->fv_iGetNbBits() == (int)ulNbBits, ulNbBits, 0);
+    po_Value->fv_vRead(po_Bits);
+    po_Value->fv_vWrite(po_New);
     delete po_Value;
 }
 
@@ -334,12 +334,12 @@ static void fn_vVariable(CUnknown00544800 *po_Bits, unsigned long ulNbBits, CUnk
 /* what both sides know: it comes from the recording itself */
 struct tdstKnown
 {
-    std::map<unsigned long, tdstUnknown00548C80 *> m_oTypes;
-    std::map<unsigned long, tdstUnknown00548C80 *> m_oLocals;       /* by the client's number */
-    std::map<unsigned long, tdstUnknown00548C80 *> m_oSlots;        /* by the host's number */
+    std::map<unsigned long, tdstServerSlotDescription *> m_oTypes;
+    std::map<unsigned long, tdstServerSlotDescription *> m_oLocals;       /* by the client's number */
+    std::map<unsigned long, tdstServerSlotDescription *> m_oSlots;        /* by the host's number */
 };
 
-static tdstUnknown00548C80 *fn_p_stFind(std::map<unsigned long, tdstUnknown00548C80 *> &r_oMap, unsigned long ulNumber, const char *szWhat)
+static tdstServerSlotDescription *fn_p_stFind(std::map<unsigned long, tdstServerSlotDescription *> &r_oMap, unsigned long ulNumber, const char *szWhat)
 {
     if (!r_oMap.count(ulNumber))
     {
@@ -350,18 +350,18 @@ static tdstUnknown00548C80 *fn_p_stFind(std::map<unsigned long, tdstUnknown00548
 }
 
 /* one direction of a connection: reads a packet with the game's code and collects the messages, written anew */
-class tdConnection : public CUnknown005426B0
+class tdConnection : public CReliableLink
 {
 public:
     tdConnection(tdstKnown *p_stKnown, bool bToServer) : m_p_stKnown(p_stKnown), m_bToServer(bToServer), m_ulNbReliable(0) {}
-    virtual void fv_vUnknown4(CUnknown00544A40 *po_Bits) { m_oWritten.assign(po_Bits->m_oData.begin(), po_Bits->m_oData.end()); }
-    virtual void fv_vUnknown8(CUnknown00544A40 *po_Bits) {}
-    virtual void fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits);
-    CUnknown005451A0 *fn_po_ToServer(CUnknown00544800 *po_Bits, unsigned long ulKind);
-    CUnknown005451A0 *fn_po_ToClient(CUnknown00544800 *po_Bits, unsigned long ulKind);
-    CUnknown005451A0 *fn_po_Players(CUnknown00544800 *po_Bits, unsigned long ulKind);
-    void fn_vPerso(CUnknown00544800 *po_Bits, tdstUnknown00548C80 *p_stType, CUnknown00544A40 *po_New);
-    void fn_vVariables(CUnknown00544800 *po_Bits, tdstUnknown00548C80 *p_stType, CUnknown00544A40 *po_New);
+    virtual void fv_vSendPacket(CBitWriter *po_Bits) { m_oWritten.assign(po_Bits->m_oData.begin(), po_Bits->m_oData.end()); }
+    virtual void fv_vSendGuaranteedPacket(CBitWriter *po_Bits) {}
+    virtual void fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits);
+    CMessageBits *fn_po_ToServer(CBitReader *po_Bits, unsigned long ulKind);
+    CMessageBits *fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKind);
+    CMessageBits *fn_po_Players(CBitReader *po_Bits, unsigned long ulKind);
+    void fn_vPerso(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New);
+    void fn_vVariables(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New);
     tdstKnown    *m_p_stKnown;
     bool          m_bToServer;
     unsigned long m_ulNbReliable;       /* that still come */
@@ -369,38 +369,38 @@ public:
 };
 
 /* all variables of an object */
-void tdConnection::fn_vVariables(CUnknown00544800 *po_Bits, tdstUnknown00548C80 *p_stType, CUnknown00544A40 *po_New)
+void tdConnection::fn_vVariables(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New)
 {
-    for (unsigned int ui = 0; ui + 1 < p_stType->m_oElements.size(); ui++)
-        fn_vVariable(po_Bits, p_stType->m_oElements[ui + 1].m_ulUnknown0 - p_stType->m_oElements[ui].m_ulUnknown0, po_New);
+    for (unsigned int ui = 0; ui + 1 < p_stType->m_oSections.size(); ui++)
+        fn_vVariable(po_Bits, p_stType->m_oSections[ui + 1].m_ulFirstBit - p_stType->m_oSections[ui].m_ulFirstBit, po_New);
 }
 
-/* what makes an always object: place, generator, variables (CUnknown004A2F40) */
-void tdConnection::fn_vPerso(CUnknown00544800 *po_Bits, tdstUnknown00548C80 *p_stType, CUnknown00544A40 *po_New)
+/* what makes an always object: place, generator, variables (CAlwaysSlot) */
+void tdConnection::fn_vPerso(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New)
 {
     MAT_tdstTransformation stMatrix;
     unsigned long          ulNbBits;
 
-    FUN_004A2890(po_New, *(FUN_004A2990(po_Bits, stMatrix), &stMatrix));
-    FUN_00544B60(po_New, FUN_005448A0(po_Bits, 1), 1);
-    FUN_00544B60(po_New, FUN_005448A0(po_Bits, 16), 16);
-    ulNbBits = fn_ulUnknownInlinedPiecesOf(po_Bits, 6);
+    NET_fn_poWriteMatrix(po_New, *(NET_fn_poReadMatrix(po_Bits, stMatrix), &stMatrix));
+    NET_fn_vWriteBits(po_New, NET_fn_ulReadBits(po_Bits, 1), 1);
+    NET_fn_vWriteBits(po_New, NET_fn_ulReadBits(po_Bits, 16), 16);
+    ulNbBits = NET_fn_ulReadPieces(po_Bits, 6);
     M_CHECK(ulNbBits == p_stType->m_ulNbBits, ulNbBits, p_stType->m_ulNbBits);
-    fn_vUnknownInlinedPieces(po_New, ulNbBits, 6);
+    NET_fn_vWritePieces(po_New, ulNbBits, 6);
     fn_vVariables(po_Bits, p_stType, po_New);
 }
 
-static void fn_vCopy(CUnknown00544800 *po_Bits, CUnknown00544A40 *po_New, unsigned int uiNbBits)
+static void fn_vCopy(CBitReader *po_Bits, CBitWriter *po_New, unsigned int uiNbBits)
 {
-    po_New->FUN_00542290(po_Bits->FUN_00542600(uiNbBits), uiNbBits);
+    po_New->fn_vWrite(po_Bits->fn_ulRead(uiNbBits), uiNbBits);
 }
 
-CUnknown005451A0 *tdConnection::fn_po_Players(CUnknown00544800 *po_Bits, unsigned long ulKind)
+CMessageBits *tdConnection::fn_po_Players(CBitReader *po_Bits, unsigned long ulKind)
 {
-    CUnknown005451A0 *po_New = new CUnknown005451A0(64);
+    CMessageBits *po_New = new CMessageBits(64);
     unsigned long     ulLength;
 
-    po_New->FUN_00542290(ulKind, 3);
+    po_New->fn_vWrite(ulKind, 3);
     switch (ulKind)
     {
     case 0:
@@ -410,11 +410,11 @@ CUnknown005451A0 *tdConnection::fn_po_Players(CUnknown00544800 *po_Bits, unsigne
         break;
     case 1:
         {
-            CUnknown0054CEA0 oFlags;
+            CNetGroups oFlags;
 
             M_CHECK(m_bToServer, ulKind, 0);
-            FUN_0054CEB0(po_Bits, oFlags);
-            FUN_0054CED0(po_New, oFlags);
+            NET_fn_poReadGroups(po_Bits, oFlags);
+            NET_fn_poWriteGroups(po_New, oFlags);
         }
         break;
     case 3:
@@ -427,8 +427,8 @@ CUnknown005451A0 *tdConnection::fn_po_Players(CUnknown00544800 *po_Bits, unsigne
             fn_vCopy(po_Bits, po_New, 32);
         fn_vCopy(po_Bits, po_New, 32);
         fn_vCopy(po_Bits, po_New, 32);
-        ulLength = FUN_00544830(po_Bits);
-        FUN_00544B00(po_New, ulLength);
+        ulLength = NET_fn_lReadLong(po_Bits);
+        NET_fn_vWriteLong(po_New, ulLength);
         M_CHECK(ulLength < 32, ulLength, 0);
         while (ulLength-- && ulLength < 32)         /* 8 times too many bytes: docs/BUGS.md */
         {
@@ -443,75 +443,75 @@ CUnknown005451A0 *tdConnection::fn_po_Players(CUnknown00544800 *po_Bits, unsigne
     return po_New;
 }
 
-CUnknown005451A0 *tdConnection::fn_po_ToServer(CUnknown00544800 *po_Bits, unsigned long ulKind)
+CMessageBits *tdConnection::fn_po_ToServer(CBitReader *po_Bits, unsigned long ulKind)
 {
-    CUnknown005451A0    *po_New = new CUnknown005451A0(64);
-    tdstUnknown00548C80 *p_stType;
+    CMessageBits    *po_New = new CMessageBits(64);
+    tdstServerSlotDescription *p_stType;
     unsigned long        ulNumber, ulLocal, ulNb, ulBit;
     char                 a256_cName[256];
 
-    po_New->FUN_00542290(ulKind, 3);
+    po_New->fn_vWrite(ulKind, 3);
     switch (ulKind)
     {
     case 0:
-        ulNumber = FUN_005448A0(po_Bits, 8);
-        ulNb = fn_ulUnknownInlinedPieces(po_Bits, 5);
-        p_stType = new tdstUnknown00548C80(ulNumber);
-        p_stType->m_ulUnknown4 = FUN_005448A0(po_Bits, 8);
-        FUN_00544B60(po_New, ulNumber, 8);
-        fn_vUnknownInlinedPieces(po_New, ulNb, 5);
-        FUN_00544B60(po_New, p_stType->m_ulUnknown4, 8);
+        ulNumber = NET_fn_ulReadBits(po_Bits, 8);
+        ulNb = NET_fn_ulReadLongPieces(po_Bits, 5);
+        p_stType = new tdstServerSlotDescription(ulNumber);
+        p_stType->m_ulKind = NET_fn_ulReadBits(po_Bits, 8);
+        NET_fn_vWriteBits(po_New, ulNumber, 8);
+        NET_fn_vWritePieces(po_New, ulNb, 5);
+        NET_fn_vWriteBits(po_New, p_stType->m_ulKind, 8);
         for (ulBit = 0; ulNb--;)
         {
-            unsigned long ulNbBits = fn_ulUnknownInlinedPieces(po_Bits, 6);
-            unsigned long ulFlags = FUN_005448A0(po_Bits, 8);
-            unsigned long ulUnknown8 = FUN_005448A0(po_Bits, 2);
+            unsigned long ulNbBits = NET_fn_ulReadLongPieces(po_Bits, 6);
+            unsigned long ulFlags = NET_fn_ulReadBits(po_Bits, 8);
+            unsigned long ulPriority = NET_fn_ulReadBits(po_Bits, 2);
 
-            p_stType->fn_vUnknownInlinedAdd(ulBit, ulFlags, ulUnknown8);
+            p_stType->fn_vAddSection(ulBit, ulFlags, ulPriority);
             ulBit += ulNbBits;
-            fn_vUnknownInlinedPieces(po_New, ulNbBits, 6);
-            FUN_00544B60(po_New, ulFlags, 8);
-            FUN_00544B60(po_New, ulUnknown8, 2);
+            NET_fn_vWritePieces(po_New, ulNbBits, 6);
+            NET_fn_vWriteBits(po_New, ulFlags, 8);
+            NET_fn_vWriteBits(po_New, ulPriority, 2);
         }
         p_stType->m_ulNbBits = ulBit;
-        p_stType->fn_vUnknownInlinedAdd(ulBit, 0, 0);
+        p_stType->fn_vAddSection(ulBit, 0, 0);
         m_p_stKnown->m_oTypes[ulNumber] = p_stType;
         break;
     case 1:
     case 2:
         fn_vCopy(po_Bits, po_New, 32);
-        ulLocal = FUN_005448A0(po_Bits, 8);
-        ulNumber = FUN_005448A0(po_Bits, 8);
-        FUN_00544B60(po_New, ulLocal, 8);
-        FUN_00544B60(po_New, ulNumber, 8);
+        ulLocal = NET_fn_ulReadBits(po_Bits, 8);
+        ulNumber = NET_fn_ulReadBits(po_Bits, 8);
+        NET_fn_vWriteBits(po_New, ulLocal, 8);
+        NET_fn_vWriteBits(po_New, ulNumber, 8);
         fn_vCopy(po_Bits, po_New, 8);
         fn_vCopy(po_Bits, po_New, 32);
         p_stType = m_p_stKnown->m_oLocals[ulLocal] = fn_p_stFind(m_p_stKnown->m_oTypes, ulNumber, "object of an unknown type");
         if (ulKind == 1)
         {
-            CUnknown005451A0 oPerso(512);
+            CMessageBits oPerso(512);
 
-            ulNb = fn_ulUnknownInlinedPieces(po_Bits, 6);
+            ulNb = NET_fn_ulReadLongPieces(po_Bits, 6);
             fn_vPerso(po_Bits, p_stType, &oPerso);
-            M_CHECK(FUN_00544DA0(&oPerso) == ulNb, FUN_00544DA0(&oPerso), ulNb);
-            fn_vUnknownInlinedPieces(po_New, ulNb, 6);
-            FUN_00544D60(po_New, &oPerso);
+            M_CHECK(NET_fn_uiGetNbBits(&oPerso) == ulNb, NET_fn_uiGetNbBits(&oPerso), ulNb);
+            NET_fn_vWritePieces(po_New, ulNb, 6);
+            NET_fn_vAppendBits(po_New, &oPerso);
         }
         else
         {
-            FUN_005449C0(po_Bits, a256_cName, sizeof(a256_cName), 8);
-            FUN_00544D20(po_New, a256_cName, 8);
+            NET_fn_uiReadText(po_Bits, a256_cName, sizeof(a256_cName), 8);
+            NET_fn_vWriteText(po_New, a256_cName, 8);
         }
         fn_vVariables(po_Bits, p_stType, po_New);
         break;
     case 3:
-        ulNumber = FUN_005448A0(po_Bits, 16);
-        ulNb = FUN_005448A0(po_Bits, 5);
-        FUN_00544B60(po_New, ulNumber, 16);
-        FUN_00544B60(po_New, ulNb, 5);
+        ulNumber = NET_fn_ulReadBits(po_Bits, 16);
+        ulNb = NET_fn_ulReadBits(po_Bits, 5);
+        NET_fn_vWriteBits(po_New, ulNumber, 16);
+        NET_fn_vWriteBits(po_New, ulNb, 5);
         p_stType = fn_p_stFind(m_p_stKnown->m_oSlots, ulNumber, "variable of an unknown object");
-        M_CHECK(ulNb + 1 < p_stType->m_oElements.size(), ulNb, p_stType->m_oElements.size());
-        fn_vVariable(po_Bits, p_stType->m_oElements[ulNb + 1].m_ulUnknown0 - p_stType->m_oElements[ulNb].m_ulUnknown0, po_New);
+        M_CHECK(ulNb + 1 < p_stType->m_oSections.size(), ulNb, p_stType->m_oSections.size());
+        fn_vVariable(po_Bits, p_stType->m_oSections[ulNb + 1].m_ulFirstBit - p_stType->m_oSections[ulNb].m_ulFirstBit, po_New);
         break;
     case 4:
         fn_vCopy(po_Bits, po_New, 16);
@@ -528,75 +528,75 @@ CUnknown005451A0 *tdConnection::fn_po_ToServer(CUnknown00544800 *po_Bits, unsign
 }
 
 /* these are written by the game's own functions */
-CUnknown005451A0 *tdConnection::fn_po_ToClient(CUnknown00544800 *po_Bits, unsigned long ulKind)
+CMessageBits *tdConnection::fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKind)
 {
-    tdstUnknown00548CA0 oObject;
+    tdstServerSlot oObject;
     unsigned long       ulNumber, ulLocal, ulSection;
-    CUnknown005451A0    oBits(512);
+    CMessageBits    oBits(512);
     tdBytes             oData;
-    CUnknown005451A0   *po_New;
+    CMessageBits   *po_New;
 
     if (ulKind == 1 || ulKind == 2)
-        oObject.m_oId.m_ulFlag = po_Bits->FUN_00542600(32);
-    ulNumber = FUN_005448A0(po_Bits, 16);
+        oObject.m_oTime.m_ulNumber = po_Bits->fn_ulRead(32);
+    ulNumber = NET_fn_ulReadBits(po_Bits, 16);
     switch (ulKind)
     {
     case 1:
         {
-            unsigned long ulKindOfType = FUN_005448A0(po_Bits, 8);
-            unsigned long ulFactory = FUN_005448A0(po_Bits, 8);
+            unsigned long ulKindOfType = NET_fn_ulReadBits(po_Bits, 8);
+            unsigned long ulFactory = NET_fn_ulReadBits(po_Bits, 8);
 
-            oObject.m_p_stType = m_p_stKnown->m_oSlots[ulNumber] = fn_p_stFind(m_p_stKnown->m_oTypes, ulKindOfType, "object of an unknown type");
-            M_CHECK(ulFactory == oObject.m_p_stType->m_ulUnknown4, ulFactory, oObject.m_p_stType->m_ulUnknown4);
-            oObject.m_ulOwner = FUN_005448A0(po_Bits, 8);
-            fn_vPerso(po_Bits, oObject.m_p_stType, &oBits);
-            oObject.m_ulNbBits = FUN_00544DA0(&oBits);
+            oObject.m_p_stDescription = m_p_stKnown->m_oSlots[ulNumber] = fn_p_stFind(m_p_stKnown->m_oTypes, ulKindOfType, "object of an unknown type");
+            M_CHECK(ulFactory == oObject.m_p_stDescription->m_ulKind, ulFactory, oObject.m_p_stDescription->m_ulKind);
+            oObject.m_ulOwner = NET_fn_ulReadBits(po_Bits, 8);
+            fn_vPerso(po_Bits, oObject.m_p_stDescription, &oBits);
+            oObject.m_ulNbBits = NET_fn_uiGetNbBits(&oBits);
             oData = fn_oBytes(&oBits);
             oObject.m_p_ucData = oData.data();
-            po_New = tdstUnknown005498C0(ulNumber, &oObject).fn_po_Bits();
+            po_New = tdstNewSlotMessage(ulNumber, &oObject).fn_po_Bits();
             break;
         }
     case 2:
-        ulLocal = FUN_005448A0(po_Bits, 8);
-        oObject.m_ulOwner = FUN_005448A0(po_Bits, 8);
+        ulLocal = NET_fn_ulReadBits(po_Bits, 8);
+        oObject.m_ulOwner = NET_fn_ulReadBits(po_Bits, 8);
         m_p_stKnown->m_oSlots[ulNumber] = fn_p_stFind(m_p_stKnown->m_oLocals, ulLocal, "answer for an unknown object");
-        po_New = tdstUnknown0054A180(ulNumber, ulLocal, &oObject).fn_po_Bits();
+        po_New = tdstSlotAcceptedMessage(ulNumber, ulLocal, &oObject).fn_po_Bits();
         break;
     case 3:
     case 4:
-        oObject.m_p_stType = fn_p_stFind(m_p_stKnown->m_oSlots, ulNumber, "variable of an unknown object");
-        ulSection = FUN_005448A0(po_Bits, 5);
+        oObject.m_p_stDescription = fn_p_stFind(m_p_stKnown->m_oSlots, ulNumber, "variable of an unknown object");
+        ulSection = NET_fn_ulReadBits(po_Bits, 5);
         if (ulKind == 3)
         {
-            M_CHECK(ulSection == oObject.m_p_stType->m_oElements.size() - 1, ulSection, oObject.m_p_stType->m_oElements.size());
-            fn_vVariables(po_Bits, oObject.m_p_stType, &oBits);
+            M_CHECK(ulSection == oObject.m_p_stDescription->m_oSections.size() - 1, ulSection, oObject.m_p_stDescription->m_oSections.size());
+            fn_vVariables(po_Bits, oObject.m_p_stDescription, &oBits);
             oData = fn_oBytes(&oBits);
             oObject.m_p_ucVars = oData.data();
-            po_New = tdstUnknown0054A220(ulNumber, &oObject).fn_po_Bits();
+            po_New = tdstAllSectionsMessage(ulNumber, &oObject).fn_po_Bits();
             break;
         }
-        M_CHECK(ulSection + 1 < oObject.m_p_stType->m_oElements.size(), ulSection, oObject.m_p_stType->m_oElements.size());
+        M_CHECK(ulSection + 1 < oObject.m_p_stDescription->m_oSections.size(), ulSection, oObject.m_p_stDescription->m_oSections.size());
         {
-            unsigned long ulFirst = oObject.m_p_stType->m_oElements[ulSection].m_ulUnknown0;
-            unsigned long ulNbBits = oObject.m_p_stType->m_oElements[ulSection + 1].m_ulUnknown0 - ulFirst;
+            unsigned long ulFirst = oObject.m_p_stDescription->m_oSections[ulSection].m_ulFirstBit;
+            unsigned long ulNbBits = oObject.m_p_stDescription->m_oSections[ulSection + 1].m_ulFirstBit - ulFirst;
 
             fn_vVariable(po_Bits, ulNbBits, &oBits);
             oData = fn_oBytes(&oBits);
 
-            tdBytes          oVars((oObject.m_p_stType->m_ulNbBits + 7) / 8 + 1);
-            CUnknown00544800 oValue(oData.data(), oData.size());
+            tdBytes          oVars((oObject.m_p_stDescription->m_ulNbBits + 7) / 8 + 1);
+            CBitReader oValue(oData.data(), oData.size());
 
-            oValue.FUN_00544F60(oVars.data(), ulFirst, ulNbBits);
+            oValue.fn_vReadAt(oVars.data(), ulFirst, ulNbBits);
             oObject.m_p_ucVars = oVars.data();
-            po_New = tdstUnknown0054B640(ulNumber, &oObject, ulSection).fn_po_Bits();
+            po_New = tdstSectionMessage(ulNumber, &oObject, ulSection).fn_po_Bits();
             oObject.m_p_ucVars = NULL;
         }
         break;
     case 5:
-        po_New = tdstUnknown0054A670(ulNumber).fn_po_Bits();
+        po_New = tdstDeleteSlotMessage(ulNumber).fn_po_Bits();
         break;
     case 6:
-        po_New = tdstUnknown0054B040(ulNumber, FUN_005448A0(po_Bits, 8)).fn_po_Bits();
+        po_New = tdstOwnerMessage(ulNumber, NET_fn_ulReadBits(po_Bits, 8)).fn_po_Bits();
         break;
     default:
         fn_vError("unknown message to a client", ulKind);
@@ -606,14 +606,14 @@ CUnknown005451A0 *tdConnection::fn_po_ToClient(CUnknown00544800 *po_Bits, unsign
     return po_New;
 }
 
-void tdConnection::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
+void tdConnection::fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits)
 {
-    CUnknown005451A0 *po_New;
+    CMessageBits *po_New;
     bool              bReliable = m_ulNbReliable != 0;
     unsigned long     ulKind = 0;
 
     if (ulType == 1 || ulType == 2)
-        ulKind = FUN_005448A0(po_Bits, 3);
+        ulKind = NET_fn_ulReadBits(po_Bits, 3);
     if (ulType == 1)
         po_New = fn_po_Players(po_Bits, ulKind);
     else if (ulType == 2)
@@ -622,11 +622,11 @@ void tdConnection::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
     {
         char a256_cText[256];
 
-        po_New = new CUnknown005451A0(64);
+        po_New = new CMessageBits(64);
         for (int i = m_bToServer; i < 2; i++)
         {
-            FUN_005449C0(po_Bits, a256_cText, sizeof(a256_cText), 8);
-            FUN_00544D20(po_New, a256_cText, 8);
+            NET_fn_uiReadText(po_Bits, a256_cText, sizeof(a256_cText), 8);
+            NET_fn_vWriteText(po_New, a256_cText, 8);
         }
     }
     else
@@ -638,10 +638,10 @@ void tdConnection::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
     if (bReliable)
     {
         m_ulNbReliable--;
-        fn_vUnknownInlinedAdd(tdstUnknown00548100(ulType, po_New));
+        fn_vAddMessage(tdstReliableMessage(ulType, po_New));
     }
     else
-        fn_vUnknownInlinedAdd(tdstUnknown00548240(ulType, po_New, 0ul, 0));
+        fn_vAddMessage(tdstUnreliableMessage(ulType, po_New, 0ul, 0));
 }
 
 static void fn_vCompare(const tdBytes &r_oOld, const tdBytes &r_oNew, unsigned int uiFirst, const char *szWhat)
@@ -669,67 +669,67 @@ static void fn_vCompare(const tdBytes &r_oOld, const tdBytes &r_oNew, unsigned i
 static void fn_vSessionPacket(tdBytes oData, bool bToServer, tdstKnown *p_stKnown)
 {
     tdConnection     oConnection(p_stKnown, bToServer);
-    CUnknown00544800 oHead(oData.data(), oData.size());
-    CUnknown00544800 oBits(oData.data(), oData.size());
+    CBitReader oHead(oData.data(), oData.size());
+    CBitReader oBits(oData.data(), oData.size());
 
-    FUN_005449F0(&oHead, 32);
-    oConnection.m_ulUnknown40 = 0xFFFFFFFF;         /* no packet was sent at this time yet */
+    NET_fn_vSkipBits(&oHead, 32);
+    oConnection.m_ulLastSend = 0xFFFFFFFF;         /* no packet was sent at this time yet */
 
-    unsigned long ulLastTime = FUN_00544830(&oHead);
-    unsigned long ulReceived = FUN_005448A0(&oHead, 24);
-    unsigned long ulFirst = FUN_005448A0(&oHead, 24);
+    unsigned long ulLastTime = NET_fn_lReadLong(&oHead);
+    unsigned long ulReceived = NET_fn_ulReadBits(&oHead, 24);
+    unsigned long ulFirst = NET_fn_ulReadBits(&oHead, 24);
 
-    oConnection.m_ulNbReliable = fn_ulUnknownInlinedPiecesOf(&oHead, 6);
-    oConnection.m_oUnknown28 = ulFirst;             /* all messages before this packet's are there: it reads each one */
+    oConnection.m_ulNbReliable = NET_fn_ulReadPieces(&oHead, 6);
+    oConnection.m_oNbReceived = ulFirst;             /* all messages before this packet's are there: it reads each one */
     try
     {
-        oConnection.FUN_00542320(&oBits);
+        oConnection.fn_vReadPacket(&oBits);
     }
     catch (int)
     {
         return;
     }
     M_CHECK(oConnection.m_ulNbReliable == 0, oConnection.m_ulNbReliable, 0);
-    M_CHECK(oConnection.m_oUnknown8.size() + ulFirst == oConnection.m_oUnknown28, ulFirst, 0);
-    if (oConnection.m_oUnknown8.empty() && oConnection.m_oUnknown14.empty())
+    M_CHECK(oConnection.m_oReliable.size() + ulFirst == oConnection.m_oNbReceived, ulFirst, 0);
+    if (oConnection.m_oReliable.empty() && oConnection.m_oUnreliable.empty())
     {
         fn_vError("a packet without messages");
         return;
     }
     /* the answer's heads: what it has received, its own first message */
-    oConnection.m_ulUnknown2C = ulLastTime;
-    oConnection.m_oUnknown28 = ulReceived;
-    oConnection.m_oUnknown24 = ulFirst;
-    oConnection.FUN_00541EA0();
+    oConnection.m_ulLastTimeReceived = ulLastTime;
+    oConnection.m_oNbReceived = ulReceived;
+    oConnection.m_oNbAcknowledged = ulFirst;
+    oConnection.fn_vSendMessages();
     fn_vCompare(oData, oConnection.m_oWritten, 4, "another session packet: first byte, size");     /* its time is the clock's */
     fn_vCount(bToServer ? "session packet to server" : "session packet to client");
 }
 
 /* what no recording has: packets written here bit by bit, after docs/NETWORK.md, with values by chance */
-static void fn_vRandom(CUnknown00544A40 *po_Bits, unsigned long ulNbBits)
+static void fn_vRandom(CBitWriter *po_Bits, unsigned long ulNbBits)
 {
     while (ulNbBits--)
-        FUN_00544B60(po_Bits, fn_ulRandom() & 1, 1);
+        NET_fn_vWriteBits(po_Bits, fn_ulRandom() & 1, 1);
 }
 
-static void fn_vHead(CUnknown00544A40 *po_Bits, unsigned long ulNbReliable)
+static void fn_vHead(CBitWriter *po_Bits, unsigned long ulNbReliable)
 {
     fn_vRandom(po_Bits, 31);                /* times: not 0, which would not be read */
-    FUN_00544B60(po_Bits, 1, 1);
+    NET_fn_vWriteBits(po_Bits, 1, 1);
     fn_vRandom(po_Bits, 32 + 24);
-    FUN_00544B60(po_Bits, 7, 24);
-    fn_vUnknownInlinedPieces(po_Bits, ulNbReliable, 6);
+    NET_fn_vWriteBits(po_Bits, 7, 24);
+    NET_fn_vWritePieces(po_Bits, ulNbReliable, 6);
 }
 
-static void fn_vReliable(CUnknown00544A40 *po_Bits, unsigned long ulType, CUnknown00544A40 *po_Message)
+static void fn_vReliable(CBitWriter *po_Bits, unsigned long ulType, CBitWriter *po_Message)
 {
-    fn_vUnknownInlinedPieces(po_Bits, FUN_00544DA0(po_Message) + 4, 8);
-    FUN_00544B60(po_Bits, ulType, 4);
-    FUN_00544D60(po_Bits, po_Message);
+    NET_fn_vWritePieces(po_Bits, NET_fn_uiGetNbBits(po_Message) + 4, 8);
+    NET_fn_vWriteBits(po_Bits, ulType, 4);
+    NET_fn_vAppendBits(po_Bits, po_Message);
 }
 
 /* place and generator of an always object */
-static void fn_vRandomPerso(CUnknown00544A40 *po_Bits, unsigned long ulMatrix, unsigned long ulNbBits)
+static void fn_vRandomPerso(CBitWriter *po_Bits, unsigned long ulMatrix, unsigned long ulNbBits)
 {
     unsigned long ulPlace = 320;
 
@@ -739,10 +739,10 @@ static void fn_vRandomPerso(CUnknown00544A40 *po_Bits, unsigned long ulMatrix, u
         ulPlace = 48;
     else if (ulMatrix == MAT_eTransform_Rotation)
         ulPlace = 104;
-    FUN_00544B60(po_Bits, ulMatrix, 4);
+    NET_fn_vWriteBits(po_Bits, ulMatrix, 4);
     fn_vRandom(po_Bits, ulPlace);
     fn_vRandom(po_Bits, 17);
-    fn_vUnknownInlinedPieces(po_Bits, ulNbBits, 6);
+    NET_fn_vWritePieces(po_Bits, ulNbBits, 6);
     fn_vRandom(po_Bits, ulNbBits);
 }
 
@@ -757,61 +757,61 @@ static void fn_vTestMessages(void)
         ulTotal += s_a_ucNbBits[i];
     for (ulMatrix = 0; ulMatrix < 10; ulMatrix++)
     {
-        CUnknown005451A0 oServer(2048), oClient(2048), oType(64), oNew(64), oDelete(64), oTake(64), oChat(64), oCreate(64), oAll(64), oGone(64),
+        CMessageBits oServer(2048), oClient(2048), oType(64), oNew(64), oDelete(64), oTake(64), oChat(64), oCreate(64), oAll(64), oGone(64),
             oOwner(64), oChatAll(64), oPerso(512);
 
         /* to the server: type 9, object with the number 33, delete, take, chat, and a keep-alive that is not reliable */
-        FUN_00544B60(&oType, 0, 3);
-        FUN_00544B60(&oType, 9, 8);
-        fn_vUnknownInlinedPieces(&oType, ulNb, 5);
-        FUN_00544B60(&oType, 2, 8);
+        NET_fn_vWriteBits(&oType, 0, 3);
+        NET_fn_vWriteBits(&oType, 9, 8);
+        NET_fn_vWritePieces(&oType, ulNb, 5);
+        NET_fn_vWriteBits(&oType, 2, 8);
         for (i = 0; i < ulNb; i++)
         {
-            fn_vUnknownInlinedPieces(&oType, s_a_ucNbBits[i], 6);
+            NET_fn_vWritePieces(&oType, s_a_ucNbBits[i], 6);
             fn_vRandom(&oType, 10);
         }
         fn_vRandomPerso(&oPerso, ulMatrix, ulTotal);
-        FUN_00544B60(&oNew, 1, 3);
+        NET_fn_vWriteBits(&oNew, 1, 3);
         fn_vRandom(&oNew, 32);
-        FUN_00544B60(&oNew, 33, 8);
-        FUN_00544B60(&oNew, 9, 8);
+        NET_fn_vWriteBits(&oNew, 33, 8);
+        NET_fn_vWriteBits(&oNew, 9, 8);
         fn_vRandom(&oNew, 8 + 32);
-        fn_vUnknownInlinedPieces(&oNew, FUN_00544DA0(&oPerso), 6);
-        FUN_00544D60(&oNew, &oPerso);
+        NET_fn_vWritePieces(&oNew, NET_fn_uiGetNbBits(&oPerso), 6);
+        NET_fn_vAppendBits(&oNew, &oPerso);
         fn_vRandom(&oNew, ulTotal);
-        FUN_00544B60(&oDelete, 4, 3);
+        NET_fn_vWriteBits(&oDelete, 4, 3);
         fn_vRandom(&oDelete, 16);
-        FUN_00544B60(&oTake, 5, 3);
+        NET_fn_vWriteBits(&oTake, 5, 3);
         fn_vRandom(&oTake, 17);
-        FUN_00544D20(&oChat, "Hello", 8);
+        NET_fn_vWriteText(&oChat, "Hello", 8);
         fn_vHead(&oServer, 5);
         fn_vReliable(&oServer, 2, &oType);
         fn_vReliable(&oServer, 2, &oNew);
         fn_vReliable(&oServer, 2, &oDelete);
         fn_vReliable(&oServer, 2, &oTake);
         fn_vReliable(&oServer, 3, &oChat);
-        FUN_00544B60(&oServer, 1, 4);
-        FUN_00544B60(&oServer, 0, 3);
+        NET_fn_vWriteBits(&oServer, 1, 4);
+        NET_fn_vWriteBits(&oServer, 0, 3);
         fn_vSessionPacket(fn_oBytes(&oServer), true, &stKnown);
 
         /* to a client: object 300, all its variables, each alone, delete, owner, chat */
-        FUN_00544B60(&oCreate, 1, 3);
+        NET_fn_vWriteBits(&oCreate, 1, 3);
         fn_vRandom(&oCreate, 32);
-        FUN_00544B60(&oCreate, 300, 16);
-        FUN_00544B60(&oCreate, 9, 8);
-        FUN_00544B60(&oCreate, 2, 8);
+        NET_fn_vWriteBits(&oCreate, 300, 16);
+        NET_fn_vWriteBits(&oCreate, 9, 8);
+        NET_fn_vWriteBits(&oCreate, 2, 8);
         fn_vRandom(&oCreate, 8);
         fn_vRandomPerso(&oCreate, ulMatrix, ulTotal);
-        FUN_00544B60(&oAll, 3, 3);
-        FUN_00544B60(&oAll, 300, 16);
-        FUN_00544B60(&oAll, ulNb, 5);
+        NET_fn_vWriteBits(&oAll, 3, 3);
+        NET_fn_vWriteBits(&oAll, 300, 16);
+        NET_fn_vWriteBits(&oAll, ulNb, 5);
         fn_vRandom(&oAll, ulTotal);
-        FUN_00544B60(&oGone, 5, 3);
+        NET_fn_vWriteBits(&oGone, 5, 3);
         fn_vRandom(&oGone, 16);
-        FUN_00544B60(&oOwner, 6, 3);
+        NET_fn_vWriteBits(&oOwner, 6, 3);
         fn_vRandom(&oOwner, 24);
-        FUN_00544D20(&oChatAll, "Rayman", 8);
-        FUN_00544D20(&oChatAll, "Hello", 8);
+        NET_fn_vWriteText(&oChatAll, "Rayman", 8);
+        NET_fn_vWriteText(&oChatAll, "Hello", 8);
         fn_vHead(&oClient, 5);
         fn_vReliable(&oClient, 2, &oCreate);
         fn_vReliable(&oClient, 2, &oAll);
@@ -820,10 +820,10 @@ static void fn_vTestMessages(void)
         fn_vReliable(&oClient, 3, &oChatAll);
         for (i = 0; i < ulNb; i++)
         {
-            FUN_00544B60(&oClient, 2, 4);
-            FUN_00544B60(&oClient, 4, 3);
-            FUN_00544B60(&oClient, 300, 16);
-            FUN_00544B60(&oClient, i, 5);
+            NET_fn_vWriteBits(&oClient, 2, 4);
+            NET_fn_vWriteBits(&oClient, 4, 3);
+            NET_fn_vWriteBits(&oClient, 300, 16);
+            NET_fn_vWriteBits(&oClient, i, 5);
             fn_vRandom(&oClient, s_a_ucNbBits[i]);
         }
         fn_vSessionPacket(fn_oBytes(&oClient), false, &stKnown);
@@ -877,7 +877,7 @@ static void fn_vMessage(tdBytes oData, bool bUDP, bool bToServer, tdstKnown *p_s
         delete po_Message;
     }
     fn_vCompare(oData, tdBytes(p_cNew, p_cNew + iSize), 0, "another message: first byte, size");
-    FUN_0049CB70(p_cNew);
+    NET_fn_vFree(p_cNew);
 }
 
 /* the list of games: a size, then a list */

@@ -3,498 +3,498 @@
 
 
 /* 0x00548C80 */
-tdstUnknown00548C80::tdstUnknown00548C80(unsigned long ulType) : m_ulType(ulType), m_ulUnknown4(0), m_ulUnknown8(0), m_ulNbBits(0)
+tdstServerSlotDescription::tdstServerSlotDescription(unsigned long ulType) : m_ulType(ulType), m_ulKind(0), m_ulUnused(0), m_ulNbBits(0)
 {
 }
 
 /* 0x00548CA0 */
-tdstUnknown00548CA0::tdstUnknown00548CA0(void) : m_ulOwner(0), m_ulNbBits(0)
+tdstServerSlot::tdstServerSlot(void) : m_ulOwner(0), m_ulNbBits(0)
 {
-    fn_vUnknownInlinedClear();
+    fn_vClear();
 }
 
-inline void fn_vUnknownInlinedFree(void *p_vMem)
+inline void fn_vFreeData(void *p_vMem)
 {
-    FUN_0049CB70(p_vMem);
+    NET_fn_vFree(p_vMem);
 }
 
 /* 0x00548E40 */
-tdstUnknown00548CA0::~tdstUnknown00548CA0()
+tdstServerSlot::~tdstServerSlot()
 {
-    fn_vUnknownInlinedFree(m_p_ucData);
-    fn_vUnknownInlinedFree(m_p_ucVars);
+    fn_vFreeData(m_p_ucData);
+    fn_vFreeData(m_p_ucVars);
 }
 
 /* 0x00548F90 */
-CUnknown0059857C::CUnknown0059857C(void) : m_oLast(0)
+CSlotServerPort::CSlotServerPort(void) : m_oLast(0)
 {
 }
 
 /* 0x0054A7F0 */
-void CUnknown0059857C::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    switch (FUN_005448A0(po_Bits, 3))
+    switch (NET_fn_ulReadBits(po_Bits, 3))
     {
     case 0:
-        FUN_0054AC60(ulPlayer, po_Bits);
+        fn_vReadType(ulPlayer, po_Bits);
         break;
     case 1:
-        FUN_005499B0(ulPlayer, po_Bits);
+        fn_vReadNewSlot(ulPlayer, po_Bits);
         break;
     case 2:
-        FUN_00549C60(ulPlayer, po_Bits);
+        fn_vReadNamedSlot(ulPlayer, po_Bits);
         break;
     case 3:
-        FUN_0054A310(ulPlayer, po_Bits);
+        fn_vReadSection(ulPlayer, po_Bits);
         break;
     case 4:
-        FUN_0054A450(ulPlayer, po_Bits);
+        fn_vReadDelete(ulPlayer, po_Bits);
         break;
     case 5:
-        FUN_0054AFB0(ulPlayer, po_Bits);
+        fn_vReadOwner(ulPlayer, po_Bits);
         break;
     }
 }
 
 /* 0x0054AC50 */
-void CUnknown0054AC50::FUN_0054AC50(CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New)
+void CSlotClientGroups::fn_vSetGroups(CClientGroups *po_Old, CNetGroups *po_New)
 {
     m_ulFlags = po_New->m_ulFlags;
 }
 
 /* 0x00549560 */
-void CUnknown0059857C::FUN_00549560(CUnknownSet<unsigned long> &r_oPlayers, tdstUnknown00548CA0 *p_stObject, unsigned char ucHas)
+void CSlotServerPort::fn_vGetClients(CNetSet<unsigned long> &r_oPlayers, tdstServerSlot *p_stObject, unsigned char ucHas)
 {
-    for (CUnknownMap<unsigned long, CUnknown0054AC50 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+    for (CNetMap<unsigned long, CSlotClientGroups *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
     {
-        if (((p_stObject->m_oPlayers.find((*oIt).first) != p_stObject->m_oPlayers.end()) ? 1 : 0) == ucHas && (*(*oIt).second & p_stObject->m_oFlags).m_ulFlags)
+        if (((p_stObject->m_oClients.find((*oIt).first) != p_stObject->m_oClients.end()) ? 1 : 0) == ucHas && (*(*oIt).second & p_stObject->m_oFlags).m_ulFlags)
             r_oPlayers.insert((*oIt).first);
     }
 }
 
 /* 0x00549670 */
-void CUnknown0059857C::FUN_00549670(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject)
+void CSlotServerPort::fn_vSendNewSlot(unsigned long ulSlot, tdstServerSlot *p_stObject)
 {
-    CUnknownSet<unsigned long> oPlayers;
+    CNetSet<unsigned long> oPlayers;
 
-    FUN_00549560(oPlayers, p_stObject, false);
-    fn_vUnknownInlinedSend(oPlayers, tdstUnknown005498C0(ulSlot, p_stObject));
-    p_stObject->m_oPlayers.insert(oPlayers.begin(), oPlayers.end());
+    fn_vGetClients(oPlayers, p_stObject, false);
+    fn_vSendToAll(oPlayers, tdstNewSlotMessage(ulSlot, p_stObject));
+    p_stObject->m_oClients.insert(oPlayers.begin(), oPlayers.end());
 }
 
-inline void fn_vUnknownInlinedRead(CUnknown00544800 *po_Bits, unsigned long &r_ulValue, unsigned int uiNbBits)
+inline void fn_vReadNumber(CBitReader *po_Bits, unsigned long &r_ulValue, unsigned int uiNbBits)
 {
-    r_ulValue = po_Bits->FUN_00542600(uiNbBits);
+    r_ulValue = po_Bits->fn_ulRead(uiNbBits);
 }
 
-inline void fn_vUnknownInlinedReadPieces(CUnknown00544800 *po_Bits, unsigned long &r_ulValue, unsigned int uiNbBits)
+inline void fn_vReadLongPieces(CBitReader *po_Bits, unsigned long &r_ulValue, unsigned int uiNbBits)
 {
     int           iShift = 0;
     unsigned long ulValue = 0;
 
     do
     {
-        ulValue |= po_Bits->FUN_00542600(uiNbBits) << iShift;
+        ulValue |= po_Bits->fn_ulRead(uiNbBits) << iShift;
         iShift += uiNbBits;
-    } while (FUN_005448A0(po_Bits, 1));
+    } while (NET_fn_ulReadBits(po_Bits, 1));
     r_ulValue = ulValue;
 }
 
-inline unsigned char *fn_p_ucUnknownInlinedAlloc(unsigned long ulNbBytes)
+inline unsigned char *fn_p_ucAllocData(unsigned long ulNbBytes)
 {
-    return (unsigned char *)FUN_0049CB30(ulNbBytes);
+    return (unsigned char *)NET_fn_p_vMalloc(ulNbBytes);
 }
 
-inline void fn_vUnknownInlinedReadData(CUnknown00544800 *po_Bits, unsigned char *p_ucData, unsigned long ulNbBits)
+inline void fn_vReadData(CBitReader *po_Bits, unsigned char *p_ucData, unsigned long ulNbBits)
 {
-    FUN_00544970(po_Bits, p_ucData, ulNbBits);
+    NET_fn_vReadData(po_Bits, p_ucData, ulNbBits);
 }
 
-inline void fn_vUnknownInlinedSkip(CUnknown00544800 *po_Bits, tdstUnknown00548C80 *p_stType) { FUN_005449F0(po_Bits, p_stType->m_ulNbBits); }
+inline void fn_vSkipVars(CBitReader *po_Bits, tdstServerSlotDescription *p_stType) { NET_fn_vSkipBits(po_Bits, p_stType->m_ulNbBits); }
 
 /* 0x005499B0 */
-void CUnknown0059857C::FUN_005499B0(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fn_vReadNewSlot(unsigned long ulPlayer, CBitReader *po_Bits)
 {
     unsigned long ulSlot = ++m_oLast;
 
-    std::unique_ptr<tdstUnknown00548CA0> oObject(new tdstUnknown00548CA0);
-    CUnknown005480F0                    oType;
-    CUnknownInlinedBits<32>             oId;
+    std::unique_ptr<tdstServerSlot> oObject(new tdstServerSlot);
+    CNetNumber                    oType;
+    CBitNumber<32>             oId;
 
-    oId.m_ulValue = po_Bits->FUN_00542600(32);
+    oId.m_ulValue = po_Bits->fn_ulRead(32);
 
-    CUnknownInlinedBits<8> oLocal = po_Bits->FUN_00542600(8);
+    CBitNumber<8> oLocal = po_Bits->fn_ulRead(8);
 
-    oType.m_ulFlag = po_Bits->FUN_00542600(8);
-    fn_vUnknownInlinedRead(po_Bits, oObject->m_oUnknown4.m_ulFlag, 8);
-    fn_vUnknownInlinedReadPieces(FUN_0054CEB0(po_Bits, oObject->m_oFlags), oObject->m_ulNbBits, 6);
+    oType.m_ulNumber = po_Bits->fn_ulRead(8);
+    fn_vReadNumber(po_Bits, oObject->m_oMode.m_ulNumber, 8);
+    fn_vReadLongPieces(NET_fn_poReadGroups(po_Bits, oObject->m_oFlags), oObject->m_ulNbBits, 6);
 
-    CUnknownMap<unsigned long, tdstUnknown00548C80 *>::iterator oIt = m_oTypes.find(oType.m_ulFlag);
+    CNetMap<unsigned long, tdstServerSlotDescription *>::iterator oIt = m_oDescriptions.find(oType.m_ulNumber);
 
-    if (oIt == m_oTypes.end())
+    if (oIt == m_oDescriptions.end())
         return;
-    oObject->m_p_stType = (*oIt).second;
-    oObject->m_p_ucData = fn_p_ucUnknownInlinedAlloc(oObject->m_ulNbBits);
-    fn_vUnknownInlinedReadData(po_Bits, oObject->m_p_ucData, oObject->m_ulNbBits);
-    oObject->m_p_ucVars = fn_p_ucUnknownInlinedAlloc(oObject->m_p_stType->fn_ulUnknownInlinedNbBytes());
-    fn_vUnknownInlinedReadData(po_Bits, oObject->m_p_ucVars, oObject->m_p_stType->m_ulNbBits);
+    oObject->m_p_stDescription = (*oIt).second;
+    oObject->m_p_ucData = fn_p_ucAllocData(oObject->m_ulNbBits);
+    fn_vReadData(po_Bits, oObject->m_p_ucData, oObject->m_ulNbBits);
+    oObject->m_p_ucVars = fn_p_ucAllocData(oObject->m_p_stDescription->fn_ulGetNbBytes());
+    fn_vReadData(po_Bits, oObject->m_p_ucVars, oObject->m_p_stDescription->m_ulNbBits);
 
-    std::pair<CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator, bool> oResult = m_oObjects.insert(std::pair<const unsigned long, tdstUnknown00548CA0 *>(ulSlot, oObject.get()));
+    std::pair<CNetMap<unsigned long, tdstServerSlot *>::iterator, bool> oResult = m_oSlots.insert(std::pair<const unsigned long, tdstServerSlot *>(ulSlot, oObject.get()));
 
     if (!oResult.second)
         return;
 
-    tdstUnknown00548CA0 *p_stObject = oObject.release();
+    tdstServerSlot *p_stObject = oObject.release();
 
-    p_stObject->m_oId.m_ulFlag = oId;
-    p_stObject->m_ulOwner = (p_stObject->m_oUnknown4.m_ulFlag & 1) ? ulPlayer : 0;
-    fn_vUnknownInlinedLocal(ulPlayer, ulSlot, oLocal, p_stObject);
-    FUN_00549670(ulSlot, p_stObject);
+    p_stObject->m_oTime.m_ulNumber = oId;
+    p_stObject->m_ulOwner = (p_stObject->m_oMode.m_ulNumber & 1) ? ulPlayer : 0;
+    fn_vSendSlotAccepted(ulPlayer, ulSlot, oLocal, p_stObject);
+    fn_vSendNewSlot(ulSlot, p_stObject);
 }
 
 /* 0x00549C60 */
-void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fn_vReadNamedSlot(unsigned long ulPlayer, CBitReader *po_Bits)
 {
     unsigned long           ulSlot = ++m_oLast;
-    CUnknown005480F0        oType;
-    CUnknown0054CEA0        oFlags;
-    CUnknownInlinedBits<32> oId;
+    CNetNumber        oType;
+    CNetGroups        oFlags;
+    CBitNumber<32> oId;
 
-    oId.m_ulValue = po_Bits->FUN_00542600(32);
+    oId.m_ulValue = po_Bits->fn_ulRead(32);
 
-    CUnknownInlinedBits<8> oLocal = po_Bits->FUN_00542600(8);
+    CBitNumber<8> oLocal = po_Bits->fn_ulRead(8);
 
-    oType.m_ulFlag = po_Bits->FUN_00542600(8);
+    oType.m_ulNumber = po_Bits->fn_ulRead(8);
 
-    unsigned long ulUnknown4 = po_Bits->FUN_00542600(8);
+    unsigned long ulMode = po_Bits->fn_ulRead(8);
     char          a256_cName[260];
 
-    FUN_0054CEB0(po_Bits, oFlags);
-    FUN_005449C0(po_Bits, a256_cName, sizeof(a256_cName), 8);
+    NET_fn_poReadGroups(po_Bits, oFlags);
+    NET_fn_uiReadText(po_Bits, a256_cName, sizeof(a256_cName), 8);
 
-    CUnknownMap<unsigned long, tdstUnknown00548C80 *>::iterator oIt = m_oTypes.find(oType.m_ulFlag);
+    CNetMap<unsigned long, tdstServerSlotDescription *>::iterator oIt = m_oDescriptions.find(oType.m_ulNumber);
 
-    if (oIt == m_oTypes.end())
+    if (oIt == m_oDescriptions.end())
         return;
 
-    std::pair<CUnknownMap<tdNetString, unsigned long>::iterator, bool> oName = m_oNames.insert(std::pair<const tdNetString, unsigned long>(a256_cName, ulSlot));
+    std::pair<CNetMap<tdNetString, unsigned long>::iterator, bool> oName = m_oNames.insert(std::pair<const tdNetString, unsigned long>(a256_cName, ulSlot));
 
     if (oName.second)
     {
-        tdstUnknown00548CA0 *p_stObject = new tdstUnknown00548CA0;
+        tdstServerSlot *p_stObject = new tdstServerSlot;
 
-        std::pair<CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator, bool> oResult = m_oObjects.insert(std::pair<const unsigned long, tdstUnknown00548CA0 *>(ulSlot, p_stObject));
+        std::pair<CNetMap<unsigned long, tdstServerSlot *>::iterator, bool> oResult = m_oSlots.insert(std::pair<const unsigned long, tdstServerSlot *>(ulSlot, p_stObject));
 
         if (!oResult.second)
         {
             delete p_stObject;
             return;
         }
-        p_stObject->m_oId.m_ulFlag = oId;
-        p_stObject->m_p_stType = (*oIt).second;
-        p_stObject->fn_vUnknownInlinedUnknown4(ulUnknown4);
+        p_stObject->m_oTime.m_ulNumber = oId;
+        p_stObject->m_p_stDescription = (*oIt).second;
+        p_stObject->fn_vSetMode(ulMode);
         p_stObject->m_oName = a256_cName;
         p_stObject->m_oFlags = oFlags;
-        p_stObject->m_p_ucVars = fn_p_ucUnknownInlinedAlloc(p_stObject->m_p_stType->fn_ulUnknownInlinedNbBytes());
-        fn_vUnknownInlinedReadData(po_Bits, p_stObject->m_p_ucVars, p_stObject->m_p_stType->m_ulNbBits);
-        p_stObject->m_ulOwner = (ulUnknown4 & 1) ? ulPlayer : 0;
-        fn_vUnknownInlinedLocal(ulPlayer, ulSlot, oLocal, p_stObject);
+        p_stObject->m_p_ucVars = fn_p_ucAllocData(p_stObject->m_p_stDescription->fn_ulGetNbBytes());
+        fn_vReadData(po_Bits, p_stObject->m_p_ucVars, p_stObject->m_p_stDescription->m_ulNbBits);
+        p_stObject->m_ulOwner = (ulMode & 1) ? ulPlayer : 0;
+        fn_vSendSlotAccepted(ulPlayer, ulSlot, oLocal, p_stObject);
 
-        unsigned long ulServer = DAT_00766200->m_ulUnknown30;
+        unsigned long ulServer = NET_g_poServerSession->m_ulAdministrator;
 
         if (ulServer)
         {
-            fn_vUnknownInlinedObject(ulServer, ulSlot, p_stObject);
-            fn_vUnknownInlinedVars(ulServer, ulSlot, p_stObject);
+            fn_vSendSlotTo(ulServer, ulSlot, p_stObject);
+            fn_vSendAllSections(ulServer, ulSlot, p_stObject);
         }
     }
     else
     {
-        fn_vUnknownInlinedSkip(po_Bits, (*oIt).second);
+        fn_vSkipVars(po_Bits, (*oIt).second);
         ulSlot = (*oName.first).second;
 
-        tdstUnknown00548CA0 *p_stObject = (*m_oObjects.find(ulSlot)).second;
+        tdstServerSlot *p_stObject = (*m_oSlots.find(ulSlot)).second;
 
-        if ((ulUnknown4 & 1) && p_stObject->m_ulOwner == 0)
-            FUN_0054B040(ulSlot, p_stObject, ulPlayer, ulPlayer);
-        fn_vUnknownInlinedLocal(ulPlayer, ulSlot, oLocal, p_stObject);
-        if (!(ulUnknown4 & 4))
-            fn_vUnknownInlinedVars(ulPlayer, ulSlot, p_stObject);
+        if ((ulMode & 1) && p_stObject->m_ulOwner == 0)
+            fn_vSetOwner(ulSlot, p_stObject, ulPlayer, ulPlayer);
+        fn_vSendSlotAccepted(ulPlayer, ulSlot, oLocal, p_stObject);
+        if (!(ulMode & 4))
+            fn_vSendAllSections(ulPlayer, ulSlot, p_stObject);
     }
 }
 
 /* 0x0054A310 */
-void CUnknown0059857C::FUN_0054A310(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fn_vReadSection(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    CUnknown005480F0 oSlot;
+    CNetNumber oSlot;
 
-    oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
+    oSlot.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    CUnknownInlinedBits<5> oSection = FUN_005448A0(po_Bits, 5);
-    CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.find(oSlot.m_ulFlag);
+    CBitNumber<5> oSection = NET_fn_ulReadBits(po_Bits, 5);
+    CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.find(oSlot.m_ulNumber);
 
-    if (oIt == m_oObjects.end())
-        FUN_0054E500("Update received for non-existent slot");
+    if (oIt == m_oSlots.end())
+        NET_fn_vThrowError("Update received for non-existent slot");
 
-    tdstUnknown00548CA0 *p_stObject = (*oIt).second;
-    tdstUnknown00548C80 *p_stType = p_stObject->m_p_stType;
+    tdstServerSlot *p_stObject = (*oIt).second;
+    tdstServerSlotDescription *p_stType = p_stObject->m_p_stDescription;
 
-    if (oSection >= p_stType->m_oElements.size())
-        FUN_0054E500("Update received with invalid section ID");
-    po_Bits->FUN_00544F60(p_stObject->m_p_ucVars, p_stType->m_oElements[oSection].m_ulUnknown0, p_stType->m_oElements[oSection + 1].m_ulUnknown0 - p_stType->m_oElements[oSection].m_ulUnknown0);
-    p_stObject->m_oUnknown38.insert(oSection);
+    if (oSection >= p_stType->m_oSections.size())
+        NET_fn_vThrowError("Update received with invalid section ID");
+    po_Bits->fn_vReadAt(p_stObject->m_p_ucVars, p_stType->m_oSections[oSection].m_ulFirstBit, p_stType->m_oSections[oSection + 1].m_ulFirstBit - p_stType->m_oSections[oSection].m_ulFirstBit);
+    p_stObject->m_oChangedSections.insert(oSection);
 }
 
 /* 0x0054A450 */
-void CUnknown0059857C::FUN_0054A450(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fn_vReadDelete(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    CUnknown005480F0 oSlot;
+    CNetNumber oSlot;
 
-    oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
+    oSlot.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oObject = m_oObjects.find(oSlot.m_ulFlag);
+    CNetMap<unsigned long, tdstServerSlot *>::iterator oObject = m_oSlots.find(oSlot.m_ulNumber);
 
-    if (oObject != m_oObjects.end())
+    if (oObject != m_oSlots.end())
     {
-        tdstUnknown00548CA0 *p_stObject = (*oObject).second;
+        tdstServerSlot *p_stObject = (*oObject).second;
 
-        p_stObject->m_oPlayers.erase(ulPlayer);
+        p_stObject->m_oClients.erase(ulPlayer);
 
-        CUnknownSet<unsigned long> oPlayers;
+        CNetSet<unsigned long> oPlayers;
 
-        FUN_00549560(oPlayers, p_stObject, true);
-        fn_vUnknownInlinedSend(oPlayers, tdstUnknown0054A670(oSlot.m_ulFlag));
-        for (CUnknownSet<unsigned long>::iterator oIt = oPlayers.begin(); oIt != oPlayers.end(); oIt++)
-            p_stObject->m_oPlayers.erase(*oIt);
-        FUN_0054A6E0(oObject);
+        fn_vGetClients(oPlayers, p_stObject, true);
+        fn_vSendToAll(oPlayers, tdstDeleteSlotMessage(oSlot.m_ulNumber));
+        for (CNetSet<unsigned long>::iterator oIt = oPlayers.begin(); oIt != oPlayers.end(); oIt++)
+            p_stObject->m_oClients.erase(*oIt);
+        fn_vDeleteUnused(oObject);
     }
 }
 
 /* 0x0054A6E0 */
-void CUnknown0059857C::FUN_0054A6E0(CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oObject)
+void CSlotServerPort::fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>::iterator oObject)
 {
     unsigned long        ulSlot = (*oObject).first;
-    tdstUnknown00548CA0 *p_stObject = (*oObject).second;
-    unsigned long        ulPlayer = DAT_00766200->fn_ulUnknownInlinedServer();
+    tdstServerSlot *p_stObject = (*oObject).second;
+    unsigned long        ulPlayer = NET_g_poServerSession->fn_ulGetAdministrator();
 
-    if (p_stObject->m_oPlayers.size() == 1 && p_stObject->m_oPlayers.find(ulPlayer) != p_stObject->m_oPlayers.end())
+    if (p_stObject->m_oClients.size() == 1 && p_stObject->m_oClients.find(ulPlayer) != p_stObject->m_oClients.end())
     {
-        tdstUnknown0054A670 stMessage(ulSlot);
+        tdstDeleteSlotMessage stMessage(ulSlot);
 
-        fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_Bits());
-        p_stObject->m_oPlayers.clear();
+        fn_vSendReliableTo(ulPlayer, stMessage.fn_po_Bits());
+        p_stObject->m_oClients.clear();
     }
-    if (p_stObject->m_oPlayers.size() == 0)
-        m_oObjects.erase(oObject);
+    if (p_stObject->m_oClients.size() == 0)
+        m_oSlots.erase(oObject);
     else
-        p_stObject->m_bUnknown28 = true;
+        p_stObject->m_bDeleted = true;
 }
 
-void CUnknown0059857C::fv_vUnknownC(unsigned long ulPlayer)
+void CSlotServerPort::fv_vRemoveClient(unsigned long ulPlayer)
 {
-    for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(), oNext = oIt; oIt != m_oObjects.end(); oIt = oNext)
+    for (CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.begin(), oNext = oIt; oIt != m_oSlots.end(); oIt = oNext)
     {
         ++oNext;
 
         unsigned long        ulSlot = (*oIt).first;
-        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+        tdstServerSlot *p_stObject = (*oIt).second;
 
-        p_stObject->m_oPlayers.erase(ulPlayer);
-        if (ulPlayer == p_stObject->FUN_0054B6F0())
+        p_stObject->m_oClients.erase(ulPlayer);
+        if (ulPlayer == p_stObject->fn_ulGetOwner())
         {
-            if (p_stObject->m_oUnknown4.m_ulFlag & 2)
-                FUN_0054A6E0(oIt);
+            if (p_stObject->m_oMode.m_ulNumber & 2)
+                fn_vDeleteUnused(oIt);
             else
-                FUN_0054B040(ulSlot, p_stObject, 0, ulPlayer);
+                fn_vSetOwner(ulSlot, p_stObject, 0, ulPlayer);
         }
     }
-    CUnknown0059859C<CUnknown0054AC50>::fv_vUnknownC(ulPlayer);
-    if (m_oPlayers.size() == 0)
+    CServerPortOfClients<CSlotClientGroups>::fv_vRemoveClient(ulPlayer);
+    if (m_oClients.size() == 0)
     {
-        fn_vUnknownInlined(m_oObjects);
-        m_oObjects.clear();
-        fn_vUnknownInlined(m_oTypes);
-        m_oTypes.clear();
+        fn_vDeleteAll(m_oSlots);
+        m_oSlots.clear();
+        fn_vDeleteAll(m_oDescriptions);
+        m_oDescriptions.clear();
         m_oNames.clear();
-        DAT_00766200->fn_vUnknownInlinedClear();
+        NET_g_poServerSession->fn_vClearNumbers();
     }
 }
 
 /* 0x0054AA90 */
-void CUnknown0059857C::fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New)
+void CSlotServerPort::fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New)
 {
-    CUnknown0054CEA0 oNew = *po_New;
+    CNetGroups oNew = *po_New;
 
-    oNew.fn_vUnknownInlinedRemoveDefault();
+    oNew.fn_vRemoveDefault();
 
     if (oNew.m_ulFlags)
     {
-        for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end();)
+        for (CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end();)
         {
-            CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oObject = oIt++;
+            CNetMap<unsigned long, tdstServerSlot *>::iterator oObject = oIt++;
             unsigned long        ulSlot = (*oObject).first;
-            tdstUnknown00548CA0 *p_stObject = (*oObject).second;
+            tdstServerSlot *p_stObject = (*oObject).second;
 
             if (p_stObject->m_oName.empty() && (p_stObject->m_oFlags & oNew).m_ulFlags)
             {
-                int iHas = (p_stObject->m_oPlayers.find(ulPlayer) != p_stObject->m_oPlayers.end()) ? 1 : 0;
+                int iHas = (p_stObject->m_oClients.find(ulPlayer) != p_stObject->m_oClients.end()) ? 1 : 0;
 
-                if (!p_stObject->m_bUnknown28)
+                if (!p_stObject->m_bDeleted)
                 {
                     if (!iHas)
-                        fn_vUnknownInlinedObject(ulPlayer, ulSlot, p_stObject);
-                    fn_vUnknownInlinedVars(ulPlayer, ulSlot, p_stObject);
+                        fn_vSendSlotTo(ulPlayer, ulSlot, p_stObject);
+                    fn_vSendAllSections(ulPlayer, ulSlot, p_stObject);
                 }
                 else if (iHas)
                 {
-                    fn_vUnknownInlinedSendTo(ulPlayer, tdstUnknown0054A670(ulSlot).fn_po_Bits());
-                    p_stObject->m_oPlayers.erase(ulPlayer);
-                    FUN_0054A6E0(oObject);
+                    fn_vSendReliableTo(ulPlayer, tdstDeleteSlotMessage(ulSlot).fn_po_Bits());
+                    p_stObject->m_oClients.erase(ulPlayer);
+                    fn_vDeleteUnused(oObject);
                 }
             }
         }
     }
 
-    CUnknown0054CEA0 oOld = *po_Old;
+    CNetGroups oOld = *po_Old;
 
-    oOld.fn_vUnknownInlinedRemoveDefault();
-    CUnknown0059859C<CUnknown0054AC50>::fv_vUnknown18(ulPlayer, po_Old, po_New);
+    oOld.fn_vRemoveDefault();
+    CServerPortOfClients<CSlotClientGroups>::fv_vSetGroups(ulPlayer, po_Old, po_New);
 }
 
 /* 0x0054AC60 */
-void CUnknown0059857C::FUN_0054AC60(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fn_vReadType(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    CUnknown005480F0 oType;
+    CNetNumber oType;
 
-    oType.m_ulFlag = po_Bits->FUN_00542600(8);
+    oType.m_ulNumber = po_Bits->fn_ulRead(8);
 
-    unsigned long ulNbElements = fn_ulUnknownInlinedPieces(po_Bits, 5);
+    unsigned long ulNbElements = NET_fn_ulReadLongPieces(po_Bits, 5);
 
-    if (fn_bUnknownInlinedIsFree(oType.m_ulFlag))
+    if (fn_bIsNewType(oType.m_ulNumber))
     {
-        tdstUnknown00548C80 *p_stType = new tdstUnknown00548C80(oType.m_ulFlag);
+        tdstServerSlotDescription *p_stType = new tdstServerSlotDescription(oType.m_ulNumber);
         unsigned long        ulBit = 0;
 
-        p_stType->m_ulUnknown4 = FUN_005448A0(po_Bits, 8);
+        p_stType->m_ulKind = NET_fn_ulReadBits(po_Bits, 8);
         for (unsigned long ulElement = 0; ulElement < ulNbElements; ulElement++)
         {
-            unsigned long ulNbBits = fn_ulUnknownInlinedPieces(po_Bits, 6);
-            unsigned long ulUnknown4 = FUN_005448A0(po_Bits, 8);
-            unsigned long ulUnknown8 = FUN_005448A0(po_Bits, 2);
+            unsigned long ulNbBits = NET_fn_ulReadLongPieces(po_Bits, 6);
+            unsigned long ulFlags = NET_fn_ulReadBits(po_Bits, 8);
+            unsigned long ulPriority = NET_fn_ulReadBits(po_Bits, 2);
 
-            p_stType->fn_vUnknownInlinedAdd(ulBit, ulUnknown4, ulUnknown8);
+            p_stType->fn_vAddSection(ulBit, ulFlags, ulPriority);
             ulBit += ulNbBits;
         }
         p_stType->m_ulNbBits = ulBit;
-        p_stType->fn_vUnknownInlinedAdd(ulBit, 0, 0);
-        fn_vUnknownInlinedType(oType.m_ulFlag, p_stType);
+        p_stType->fn_vAddSection(ulBit, 0, 0);
+        fn_vAddType(oType.m_ulNumber, p_stType);
     }
     else
     {
-        FUN_005449F0(po_Bits, 8);
+        NET_fn_vSkipBits(po_Bits, 8);
         for (unsigned long ulElement = 0; ulElement < ulNbElements; ulElement++)
         {
-            fn_ulUnknownInlinedPieces(po_Bits, 6);
-            FUN_005448A0(po_Bits, 8);
-            FUN_005448A0(po_Bits, 2);
+            NET_fn_ulReadLongPieces(po_Bits, 6);
+            NET_fn_ulReadBits(po_Bits, 8);
+            NET_fn_ulReadBits(po_Bits, 2);
         }
     }
 }
 
 /* 0x0054AEC0 */
-void CUnknown0059857C::fv_vUnknown10(unsigned long ulPlayer)
+void CSlotServerPort::fv_vAddAdministrator(unsigned long ulPlayer)
 {
-    fv_vUnknown8(ulPlayer, 0);
-    for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end(); ++oIt)
+    fv_vAddClient(ulPlayer, 0);
+    for (CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end(); ++oIt)
     {
-        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+        tdstServerSlot *p_stObject = (*oIt).second;
 
         if (!p_stObject->m_oName.empty())
         {
-            unsigned long ulServer = DAT_00766200->m_ulUnknown30;
+            unsigned long ulServer = NET_g_poServerSession->m_ulAdministrator;
 
-            fn_vUnknownInlinedObject(ulServer, (*oIt).first, p_stObject);
-            fn_vUnknownInlinedVars(ulServer, (*oIt).first, (*oIt).second);
+            fn_vSendSlotTo(ulServer, (*oIt).first, p_stObject);
+            fn_vSendAllSections(ulServer, (*oIt).first, (*oIt).second);
         }
     }
 }
 
 /* 0x0054AFB0 */
-void CUnknown0059857C::FUN_0054AFB0(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CSlotServerPort::fn_vReadOwner(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    CUnknown005480F0 oSlot;
+    CNetNumber oSlot;
 
-    oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
+    oSlot.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    bool bTake = FUN_005448A0(po_Bits, 1) != 0;
-    CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.find(oSlot.m_ulFlag);
+    bool bTake = NET_fn_ulReadBits(po_Bits, 1) != 0;
+    CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.find(oSlot.m_ulNumber);
 
-    if (oIt != m_oObjects.end())
+    if (oIt != m_oSlots.end())
     {
-        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+        tdstServerSlot *p_stObject = (*oIt).second;
 
         if (bTake)
         {
-            if (p_stObject->FUN_0054B6F0() == 0)
-                FUN_0054B040(oSlot.m_ulFlag, p_stObject, ulPlayer, 0);
+            if (p_stObject->fn_ulGetOwner() == 0)
+                fn_vSetOwner(oSlot.m_ulNumber, p_stObject, ulPlayer, 0);
         }
-        else if (p_stObject->FUN_0054B6F0() == ulPlayer)
-            FUN_0054B040(oSlot.m_ulFlag, p_stObject, 0, ulPlayer);
+        else if (p_stObject->fn_ulGetOwner() == ulPlayer)
+            fn_vSetOwner(oSlot.m_ulNumber, p_stObject, 0, ulPlayer);
     }
 }
 
 /* 0x0054B040 */
-void CUnknown0059857C::FUN_0054B040(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject, unsigned long ulOwner, unsigned long ulPlayer)
+void CSlotServerPort::fn_vSetOwner(unsigned long ulSlot, tdstServerSlot *p_stObject, unsigned long ulOwner, unsigned long ulPlayer)
 {
-    CUnknownSet<unsigned long> oPlayers;
+    CNetSet<unsigned long> oPlayers;
 
-    FUN_00549560(oPlayers, p_stObject, true);
+    fn_vGetClients(oPlayers, p_stObject, true);
     if (ulPlayer)
         oPlayers.erase(ulPlayer);
-    fn_vUnknownInlinedSend(oPlayers, tdstUnknown0054B040(ulSlot, ulOwner));
-    p_stObject->fn_vUnknownInlinedOwner(ulOwner);
+    fn_vSendToAll(oPlayers, tdstOwnerMessage(ulSlot, ulOwner));
+    p_stObject->fn_vChangeOwner(ulOwner);
 }
 
 /* 0x0054B230 */
-void CUnknown0059857C::fv_vUnknown0(unsigned long ulTime)
+void CSlotServerPort::fv_vUpdate(unsigned long ulTime)
 {
-    for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end(); ++oIt)
+    for (CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end(); ++oIt)
     {
-        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+        tdstServerSlot *p_stObject = (*oIt).second;
 
-        for (CUnknownSet<unsigned long>::iterator oSection = p_stObject->m_oUnknown38.begin(); oSection != p_stObject->m_oUnknown38.end(); ++oSection)
-            FUN_0054B330(p_stObject->FUN_0054B6F0(), (*oIt).first, *oSection, p_stObject);
-        p_stObject->m_oUnknown38.clear();
+        for (CNetSet<unsigned long>::iterator oSection = p_stObject->m_oChangedSections.begin(); oSection != p_stObject->m_oChangedSections.end(); ++oSection)
+            fn_vSendSection(p_stObject->fn_ulGetOwner(), (*oIt).first, *oSection, p_stObject);
+        p_stObject->m_oChangedSections.clear();
     }
 }
 
 /* 0x0054B330 */
-void CUnknown0059857C::FUN_0054B330(unsigned long ulPlayer, unsigned long ulSlot, CUnknown005480F0 oSection, tdstUnknown00548CA0 *p_stObject)
+void CSlotServerPort::fn_vSendSection(unsigned long ulPlayer, unsigned long ulSlot, CNetNumber oSection, tdstServerSlot *p_stObject)
 {
-    CUnknownSet<unsigned long> oPlayers;
+    CNetSet<unsigned long> oPlayers;
 
-    FUN_00549560(oPlayers, p_stObject, true);
+    fn_vGetClients(oPlayers, p_stObject, true);
     oPlayers.erase(ulPlayer);
 
-    tdstUnknown0054B640 stMessage(ulSlot, p_stObject, oSection.m_ulFlag);
+    tdstSectionMessage stMessage(ulSlot, p_stObject, oSection.m_ulNumber);
 
-    if (stMessage.m_p_stElement->m_ulUnknown4 & 1)
-        fn_vUnknownInlinedSend(oPlayers, stMessage);
+    if (stMessage.m_p_stSection->m_ulFlags & 1)
+        fn_vSendToAll(oPlayers, stMessage);
     else
-        fn_vUnknownInlinedSend(oPlayers, stMessage, stMessage.m_p_stElement->m_ulUnknown8);
+        fn_vSendToAll(oPlayers, stMessage, stMessage.m_p_stSection->m_ulPriority);
 }
 
 /* 0x0054B640 */
-CUnknown005451A0 *tdstUnknown0054B640::fn_po_Bits(void) const
+CMessageBits *tdstSectionMessage::fn_po_Bits(void) const
 {
-    unsigned long     ulFirst = m_p_stElement[0].m_ulUnknown0;
-    unsigned long     ulNbBits = m_p_stElement[1].m_ulUnknown0 - ulFirst;
-    CUnknown005451A0 *po_Bits = new CUnknown005451A0(ulNbBits + 0x18);
+    unsigned long     ulFirst = m_p_stSection[0].m_ulFirstBit;
+    unsigned long     ulNbBits = m_p_stSection[1].m_ulFirstBit - ulFirst;
+    CMessageBits *po_Bits = new CMessageBits(ulNbBits + 0x18);
 
-    po_Bits->FUN_00542290(4, 3);
-    po_Bits->FUN_00542290(m_ulSlot, 16);
-    po_Bits->FUN_00542290(m_ulSection, 5);
-    po_Bits->FUN_00545010(m_p_stObject->m_p_ucVars, ulFirst, ulNbBits);
+    po_Bits->fn_vWrite(4, 3);
+    po_Bits->fn_vWrite(m_ulSlot, 16);
+    po_Bits->fn_vWrite(m_ulSection, 5);
+    po_Bits->fn_vWriteFrom(m_p_stObject->m_p_ucVars, ulFirst, ulNbBits);
     return po_Bits;
 }
 

@@ -98,7 +98,7 @@ CUnknown00562F80::CUnknown00562F80(void)
 CUnknown00562F80::~CUnknown00562F80()
 {
     if (m_szText)
-        FUN_0049CB70(m_szText);
+        NET_fn_vFree(m_szText);
     delete m_poValues;
 }
 
@@ -117,16 +117,16 @@ int CUnknown00562F80::FUN_00562FD0(const char *szText, ...)
         return 0;
     if (m_szText)
     {
-        char *szOld = (char *)FUN_0049CB30(iOldSize + 1);
+        char *szOld = (char *)NET_fn_p_vMalloc(iOldSize + 1);
 
         strcpy(szOld, m_szText);
-        FUN_0049CB70(m_szText);
-        m_szText = (char *)FUN_0049CB30(iSize + iOldSize + 1);
+        NET_fn_vFree(m_szText);
+        m_szText = (char *)NET_fn_p_vMalloc(iSize + iOldSize + 1);
         strcpy(m_szText, szOld);
-        FUN_0049CB70(szOld);
+        NET_fn_vFree(szOld);
     }
     else
-        m_szText = (char *)FUN_0049CB30(iSize + iOldSize + 1);
+        m_szText = (char *)NET_fn_p_vMalloc(iSize + iOldSize + 1);
     if (iOldSize == 0)
         m_szText[0] = 0;
     strncat(m_szText, szText, iSize + 1);
@@ -195,7 +195,7 @@ void CUnknown00562F80::FUN_00563270(int iId)
             m_poValues->FUN_00558410(&iSize, iValue * 5 + 2);
             m_poValues->FUN_00558410(&iType, iValue * 5);
 
-            unsigned char *p_ucData = (unsigned char *)FUN_0049CB30(iSize + 1);
+            unsigned char *p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize + 1);
             char          *szValue;
 
             memset(p_ucData, 0, iSize + 1);
@@ -203,18 +203,18 @@ void CUnknown00562F80::FUN_00563270(int iId)
             switch (iType)
             {
             case 4:
-                szValue = (char *)FUN_0049CB30(11);
+                szValue = (char *)NET_fn_p_vMalloc(11);
                 sprintf(szValue, "%d", *(int *)p_ucData);
                 break;
             case 7:
-                szValue = (char *)FUN_0049CB30(65);
+                szValue = (char *)NET_fn_p_vMalloc(65);
                 sprintf(szValue, "%f", *(float *)p_ucData);
                 break;
             case -2:
             {
                 int iByte;
 
-                szValue = (char *)FUN_0049CB30(iSize * 2 + 3);
+                szValue = (char *)NET_fn_p_vMalloc(iSize * 2 + 3);
                 strcpy(szValue, "0x");
                 szValue[2] = a16_cDigits[p_ucData[0] >> 4];
                 szValue[3] = a16_cDigits[p_ucData[0] % 16];
@@ -227,14 +227,14 @@ void CUnknown00562F80::FUN_00563270(int iId)
                 break;
             }
             default:
-                szValue = (char *)FUN_0049CB30(iSize + 1);
+                szValue = (char *)NET_fn_p_vMalloc(iSize + 1);
                 memset(szValue, 0, iSize + 1);
                 memcpy(szValue, p_ucData, iSize);
                 break;
             }
             oText += " [" + tString(szValue) + "] ";
-            FUN_0049CB70(szValue);
-            FUN_0049CB70(p_ucData);
+            NET_fn_vFree(szValue);
+            NET_fn_vFree(p_ucData);
         }
     }
     g_poUnknown0076621C->FUN_0056F8F0(0, "printQuery()", "PLAYER", "DEBUG", oText.c_str());

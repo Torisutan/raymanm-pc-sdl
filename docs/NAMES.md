@@ -5,6 +5,7 @@ The decompilation had only an address for much of what it found. What such a nam
 - **script command(s)**: the program's table of commands holds the name of what the function does. Sure as to the words, not as to the
   spelling of the function's own name.
 - **type information**: the name stands in the program.
+- **program's texts**: its error texts use the word: client, port, slot, section, slave slot factory.
 - **Rayman 2**: the same function in the Rayman 2 port.
 - **by analogy**: after a named sibling.
 - **inferred**: from what the code does.
@@ -225,3 +226,716 @@ function stays in the comment above it.
 | `FUN_00500420` | `fn_p_stORBPersoFunction` | script commands |
 | `FUN_004F2A80` | `fn_hORBAllocateAlways` | inferred |
 | `FUN_004F21B0` | `fn_vORBKillRemovedObjects` | inferred |
+
+## `NET`: the network script commands
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_005020C0` | `fn_p_stNetNeedDataDescriptionCondition` | script command |
+| `FUN_00502100` | `fn_p_stNetWasUpdatedCondition` | script command |
+| `FUN_00502160` | `fn_p_stNetWasVarUpdatedCondition` | script command |
+| `FUN_00502200` | `fn_p_stNetGetEventCondition` | script command |
+| `FUN_00502330` | `fn_p_stNetIsPlayerConnectedCondition` | script command |
+| `FUN_00500720` | `fn_p_stNetPersoFunction` | script command |
+| `FUN_00500830` | `fn_p_stNetSessionFunction` | script command |
+| `FUN_00500AD0` | `fn_p_stNetLanFunction` | inferred |
+| `FUN_005005C0` | `fn_p_stSNDGetSoundHandleStateFunction` | inferred |
+| `FUN_00500A50` | `fn_p_stACTGetStateNumberFunction` | inferred |
+| `FUN_0040FB40` | `fn_lNetGetNothing` | inferred |
+| `FUN_004F3C20` | `fn_p_stNetNewVarProcedure` | inferred |
+| `FUN_004F3FB0` | `fn_p_stNetVarProcedure` | inferred |
+| `FUN_004F40D0` | `fn_p_stNetNewDeadReckoningProcedure` | inferred |
+| `FUN_004F4220` | `fn_p_stNetEndDataDescriptionProcedure` | inferred |
+| `FUN_004F4250` | `fn_p_stNetOwnershipProcedure` | inferred |
+| `FUN_004F42A0` | `fn_p_stACTSetStateNumberProcedure` | inferred |
+| `FUN_004F4380` | `fn_p_stNetConnectOnlineProcedure` | inferred |
+| `FUN_004F4420` | `fn_p_stNetDisconnectOnlineProcedure` | inferred |
+| `FUN_004F4450` | `fn_p_stNetGetOnlineSessionProcedure` | inferred |
+| `FUN_004F4520` | `fn_p_stTEXTEmptyProcedure` | inferred |
+| `FUN_004F4580` | `fn_p_stNetNothingWithNumberProcedure` | inferred |
+| `FUN_004F45E0` | `fn_p_stNetNothingProcedure` | inferred |
+| `FUN_004F4610` | `fn_p_stNetPersoProcedure` | inferred |
+| `FUN_004F46E0` | `fn_p_stNetLanProcedure` | inferred |
+| `eFunc_RM409` | `eFunc_ACT_GetStateNumber` | inferred |
+| `eFunc_RM410` | `eFunc_NetGetNumberOfOnlineSessions` | inferred |
+| `eFunc_RM411` | `eFunc_NetGetSessionState` | inferred |
+| `eFunc_RM412` | `eFunc_NetGetNothing` | inferred |
+| `eFunc_RM413` | `eFunc_NetGetAveragePing` | inferred |
+| `eFunc_RM414` | `eFunc_NetGetPlayerName` | inferred |
+| `eFunc_RM415` | `eFunc_NetGetMaxPlayers` | inferred |
+| `eFunc_RM416` | `eFunc_NetGetMode` | inferred |
+| `eFunc_RM417` | `eFunc_NetGetNumberOfGames` | inferred |
+| `eFunc_RM418` | `eFunc_NetCreateGame` | inferred |
+| `eFunc_RM419` | `eFunc_NetJoinGame` | inferred |
+| `eFunc_RM420` | `eFunc_NetGetGameParameter` | inferred |
+| `eFunc_RM421` | `eFunc_NetStopAnnouncingGame` | inferred |
+| `eFunc_RM422` | `eFunc_NetGetReceiveRate` | inferred |
+| `eFunc_RM423` | `eFunc_NetGetRepeatedPercent` | inferred |
+| `eFunc_RM424` | `eFunc_NetGetSendRate` | inferred |
+| `eFunc_RM426` | `eFunc_SND_GetAnimHandleState` | inferred |
+| `eFunc_RM427` | `eFunc_SND_GetVoiceHandleState` | inferred |
+| `eFunc_RM428` | `eFunc_SND_GetMusicHandleState` | inferred |
+| `eFunc_RM429` | `eFunc_SND_GetAmbianceHandleState` | inferred |
+| `eFunc_RM430` | `eFunc_SND_GetMenuHandleState` | inferred |
+| `eProc_RM731` | `eProc_NetNewVectorVar` | inferred |
+| `eProc_RM732` | `eProc_NetNewRealVar` | inferred |
+| `eProc_RM733` | `eProc_NetNewIntegerVar` | inferred |
+| `eProc_RM734` | `eProc_NetNewRealVarWithSize` | inferred |
+| `eProc_RM735` | `eProc_NetNewIntegerVarWithSize` | inferred |
+| `eProc_RM736` | `eProc_NetNewVectorVarWithSize` | inferred |
+| `eProc_RA751` | `eProc_NetNewUnsignedVarWithSize` | inferred |
+| `eProc_RM737` | `eProc_NetActivateVar737` | inferred |
+| `eProc_RM738` | `eProc_NetActivateVar738` | inferred |
+| `eProc_RM739` | `eProc_NetActivateVar739` | inferred |
+| `eProc_RM740` | `eProc_NetActivateVar740` | inferred |
+| `eProc_RM741` | `eProc_NetNewPersoVar` | inferred |
+| `eProc_RM742` | `eProc_NetNewBooleanVar` | inferred |
+| `eProc_RM743` | `eProc_NetEndDataDescription` | inferred |
+| `eProc_RM744` | `eProc_NetTakeOwnership` | inferred |
+| `eProc_RM745` | `eProc_NetGiveUpOwnership` | inferred |
+| `eProc_RM746` | `eProc_ACT_SetStateNumber` | inferred |
+| `eProc_RM747` | `eProc_NetConnectOnline` | inferred |
+| `eProc_RM748` | `eProc_NetDisconnectOnline` | inferred |
+| `eProc_RM749` | `eProc_NetGetOnlineSession` | inferred |
+| `eProc_RM750` | `eProc_NetNothingWithNumber` | inferred |
+| `eProc_RM751` | `eProc_NetNothing` | inferred |
+| `eProc_RM752` | `eProc_TEXT_Empty` | inferred |
+| `eProc_RM753` | `eProc_NetNewDeadReckoning` | inferred |
+| `eProc_RM754` | `eProc_NetPersoNothing` | inferred |
+| `eProc_RM755` | `eProc_NetPersoNothingWithNumber` | inferred |
+| `eProc_RM756` | `eProc_NetSetDeadReckoningType` | inferred |
+| `eProc_RM757` | `eProc_NetSetMode` | inferred |
+| `eProc_RM758` | `eProc_NetSearchGames` | inferred |
+| `eProc_RM759` | `eProc_NetSetPlayerName` | inferred |
+| `eProc_RM760` | `eProc_NetSetGameParameter` | inferred |
+| `eProc_RM761` | `eProc_NetCloseSession` | inferred |
+
+## `NET`: what the engine calls
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_0049B370` | `NET_fn_lInit` | inferred |
+| `FUN_0049B380` | `NET_fn_vSetMode` | inferred |
+| `FUN_0049B3A0` | `NET_fn_vSearchGames` | inferred |
+| `FUN_0049B430` | `NET_fn_lGetNumberOfGames` | inferred |
+| `FUN_0049B450` | `NET_fn_vSetPlayerName` | inferred |
+| `FUN_0049B470` | `NET_fn_lJoinGame` | inferred |
+| `FUN_0049B500` | `NET_fn_lCreateGame` | inferred |
+| `FUN_0049B590` | `NET_fn_lStopAnnouncingGame` | inferred |
+| `FUN_0049B5B0` | `NET_fn_vSetGameParameter` | inferred |
+| `FUN_0049B5D0` | `NET_fn_lGetGameParameter` | inferred |
+| `FUN_0049B660` | `NET_fn_lGetMode` | inferred |
+| `FUN_0049B680` | `NET_fn_lOpenSession` | inferred |
+| `FUN_0049B6A0` | `NET_fn_vUpdate` | inferred |
+| `FUN_0049B700` | `NET_fn_vCloseSession` | inferred |
+| `FUN_0049B7A0` | `NET_fn_vActivateVar` | inferred |
+| `FUN_0049B7E0` | `NET_fn_vAddVar` | inferred |
+| `FUN_0049B780` | `NET_fn_vEndDataDescription` | inferred |
+| `FUN_0049B810` | `NET_fn_p_vNewDeadReckoning` | inferred |
+| `FUN_0049B840` | `NET_fn_vSetDeadReckoningType` | inferred |
+| `FUN_0049C820` | `NET_fn_vDeleteAlways` | inferred |
+| `FUN_0049C8A0` | `NET_fn_vTakeOwnership` | inferred |
+| `FUN_0049C8C0` | `NET_fn_vGiveUpOwnership` | inferred |
+| `FUN_0049c920` | `NET_fn_vSendChatText` | inferred |
+| `FUN_0049c940` | `NET_fn_vInitPerso` | inferred |
+| `FUN_0049C970` | `NET_fn_lGetSessionState` | inferred |
+| `FUN_0049C980` | `NET_fn_lGetAveragePing` | inferred |
+| `FUN_0049C9F0` | `NET_fn_lGetClientOfPlayer` | inferred |
+| `FUN_0049CA20` | `NET_fn_szGetPlayerName` | inferred |
+| `FUN_0049CAB0` | `NET_fn_lGetMaxPlayers` | inferred |
+| `FUN_0049CAD0` | `NET_fn_fGetReceiveRate` | inferred |
+| `FUN_0049CAF0` | `NET_fn_cGetRepeatedPercent` | inferred |
+| `FUN_0049CB10` | `NET_fn_fGetSendRate` | inferred |
+| `FUN_0049CB30` | `NET_fn_p_vMalloc` | inferred |
+| `FUN_0049CB70` | `NET_fn_vFree` | inferred |
+| `FUN_0049CDA0` | `NET_fn_vInitLauncher` | inferred |
+| `FUN_0049CDC0` | `NET_fn_vStartLaunchedGame` | inferred |
+| `FUN_0049CDE0` | `NET_fn_vStopLaunchedGame` | inferred |
+| `FUN_0049CE00` | `NET_fn_lIsGameLaunched` | inferred |
+| `FUN_0049CE10` | `NET_fn_vWaitForLauncher` | inferred |
+| `FUN_0049EE80` | `NET_fn_vConnectOnline` | inferred |
+| `FUN_0049EEC0` | `NET_fn_vDisconnectOnline` | inferred |
+| `FUN_0049EF90` | `NET_fn_lGetNumberOfOnlineSessions` | inferred |
+| `FUN_0049EFB0` | `NET_fn_vGetOnlineSession` | inferred |
+| `FUN_005426A0` | `NET_fn_ulGetTicks` | inferred |
+| `FUN_0049B710` | `NET_fn_lGetClientID` | script command |
+| `FUN_0049B730` | `NET_fn_lGetPlayerID` | script command |
+| `FUN_0049B750` | `NET_fn_lNeedDataDescription` | script command |
+| `FUN_0049C7F0` | `NET_fn_lGetPersoRole` | script command |
+| `FUN_0049C840` | `NET_fn_lWasUpdated` | script command |
+| `FUN_0049C870` | `NET_fn_lWasVarUpdated` | script command |
+| `FUN_0049C8E0` | `NET_fn_lGetCreationTime` | script command |
+| `FUN_0049C900` | `NET_fn_lGetCurrentTime` | script command |
+| `FUN_0049C9A0` | `NET_fn_cIsPlayerConnected` | script command |
+| `FUN_0049EEE0` | `NET_fn_lGetEvent` | script command |
+| `FUN_0049B880` | `NET_fn_p_vNewVectorVar` | by analogy |
+| `FUN_0049BE10` | `NET_fn_p_vNewVectorVarWithSize` | by analogy |
+| `FUN_0049BF80` | `NET_fn_p_vNewRealVar` | by analogy |
+| `FUN_0049C270` | `NET_fn_p_vNewRealVarWithSize` | by analogy |
+| `FUN_0049C380` | `NET_fn_p_vNewIntegerVar` | by analogy |
+| `FUN_0049C670` | `NET_fn_p_vNewIntegerVarWithSize` | by analogy |
+| `FUN_0049C770` | `NET_fn_p_vNewPersoVar` | by analogy |
+| `FUN_0049C7B0` | `NET_fn_p_vNewBooleanVar` | by analogy |
+| `DAT_0062757C` | `NET_g_poSession` | inferred |
+| `DAT_00627580` | `NET_g_ulFramesToSkip` | inferred |
+| `DAT_006276AC` | `NET_g_poService` | inferred |
+| `DAT_006276B0` | `NET_g_poPersoPort` | inferred |
+| `DAT_006276B4` | `NET_g_poChatPort` | inferred |
+| `DAT_007661E0` | `NET_g_poSlotPort` | inferred |
+| `DAT_007661E4` | `NET_g_poClientSession` | inferred |
+| `DAT_007661F4` | `NET_g_poControlPort` | inferred |
+| `DAT_00766200` | `NET_g_poServerSession` | inferred |
+| `DAT_006275C0` | `NET_g_oOptions` | inferred |
+| `DAT_00627698` | `NET_g_poOptions` | inferred |
+| `DAT_007661E8` | `gs_poClientWay` | inferred |
+
+## `NET`: containers and streams of bits
+
+| Old name | New name | Source |
+|---|---|---|
+| `NET_M_UnknownNewDelete` | `NET_M_NewDelete` | inferred |
+| `CUnknownAllocator` | `CNetAllocator` | inferred |
+| `CUnknownVector` | `CNetVector` | inferred |
+| `CUnknownMap` | `CNetMap` | inferred |
+| `CUnknownQueue` | `CNetQueue` | inferred |
+| `CUnknownSet` | `CNetSet` | inferred |
+| `CUnknownNetMemory` | `CNetMemory` | inferred |
+| `CUnknownInlinedBits` | `CBitNumber` | inferred |
+| `CUnknownInlinedNumber` | `CMessageNumber` | inferred |
+| `tdstUnknown0049B360` | `tdstClientNumber` | inferred |
+| `CUnknown005480F0` | `CNetNumber` | inferred |
+| `CUnknown00544800` | `CBitReader` | inferred |
+| `CUnknown00544A40` | `CBitWriter` | inferred |
+| `CUnknown005451A0` | `CMessageBits` | inferred |
+| `FUN_00544830` | `NET_fn_lReadLong` | inferred |
+| `FUN_00544870` | `NET_fn_lReadSigned` | inferred |
+| `FUN_005448A0` | `NET_fn_ulReadBits` | inferred |
+| `FUN_00544920` | `NET_fn_vReadBytes` | inferred |
+| `FUN_00544970` | `NET_fn_vReadData` | inferred |
+| `FUN_005449C0` | `NET_fn_uiReadText` | inferred |
+| `fn_vReadLongText` | `NET_fn_vReadLongText` | inferred |
+| `FUN_005449F0` | `NET_fn_vSkipBits` | inferred |
+| `FUN_00544B00` | `NET_fn_vWriteLong` | inferred |
+| `FUN_00544B30` | `NET_fn_vWriteSigned` | inferred |
+| `FUN_00544B60` | `NET_fn_vWriteBits` | inferred |
+| `FUN_00544C90` | `NET_fn_vWriteBytes` | inferred |
+| `FUN_00544CC0` | `NET_fn_vWriteData` | inferred |
+| `fn_vWriteLongText` | `NET_fn_vWriteLongText` | inferred |
+| `FUN_00544D20` | `NET_fn_vWriteText` | inferred |
+| `FUN_00544D60` | `NET_fn_vAppendBits` | inferred |
+| `fn_p_ucUnknown00544A40Data` | `NET_fn_p_ucGetData` | inferred |
+| `FUN_00544DA0` | `NET_fn_uiGetNbBits` | inferred |
+| `FUN_00544DC0` | `NET_fn_uiGetNbBytes` | inferred |
+| `FUN_00544DE0` | `NET_fn_iGetNbBitsLeft` | inferred |
+| `FUN_00544DF0` | `NET_fn_vFillLastByte` | inferred |
+| `FUN_00544EC0` | `NET_fn_dReadReal` | inferred |
+| `FUN_00544F10` | `NET_fn_vWriteReal` | inferred |
+| `FUN_00542600` | `fn_ulRead` | inferred |
+| `FUN_00542290` | `fn_vWrite` | inferred |
+| `FUN_00544F60` | `fn_vReadAt` | inferred |
+| `FUN_00545010` | `fn_vWriteFrom` | inferred |
+| `fn_vUnknownInlinedByte` | `NET_fn_vWriteByte` | inferred |
+| `fn_vUnknownInlinedBit` | `NET_fn_vWriteBit` | inferred |
+| `fn_vUnknownInlinedPieces` | `NET_fn_vWritePieces` | inferred |
+| `fn_vUnknownInlinedPiecesOf` | `NET_fn_vWriteLongPieces` | inferred |
+| `fn_ulUnknownInlinedPiecesOf` | `NET_fn_ulReadPieces` | inferred |
+| `fn_ulUnknownInlinedPieces` | `NET_fn_ulReadLongPieces` | inferred |
+| `CNetNumber::m_ulFlag` | `m_ulNumber` | inferred |
+
+## `NET`: sessions, ways and ports
+
+| Old name | New name | Source |
+|---|---|---|
+| `CUnknown00598460` | `CPort` | program's texts |
+| `CUnknown005984E0` | `CClient` | program's texts |
+| `CUnknown0059574C` | `CSlaveSlotFactory` | program's texts |
+| `CUnknown005450F0` | `CSlot` | program's texts |
+| `CUnknown005426B0` | `CReliableLink` | inferred |
+| `CUnknown00598678` | `CSession` | inferred |
+| `CUnknown00598480` | `CClientSession` | inferred |
+| `CUnknown005986F0` | `CServerSession` | inferred |
+| `CUnknown005985C0` | `CHostSession` | inferred |
+| `CUnknown005986D8` | `CServerClient` | inferred |
+| `CUnknown0059852C` | `CWay` | inferred |
+| `CUnknown005984E8` | `CClientWay` | inferred |
+| `CUnknown00598630` | `CServerWay` | inferred |
+| `CUnknown00598750` | `CLocalWay` | inferred |
+| `tdstUnknown00548100` | `tdstReliableMessage` | inferred |
+| `tdstUnknown00548240` | `tdstUnreliableMessage` | inferred |
+| `tdoUnknownMessages` | `tdoUnreliableMessages` | inferred |
+| `CUnknown0054CEA0` | `CNetGroups` | inferred |
+| `CUnknown00547710` | `CClientGroups` | inferred |
+| `CUnknown0054AC50` | `CSlotClientGroups` | inferred |
+| `CUnknown0054D5D0` | `CControlListener` | inferred |
+| `CUnknown00598620` | `CControlPort` | inferred |
+| `CUnknown005956C0` | `CServerPort` | inferred |
+| `CUnknown0059859C` | `CServerPortOfClients` | inferred |
+| `CUnknown005956A0` | `CControlServerPort` | inferred |
+| `CUnknown0059855C` | `CTextServerPort` | inferred |
+| `CUnknown0059857C` | `CSlotServerPort` | inferred |
+| `CUnknown007661E0` | `CSlotPort` | inferred |
+| `CUnknown004A1580` | `CPersoPort` | inferred |
+| `CUnknown0054D980` | `CTextPort` | inferred |
+| `CUnknown006276B4` | `CChatPort` | inferred |
+| `FUN_00541D90` | `fn_ulGetTime` | inferred |
+| `FUN_00541DA0` | `fn_vReset` | inferred |
+| `FUN_00541EA0` | `fn_vSendMessages` | inferred |
+| `FUN_00542320` | `fn_vReadPacket` | inferred |
+| `FUN_00542630` | `fn_ulGetPing` | inferred |
+| `FUN_005426B0` | `fn_dGetReceiveRate` | inferred |
+| `FUN_00542730` | `fn_dGetRepeatedPercent` | inferred |
+| `FUN_00542780` | `fn_dGetSendRate` | inferred |
+| `fn_vUnknownInlinedSent` | `fn_vCountSentBits` | inferred |
+| `fn_vUnknownInlinedReceived` | `fn_vRemoveReceived` | inferred |
+| `FUN_0054EF70` | `fn_vCopyBits` | inferred |
+| `FUN_005422C0` | `fn_vDeleteBits` | inferred |
+| `tdstUnknown00543C20` | `tdstComparePriority` | inferred |
+| `tdstUnknown00542B50` | `tdstIsTooOld` | inferred |
+| `tdstUnknownInlinedCount` | `tdstCountDown` | inferred |
+| `tdstUnknownInlinedDelete` | `tdstDeleteUnreliableBits` | inferred |
+| `tdstUnknownDeleteBits` | `tdstDeleteBits` | inferred |
+| `tdstUnknownDelete` | `tdstDeleteSecond` | inferred |
+| `tdstUnknownNewFlags` | `tdstChangeGroups` | inferred |
+| `FUN_0054DA70` | `fn_vSetNumbers` | inferred |
+| `FUN_0054E150` | `fn_vAddNumberedClient` | inferred |
+| `FUN_0054E4A0` | `fn_vReceive` | inferred |
+| `FUN_0054E500` | `NET_fn_vThrowError` | inferred |
+| `FUN_00548500` | `NET_fn_vThrowErrorNumber` | inferred |
+| `FUN_005479E0` | `fn_bIsTimeToUpdate` | inferred |
+| `FUN_0054E610` | `fn_bIsTimeToUpdate` | inferred |
+| `FUN_00547FE0` | `fn_vSendUnreliable` | inferred |
+| `FUN_00548080` | `fn_vSendReliable` | inferred |
+| `FUN_0054B610` | `fn_vSendUnreliableTo` | inferred |
+| `fn_vUnknownInlinedSendTo` | `fn_vSendReliableTo` | inferred |
+| `FUN_00547E40` | `fn_vAddPort` | inferred |
+| `FUN_0054CDC0` | `fn_vAddPorts` | inferred |
+| `FUN_0054ECC0` | `fn_vAddServerPort` | inferred |
+| `FUN_0054F170` | `fn_poGetServerPort` | inferred |
+| `FUN_0054EB10` | `fn_lGiveNumber` | inferred |
+| `FUN_0054EB40` | `fn_vTakeNumberBack` | inferred |
+| `FUN_0054EE10` | `fn_vSendUnreliable` | inferred |
+| `FUN_0054F040` | `fn_vSendReliable` | inferred |
+| `fn_ulUnknownInlinedServer` | `fn_ulGetAdministrator` | inferred |
+| `FUN_0054D8A0` | `fn_vClientJoined` | inferred |
+| `FUN_0054D950` | `fn_vClientLeft` | inferred |
+| `FUN_0054F570` | `fn_vPutData` | inferred |
+| `fn_vUnknownInlinedOther` | `fn_vSetOther` | inferred |
+| `FUN_005488A0` | `NET_fn_vClientConnected` | inferred |
+| `FUN_005488D0` | `NET_fn_vClientJoined` | inferred |
+| `FUN_005488F0` | `NET_fn_vClientLeft` | inferred |
+| `FUN_00548910` | `NET_fn_vConnectionLost` | inferred |
+| `FUN_00548920` | `NET_fn_vDataReceived` | inferred |
+| `FUN_0054CEB0` | `NET_fn_poReadGroups` | inferred |
+| `FUN_0054CED0` | `NET_fn_poWriteGroups` | inferred |
+| `FUN_0054CF80` | `fn_vSetGroups` | inferred |
+| `FUN_0054AC50` | `fn_vSetGroups` | inferred |
+| `CReliableLink::fv_vUnknown4` | `fv_vSendPacket` | inferred |
+| `CReliableLink::fv_vUnknown8` | `fv_vSendGuaranteedPacket` | inferred |
+| `CReliableLink::fv_vUnknownC` | `fv_vReceiveMessage` | inferred |
+| `CReliableLink::m_oUnknown8` | `m_oReliable` | inferred |
+| `CReliableLink::m_oUnknown14` | `m_oUnreliable` | inferred |
+| `CReliableLink::m_oUnknown24` | `m_oNbAcknowledged` | inferred |
+| `CReliableLink::m_oUnknown28` | `m_oNbReceived` | inferred |
+| `CReliableLink::m_ulUnknown2C` | `m_ulLastTimeReceived` | inferred |
+| `CReliableLink::m_ulUnknown30` | `m_ulClockOffset` | inferred |
+| `CReliableLink::m_ulUnknown34` | `m_ulRoundTrip` | inferred |
+| `CReliableLink::m_ulUnknown3C` | `m_ulSendPeriod` | inferred |
+| `CReliableLink::m_ulUnknown40` | `m_ulLastSend` | inferred |
+| `CReliableLink::m_ulUnknown44` | `m_ulPingSum` | inferred |
+| `CReliableLink::m_ulUnknown48` | `m_ulNbPings` | inferred |
+| `CReliableLink::m_ulUnknown4C` | `m_ulPingStart` | inferred |
+| `CReliableLink::m_ulNbUnknown50` | `m_ulNbBitsReceived` | inferred |
+| `CReliableLink::m_ulNbUnknown54` | `m_ulNbBitsRepeated` | inferred |
+| `CReliableLink::m_ulStart` | `m_ulReceiveStart` | inferred |
+| `CReliableLink::m_dRate` | `m_dReceiveRate` | inferred |
+| `CReliableLink::m_ulLastRead` | `m_ulReceiveLastRead` | inferred |
+| `CReliableLink::m_ulNbUnknown70` | `m_ulNbBitsSent` | inferred |
+| `CReliableLink::m_ulStart2` | `m_ulSendStart` | inferred |
+| `CReliableLink::m_dRate2` | `m_dSendRate` | inferred |
+| `CReliableLink::m_ulLastRead2` | `m_ulSendLastRead` | inferred |
+| `tdstUnreliableMessage::m_oUnknown8` | `m_oPriority` | inferred |
+| `tdstUnreliableMessage::m_oUnknownC` | `m_oLife` | inferred |
+| `CClient::m_ulUnknown10` | `m_ulClient` | inferred |
+| `CClient::m_ulUnknown14` | `m_ulPlayer` | inferred |
+| `CWay::fv_vUnknown4` | `fv_vOpen` | inferred |
+| `CWay::fv_vUnknown8` | `fv_vClose` | inferred |
+| `CWay::fv_vUnknownC` | `fv_vStartConnection` | inferred |
+| `CWay::fv_bUnknown10` | `fv_bConnect` | inferred |
+| `CWay::fv_vUnknown14` | `fv_vUpdate` | inferred |
+| `CWay::fv_vUnknown18` | `fv_vDisconnect` | inferred |
+| `CWay::fv_vUnknown1C` | `fv_vRemoveClient` | inferred |
+| `CWay::fv_vUnknown20` | `fv_vSend` | inferred |
+| `CWay::fv_vUnknown24` | `fv_vSendGuaranteed` | inferred |
+| `CWay::fv_vUnknown28` | `fv_vSendTo` | inferred |
+| `CWay::fv_vUnknown2C` | `fv_vSendGuaranteedTo` | inferred |
+| `CWay::fn_vUnknownInlinedName` | `fn_vSetName` | inferred |
+| `CClientWay::fv_vUnknown30` | `fv_vConnected` | inferred |
+| `CClientWay::fv_vUnknown34` | `fv_vClientJoined` | inferred |
+| `CClientWay::fv_vUnknown38` | `fv_vClientLeft` | inferred |
+| `CClientWay::fv_vUnknown3C` | `fv_vConnectionLost` | inferred |
+| `CClientWay::fv_vUnknown40` | `fv_vDataReceived` | inferred |
+| `CClientWay::m_ulOwn` | `m_ulAdmin` | inferred |
+| `CServerWay::m_oUnknown14` | `m_oGame` | inferred |
+| `CServerWay::m_oUnknown20` | `m_oSessionName` | inferred |
+| `CServerWay::m_iUnknown2C` | `m_iSession` | inferred |
+| `CServerWay::m_oUnknown30` | `m_oAddress` | inferred |
+| `CServerWay::m_oUnknown44` | `m_oMaster` | inferred |
+| `CServerWay::m_iUnknown50` | `m_iMasterPort` | inferred |
+| `CServerWay::m_bUnknown58` | `m_bOnline` | inferred |
+| `CSession::fv_lUnknown4` | `fv_lGetRank` | inferred |
+| `CSession::fv_poUnknown8` | `fv_poGetClient` | inferred |
+| `CSession::fv_bUnknownC` | `fv_bIsConnected` | inferred |
+| `CSession::fv_lUnknown10` | `fv_lGetClientID` | inferred |
+| `CSession::fv_lUnknown14` | `fv_lGetPlayerID` | inferred |
+| `CSession::fv_vUnknown18` | `fv_vSetPlayerID` | inferred |
+| `CSession::fv_lUnknown1C` | `fv_lGetPlayerOfClient` | inferred |
+| `CSession::fv_lUnknown20` | `fv_lGetClientOfPlayer` | inferred |
+| `CSession::fv_bUnknown24` | `fv_bIsMaster` | inferred |
+| `CSession::fv_lUnknown28` | `fv_lGetPing` | inferred |
+| `CSession::fv_iUnknown2C` | `fv_iConnect` | inferred |
+| `CSession::fv_bUnknown30` | `fv_bDisconnect` | inferred |
+| `CSession::fv_vUnknown34` | `fv_vUpdate` | inferred |
+| `CSession::fv_lUnknown38` | `fv_lGetTime` | inferred |
+| `CSession::fv_vUnknown3C` | `fv_vAddClient` | inferred |
+| `CSession::fv_poUnknown40` | `fv_poNewClient` | inferred |
+| `CSession::fv_vUnknown44` | `fv_vRemoveClient` | inferred |
+| `CSession::fv_vUnknown48` | `fv_vConnectionLost` | inferred |
+| `CSession::fv_vUnknown4C` | `fv_vReceive` | inferred |
+| `CSession::fv_vUnknown50` | `fv_vAddAdministrator` | inferred |
+| `CSession::fv_vUnknown54` | `fv_vRemoveAdministrator` | inferred |
+| `CSession::fv_vUnknown58` | `fv_vDisconnecting` | inferred |
+| `CSession::fv_vUnknown5C` | `fv_vClear` | inferred |
+| `CSession::fn_poUnknownInlinedSessionWay` | `fn_poGetWay` | inferred |
+| `CSession::m_ulUnknown8` | `m_ulClientID` | inferred |
+| `CSession::m_ulUnknownC` | `m_ulPlayerID` | inferred |
+| `CSession::m_bUnknown10` | `m_bMaster` | inferred |
+| `CSession::m_oPlayers` | `m_oClients` | inferred |
+| `CClientSession::m_oMessages` | `m_oPorts` | program's texts |
+| `CServerSession::m_oHandlers` | `m_oPorts` | program's texts |
+| `CServerSession::m_ulUnknown30` | `m_ulAdministrator` | inferred |
+| `CServerSession::m_awPlayers` | `m_awClientOfPlayer` | inferred |
+| `CServerSession::fn_vUnknownInlinedClear` | `fn_vClearNumbers` | inferred |
+| `CServerClient::m_ulPlayer` | `m_ulNumber` | inferred |
+| `CPort::fv_vUnknown0` | `fv_vUpdate` | inferred |
+| `CPort::fv_vUnknown4` | `fv_vReceive` | inferred |
+| `CPort::fv_vUnknown8` | `fv_vReset` | inferred |
+| `CPort::fn_vUnknownInlinedSession` | `fn_vSetSession` | inferred |
+| `CPort::fn_vUnknownInlinedType` | `fn_vSetPortID` | inferred |
+| `CPort::m_iUnknown4` | `m_iPortID` | inferred |
+| `CPort::m_ulUnknownC` | `m_ulLastUpdate` | inferred |
+| `CPort::m_ulUnknown10` | `m_ulPeriod` | inferred |
+| `CServerPort::fv_vUnknown0` | `fv_vUpdate` | inferred |
+| `CServerPort::fv_vUnknown4` | `fv_vReceive` | inferred |
+| `CServerPort::fv_vUnknown8` | `fv_vAddClient` | inferred |
+| `CServerPort::fv_vUnknownC` | `fv_vRemoveClient` | inferred |
+| `CServerPort::fv_vUnknown10` | `fv_vAddAdministrator` | inferred |
+| `CServerPort::fv_vUnknown14` | `fv_vRemoveAdministrator` | inferred |
+| `CServerPort::fv_vUnknown18` | `fv_vSetGroups` | inferred |
+| `CServerPort::fn_vUnknownInlinedType` | `fn_vSetPortID` | inferred |
+| `CServerPort::m_ulType` | `m_ulPortID` | inferred |
+| `CServerPort::m_ulUnknown8` | `m_ulLastUpdate` | inferred |
+| `CServerPort::m_ulUnknownC` | `m_ulPeriod` | inferred |
+| `CServerPortOfClients::fn_poUnknownInlinedPlayer` | `fn_poGetClient` | inferred |
+| `CServerPortOfClients::m_oPlayers` | `m_oClients` | inferred |
+| `CClientGroups::fn_vUnknownInlinedSet` | `fn_vSet` | inferred |
+| `CSlotClientGroups::fn_vUnknownInlinedSet` | `fn_vSet` | inferred |
+| `CNetGroups::fn_vUnknownInlinedRemoveDefault` | `fn_vRemoveDefault` | inferred |
+| `CControlListener::fv_vUnknown0` | `fv_vConnected` | inferred |
+| `CControlListener::fv_vUnknown4` | `fv_vStillConnected` | inferred |
+| `CControlPort::m_poUnknown18` | `m_poListener` | inferred |
+| `CControlPort::m_bUnknown1C` | `m_bConnected` | inferred |
+| `CTextPort::fv_vUnknown10` | `fv_vSendText` | inferred |
+
+## `NET`: shared objects
+
+| Old name | New name | Source |
+|---|---|---|
+| `CUnknown004A2C40` | `CPersoSlot` | program's texts |
+| `CUnknown004A2F40` | `CAlwaysSlot` | program's texts |
+| `CUnknown004A3320` | `CNamedPersoSlot` | program's texts |
+| `CUnknown00595734` | `CAlwaysSlotFactory` | program's texts |
+| `CUnknown00546460` | `CSlotType` | program's texts |
+| `tdstUnknown00545740` | `tdstSlotDescription` | program's texts |
+| `tdstUnknown00545740Element` | `tdstSection` | program's texts |
+| `tdstUnknown00548CA0` | `tdstServerSlot` | program's texts |
+| `tdstUnknown00548C80` | `tdstServerSlotDescription` | program's texts |
+| `tdstUnknown00548C80Element` | `tdstServerSection` | program's texts |
+| `CUnknown004A1F30` | `CSharedVarList` | inferred |
+| `CUnknown004A2060` | `CSharedVar` | inferred |
+| `CUnknown0049BB30` | `CPermanentVar` | inferred |
+| `CUnknown0049BC00` | `CChangedVar` | inferred |
+| `CUnknown00595640` | `CVarValue` | inferred |
+| `CUnknown00595630` | `CVectorValue` | inferred |
+| `CUnknown00595680` | `CRealValue` | inferred |
+| `CUnknown00595690` | `CIntegerValue` | inferred |
+| `CUnknownArena005C19E8` | `CUnsignedValue` | inferred |
+| `CUnknown004A20E0` | `CPersoVar` | inferred |
+| `CUnknown004A21C0` | `CBooleanVar` | inferred |
+| `CUnknown004A2280` | `CMatrixVar` | inferred |
+| `CUnknown004A24D0` | `CDeadReckoningVar` | inferred |
+| `CUnknown004A36E0` | `CVectorPointer` | inferred |
+| `CUnknown004A3520` | `CReckonedVector` | inferred |
+| `CUnknown004A3540` | `CReceivedMovement` | inferred |
+| `CUnknown004A3660` | `CDeadReckoning` | inferred |
+| `tdstUnknown005498C0` | `tdstNewSlotMessage` | inferred |
+| `tdstUnknown0054A180` | `tdstSlotAcceptedMessage` | inferred |
+| `tdstUnknown0054A220` | `tdstAllSectionsMessage` | inferred |
+| `tdstUnknown0054A670` | `tdstDeleteSlotMessage` | inferred |
+| `tdstUnknown0054B040` | `tdstOwnerMessage` | inferred |
+| `tdstUnknown0054B640` | `tdstSectionMessage` | inferred |
+| `gs_a_iUnknown005B50DC` | `gs_a3_iNbBitsOfMatrix` | inferred |
+| `FUN_004A16D0` | `fn_poGetPersoSlot` | inferred |
+| `FUN_004A1720` | `fn_bStartDescription` | inferred |
+| `FUN_004A1A00` | `fn_vAddVar` | inferred |
+| `FUN_004A1A70` | `fn_poGetVar` | inferred |
+| `FUN_004A1B50` | `fn_vEndDescription` | inferred |
+| `FUN_004A1C20` | `fn_vNewSlot` | inferred |
+| `FUN_004A1D00` | `fn_vInitPerso` | inferred |
+| `FUN_004A1F30` | `fn_ulGetNbBits` | inferred |
+| `FUN_004A1F60` | `fn_vWrite` | inferred |
+| `FUN_004A1F90` | `fn_vRead` | inferred |
+| `FUN_004A1FC0` | `fn_vSendChanged` | inferred |
+| `FUN_004A2040` | `fn_vUpdate` | inferred |
+| `FUN_004A1DD0` | `fn_vAdd` | inferred |
+| `FUN_004A2030` | `fn_ulGetSection` | inferred |
+| `FUN_004A2580` | `fn_vSetType` | inferred |
+| `FUN_004A2760` | `NET_fn_poWriteVector4` | inferred |
+| `FUN_004A27C0` | `NET_fn_poWriteMatrix4` | inferred |
+| `FUN_004A2800` | `NET_fn_poReadVector4` | inferred |
+| `FUN_004A2850` | `NET_fn_poReadMatrix4` | inferred |
+| `FUN_004A2890` | `NET_fn_poWriteMatrix` | inferred |
+| `FUN_004A2990` | `NET_fn_poReadMatrix` | inferred |
+| `FUN_004A2A70` | `NET_fn_poWritePerso` | inferred |
+| `FUN_004A2BB0` | `NET_fn_poReadPerso` | inferred |
+| `FUN_004A2D50` | `fn_bWasVarUpdated` | inferred |
+| `FUN_004A2E20` | `fn_vReadVars` | inferred |
+| `FUN_004A2E90` | `fn_poGetDeadReckoning` | inferred |
+| `FUN_004A2F20` | `fn_vRelease` | inferred |
+| `FUN_004A30B0` | `fn_p_stGetObject` | inferred |
+| `FUN_004A3520` | `fn_vCopy` | inferred |
+| `FUN_004A3570` | `fn_iIsNew` | inferred |
+| `FUN_004A3580` | `fn_vSetUsed` | inferred |
+| `FUN_004A3590` | `fn_vSet` | inferred |
+| `FUN_004A3600` | `fn_vAdvance` | inferred |
+| `FUN_004A3660` | `fn_vGet` | inferred |
+| `FUN_004A36E0` | `fn_vReceive` | inferred |
+| `FUN_004A3740` | `fn_vSetType` | inferred |
+| `FUN_004A3760` | `fn_vAdvanceReceived` | inferred |
+| `FUN_004A3770` | `fn_vUpdate` | inferred |
+| `FUN_004A37B0` | `fn_vUpdateAsReceived` | inferred |
+| `FUN_004A3810` | `fn_vUpdateLinear` | inferred |
+| `fn_vUnknownMode3` | `fn_vUpdateType3` | inferred |
+| `fn_oUnknownInlined34` | `fn_oGetPosition` | inferred |
+| `fn_oUnknownInlined40` | `fn_oGetDirection` | inferred |
+| `FUN_00545160` | `fn_vDelete` | inferred |
+| `FUN_005451A0` | `fn_vSendDelete` | inferred |
+| `FUN_00545240` | `fn_vCreateNamed` | inferred |
+| `FUN_00545340` | `fn_vCreate` | inferred |
+| `FUN_00545470` | `fn_vWriteAllSections` | inferred |
+| `FUN_005454E0` | `fn_vSendSection` | inferred |
+| `FUN_005455D0` | `fn_vTakeOwnership` | inferred |
+| `FUN_00545660` | `fn_vGiveUpOwnership` | inferred |
+| `FUN_00545700` | `fn_iSetOwner` | inferred |
+| `FUN_00545740` | `fn_p_stGetDescription` | inferred |
+| `FUN_00545F30` | `fn_vAddSlot` | inferred |
+| `FUN_00545F80` | `fn_oAddWaitingSlot` | inferred |
+| `FUN_00546010` | `fn_vRemoveSlot` | inferred |
+| `FUN_00546200` | `fn_vAddFactory` | inferred |
+| `FUN_00546420` | `fn_bIsNewType` | inferred |
+| `FUN_00546460` | `fn_vAddType` | inferred |
+| `FUN_00546630` | `fn_p_stGetDescriptionOf` | inferred |
+| `FUN_00546390` | `fn_iAddSection` | inferred |
+| `FUN_00546680` | `fn_vReadNewSlot` | inferred |
+| `FUN_00546770` | `fn_vReadSlotAccepted` | inferred |
+| `FUN_00546870` | `fn_vReadAllSections` | inferred |
+| `FUN_00546900` | `fn_vReadSection` | inferred |
+| `FUN_00546970` | `fn_vReadDelete` | inferred |
+| `fn_vUnknownMode0` | `fn_vReadType` | inferred |
+| `FUN_00546A10` | `fn_vReadOwner` | inferred |
+| `FUN_005499B0` | `fn_vReadNewSlot` | inferred |
+| `FUN_00549C60` | `fn_vReadNamedSlot` | inferred |
+| `FUN_0054A310` | `fn_vReadSection` | inferred |
+| `FUN_0054A450` | `fn_vReadDelete` | inferred |
+| `FUN_0054AC60` | `fn_vReadType` | inferred |
+| `FUN_0054AFB0` | `fn_vReadOwner` | inferred |
+| `FUN_00549560` | `fn_vGetClients` | inferred |
+| `FUN_00549670` | `fn_vSendNewSlot` | inferred |
+| `FUN_0054A6E0` | `fn_vDeleteUnused` | inferred |
+| `FUN_0054B040` | `fn_vSetOwner` | inferred |
+| `FUN_0054B330` | `fn_vSendSection` | inferred |
+| `FUN_0054B6F0` | `fn_ulGetOwner` | inferred |
+| `fn_vUnknownInlinedObject` | `fn_vSendSlotTo` | inferred |
+| `fn_vUnknownInlinedLocal` | `fn_vSendSlotAccepted` | inferred |
+| `fn_vUnknownInlinedVars` | `fn_vSendAllSections` | inferred |
+| `fn_bUnknownInlinedIsFree` | `fn_bIsNewType` | inferred |
+| `fn_po_UnknownInlinedBits` | `fn_po_NewBits` | inferred |
+| `fn_vUnknownInlinedOwner` | `fn_vChangeOwner` | inferred |
+| `fn_ulUnknownInlinedNbBytes` | `fn_ulGetNbBytes` | inferred |
+| `fn_vUnknownInlinedUnknown4` | `fn_vSetMode` | inferred |
+| `fn_oUnknownInlined14` | `fn_oFindSlot` | inferred |
+| `fn_oUnknownInlined20` | `fn_oFindFactory` | inferred |
+| `fn_oUnknownInlined2C` | `fn_oFindWaitingSlot` | inferred |
+| `fn_p_ucUnknownInlinedAlloc` | `fn_p_ucAllocData` | inferred |
+| `fn_vUnknownInlinedReadData` | `fn_vReadData` | inferred |
+| `fn_vUnknownInlinedReadPieces` | `fn_vReadLongPieces` | inferred |
+| `fn_vUnknownInlinedSkip` | `fn_vSkipVars` | inferred |
+| `fn_vUnknownInlinedFree` | `fn_vFreeData` | inferred |
+| `CSlotType::m_ulNumber` | `m_ulType` | inferred |
+| `CVarValue::fv_iUnknown0` | `fv_iGetNbBits` | inferred |
+| `CVarValue::fv_bUnknown4` | `fv_bHasChanged` | inferred |
+| `CVarValue::fv_vUnknown8` | `fv_vWrite` | inferred |
+| `CVarValue::fv_vUnknownC` | `fv_vRead` | inferred |
+| `CSharedVar::fv_vUnknown4` | `fv_vWrite` | inferred |
+| `CSharedVar::fv_vUnknown8` | `fv_vRead` | inferred |
+| `CSharedVar::fv_iUnknown10` | `fv_iGetNbBits` | inferred |
+| `CSharedVar::fv_vUnknown14` | `fv_vUpdate` | inferred |
+| `CSharedVar::fn_bUnknownInlined` | `fn_bWasUpdated` | inferred |
+| `CSharedVar::m_iUnknown4` | `m_iSection` | inferred |
+| `CSharedVar::m_iNumber` | `m_iPriority` | inferred |
+| `CSharedVar::m_iUnknown1C` | `m_iLastTime` | inferred |
+| `CSharedVar::m_bUnknown20` | `m_bUpdated` | inferred |
+| `CSharedVar::m_bUnknown21` | `m_bActive` | inferred |
+| `CReceivedMovement::m_oUnknown18` | `m_oDirection` | inferred |
+| `CReceivedMovement::m_iUnknown2C` | `m_iIsNew` | inferred |
+| `CReceivedMovement::m_ulFrom` | `m_ulTimeSent` | inferred |
+| `CReceivedMovement::m_ulTo` | `m_ulTimeReceived` | inferred |
+| `CDeadReckoning::m_iMode` | `m_iType` | inferred |
+| `CDeadReckoning::m_oUnknown4` | `m_oReceived` | inferred |
+| `CDeadReckoning::m_oUnknown34` | `m_oPosition` | inferred |
+| `CDeadReckoning::m_oUnknown40` | `m_oDirection` | inferred |
+| `CDeadReckoningVar::m_oUnknown24` | `m_oReckoning` | inferred |
+| `CDeadReckoningVar::m_oUnknown` | `m_oDirection` | inferred |
+| `CSharedVarList::fn_vUnknownInlined` | `fn_vSetSectionOf` | inferred |
+| `CSharedVarList::fn_poUnknownInlined` | `fn_poGetVar` | inferred |
+| `CSharedVarList::m_p_stType` | `m_p_stDescription` | inferred |
+| `CSharedVarList::m_oIndices` | `m_oSectionOf` | inferred |
+| `CSlot::fv_vUnknown4` | `fv_vCreated` | inferred |
+| `CSlot::fv_vUnknown8` | `fv_vReadSection` | inferred |
+| `CSlot::fv_bUnknownC` | `fv_bDelete` | inferred |
+| `CSlot::fv_vUnknown10` | `fv_vOwnerChanged` | inferred |
+| `CSlot::fv_vUnknown14` | `fv_vUpdate` | inferred |
+| `CSlot::fv_vUnknown18` | `fv_vWriteSection` | inferred |
+| `CSlot::m_lPlayer` | `m_lOwner` | inferred |
+| `CSlot::m_bUnknown10` | `m_bDeleteWhenAccepted` | inferred |
+| `CSlot::m_p_stType` | `m_p_stDescription` | inferred |
+| `tdstSlotDescription::m_ulUnknown0` | `m_ulKind` | inferred |
+| `tdstSlotDescription::m_oElements` | `m_oSections` | inferred |
+| `tdstSection::m_ulUnknown8` | `m_ulPriority` | inferred |
+| `CPersoSlot::fv_vUnknown1C` | `fv_vAttach` | inferred |
+| `CPersoSlot::fn_bUnknownInlined` | `fn_bIsDescribed` | inferred |
+| `CPersoSlot::m_bUnknown28` | `m_bUpdated` | inferred |
+| `CSlaveSlotFactory::fv_poUnknown4` | `fv_poNewSlot` | inferred |
+| `CSlaveSlotFactoryException::fv_vUnknown4` | `fv_vReport` | inferred |
+| `CSlotPort::m_oObjects` | `m_oSlots` | inferred |
+| `CSlotPort::m_oWaiting` | `m_oWaitingSlots` | inferred |
+| `CSlotPort::m_oTypes` | `m_oDescriptions` | inferred |
+| `CSlotPort::m_oLast` | `m_oLastNumber` | inferred |
+| `CPersoPort::m_poNew` | `m_poNewAlways` | inferred |
+| `tdstServerSection::m_ulUnknown0` | `m_ulFirstBit` | inferred |
+| `tdstServerSection::m_ulUnknown4` | `m_ulFlags` | inferred |
+| `tdstServerSection::m_ulUnknown8` | `m_ulPriority` | inferred |
+| `tdstServerSlotDescription::m_ulUnknown4` | `m_ulKind` | inferred |
+| `tdstServerSlotDescription::m_oElements` | `m_oSections` | inferred |
+| `tdstServerSlotDescription::fn_vUnknownInlinedAdd` | `fn_vAddSection` | inferred |
+| `tdstServerSlot::fn_vUnknownInlinedClear` | `fn_vClear` | inferred |
+| `tdstServerSlot::m_oUnknown4` | `m_oMode` | inferred |
+| `tdstServerSlot::m_p_stType` | `m_p_stDescription` | inferred |
+| `tdstServerSlot::m_bUnknown28` | `m_bDeleted` | inferred |
+| `tdstServerSlot::m_oPlayers` | `m_oClients` | inferred |
+| `tdstServerSlot::m_oUnknown38` | `m_oChangedSections` | inferred |
+| `tdstServerSlot::m_oId` | `m_oTime` | inferred |
+| `tdstSectionMessage::m_p_stElement` | `m_p_stSection` | inferred |
+| `CSlotServerPort::m_oObjects` | `m_oSlots` | inferred |
+| `CSlotServerPort::m_oTypes` | `m_oDescriptions` | inferred |
+| `CSlotServerPort::fn_vUnknownInlinedType` | `fn_vAddType` | inferred |
+
+## `NET`: options, list of LAN games, online service
+
+| Old name | New name | Source |
+|---|---|---|
+| `CUnknown006275C0` | `CNetOptions` | inferred |
+| `FUN_0049CFD0` | `NET_fn_poGetOptions` | inferred |
+| `FUN_0049D020` | `fn_iGetFramesToSkip` | inferred |
+| `FUN_0049D030` | `fn_vSetAddress` | inferred |
+| `FUN_0049D050` | `fn_szGetAddress` | inferred |
+| `FUN_0049D060` | `fn_iGetPort` | inferred |
+| `FUN_0049D070` | `fn_vSetMaxPlayers` | inferred |
+| `FUN_0049D080` | `fn_cGetMaxPlayers` | inferred |
+| `FUN_0049D090` | `fn_szGetPlayerName` | inferred |
+| `FUN_0049D0A0` | `fn_vSetPlayerName` | inferred |
+| `FUN_0049D0C0` | `fn_vSetHost` | inferred |
+| `FUN_0049D0D0` | `fn_iGetMode` | inferred |
+| `FUN_0049D0E0` | `fn_vSetMode` | inferred |
+| `FUN_0049D110` | `fn_vReset` | inferred |
+| `FUN_0049D160` | `fn_vCloseMode` | inferred |
+| `FUN_0049D180` | `fn_vOpenMode` | inferred |
+| `FUN_0049D210` | `fn_bOpenSession` | inferred |
+| `FUN_0049D970` | `fn_bWaitForSession` | inferred |
+| `FUN_0049DAC0` | `fn_vCloseSession` | inferred |
+| `FUN_0049DB10` | `fn_vSetSessionChosen` | inferred |
+| `FUN_004A5EA0` | `fn_vSetPort` | inferred |
+| `CUnknown005956FC` | `CNetService` | inferred |
+| `CUnknown0049F290` | `CLanService` | inferred |
+| `CUnknown0049FD40` | `CLanGame` | inferred |
+| `tdstUnknown0049F6F0` | `tdstGameParameter` | inferred |
+| `CUnknown0049E590` | `COnlineService` | inferred |
+| `tdstUnknown0049DC80` | `tdstOnlineEvent` | inferred |
+| `tdstUnknown0049E310` | `tdstOnlineSession` | inferred |
+| `FUN_0049F030` | `NET_fn_vLanGameFound` | inferred |
+| `FUN_0049F5D0` | `fn_vClear` | inferred |
+| `FUN_0049F760` | `fn_iSearchGames` | inferred |
+| `FUN_0049F770` | `fn_poFindGame` | inferred |
+| `FUN_0049F800` | `fn_iStopAnnouncing` | inferred |
+| `FUN_0049F820` | `fn_vAnnounce` | inferred |
+| `FUN_0049F930` | `fn_vSetParameter` | inferred |
+| `FUN_0049FBA0` | `fn_vSendParameters` | inferred |
+| `FUN_0049FCB0` | `fn_p_stFindParameter` | inferred |
+| `FUN_0049FD40` | `fn_bGetParameter` | inferred |
+| `fn_vAddInlined` | `fn_vAddGame` | inferred |
+| `f_szUnknown14` | `fn_szGetAddress` | inferred |
+| `FUN_0049DC80` | `NET_fn_p_stNewErrorEvent` | inferred |
+| `FUN_0049DD90` | `NET_fn_vOnlineNothing` | inferred |
+| `FUN_0049DDA0` | `NET_fn_vOnlineLoggedIn` | inferred |
+| `FUN_0049DE70` | `NET_fn_vOnlineConnected` | inferred |
+| `FUN_0049DF60` | `NET_fn_vOnlineListsReady` | inferred |
+| `FUN_0049E040` | `NET_fn_vOnlineConnectionLost` | inferred |
+| `FUN_0049E0E0` | `NET_fn_vOnlineSessionRemoved` | inferred |
+| `FUN_0049E230` | `NET_fn_vOnlineLobbyEntered` | inferred |
+| `FUN_0049E310` | `NET_fn_vOnlineSessionFound` | inferred |
+| `FUN_0049ED10` | `fn_vAddEvent` | inferred |
+| `fn_poGetInlined` | `fn_poGet` | inferred |
+| `fn_vDeleteInlined` | `fn_vDeleteSession` | inferred |
+| `fn_vSetChangedInlined` | `fn_vSetChanged` | inferred |
+| `fn_vSetConnectedInlined` | `fn_vSetConnected` | inferred |
+| `CNetOptions::m_cUnknown4` | `m_cMaxPlayers` | inferred |
+| `CNetOptions::m_szUnknown5` | `m_szAddress` | inferred |
+| `CNetOptions::m_iUnknown28` | `m_iPort` | inferred |
+| `CNetOptions::m_szUnknown2C` | `m_szPlayerName` | inferred |
+| `CNetOptions::m_iUnknownAC` | `m_iFramesToSkip` | inferred |
+| `CNetOptions::m_cUnknownB0` | `m_cHost` | inferred |
+| `CNetOptions::m_cUnknownB1` | `m_cSessionChosen` | inferred |
+| `CNetOptions::m_szUnknownB2` | `m_szOwnAddress` | inferred |
+| `CLanGame::m_oUnknown0` | `m_oName` | inferred |
+| `CLanGame::m_iUnknownC` | `m_iNbMaxPlayers` | inferred |
+| `CLanGame::m_iUnknown10` | `m_iNbPlayers` | inferred |
+| `CLanGame::m_oUnknown14` | `m_oAddress` | inferred |
+| `CLanGame::m_oUnknown20` | `m_oParameters` | inferred |
+| `CLanGame::m_iUnknown2C` | `m_iPort` | inferred |
+| `CNetService::fv_vUnknown4` | `fv_vUpdate` | inferred |
+| `CNetService::fv_vUnknown8` | `fv_vConnect` | inferred |
+| `CNetService::fv_vUnknownC` | `fv_vDisconnect` | inferred |
+| `CNetService::fv_vUnknown10` | `fv_vSessionOpening` | inferred |
+| `CNetService::fv_vUnknown14` | `fv_vSessionClosed` | inferred |
+| `CNetService::fv_bUnknown18` | `fv_bGetEvent` | inferred |
+| `CLanService::m_oUnknown4` | `m_oOwnAddress` | inferred |
+| `CLanService::m_iUnknown10` | `m_iPort` | inferred |
+| `CLanService::m_oUnknown20` | `m_oSessionName` | inferred |
+| `CLanService::m_oUnknown2C` | `m_oGameName` | inferred |
+| `CLanService::m_oUnknown38` | `m_oParametersText` | inferred |
+| `CLanService::m_oSettings` | `m_oParameters` | inferred |
+| `CLanService::m_bUnknown50` | `m_bAnnounced` | inferred |
+| `COnlineService::m_oUnknown10` | `m_oPassword` | inferred |
+
+The linker of the original folded equal functions, so that one address stood for several. Renamed by hand: the empty calls of the online
+service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_0056FD50`, `FUN_00402EA0`) are `NET_fn_vOnlineNothing`,
+`CDeadReckoning::FUN_0056FD50` is `fn_vStay`.

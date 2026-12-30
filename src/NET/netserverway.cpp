@@ -3,40 +3,40 @@
 #include "NET/netgameapi.hpp"
 #include <iostream>
 
-static tdstUnknown0049B360 DAT_007661F8(255);
+static tdstClientNumber gs_stLocalClient(255);
 
 /* 0x0054D360 */
-CUnknown00598630::CUnknown00598630(const char *szUnknown14, const char *szUnknown20, int iUnknown2C, const char *szUnknown30, int iPort, const char *szName, bool bUnknown58, int iUnknown50) :
-    m_oUnknown14(szUnknown14), m_oUnknown20(szUnknown20), m_iUnknown2C(iUnknown2C), m_oUnknown30(szUnknown30), m_iPort(iPort), m_iUnknown50(iUnknown50), m_ulAdmin(0)
+CServerWay::CServerWay(const char *szGame, const char *szSessionName, int iSession, const char *szAddress, int iPort, const char *szName, bool bOnline, int iMasterPort) :
+    m_oGame(szGame), m_oSessionName(szSessionName), m_iSession(iSession), m_oAddress(szAddress), m_iPort(iPort), m_iMasterPort(iMasterPort), m_ulAdmin(0)
 {
-    m_bUnknown58 = bUnknown58;
-    if (!bUnknown58)
+    m_bOnline = bOnline;
+    if (!bOnline)
         m_oName = szName;
     else
-        m_oUnknown44 = szName;
+        m_oMaster = szName;
 }
 
 /* 0x0054D5D0 */
-CUnknown00598630::~CUnknown00598630()
+CServerWay::~CServerWay()
 {
 }
 
 /* 0x0054D690 */
-void CUnknown00598630::fv_vUnknown4(CUnknown00598678 *po_Session)
+void CServerWay::fv_vOpen(CSession *po_Session)
 {
-    FUN_004A3E60((char *)m_oUnknown30.c_str());
-    CUnknown0059852C::fv_vUnknown4(po_Session);
-    if (m_bUnknown58)
+    FUN_004A3E60((char *)m_oAddress.c_str());
+    CWay::fv_vOpen(po_Session);
+    if (m_bOnline)
     {
-        if (!FUN_0055B9D0(m_oUnknown14.c_str(), m_oUnknown20.c_str(), m_iUnknown2C, m_oUnknown30.c_str(), m_iPort, true, m_oUnknown44.c_str(), m_iUnknown50))
-            FUN_0054E500("InitializeGame() failed");
+        if (!FUN_0055B9D0(m_oGame.c_str(), m_oSessionName.c_str(), m_iSession, m_oAddress.c_str(), m_iPort, true, m_oMaster.c_str(), m_iMasterPort))
+            NET_fn_vThrowError("InitializeGame() failed");
     }
     else
-        m_iPort = FUN_0055BA30(m_oUnknown14.c_str(), m_oUnknown20.c_str(), m_oUnknown30.c_str(), 41500, 90, 0, 0, 1, 0);
+        m_iPort = FUN_0055BA30(m_oGame.c_str(), m_oSessionName.c_str(), m_oAddress.c_str(), 41500, 90, 0, 0, 1, 0);
 }
 
 /* 0x0054D720 */
-void CUnknown00598630::fv_vUnknown8(void)
+void CServerWay::fv_vClose(void)
 {
     std::clog << "Stopping...\n";
     FUN_0055BAC0();
@@ -45,15 +45,15 @@ void CUnknown00598630::fv_vUnknown8(void)
 }
 
 /* 0x0054D750 */
-bool CUnknown00598630::fv_bUnknown10(void)
+bool CServerWay::fv_bConnect(void)
 {
-    m_poSession->m_ulUnknown8 = DAT_007661F8.m_ulValue;
-    m_poSession->m_bUnknown10 = false;
+    m_poSession->m_ulClientID = gs_stLocalClient.m_ulValue;
+    m_poSession->m_bMaster = false;
     return true;
 }
 
 /* 0x0054D770 */
-void CUnknown00598630::fv_vUnknown14(void)
+void CServerWay::fv_vUpdate(void)
 {
     unsigned short uwPlayer;
     unsigned char  ucType;
@@ -61,7 +61,7 @@ void CUnknown00598630::fv_vUnknown14(void)
     unsigned char *p_ucData;
 
     if (!FUN_0055BAA0())
-        FUN_0054E500("GameEngine() failed");
+        NET_fn_vThrowError("GameEngine() failed");
     while ((p_ucData = FUN_0055BBA0(&uwPlayer, &ucType, &ulNbBytes)) != NULL)
     {
         if (uwPlayer == 0)
@@ -69,47 +69,47 @@ void CUnknown00598630::fv_vUnknown14(void)
             switch (ucType)
             {
             case 0xF3:
-                FUN_0054D8A0(*(unsigned short *)p_ucData);
+                fn_vClientJoined(*(unsigned short *)p_ucData);
                 break;
             case 0xF2:
-                FUN_0054D950(*(unsigned short *)p_ucData);
+                fn_vClientLeft(*(unsigned short *)p_ucData);
                 break;
             }
         }
         else
         {
-            CUnknown00544800 oBits(p_ucData, ulNbBytes);
+            CBitReader oBits(p_ucData, ulNbBytes);
 
-            FUN_0054E4A0(uwPlayer, &oBits);
+            fn_vReceive(uwPlayer, &oBits);
         }
         FUN_0055BBC0(p_ucData);
     }
 }
 
 /* 0x0054D830 */
-void CUnknown00598630::fv_vUnknown28(unsigned long ulPlayer, CUnknown00544A40 *po_Bits)
+void CServerWay::fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits)
 {
-    unsigned char *p_ucData = fn_p_ucUnknown00544A40Data(po_Bits);
+    unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055BB40(1, ulPlayer, 4, p_ucData, FUN_00544DC0(po_Bits));
+    FUN_0055BB40(1, ulPlayer, 4, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }
 
 /* 0x0054D860 */
-void CUnknown00598630::fv_vUnknown2C(unsigned long ulPlayer, CUnknown00544A40 *po_Bits)
+void CServerWay::fv_vSendGuaranteedTo(unsigned long ulPlayer, CBitWriter *po_Bits)
 {
-    unsigned char *p_ucData = fn_p_ucUnknown00544A40Data(po_Bits);
+    unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055BB40(1, ulPlayer, 1, p_ucData, FUN_00544DC0(po_Bits));
+    FUN_0055BB40(1, ulPlayer, 1, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }
 
 /* 0x0054D890 */
-void CUnknown00598630::fv_vUnknown1C(unsigned long ulPlayer)
+void CServerWay::fv_vRemoveClient(unsigned long ulPlayer)
 {
     FUN_0055BB10(ulPlayer);
 }
 
 /* 0x0054D8A0 */
-void CUnknown00598630::FUN_0054D8A0(unsigned long ulPlayer)
+void CServerWay::fn_vClientJoined(unsigned long ulPlayer)
 {
     unsigned long ulId = 0;
     char          szName[64];
@@ -122,25 +122,25 @@ void CUnknown00598630::FUN_0054D8A0(unsigned long ulPlayer)
     if (strcmp(szName, "ADMIN") == 0)
     {
         if (m_ulAdmin != 0)
-            fv_vUnknown1C(ulPlayer);
+            fv_vRemoveClient(ulPlayer);
         else
         {
             m_ulAdmin = ulPlayer;
-            m_poSession->fv_vUnknown50(ulPlayer);
+            m_poSession->fv_vAddAdministrator(ulPlayer);
         }
     }
     else
-        m_poSession->fv_vUnknown3C(ulPlayer, szName);
+        m_poSession->fv_vAddClient(ulPlayer, szName);
 }
 
 /* 0x0054D950 */
-void CUnknown00598630::FUN_0054D950(unsigned long ulPlayer)
+void CServerWay::fn_vClientLeft(unsigned long ulPlayer)
 {
     if (ulPlayer == m_ulAdmin)
     {
         m_ulAdmin = 0;
-        m_poSession->fv_vUnknown54(ulPlayer);
+        m_poSession->fv_vRemoveAdministrator(ulPlayer);
     }
     else
-        m_poSession->fv_vUnknown44(ulPlayer);
+        m_poSession->fv_vRemoveClient(ulPlayer);
 }

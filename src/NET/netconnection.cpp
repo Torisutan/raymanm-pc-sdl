@@ -6,298 +6,299 @@
 #undef min
 #undef max
 
-struct tdstUnknownDeleteBits
+struct tdstDeleteBits
 {
     template <class _Tp> void operator()(_Tp &r_stMessage) { delete r_stMessage.m_po_Bits; }
 };
 
 /* 0x00541C80 */
-CUnknown005426B0::CUnknown005426B0(void)
-    : m_oUnknown20(1)
+CReliableLink::CReliableLink(void)
+    : m_oUnused(1)
 {
-    m_oUnknown24 = 0;
-    m_oUnknown28 = 0;
-    m_ulUnknown2C = 0;
-    m_ulUnknown30 = 0;
-    m_ulUnknown34 = 0;
-    m_ulUnknown40 = 0;
-    m_ulUnknown3C = 0;
-    m_ulUnknown44 = 0;
-    m_ulUnknown48 = 0;
-    m_ulUnknown4C = 0;
-    m_ulNbUnknown50 = 0;
-    m_ulNbUnknown54 = 0;
-    m_ulStart = 0;
-    m_ulNbUnknown70 = 0;
-    m_ulStart2 = 0;
-    m_ulLastRead = 0;
-    m_ulLastRead2 = 0;
+    m_oNbAcknowledged = 0;
+    m_oNbReceived = 0;
+    m_ulLastTimeReceived = 0;
+    m_ulClockOffset = 0;
+    m_ulRoundTrip = 0;
+    m_ulLastSend = 0;
+    m_ulSendPeriod = 0;
+    m_ulPingSum = 0;
+    m_ulNbPings = 0;
+    m_ulPingStart = 0;
+    m_ulNbBitsReceived = 0;
+    m_ulNbBitsRepeated = 0;
+    m_ulReceiveStart = 0;
+    m_ulNbBitsSent = 0;
+    m_ulSendStart = 0;
+    m_ulReceiveLastRead = 0;
+    m_ulSendLastRead = 0;
 }
 
 /* 0x00541D40 */
-CUnknown005426B0::~CUnknown005426B0()
+CReliableLink::~CReliableLink()
 {
 }
 
 /* 0x00541D90 */
-unsigned long CUnknown005426B0::FUN_00541D90(void)
+unsigned long CReliableLink::fn_ulGetTime(void)
 {
-    return FUN_005426A0() + m_ulUnknown30;
+    return NET_fn_ulGetTicks() + m_ulClockOffset;
 }
 
 /* 0x00541DA0 */
-void CUnknown005426B0::FUN_00541DA0(void)
+void CReliableLink::fn_vReset(void)
 {
-    m_oUnknown20 = 1;
-    m_oUnknown24 = 0;
-    m_oUnknown28 = 0;
-    m_ulUnknown2C = 0;
+    m_oUnused = 1;
+    m_oNbAcknowledged = 0;
+    m_oNbReceived = 0;
+    m_ulLastTimeReceived = 0;
 
-    CUnknownVector<tdstUnknown00548100> &r_oUnknown8 = m_oUnknown8;
+    CNetVector<tdstReliableMessage> &r_oReliable = m_oReliable;
 
-    std::for_each(r_oUnknown8.begin(), r_oUnknown8.end(), tdstUnknownDeleteBits());
-    std::for_each(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknownDeleteBits());
-    m_oUnknown8.clear();
-    m_oUnknown14.clear();
-    m_ulUnknown3C = 0;
-    m_ulUnknown44 = 0;
-    m_ulUnknown48 = 0;
-    m_ulUnknown4C = 0;
-    m_ulNbUnknown50 = 0;
-    m_ulNbUnknown54 = 0;
-    m_ulStart = 0;
-    m_ulNbUnknown70 = 0;
-    m_ulStart2 = 0;
+    std::for_each(r_oReliable.begin(), r_oReliable.end(), tdstDeleteBits());
+    std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstDeleteBits());
+    m_oReliable.clear();
+    m_oUnreliable.clear();
+    m_ulSendPeriod = 0;
+    m_ulPingSum = 0;
+    m_ulNbPings = 0;
+    m_ulPingStart = 0;
+    m_ulNbBitsReceived = 0;
+    m_ulNbBitsRepeated = 0;
+    m_ulReceiveStart = 0;
+    m_ulNbBitsSent = 0;
+    m_ulSendStart = 0;
 }
 
-struct tdstUnknown00543C20
+struct tdstComparePriority
 {
-    bool operator()(const tdstUnknown00548240 &r_stFirst, const tdstUnknown00548240 &r_stSecond) { return r_stFirst.m_oUnknown8.m_ulFlag > r_stSecond.m_oUnknown8.m_ulFlag; }
+    bool operator()(const tdstUnreliableMessage &r_stFirst, const tdstUnreliableMessage &r_stSecond) { return r_stFirst.m_oPriority.m_ulNumber > r_stSecond.m_oPriority.m_ulNumber; }
 };
 
-struct tdstUnknown00542B50
+struct tdstIsTooOld
 {
-    bool operator()(const tdstUnknown00548240 &r_stMessage) { return r_stMessage.m_oUnknownC == 0; }
+    bool operator()(const tdstUnreliableMessage &r_stMessage) { return r_stMessage.m_oLife == 0; }
 };
 
-struct tdstUnknownInlinedCount
+struct tdstCountDown
 {
-    void operator()(tdstUnknown00548240 &r_stMessage)
+    void operator()(tdstUnreliableMessage &r_stMessage)
     {
-        if (r_stMessage.m_oUnknownC < 15)
-            --r_stMessage.m_oUnknownC;
+        if (r_stMessage.m_oLife < 15)
+            --r_stMessage.m_oLife;
     }
 };
 
-struct tdstUnknownInlinedDelete
+struct tdstDeleteUnreliableBits
 {
-    void operator()(tdstUnknown00548240 &r_stMessage) { r_stMessage.FUN_005422C0(); }
+    void operator()(tdstUnreliableMessage &r_stMessage) { r_stMessage.fn_vDeleteBits(); }
 };
 
-typedef CUnknownVector<tdstUnknown00548240> tdoUnknownMessages;
+typedef CNetVector<tdstUnreliableMessage> tdoUnreliableMessages;
 
-inline tdoUnknownMessages::iterator fn_oUnknownInlinedRemove(tdoUnknownMessages::iterator oFirst, tdoUnknownMessages::iterator oLast)
+inline tdoUnreliableMessages::iterator fn_oRemoveTooOld(tdoUnreliableMessages::iterator oFirst, tdoUnreliableMessages::iterator oLast)
 {
-    return std::remove_if(oFirst, oLast, tdstUnknown00542B50());
+    return std::remove_if(oFirst, oLast, tdstIsTooOld());
 }
 
-inline void fn_vUnknownInlinedEraseFirst(tdoUnknownMessages &r_oMessages, tdoUnknownMessages::iterator oLast)
+inline void fn_vEraseFirst(tdoUnreliableMessages &r_oMessages, tdoUnreliableMessages::iterator oLast)
 {
     r_oMessages.erase(r_oMessages.begin(), oLast);
 }
 
-inline void fn_vUnknownInlinedType(CUnknown00544A40 *po_Bits, CUnknown005480F0 oType) { po_Bits->FUN_00542290(oType.m_ulFlag, 4); }
+inline void fn_vWriteType(CBitWriter *po_Bits, CNetNumber oType) { po_Bits->fn_vWrite(oType.m_ulNumber, 4); }
 
-inline void fn_vUnknownInlinedBits(CUnknown00544A40 *po_Bits, CUnknown00544A40 *po_From) { FUN_00544D60(po_Bits, po_From); }
+inline void fn_vAppend(CBitWriter *po_Bits, CBitWriter *po_From) { NET_fn_vAppendBits(po_Bits, po_From); }
 
-template <unsigned int N> inline void fn_vUnknownInlinedWrite(CUnknown00544A40 *po_Bits, CUnknownInlinedBits<N> oValue) { po_Bits->FUN_00542290(oValue, N); }
+template <unsigned int N> inline void fn_vWriteNumber(CBitWriter *po_Bits, CBitNumber<N> oValue) { po_Bits->fn_vWrite(oValue, N); }
 
-inline void CUnknown005426B0::fn_vUnknownInlinedSent(CUnknown00544A40 *po_Bits)
+inline void CReliableLink::fn_vCountSentBits(CBitWriter *po_Bits)
 {
-    if (!m_ulStart2)
-        m_ulStart2 = FUN_005426A0();
-    m_ulNbUnknown70 += FUN_00544DA0(po_Bits);
+    if (!m_ulSendStart)
+        m_ulSendStart = NET_fn_ulGetTicks();
+    m_ulNbBitsSent += NET_fn_uiGetNbBits(po_Bits);
 }
 
-void CUnknown005426B0::FUN_00541EA0(void)
+/* 0x00541EA0 */
+void CReliableLink::fn_vSendMessages(void)
 {
-    unsigned long ulTime = FUN_005426A0();
+    unsigned long ulTime = NET_fn_ulGetTicks();
 
-    if (ulTime == m_ulUnknown40)
+    if (ulTime == m_ulLastSend)
         return;
-    if (m_ulUnknown3C && ulTime - m_ulUnknown40 < m_ulUnknown3C)
+    if (m_ulSendPeriod && ulTime - m_ulLastSend < m_ulSendPeriod)
     {
-        std::for_each(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknownInlinedDelete());
-        m_oUnknown14.clear();
+        std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstDeleteUnreliableBits());
+        m_oUnreliable.clear();
         return;
     }
-    m_ulUnknown40 = ulTime;
+    m_ulLastSend = ulTime;
     {
-        std::unique_ptr<CUnknown005451A0> oBits;
+        std::unique_ptr<CMessageBits> oBits;
         unsigned long                    ulNbMessages = 0;
         unsigned long                    ulNbBits = 0;
 
-        if (!m_oUnknown8.empty())
+        if (!m_oReliable.empty())
         {
-            oBits.reset(new CUnknown005451A0(0x2000));
-            for (CUnknownVector<tdstUnknown00548100>::iterator oIt = m_oUnknown8.begin(); oIt != m_oUnknown8.end(); ++oIt)
+            oBits.reset(new CMessageBits(0x2000));
+            for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != m_oReliable.end(); ++oIt)
             {
-                unsigned long ulSize = FUN_00544DA0((*oIt).m_po_Bits) + 4;
+                unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
                 unsigned long ulNew = ulNbBits + ulSize;
 
                 if (ulNew > 0x2000)
                     break;
                 ulNbBits = ulNew;
-                fn_vUnknownInlinedPiecesOf(oBits.get(), ulSize, 8);
-                fn_vUnknownInlinedType(oBits.get(), (*oIt).m_oType);
-                fn_vUnknownInlinedBits(oBits.get(), (*oIt).m_po_Bits);
+                NET_fn_vWriteLongPieces(oBits.get(), ulSize, 8);
+                fn_vWriteType(oBits.get(), (*oIt).m_oType);
+                fn_vAppend(oBits.get(), (*oIt).m_po_Bits);
                 ulNbMessages++;
             }
         }
-        if (!m_oUnknown14.empty())
+        if (!m_oUnreliable.empty())
         {
             if (!oBits.get())
-                oBits.reset(new CUnknown005451A0(0x2000));
-            std::stable_sort(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknown00543C20());
+                oBits.reset(new CMessageBits(0x2000));
+            std::stable_sort(m_oUnreliable.begin(), m_oUnreliable.end(), tdstComparePriority());
 
-            tdoUnknownMessages::iterator oIt = m_oUnknown14.begin();
+            tdoUnreliableMessages::iterator oIt = m_oUnreliable.begin();
 
-            for (; oIt != m_oUnknown14.end(); ++oIt)
+            for (; oIt != m_oUnreliable.end(); ++oIt)
             {
-                unsigned long ulSize = FUN_00544DA0((*oIt).m_po_Bits) + 4;
+                unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
                 unsigned long ulNew = ulNbBits + ulSize;
 
                 if (ulNew > 0x2000)
                     break;
                 ulNbBits = ulNew;
-                fn_vUnknownInlinedType(oBits.get(), (*oIt).m_oType);
-                fn_vUnknownInlinedBits(oBits.get(), (*oIt).m_po_Bits);
-                (*oIt).fn_vUnknownInlinedDelete();
+                fn_vWriteType(oBits.get(), (*oIt).m_oType);
+                fn_vAppend(oBits.get(), (*oIt).m_po_Bits);
+                (*oIt).fn_vDelete();
             }
-            fn_vUnknownInlinedEraseFirst(m_oUnknown14, oIt);
-            m_oUnknown14.erase(fn_oUnknownInlinedRemove(m_oUnknown14.begin(), m_oUnknown14.end()), m_oUnknown14.end());
-            std::for_each(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknownInlinedCount());
+            fn_vEraseFirst(m_oUnreliable, oIt);
+            m_oUnreliable.erase(fn_oRemoveTooOld(m_oUnreliable.begin(), m_oUnreliable.end()), m_oUnreliable.end());
+            std::for_each(m_oUnreliable.begin(), m_oUnreliable.end(), tdstCountDown());
         }
         if (oBits.get())
         {
-            CUnknown005451A0 oMessage(FUN_00544DC0(oBits.get()) + 8);
+            CMessageBits oMessage(NET_fn_uiGetNbBytes(oBits.get()) + 8);
 
-            fn_vUnknownInlinedWrite(&oMessage, CUnknownInlinedBits<32>(FUN_005426A0()));
-            fn_vUnknownInlinedWrite(&oMessage, CUnknownInlinedBits<32>(m_ulUnknown2C));
-            fn_vUnknownInlinedWrite(&oMessage, m_oUnknown28);
-            fn_vUnknownInlinedWrite(&oMessage, m_oUnknown24);
-            fn_vUnknownInlinedPiecesOf(&oMessage, ulNbMessages, 6);
-            fn_vUnknownInlinedBits(&oMessage, oBits.get());
-            FUN_00544DF0(&oMessage);
-            fv_vUnknown4(&oMessage);
-            fn_vUnknownInlinedSent(&oMessage);
+            fn_vWriteNumber(&oMessage, CBitNumber<32>(NET_fn_ulGetTicks()));
+            fn_vWriteNumber(&oMessage, CBitNumber<32>(m_ulLastTimeReceived));
+            fn_vWriteNumber(&oMessage, m_oNbReceived);
+            fn_vWriteNumber(&oMessage, m_oNbAcknowledged);
+            NET_fn_vWriteLongPieces(&oMessage, ulNbMessages, 6);
+            fn_vAppend(&oMessage, oBits.get());
+            NET_fn_vFillLastByte(&oMessage);
+            fv_vSendPacket(&oMessage);
+            fn_vCountSentBits(&oMessage);
         }
     }
 }
 
-inline void fn_vUnknownInlinedDeleteBits(tdstUnknown00548100 &r_stMessage) { delete r_stMessage.m_po_Bits; }
+inline void fn_vDeleteMessage(tdstReliableMessage &r_stMessage) { delete r_stMessage.m_po_Bits; }
 
-inline void CUnknown005426B0::fn_vUnknownInlinedReceived(CUnknownInlinedNumber oNumber)
+inline void CReliableLink::fn_vRemoveReceived(CMessageNumber oNumber)
 {
-    if (oNumber > m_oUnknown24)
+    if (oNumber > m_oNbAcknowledged)
     {
-        CUnknownVector<tdstUnknown00548100>::iterator oEnd = m_oUnknown8.begin() + std::min<unsigned int>((unsigned int)(oNumber - m_oUnknown24), m_oUnknown8.size());
+        CNetVector<tdstReliableMessage>::iterator oEnd = m_oReliable.begin() + std::min<unsigned int>((unsigned int)(oNumber - m_oNbAcknowledged), m_oReliable.size());
 
-        for (CUnknownVector<tdstUnknown00548100>::iterator oIt = m_oUnknown8.begin(); oIt != oEnd; ++oIt)
-            fn_vUnknownInlinedDeleteBits(*oIt);
-        m_oUnknown8.erase(m_oUnknown8.begin(), oEnd);
-        m_oUnknown24 = oNumber;
+        for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != oEnd; ++oIt)
+            fn_vDeleteMessage(*oIt);
+        m_oReliable.erase(m_oReliable.begin(), oEnd);
+        m_oNbAcknowledged = oNumber;
     }
 }
 
 /* 0x00542320 */
-void CUnknown005426B0::FUN_00542320(CUnknown00544800 *po_Bits)
+void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
 {
-    if (!m_ulStart)
-        m_ulStart = FUN_005426A0();
-    m_ulNbUnknown50 += FUN_00544DE0(po_Bits);
+    if (!m_ulReceiveStart)
+        m_ulReceiveStart = NET_fn_ulGetTicks();
+    m_ulNbBitsReceived += NET_fn_iGetNbBitsLeft(po_Bits);
 
-    unsigned long ulTime = po_Bits->FUN_00542600(32);
+    unsigned long ulTime = po_Bits->fn_ulRead(32);
 
-    if (ulTime <= m_ulUnknown2C)
+    if (ulTime <= m_ulLastTimeReceived)
     {
-        m_ulNbUnknown54 += po_Bits->m_iNbBits;
-        po_Bits->FUN_00542600(32);
-        fn_vUnknownInlinedReceived(po_Bits->FUN_00542600(24));
+        m_ulNbBitsRepeated += po_Bits->m_iNbBits;
+        po_Bits->fn_ulRead(32);
+        fn_vRemoveReceived(po_Bits->fn_ulRead(24));
         return;
     }
-    m_ulUnknown2C = ulTime;
+    m_ulLastTimeReceived = ulTime;
 
-    unsigned long ulSent = po_Bits->FUN_00542600(32);
-    unsigned long ulNow = FUN_005426A0();
+    unsigned long ulSent = po_Bits->fn_ulRead(32);
+    unsigned long ulNow = NET_fn_ulGetTicks();
 
-    m_ulUnknown34 = ulNow - ulSent;
-    m_ulUnknown30 = m_ulUnknown2C - (ulNow + ulSent) / 2;
-    if (m_ulUnknown34 < 5000)
+    m_ulRoundTrip = ulNow - ulSent;
+    m_ulClockOffset = m_ulLastTimeReceived - (ulNow + ulSent) / 2;
+    if (m_ulRoundTrip < 5000)
     {
-        m_ulUnknown44 += m_ulUnknown34;
-        m_ulUnknown48++;
+        m_ulPingSum += m_ulRoundTrip;
+        m_ulNbPings++;
     }
 
-    unsigned long ulReceived = FUN_005448A0(po_Bits, 24);
+    unsigned long ulReceived = NET_fn_ulReadBits(po_Bits, 24);
 
-    if (ulReceived > m_oUnknown24)
+    if (ulReceived > m_oNbAcknowledged)
     {
-        CUnknownVector<tdstUnknown00548100>::iterator oEnd = m_oUnknown8.begin() + std::min<unsigned int>((unsigned int)(ulReceived - m_oUnknown24), m_oUnknown8.size());
+        CNetVector<tdstReliableMessage>::iterator oEnd = m_oReliable.begin() + std::min<unsigned int>((unsigned int)(ulReceived - m_oNbAcknowledged), m_oReliable.size());
 
-        for (CUnknownVector<tdstUnknown00548100>::iterator oIt = m_oUnknown8.begin(); oIt != oEnd; ++oIt)
-            fn_vUnknownInlinedDeleteBits(*oIt);
-        m_oUnknown8.erase(m_oUnknown8.begin(), oEnd);
-        m_oUnknown24 = ulReceived;
+        for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != oEnd; ++oIt)
+            fn_vDeleteMessage(*oIt);
+        m_oReliable.erase(m_oReliable.begin(), oEnd);
+        m_oNbAcknowledged = ulReceived;
     }
 
-    unsigned long ulFirst = FUN_005448A0(po_Bits, 24);
-    unsigned long ulNbMessages = fn_ulUnknownInlinedPiecesOf(po_Bits, 6);
+    unsigned long ulFirst = NET_fn_ulReadBits(po_Bits, 24);
+    unsigned long ulNbMessages = NET_fn_ulReadPieces(po_Bits, 6);
 
-    if (ulFirst + ulNbMessages < m_oUnknown28)
-        FUN_0054E500("Inconsistency in received message ID field");
+    if (ulFirst + ulNbMessages < m_oNbReceived)
+        NET_fn_vThrowError("Inconsistency in received message ID field");
 
-    int iNbOld = std::max(0, (int)(m_oUnknown28.m_ulValue - ulFirst));
+    int iNbOld = std::max(0, (int)(m_oNbReceived.m_ulValue - ulFirst));
 
     ulNbMessages -= iNbOld;
     while (iNbOld--)
     {
-        unsigned long ulNbBits = fn_ulUnknownInlinedPiecesOf(po_Bits, 8);
+        unsigned long ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
 
-        FUN_005449F0(po_Bits, ulNbBits);
-        m_ulNbUnknown54 += ulNbBits;
+        NET_fn_vSkipBits(po_Bits, ulNbBits);
+        m_ulNbBitsRepeated += ulNbBits;
     }
     if (ulNbMessages)
     {
         do
         {
-            fn_ulUnknownInlinedPiecesOf(po_Bits, 8);
+            NET_fn_ulReadPieces(po_Bits, 8);
 
-            unsigned long ulType = FUN_005448A0(po_Bits, 4);
+            unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
 
-            fv_vUnknownC(ulType, po_Bits);
-            ++m_oUnknown28;
+            fv_vReceiveMessage(ulType, po_Bits);
+            ++m_oNbReceived;
         } while (--ulNbMessages);
     }
     while (true)
     {
-        unsigned long ulType = FUN_005448A0(po_Bits, 4);
+        unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
 
         if (!po_Bits->m_iNbBits || !ulType)
             break;
-        fv_vUnknownC(ulType, po_Bits);
+        fv_vReceiveMessage(ulType, po_Bits);
     }
 }
 
 /* 0x00542600 */
-unsigned long CUnknown00544800::FUN_00542600(unsigned int uiNbBits)
+unsigned long CBitReader::fn_ulRead(unsigned int uiNbBits)
 {
     if (uiNbBits > 24)
-        return FUN_00544830(this);
-    return FUN_005448A0(this, uiNbBits);
+        return NET_fn_lReadLong(this);
+    return NET_fn_ulReadBits(this, uiNbBits);
 }
 
-inline unsigned long fn_ulUnknownInlined(unsigned long ulSum, unsigned long ulNb)
+inline unsigned long fn_ulGetAverage(unsigned long ulSum, unsigned long ulNb)
 {
     if (ulNb == 0)
         return 0;
@@ -305,83 +306,83 @@ inline unsigned long fn_ulUnknownInlined(unsigned long ulSum, unsigned long ulNb
 }
 
 /* 0x00542630 */
-unsigned long CUnknown005426B0::FUN_00542630(void)
+unsigned long CReliableLink::fn_ulGetPing(void)
 {
-    if (!m_ulUnknown4C)
-        m_ulUnknown4C = FUN_005426A0();
+    if (!m_ulPingStart)
+        m_ulPingStart = NET_fn_ulGetTicks();
 
-    unsigned long ulTime = FUN_005426A0();
+    unsigned long ulTime = NET_fn_ulGetTicks();
 
-    if (abs((int)(ulTime - m_ulUnknown4C)) > 10000)
+    if (abs((int)(ulTime - m_ulPingStart)) > 10000)
     {
-        m_ulUnknown4C = ulTime;
-        m_ulUnknown44 = fn_ulUnknownInlined(m_ulUnknown44, m_ulUnknown48) * 10;
-        m_ulUnknown48 = 10;
+        m_ulPingStart = ulTime;
+        m_ulPingSum = fn_ulGetAverage(m_ulPingSum, m_ulNbPings) * 10;
+        m_ulNbPings = 10;
     }
-    return fn_ulUnknownInlined(m_ulUnknown44, m_ulUnknown48);
+    return fn_ulGetAverage(m_ulPingSum, m_ulNbPings);
 }
 
 /* 0x005426A0 */
-unsigned long FUN_005426A0(void)
+unsigned long NET_fn_ulGetTicks(void)
 {
     return TMR_fn_ulGetNetTicks();
 }
 
 /* 0x005426B0 */
-double CUnknown005426B0::FUN_005426B0(void)
+double CReliableLink::fn_dGetReceiveRate(void)
 {
-    if (!m_ulLastRead)
-        m_ulLastRead = FUN_005426A0();
+    if (!m_ulReceiveLastRead)
+        m_ulReceiveLastRead = NET_fn_ulGetTicks();
 
-    unsigned long ulTime = FUN_005426A0();
+    unsigned long ulTime = NET_fn_ulGetTicks();
 
-    if (ulTime != m_ulStart && ulTime - m_ulLastRead > 300)
+    if (ulTime != m_ulReceiveStart && ulTime - m_ulReceiveLastRead > 300)
     {
-        m_ulLastRead = ulTime;
-        m_dRate = m_ulNbUnknown50 * (1000.0 / 8192.0) / (ulTime - m_ulStart);
+        m_ulReceiveLastRead = ulTime;
+        m_dReceiveRate = m_ulNbBitsReceived * (1000.0 / 8192.0) / (ulTime - m_ulReceiveStart);
     }
 
-    double dRate = m_dRate;
+    double dRate = m_dReceiveRate;
 
-    if (ulTime - m_ulStart > 10000)
+    if (ulTime - m_ulReceiveStart > 10000)
     {
-        m_ulStart = 0;
-        m_ulNbUnknown50 = 0;
-        m_ulNbUnknown54 = 0;
+        m_ulReceiveStart = 0;
+        m_ulNbBitsReceived = 0;
+        m_ulNbBitsRepeated = 0;
     }
     return dRate;
 }
 
 /* 0x00542730 */
-double CUnknown005426B0::FUN_00542730(void)
+double CReliableLink::fn_dGetRepeatedPercent(void)
 {
-    double dNb = m_ulNbUnknown50;
+    double dNb = m_ulNbBitsReceived;
 
     if (dNb != 0.0)
-        return m_ulNbUnknown54 / dNb * 100.0;
+        return m_ulNbBitsRepeated / dNb * 100.0;
     return 0.0;
 }
 
 /* 0x00542780 */
-double CUnknown005426B0::FUN_00542780(void)
+double CReliableLink::fn_dGetSendRate(void)
 {
-    if (!m_ulLastRead2)
-        m_ulLastRead2 = FUN_005426A0();
+    if (!m_ulSendLastRead)
+        m_ulSendLastRead = NET_fn_ulGetTicks();
 
-    unsigned long ulTime = FUN_005426A0();
+    unsigned long ulTime = NET_fn_ulGetTicks();
 
-    if (ulTime != m_ulStart2 && ulTime - m_ulLastRead2 > 300)
+    if (ulTime != m_ulSendStart && ulTime - m_ulSendLastRead > 300)
     {
-        m_ulLastRead2 = ulTime;
-        m_dRate2 = m_ulNbUnknown70 * (1000.0 / 8192.0) / (ulTime - m_ulStart2);
+        m_ulSendLastRead = ulTime;
+        m_dSendRate = m_ulNbBitsSent * (1000.0 / 8192.0) / (ulTime - m_ulSendStart);
     }
 
-    double dRate = m_dRate2;
+    double dRate = m_dSendRate;
 
-    if (ulTime - m_ulStart2 > 10000)
+    if (ulTime - m_ulSendStart > 10000)
     {
-        m_ulStart2 = 0;
-        m_ulNbUnknown70 = 0;
+        m_ulSendStart = 0;
+        m_ulNbBitsSent = 0;
     }
     return dRate;
 }

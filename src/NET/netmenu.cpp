@@ -11,55 +11,54 @@ extern "C"
 }
 
 
-static tdstUnknown0049B360 DAT_006275B4(255);
-static long                gs_lUnknown;
+static long                gs_lGameLaunched;
 
 /* 0x0049CDA0 */
-extern "C" void FUN_0049CDA0(void)
+extern "C" void NET_fn_vInitLauncher(void)
 {
     FUN_004AE520("RAYMANMP", (int)FUN_004013E0());
 }
 
 /* 0x0049CDC0 */
-extern "C" void FUN_0049CDC0(void)
+extern "C" void NET_fn_vStartLaunchedGame(void)
 {
-    gs_lUnknown = 1;
-    FUN_0049B380(1);
+    gs_lGameLaunched = 1;
+    NET_fn_vSetMode(1);
 }
 
 /* 0x0049CDE0 */
-extern "C" void FUN_0049CDE0(void)
+extern "C" void NET_fn_vStopLaunchedGame(void)
 {
-    gs_lUnknown = 0;
-    FUN_0049B380(0);
+    gs_lGameLaunched = 0;
+    NET_fn_vSetMode(0);
 }
 
 /* 0x0049CE00 */
-extern "C" long FUN_0049CE00(void)
+extern "C" long NET_fn_lIsGameLaunched(void)
 {
-    return gs_lUnknown;
+    return gs_lGameLaunched;
 }
 
 /* 0x0049CE10 */
-extern "C" void FUN_0049CE10(void)
+extern "C" void NET_fn_vWaitForLauncher(void)
 {
     char szText[1025] = "";
     char szAddress[129] = "";
-    char szUnknown[129] = "";
+    char szAddress2[129] = "";
     char szName[16] = "";
     int  iPort = 0;
-    int  iUnknown1 = 0;
+    int  iPort2 = 0;
 
-    while (FUN_004AE5B0(szName, szAddress, &iUnknown1, szUnknown, &iPort, szText) != 1)
+    while (FUN_004AE5B0(szName, szAddress, &iPort2, szAddress2, &iPort, szText) != 1)
         SDL_Delay(100);
-    FUN_0049CFD0()->FUN_0049D0E0(1);
-    FUN_0049CFD0()->FUN_0049D030(szUnknown);
-    FUN_0049CFD0()->FUN_004A5EA0(iPort);
-    FUN_0049CFD0()->FUN_0049D0A0(szName);
-    if (!FUN_0049CFD0()->FUN_0049D210(0))
+    NET_fn_poGetOptions()->fn_vSetMode(1);
+    NET_fn_poGetOptions()->fn_vSetAddress(szAddress2);
+    NET_fn_poGetOptions()->fn_vSetPort(iPort);
+    NET_fn_poGetOptions()->fn_vSetPlayerName(szName);
+    if (!NET_fn_poGetOptions()->fn_bOpenSession(0))
     {
-        FUN_0049CFD0()->FUN_0049D030(szAddress);
-        FUN_0049CFD0()->FUN_004A5EA0(iUnknown1);
-        FUN_0049CFD0()->FUN_0049D210(1);
+        NET_fn_poGetOptions()->fn_vSetAddress(szAddress);
+        NET_fn_poGetOptions()->fn_vSetPort(iPort2);
+        NET_fn_poGetOptions()->fn_bOpenSession(1);
     }
 }

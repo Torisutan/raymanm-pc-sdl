@@ -15,8 +15,8 @@ class OverrideAllocOperators
 public:
     OverrideAllocOperators(void) {}
     ~OverrideAllocOperators() {}
-    void *operator new(size_t uiSize) { return FUN_0049CB30(uiSize); }
-    void operator delete(void *p_vMem) { FUN_0049CB70(p_vMem); }
+    void *operator new(size_t uiSize) { return NET_fn_p_vMalloc(uiSize); }
+    void operator delete(void *p_vMem) { NET_fn_vFree(p_vMem); }
 };
 }
 
@@ -37,8 +37,8 @@ public:
     template <class U> Allocator(const Allocator<U> &) {}
     template <class U> bool operator==(const Allocator<U> &) const { return true; }
     template <class U> bool operator!=(const Allocator<U> &) const { return false; }
-    T *allocate(size_t uiNb) { return (T *)FUN_0049CB30(uiNb * sizeof(T)); }
-    void deallocate(T *p_Mem, size_t) { FUN_0049CB70(p_Mem); }
+    T *allocate(size_t uiNb) { return (T *)NET_fn_p_vMalloc(uiNb * sizeof(T)); }
+    void deallocate(T *p_Mem, size_t) { NET_fn_vFree(p_Mem); }
 };
 }
 

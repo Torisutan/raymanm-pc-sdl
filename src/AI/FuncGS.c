@@ -29,11 +29,11 @@
     else \
         hOwner = p_SuperObjPerso;
 
-extern long FUN_0040FB40(HIE_tdstSuperObject *hPerso);
+extern long fn_lNetGetNothing(HIE_tdstSuperObject *hPerso);
 extern long g_lSoundObjectTypeAnim, g_lSoundObjectTypeVoice, g_lSoundObjectTypeMenu, g_lSoundObjectTypeMusic, g_lSoundObjectTypeAmbiance;
 
 /* 0x00500830 */
-tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stNetSessionFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	tdstGetSetParam stParam;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
@@ -41,47 +41,47 @@ tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	switch (eFuncId)
 	{
 	case eFunc_NetGetClientID:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B710());
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetClientID());
 		break;
 
 	case eFunc_NetGetPlayerID:
 		M_EvalNextParameter(&stParam);
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B730());
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetPlayerID());
 		break;
 
 	case eFunc_NetGetCurrentTime:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C900());
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetCurrentTime());
 		break;
 
-	case eFunc_RM410:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049EF90());
+	case eFunc_NetGetNumberOfOnlineSessions:
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetNumberOfOnlineSessions());
 		break;
 
-	case eFunc_RM411:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C970());
+	case eFunc_NetGetSessionState:
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetSessionState());
 		break;
 
-	case eFunc_RM413:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C980());
+	case eFunc_NetGetAveragePing:
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetAveragePing());
 		break;
 
-	case eFunc_RM414:
+	case eFunc_NetGetPlayerName:
 		M_EvalNextParameter(&stParam);
-		M_Full_GetSetParam_String(p_stValue, FUN_0049CA20(M_GetSetParam_lValue(&stParam)));
+		M_Full_GetSetParam_String(p_stValue, NET_fn_szGetPlayerName(M_GetSetParam_lValue(&stParam)));
 		break;
 
-	case eFunc_RM415:
-		M_Full_GetSetParam_Integer(p_stValue, (char)FUN_0049CAB0());
+	case eFunc_NetGetMaxPlayers:
+		M_Full_GetSetParam_Integer(p_stValue, (char)NET_fn_lGetMaxPlayers());
 		break;
 
-	case eFunc_RM416:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B660());
+	case eFunc_NetGetMode:
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetMode());
 		break;
 
-	case eFunc_RM417:
-		if (FUN_0049B660() == 3)
+	case eFunc_NetGetNumberOfGames:
+		if (NET_fn_lGetMode() == 3)
 		{
-			M_Full_GetSetParam_Integer(p_stValue, FUN_0049B430());
+			M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetNumberOfGames());
 		}
 		else
 		{
@@ -89,16 +89,16 @@ tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 		}
 		break;
 
-	case eFunc_RM422:
-		M_Full_GetSetParam_Float(p_stValue, FUN_0049CAD0());
+	case eFunc_NetGetReceiveRate:
+		M_Full_GetSetParam_Float(p_stValue, NET_fn_fGetReceiveRate());
 		break;
 
-	case eFunc_RM423:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049CAF0());
+	case eFunc_NetGetRepeatedPercent:
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_cGetRepeatedPercent());
 		break;
 
-	case eFunc_RM424:
-		M_Full_GetSetParam_Float(p_stValue, FUN_0049CB10());
+	case eFunc_NetGetSendRate:
+		M_Full_GetSetParam_Float(p_stValue, NET_fn_fGetSendRate());
 		break;
 
 	default:
@@ -110,12 +110,12 @@ tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x00500AD0 */
-tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	tdstGetSetParam stParam;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
-	if (eFuncId == eFunc_RM418)
+	if (eFuncId == eFunc_NetCreateGame)
 	{
 		long hText1, hText2;
 
@@ -124,16 +124,16 @@ tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 		M_EvalNextParameter(&stParam);
 		hText2 = M_GetSetParam_lValue(&stParam);
 		M_EvalNextParameter(&stParam);
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B500(FON_fn_szGetTextPointerForHandle(hText1), FON_fn_szGetTextPointerForHandle(hText2), M_GetSetParam_lValue(&stParam)));
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lCreateGame(FON_fn_szGetTextPointerForHandle(hText1), FON_fn_szGetTextPointerForHandle(hText2), M_GetSetParam_lValue(&stParam)));
 		return p_stTree;
 	}
-	if (eFuncId == eFunc_RM419)
+	if (eFuncId == eFunc_NetJoinGame)
 	{
 		M_EvalNextParameter(&stParam);
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B470(M_GetSetParam_lValue(&stParam)));
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lJoinGame(M_GetSetParam_lValue(&stParam)));
 		return p_stTree;
 	}
-	if (eFuncId == eFunc_RM420)
+	if (eFuncId == eFunc_NetGetGameParameter)
 	{
 		char szText[256];
 		long l1;
@@ -141,7 +141,7 @@ tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 		M_EvalNextParameter(&stParam);
 		l1 = M_GetSetParam_lValue(&stParam);
 		M_EvalNextParameter(&stParam);
-		if (FUN_0049B5D0(l1, FON_fn_szGetTextPointerForHandle(M_GetSetParam_lValue(&stParam)), szText))
+		if (NET_fn_lGetGameParameter(l1, FON_fn_szGetTextPointerForHandle(M_GetSetParam_lValue(&stParam)), szText))
 		{
 			M_Full_GetSetParam_String(p_stValue, szText);
 		}
@@ -151,9 +151,9 @@ tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 		}
 		return p_stTree;
 	}
-	if (eFuncId == eFunc_RM421)
+	if (eFuncId == eFunc_NetStopAnnouncingGame)
 	{
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B590());
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lStopAnnouncingGame());
 		return p_stTree;
 	}
 
@@ -162,7 +162,7 @@ tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x005005C0 */
-tdstNodeInterpret *FUN_005005C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stSNDGetSoundHandleStateFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	long lType;
 	tdstGetSetParam stParam;
@@ -170,19 +170,19 @@ tdstNodeInterpret *FUN_005005C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 
 	switch (eFuncId)
 	{
-	case eFunc_RM426:
+	case eFunc_SND_GetAnimHandleState:
 		lType = g_lSoundObjectTypeAnim;
 		break;
-	case eFunc_RM427:
+	case eFunc_SND_GetVoiceHandleState:
 		lType = g_lSoundObjectTypeVoice;
 		break;
-	case eFunc_RM428:
+	case eFunc_SND_GetMusicHandleState:
 		lType = g_lSoundObjectTypeMusic;
 		break;
-	case eFunc_RM429:
+	case eFunc_SND_GetAmbianceHandleState:
 		lType = g_lSoundObjectTypeAmbiance;
 		break;
-	case eFunc_RM430:
+	case eFunc_SND_GetMenuHandleState:
 		lType = g_lSoundObjectTypeMenu;
 		break;
 	default:
@@ -195,7 +195,7 @@ tdstNodeInterpret *FUN_005005C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x00500720 */
-tdstNodeInterpret *FUN_00500720(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stNetPersoFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
@@ -205,11 +205,11 @@ tdstNodeInterpret *FUN_00500720(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	switch (eFuncId)
 	{
 	case eFunc_NetGetPersoRole:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C7F0(hNewSuperObjPerso));
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetPersoRole(hNewSuperObjPerso));
 		return p_stTree;
 
 	case eFunc_NetGetCreationTime:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C8E0(hNewSuperObjPerso));
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetCreationTime(hNewSuperObjPerso));
 		return p_stTree;
 
 	case eFunc_ActGetAlwaysGenerator:
@@ -223,8 +223,8 @@ tdstNodeInterpret *FUN_00500720(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 			return p_stTree;
 		}
 
-	case eFunc_RM412:
-		M_Full_GetSetParam_Integer(p_stValue, FUN_0040FB40(hNewSuperObjPerso));
+	case eFunc_NetGetNothing:
+		M_Full_GetSetParam_Integer(p_stValue, fn_lNetGetNothing(hNewSuperObjPerso));
 		return p_stTree;
 	}
 
@@ -233,14 +233,14 @@ tdstNodeInterpret *FUN_00500720(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 }
 
 /* 0x00500A50 */
-tdstNodeInterpret *FUN_00500A50(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+tdstNodeInterpret *fn_p_stACTGetStateNumberFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-	if (eFuncId == eFunc_RM409)
+	if (eFuncId == eFunc_ACT_GetStateNumber)
 	{
 		long lNumber = 0;
 		MS_tdxHandleTo3dData h_3dData = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
@@ -260,7 +260,8 @@ tdstNodeInterpret *FUN_00500A50(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	return p_stTree;
 }
 
-long FUN_0040FB40(HIE_tdstSuperObject *hPerso)
+/* 0x0040FB40 */
+long fn_lNetGetNothing(HIE_tdstSuperObject *hPerso)
 {
     return 0;
 }

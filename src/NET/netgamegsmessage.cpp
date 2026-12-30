@@ -81,7 +81,7 @@ void FUN_0056FE40(char *p_cData, int iSize)
     if (iSide < dSide)
         iSide++;
     iNb = iSide * iSide;
-    p_wSquare = (short *)FUN_0049CB30(iNb * sizeof(short));
+    p_wSquare = (short *)NET_fn_p_vMalloc(iNb * sizeof(short));
     memset(p_wSquare, -1, iNb * sizeof(short));
     iLine = 0;
     iColumn = 0;
@@ -110,7 +110,7 @@ void FUN_0056FE40(char *p_cData, int iSize)
                 p_cData[i++] = (char)p_wSquare[iLine * iSide + iColumn];
         }
     }
-    FUN_0049CB70(p_wSquare);
+    NET_fn_vFree(p_wSquare);
 }
 
 /* 0x0056FF30 */
@@ -127,7 +127,7 @@ void FUN_0056FF30(char *p_cData, int iSize)
     iSide = (int)dSide;
     if (iSide < dSide)
         iSide++;
-    p_cSquare = (char *)FUN_0049CB30(iSide * iSide);
+    p_cSquare = (char *)NET_fn_p_vMalloc(iSide * iSide);
     memset(p_cSquare, 0, iSide * iSide);
     iLine = 0;
     iColumn = 0;
@@ -180,7 +180,7 @@ void FUN_0056FF30(char *p_cData, int iSize)
         iColumn++;
     }
     FUN_0056FE10(p_cData, iSize);
-    FUN_0049CB70(p_cSquare);
+    NET_fn_vFree(p_cSquare);
 }
 
 /* 0x00570030 */
@@ -280,7 +280,7 @@ char *clGSMessage::fv_p_cUnknown1(int *p_iSize)
     oSerialize.FUN_00559020(m_poData, &oBin);
     iSize = oBin.size() + 6;
     *p_iSize = iSize;
-    p_cMessage = (char *)FUN_0049CB30(iSize);
+    p_cMessage = (char *)NET_fn_p_vMalloc(iSize);
     memset(p_cMessage, 0, 6);
     FUN_00570030(p_cMessage, iSize);
     FUN_00570060(p_cMessage, 0);
@@ -980,7 +980,7 @@ clGameMessage::clGameMessage(short wSender, unsigned char ucType, unsigned char 
     m_ucType = ucType;
     m_ucUnknownA = ucUnknownA;
     m_wSender = wSender;
-    m_p_ucData = (unsigned char *)FUN_0049CB30(iSize);
+    m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize);
     memcpy(m_p_ucData, p_cData, iSize);
     m_iSize = iSize;
 }
@@ -993,7 +993,7 @@ clGameMessage::clGameMessage(const clGameMessage &r_oMessage)
     m_ucUnknownA = r_oMessage.m_ucUnknownA;
     m_wSender = r_oMessage.m_wSender;
     m_iSize = r_oMessage.m_iSize;
-    m_p_ucData = (unsigned char *)FUN_0049CB30(m_iSize);
+    m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(m_iSize);
     memcpy(m_p_ucData, r_oMessage.m_p_ucData, m_iSize);
 }
 
@@ -1001,7 +1001,7 @@ clGameMessage::clGameMessage(const clGameMessage &r_oMessage)
 clGameMessage::~clGameMessage()
 {
     if (m_p_ucData)
-        FUN_0049CB70(m_p_ucData);
+        NET_fn_vFree(m_p_ucData);
 }
 
 /* 0x005722D0 */
@@ -1012,7 +1012,7 @@ char *clGameMessage::fv_p_cUnknown1(int *p_iSize)
 
     iSize = m_iSize + 7;
     *p_iSize = iSize;
-    p_cMessage = (char *)FUN_0049CB30(iSize);
+    p_cMessage = (char *)NET_fn_p_vMalloc(iSize);
     memset(p_cMessage, 0, 7);
     FUN_00570030(p_cMessage, iSize);
     FUN_00570060(p_cMessage, 1);

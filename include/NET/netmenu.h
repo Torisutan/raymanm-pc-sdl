@@ -6,11 +6,11 @@
 extern "C" {
 #endif
 
-void FUN_0049CDA0(void);
-void FUN_0049CDC0(void);
-void FUN_0049CDE0(void);
-long FUN_0049CE00(void);
-void FUN_0049CE10(void);
+void NET_fn_vInitLauncher(void);
+void NET_fn_vStartLaunchedGame(void);
+void NET_fn_vStopLaunchedGame(void);
+long NET_fn_lIsGameLaunched(void);
+void NET_fn_vWaitForLauncher(void);
 
 #ifdef __cplusplus
 }

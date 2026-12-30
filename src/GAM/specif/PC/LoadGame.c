@@ -44,9 +44,9 @@ void GAM_fn_vTreatExeParameters(void)
         g_cIsLevelOk = 1;
     }
     if (strstr(GAM_PC_fn_szGetCmdLine(), "-GSLaunch"))
-        FUN_0049CDC0();
+        NET_fn_vStartLaunchedGame();
     else
-        FUN_0049CDE0();
+        NET_fn_vStopLaunchedGame();
     FUN_0042D270();
 }
 

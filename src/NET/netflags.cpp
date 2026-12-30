@@ -1,135 +1,135 @@
 #include "NET/netserver.hpp"
 
-CUnknown00598620 *DAT_007661F4 = NULL;
+CControlPort *NET_g_poControlPort = NULL;
 
 /* 0x0054CEA0 */
-CUnknown0054CEA0::CUnknown0054CEA0(void) : m_ulFlags(0)
+CNetGroups::CNetGroups(void) : m_ulFlags(0)
 {
 }
 
 /* 0x0054CEB0 */
-CUnknown00544800 *FUN_0054CEB0(CUnknown00544800 *po_Bits, CUnknown0054CEA0 &r_oFlags)
+CBitReader *NET_fn_poReadGroups(CBitReader *po_Bits, CNetGroups &r_oFlags)
 {
-    r_oFlags.m_ulFlags = FUN_00544830(po_Bits);
+    r_oFlags.m_ulFlags = NET_fn_lReadLong(po_Bits);
     return po_Bits;
 }
 
 /* 0x0054CED0 */
-CUnknown00544A40 *FUN_0054CED0(CUnknown00544A40 *po_Bits, CUnknown0054CEA0 &r_oFlags)
+CBitWriter *NET_fn_poWriteGroups(CBitWriter *po_Bits, CNetGroups &r_oFlags)
 {
-    FUN_00544B00(po_Bits, r_oFlags.m_ulFlags);
+    NET_fn_vWriteLong(po_Bits, r_oFlags.m_ulFlags);
     return po_Bits;
 }
 
 /* 0x0054CEF0 */
-CUnknown00598620::CUnknown00598620(CUnknown0054D5D0 *po_Unknown18) : m_poUnknown18(po_Unknown18), m_bUnknown1C(false)
+CControlPort::CControlPort(CControlListener *po_Listener) : m_poListener(po_Listener), m_bConnected(false)
 {
-    DAT_007661F4 = this;
+    NET_g_poControlPort = this;
 }
 
 /* 0x0054CF60 */
-CUnknown00598620::~CUnknown00598620()
+CControlPort::~CControlPort()
 {
-    DAT_007661F4 = NULL;
+    NET_g_poControlPort = NULL;
 }
 
 /* 0x0054CF80 */
-void CUnknown00598620::FUN_0054CF80(const CUnknown0054CEA0 &r_oFlags)
+void CControlPort::fn_vSetGroups(const CNetGroups &r_oFlags)
 {
     if (m_oFlags.m_ulFlags != r_oFlags.m_ulFlags)
     {
-        CUnknown005451A0 *po_Bits = new CUnknown005451A0(40);
+        CMessageBits *po_Bits = new CMessageBits(40);
 
         m_oFlags = r_oFlags;
-        FUN_00544B60(po_Bits, 1, 3);
-        FUN_0054CED0(po_Bits, m_oFlags);
-        FUN_00548080(po_Bits);
+        NET_fn_vWriteBits(po_Bits, 1, 3);
+        NET_fn_poWriteGroups(po_Bits, m_oFlags);
+        fn_vSendReliable(po_Bits);
     }
 }
 
 /* 0x0054D020 */
-void CUnknown00598620::fv_vUnknown0(unsigned long ulTime)
+void CControlPort::fv_vUpdate(unsigned long ulTime)
 {
-    if (m_bUnknown1C)
+    if (m_bConnected)
     {
-        CUnknown005451A0 *po_Bits = new CUnknown005451A0(8);
+        CMessageBits *po_Bits = new CMessageBits(8);
 
-        FUN_00544B60(po_Bits, 0, 3);
-        FUN_00547FE0(po_Bits, 0, 0);
+        NET_fn_vWriteBits(po_Bits, 0, 3);
+        fn_vSendUnreliable(po_Bits, 0, 0);
     }
 }
 
 /* 0x0054D0A0 */
-void CUnknown00598620::fv_vUnknown4(CUnknown00544800 *po_Bits)
+void CControlPort::fv_vReceive(CBitReader *po_Bits)
 {
-    switch (po_Bits->FUN_00542600(3))
+    switch (po_Bits->fn_ulRead(3))
     {
     case 0:
-        if (m_poUnknown18)
-            m_poUnknown18->fv_vUnknown4();
+        if (m_poListener)
+            m_poListener->fv_vStillConnected();
         break;
     case 2:
-        m_bUnknown1C = true;
-        if (m_poUnknown18)
-            m_poUnknown18->fv_vUnknown0();
+        m_bConnected = true;
+        if (m_poListener)
+            m_poListener->fv_vConnected();
         break;
     case 3:
         {
-            long lPlayer = DAT_007661E4->fv_lUnknown10();
-            long lOther = FUN_00544830(po_Bits);
-            long lUnknown = FUN_00544830(po_Bits);
+            long lPlayer = NET_g_poClientSession->fv_lGetClientID();
+            long lOther = NET_fn_lReadLong(po_Bits);
+            long lNumber = NET_fn_lReadLong(po_Bits);
 
             if (lPlayer != lOther)
             {
                 if (lOther != 0xFF)
                 {
-                    CUnknown005984E0 *po_Player = DAT_007661E4->fv_poUnknown8(lOther);
+                    CClient *po_Player = NET_g_poClientSession->fv_poGetClient(lOther);
 
                     if (po_Player)
-                        po_Player->FUN_0054DA70(lOther, lUnknown);
+                        po_Player->fn_vSetNumbers(lOther, lNumber);
                 }
 
-                long        lOwn = DAT_007661E4->fv_lUnknown14();
-                CUnknown00598480 *po_Session = m_poSession;
-                CUnknown0059852C *po_Way = po_Session->m_poWay;
+                long        lOwn = NET_g_poClientSession->fv_lGetPlayerID();
+                CClientSession *po_Session = m_poSession;
+                CWay *po_Way = po_Session->m_poWay;
                 const char *szName = po_Way->m_oName.c_str();
-                CUnknown005451A0 *po_New = new CUnknown005451A0(104);
+                CMessageBits *po_New = new CMessageBits(104);
 
-                FUN_00544B60(po_New, 4, 3);
-                FUN_00544B00(po_New, lOther);
-                FUN_00544B00(po_New, lPlayer);
-                FUN_00544B00(po_New, lOwn);
-                fn_vWriteLongText(po_New, szName);
-                FUN_00548080(po_New);
+                NET_fn_vWriteBits(po_New, 4, 3);
+                NET_fn_vWriteLong(po_New, lOther);
+                NET_fn_vWriteLong(po_New, lPlayer);
+                NET_fn_vWriteLong(po_New, lOwn);
+                NET_fn_vWriteLongText(po_New, szName);
+                fn_vSendReliable(po_New);
             }
             else
-                DAT_007661E4->fv_vUnknown18(lUnknown);
+                NET_g_poClientSession->fv_vSetPlayerID(lNumber);
         }
         break;
     case 4:
         {
             char a256_cName[256];
-            long lPlayer = FUN_00544830(po_Bits);
-            long lUnknown = FUN_00544830(po_Bits);
+            long lPlayer = NET_fn_lReadLong(po_Bits);
+            long lNumber = NET_fn_lReadLong(po_Bits);
 
-            fn_vReadLongText(po_Bits, a256_cName, sizeof(a256_cName));
+            NET_fn_vReadLongText(po_Bits, a256_cName, sizeof(a256_cName));
             if (lPlayer != 0xFF)
             {
-                CUnknown005984E0 *po_Player = DAT_007661E4->fv_poUnknown8(lPlayer);
+                CClient *po_Player = NET_g_poClientSession->fv_poGetClient(lPlayer);
 
                 if (po_Player)
-                    po_Player->FUN_0054DA70(lPlayer, lUnknown);
+                    po_Player->fn_vSetNumbers(lPlayer, lNumber);
             }
             else
-                DAT_007661E4->FUN_0054E150(0xFF, lUnknown, a256_cName);
+                NET_g_poClientSession->fn_vAddNumberedClient(0xFF, lNumber, a256_cName);
         }
         break;
     }
 }
 
 /* 0x0054D2B0 */
-void CUnknown00598620::fv_vUnknown8(void)
+void CControlPort::fv_vReset(void)
 {
     m_oFlags.m_ulFlags = 0;
-    m_bUnknown1C = false;
+    m_bConnected = false;
 }

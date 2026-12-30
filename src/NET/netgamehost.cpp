@@ -161,7 +161,7 @@ char *CUnknown0055BC50::FUN_0055E9F0(unsigned short *p_uwPlayer, unsigned char *
 /* 0x0055EA60 */
 void CUnknown0055BC50::FUN_0055EA60(char *p_cData)
 {
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
 }
 
 /* 0x0055EA70 */
@@ -187,12 +187,12 @@ bool CUnknown0055BC50::FUN_0055EB20(unsigned short uwPlayer, clGameMessage *po_M
 
     int iData = iSize - 2;
 
-    char *p_cData = (char *)FUN_0049CB30(iData);
+    char *p_cData = (char *)NET_fn_p_vMalloc(iData);
 
     p_cData[0] = ucType;
     memcpy(p_cData + 1, p_ucData, iData - 1);
     m_poPlayers->FUN_005600A0(uwTo, 3, uwPlayer, po_Message->m_ucUnknownA, p_cData, iData);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -210,12 +210,12 @@ bool CUnknown0055BC50::FUN_0055EBC0(unsigned short uwPlayer, clGameMessage *po_M
 
     iSize--;
 
-    char *p_cData = (char *)FUN_0049CB30(iSize);
+    char *p_cData = (char *)NET_fn_p_vMalloc(iSize);
 
     p_cData[0] = ucType;
     memcpy(p_cData + 1, p_ucData, iSize - 1);
     m_poPlayers->FUN_00560240(uwPlayer, ucGroup, 3, po_Message->m_ucUnknownA, p_cData, iSize);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -223,14 +223,14 @@ bool CUnknown0055BC50::FUN_0055EBC0(unsigned short uwPlayer, clGameMessage *po_M
 bool CUnknown0055BC50::FUN_0055EC50(unsigned char ucType, unsigned short uwPlayer, unsigned char ucFlags, bool bUnknown, const void *p_vData, int iSize)
 {
     unsigned char ucUnknown = bUnknown ? 0x20 : 0;
-    char         *p_cData = (char *)FUN_0049CB30(iSize + 1);
+    char         *p_cData = (char *)NET_fn_p_vMalloc(iSize + 1);
 
     p_cData[0] = ucType;
     if (p_cData)
         memcpy(p_cData + 1, p_vData, iSize);
     ucUnknown |= ucFlags;
     m_poPlayers->FUN_005600A0(uwPlayer, 3, 0, ucUnknown, p_cData, iSize + 1);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -238,14 +238,14 @@ bool CUnknown0055BC50::FUN_0055EC50(unsigned char ucType, unsigned short uwPlaye
 bool CUnknown0055BC50::FUN_0055ECD0(unsigned char ucType, unsigned short uwSender, unsigned char ucFlags, bool bUnknown, const void *p_vData, int iSize)
 {
     unsigned char ucUnknown = bUnknown ? 0x20 : 0;
-    char         *p_cData = (char *)FUN_0049CB30(iSize + 1);
+    char         *p_cData = (char *)NET_fn_p_vMalloc(iSize + 1);
 
     p_cData[0] = ucType;
     if (p_cData)
         memcpy(p_cData + 1, p_vData, iSize);
     ucUnknown |= ucFlags;
     m_poPlayers->FUN_005601A0(uwSender, 3, ucUnknown, p_cData, iSize + 1);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -454,26 +454,26 @@ bool CUnknown0055BC50::FUN_0055F310(unsigned short uwPlayer)
 /* 0x0055F340 */
 bool CUnknown0055BC50::FUN_0055F340(unsigned short uwPlayer)
 {
-    unsigned short *p_uwData = (unsigned short *)FUN_0049CB30(3 * sizeof(unsigned short));
+    unsigned short *p_uwData = (unsigned short *)NET_fn_p_vMalloc(3 * sizeof(unsigned short));
 
     p_uwData[0] = uwPlayer;
     p_uwData[1] = m_uwNb;
     p_uwData[2] = m_uwNbMax;
     FUN_0055EC50(0xF9, uwPlayer, 0, false, p_uwData, 3 * sizeof(unsigned short));
-    FUN_0049CB70(p_uwData);
+    NET_fn_vFree(p_uwData);
     return true;
 }
 
 /* 0x0055F390 */
 bool CUnknown0055BC50::FUN_0055F390(unsigned short uwPlayer, unsigned short uwId, const char *szName)
 {
-    char *p_cData = (char *)FUN_0049CB30(18);
+    char *p_cData = (char *)NET_fn_p_vMalloc(18);
 
     memset(p_cData, 0, 18);
     *(unsigned short *)p_cData = uwId;
     memcpy(p_cData + 2, szName, strlen(szName));
     FUN_0055EC50(0xF3, uwPlayer, 0, false, p_cData, 18);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -486,23 +486,23 @@ bool CUnknown0055BC50::FUN_0055F400(unsigned short uwPlayer)
     stTime.tv_usec /= 1000;
 
     int   iSize = sizeof(stTime);
-    char *p_cData = (char *)FUN_0049CB30(iSize);
+    char *p_cData = (char *)NET_fn_p_vMalloc(iSize);
 
     memcpy(p_cData, &stTime, iSize);
     FUN_0055EC50(0xF0, uwPlayer, 0, false, p_cData, sizeof(stTime));
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
 /* 0x0055F470 */
 bool CUnknown0055BC50::FUN_0055F470(unsigned short uwPlayer, unsigned short uwMaster)
 {
-    char *p_cData = (char *)FUN_0049CB30(sizeof(uwMaster));
+    char *p_cData = (char *)NET_fn_p_vMalloc(sizeof(uwMaster));
 
     memset(p_cData, 0, sizeof(uwMaster));
     *(unsigned short *)p_cData = uwMaster;
     FUN_0055EC50(0xF1, uwPlayer, 0, false, p_cData, sizeof(uwMaster));
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -516,13 +516,13 @@ bool CUnknown0055BC50::FUN_0055F4B0(unsigned short uwPlayer, unsigned short uwId
 
         if (p_cScore)
         {
-            char *p_cData = (char *)FUN_0049CB30(iSize + 2);
+            char *p_cData = (char *)NET_fn_p_vMalloc(iSize + 2);
 
             *(unsigned short *)p_cData = uwId;
             memcpy(p_cData + 2, p_cScore, iSize);
             FUN_0055EC50(0xEF, uwPlayer, 0, false, p_cData, iSize + 2);
-            FUN_0049CB70(p_cScore);
-            FUN_0049CB70(p_cData);
+            NET_fn_vFree(p_cScore);
+            NET_fn_vFree(p_cData);
             return true;
         }
     }
@@ -532,13 +532,13 @@ bool CUnknown0055BC50::FUN_0055F4B0(unsigned short uwPlayer, unsigned short uwId
 /* 0x0055F540 */
 bool CUnknown0055BC50::FUN_0055F540(unsigned short uwId, const char *szName)
 {
-    char *p_cData = (char *)FUN_0049CB30(18);
+    char *p_cData = (char *)NET_fn_p_vMalloc(18);
 
     memset(p_cData, 0, 18);
     *(unsigned short *)p_cData = uwId;
     memcpy(p_cData + 2, szName, strlen(szName));
     FUN_0055ECD0(0xF3, 0, 0, false, p_cData, 18);
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }
 
@@ -547,12 +547,12 @@ bool CUnknown0055BC50::FUN_0055F5B0(unsigned short uwId)
 {
     if (m_poPlayers->FUN_00560460(uwId))
     {
-        char *p_cData = (char *)FUN_0049CB30(sizeof(uwId));
+        char *p_cData = (char *)NET_fn_p_vMalloc(sizeof(uwId));
 
         memset(p_cData, 0, sizeof(uwId));
         *(unsigned short *)p_cData = uwId;
         FUN_0055ECD0(0xF2, 0, 0, false, p_cData, sizeof(uwId));
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
         return true;
     }
     return false;
@@ -561,11 +561,11 @@ bool CUnknown0055BC50::FUN_0055F5B0(unsigned short uwId)
 /* 0x0055F610 */
 bool CUnknown0055BC50::FUN_0055F610(unsigned short uwId)
 {
-    char *p_cData = (char *)FUN_0049CB30(sizeof(uwId));
+    char *p_cData = (char *)NET_fn_p_vMalloc(sizeof(uwId));
 
     memset(p_cData, 0, sizeof(uwId));
     *(unsigned short *)p_cData = uwId;
     FUN_0055ECD0(0xF1, 0, 0, false, p_cData, sizeof(uwId));
-    FUN_0049CB70(p_cData);
+    NET_fn_vFree(p_cData);
     return true;
 }

@@ -1,14 +1,14 @@
 # The network code
 
 Read from the source, not yet from a running game. Points marked (?) wait for the two-instance runs of Phase 2.
-Names are the decompilation's; `FUN_`/`CUnknown` are being replaced (PLAN, decision 10). Bugs: `docs/BUGS.md`.
+Where the names come from: `docs/NAMES.md`; those of the library (`netgame*`) are still to be replaced. Bugs: `docs/BUGS.md`.
 
 ## Layers
 
 | Layer | Files in `src/NET` | Task |
 |---|---|---|
 | Script and engine calls | `netsession`, `netmenu`, `netpersos`, `nettext` | what `AI`, `GAM/Engine.c` and the chat call |
-| Options | `netoptions` | kind of game (`m_iMode`), names, address, port; makes and deletes the session (`DAT_0062757C`) |
+| Options | `netoptions` | kind of game (`m_iMode`), names, address, port; makes and deletes the session (`NET_g_poSession`) |
 | Session | `netserver`, `netclient`, `netlocal`, `netplayers`, `netconnection`, `netflags`, `netserverflags`, `nettextserver` | players, clock, reliable messages |
 | Shared objects | `netregistry`, `netobject`, `netsharedobj`, `netsharedvar`, `netvars`, `netvarlist`, `netsharedserver`, `netreckon` | persos and always objects with their variables |
 | Ways | `netserverway` (host), `netlanway` (client), `netlocalway` (the host's own client, in memory) | carry a session's packets |
@@ -18,20 +18,20 @@ Names are the decompilation's; `FUN_`/`CUnknown` are being replaced (PLAN, decis
 
 ## Life cycle on a LAN
 
-1. Mode 3 (`RM757` -> `FUN_0049D0E0`): `WSAStartup`, LAN list on UDP port 41000 (0xA028, confirmed as the port). The own address is that of
+1. Mode 3 (`NetSetMode` -> `fn_vSetMode`): `WSAStartup`, LAN list on UDP port 41000 (0xA028, confirmed as the port). The own address is that of
    the first interface, or of the second if the first is 127.0.0.1.
-2. `RM759` sets the player's name. `RM758` empties the list of games and broadcasts a request; only games whose session name
+2. `NetSetPlayerName` sets the player's name. `NetSearchGames` empties the list of games and broadcasts a request; only games whose session name
    equals the given one are listed.
-3. Host: `RM418` announces the game, then `FUN_0049D210(1)` makes the server (way `CUnknown00598630`, "RAYMANMP",
-   "Session_RaymanMP"). Client: `RM419` makes the client session (way `CUnknown005984E8`) with the address and port of the
+3. Host: `NetCreateGame` announces the game, then `fn_bOpenSession(1)` makes the server (way `CServerWay`, "RAYMANMP",
+   "Session_RaymanMP"). Client: `NetJoinGame` makes the client session (way `CClientWay`) with the address and port of the
    chosen game.
-4. Both wait in `FUN_0049D970`, a loop without a pause that ends when the session runs, fails, or Escape is pressed. States of
+4. Both wait in `fn_bWaitForSession`, a loop without a pause that ends when the session runs, fails, or Escape is pressed. States of
    a session: 0 start, 1 connecting, 2 waiting for the player's number, 3 running.
-5. Every frame `FUN_0049B6A0` (from `fn_vOneTrame`, and from `PC_Vignette.c` while a level loads): LAN list, receive, send.
-6. `RM421` stops the announcement, `RM761` leaves (`FUN_0049DAC0`).
+5. Every frame `NET_fn_vUpdate` (from `fn_vOneTrame`, and from `PC_Vignette.c` while a level loads): LAN list, receive, send.
+6. `NetStopAnnouncingGame` stops the announcement, `NetCloseSession` leaves (`fn_vCloseSession`).
 
-Mode 1 starts from the command line (`-GSLaunch`): `FUN_0049CE10` waits for Ubi's client, which gives name, address and port through
-shared memory. The script nodes in the level files show the LAN commands (`RM417` to `RM421`, `RM757` to `RM759`) in
+Mode 1 starts from the command line (`-GSLaunch`): `NET_fn_vWaitForLauncher` waits for Ubi's client, which gives name, address and port through
+shared memory. The script nodes in the level files show the LAN commands (`NetGetNumberOfGames` to `NetStopAnnouncingGame`, `NetSetMode` to `NetSetPlayerName`) in
 all race levels (`TribeBin`) and none in `MenuBin`. The battle levels (`FishBin`) only have the commands for shared objects.
 
 ### The LAN menu cannot be reached in Rayman M
@@ -87,7 +87,7 @@ A LAN game has no thread of its own: all sockets are non-blocking and are read f
 
 | Clock | Used for |
 |---|---|
-| `clock()` (`FUN_005426A0`) | session time, resending, ping. The client adds an offset, so that both sides have the host's time |
+| `clock()` (`NET_fn_ulGetTicks`) | session time, resending, ping. The client adds an offset, so that both sides have the host's time |
 | `QueryPerformanceCounter`, ms (`FUN_0056C850`, `FUN_0056FD90`) | library: UDP hello, own time in UDP packets |
 | `time(NULL)`, seconds | announcement every 10 s, TCP silence |
 
@@ -142,7 +142,7 @@ The game sends with mode 4: UDP, only the latest packet, no guarantee. Mode 1 (T
 
 ## Session packets
 
-`CUnknown005426B0` (`netconnection.cpp`) makes messages reliable by itself. Bits are written from the top bit down (`netbits.cpp`).
+`CReliableLink` (`netconnection.cpp`) makes messages reliable by itself. Bits are written from the top bit down (`netbits.cpp`).
 "Pieces of n" is a number in groups of n bits, the lowest first, each with a bit that says whether another follows.
 
 | Field | Bits |
@@ -194,7 +194,7 @@ To the server: text with an 8-bit length. To all: name and text, both with an 8-
 | matrix | 12:4 and 4:10 |
 | integer | size of the variable, or as many bits as the script says |
 | perso, boolean | reference, 1 bit |
-| dead reckoning (`RM753`, `netreckon`) | time 32, position 14:6, speed and one more vector 8:10 |
+| dead reckoning (`NetNewDeadReckoning`, `netreckon`) | time 32, position 14:6, speed and one more vector 8:10 |
 
 A variable is sent when it differs by more than its precision or its time (50 ms unless given) is over; a "flag" variable only when it
 changes, but reliably.
@@ -204,16 +204,16 @@ changes, but reliably.
 | Command | Effect |
 |---|---|
 | `NetGetPersoRole`, `NetGetCreationTime`, `NetGetClientID`, `NetGetPlayerID`, `NetGetCurrentTime` | as named |
-| `RM411` / `RM413` / `RM416` | state of the session / average ping / kind of game |
-| `RM414` / `RM415` | name of a player / most players |
-| `RM417`, `RM420` | number of games found, a value of one of them |
-| `RM418`, `RM419`, `RM421` | host, join, stop announcing |
-| `RM422`, `RM423`, `RM424` | receive rate, percent of repeated bits, send rate |
-| `RM731`-`RM742` | describe a shared variable: vector, real, integer, with sizes, on and off, perso, boolean |
-| `RM743` | end of the description |
-| `RM744`, `RM745` | take an object, give it up |
-| `RM753`, `RM756` | dead reckoning and its kind |
-| `RM757`-`RM761` | kind of game, look for games, player name, setting of the own game, leave |
+| `NetGetSessionState` / `NetGetAveragePing` / `NetGetMode` | state of the session / average ping / kind of game |
+| `NetGetPlayerName` / `NetGetMaxPlayers` | name of a player / most players |
+| `NetGetNumberOfGames`, `NetGetGameParameter` | number of games found, a value of one of them |
+| `NetCreateGame`, `NetJoinGame`, `NetStopAnnouncingGame` | host, join, stop announcing |
+| `NetGetReceiveRate`, `NetGetRepeatedPercent`, `NetGetSendRate` | receive rate, percent of repeated bits, send rate |
+| `NetNew...Var`, `NetActivateVar...` | describe a shared variable: vector, real, integer, with sizes, on and off, perso, boolean |
+| `NetEndDataDescription` | end of the description |
+| `NetTakeOwnership`, `NetGiveUpOwnership` | take an object, give it up |
+| `NetNewDeadReckoning`, `NetSetDeadReckoningType` | dead reckoning and its kind |
+| `NetSetMode`, `NetSearchGames`, `NetSetPlayerName`, `NetSetGameParameter`, `NetCloseSession` | kind of game, look for games, player name, setting of the own game, leave |
 | `NetNeedDataDescription`, `NetWas...Updated`, `NetIsPlayerConnected` | conditions, as named |
 
-`RM747` to `RM749`, `RM410` and `NetGetEvent` belong to the online service.
+`NetConnectOnline`, `NetDisconnectOnline`, `NetGetOnlineSession`, `NetGetNumberOfOnlineSessions` and `NetGetEvent` belong to the online service.

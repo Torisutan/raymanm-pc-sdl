@@ -2,17 +2,17 @@
 #include <stdio.h>
 #include "NET/netonline.h"
 
-void FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *);
+void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *);
 
-CUnknown005956FC *DAT_006276AC = NULL;
+CNetService *NET_g_poService = NULL;
 
-#define M_poOnline CUnknown0049E590::fn_poGetInlined()
+#define M_poOnline COnlineService::fn_poGet()
 
 /* 0x0049DC80 */
-tdstUnknown0049DC80 *FUN_0049DC80(int iError)
+tdstOnlineEvent *NET_fn_p_stNewErrorEvent(int iError)
 {
     char                 szError[24];
-    tdstUnknown0049DC80 *p_stEvent = new tdstUnknown0049DC80(-1, 0);
+    tdstOnlineEvent *p_stEvent = new tdstOnlineEvent(-1, 0);
 
     sprintf(szError, "NETERR_%02d", iError);
     p_stEvent->m_oText = szError;
@@ -20,101 +20,101 @@ tdstUnknown0049DC80 *FUN_0049DC80(int iError)
 }
 
 /* 0x0049DD90 */
-void FUN_0049DD90(unsigned char, char *, char *, char *, char *, char *, char *, char *, int)
+void NET_fn_vOnlineNothing(unsigned char, char *, char *, char *, char *, char *, char *, char *, int)
 {
 }
 
 /* 0x0049DDA0 */
-void FUN_0049DDA0(unsigned char ucResult, int iError)
+void NET_fn_vOnlineLoggedIn(unsigned char ucResult, int iError)
 {
-    tdstUnknown0049DC80 *p_stEvent;
+    tdstOnlineEvent *p_stEvent;
 
     if (ucResult == 0x26)
     {
         FUN_004A3F40();
-        p_stEvent = new tdstUnknown0049DC80(2, 20);
+        p_stEvent = new tdstOnlineEvent(2, 20);
     }
     else
-        p_stEvent = FUN_0049DC80(iError);
-    M_poOnline->FUN_0049ED10(p_stEvent);
+        p_stEvent = NET_fn_p_stNewErrorEvent(iError);
+    M_poOnline->fn_vAddEvent(p_stEvent);
 }
 
 /* 0x0049DE70 */
-void FUN_0049DE70(unsigned char ucResult, char *szAddress, unsigned short uwPort, int iError)
+void NET_fn_vOnlineConnected(unsigned char ucResult, char *szAddress, unsigned short uwPort, int iError)
 {
-    tdstUnknown0049DC80 *p_stEvent;
+    tdstOnlineEvent *p_stEvent;
 
     if (ucResult == 0x26)
     {
         FUN_004A3EF0(szAddress, uwPort);
         FUN_004A3F30((char *)M_poOnline->m_oName.c_str());
-        p_stEvent = new tdstUnknown0049DC80(2, 40);
+        p_stEvent = new tdstOnlineEvent(2, 40);
     }
     else
     {
-        p_stEvent = FUN_0049DC80(iError);
+        p_stEvent = NET_fn_p_stNewErrorEvent(iError);
         FUN_004A3F10();
     }
-    M_poOnline->FUN_0049ED10(p_stEvent);
+    M_poOnline->fn_vAddEvent(p_stEvent);
 }
 
 /* 0x0049DF60 */
-void FUN_0049DF60(unsigned char ucResult, int iError)
+void NET_fn_vOnlineListsReady(unsigned char ucResult, int iError)
 {
-    tdstUnknown0049DC80 *p_stEvent;
+    tdstOnlineEvent *p_stEvent;
 
     if (ucResult == 0x26)
     {
         FUN_004A3FE0();
         FUN_004A4000("");
-        p_stEvent = new tdstUnknown0049DC80(2, 60);
+        p_stEvent = new tdstOnlineEvent(2, 60);
     }
     else
-        p_stEvent = FUN_0049DC80(iError);
-    M_poOnline->FUN_0049ED10(p_stEvent);
+        p_stEvent = NET_fn_p_stNewErrorEvent(iError);
+    M_poOnline->fn_vAddEvent(p_stEvent);
 }
 
 /* 0x0049E040 */
-void FUN_0049E040(void)
+void NET_fn_vOnlineConnectionLost(void)
 {
-    CUnknown0049E590 *po_Online = M_poOnline;
+    COnlineService *po_Online = M_poOnline;
 
-    po_Online->FUN_0049ED10(new tdstUnknown0049DC80(1, 0));
-    po_Online->fn_vSetConnectedInlined(false);
+    po_Online->fn_vAddEvent(new tdstOnlineEvent(1, 0));
+    po_Online->fn_vSetConnected(false);
 }
 
 /* 0x0049E0E0 */
-void FUN_0049E0E0(int iId)
+void NET_fn_vOnlineSessionRemoved(int iId)
 {
-    CUnknown0049E590                                 *po_Online = M_poOnline;
-    CUnknownMap<long, tdstUnknown0049E310 *>::iterator oIt = po_Online->m_oById.find(iId);
+    COnlineService                                 *po_Online = M_poOnline;
+    CNetMap<long, tdstOnlineSession *>::iterator oIt = po_Online->m_oById.find(iId);
 
     if (oIt != po_Online->m_oById.end())
-        po_Online->fn_vDeleteInlined(oIt);
+        po_Online->fn_vDeleteSession(oIt);
 }
 
 /* 0x0049E230 */
-void FUN_0049E230(unsigned char ucResult, int iError)
+void NET_fn_vOnlineLobbyEntered(unsigned char ucResult, int iError)
 {
-    tdstUnknown0049DC80 *p_stEvent;
+    tdstOnlineEvent *p_stEvent;
 
     if (ucResult == 0x26)
     {
-        p_stEvent = new tdstUnknown0049DC80(2, 100);
-        M_poOnline->fn_vSetConnectedInlined(true);
+        p_stEvent = new tdstOnlineEvent(2, 100);
+        M_poOnline->fn_vSetConnected(true);
     }
     else
     {
-        p_stEvent = FUN_0049DC80(iError);
+        p_stEvent = NET_fn_p_stNewErrorEvent(iError);
         FUN_004A3F10();
     }
-    M_poOnline->FUN_0049ED10(p_stEvent);
+    M_poOnline->fn_vAddEvent(p_stEvent);
 }
 
 /* 0x0049E310 */
-void FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *)
+void NET_fn_vOnlineSessionFound(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *)
 {
-    tdstUnknown0049E310 *p_stSession = new tdstUnknown0049E310;
+    tdstOnlineSession *p_stSession = new tdstOnlineSession;
 
     p_stSession->m_iId = iId;
     p_stSession->m_iUnknown4 = 0;
@@ -128,124 +128,124 @@ void FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, in
     p_stSession->m_oUnknown40 = szUnknown40;
     p_stSession->m_oUnknown4C = szUnknown4C;
 
-    CUnknown0049E590 *po_Online = M_poOnline;
+    COnlineService *po_Online = M_poOnline;
     po_Online->m_oById[iId] = p_stSession;
     po_Online->m_oSessions.push_back(p_stSession);
-    po_Online->fn_vSetChangedInlined();
+    po_Online->fn_vSetChanged();
 }
 
 /* 0x0049E570 */
-void FUN_0049E570(char *, int, int, int, int, int, int, char *, int, char *, char *)
+void NET_fn_vOnlineNothing(char *, int, int, int, int, int, int, char *, int, char *, char *)
 {
 }
-void FUN_0049E570(char *, int, int, int, int, int, char *, int, char *, char *, int)
+void NET_fn_vOnlineNothing(char *, int, int, int, int, int, char *, int, char *, char *, int)
 {
 }
 
 /* 0x0049E580 */
-void FUN_0049E580(unsigned char, int, int)
+void NET_fn_vOnlineNothing(unsigned char, int, int)
 {
 }
-void FUN_0049E580(int, char *, int)
+void NET_fn_vOnlineNothing(int, char *, int)
 {
 }
-void FUN_0049E580(int, char *, char *)
+void NET_fn_vOnlineNothing(int, char *, char *)
 {
 }
-void FUN_0049E580(char *, int, unsigned char)
+void NET_fn_vOnlineNothing(char *, int, unsigned char)
 {
 }
 
 /* 0x0049F740 */
-void FUN_0049F740(unsigned char, int, char *, int)
+void NET_fn_vOnlineNothing(unsigned char, int, char *, int)
 {
 }
-void FUN_0049F740(int, char *, int, char *)
+void NET_fn_vOnlineNothing(int, char *, int, char *)
 {
 }
 
-void FUN_0054E490(int, char *)
+void NET_fn_vOnlineNothing(int, char *)
 {
 }
-void FUN_0054E490(unsigned char, int)
+void NET_fn_vOnlineNothing(unsigned char, int)
 {
 }
-void FUN_0054E490(int, int)
+void NET_fn_vOnlineNothing(int, int)
 {
 }
-void FUN_0054E490(char *, int)
+void NET_fn_vOnlineNothing(char *, int)
 {
 }
-void FUN_0054E490(int, unsigned char)
+void NET_fn_vOnlineNothing(int, unsigned char)
 {
 }
-void FUN_0056FD50(int)
+void NET_fn_vOnlineNothing(int)
 {
 }
-void FUN_00402EA0(void)
+void NET_fn_vOnlineNothing(void)
 {
 }
 
 /* 0x0049E590 */
-CUnknown0049E590::CUnknown0049E590(void) : m_bChanged(false), m_bConnected(false)
+COnlineService::COnlineService(void) : m_bChanged(false), m_bConnected(false)
 {
     FUN_004A4190();
-    FUN_004A3F50(FUN_0049DD90);
-    FUN_004A3F60(FUN_0049DE70);
-    FUN_004A3F70(FUN_0049DDA0);
-    FUN_004A3F80(FUN_0049DF60);
-    FUN_004A3F90(FUN_0054E490);
-    FUN_004A3FA0(FUN_0049E040);
-    FUN_004A3FB0(FUN_0054E490);
-    FUN_004A3FC0(FUN_0054E490);
-    FUN_004A4010(FUN_0049E580);
-    FUN_004A4020(FUN_0049F740);
-    FUN_004A4030(FUN_0049E0E0);
-    FUN_004A4040(FUN_0049E580);
-    FUN_004A4050(FUN_0049E570);
-    FUN_004A4060(FUN_0054E490);
-    FUN_004A4070(FUN_0049E580);
-    FUN_004A4080(FUN_0049E230);
-    FUN_004A4090(FUN_0054E490);
-    FUN_004A40A0(FUN_0049E580);
-    FUN_004A40B0(FUN_0049E310);
-    FUN_004A40C0(FUN_0054E490);
-    FUN_004A40D0(FUN_0049E580);
-    FUN_004A40E0(FUN_0054E490);
-    FUN_004A40F0(FUN_0054E490);
-    FUN_004A4100(FUN_0049E570);
-    FUN_004A4110(FUN_0054E490);
-    FUN_004A4120(FUN_0056FD50);
-    FUN_004A4130(FUN_0049E580);
-    FUN_004A4140(FUN_0049F740);
-    FUN_004A4150(FUN_0049E580);
-    FUN_004A4160(FUN_0054E490);
-    FUN_004A4170(FUN_0054E490);
-    FUN_004A4180(FUN_00402EA0);
+    FUN_004A3F50(NET_fn_vOnlineNothing);
+    FUN_004A3F60(NET_fn_vOnlineConnected);
+    FUN_004A3F70(NET_fn_vOnlineLoggedIn);
+    FUN_004A3F80(NET_fn_vOnlineListsReady);
+    FUN_004A3F90(NET_fn_vOnlineNothing);
+    FUN_004A3FA0(NET_fn_vOnlineConnectionLost);
+    FUN_004A3FB0(NET_fn_vOnlineNothing);
+    FUN_004A3FC0(NET_fn_vOnlineNothing);
+    FUN_004A4010(NET_fn_vOnlineNothing);
+    FUN_004A4020(NET_fn_vOnlineNothing);
+    FUN_004A4030(NET_fn_vOnlineSessionRemoved);
+    FUN_004A4040(NET_fn_vOnlineNothing);
+    FUN_004A4050(NET_fn_vOnlineNothing);
+    FUN_004A4060(NET_fn_vOnlineNothing);
+    FUN_004A4070(NET_fn_vOnlineNothing);
+    FUN_004A4080(NET_fn_vOnlineLobbyEntered);
+    FUN_004A4090(NET_fn_vOnlineNothing);
+    FUN_004A40A0(NET_fn_vOnlineNothing);
+    FUN_004A40B0(NET_fn_vOnlineSessionFound);
+    FUN_004A40C0(NET_fn_vOnlineNothing);
+    FUN_004A40D0(NET_fn_vOnlineNothing);
+    FUN_004A40E0(NET_fn_vOnlineNothing);
+    FUN_004A40F0(NET_fn_vOnlineNothing);
+    FUN_004A4100(NET_fn_vOnlineNothing);
+    FUN_004A4110(NET_fn_vOnlineNothing);
+    FUN_004A4120(NET_fn_vOnlineNothing);
+    FUN_004A4130(NET_fn_vOnlineNothing);
+    FUN_004A4140(NET_fn_vOnlineNothing);
+    FUN_004A4150(NET_fn_vOnlineNothing);
+    FUN_004A4160(NET_fn_vOnlineNothing);
+    FUN_004A4170(NET_fn_vOnlineNothing);
+    FUN_004A4180(NET_fn_vOnlineNothing);
 }
 
 /* 0x0049E930 */
-CUnknown0049E590::~CUnknown0049E590()
+COnlineService::~COnlineService()
 {
-    fv_vUnknownC();
-    fn_vUnknownInlined(m_oById);
+    fv_vDisconnect();
+    fn_vDeleteAll(m_oById);
     FUN_004A41C0();
 }
 
 /* 0x0049EBD0 */
-void CUnknown0049E590::fv_vUnknown4(void)
+void COnlineService::fv_vUpdate(void)
 {
     FUN_004A3EE0();
     FUN_004A3FD0();
     if (m_bChanged)
     {
         m_bChanged = false;
-        FUN_0049ED10(new tdstUnknown0049DC80(3, 0));
+        fn_vAddEvent(new tdstOnlineEvent(3, 0));
     }
 }
 
 /* 0x0049EC70 */
-void CUnknown0049E590::fv_vUnknown8(char *szAddress, unsigned short uwPort, char *szName, char *szPassword)
+void COnlineService::fv_vConnect(char *szAddress, unsigned short uwPort, char *szName, char *szPassword)
 {
     m_oName = szName;
     FUN_004A3EF0(szAddress, uwPort);
@@ -253,18 +253,18 @@ void CUnknown0049E590::fv_vUnknown8(char *szAddress, unsigned short uwPort, char
 }
 
 /* 0x0049ED10 */
-void CUnknown0049E590::FUN_0049ED10(tdstUnknown0049DC80 *p_stEvent)
+void COnlineService::fn_vAddEvent(tdstOnlineEvent *p_stEvent)
 {
     m_oEvents.push(p_stEvent);
 }
 
 /* 0x0049ED40 */
-bool CUnknown0049E590::fv_bUnknown18(int *p_iType, int *p_iValue, tdNetString *p_oText)
+bool COnlineService::fv_bGetEvent(int *p_iType, int *p_iValue, tdNetString *p_oText)
 {
     if (m_oEvents.empty())
         return false;
 
-    tdstUnknown0049DC80 *p_stEvent = m_oEvents.front();
+    tdstOnlineEvent *p_stEvent = m_oEvents.front();
 
     m_oEvents.pop();
     *p_iType = p_stEvent->m_iType;
@@ -275,7 +275,7 @@ bool CUnknown0049E590::fv_bUnknown18(int *p_iType, int *p_iValue, tdNetString *p
 }
 
 /* 0x0049EE60 */
-void CUnknown0049E590::fv_vUnknownC(void)
+void COnlineService::fv_vDisconnect(void)
 {
     if (m_bConnected)
     {
@@ -286,32 +286,32 @@ void CUnknown0049E590::fv_vUnknownC(void)
 }
 
 /* 0x0049EE80 */
-extern "C" void FUN_0049EE80(char *szAddress, unsigned long ulPort, char *szName, char *szPassword)
+extern "C" void NET_fn_vConnectOnline(char *szAddress, unsigned long ulPort, char *szName, char *szPassword)
 {
-    CUnknown005956FC *po_Online = new CUnknown0049E590;
+    CNetService *po_Online = new COnlineService;
 
-    po_Online->fv_vUnknown8(szAddress, ulPort, szName, szPassword);
+    po_Online->fv_vConnect(szAddress, ulPort, szName, szPassword);
 }
 
 /* 0x0049EEC0 */
-extern "C" void FUN_0049EEC0(void)
+extern "C" void NET_fn_vDisconnectOnline(void)
 {
-    if (DAT_006276AC)
+    if (NET_g_poService)
     {
-        DAT_006276AC->fv_vUnknownC();
-        if (DAT_006276AC)
-            delete DAT_006276AC;
+        NET_g_poService->fv_vDisconnect();
+        if (NET_g_poService)
+            delete NET_g_poService;
     }
 }
 
 /* 0x0049EEE0 */
-extern "C" long FUN_0049EEE0(long *p_lType, long *p_lValue, const char **p_szText)
+extern "C" long NET_fn_lGetEvent(long *p_lType, long *p_lValue, const char **p_szText)
 {
     static tdNetString s_oText;
     int iType;
     int iValue;
 
-    if (DAT_006276AC && DAT_006276AC->fv_bUnknown18(&iType, &iValue, &s_oText))
+    if (NET_g_poService && NET_g_poService->fv_bGetEvent(&iType, &iValue, &s_oText))
     {
         *p_lType = iType;
         *p_lValue = iValue;
@@ -325,15 +325,15 @@ extern "C" long FUN_0049EEE0(long *p_lType, long *p_lValue, const char **p_szTex
 }
 
 /* 0x0049EF90 */
-extern "C" long FUN_0049EF90(void)
+extern "C" long NET_fn_lGetNumberOfOnlineSessions(void)
 {
     return M_poOnline->m_oSessions.size();
 }
 
 /* 0x0049EFB0 */
-extern "C" void FUN_0049EFB0(long lSession, char *szName, long *p_lId)
+extern "C" void NET_fn_vGetOnlineSession(long lSession, char *szName, long *p_lId)
 {
-    tdstUnknown0049E310 *p_stSession = M_poOnline->m_oSessions[lSession];
+    tdstOnlineSession *p_stSession = M_poOnline->m_oSessions[lSession];
 
     memset(szName, 0, 33);
     p_stSession->m_oName.copy(szName, 32);

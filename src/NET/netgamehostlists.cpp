@@ -21,7 +21,7 @@ bool clGroup::FUN_0055FC60(unsigned short uwId)
     if (FUN_0055FD40(uwId))
         return false;
 
-    unsigned short *p_uwId = (unsigned short *)FUN_0049CB30(sizeof(unsigned short));
+    unsigned short *p_uwId = (unsigned short *)NET_fn_p_vMalloc(sizeof(unsigned short));
 
     *p_uwId = uwId;
     push_back(p_uwId);
@@ -90,9 +90,9 @@ clPlayer::clPlayer(const char *szName, unsigned short uwId, bool bInvisible)
 clPlayer::~clPlayer()
 {
     if (m_p_cUnknown20)
-        FUN_0049CB70(m_p_cUnknown20);
+        NET_fn_vFree(m_p_cUnknown20);
     if (m_p_cUnknown28)
-        FUN_0049CB70(m_p_cUnknown28);
+        NET_fn_vFree(m_p_cUnknown28);
 }
 
 /* 0x0055FF00 */

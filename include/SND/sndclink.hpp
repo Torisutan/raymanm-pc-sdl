@@ -29,7 +29,7 @@ class CLinkTypeActor;
 
 class CUnknown004659C0;
 
-struct CUnknownMap : public usnd::smap<sstring, CUnknown004659C0 *, usnd::less<sstring> >
+struct CNetMap : public usnd::smap<sstring, CUnknown004659C0 *, usnd::less<sstring> >
 {
 };
 
@@ -61,7 +61,7 @@ public:
     bool                 m_bPositioned;
     sstring              m_oInfo;
     bool                 m_b2DValid;
-    CUnknownMap          m_oUnknown8C;
+    CNetMap          m_oUnknown8C;
     CVolumeActorModifier m_oVolModifier;
     CActorProgramContext m_oContext;
 };

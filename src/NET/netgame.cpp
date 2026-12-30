@@ -9,7 +9,7 @@ bool FUN_004A3E60(char *szText)
 {
     if (szText)
     {
-        DAT_006276C8 = (char *)FUN_0049CB30(129);
+        DAT_006276C8 = (char *)NET_fn_p_vMalloc(129);
         strncpy(DAT_006276C8, szText, 129);
     }
     return NET_fn_bStartSockets();
@@ -18,7 +18,7 @@ bool FUN_004A3E60(char *szText)
 /* 0x004A3EB0 */
 bool FUN_004A3EB0(void)
 {
-    FUN_0049CB70(DAT_006276C8);
+    NET_fn_vFree(DAT_006276C8);
     DAT_006276C8 = NULL;
     return NET_fn_bStopSockets();
 }

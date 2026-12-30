@@ -1,106 +1,106 @@
 #include "NET/netshared.hpp"
 #include <stdlib.h>
 
-CUnknown00598480 *DAT_007661E4 = NULL;
+CClientSession *NET_g_poClientSession = NULL;
 
 /* 0x005479E0 */
-bool CUnknown00598460::FUN_005479E0(unsigned long ulTime)
+bool CPort::fn_bIsTimeToUpdate(unsigned long ulTime)
 {
-    if (abs((long)(ulTime - m_ulUnknownC)) >= m_ulUnknown10)
+    if (abs((long)(ulTime - m_ulLastUpdate)) >= m_ulPeriod)
     {
-        m_ulUnknownC = ulTime;
+        m_ulLastUpdate = ulTime;
         return true;
     }
     return false;
 }
 
 /* 0x00547A10 */
-CUnknown00598480::CUnknown00598480(CUnknown0059852C *po_Way) : CUnknown00598678(po_Way)
+CClientSession::CClientSession(CWay *po_Way) : CSession(po_Way)
 {
-    DAT_007661E4 = this;
+    NET_g_poClientSession = this;
 }
 
 /* 0x00547B20 */
-CUnknown00598480::~CUnknown00598480()
+CClientSession::~CClientSession()
 {
-    fn_vUnknownInlined(m_oMessages);
-    DAT_007661E4 = NULL;
+    fn_vDeleteAll(m_oPorts);
+    NET_g_poClientSession = NULL;
 }
 
 /* 0x00547AD0 */
-long CUnknown00598480::fv_lUnknown38(void)
+long CClientSession::fv_lGetTime(void)
 {
-    return FUN_00541D90();
+    return fn_ulGetTime();
 }
 
 /* 0x00547AE0 */
-long CUnknown00598480::fv_lUnknown28(void)
+long CClientSession::fv_lGetPing(void)
 {
-    return FUN_00542630();
+    return fn_ulGetPing();
 }
 
 /* 0x00547D00 */
-CUnknown005984E0 *CUnknown00598480::fv_poUnknown40(unsigned long ulPlayer, const char *szName)
+CClient *CClientSession::fv_poNewClient(unsigned long ulPlayer, const char *szName)
 {
-    return new CUnknown005984E0(szName);
+    return new CClient(szName);
 }
 
 /* 0x00547E40 */
-void CUnknown00598480::FUN_00547E40(unsigned long ulType, CUnknown00598460 *po_Message)
+void CClientSession::fn_vAddPort(unsigned long ulType, CPort *po_Message)
 {
-    m_oMessages.insert(std::pair<const unsigned long, CUnknown00598460 *>(ulType, po_Message));
-    po_Message->fn_vUnknownInlinedSession(this);
-    po_Message->fn_vUnknownInlinedType(ulType);
+    m_oPorts.insert(std::pair<const unsigned long, CPort *>(ulType, po_Message));
+    po_Message->fn_vSetSession(this);
+    po_Message->fn_vSetPortID(ulType);
 }
 
 /* 0x00547E80 */
-void CUnknown00598480::fv_vUnknown34(unsigned long ulTime, bool bUnknown)
+void CClientSession::fv_vUpdate(unsigned long ulTime, bool bSend)
 {
-    if (bUnknown)
+    if (bSend)
     {
-        for (CUnknownMap<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
+        for (CNetMap<unsigned long, CPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
         {
-            if ((*oIt).second->FUN_005479E0(ulTime))
-                (*oIt).second->fv_vUnknown0(ulTime);
+            if ((*oIt).second->fn_bIsTimeToUpdate(ulTime))
+                (*oIt).second->fv_vUpdate(ulTime);
         }
-        FUN_00541EA0();
+        fn_vSendMessages();
     }
-    CUnknown00598678::fv_vUnknown34(ulTime, bUnknown);
+    CSession::fv_vUpdate(ulTime, bSend);
 }
 
 /* 0x00547F00 */
-void CUnknown00598480::fv_vUnknown4(CUnknown00544A40 *po_Bits)
+void CClientSession::fv_vSendPacket(CBitWriter *po_Bits)
 {
-    m_poWay->fv_vUnknown20(po_Bits);
+    m_poWay->fv_vSend(po_Bits);
 }
 
 /* 0x00547F10 */
-void CUnknown00598480::fv_vUnknown8(CUnknown00544A40 *po_Bits)
+void CClientSession::fv_vSendGuaranteedPacket(CBitWriter *po_Bits)
 {
-    m_poWay->fv_vUnknown24(po_Bits);
+    m_poWay->fv_vSendGuaranteed(po_Bits);
 }
 
 /* 0x00547F20 */
-void CUnknown00598480::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
+void CClientSession::fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits)
 {
-    CUnknownMap<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.find(ulType);
+    CNetMap<unsigned long, CPort *>::iterator oIt = m_oPorts.find(ulType);
 
-    if (oIt == m_oMessages.end())
-        FUN_0054E500("Unknown port ID received");
-    (*oIt).second->fv_vUnknown4(po_Bits);
+    if (oIt == m_oPorts.end())
+        NET_fn_vThrowError("Unknown port ID received");
+    (*oIt).second->fv_vReceive(po_Bits);
 }
 
 /* 0x00547F80 */
-void CUnknown00598480::fv_vUnknown4C(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CClientSession::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    FUN_00542320(po_Bits);
+    fn_vReadPacket(po_Bits);
 }
 
 /* 0x00547F90 */
-void CUnknown00598480::fv_vUnknown5C(void)
+void CClientSession::fv_vClear(void)
 {
-    for (CUnknownMap<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
-        (*oIt).second->fv_vUnknown8();
-    FUN_00541DA0();
-    CUnknown00598678::fv_vUnknown5C();
+    for (CNetMap<unsigned long, CPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+        (*oIt).second->fv_vReset();
+    fn_vReset();
+    CSession::fv_vClear();
 }

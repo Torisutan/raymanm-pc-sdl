@@ -4,25 +4,25 @@
 #include "NET/netserver.hpp"
 #include "NET/netgameplayersapi.hpp"
 
-class CUnknown005984E8 : public CUnknown0059852C
+class CClientWay : public CWay
 {
 public:
-    CUnknown005984E8(const char *szAddress, unsigned long ulPort, const char *szName);
-    virtual ~CUnknown005984E8();
-    virtual void fv_vUnknown4(CUnknown00598678 *po_Session);
-    virtual void fv_vUnknown8(void);
-    virtual void fv_vUnknownC(void) {}
-    virtual bool fv_bUnknown10(void);
-    virtual void fv_vUnknown14(void);
-    virtual void fv_vUnknown18(void);
-    virtual void fv_vUnknown20(CUnknown00544A40 *po_Bits);
-    virtual void fv_vUnknown24(CUnknown00544A40 *po_Bits);
-    virtual void fv_vUnknown30(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown);
-    virtual void fv_vUnknown34(unsigned short uwPlayer, const char *szName);
-    virtual void fv_vUnknown38(unsigned short uwPlayer);
-    virtual void fv_vUnknown3C(void);
-    virtual void fv_vUnknown40(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes);
-    unsigned long m_ulOwn;
+    CClientWay(const char *szAddress, unsigned long ulPort, const char *szName);
+    virtual ~CClientWay();
+    virtual void fv_vOpen(CSession *po_Session);
+    virtual void fv_vClose(void);
+    virtual void fv_vStartConnection(void) {}
+    virtual bool fv_bConnect(void);
+    virtual void fv_vUpdate(void);
+    virtual void fv_vDisconnect(void);
+    virtual void fv_vSend(CBitWriter *po_Bits);
+    virtual void fv_vSendGuaranteed(CBitWriter *po_Bits);
+    virtual void fv_vConnected(unsigned short uwPlayer, unsigned char ucUnused, bool bMaster);
+    virtual void fv_vClientJoined(unsigned short uwPlayer, const char *szName);
+    virtual void fv_vClientLeft(unsigned short uwPlayer);
+    virtual void fv_vConnectionLost(void);
+    virtual void fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes);
+    unsigned long m_ulAdmin;
     tdNetString   m_oAddress;
     unsigned long m_ulPort;
 };

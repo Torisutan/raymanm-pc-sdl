@@ -1,21 +1,21 @@
 #include "NET/netserver.hpp"
 
 /* 0x00548B30 */
-CUnknown0059855C::CUnknown0059855C(void)
+CTextServerPort::CTextServerPort(void)
 {
 }
 
 /* 0x00548B90 */
-void CUnknown0059855C::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CTextServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
 {
     char szText[256];
 
-    FUN_005449C0(po_Bits, szText, sizeof(szText), 8);
+    NET_fn_uiReadText(po_Bits, szText, sizeof(szText), 8);
 
-    CUnknown005984E0 *po_Player = DAT_00766200->CUnknown00598678::fv_poUnknown8(ulPlayer);
-    CUnknown005451A0 *po_New = new CUnknown005451A0(strlen(szText) + po_Player->m_oName.size() + 4);
+    CClient *po_Player = NET_g_poServerSession->CSession::fv_poGetClient(ulPlayer);
+    CMessageBits *po_New = new CMessageBits(strlen(szText) + po_Player->m_oName.size() + 4);
 
-    FUN_00544D20(po_New, po_Player->m_oName.c_str(), 8);
-    FUN_00544D20(po_New, szText, 8);
-    fn_vUnknownInlinedSendTo(0, po_New);
+    NET_fn_vWriteText(po_New, po_Player->m_oName.c_str(), 8);
+    NET_fn_vWriteText(po_New, szText, 8);
+    fn_vSendReliableTo(0, po_New);
 }

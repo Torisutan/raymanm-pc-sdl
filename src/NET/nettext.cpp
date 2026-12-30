@@ -2,20 +2,20 @@
 #include <string.h>
 
 /* 0x0054D980 */
-CUnknown0054D980::CUnknown0054D980(void)
+CTextPort::CTextPort(void)
 {
 }
 
 /* 0x0054D9D0 */
-CUnknown0054D980::~CUnknown0054D980()
+CTextPort::~CTextPort()
 {
 }
 
 /* 0x0054D9E0 */
-void CUnknown0054D980::fv_vUnknown10(char *szText)
+void CTextPort::fv_vSendText(char *szText)
 {
-    CUnknown005451A0 *po_Bits = new CUnknown005451A0(strlen(szText) + 2);
+    CMessageBits *po_Bits = new CMessageBits(strlen(szText) + 2);
 
-    FUN_00544D20(po_Bits, szText, 8);
-    FUN_00548080(po_Bits);
+    NET_fn_vWriteText(po_Bits, szText, 8);
+    fn_vSendReliable(po_Bits);
 }

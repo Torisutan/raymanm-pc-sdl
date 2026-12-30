@@ -20,14 +20,14 @@ CORBMenu::CORBMenu(void)
 /* 0x00551400 */
 CORBMenu::~CORBMenu()
 {
-    CUnknownMap<long, CORBPage *>::iterator oPage;
-    CUnknownMap<long, CORBPage *>::iterator oPageEnd = m_oPages.end();
+    CNetMap<long, CORBPage *>::iterator oPage;
+    CNetMap<long, CORBPage *>::iterator oPageEnd = m_oPages.end();
 
     for (oPage = m_oPages.begin(); oPage != oPageEnd; ++oPage)
         delete (*oPage).second;
 
-    CUnknownMap<long, CORBWindow *>::iterator oWindow;
-    CUnknownMap<long, CORBWindow *>::iterator oWindowEnd = m_oWindows.end();
+    CNetMap<long, CORBWindow *>::iterator oWindow;
+    CNetMap<long, CORBWindow *>::iterator oWindowEnd = m_oWindows.end();
 
     for (oWindow = m_oWindows.begin(); oWindow != oWindowEnd; ++oWindow)
         delete (*oWindow).second;
@@ -36,7 +36,7 @@ CORBMenu::~CORBMenu()
 /* 0x00551630 */
 bool CORBMenu::fn_bAddPage(long lId, long lBackPage)
 {
-    CUnknownMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
+    CNetMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
 
     if (oIt != m_oPages.end())
         return false;
@@ -51,7 +51,7 @@ bool CORBMenu::fn_bAddPage(long lId, long lBackPage)
 /* 0x00551730 */
 bool CORBMenu::fn_bRemovePage(long lId)
 {
-    CUnknownMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
+    CNetMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
 
     if (oIt != m_oPages.end())
     {
@@ -71,7 +71,7 @@ bool CORBMenu::fn_bRemovePage(long lId)
 /* 0x005517C0 */
 bool CORBMenu::fn_bAddWindow(long lId)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
 
     if (oIt == m_oWindows.end())
     {
@@ -87,7 +87,7 @@ bool CORBMenu::fn_bAddWindow(long lId)
 /* 0x005518C0 */
 bool CORBMenu::fn_bRemoveWindow(long lId)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
 
     if (oIt != m_oWindows.end())
     {
@@ -106,7 +106,7 @@ bool CORBMenu::fn_bRemoveWindow(long lId)
 /* 0x00551940 */
 bool CORBMenu::fn_bAddOrbit(long lId)
 {
-    CUnknownMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
+    CNetMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
 
     if (oIt == m_oOrbits.end())
     {
@@ -125,7 +125,7 @@ bool CORBMenu::fn_bAddOrbit(long lId)
 /* 0x00551A10 */
 bool CORBMenu::fn_bRemoveOrbit(long lId)
 {
-    CUnknownMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
+    CNetMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
 
     if (oIt != m_oOrbits.end())
     {
@@ -135,7 +135,7 @@ bool CORBMenu::fn_bRemoveOrbit(long lId)
         while ((po_First = po_Element->fn_poGetFirstDisc()) != NULL)
             fn_bRemoveDisc(po_First->m_lId);
 
-        CUnknownMap<long, CORBPage *>::iterator oParent = m_oPages.find(po_Element->m_lPage);
+        CNetMap<long, CORBPage *>::iterator oParent = m_oPages.find(po_Element->m_lPage);
 
         if (oParent != m_oPages.end() && (*oParent).second->fn_bRemoveOrbit(lId))
         {
@@ -151,7 +151,7 @@ bool CORBMenu::fn_bRemoveOrbit(long lId)
 /* 0x00551AE0 */
 bool CORBMenu::fn_bAddDisc(long lId)
 {
-    CUnknownMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
+    CNetMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
 
     if (oIt == m_oDiscs.end())
     {
@@ -170,7 +170,7 @@ bool CORBMenu::fn_bAddDisc(long lId)
 /* 0x00551BB0 */
 bool CORBMenu::fn_bRemoveDisc(long lId)
 {
-    CUnknownMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
+    CNetMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
 
     if (oIt != m_oDiscs.end())
     {
@@ -183,7 +183,7 @@ bool CORBMenu::fn_bRemoveDisc(long lId)
         if (po_Element->m_hSkin)
             m_oKilled.push_back(po_Element->m_hSkin);
 
-        CUnknownMap<long, CORBOrbit *>::iterator oParent = m_oOrbits.find(po_Element->m_lOrbit);
+        CNetMap<long, CORBOrbit *>::iterator oParent = m_oOrbits.find(po_Element->m_lOrbit);
 
         if (oParent != m_oOrbits.end() && (*oParent).second->fn_bRemoveDisc(lId))
         {
@@ -199,7 +199,7 @@ bool CORBMenu::fn_bRemoveDisc(long lId)
 /* 0x00551CD0 */
 bool CORBMenu::fn_bAddButtonSet(long lId)
 {
-    CUnknownMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
+    CNetMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
 
     if (oIt == m_oButtonSets.end())
     {
@@ -218,7 +218,7 @@ bool CORBMenu::fn_bAddButtonSet(long lId)
 /* 0x00551DA0 */
 bool CORBMenu::fn_bRemoveButtonSet(long lId)
 {
-    CUnknownMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
+    CNetMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
 
     if (oIt != m_oButtonSets.end())
     {
@@ -230,7 +230,7 @@ bool CORBMenu::fn_bRemoveButtonSet(long lId)
         if (po_Element->m_hSeparator)
             m_oKilled.push_back(po_Element->m_hSeparator);
 
-        CUnknownMap<long, CORBDisc *>::iterator oParent = m_oDiscs.find(po_Element->m_lDisc);
+        CNetMap<long, CORBDisc *>::iterator oParent = m_oDiscs.find(po_Element->m_lDisc);
 
         if (oParent != m_oDiscs.end() && (*oParent).second->fn_bRemoveButtonSet(lId))
         {
@@ -246,7 +246,7 @@ bool CORBMenu::fn_bRemoveButtonSet(long lId)
 /* 0x00551EB0 */
 bool CORBMenu::fn_bAddButton(long lId)
 {
-    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
+    CNetMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt == m_oButtons.end())
     {
@@ -265,13 +265,13 @@ bool CORBMenu::fn_bAddButton(long lId)
 /* 0x00551F80 */
 bool CORBMenu::fn_bRemoveButton(long lId)
 {
-    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
+    CNetMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt != m_oButtons.end())
     {
         CORBButton *po_Element = (*oIt).second;
 
-        CUnknownMap<long, CORBButtonSet *>::iterator oParent = m_oButtonSets.find(po_Element->m_lButtonSet);
+        CNetMap<long, CORBButtonSet *>::iterator oParent = m_oButtonSets.find(po_Element->m_lButtonSet);
 
         if (oParent != m_oButtonSets.end() && (*oParent).second->fn_bRemoveButton(lId))
         {
@@ -303,7 +303,7 @@ bool CORBMenu::fn_bAddCenterButton(long lId)
 /* 0x00552100 */
 bool CORBMenu::fn_bRemoveCenterButton(long lId)
 {
-    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
+    CNetMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt != m_oButtons.end())
     {
@@ -323,7 +323,7 @@ bool CORBMenu::fn_bRemoveCenterButton(long lId)
 /* 0x00552190 */
 bool CORBMenu::fn_bSetCurrentPage(long lId)
 {
-    CUnknownMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
+    CNetMap<long, CORBPage *>::iterator oIt = m_oPages.find(lId);
 
     if (oIt != m_oPages.end())
     {
@@ -336,7 +336,7 @@ bool CORBMenu::fn_bSetCurrentPage(long lId)
 /* 0x005521E0 */
 bool CORBMenu::fn_bSetCurrentWindow(long lId)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(lId);
 
     if (oIt != m_oWindows.end())
     {
@@ -349,7 +349,7 @@ bool CORBMenu::fn_bSetCurrentWindow(long lId)
 /* 0x00552230 */
 bool CORBMenu::fn_bSetCurrentOrbit(long lId)
 {
-    CUnknownMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
+    CNetMap<long, CORBOrbit *>::iterator oIt = m_oOrbits.find(lId);
 
     if (oIt != m_oOrbits.end())
     {
@@ -362,7 +362,7 @@ bool CORBMenu::fn_bSetCurrentOrbit(long lId)
 /* 0x00552280 */
 bool CORBMenu::fn_bSetCurrentDisc(long lId)
 {
-    CUnknownMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
+    CNetMap<long, CORBDisc *>::iterator oIt = m_oDiscs.find(lId);
 
     if (oIt != m_oDiscs.end())
     {
@@ -375,7 +375,7 @@ bool CORBMenu::fn_bSetCurrentDisc(long lId)
 /* 0x005522D0 */
 bool CORBMenu::fn_bSetCurrentButtonSet(long lId)
 {
-    CUnknownMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
+    CNetMap<long, CORBButtonSet *>::iterator oIt = m_oButtonSets.find(lId);
 
     if (oIt != m_oButtonSets.end())
     {
@@ -388,7 +388,7 @@ bool CORBMenu::fn_bSetCurrentButtonSet(long lId)
 /* 0x00552320 */
 bool CORBMenu::fn_bSetCurrentButton(long lId)
 {
-    CUnknownMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
+    CNetMap<long, CORBButton *>::iterator oIt = m_oButtons.find(lId);
 
     if (oIt != m_oButtons.end())
     {
@@ -415,7 +415,7 @@ HIE_tdxHandleToSuperObject CORBMenu::fn_hGetRemovedObject(void)
 /* 0x005523B0 */
 CORBWindow *CORBMenu::fn_poGetFirstWindow(void)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.begin();
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.begin();
 
     if (oIt != m_oWindows.end())
         return m_poWindow = (*oIt).second;
@@ -425,7 +425,7 @@ CORBWindow *CORBMenu::fn_poGetFirstWindow(void)
 /* 0x005523D0 */
 CORBWindow *CORBMenu::fn_poGetNextWindow(void)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
 
     if (oIt != m_oWindows.end())
     {
@@ -439,7 +439,7 @@ CORBWindow *CORBMenu::fn_poGetNextWindow(void)
 /* 0x00552420 */
 CORBWindow *CORBMenu::fn_poGetPreviousWindow(void)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.find(m_poWindow->m_lId);
 
     if (oIt != m_oWindows.end() && oIt != m_oWindows.begin())
         return m_poWindow = (*--oIt).second;
@@ -449,7 +449,7 @@ CORBWindow *CORBMenu::fn_poGetPreviousWindow(void)
 /* 0x00552470 */
 CORBWindow *CORBMenu::fn_poGetLastWindow(void)
 {
-    CUnknownMap<long, CORBWindow *>::iterator oIt = m_oWindows.end();
+    CNetMap<long, CORBWindow *>::iterator oIt = m_oWindows.end();
 
     if (oIt != m_oWindows.begin())
         return m_poWindow = (*--oIt).second;

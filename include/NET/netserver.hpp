@@ -4,186 +4,186 @@
 #include "NET/netshared.hpp"
 
 
-class CUnknown0054D5D0
+class CControlListener
 {
 public:
-    virtual void fv_vUnknown0(void) = 0;
-    virtual void fv_vUnknown4(void) = 0;
+    virtual void fv_vConnected(void) = 0;
+    virtual void fv_vStillConnected(void) = 0;
 };
 
-class CUnknown00598620 : public CUnknown00598460
+class CControlPort : public CPort
 {
 public:
-    CUnknown00598620(class CUnknown0054D5D0 *po_Unknown18);
-    virtual void fv_vUnknown0(unsigned long ulTime);
-    virtual void fv_vUnknown4(CUnknown00544800 *po_Bits);
-    virtual void fv_vUnknown8(void);
-    virtual ~CUnknown00598620();
-    void FUN_0054CF80(const CUnknown0054CEA0 &r_oFlags);
-    CUnknown0054CEA0        m_oFlags;
-    class CUnknown0054D5D0 *m_poUnknown18;
-    bool                    m_bUnknown1C;
+    CControlPort(class CControlListener *po_Listener);
+    virtual void fv_vUpdate(unsigned long ulTime);
+    virtual void fv_vReceive(CBitReader *po_Bits);
+    virtual void fv_vReset(void);
+    virtual ~CControlPort();
+    void fn_vSetGroups(const CNetGroups &r_oFlags);
+    CNetGroups        m_oFlags;
+    class CControlListener *m_poListener;
+    bool                    m_bConnected;
 };
 
-class CUnknown005956C0;
+class CServerPort;
 
-class CUnknown005986F0 : public CUnknown00598678
+class CServerSession : public CSession
 {
 public:
-    CUnknown005986F0(CUnknown0059852C *po_Way);
-    virtual ~CUnknown005986F0();
-    virtual void fv_vUnknown34(unsigned long ulTime, bool bUnknown);
-    virtual long fv_lUnknown38(void);
-    virtual void fv_vUnknown3C(unsigned long ulPlayer, const char *szName);
-    virtual CUnknown005984E0 *fv_poUnknown40(unsigned long ulPlayer, const char *szName);
-    virtual void fv_vUnknown44(unsigned long ulPlayer);
-    virtual void fv_vUnknown48(void);
-    virtual void fv_vUnknown4C(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
-    virtual void fv_vUnknown50(unsigned long ulPlayer);
-    virtual void fv_vUnknown54(unsigned long ulPlayer);
-    long FUN_0054EB10(unsigned long ulPlayer);
-    void FUN_0054EB40(unsigned long ulPlayer);
-    unsigned long fn_ulUnknownInlinedServer(void) { return m_ulUnknown30; }
-    void FUN_0054ECC0(unsigned long ulType, CUnknown005956C0 *po_Handler);
-    void FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2);
-    void FUN_0054F040(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
-    CUnknown005956C0 *FUN_0054F170(unsigned long ulType);
-    CUnknownMap<unsigned long, CUnknown005956C0 *> m_oHandlers;
-    unsigned long m_ulUnknown30;
-    short         m_awPlayers[4];
-    void fn_vUnknownInlinedClear(void)
+    CServerSession(CWay *po_Way);
+    virtual ~CServerSession();
+    virtual void fv_vUpdate(unsigned long ulTime, bool bSend);
+    virtual long fv_lGetTime(void);
+    virtual void fv_vAddClient(unsigned long ulPlayer, const char *szName);
+    virtual CClient *fv_poNewClient(unsigned long ulPlayer, const char *szName);
+    virtual void fv_vRemoveClient(unsigned long ulPlayer);
+    virtual void fv_vConnectionLost(void);
+    virtual void fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits);
+    virtual void fv_vAddAdministrator(unsigned long ulPlayer);
+    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer);
+    long fn_lGiveNumber(unsigned long ulPlayer);
+    void fn_vTakeNumberBack(unsigned long ulPlayer);
+    unsigned long fn_ulGetAdministrator(void) { return m_ulAdministrator; }
+    void fn_vAddServerPort(unsigned long ulType, CServerPort *po_Handler);
+    void fn_vSendUnreliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife);
+    void fn_vSendReliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits);
+    CServerPort *fn_poGetServerPort(unsigned long ulType);
+    CNetMap<unsigned long, CServerPort *> m_oPorts;
+    unsigned long m_ulAdministrator;
+    short         m_awClientOfPlayer[4];
+    void fn_vClearNumbers(void)
     {
         for (long i = 0; i < 4; i++)
-            m_awPlayers[i] = -1;
+            m_awClientOfPlayer[i] = -1;
     }
 };
 
-class CUnknown005986D8 : public CUnknown005984E0, public CUnknown005426B0
+class CServerClient : public CClient, public CReliableLink
 {
 public:
-    CUnknown005986D8(unsigned long ulPlayer, const char *szName, CUnknown005986F0 *po_Server, CUnknown0059852C *po_Way);
-    virtual ~CUnknown005986D8();
-    virtual void fv_vUnknown4(CUnknown00544A40 *po_Bits);
-    virtual void fv_vUnknown8(CUnknown00544A40 *po_Bits);
-    virtual void fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits);
-    CUnknown005986F0 *m_poServer;
-    unsigned long     m_ulPlayer;
-    CUnknown0059852C *m_poWay;
+    CServerClient(unsigned long ulPlayer, const char *szName, CServerSession *po_Server, CWay *po_Way);
+    virtual ~CServerClient();
+    virtual void fv_vSendPacket(CBitWriter *po_Bits);
+    virtual void fv_vSendGuaranteedPacket(CBitWriter *po_Bits);
+    virtual void fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits);
+    CServerSession *m_poServer;
+    unsigned long     m_ulNumber;
+    CWay *m_poWay;
 };
 
-class CUnknown00598750 : public CUnknown0059852C
+class CLocalWay : public CWay
 {
 public:
-    CUnknown00598750(void);
-    virtual ~CUnknown00598750();
-    virtual void fv_vUnknown4(CUnknown00598678 *po_Session);
-    virtual void fv_vUnknownC(void) {}
-    virtual bool fv_bUnknown10(void) { return true; }
-    virtual void fv_vUnknown14(void);
-    virtual void fv_vUnknown18(void) {}
-    virtual void fv_vUnknown20(CUnknown00544A40 *po_Bits);
-    virtual void fv_vUnknown28(unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
-    void FUN_0054F570(unsigned char *p_ucData, unsigned int uiNbBytes);
-    void fn_vUnknownInlinedOther(CUnknown00598750 *po_Other) { m_poOther = po_Other; }
-    CUnknownVector<unsigned char> m_oData;
-    CUnknown00598750           *m_poOther;
+    CLocalWay(void);
+    virtual ~CLocalWay();
+    virtual void fv_vOpen(CSession *po_Session);
+    virtual void fv_vStartConnection(void) {}
+    virtual bool fv_bConnect(void) { return true; }
+    virtual void fv_vUpdate(void);
+    virtual void fv_vDisconnect(void) {}
+    virtual void fv_vSend(CBitWriter *po_Bits);
+    virtual void fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits);
+    void fn_vPutData(unsigned char *p_ucData, unsigned int uiNbBytes);
+    void fn_vSetOther(CLocalWay *po_Other) { m_poOther = po_Other; }
+    CNetVector<unsigned char> m_oData;
+    CLocalWay           *m_poOther;
 };
 
-class CUnknown005985C0 : public CUnknown005986F0
+class CHostSession : public CServerSession
 {
 public:
-    CUnknown005985C0(CUnknown0059852C *po_Way);
-    virtual ~CUnknown005985C0();
-    virtual long fv_lUnknown4(unsigned long ulPlayer);
-    virtual CUnknown005984E0 *fv_poUnknown8(unsigned long ulPlayer);
-    virtual bool fv_bUnknownC(unsigned long ulPlayer);
-    virtual long fv_lUnknown10(void);
-    virtual long fv_lUnknown14(void);
-    virtual void fv_vUnknown18(unsigned long ulUnknown);
-    virtual long fv_lUnknown1C(unsigned long ulPlayer);
-    virtual long fv_lUnknown20(unsigned long ulUnknown);
-    virtual bool fv_bUnknown24(void);
-    virtual long fv_lUnknown28(void);
-    virtual int fv_iUnknown2C(void);
-    virtual bool fv_bUnknown30(void);
-    virtual void fv_vUnknown34(unsigned long ulTime, bool bUnknown);
-    virtual void fv_vUnknown3C(unsigned long ulPlayer, const char *szName);
-    virtual CUnknown005984E0 *fv_poUnknown40(unsigned long ulPlayer, const char *szName);
-    void FUN_0054CDC0(unsigned long ulType, CUnknown005956C0 *po_Handler, CUnknown00598460 *po_Message);
-    CUnknown00598480 m_oSession;
-    CUnknown00598750 m_oWay;
+    CHostSession(CWay *po_Way);
+    virtual ~CHostSession();
+    virtual long fv_lGetRank(unsigned long ulPlayer);
+    virtual CClient *fv_poGetClient(unsigned long ulPlayer);
+    virtual bool fv_bIsConnected(unsigned long ulPlayer);
+    virtual long fv_lGetClientID(void);
+    virtual long fv_lGetPlayerID(void);
+    virtual void fv_vSetPlayerID(unsigned long ulPlayer);
+    virtual long fv_lGetPlayerOfClient(unsigned long ulPlayer);
+    virtual long fv_lGetClientOfPlayer(unsigned long ulPlayer);
+    virtual bool fv_bIsMaster(void);
+    virtual long fv_lGetPing(void);
+    virtual int fv_iConnect(void);
+    virtual bool fv_bDisconnect(void);
+    virtual void fv_vUpdate(unsigned long ulTime, bool bSend);
+    virtual void fv_vAddClient(unsigned long ulPlayer, const char *szName);
+    virtual CClient *fv_poNewClient(unsigned long ulPlayer, const char *szName);
+    void fn_vAddPorts(unsigned long ulType, CServerPort *po_Handler, CPort *po_Message);
+    CClientSession m_oSession;
+    CLocalWay m_oWay;
 };
 
-class CUnknown00547710 : public CUnknown0054CEA0
+class CClientGroups : public CNetGroups
 {
 public:
-    CUnknown00547710(void) {}
-    void fn_vUnknownInlinedSet(CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) { m_ulFlags = po_New->m_ulFlags; }
+    CClientGroups(void) {}
+    void fn_vSet(CClientGroups *po_Old, CNetGroups *po_New) { m_ulFlags = po_New->m_ulFlags; }
 };
 
-extern CUnknown005986F0 *DAT_00766200;
+extern CServerSession *NET_g_poServerSession;
 
-class CUnknown005956C0
+class CServerPort
 {
 public:
-    NET_M_UnknownNewDelete
-    CUnknown005956C0(void) : m_ulUnknown8(0), m_ulUnknownC(100) {}
-    void fn_vUnknownInlinedType(unsigned long ulType) { m_ulType = ulType; }
-    virtual void fv_vUnknown0(unsigned long ulTime) {}
-    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits) = 0;
-    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) = 0;
-    virtual void fv_vUnknownC(unsigned long ulPlayer) = 0;
-    virtual void fv_vUnknown10(unsigned long ulPlayer) = 0;
-    virtual void fv_vUnknown14(unsigned long ulPlayer) = 0;
-    virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) {}
-    virtual ~CUnknown005956C0() {}
-    bool FUN_0054E610(unsigned long ulTime);
-    void fn_vUnknownInlinedSendTo(unsigned long ulPlayer, CUnknown00544A40 *po_Bits) { DAT_00766200->FUN_0054F040(m_ulType, ulPlayer, po_Bits); }
-    void FUN_0054B610(unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2) { DAT_00766200->FUN_0054EE10(m_ulType, ulPlayer, po_Bits, ulUnknown1, ulUnknown2); }
-    unsigned long m_ulType;
-    unsigned long m_ulUnknown8;
-    unsigned long m_ulUnknownC;
+    NET_M_NewDelete
+    CServerPort(void) : m_ulLastUpdate(0), m_ulPeriod(100) {}
+    void fn_vSetPortID(unsigned long ulType) { m_ulPortID = ulType; }
+    virtual void fv_vUpdate(unsigned long ulTime) {}
+    virtual void fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits) = 0;
+    virtual void fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber) = 0;
+    virtual void fv_vRemoveClient(unsigned long ulPlayer) = 0;
+    virtual void fv_vAddAdministrator(unsigned long ulPlayer) = 0;
+    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer) = 0;
+    virtual void fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New) {}
+    virtual ~CServerPort() {}
+    bool fn_bIsTimeToUpdate(unsigned long ulTime);
+    void fn_vSendReliableTo(unsigned long ulPlayer, CBitWriter *po_Bits) { NET_g_poServerSession->fn_vSendReliable(m_ulPortID, ulPlayer, po_Bits); }
+    void fn_vSendUnreliableTo(unsigned long ulPlayer, CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife) { NET_g_poServerSession->fn_vSendUnreliable(m_ulPortID, ulPlayer, po_Bits, ulPriority, ulLife); }
+    unsigned long m_ulPortID;
+    unsigned long m_ulLastUpdate;
+    unsigned long m_ulPeriod;
 };
 
-template <class T> class CUnknown0059859C : public CUnknown005956C0
+template <class T> class CServerPortOfClients : public CServerPort
 {
 public:
-    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) { m_oPlayers.insert(std::pair<const unsigned long, T *>(ulPlayer, new T)); }
-    virtual void fv_vUnknownC(unsigned long ulPlayer)
+    virtual void fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber) { m_oClients.insert(std::pair<const unsigned long, T *>(ulPlayer, new T)); }
+    virtual void fv_vRemoveClient(unsigned long ulPlayer)
     {
-        typename CUnknownMap<unsigned long, T *>::iterator oIt = m_oPlayers.find(ulPlayer);
+        typename CNetMap<unsigned long, T *>::iterator oIt = m_oClients.find(ulPlayer);
 
         delete (*oIt).second;
-        m_oPlayers.erase(oIt);
+        m_oClients.erase(oIt);
     }
-    virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) { fn_poUnknownInlinedPlayer(ulPlayer)->fn_vUnknownInlinedSet(po_Old, po_New); }
-    T *fn_poUnknownInlinedPlayer(unsigned long ulPlayer) { return (*m_oPlayers.find(ulPlayer)).second; }
-    CUnknownMap<unsigned long, T *> m_oPlayers;
+    virtual void fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New) { fn_poGetClient(ulPlayer)->fn_vSet(po_Old, po_New); }
+    T *fn_poGetClient(unsigned long ulPlayer) { return (*m_oClients.find(ulPlayer)).second; }
+    CNetMap<unsigned long, T *> m_oClients;
 };
 
-class CUnknown005956A0 : public CUnknown0059859C<CUnknown00547710>
+class CControlServerPort : public CServerPortOfClients<CClientGroups>
 {
 public:
-    virtual void fv_vUnknown0(unsigned long ulTime);
-    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
-    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown);
-    virtual void fv_vUnknown10(unsigned long ulPlayer);
-    virtual void fv_vUnknown14(unsigned long ulPlayer) { fv_vUnknownC(ulPlayer); }
+    virtual void fv_vUpdate(unsigned long ulTime);
+    virtual void fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits);
+    virtual void fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber);
+    virtual void fv_vAddAdministrator(unsigned long ulPlayer);
+    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer) { fv_vRemoveClient(ulPlayer); }
 };
 
-class CUnknown0059855C : public CUnknown005956C0
+class CTextServerPort : public CServerPort
 {
 public:
-    CUnknown0059855C(void);
-    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
-    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) {}
-    virtual void fv_vUnknownC(unsigned long ulPlayer) {}
-    virtual void fv_vUnknown10(unsigned long ulPlayer) {}
-    virtual void fv_vUnknown14(unsigned long ulPlayer) {}
+    CTextServerPort(void);
+    virtual void fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits);
+    virtual void fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber) {}
+    virtual void fv_vRemoveClient(unsigned long ulPlayer) {}
+    virtual void fv_vAddAdministrator(unsigned long ulPlayer) {}
+    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer) {}
 };
 
-extern CUnknown00598620 *DAT_007661F4;
+extern CControlPort *NET_g_poControlPort;
 
-CUnknown00544A40 *FUN_0054CED0(CUnknown00544A40 *po_Bits, const CUnknown0054CEA0 &r_oFlags);
+CBitWriter *NET_fn_poWriteGroups(CBitWriter *po_Bits, const CNetGroups &r_oFlags);
 
 #endif

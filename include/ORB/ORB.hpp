@@ -11,13 +11,13 @@ extern "C"
 #include "GAM.h"
 }
 
-template <class T> class CUnknownList : public std::list<T, CUnknownAllocator<T> >
+template <class T> class CUnknownList : public std::list<T, CNetAllocator<T> >
 {
 public:
     CUnknownList(void) {}
 };
 
-class CORBButton : public CUnknownNetMemory
+class CORBButton : public CNetMemory
 {
 public:
     CORBButton(long lId, long lButtonSet);
@@ -47,7 +47,7 @@ public:
     MTH3D_tdstVector m_stIconBasePoint;
 };
 
-class CORBButtonSet : public CUnknownNetMemory
+class CORBButtonSet : public CNetMemory
 {
 public:
     CORBButtonSet(long lId, long lDisc);
@@ -69,7 +69,7 @@ public:
     CUnknownList<CORBButton *>::iterator m_oIt;
 };
 
-class CORBDisc : public CUnknownNetMemory
+class CORBDisc : public CNetMemory
 {
 public:
     CORBDisc(long lId, long lOrbit);
@@ -96,7 +96,7 @@ public:
     MTH2D_tdstVector                         m_a108_stIcon[108];
 };
 
-class CORBOrbit : public CUnknownNetMemory
+class CORBOrbit : public CNetMemory
 {
 public:
     CORBOrbit(long lId, long lPage);
@@ -117,7 +117,7 @@ public:
     CUnknownList<CORBDisc *>::iterator m_oIt;
 };
 
-class CORBPage : public CUnknownNetMemory
+class CORBPage : public CNetMemory
 {
 public:
     CORBPage(long lId, long lBackPage);
@@ -136,7 +136,7 @@ public:
     CORBOrbit *m_poOrbit;
 };
 
-class CORBWindow : public CUnknownNetMemory
+class CORBWindow : public CNetMemory
 {
 public:
     CORBWindow(long lId);
@@ -181,12 +181,12 @@ public:
     CORBWindow *fn_poGetNextWindow(void);
     CORBWindow *fn_poGetPreviousWindow(void);
     CORBWindow *fn_poGetLastWindow(void);
-    CUnknownMap<long, CORBPage *>      m_oPages;
-    CUnknownMap<long, CORBOrbit *>      m_oOrbits;
-    CUnknownMap<long, CORBDisc *>      m_oDiscs;
-    CUnknownMap<long, CORBButtonSet *>      m_oButtonSets;
-    CUnknownMap<long, CORBButton *>      m_oButtons;
-    CUnknownMap<long, CORBWindow *>      m_oWindows;
+    CNetMap<long, CORBPage *>      m_oPages;
+    CNetMap<long, CORBOrbit *>      m_oOrbits;
+    CNetMap<long, CORBDisc *>      m_oDiscs;
+    CNetMap<long, CORBButtonSet *>      m_oButtonSets;
+    CNetMap<long, CORBButton *>      m_oButtons;
+    CNetMap<long, CORBWindow *>      m_oWindows;
     CORBPage                        *m_poPage;
     CORBOrbit                        *m_poOrbit;
     CORBDisc                        *m_poDisc;

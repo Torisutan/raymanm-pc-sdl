@@ -173,7 +173,11 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       503 `Unknown_xx`, 138 `CUnknown`, 26 files named by address, 30 `..Inlined` copies, 26 `goto`
   - [x] a tool that renames from a list and compares the compiled code before and after (`tools/rename.py`, `docs/NAMES.md`)
   - [ ] what can be named mechanically: script commands, tables of functions, names the program itself holds, the same functions in the Rayman 2 port
-  - [ ] `NET` (965 functions; before step 3, which works on it), then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, `ORB` 149, the small ones
+  - [ ] `NET` (965 functions; before step 3, which works on it):
+    - [x] names: the engine's side and the script commands
+    - [ ] clean-up of the engine's side: copies of inlined functions, members nobody reads
+    - [ ] names and clean-up: the library (`netgame*`)
+  - [ ] then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, the small ones
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's

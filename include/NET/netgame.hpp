@@ -80,7 +80,7 @@ public:
     void FUN_004A63B0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *));
     void FUN_004A63C0(void (*pf_vUnknown)(int, int));
     void FUN_004A63D0(void (*pf_vUnknown)(unsigned char, int, int));
-    void FUN_004A5EA0(void (*pf_vUnknown)(unsigned char, int));
+    void fn_vSetPort(void (*pf_vUnknown)(unsigned char, int));
     void FUN_004A5EB0(void (*pf_vUnknown)(int, char *));
     void FUN_004A5EC0(void (*pf_vUnknown)(int, char *, char *));
     void FUN_004A5ED0(void (*pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));

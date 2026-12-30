@@ -4,7 +4,7 @@
 /* 0x00576530 */
 clMemoryElement::clMemoryElement(void)
 {
-    m_p_cBuffer = (char *)FUN_0049CB30(C_iSize);
+    m_p_cBuffer = (char *)NET_fn_p_vMalloc(C_iSize);
     m_iRead = 0;
     m_iWrite = 0;
     m_bError = m_p_cBuffer == NULL;
@@ -14,7 +14,7 @@ clMemoryElement::clMemoryElement(void)
 clMemoryElement::~clMemoryElement()
 {
     if (m_p_cBuffer)
-        FUN_0049CB70(m_p_cBuffer);
+        NET_fn_vFree(m_p_cBuffer);
 }
 
 /* 0x00576590 */

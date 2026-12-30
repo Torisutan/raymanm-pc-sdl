@@ -190,16 +190,16 @@ bool CUnknown0056DC80::FUN_0056E450(clMessage *po_Message, int iUnknown1, int iU
             {
                 po_Game = (clGameMessage *)po_Message;
                 iSize = po_Game->m_iSize;
-                p_iBuffer = (int *)FUN_0049CB30(iSize + 8);
+                p_iBuffer = (int *)NET_fn_p_vMalloc(iSize + 8);
                 p_iBuffer[0] = iUnknown1;
                 p_iBuffer[1] = iUnknown2;
                 memcpy(&p_iBuffer[2], po_Game->m_p_ucData, iSize);
                 iSize += 8;
                 po_New = new clGameMessage(po_Game->m_wSender, po_Game->m_ucType, po_Game->m_ucUnknownA, (char *)p_iBuffer, iSize);
-                FUN_0049CB70(p_iBuffer);
+                NET_fn_vFree(p_iBuffer);
                 p_cData = po_New->fv_p_cUnknown1(&iSize);
                 m_poUDP->FUN_00554F20(p_cData, iSize, ulAddress, uwPort);
-                FUN_0049CB70(p_cData);
+                NET_fn_vFree(p_cData);
                 delete po_New;
                 return true;
             }
@@ -241,21 +241,21 @@ clMessage *CUnknown0056DC80::FUN_0056E5C0(int *p_iUnknown0, int *p_iUnknown1, un
             {
             case 0:
                 po_Message = FUN_00570440(p_cData);
-                FUN_0049CB70(p_cData);
+                NET_fn_vFree(p_cData);
                 return po_Message;
             case 1:
                 po_Game = FUN_00572360(p_cData);
                 *p_iUnknown0 = ((int *)po_Game->m_p_ucData)[0];
                 *p_iUnknown1 = ((int *)po_Game->m_p_ucData)[1];
-                p_ucData = (unsigned char *)FUN_0049CB30(iSize - 8);
+                p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize - 8);
                 po_Game->m_iSize -= 8;
                 memcpy(p_ucData, po_Game->m_p_ucData + 8, po_Game->m_iSize);
-                FUN_0049CB70(po_Game->m_p_ucData);
+                NET_fn_vFree(po_Game->m_p_ucData);
                 po_Game->m_p_ucData = p_ucData;
-                FUN_0049CB70(p_cData);
+                NET_fn_vFree(p_cData);
                 return po_Game;
             }
-            FUN_0049CB70(p_cData);
+            NET_fn_vFree(p_cData);
         }
     }
     return NULL;
@@ -326,18 +326,18 @@ bool CUnknown0056DC80::FUN_0056E890(void)
             return false;
         if (m_poProtocol->m_oReceived.m_iSize < iSize)
             return true;
-        p_cData = (char *)FUN_0049CB30(iSize);
+        p_cData = (char *)NET_fn_p_vMalloc(iSize);
         if (!m_poProtocol->m_oReceived.FUN_005767D0(iSize, p_cData))
         {
-            FUN_0049CB70(p_cData);
+            NET_fn_vFree(p_cData);
             return false;
         }
         if (!m_oReceived.FUN_00572880(0, p_cData))
         {
-            FUN_0049CB70(p_cData);
+            NET_fn_vFree(p_cData);
             return false;
         }
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
     }
 }
 
@@ -357,7 +357,7 @@ bool CUnknown0056DC80::FUN_0056E930(void)
         bOk = m_poProtocol->FUN_00575AE0(p_cData, iSize);
         if (bOk)
             m_oToSend.FUN_00572EA0(iSize);
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
     }
     return true;
 }

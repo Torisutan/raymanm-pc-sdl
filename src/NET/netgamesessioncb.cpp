@@ -213,7 +213,7 @@ void clSessionCB::fv_vUnknown26(int iUnknown0, char *szUnknown1)
 }
 
 /* 0x004A5EA0 */
-void clSessionCB::FUN_004A5EA0(void (*pf_vUnknown)(unsigned char, int))
+void clSessionCB::fn_vSetPort(void (*pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown8 = pf_vUnknown;
 }

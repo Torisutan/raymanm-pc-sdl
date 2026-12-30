@@ -9,7 +9,7 @@ clField::clField(const char *szName, int iType, const void *p_vData, int iSize)
 {
     strcpy(m_a32_cName, szName);
     m_iType = iType;
-    m_p_cData = (char *)FUN_0049CB30(iSize);
+    m_p_cData = (char *)NET_fn_p_vMalloc(iSize);
     memcpy(m_p_cData, p_vData, iSize);
     m_iSize = iSize;
 }
@@ -18,7 +18,7 @@ clField::clField(const char *szName, int iType, const void *p_vData, int iSize)
 clField::~clField()
 {
     if (m_p_cData)
-        FUN_0049CB70(m_p_cData);
+        NET_fn_vFree(m_p_cData);
 }
 
 /* 0x00564380 */
@@ -84,7 +84,7 @@ void clFieldList::FUN_00564560(const char *szName, int iType, const char *szValu
 
         po_Field = new clField(szName, iType, p_cBytes, iSize);
         push_back(po_Field);
-        FUN_0049CB70(p_cBytes);
+        NET_fn_vFree(p_cBytes);
         break;
     }
     }
@@ -124,22 +124,22 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
         {
             po_Data->FUN_005580B0(&oData, iPos);
 
-            char *p_cBytes = (char *)FUN_0049CB30(oData.size());
+            char *p_cBytes = (char *)NET_fn_p_vMalloc(oData.size());
 
             std::copy(oData.begin(), oData.end(), p_cBytes);
             (*oIt)->FUN_005643D0(p_cBytes, oData.size());
-            FUN_0049CB70(p_cBytes);
+            NET_fn_vFree(p_cBytes);
             break;
         }
         case 4:
         {
             po_Data->FUN_005580B0(&oData, iPos);
 
-            char *p_cBytes = (char *)FUN_0049CB30(oData.size());
+            char *p_cBytes = (char *)NET_fn_p_vMalloc(oData.size());
 
             std::copy(oData.begin(), oData.end(), p_cBytes);
             (*oIt)->FUN_00564380(p_cBytes);
-            FUN_0049CB70(p_cBytes);
+            NET_fn_vFree(p_cBytes);
             break;
         }
         }
@@ -156,7 +156,7 @@ char *clFieldList::FUN_005648D0(int *p_iSize)
     for (oIt = begin(); oIt != end(); ++oIt)
         iSize += (*oIt)->m_iSize;
 
-    char *p_cData = (char *)FUN_0049CB30(iSize);
+    char *p_cData = (char *)NET_fn_p_vMalloc(iSize);
 
     iSize = 0;
     for (oIt = begin(); oIt != end(); ++oIt)
@@ -184,7 +184,7 @@ bool clFieldList::FUN_00564950(const char *p_cData)
 /* 0x00564990 */
 char *clFieldList::FUN_00564990(char *szBytes)
 {
-    char *szCopy = (char *)FUN_0049CB30(strlen(szBytes) + 1);
+    char *szCopy = (char *)NET_fn_p_vMalloc(strlen(szBytes) + 1);
     int   iNb;
 
     strcpy(szCopy, szBytes);
@@ -194,7 +194,7 @@ char *clFieldList::FUN_00564990(char *szBytes)
         iNb++;
     while (strtok(NULL, "-"));
 
-    char *p_cPos = (char *)FUN_0049CB30(iNb);
+    char *p_cPos = (char *)NET_fn_p_vMalloc(iNb);
     char *p_cBytes = p_cPos;
 
     strcpy(szBytes, szCopy);
@@ -207,6 +207,6 @@ char *clFieldList::FUN_00564990(char *szBytes)
         szPart = strtok(NULL, "-");
     } while (szPart);
     strcpy(szBytes, szCopy);
-    FUN_0049CB70(szCopy);
+    NET_fn_vFree(szCopy);
     return p_cBytes;
 }

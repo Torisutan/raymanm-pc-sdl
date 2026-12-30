@@ -126,12 +126,12 @@ void fn_vChooseTheGoodInit(void)
     switch (g_stEngineStructure.eEngineMode)
     {
     case 10:
-        FUN_0049B370();
+        NET_fn_lInit();
         FUN_00402EA0();
         FUN_00402EA0("Game communicating with GS Client !");
         p_fn_vEngine = (void (*)(int))FUN_00402EA0;
         p_fn_vDisplayAll = (void (*)(unsigned char))FUN_00402EA0;
-        FUN_0049CE10();
+        NET_fn_vWaitForLauncher();
         bGSClient = 1;
         g_stEngineStructure.eEngineMode = 1;
     case 1:
@@ -139,7 +139,7 @@ void fn_vChooseTheGoodInit(void)
         if (!bGSClient)
         {
             FUN_00402EA0();
-            FUN_0049B370();
+            NET_fn_lInit();
         }
         fn_vFreeNextLevelName();
         fn_vChangeEngineMode(3);
@@ -238,7 +238,7 @@ void fn_vOneTrame(void)
     unsigned char uc_ViewPortIndex;
 
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
-    FUN_0049B6A0();
+    NET_fn_vUpdate();
     if (!fn_bEndOfGame())
     {
         p_fn_vEngine(0);

@@ -9,116 +9,115 @@
 #include "NET/netsession.h"
 
 
-static tdstUnknown0049B360 DAT_00627694(255);
-CUnknown006275C0 DAT_006275C0;
-CUnknown006275C0 *DAT_00627698 = NULL;
+CNetOptions NET_g_oOptions;
+CNetOptions *NET_g_poOptions = NULL;
 
 /* 0x0049CFD0 */
-CUnknown006275C0 *FUN_0049CFD0(void)
+CNetOptions *NET_fn_poGetOptions(void)
 {
-    return DAT_00627698;
+    return NET_g_poOptions;
 }
 
 /* 0x0049CFE0 */
-CUnknown006275C0::CUnknown006275C0(void)
+CNetOptions::CNetOptions(void)
 {
-    DAT_00627698 = this;
-    FUN_0049D110();
+    NET_g_poOptions = this;
+    fn_vReset();
 }
 
 /* 0x0049D000 */
-CUnknown006275C0::~CUnknown006275C0()
+CNetOptions::~CNetOptions()
 {
-    FUN_0049D160(m_iMode);
-    DAT_00627698 = NULL;
+    fn_vCloseMode(m_iMode);
+    NET_g_poOptions = NULL;
 }
 
 /* 0x0049D020 */
-int CUnknown006275C0::FUN_0049D020(void)
+int CNetOptions::fn_iGetFramesToSkip(void)
 {
-    return m_iUnknownAC;
+    return m_iFramesToSkip;
 }
 
 /* 0x0049D030 */
-void CUnknown006275C0::FUN_0049D030(const char *szText)
+void CNetOptions::fn_vSetAddress(const char *szText)
 {
-    strcpy(m_szUnknown5, szText);
+    strcpy(m_szAddress, szText);
 }
 
 /* 0x0049D050 */
-char *CUnknown006275C0::FUN_0049D050(void)
+char *CNetOptions::fn_szGetAddress(void)
 {
-    return m_szUnknown5;
+    return m_szAddress;
 }
 
 /* 0x0049D060 */
-int CUnknown006275C0::FUN_0049D060(void)
+int CNetOptions::fn_iGetPort(void)
 {
-    return m_iUnknown28;
+    return m_iPort;
 }
 
 /* 0x0049D070 */
-void CUnknown006275C0::FUN_0049D070(char cValue)
+void CNetOptions::fn_vSetMaxPlayers(char cValue)
 {
-    m_cUnknown4 = cValue;
+    m_cMaxPlayers = cValue;
 }
 
 /* 0x0049D080 */
-char CUnknown006275C0::FUN_0049D080(void)
+char CNetOptions::fn_cGetMaxPlayers(void)
 {
-    return m_cUnknown4;
+    return m_cMaxPlayers;
 }
 
 /* 0x0049D090 */
-char *CUnknown006275C0::FUN_0049D090(void)
+char *CNetOptions::fn_szGetPlayerName(void)
 {
-    return m_szUnknown2C;
+    return m_szPlayerName;
 }
 
 /* 0x0049D0A0 */
-void CUnknown006275C0::FUN_0049D0A0(const char *szText)
+void CNetOptions::fn_vSetPlayerName(const char *szText)
 {
-    strcpy(m_szUnknown2C, szText);
+    strcpy(m_szPlayerName, szText);
 }
 
 /* 0x0049D0C0 */
-void CUnknown006275C0::FUN_0049D0C0(char cValue)
+void CNetOptions::fn_vSetHost(char cValue)
 {
-    m_cUnknownB0 = cValue;
+    m_cHost = cValue;
 }
 
 /* 0x0049D0D0 */
-int CUnknown006275C0::FUN_0049D0D0(void)
+int CNetOptions::fn_iGetMode(void)
 {
     return m_iMode;
 }
 
 /* 0x0049D0E0 */
-void CUnknown006275C0::FUN_0049D0E0(int iMode)
+void CNetOptions::fn_vSetMode(int iMode)
 {
     if (iMode != m_iMode)
     {
-        FUN_0049D160(m_iMode);
-        FUN_0049D180(iMode);
+        fn_vCloseMode(m_iMode);
+        fn_vOpenMode(iMode);
         m_iMode = iMode;
     }
 }
 
 /* 0x0049D110 */
-void CUnknown006275C0::FUN_0049D110(void)
+void CNetOptions::fn_vReset(void)
 {
     m_iMode = 0;
-    m_cUnknown4 = 0;
-    strcpy(m_szUnknown5, "");
-    m_iUnknown28 = 0;
-    strcpy(m_szUnknown2C, "");
-    m_iUnknownAC = 0;
-    m_cUnknownB0 = 0;
-    m_cUnknownB1 = 0;
+    m_cMaxPlayers = 0;
+    strcpy(m_szAddress, "");
+    m_iPort = 0;
+    strcpy(m_szPlayerName, "");
+    m_iFramesToSkip = 0;
+    m_cHost = 0;
+    m_cSessionChosen = 0;
 }
 
 /* 0x0049D160 */
-void CUnknown006275C0::FUN_0049D160(int iMode)
+void CNetOptions::fn_vCloseMode(int iMode)
 {
     switch (iMode)
     {
@@ -132,39 +131,39 @@ void CUnknown006275C0::FUN_0049D160(int iMode)
         FUN_004A3EB0();
         break;
     }
-    FUN_0049D110();
+    fn_vReset();
 }
 
 /* 0x0049D180 */
-void CUnknown006275C0::FUN_0049D180(int iMode)
+void CNetOptions::fn_vOpenMode(int iMode)
 {
     switch (iMode)
     {
     case 1:
-        FUN_004A3E60(m_szUnknownB2);
+        FUN_004A3E60(m_szOwnAddress);
         break;
     case 2:
-        FUN_004A3E60(m_szUnknownB2);
+        FUN_004A3E60(m_szOwnAddress);
         break;
     case 3:
-        FUN_004A3E60(m_szUnknownB2);
-        if (DAT_006276AC)
-            delete DAT_006276AC;
-        new CUnknown0049F290;
+        FUN_004A3E60(m_szOwnAddress);
+        if (NET_g_poService)
+            delete NET_g_poService;
+        new CLanService;
         break;
     }
 }
 
 /* 0x0049D210 */
-bool CUnknown006275C0::FUN_0049D210(int iUnknown)
+bool CNetOptions::fn_bOpenSession(int iUnused)
 {
-    if (m_cUnknownB1)
+    if (m_cSessionChosen)
     {
-        if (DAT_006276AC)
-            DAT_006276AC->fv_vUnknown10();
-        if (DAT_0062757C)
-            delete DAT_0062757C;
-        DAT_0062757C = NULL;
+        if (NET_g_poService)
+            NET_g_poService->fv_vSessionOpening();
+        if (NET_g_poSession)
+            delete NET_g_poSession;
+        NET_g_poSession = NULL;
         try
         {
             switch (m_iMode)
@@ -172,48 +171,48 @@ bool CUnknown006275C0::FUN_0049D210(int iUnknown)
             case 2:
             case 3:
                 {
-    if (m_cUnknownB0)
+    if (m_cHost)
     {
-        CUnknown005985C0 *po_Server = new CUnknown005985C0(new CUnknown00598630("RAYMANMP", "Session_RaymanMP", 0, m_szUnknown5, m_iUnknown28, m_szUnknown2C, false, 0));
+        CHostSession *po_Server = new CHostSession(new CServerWay("RAYMANMP", "Session_RaymanMP", 0, m_szAddress, m_iPort, m_szPlayerName, false, 0));
 
-        m_iUnknown28 = ((CUnknown00598630 *)po_Server->m_poWay)->m_iPort;
-        po_Server->FUN_0054CDC0(1, new CUnknown005956A0, new CUnknown00598620(NULL));
-        po_Server->FUN_0054CDC0(2, new CUnknown0059857C, new CUnknown004A1580);
-        po_Server->FUN_0054CDC0(3, new CUnknown0059855C, new CUnknown006276B4);
-        DAT_0062757C = po_Server;
+        m_iPort = ((CServerWay *)po_Server->m_poWay)->m_iPort;
+        po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
+        po_Server->fn_vAddPorts(2, new CSlotServerPort, new CPersoPort);
+        po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
+        NET_g_poSession = po_Server;
     }
     else
     {
-        CUnknown00598480 *po_Session = new CUnknown00598480(new CUnknown005984E8(m_szUnknown5, m_iUnknown28, m_szUnknown2C));
+        CClientSession *po_Session = new CClientSession(new CClientWay(m_szAddress, m_iPort, m_szPlayerName));
 
-        po_Session->FUN_00547E40(1, new CUnknown00598620(NULL));
-        po_Session->FUN_00547E40(2, new CUnknown004A1580);
-        po_Session->FUN_00547E40(3, new CUnknown006276B4);
-        DAT_0062757C = po_Session;
+        po_Session->fn_vAddPort(1, new CControlPort(NULL));
+        po_Session->fn_vAddPort(2, new CPersoPort);
+        po_Session->fn_vAddPort(3, new CChatPort);
+        NET_g_poSession = po_Session;
     }
                 }
                 break;
             case 1:
-                if (m_cUnknownB1)
+                if (m_cSessionChosen)
                     {
-    if (m_cUnknownB0)
+    if (m_cHost)
     {
-        CUnknown005985C0 *po_Server = new CUnknown005985C0(new CUnknown00598630("RAYMANMP", "Session_RaymanMP", 0, m_szUnknown5, m_iUnknown28, m_szUnknown2C, false, 0));
+        CHostSession *po_Server = new CHostSession(new CServerWay("RAYMANMP", "Session_RaymanMP", 0, m_szAddress, m_iPort, m_szPlayerName, false, 0));
 
-        m_iUnknown28 = ((CUnknown00598630 *)po_Server->m_poWay)->m_iPort;
-        po_Server->FUN_0054CDC0(1, new CUnknown005956A0, new CUnknown00598620(NULL));
-        po_Server->FUN_0054CDC0(2, new CUnknown0059857C, new CUnknown004A1580);
-        po_Server->FUN_0054CDC0(3, new CUnknown0059855C, new CUnknown006276B4);
-        DAT_0062757C = po_Server;
+        m_iPort = ((CServerWay *)po_Server->m_poWay)->m_iPort;
+        po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
+        po_Server->fn_vAddPorts(2, new CSlotServerPort, new CPersoPort);
+        po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
+        NET_g_poSession = po_Server;
     }
     else
     {
-        CUnknown00598480 *po_Session = new CUnknown00598480(new CUnknown005984E8(m_szUnknown5, m_iUnknown28, m_szUnknown2C));
+        CClientSession *po_Session = new CClientSession(new CClientWay(m_szAddress, m_iPort, m_szPlayerName));
 
-        po_Session->FUN_00547E40(1, new CUnknown00598620(NULL));
-        po_Session->FUN_00547E40(2, new CUnknown004A1580);
-        po_Session->FUN_00547E40(3, new CUnknown006276B4);
-        DAT_0062757C = po_Session;
+        po_Session->fn_vAddPort(1, new CControlPort(NULL));
+        po_Session->fn_vAddPort(2, new CPersoPort);
+        po_Session->fn_vAddPort(3, new CChatPort);
+        NET_g_poSession = po_Session;
     }
                 }
                 break;
@@ -222,14 +221,14 @@ bool CUnknown006275C0::FUN_0049D210(int iUnknown)
         catch (int iError)
         {
         }
-        if (DAT_0062757C)
-            return FUN_0049D970(iUnknown);
+        if (NET_g_poSession)
+            return fn_bWaitForSession(iUnused);
     }
     return false;
 }
 
 /* 0x0049D970 */
-bool CUnknown006275C0::FUN_0049D970(int iUnknown)
+bool CNetOptions::fn_bWaitForSession(int iUnused)
 {
     char cState = 0;
     int  iState;
@@ -237,25 +236,25 @@ bool CUnknown006275C0::FUN_0049D970(int iUnknown)
 
     for (;;)
     {
-        iState = DAT_0062757C->fv_iUnknown2C();
+        iState = NET_g_poSession->fv_iConnect();
         if (iState == 0)
         {
-            sprintf(szText, "[NETSER] Connect with ID %ld", FUN_0049B710());
+            sprintf(szText, "[NETSER] Connect with ID %ld", NET_fn_lGetClientID());
             FUN_00402EA0(szText);
             if (m_iMode != 3)
-                FUN_0049CFD0()->FUN_0049D070(DAT_0062757C->fv_bUnknown24());
+                NET_fn_poGetOptions()->fn_vSetMaxPlayers(NET_g_poSession->fv_bIsMaster());
 
-            CUnknown0054CEA0 oFlags;
+            CNetGroups oFlags;
 
             oFlags.m_ulFlags |= 1;
-            DAT_007661F4->FUN_0054CF80(oFlags);
+            NET_g_poControlPort->fn_vSetGroups(oFlags);
             return true;
         }
         if (iState == 1)
         {
             if (cState != 1)
             {
-                sprintf(szText, "[NETSER] Trying to connect to %s (Port %i)", FUN_0049CFD0()->FUN_0049D050(), FUN_0049CFD0()->FUN_0049D060());
+                sprintf(szText, "[NETSER] Trying to connect to %s (Port %i)", NET_fn_poGetOptions()->fn_szGetAddress(), NET_fn_poGetOptions()->fn_iGetPort());
                 FUN_00402EA0(szText);
                 cState = 1;
             }
@@ -270,34 +269,34 @@ bool CUnknown006275C0::FUN_0049D970(int iUnknown)
         }
         else
         {
-            if (DAT_0062757C)
-                delete DAT_0062757C;
-            DAT_0062757C = NULL;
+            if (NET_g_poSession)
+                delete NET_g_poSession;
+            NET_g_poSession = NULL;
             return false;
         }
         if (SDL_GetKeyboardState(NULL)[SDL_SCANCODE_ESCAPE])
         {
-            DAT_0062757C->fv_bUnknown30();
-            if (DAT_0062757C)
-                delete DAT_0062757C;
-            DAT_0062757C = NULL;
+            NET_g_poSession->fv_bDisconnect();
+            if (NET_g_poSession)
+                delete NET_g_poSession;
+            NET_g_poSession = NULL;
             return false;
         }
     }
 }
 
 /* 0x0049DAC0 */
-void CUnknown006275C0::FUN_0049DAC0(void)
+void CNetOptions::fn_vCloseSession(void)
 {
-    if (DAT_0062757C)
+    if (NET_g_poSession)
     {
-        if (DAT_0062757C->m_iState != 0)
-            DAT_0062757C->fv_bUnknown30();
-        if (DAT_0062757C)
-            delete DAT_0062757C;
-        DAT_0062757C = NULL;
-        if (DAT_006276AC)
-            DAT_006276AC->fv_vUnknown14();
+        if (NET_g_poSession->m_iState != 0)
+            NET_g_poSession->fv_bDisconnect();
+        if (NET_g_poSession)
+            delete NET_g_poSession;
+        NET_g_poSession = NULL;
+        if (NET_g_poService)
+            NET_g_poService->fv_vSessionClosed();
         switch (m_iMode)
         {
         case 1:
@@ -308,12 +307,13 @@ void CUnknown006275C0::FUN_0049DAC0(void)
 }
 
 /* 0x0049DB10 */
-void CUnknown006275C0::FUN_0049DB10(int iUnknown)
+void CNetOptions::fn_vSetSessionChosen(int iChosen)
 {
-    m_cUnknownB1 = iUnknown;
+    m_cSessionChosen = iChosen;
 }
 
-void CUnknown006275C0::FUN_004A5EA0(int iUnknown)
+/* 0x004A5EA0 */
+void CNetOptions::fn_vSetPort(int iPort)
 {
-    m_iUnknown28 = iUnknown;
+    m_iPort = iPort;
 }

@@ -80,9 +80,9 @@ char *CUnknown004B0B90::FUN_004B0DC0(void)
             p_cReceived = m_poReceiveBroadcast->FUN_00555050(&ulAddress, &uwPort, &iSize);
         if (p_cReceived != NULL)
         {
-            p_cData = (char *)FUN_0049CB30(iSize);
+            p_cData = (char *)NET_fn_p_vMalloc(iSize);
             memcpy(p_cData, p_cReceived, iSize);
-            FUN_0049CB70(p_cReceived);
+            NET_fn_vFree(p_cReceived);
             return p_cData;
         }
     }

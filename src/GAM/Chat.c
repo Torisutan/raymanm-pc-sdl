@@ -85,7 +85,7 @@ unsigned char FUN_004402b0(char _cKey)
         return 0;
     if (_cKey == '\r')
     {
-        FUN_0049c920(FUN_00440290());
+        NET_fn_vSendChatText(FUN_00440290());
         FUN_004402a0();
         FUN_00440250(0);
         return 1;

@@ -199,14 +199,14 @@ int CUnknown004AF1A0::FUN_004AFD50(void)
         (*oIt)->FUN_00558140(&oList, 2);
         p_cData = FUN_004B0850(&oList, &iSize);
         m_poSockets->FUN_004B0E40(p_cData, iSize, a129_cAddress, uwPort);
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
         oIt = m_oToSend.erase(oIt);
     }
     for (clPointerList<clDataList *>::iterator oIt = m_oToBroadcast.begin(); oIt != m_oToBroadcast.end();)
     {
         p_cData = FUN_004B0850(*oIt, &iSize);
         m_poSockets->FUN_004B0EA0(p_cData, iSize);
-        FUN_0049CB70(p_cData);
+        NET_fn_vFree(p_cData);
         oIt = m_oToBroadcast.erase(oIt);
     }
     return 1;
@@ -227,10 +227,10 @@ int CUnknown004AF1A0::FUN_004AFF40(void)
         if (p_cData != NULL)
         {
             if (FUN_004B0970(p_cData, &oList))
-                FUN_0049CB70(p_cData);
+                NET_fn_vFree(p_cData);
             else
             {
-                FUN_0049CB70(p_cData);
+                NET_fn_vFree(p_cData);
                 return 0;
             }
             if (oList.FUN_005582D0(a161_cId, 0, 160))
@@ -475,7 +475,7 @@ char *CUnknown004AF1A0::FUN_004B0850(clDataList *po_List, int *p_iSize)
     m_poSerialize->FUN_00559020(po_List, &oData);
     iSize = oData.size() + 3;
     *p_iSize = iSize;
-    p_cData = (char *)FUN_0049CB30(iSize);
+    p_cData = (char *)NET_fn_p_vMalloc(iSize);
     memset(p_cData, 0, 3);
     FUN_00570030(p_cData, iSize);
     std::copy(oData.begin(), oData.end(), p_cData + 3);

@@ -84,14 +84,14 @@ void FUN_00443a30(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ 
         FUN_00443b70(p_stObject->h_Unknown_2C);
         FUN_00402EA0((long)p_stObject->h_Unknown_2C);
         if (p_stObject->h_StandardGame != NULL && p_stObject->h_StandardGame->h_SuperObject != NULL)
-            FUN_0049c940(p_stObject->h_StandardGame->h_SuperObject, 0);
+            NET_fn_vInitPerso(p_stObject->h_StandardGame->h_SuperObject, 0);
         break;
     case 2:
         if (p_stObject->h_Unknown_2C->hUnknown14 != NULL)
             FUN_00402EA0(6);
         break;
     case 5:
-        FUN_0049c940(p_stObject->h_StandardGame->h_SuperObject, 1);
+        NET_fn_vInitPerso(p_stObject->h_StandardGame->h_SuperObject, 1);
         break;
     }
     FUN_00443c30(p_stObject->h_Unknown_2C);
@@ -109,7 +109,7 @@ long FUN_00443b30(struct tdstEngineObject_ *p_stObject, unsigned long ulRank)
 {
     if (p_stObject->h_Unknown_2C->hUnknown14 != NULL)
     {
-        FUN_0049C820(p_stObject->h_Unknown_2C->hUnknown14, ulRank);
+        NET_fn_vDeleteAlways(p_stObject->h_Unknown_2C->hUnknown14, ulRank);
         p_stObject->h_Unknown_2C->hUnknown14 = NULL;
         return 1;
     }

@@ -206,7 +206,7 @@ void fn_vReinitTheMap(void)
     unsigned char uc_ViewPortIndex;
     int           i;
 
-    FUN_0049B370();
+    NET_fn_lInit();
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
     SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeAnim);
     SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeVoice);

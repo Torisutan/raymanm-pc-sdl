@@ -1,29 +1,29 @@
 #include "NET/netshared.hpp"
 
 /* 0x005450F0 */
-CUnknown005450F0::CUnknown005450F0(void)
-    : m_ulId(0), m_iState(0), m_lPlayer(0), m_bUnknown10(false), m_ulTime(DAT_007661E4->fv_lUnknown38()), m_ulType(0), m_p_stType(NULL)
+CSlot::CSlot(void)
+    : m_ulId(0), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(NET_g_poClientSession->fv_lGetTime()), m_ulType(0), m_p_stDescription(NULL)
 {
 }
 
 /* 0x00545130 */
-CUnknown005450F0::CUnknown005450F0(unsigned long ulType, unsigned long ulId)
-    : m_ulId(ulId), m_iState(0), m_lPlayer(0), m_bUnknown10(false), m_ulTime(0), m_ulType(ulType), m_p_stType(NULL)
+CSlot::CSlot(unsigned long ulType, unsigned long ulId)
+    : m_ulId(ulId), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(0), m_ulType(ulType), m_p_stDescription(NULL)
 {
 }
 
 /* 0x00545160 */
-void CUnknown005450F0::FUN_00545160(void)
+void CSlot::fn_vDelete(void)
 {
     if (m_iState == 0)
     {
-        m_bUnknown10 = fv_bUnknownC(true);
+        m_bDeleteWhenAccepted = fv_bDelete(true);
         m_iState = 4;
     }
     else
     {
-        FUN_005451A0();
-        if (fv_bUnknownC(true))
+        fn_vSendDelete();
+        if (fv_bDelete(true))
             delete this;
         else
             m_iState = 4;
@@ -31,125 +31,125 @@ void CUnknown005450F0::FUN_00545160(void)
 }
 
 /* 0x005451A0 */
-void CUnknown005450F0::FUN_005451A0(void)
+void CSlot::fn_vSendDelete(void)
 {
-    CUnknown00544A40 *po_Bits = new CUnknown005451A0(19);
+    CBitWriter *po_Bits = new CMessageBits(19);
     unsigned long     ulId = m_ulId;
 
-    FUN_00544B60(po_Bits, 4, 3);
-    FUN_00544B60(po_Bits, ulId, 16);
-    DAT_007661E0->FUN_00548080(po_Bits);
-    DAT_007661E0->FUN_00546010(CUnknownInlinedBits<16>(m_ulId));
+    NET_fn_vWriteBits(po_Bits, 4, 3);
+    NET_fn_vWriteBits(po_Bits, ulId, 16);
+    NET_g_poSlotPort->fn_vSendReliable(po_Bits);
+    NET_g_poSlotPort->fn_vRemoveSlot(CBitNumber<16>(m_ulId));
 }
 
 /* 0x00545240 */
-void CUnknown005450F0::FUN_00545240(CUnknown005480F0 oType, CUnknown005480F0 oUnknown, CUnknown0054CEA0 &r_oFlags, const char *szName)
+void CSlot::fn_vCreateNamed(CNetNumber oType, CNetNumber oMode, CNetGroups &r_oFlags, const char *szName)
 {
-    m_ulType = oType.m_ulFlag;
+    m_ulType = oType.m_ulNumber;
 
-    CUnknown005480F0  oRank = DAT_007661E0->FUN_00545F80(this);
-    CUnknown00544A40 *po_Bits = new CUnknown005451A0(strlen(szName) * 8 + 91);
+    CNetNumber  oRank = NET_g_poSlotPort->fn_oAddWaitingSlot(this);
+    CBitWriter *po_Bits = new CMessageBits(strlen(szName) * 8 + 91);
     unsigned long     ulTime = m_ulTime;
 
-    FUN_00544B60(po_Bits, 2, 3);
-    FUN_00544B00(po_Bits, ulTime);
-    FUN_00544B60(po_Bits, oRank.m_ulFlag, 8);
-    FUN_00544B60(po_Bits, oType.m_ulFlag, 8);
-    FUN_00544B60(po_Bits, oUnknown.m_ulFlag, 8);
-    FUN_0054CED0(po_Bits, r_oFlags);
-    FUN_00544D20(po_Bits, szName, 8);
-    FUN_00545470(po_Bits);
-    DAT_007661E0->FUN_00548080(po_Bits);
+    NET_fn_vWriteBits(po_Bits, 2, 3);
+    NET_fn_vWriteLong(po_Bits, ulTime);
+    NET_fn_vWriteBits(po_Bits, oRank.m_ulNumber, 8);
+    NET_fn_vWriteBits(po_Bits, oType.m_ulNumber, 8);
+    NET_fn_vWriteBits(po_Bits, oMode.m_ulNumber, 8);
+    NET_fn_poWriteGroups(po_Bits, r_oFlags);
+    NET_fn_vWriteText(po_Bits, szName, 8);
+    fn_vWriteAllSections(po_Bits);
+    NET_g_poSlotPort->fn_vSendReliable(po_Bits);
 }
 
 /* 0x00545340 */
-void CUnknown005450F0::FUN_00545340(CUnknown005480F0 oType, CUnknown005480F0 oUnknown, CUnknown0054CEA0 &r_oFlags, CUnknown00544A40 *po_Data)
+void CSlot::fn_vCreate(CNetNumber oType, CNetNumber oMode, CNetGroups &r_oFlags, CBitWriter *po_Data)
 {
-    m_ulType = oType.m_ulFlag;
+    m_ulType = oType.m_ulNumber;
 
-    CUnknown005480F0  oRank = DAT_007661E0->FUN_00545F80(this);
-    CUnknown00544A40 *po_Bits = new CUnknown005451A0(385);
-    unsigned long     ulNbBits = FUN_00544DA0(po_Data);
+    CNetNumber  oRank = NET_g_poSlotPort->fn_oAddWaitingSlot(this);
+    CBitWriter *po_Bits = new CMessageBits(385);
+    unsigned long     ulNbBits = NET_fn_uiGetNbBits(po_Data);
     unsigned long     ulTime = m_ulTime;
 
-    FUN_00544B60(po_Bits, 1, 3);
-    FUN_00544B00(po_Bits, ulTime);
-    FUN_00544B60(po_Bits, oRank.m_ulFlag, 8);
-    FUN_00544B60(po_Bits, oType.m_ulFlag, 8);
-    FUN_00544B60(po_Bits, oUnknown.m_ulFlag, 8);
-    fn_vUnknownInlinedPieces(FUN_0054CED0(po_Bits, r_oFlags), ulNbBits, 6);
-    FUN_00544D60(po_Bits, po_Data);
-    FUN_00545470(po_Bits);
-    DAT_007661E0->FUN_00548080(po_Bits);
+    NET_fn_vWriteBits(po_Bits, 1, 3);
+    NET_fn_vWriteLong(po_Bits, ulTime);
+    NET_fn_vWriteBits(po_Bits, oRank.m_ulNumber, 8);
+    NET_fn_vWriteBits(po_Bits, oType.m_ulNumber, 8);
+    NET_fn_vWriteBits(po_Bits, oMode.m_ulNumber, 8);
+    NET_fn_vWritePieces(NET_fn_poWriteGroups(po_Bits, r_oFlags), ulNbBits, 6);
+    NET_fn_vAppendBits(po_Bits, po_Data);
+    fn_vWriteAllSections(po_Bits);
+    NET_g_poSlotPort->fn_vSendReliable(po_Bits);
 }
 
 /* 0x00545470 */
-void CUnknown005450F0::FUN_00545470(CUnknown00544A40 *po_Bits)
+void CSlot::fn_vWriteAllSections(CBitWriter *po_Bits)
 {
-    tdstUnknown00545740 *p_stType = FUN_00545740();
+    tdstSlotDescription *p_stType = fn_p_stGetDescription();
 
-    for (unsigned int ui = 0; ui < p_stType->m_oElements.size(); ui++)
-        fv_vUnknown18(ui, po_Bits);
+    for (unsigned int ui = 0; ui < p_stType->m_oSections.size(); ui++)
+        fv_vWriteSection(ui, po_Bits);
 }
 
 /* 0x005454E0 */
-void CUnknown005450F0::FUN_005454E0(CUnknown005480F0 oVar)
+void CSlot::fn_vSendSection(CNetNumber oVar)
 {
-    CUnknown00544A40 *po_Bits = new CUnknown005451A0(280);
+    CBitWriter *po_Bits = new CMessageBits(280);
     unsigned long     ulId = m_ulId;
 
-    FUN_00544B60(po_Bits, 3, 3);
-    FUN_00544B60(po_Bits, ulId, 16);
-    FUN_00544B60(po_Bits, oVar.m_ulFlag, 5);
-    fv_vUnknown18(oVar, po_Bits);
+    NET_fn_vWriteBits(po_Bits, 3, 3);
+    NET_fn_vWriteBits(po_Bits, ulId, 16);
+    NET_fn_vWriteBits(po_Bits, oVar.m_ulNumber, 5);
+    fv_vWriteSection(oVar, po_Bits);
 
-    tdstUnknown00545740 *p_stType = FUN_00545740();
+    tdstSlotDescription *p_stType = fn_p_stGetDescription();
 
-    if (p_stType && !(p_stType->m_oElements[oVar.m_ulFlag].m_ulFlags & 1))
-        DAT_007661E0->FUN_00547FE0(po_Bits, p_stType->m_oElements[oVar.m_ulFlag].m_ulUnknown8, 0);
+    if (p_stType && !(p_stType->m_oSections[oVar.m_ulNumber].m_ulFlags & 1))
+        NET_g_poSlotPort->fn_vSendUnreliable(po_Bits, p_stType->m_oSections[oVar.m_ulNumber].m_ulPriority, 0);
     else
-        DAT_007661E0->FUN_00548080(po_Bits);
+        NET_g_poSlotPort->fn_vSendReliable(po_Bits);
 }
 
 /* 0x005455D0 */
-void CUnknown005450F0::FUN_005455D0(void)
+void CSlot::fn_vTakeOwnership(void)
 {
-    CUnknown00544A40 *po_Bits = new CUnknown005451A0(20);
+    CBitWriter *po_Bits = new CMessageBits(20);
     unsigned long     ulId = m_ulId;
 
-    FUN_00544B60(po_Bits, 5, 3);
-    FUN_00544B60(po_Bits, ulId, 16);
-    FUN_00544B60(po_Bits, 1, 1);
-    DAT_007661E0->FUN_00548080(po_Bits);
+    NET_fn_vWriteBits(po_Bits, 5, 3);
+    NET_fn_vWriteBits(po_Bits, ulId, 16);
+    NET_fn_vWriteBits(po_Bits, 1, 1);
+    NET_g_poSlotPort->fn_vSendReliable(po_Bits);
 }
 
 /* 0x00545660 */
-void CUnknown005450F0::FUN_00545660(void)
+void CSlot::fn_vGiveUpOwnership(void)
 {
-    CUnknown00544A40 *po_Bits = new CUnknown005451A0(21);
+    CBitWriter *po_Bits = new CMessageBits(21);
     unsigned long     ulId = m_ulId;
 
-    FUN_00544B60(po_Bits, 5, 3);
-    FUN_00544B60(po_Bits, ulId, 16);
-    FUN_00544B60(po_Bits, 0, 1);
-    DAT_007661E0->FUN_00548080(po_Bits);
+    NET_fn_vWriteBits(po_Bits, 5, 3);
+    NET_fn_vWriteBits(po_Bits, ulId, 16);
+    NET_fn_vWriteBits(po_Bits, 0, 1);
+    NET_g_poSlotPort->fn_vSendReliable(po_Bits);
     m_iState = 3;
-    fv_vUnknown10();
+    fv_vOwnerChanged();
 }
 
 /* 0x00545700 */
-int CUnknown005450F0::FUN_00545700(long lPlayer)
+int CSlot::fn_iSetOwner(long lPlayer)
 {
-    m_lPlayer = lPlayer;
+    m_lOwner = lPlayer;
     if (lPlayer == 0)
         return m_iState = 3;
-    return m_iState = lPlayer != DAT_007661E0->m_poSession->fv_lUnknown10() ? 2 : 1;
+    return m_iState = lPlayer != NET_g_poSlotPort->m_poSession->fv_lGetClientID() ? 2 : 1;
 }
 
 /* 0x00545740 */
-tdstUnknown00545740 *CUnknown005450F0::FUN_00545740(void)
+tdstSlotDescription *CSlot::fn_p_stGetDescription(void)
 {
-    if (!m_p_stType)
-        m_p_stType = DAT_007661E0->FUN_00546630(m_ulType);
-    return m_p_stType;
+    if (!m_p_stDescription)
+        m_p_stDescription = NET_g_poSlotPort->fn_p_stGetDescriptionOf(m_ulType);
+    return m_p_stDescription;
 }

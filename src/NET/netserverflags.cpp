@@ -1,77 +1,77 @@
 #include "NET/netserver.hpp"
 
-struct tdstUnknownNewFlags
+struct tdstChangeGroups
 {
-    tdstUnknownNewFlags(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) : m_ulPlayer(ulPlayer), m_poOld(po_Old), m_poNew(po_New) {}
-    void operator()(std::pair<const unsigned long, CUnknown005956C0 *> &r_oPair) { r_oPair.second->fv_vUnknown18(m_ulPlayer, m_poOld, m_poNew); }
+    tdstChangeGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New) : m_ulPlayer(ulPlayer), m_poOld(po_Old), m_poNew(po_New) {}
+    void operator()(std::pair<const unsigned long, CServerPort *> &r_oPair) { r_oPair.second->fv_vSetGroups(m_ulPlayer, m_poOld, m_poNew); }
     unsigned long     m_ulPlayer;
-    CUnknown00547710 *m_poOld;
-    CUnknown0054CEA0 *m_poNew;
+    CClientGroups *m_poOld;
+    CNetGroups *m_poNew;
 };
 
 /* 0x005474C0 */
-void CUnknown005956A0::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CControlServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    switch (po_Bits->FUN_00542600(3))
+    switch (po_Bits->fn_ulRead(3))
     {
         case 1:
         {
-            CUnknown0054CEA0 oFlags;
+            CNetGroups oFlags;
 
-            FUN_0054CEB0(po_Bits, oFlags);
+            NET_fn_poReadGroups(po_Bits, oFlags);
 
-            CUnknownMap<unsigned long, CUnknown005956C0 *> &r_oHandlers = DAT_00766200->m_oHandlers;
+            CNetMap<unsigned long, CServerPort *> &r_oHandlers = NET_g_poServerSession->m_oPorts;
 
-            std::for_each(r_oHandlers.begin(), r_oHandlers.end(), tdstUnknownNewFlags(ulPlayer, fn_poUnknownInlinedPlayer(ulPlayer), &oFlags));
+            std::for_each(r_oHandlers.begin(), r_oHandlers.end(), tdstChangeGroups(ulPlayer, fn_poGetClient(ulPlayer), &oFlags));
             break;
         }
         case 4:
         {
-            unsigned long     ulTarget = FUN_00544830(po_Bits);
-            unsigned long     ulUnknown1 = FUN_00544830(po_Bits);
-            unsigned long     ulUnknown2 = FUN_00544830(po_Bits);
+            unsigned long     ulTarget = NET_fn_lReadLong(po_Bits);
+            unsigned long     ulClient = NET_fn_lReadLong(po_Bits);
+            unsigned long     ulNumber = NET_fn_lReadLong(po_Bits);
             char              a256_cText[256];
-            CUnknown005451A0 *po_New;
+            CMessageBits *po_New;
 
-            fn_vReadLongText(po_Bits, a256_cText, sizeof(a256_cText));
-            po_New = new CUnknown005451A0(72);
-            po_New->FUN_00542290(4, 3);
-            po_New->FUN_00542290(ulUnknown1, 32);
-            po_New->FUN_00542290(ulUnknown2, 32);
-            fn_vWriteLongText(po_New, a256_cText);
-            fn_vUnknownInlinedSendTo(ulTarget, po_New);
+            NET_fn_vReadLongText(po_Bits, a256_cText, sizeof(a256_cText));
+            po_New = new CMessageBits(72);
+            po_New->fn_vWrite(4, 3);
+            po_New->fn_vWrite(ulClient, 32);
+            po_New->fn_vWrite(ulNumber, 32);
+            NET_fn_vWriteLongText(po_New, a256_cText);
+            fn_vSendReliableTo(ulTarget, po_New);
             break;
         }
     }
 }
 
 /* 0x00547680 */
-void CUnknown005956A0::fv_vUnknown0(unsigned long ulTime)
+void CControlServerPort::fv_vUpdate(unsigned long ulTime)
 {
-    CUnknown005451A0 *po_Bits = new CUnknown005451A0(8);
+    CMessageBits *po_Bits = new CMessageBits(8);
 
-    po_Bits->FUN_00542290(0, 3);
-    FUN_0054B610(0, po_Bits, 1, 0);
+    po_Bits->fn_vWrite(0, 3);
+    fn_vSendUnreliableTo(0, po_Bits, 1, 0);
 }
 
 /* 0x00547710 */
-void CUnknown005956A0::fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown)
+void CControlServerPort::fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber)
 {
-    CUnknown0059859C<CUnknown00547710>::fv_vUnknown8(ulPlayer, ulUnknown);
+    CServerPortOfClients<CClientGroups>::fv_vAddClient(ulPlayer, ulNumber);
 
-    CUnknown005451A0 *po_Bits = new CUnknown005451A0(8);
+    CMessageBits *po_Bits = new CMessageBits(8);
 
-    po_Bits->FUN_00542290(2, 3);
-    fn_vUnknownInlinedSendTo(ulPlayer, po_Bits);
-    po_Bits = new CUnknown005451A0(72);
-    po_Bits->FUN_00542290(3, 3);
-    po_Bits->FUN_00542290(ulPlayer, 32);
-    po_Bits->FUN_00542290(ulUnknown, 32);
-    fn_vUnknownInlinedSendTo(0, po_Bits);
+    po_Bits->fn_vWrite(2, 3);
+    fn_vSendReliableTo(ulPlayer, po_Bits);
+    po_Bits = new CMessageBits(72);
+    po_Bits->fn_vWrite(3, 3);
+    po_Bits->fn_vWrite(ulPlayer, 32);
+    po_Bits->fn_vWrite(ulNumber, 32);
+    fn_vSendReliableTo(0, po_Bits);
 }
 
 /* 0x00547850 */
-void CUnknown005956A0::fv_vUnknown10(unsigned long ulPlayer)
+void CControlServerPort::fv_vAddAdministrator(unsigned long ulPlayer)
 {
-    fv_vUnknown8(ulPlayer, 0);
+    fv_vAddClient(ulPlayer, 0);
 }

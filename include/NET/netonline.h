@@ -6,11 +6,11 @@
 extern "C" {
 #endif
 
-void FUN_0049EE80(char *szAddress, unsigned long ulPort, char *szName, char *szPassword);
-void FUN_0049EEC0(void);
-long FUN_0049EEE0(long *p_lType, long *p_lValue, const char **p_szText);
-long FUN_0049EF90(void);
-void FUN_0049EFB0(long lSession, char *szName, long *p_lId);
+void NET_fn_vConnectOnline(char *szAddress, unsigned long ulPort, char *szName, char *szPassword);
+void NET_fn_vDisconnectOnline(void);
+long NET_fn_lGetEvent(long *p_lType, long *p_lValue, const char **p_szText);
+long NET_fn_lGetNumberOfOnlineSessions(void);
+void NET_fn_vGetOnlineSession(long lSession, char *szName, long *p_lId);
 
 #ifdef __cplusplus
 }

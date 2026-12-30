@@ -1,13 +1,13 @@
 #include "NET/netsession.hpp"
 
 /* 0x00547FE0 */
-void CUnknown00598460::FUN_00547FE0(CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2)
+void CPort::fn_vSendUnreliable(CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife)
 {
-    m_poSession->m_oUnknown14.push_back(tdstUnknown00548240(m_iUnknown4, po_Bits, ulUnknown1, ulUnknown2));
+    m_poSession->m_oUnreliable.push_back(tdstUnreliableMessage(m_iPortID, po_Bits, ulPriority, ulLife));
 }
 
 /* 0x00548080 */
-void CUnknown00598460::FUN_00548080(CUnknown00544A40 *po_Bits)
+void CPort::fn_vSendReliable(CBitWriter *po_Bits)
 {
-    m_poSession->m_oUnknown8.push_back(tdstUnknown00548100(m_iUnknown4, po_Bits));
+    m_poSession->m_oReliable.push_back(tdstReliableMessage(m_iPortID, po_Bits));
 }

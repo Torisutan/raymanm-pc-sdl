@@ -536,7 +536,8 @@ static void fn_vPipelineInteger(char *szName, long lValue)
     SAV2_fn_vSetValueInPipeline(szName, &stParam);
 }
 
-/* the steps of the developers' menu in the race levels: RM757, RM759, then RM418, or RM758, RM417 and RM419.
+/* the steps of the developers' menu in the race levels: NetSetMode, NetSetPlayerName, then NetCreateGame, or NetSearchGames,
+ * NetGetNumberOfGames and NetJoinGame.
  * In the memory that stays, as when the game connects before its first level (-GSLaunch) */
 static void fn_vStartNet(void)
 {
@@ -549,27 +550,27 @@ static void fn_vStartNet(void)
         fn_vNetFail("no shared memory");
 
     HMU_fn_vSetActualTempMemoryBlock(E_ucHMUFixTempMemoryBlock);
-    FUN_0049B380(3);
+    NET_fn_vSetMode(3);
     sprintf(szGame, "Regress%lu", gs_ulGroup); /* a broadcast reaches the other groups too */
     sprintf(szName, "Player%d", gs_iNet + 1);
-    FUN_0049B450(szName);
+    NET_fn_vSetPlayerName(szName);
     if (gs_iNet == 0)
     {
-        if (!FUN_0049B500("Game", szGame, gs_iNbNet))
+        if (!NET_fn_lCreateGame("Game", szGame, gs_iNbNet))
             fn_vNetFail("no game opened");
     }
     else
     {
-        for (iWait = 0; FUN_0049B430() == 0; iWait++)
+        for (iWait = 0; NET_fn_lGetNumberOfGames() == 0; iWait++)
         {
             if (iWait == 1500)
                 fn_vNetFail("no game found");
             if (iWait % 100 == 0)
-                FUN_0049B3A0(szGame);
+                NET_fn_vSearchGames(szGame);
             SDL_Delay(10);
-            FUN_0049B6A0();
+            NET_fn_vUpdate();
         }
-        if (!FUN_0049B470(0))
+        if (!NET_fn_lJoinGame(0))
             fn_vNetFail("not joined");
     }
     /* the turns begin when everybody is there; until then each one goes on answering the others */
@@ -579,9 +580,9 @@ static void fn_vStartNet(void)
         if (iWait == 2000)
             fn_vNetFail("not everybody came");
         SDL_Delay(10);
-        FUN_0049B6A0();
+        NET_fn_vUpdate();
     }
-    fprintf(gs_p_stOut, "# net: player %ld at frame %lu, after %lu ms\n", FUN_0049B710(), gs_ulFrame, gs_ulWaited);
+    fprintf(gs_p_stOut, "# net: player %ld at frame %lu, after %lu ms\n", NET_fn_lGetClientID(), gs_ulFrame, gs_ulWaited);
     if (gs_ulWaited > REGRESS_C_ulGather)
         fn_vNetFail("finding each other took too long");
     /* that took a different time in every run and instance. From here on all have the same; a second of packets lets the
@@ -594,7 +595,7 @@ static void fn_vStartNet(void)
     {
         gs_ulWaited += 17;
         gs_ulPolls = 0;
-        FUN_0049B6A0();
+        NET_fn_vUpdate();
         fn_vPassTurn();
         fn_vWaitTurn();
     }

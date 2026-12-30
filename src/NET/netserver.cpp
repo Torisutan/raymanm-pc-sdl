@@ -2,70 +2,70 @@
 #include <stdlib.h>
 #include <string.h>
 
-CUnknown005986F0 *DAT_00766200 = NULL;
+CServerSession *NET_g_poServerSession = NULL;
 
 /* 0x0054E610 */
-bool CUnknown005956C0::FUN_0054E610(unsigned long ulTime)
+bool CServerPort::fn_bIsTimeToUpdate(unsigned long ulTime)
 {
-    if (abs((long)(ulTime - m_ulUnknown8)) >= m_ulUnknownC)
+    if (abs((long)(ulTime - m_ulLastUpdate)) >= m_ulPeriod)
     {
-        m_ulUnknown8 = ulTime;
+        m_ulLastUpdate = ulTime;
         return true;
     }
     return false;
 }
 
 /* 0x0054E640 */
-CUnknown005986D8::CUnknown005986D8(unsigned long ulPlayer, const char *szName, CUnknown005986F0 *po_Server, CUnknown0059852C *po_Way)
-    : CUnknown005984E0(szName), m_poServer(po_Server), m_ulPlayer(ulPlayer), m_poWay(po_Way)
+CServerClient::CServerClient(unsigned long ulPlayer, const char *szName, CServerSession *po_Server, CWay *po_Way)
+    : CClient(szName), m_poServer(po_Server), m_ulNumber(ulPlayer), m_poWay(po_Way)
 {
 }
 
 /* 0x0054E780 */
-CUnknown005986D8::~CUnknown005986D8()
+CServerClient::~CServerClient()
 {
 }
 
 /* 0x0054E7F0 */
-void CUnknown005986D8::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
+void CServerClient::fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits)
 {
-    m_poServer->FUN_0054F170(ulType)->fv_vUnknown4(m_ulPlayer, po_Bits);
+    m_poServer->fn_poGetServerPort(ulType)->fv_vReceive(m_ulNumber, po_Bits);
 }
 
 /* 0x0054E820 */
-void CUnknown005986D8::fv_vUnknown4(CUnknown00544A40 *po_Bits)
+void CServerClient::fv_vSendPacket(CBitWriter *po_Bits)
 {
-    m_poWay->fv_vUnknown28(m_ulPlayer, po_Bits);
+    m_poWay->fv_vSendTo(m_ulNumber, po_Bits);
 }
 
 /* 0x0054E840 */
-void CUnknown005986D8::fv_vUnknown8(CUnknown00544A40 *po_Bits)
+void CServerClient::fv_vSendGuaranteedPacket(CBitWriter *po_Bits)
 {
-    m_poWay->fv_vUnknown2C(m_ulPlayer, po_Bits);
+    m_poWay->fv_vSendGuaranteedTo(m_ulNumber, po_Bits);
 }
 
 /* 0x0054E860 */
-CUnknown005986F0::CUnknown005986F0(CUnknown0059852C *po_Way) : CUnknown00598678(po_Way), m_ulUnknown30(0)
+CServerSession::CServerSession(CWay *po_Way) : CSession(po_Way), m_ulAdministrator(0)
 {
-    DAT_00766200 = this;
-    fn_vUnknownInlinedClear();
+    NET_g_poServerSession = this;
+    fn_vClearNumbers();
 }
 
 /* 0x0054E930 */
-CUnknown005986F0::~CUnknown005986F0()
+CServerSession::~CServerSession()
 {
-    fn_vUnknownInlined(m_oHandlers);
-    DAT_00766200 = NULL;
+    fn_vDeleteAll(m_oPorts);
+    NET_g_poServerSession = NULL;
 }
 
 /* 0x0054EB10 */
-long CUnknown005986F0::FUN_0054EB10(unsigned long ulPlayer)
+long CServerSession::fn_lGiveNumber(unsigned long ulPlayer)
 {
     for (long i = 0; i < 4; i++)
     {
-        if (m_awPlayers[i] == -1)
+        if (m_awClientOfPlayer[i] == -1)
         {
-            m_awPlayers[i] = (short)ulPlayer;
+            m_awClientOfPlayer[i] = (short)ulPlayer;
             return i + 1;
         }
     }
@@ -73,88 +73,88 @@ long CUnknown005986F0::FUN_0054EB10(unsigned long ulPlayer)
 }
 
 /* 0x0054EB40 */
-void CUnknown005986F0::FUN_0054EB40(unsigned long ulPlayer)
+void CServerSession::fn_vTakeNumberBack(unsigned long ulPlayer)
 {
     for (long i = 0; i < 4; i++)
     {
-        if (m_awPlayers[i] == (short)ulPlayer)
+        if (m_awClientOfPlayer[i] == (short)ulPlayer)
         {
-            m_awPlayers[i] = -1;
+            m_awClientOfPlayer[i] = -1;
             return;
         }
     }
 }
 
 /* 0x0054EB70 */
-CUnknown005984E0 *CUnknown005986F0::fv_poUnknown40(unsigned long ulPlayer, const char *szName)
+CClient *CServerSession::fv_poNewClient(unsigned long ulPlayer, const char *szName)
 {
-    return new CUnknown005986D8(ulPlayer, szName, this, fn_poUnknownInlinedSessionWay());
+    return new CServerClient(ulPlayer, szName, this, fn_poGetWay());
 }
 
 /* 0x0054EBF0 */
-void CUnknown005986F0::fv_vUnknown3C(unsigned long ulPlayer, const char *szName)
+void CServerSession::fv_vAddClient(unsigned long ulPlayer, const char *szName)
 {
-    CUnknown00598678::fv_vUnknown3C(ulPlayer, szName);
+    CSession::fv_vAddClient(ulPlayer, szName);
 
-    unsigned long ulNumber = FUN_0054EB10(ulPlayer);
+    unsigned long ulNumber = fn_lGiveNumber(ulPlayer);
 
-    for (CUnknownMap<unsigned long, CUnknown005956C0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
-        (*oIt).second->fv_vUnknown8(ulPlayer, ulNumber);
+    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+        (*oIt).second->fv_vAddClient(ulPlayer, ulNumber);
 }
 
 /* 0x0054EC50 */
-void CUnknown005986F0::fv_vUnknown44(unsigned long ulPlayer)
+void CServerSession::fv_vRemoveClient(unsigned long ulPlayer)
 {
-    for (CUnknownMap<unsigned long, CUnknown005956C0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
-        (*oIt).second->fv_vUnknownC(ulPlayer);
-    FUN_0054EB40(ulPlayer);
-    CUnknown00598678::fv_vUnknown44(ulPlayer);
+    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+        (*oIt).second->fv_vRemoveClient(ulPlayer);
+    fn_vTakeNumberBack(ulPlayer);
+    CSession::fv_vRemoveClient(ulPlayer);
 }
 
 /* 0x0054ECB0 */
-void CUnknown005986F0::fv_vUnknown48(void)
+void CServerSession::fv_vConnectionLost(void)
 {
-    CUnknown00598678::fv_vUnknown48();
+    CSession::fv_vConnectionLost();
 }
 
 /* 0x0054ECC0 */
-void CUnknown005986F0::FUN_0054ECC0(unsigned long ulType, CUnknown005956C0 *po_Handler)
+void CServerSession::fn_vAddServerPort(unsigned long ulType, CServerPort *po_Handler)
 {
-    m_oHandlers.insert(std::pair<const unsigned long, CUnknown005956C0 *>(ulType, po_Handler));
-    po_Handler->fn_vUnknownInlinedType(ulType);
+    m_oPorts.insert(std::pair<const unsigned long, CServerPort *>(ulType, po_Handler));
+    po_Handler->fn_vSetPortID(ulType);
 }
 
 /* 0x0054ED80 */
-void CUnknown005986F0::fv_vUnknown34(unsigned long ulTime, bool bUnknown)
+void CServerSession::fv_vUpdate(unsigned long ulTime, bool bSend)
 {
-    for (CUnknownMap<unsigned long, CUnknown005956C0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
+    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
     {
-        if ((*oIt).second->FUN_0054E610(ulTime))
-            (*oIt).second->fv_vUnknown0(ulTime);
+        if ((*oIt).second->fn_bIsTimeToUpdate(ulTime))
+            (*oIt).second->fv_vUpdate(ulTime);
     }
-    for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt2 = m_oPlayers.begin(); oIt2 != m_oPlayers.end(); ++oIt2)
-        ((CUnknown005986D8 *)(*oIt2).second)->FUN_00541EA0();
-    CUnknown00598678::fv_vUnknown34(ulTime, bUnknown);
+    for (CNetMap<unsigned long, CClient *>::iterator oIt2 = m_oClients.begin(); oIt2 != m_oClients.end(); ++oIt2)
+        ((CServerClient *)(*oIt2).second)->fn_vSendMessages();
+    CSession::fv_vUpdate(ulTime, bSend);
 }
 
 /* 0x0054EE10 */
-void CUnknown005986F0::FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2)
+void CServerSession::fn_vSendUnreliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife)
 {
-    tdstUnknown00548240 stMessage(ulType, po_Bits, ulUnknown1, ulUnknown2);
+    tdstUnreliableMessage stMessage(ulType, po_Bits, ulPriority, ulLife);
 
     if (ulPlayer)
-        ((CUnknown005986D8 *)CUnknown00598678::fv_poUnknown8(ulPlayer))->fn_vUnknownInlinedAdd(stMessage);
+        ((CServerClient *)CSession::fv_poGetClient(ulPlayer))->fn_vAddMessage(stMessage);
     else
     {
         bool bFirst = true;
 
-        for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+        for (CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
         {
             if (bFirst)
                 bFirst = false;
             else
-                stMessage.FUN_0054EF70();
-            ((CUnknown005986D8 *)(*oIt).second)->fn_vUnknownInlinedAdd(stMessage);
+                stMessage.fn_vCopyBits();
+            ((CServerClient *)(*oIt).second)->fn_vAddMessage(stMessage);
         }
         if (bFirst)
             delete po_Bits;
@@ -162,29 +162,29 @@ void CUnknown005986F0::FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer
 }
 
 /* 0x0054EF70 */
-void tdstUnknown00548240::FUN_0054EF70(void)
+void tdstUnreliableMessage::fn_vCopyBits(void)
 {
-    m_po_Bits = new CUnknown00544A40(*m_po_Bits);
+    m_po_Bits = new CBitWriter(*m_po_Bits);
 }
 
 /* 0x0054F040 */
-void CUnknown005986F0::FUN_0054F040(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits)
+void CServerSession::fn_vSendReliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits)
 {
-    tdstUnknown00548100 stMessage(ulType, po_Bits);
+    tdstReliableMessage stMessage(ulType, po_Bits);
 
     if (ulPlayer)
-        ((CUnknown005986D8 *)CUnknown00598678::fv_poUnknown8(ulPlayer))->fn_vUnknownInlinedAdd(stMessage);
+        ((CServerClient *)CSession::fv_poGetClient(ulPlayer))->fn_vAddMessage(stMessage);
     else
     {
         bool bFirst = true;
 
-        for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+        for (CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
         {
             if (bFirst)
                 bFirst = false;
             else
-                stMessage.FUN_0054EF70();
-            ((CUnknown005986D8 *)(*oIt).second)->fn_vUnknownInlinedAdd(stMessage);
+                stMessage.fn_vCopyBits();
+            ((CServerClient *)(*oIt).second)->fn_vAddMessage(stMessage);
         }
         if (bFirst)
             delete po_Bits;
@@ -192,40 +192,41 @@ void CUnknown005986F0::FUN_0054F040(unsigned long ulType, unsigned long ulPlayer
 }
 
 /* 0x0054F170 */
-CUnknown005956C0 *CUnknown005986F0::FUN_0054F170(unsigned long ulType)
+CServerPort *CServerSession::fn_poGetServerPort(unsigned long ulType)
 {
-    CUnknownMap<unsigned long, CUnknown005956C0 *>::iterator oIt = m_oHandlers.find(ulType);
+    CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.find(ulType);
 
-    if (oIt == m_oHandlers.end())
-        FUN_0054E500("Unknown port ID received");
+    if (oIt == m_oPorts.end())
+        NET_fn_vThrowError("Unknown port ID received");
     return (*oIt).second;
 }
 
 /* 0x0054F1C0 */
-void CUnknown005986F0::fv_vUnknown4C(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+void CServerSession::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
 {
-    ((CUnknown005986D8 *)CUnknown00598678::fv_poUnknown8(ulPlayer))->FUN_00542320(po_Bits);
+    ((CServerClient *)CSession::fv_poGetClient(ulPlayer))->fn_vReadPacket(po_Bits);
 }
 
 /* 0x0054F1E0 */
-void CUnknown005986F0::fv_vUnknown50(unsigned long ulPlayer)
+void CServerSession::fv_vAddAdministrator(unsigned long ulPlayer)
 {
-    CUnknown00598678::fv_vUnknown3C(ulPlayer, "Administrator");
-    m_ulUnknown30 = ulPlayer;
-    for (CUnknownMap<unsigned long, CUnknown005956C0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
-        (*oIt).second->fv_vUnknown10(ulPlayer);
+    CSession::fv_vAddClient(ulPlayer, "Administrator");
+    m_ulAdministrator = ulPlayer;
+    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+        (*oIt).second->fv_vAddAdministrator(ulPlayer);
 }
 
 /* 0x0054F230 */
-void CUnknown005986F0::fv_vUnknown54(unsigned long ulPlayer)
+void CServerSession::fv_vRemoveAdministrator(unsigned long ulPlayer)
 {
-    for (CUnknownMap<unsigned long, CUnknown005956C0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
-        (*oIt).second->fv_vUnknown14(ulPlayer);
-    m_ulUnknown30 = 0;
-    CUnknown00598678::fv_vUnknown44(ulPlayer);
+    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+        (*oIt).second->fv_vRemoveAdministrator(ulPlayer);
+    m_ulAdministrator = 0;
+    CSession::fv_vRemoveClient(ulPlayer);
 }
 
-void tdstUnknown00548100::FUN_0054EF70(void)
+/* 0x0054EF70 */
+void tdstReliableMessage::fn_vCopyBits(void)
 {
-    m_po_Bits = new CUnknown00544A40(*m_po_Bits);
+    m_po_Bits = new CBitWriter(*m_po_Bits);
 }

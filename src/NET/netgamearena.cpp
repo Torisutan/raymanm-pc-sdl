@@ -110,7 +110,7 @@ void CArenaConnectionList::FUN_004ABC10(int iUnknown0, int iUnknown1)
             m_oUnknownB4.push_back((*oMsg)->m_iUnknown0);
             m_oUnknownA4[(*oMsg)->m_iUnknown0] = po_End;
             delete (*oMsg)->m_poData;
-            FUN_0049CB70(*oMsg);
+            NET_fn_vFree(*oMsg);
             oMsg = m_oUnknown9C.erase(oMsg);
         }
         else
@@ -132,7 +132,7 @@ bool CArenaConnectionList::FUN_004ABD80(int iUnknown)
         {
             FUN_00565990(iUnknown, (*oMsg)->m_ucUnknown4, (*oMsg)->m_ucUnknown5, (*oMsg)->m_poData);
             delete (*oMsg)->m_poData;
-            FUN_0049CB70(*oMsg);
+            NET_fn_vFree(*oMsg);
             oMsg = m_oUnknown9C.erase(oMsg);
         }
         else
@@ -225,7 +225,7 @@ void CArenaConnectionList::FUN_004AC200(void)
     for (tMessages::iterator oMsg = m_oUnknown9C.begin(); oMsg != m_oUnknown9C.end();)
     {
         delete (*oMsg)->m_poData;
-        FUN_0049CB70(*oMsg);
+        NET_fn_vFree(*oMsg);
         oMsg = m_oUnknown9C.erase(oMsg);
     }
 }
@@ -390,7 +390,7 @@ bool CArenaConnectionList::FUN_004ACB70(int iUnknown0, unsigned char ucType, uns
             FUN_004AC020(iUnknown0);
 
         clDataList       *po_Copy = new clDataList(po_Data);
-        CUnknown004AC200 *po_Message = (CUnknown004AC200 *)FUN_0049CB30(sizeof(CUnknown004AC200));
+        CUnknown004AC200 *po_Message = (CUnknown004AC200 *)NET_fn_p_vMalloc(sizeof(CUnknown004AC200));
 
         po_Message->m_iUnknown0 = iUnknown0;
         po_Message->m_poData = po_Copy;
