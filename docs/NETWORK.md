@@ -64,6 +64,23 @@ The race ends for everybody when the first player has finished. The battle level
 
 A session opened from a level does not survive the change of level (`docs/BUGS.md`), so the menu may never have worked as shipped.
 
+### How the front end of Rayman M is built
+
+Read in the scripts of `MenuBin/menu/menu.lvl`; the numbers are places in that file.
+
+- A page is an actor. It enters itself in a table of the menu's manager (actor 0xA3AD0, variable 56) and sleeps while its custom bit 17
+  is set; the page before wakes it by clearing the bit. The main menu is page 2.
+- A page's script makes its disc with the `ORB_*` commands: button sets, in each a button with number, texts and icon, then
+  `ORB_Disc_GenerateSeparators` and `ORB_Page_Update`. The main menu's (0x18C994) has the buttons 5 "NEW GAME", 6 "LOAD GAME", 3 "OPTIONS" and
+  1001 (text 441, icon `icona_quit`).
+- The page then waits (0x18D220) for the manager's sign that a button was confirmed (actor 0xA4D44, variable 18). The button's number
+  is in the manager's variable 30. It plays sound event 53, sets status 2 of the button, wakes the next page's actor and sets the
+  manager's variables 42 and 43 to 1; the sign is set back to 0.
+- A window has its corners from `ORB_Window_SetData`, in hundredths of the screen. Nothing draws windows in common: each page's script places the
+  icons of its own (`MP_SetIcon` -> `AGO_vSetIcon`) and its texts (procedure 653 -> `JFFTXT_vAddText`, in thousandths).
+- The materials are in the level: `windows\angolo` (corner), `tubo_orizontale`, `tubo_verticale` (frame), `sfondo` (ground),
+  `illumina_testo` (line chosen), `mouse_pc`; the icons of the discs are `icons\icona_*`. There is none for a network.
+
 ### The LAN menu of Rayman Arena (USA)
 
 Read in its data (`MenuBin/fix.lvl` for the texts, `menu.lvl` for the scripts) and seen running in the port. The main menu has one more entry:

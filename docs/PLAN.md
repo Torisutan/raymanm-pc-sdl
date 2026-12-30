@@ -205,6 +205,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address: every network is used and
       the system chooses the way, so the player has nothing to choose; addresses come from `LanAddresses` in `Ubi.ini`
 - [ ] LAN entry in the main menu, in the front end's own style (see State); a place there for the address of a game to ask
+  - [ ] a button "LAN GAME" on the disc of the main menu, made with the calls the page's script uses (`docs/NETWORK.md`)
+  - [ ] the pages behind it, drawn with the front end's frame, texts and sounds, after those of Rayman Arena: name, list with create, join,
+        refresh and an address, settings of the race, waiting for the players
+  - [ ] the race starts from there with `itribe_gamemode` 6 and comes back to the front end; LAN scenarios go through the menu
 - [ ] ping without `ICMP.dll`
 - [ ] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
 - [ ] the original's network bugs still open in `docs/BUGS.md` repaired: the host never hears that a player has left, leaving by the pause menu
