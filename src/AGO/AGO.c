@@ -4357,7 +4357,7 @@ void AGO_fn_vAddPointToRibbon(unsigned long ulRibbon, float *p_fPosition, void *
     float *p_fPoint;
     unsigned long i;
 
-    if (ulRibbon > 50)
+    if (ulRibbon >= 50)
         return;
 
     p_stRibbon = &g_a50_stRibbon[ulRibbon];
