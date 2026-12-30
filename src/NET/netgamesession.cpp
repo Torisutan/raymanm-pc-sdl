@@ -33,7 +33,7 @@ bool clOnlineSession::fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucRe
 /* 0x004A6970 */
 bool clOnlineSession::fn_bReadGroup(clDataList *po_Data, char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame)
 {
-    if (!po_Data->fn_bGetText(szName, 0))
+    if (!po_Data->fn_bGetTextCut(szName, 0, NET_C_iNameSize))
         return false;
     if (!po_Data->fn_bGetBytes(p_iId, 4, 1))
         return false;
@@ -47,13 +47,13 @@ bool clOnlineSession::fn_bReadGroup(clDataList *po_Data, char *szName, int *p_iI
         return false;
     if (!po_Data->fn_bGetBytes(p_iValue6, 4, 6))
         return false;
-    if (!po_Data->fn_bGetText(szMaster, 7))
+    if (!po_Data->fn_bGetTextCut(szMaster, 7, NET_C_iPlayerNameSize))
         return false;
     if (!po_Data->fn_bGetBytes(p_iValue8, 4, 8))
         return false;
-    if (!po_Data->fn_bGetText(szData, 9))
+    if (!po_Data->fn_bGetTextCut(szData, 9, NET_C_iDataSize))
         return false;
-    return po_Data->fn_bGetText(szGame, 10);
+    return po_Data->fn_bGetTextCut(szGame, 10, NET_C_iNameSize);
 }
 
 /* 0x004A6AE0 */
@@ -74,8 +74,8 @@ bool clOnlineSession::fn_bArenaNewEvent(void)
 {
     int  iId;
     int  iNbIds;
-    char szName[33];
-    char szAddress[129];
+    char szName[NET_C_iNameSize];
+    char szAddress[NET_C_iAddressSize];
 
     if (!fn_bTakeMessage(NET_eGS_ARENANEW))
         return false;
@@ -83,9 +83,9 @@ bool clOnlineSession::fn_bArenaNewEvent(void)
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&iNbIds, 4, 1))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szName, 2))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szName, 2, NET_C_iNameSize))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szAddress, 3))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szAddress, 3, NET_C_iAddressSize))
         return false;
     return m_poArena->fn_bAddArena(iId, iNbIds, szName, szAddress);
 }
@@ -183,11 +183,11 @@ bool clOnlineSession::fn_bReadBeginClientHostGame(unsigned char *p_ucResult, int
     {
         if (!oList.fn_bGetBytes(p_iId, 4, 0))
             return false;
-        if (!oList.fn_bGetText(szText1, 1))
+        if (!oList.fn_bGetTextCut(szText1, 1, NET_C_iNameSize))
             return false;
-        if (!oList.fn_bGetText(szText2, 2))
+        if (!oList.fn_bGetTextCut(szText2, 2, NET_C_iNameSize))
             return false;
-        if (!oList.fn_bGetText(szAddress, 3))
+        if (!oList.fn_bGetTextCut(szAddress, 3, NET_C_iAddressSize))
             return false;
         if (!oList.fn_bGetBytes(p_iPort, 4, 4))
             return false;
@@ -204,14 +204,14 @@ bool clOnlineSession::fn_bReadCreateSession(unsigned char *p_ucResult, int *p_iE
         return false;
     if (*p_ucResult == NET_eGS_GSSUCCESS)
     {
-        if (!oList.fn_bGetText(szName, 0))
+        if (!oList.fn_bGetTextCut(szName, 0, NET_C_iNameSize))
             return false;
         if (!oList.fn_bGetBytes(p_iId, 4, 1))
             return false;
     }
     else
     {
-        if (!oList.fn_bGetText(szName, 1))
+        if (!oList.fn_bGetTextCut(szName, 1, NET_C_iNameSize))
             return false;
     }
     return true;
@@ -339,7 +339,7 @@ bool clOnlineSession::fn_bReadMasterChanged(int *p_iId, char *szName)
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    return m_poMessage->m_poData->fn_bGetText(szName, 1);
+    return m_poMessage->m_poData->fn_bGetTextCut(szName, 1, NET_C_iPlayerNameSize);
 }
 
 /* 0x004A8110 */
@@ -349,9 +349,9 @@ bool clOnlineSession::fn_bReadPlayerKick(int *p_iId, char *szText, char *szName)
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szText, 1))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szText, 1, NET_C_iTextSize))
         return false;
-    return m_poMessage->m_poData->fn_bGetText(szName, 2);
+    return m_poMessage->m_poData->fn_bGetTextCut(szName, 2, NET_C_iNameSize);
 }
 
 /* 0x004A81C0 */
@@ -361,7 +361,7 @@ bool clOnlineSession::fn_bReadNewBasicGroup(char *szName, int *p_iId, int *p_iPa
         return false;
     if (!fn_bReadGroup(m_poMessage->m_poData, szName, p_iId, p_iParentId, p_iValue3, p_iValue4, p_iValue5, p_iValue6, szMaster, p_iValue8, szData, szGame))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szExtraData, 11))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szExtraData, 11, NET_C_iDataSize))
         return false;
     m_poArena->fn_bAddGroup(*p_iId);
     return true;
@@ -397,7 +397,7 @@ bool clOnlineSession::fn_bReadJoinNew(char *szName, int *p_iId, unsigned char *p
 
     if (!fn_bTakeMessage(NET_eGS_JOINNEW))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szName, 0, NET_C_iPlayerNameSize))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1))
         return false;
@@ -412,7 +412,7 @@ bool clOnlineSession::fn_bReadJoinLeave(char *szName, int *p_iId)
 {
     if (!fn_bTakeMessage(NET_eGS_JOINLEAVE))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szName, 0, NET_C_iPlayerNameSize))
         return false;
     return m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1);
 }
@@ -422,7 +422,7 @@ bool clOnlineSession::fn_bReadFindGroup(int *p_iId, char *szName)
 {
     if (!fn_bTakeMessage(NET_eGS_FINDGROUP))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szName, 0, NET_C_iNameSize))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1))
         return false;
@@ -432,7 +432,7 @@ bool clOnlineSession::fn_bReadFindGroup(int *p_iId, char *szName)
 
         if (!m_poMessage->m_poData->fn_bGetList(&oList, 2))
             return false;
-        if (oList.size() - 1 > 0 && strlen(szName) > 0)
+        if (oList.size() > 1 && strlen(szName) > 0)
         {
             int iId;
 
@@ -497,11 +497,11 @@ bool clOnlineSession::fn_bReadStartGame(int *p_iId, char *szAddress, int *p_iPor
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szAddress, 1))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szAddress, 1, NET_C_iAddressSize))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iPort, 4, 2))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szOtherAddress, 3))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szOtherAddress, 3, NET_C_iAddressSize))
         strcpy(szOtherAddress, "");
     return true;
 }
@@ -511,7 +511,7 @@ bool clOnlineSession::fn_bReadUpdatePlayerPing(char *szName, int *p_iId, unsigne
 {
     if (!fn_bTakeMessage(NET_eGS_UPDATEPLAYERPING))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
+    if (!m_poMessage->m_poData->fn_bGetTextCut(szName, 0, NET_C_iPlayerNameSize))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_ucPing, 1, 1))
         return false;
@@ -555,7 +555,7 @@ bool clOnlineSession::fn_bReadGroupSzData(int *p_iId, char *szData)
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    return m_poMessage->m_poData->fn_bGetTextCut(szData, 1, 1025);
+    return m_poMessage->m_poData->fn_bGetTextCut(szData, 1, NET_C_iLongTextSize);
 }
 
 /* 0x004A9020 */
@@ -719,9 +719,9 @@ bool clOnlineSession::fn_bBeginClientHostGameEvent(void)
     unsigned char ucResult;
     int iError;
     int iId;
-    char szText1[33];
-    char szText2[33];
-    char szAddress[129];
+    char szText1[NET_C_iNameSize];
+    char szText2[NET_C_iNameSize];
+    char szAddress[NET_C_iAddressSize];
     int iPort;
 
     if (fn_bReadBeginClientHostGame(&ucResult, &iError, &iId, szText1, szText2, szAddress, &iPort))
@@ -737,7 +737,7 @@ bool clOnlineSession::fn_bCreateSessionEvent(void)
 {
     unsigned char ucResult;
     int iError;
-    char szName[33];
+    char szName[NET_C_iNameSize];
     int iId;
 
     if (fn_bReadCreateSession(&ucResult, &iError, szName, &iId))
@@ -785,17 +785,17 @@ bool clOnlineSession::fn_bGroupDataEvent(void)
 /* 0x004A9460 */
 bool clOnlineSession::fn_bGroupInfoEvent(void)
 {
-    char szName[33];
+    char szName[NET_C_iNameSize];
     int iId;
     int iParentId;
     int iValue3;
     int iValue4;
     int iValue5;
     int iValue6;
-    char szMaster[16];
+    char szMaster[NET_C_iPlayerNameSize];
     int iValue8;
-    char szData[1024];
-    char szGame[33];
+    char szData[NET_C_iDataSize];
+    char szGame[NET_C_iNameSize];
 
     if (fn_bReadGroupInfo(szName, &iId, &iParentId, &iValue3, &iValue4, &iValue5, &iValue6, szMaster, &iValue8, szData, szGame))
     {
@@ -852,7 +852,7 @@ bool clOnlineSession::fn_bLoginSessionEvent(void)
 bool clOnlineSession::fn_bMasterChangedEvent(void)
 {
     int iId;
-    char szName[16];
+    char szName[NET_C_iPlayerNameSize];
 
     if (fn_bReadMasterChanged(&iId, szName))
     {
@@ -866,8 +866,8 @@ bool clOnlineSession::fn_bMasterChangedEvent(void)
 bool clOnlineSession::fn_bPlayerKickEvent(void)
 {
     int iId;
-    char szText[129];
-    char szName[33];
+    char szText[NET_C_iTextSize];
+    char szName[NET_C_iNameSize];
 
     if (fn_bReadPlayerKick(&iId, szText, szName))
     {
@@ -880,18 +880,18 @@ bool clOnlineSession::fn_bPlayerKickEvent(void)
 /* 0x004A9660 */
 bool clOnlineSession::fn_bNewBasicGroupEvent(void)
 {
-    char szName[33];
+    char szName[NET_C_iNameSize];
     int iId;
     int iParentId;
     int iValue3;
     int iValue4;
     int iValue5;
     int iValue6;
-    char szMaster[16];
+    char szMaster[NET_C_iPlayerNameSize];
     int iValue8;
-    char szData[1024];
-    char szGame[33];
-    char szExtraData[1024];
+    char szData[NET_C_iDataSize];
+    char szGame[NET_C_iNameSize];
+    char szExtraData[NET_C_iDataSize];
 
     if (fn_bReadNewBasicGroup(szName, &iId, &iParentId, &iValue3, &iValue4, &iValue5, &iValue6, szMaster, &iValue8, szData, szGame, szExtraData))
     {
@@ -918,7 +918,7 @@ bool clOnlineSession::fn_bMessage183Event(void)
 /* 0x004A9750 */
 bool clOnlineSession::fn_bJoinNewEvent(void)
 {
-    char szName[16];
+    char szName[NET_C_iPlayerNameSize];
     int iId;
     unsigned char ucFlag;
 
@@ -933,7 +933,7 @@ bool clOnlineSession::fn_bJoinNewEvent(void)
 /* 0x004A97A0 */
 bool clOnlineSession::fn_bJoinLeaveEvent(void)
 {
-    char szName[16];
+    char szName[NET_C_iPlayerNameSize];
     int iId;
 
     if (fn_bReadJoinLeave(szName, &iId))
@@ -948,7 +948,7 @@ bool clOnlineSession::fn_bJoinLeaveEvent(void)
 bool clOnlineSession::fn_bFindGroupEvent(void)
 {
     int iId;
-    char szName[33];
+    char szName[NET_C_iNameSize];
 
     if (fn_bReadFindGroup(&iId, szName))
     {
@@ -961,16 +961,16 @@ bool clOnlineSession::fn_bFindGroupEvent(void)
 /* 0x004A9820 */
 bool clOnlineSession::fn_bSessionNewEvent(void)
 {
-    char szName[33];
+    char szName[NET_C_iNameSize];
     int iId;
     int iValue3;
     int iValue4;
     int iValue5;
     int iValue6;
-    char szMaster[16];
+    char szMaster[NET_C_iPlayerNameSize];
     int iValue8;
-    char szData[1024];
-    char szGame[33];
+    char szData[NET_C_iDataSize];
+    char szGame[NET_C_iNameSize];
     int iParentId;
 
     if (fn_bReadSessionNew(szName, &iId, &iValue3, &iValue4, &iValue5, &iValue6, szMaster, &iValue8, szData, szGame, &iParentId))
@@ -1027,9 +1027,9 @@ bool clOnlineSession::fn_bMessage147Event(void)
 bool clOnlineSession::fn_bStartGameEvent(void)
 {
     int iId;
-    char szAddress[129];
+    char szAddress[NET_C_iAddressSize];
     int iPort;
-    char szOtherAddress[129];
+    char szOtherAddress[NET_C_iAddressSize];
 
     if (fn_bReadStartGame(&iId, szAddress, &iPort, szOtherAddress))
     {
@@ -1042,7 +1042,7 @@ bool clOnlineSession::fn_bStartGameEvent(void)
 /* 0x004A99F0 */
 bool clOnlineSession::fn_bUpdatePlayerPingEvent(void)
 {
-    char szName[16];
+    char szName[NET_C_iPlayerNameSize];
     int iId;
     unsigned char ucPing;
 
@@ -1108,7 +1108,7 @@ bool clOnlineSession::fn_bSetGroupSzDataEvent(void)
 bool clOnlineSession::fn_bGroupSzDataEvent(void)
 {
     int iId;
-    char szData[1025];
+    char szData[NET_C_iLongTextSize];
 
     if (fn_bReadGroupSzData(&iId, szData))
     {

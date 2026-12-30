@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "NET/netgame.hpp"
 #include "NET/netgamesocket.h"
 #include "NET/netgamesocket.hpp"
@@ -44,7 +45,7 @@ int clOnlineClient::fn_iReceive(void)
         {
             if (m_poMessage->m_ucType == NET_eGS_GSSUCCESS || m_poMessage->m_ucType == NET_eGS_GSFAIL)
             {
-                unsigned char ucType;
+                unsigned char ucType = 0;
 
                 m_poMessage->m_poData->fn_bGetBytes(&ucType, 1, 0);
                 iType = ucType;
@@ -104,7 +105,7 @@ int clOnlineClient::fn_iReceive(void)
         m_poMessage = m_poSession->fn_poReceive();
         if (m_poMessage)
         {
-            unsigned char ucType;
+            unsigned char ucType = 0;
 
             switch (m_poMessage->m_ucType)
             {
@@ -269,7 +270,7 @@ bool clOnlineClient::fn_bLogin(char *szName, char *szPassword, char *szVersion)
 /* 0x004A4B70 */
 bool clOnlineClient::fn_bLoginWaitModule(char *szName)
 {
-    strncpy(m_a16_cName, szName, sizeof(m_a16_cName));
+    SDL_strlcpy(m_a16_cName, szName, sizeof(m_a16_cName));
     return m_poLogin->fn_bLoginWaitModule(szName);
 }
 

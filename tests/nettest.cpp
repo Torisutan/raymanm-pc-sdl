@@ -976,18 +976,23 @@ static void fn_vOnlineMessage(bool bLogin, int iMessage, unsigned char ucAnswer,
     int                      iNb = (int)oFields.size();
     unsigned char            ucMessage = (unsigned char)iMessage;
 
-    /* case 0: whole; then with the end missing from each field on; then with each field of a wrong kind */
-    for (int iCase = 0; iCase <= 2 * iNb; iCase++)
+    /* case 0: whole; then with the end missing from each field on; then with each field of a wrong kind; then with each text too long */
+    for (int iCase = 0; iCase <= 3 * iNb; iCase++)
     {
         int         iMissing = iCase > 0 && iCase <= iNb ? iCase - 1 : 99;
-        int         iWrong = iCase > iNb ? iCase - iNb - 1 : 99;
+        int         iWrong = iCase > iNb ? (iCase - 1) % iNb : 99;
         bool        bGood = iMissing >= iOptional && iWrong >= iOptional;
         clDataList  oData, oAnswer;
         std::string oExpected;
 
+        if (iCase > 2 * iNb && oFields[iWrong][0] != 's')
+            continue;
+
         for (int i = 0; i < iNb && i < iMissing; i++)
         {
-            if (i == iWrong && oFields[i][0] == 's')
+            if (iCase > 2 * iNb && i == iWrong)
+                oData.fn_vAddText(std::string(atoi(oFields[i].c_str() + 1), 'x').c_str());
+            else if (i == iWrong && oFields[i][0] == 's')
                 oData.fn_vAddBytes("wrong", 5);
             else if (i == iWrong)
                 oData.fn_vAddText("wrong");
@@ -1167,6 +1172,18 @@ static void fn_vTestOnline(void)
     M_SESSION(GroupSzData, GROUPSZDATA, 0, "i s1025", "0 1");
 #undef M_LOGIN
 #undef M_SESSION
+    /* a group that was not found, with an empty list of arenas to ask */
+    clDataList oFind, oNone;
+    int        iNone = 0;
+
+    oFind.fn_vAddText("group");
+    oFind.fn_vAddBytes(&iNone, sizeof(iNone));
+    oFind.fn_vAddList(&oNone);
+    gs_oArgs.clear();
+    gs_poOnline->m_oSessionQueue.fn_vAddMessage(new CCurMessage(NET_eGS_FINDGROUP, &oFind));
+    gs_poOnline->fn_bUpdateSession();
+    M_CHECK(gs_oArgs == "0|group|", 0, 0);
+
     fn_vTestArena();
     delete gs_poOnline;
 }

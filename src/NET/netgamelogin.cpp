@@ -124,13 +124,13 @@ bool clOnlineLogin::fn_bSetDisconnected(void (*pf_vCallback)(void))
 bool clOnlineLogin::fn_bPlayerInfoEvent(void)
 {
     unsigned char ucResult;
-    char          szName[16];
-    char          szText2[33];
-    char          szText3[33];
+    char          szName[NET_C_iPlayerNameSize];
+    char          szText2[NET_C_iNameSize];
+    char          szText3[NET_C_iNameSize];
     char          szText4[65];
-    char          szText5[129];
+    char          szText5[NET_C_iTextSize];
     char          szText6[11];
-    char          szText7[129];
+    char          szText7[NET_C_iTextSize];
     int           iError;
 
     if (fn_bReadPlayerInfo(&ucResult, szName, szText2, szText3, szText4, szText5, szText6, szText7, &iError))
@@ -145,7 +145,7 @@ bool clOnlineLogin::fn_bPlayerInfoEvent(void)
 bool clOnlineLogin::fn_bJoinWaitModuleEvent(void)
 {
     unsigned char ucResult;
-    char          szAddress[129];
+    char          szAddress[NET_C_iAddressSize];
     int           iPort;
     int           iError;
 
@@ -189,7 +189,7 @@ bool clOnlineLogin::fn_bLoginWaitModuleEvent(void)
 bool clOnlineLogin::fn_bSystemPageEvent(void)
 {
     int  iId;
-    char szText[1025];
+    char szText[NET_C_iLongTextSize];
 
     if (fn_bReadSystemPage(&iId, szText))
     {
@@ -243,19 +243,19 @@ bool clOnlineLogin::fn_bReadPlayerInfo(unsigned char *p_ucResult, char *szName, 
         return false;
     if (*p_ucResult == NET_eGS_GSFAIL)
         return true;
-    if (!oList.fn_bGetText(szText6, 0))
+    if (!oList.fn_bGetTextCut(szText6, 0, 11))
         return false;
-    if (!oList.fn_bGetText(szName, 1))
+    if (!oList.fn_bGetTextCut(szName, 1, NET_C_iPlayerNameSize))
         return false;
-    if (!oList.fn_bGetText(szText2, 2))
+    if (!oList.fn_bGetTextCut(szText2, 2, NET_C_iNameSize))
         return false;
-    if (!oList.fn_bGetText(szText3, 3))
+    if (!oList.fn_bGetTextCut(szText3, 3, NET_C_iNameSize))
         return false;
-    if (!oList.fn_bGetText(szText4, 4))
+    if (!oList.fn_bGetTextCut(szText4, 4, 65))
         return false;
-    if (!oList.fn_bGetText(szText5, 5))
+    if (!oList.fn_bGetTextCut(szText5, 5, NET_C_iTextSize))
         return false;
-    return oList.fn_bGetText(szText7, 6);
+    return oList.fn_bGetTextCut(szText7, 6, NET_C_iTextSize);
 }
 
 /* 0x004AA990 */
@@ -267,7 +267,7 @@ bool clOnlineLogin::fn_bReadJoinWaitModule(unsigned char *p_ucResult, char *szAd
         return false;
     if (*p_ucResult == NET_eGS_GSFAIL)
         return true;
-    if (!oList.fn_bGetText(szAddress, 0))
+    if (!oList.fn_bGetTextCut(szAddress, 0, NET_C_iAddressSize))
         return false;
     return oList.fn_bGetBytes(p_iPort, 4, 1);
 }
@@ -295,7 +295,7 @@ bool clOnlineLogin::fn_bReadSystemPage(int *p_iId, char *szText)
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    return m_poMessage->m_poData->fn_bGetText(szText, 1);
+    return m_poMessage->m_poData->fn_bGetTextCut(szText, 1, NET_C_iLongTextSize);
 }
 
 /* 0x004AAC90 */

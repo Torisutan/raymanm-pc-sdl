@@ -1,4 +1,5 @@
 #include "NET/netgamelobby.hpp"
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 #include <iostream>
 
@@ -114,7 +115,7 @@ clLobbyServer::clLobbyServer(clTraces *po_Log)
 /* 0x00567C90 */
 void clLobbyServer::fn_vInit(const char *szName, int iId)
 {
-    strncpy(m_a33_cName, szName, sizeof(m_a33_cName));
+    SDL_strlcpy(m_a33_cName, szName, sizeof(m_a33_cName));
     m_iId = iId;
     if (m_poLog)
         m_poLog->fn_bTraceText(0, szName, "", "LOBBY SERVER", "Initialized");
@@ -169,7 +170,7 @@ bool clLobbyServer::fn_bReceive(void)
     unsigned char ucWay;
     unsigned char ucType;
     unsigned char ucReason;
-    char          szText[1025];
+    char          szText[NET_C_iLongTextSize];
     clGSMessage  *po_Message;
 
     if (m_poConnect == NULL)
@@ -183,6 +184,8 @@ bool clLobbyServer::fn_bReceive(void)
     {
         if (m_poLog)
             m_poLog->fn_bTraceMessage(5, "ARENA", "ARENA", "RCV", po_Message);
+        ucType = 0;
+        strcpy(szText, "");
         switch (po_Message->m_ucType)
         {
         case NET_eGS_GSFAIL:
@@ -198,7 +201,6 @@ bool clLobbyServer::fn_bReceive(void)
         case NET_eGS_GSSUCCESS:
             ucReason = po_Message->m_ucType;
             po_Message->m_poData->fn_bGetBytes(&ucType, sizeof(ucType), 0);
-            strcpy(szText, "");
             break;
         default:
             ucType = po_Message->m_ucType;
@@ -239,7 +241,7 @@ bool clLobbyServer::fn_bPlayerNewEvent(clDataList *po_Data)
     char szName[16];
     int  iPos = 0;
 
-    while (po_Data->fn_bGetText(szName, iPos++))
+    while (po_Data->fn_bGetTextCut(szName, iPos++, sizeof(szName)))
         m_pfnPlayerNew(szName);
     return true;
 }
@@ -249,7 +251,7 @@ bool clLobbyServer::fn_bMasterChangedEvent(clDataList *po_Data)
 {
     char szName[16];
 
-    if (po_Data->fn_bGetText(szName, 0))
+    if (po_Data->fn_bGetTextCut(szName, 0, sizeof(szName)))
         m_pfnMasterChanged(szName);
     return true;
 }

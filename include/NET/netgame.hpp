@@ -356,7 +356,6 @@ public:
     bool fn_bGetDataStr(clDataStr *po_Text, unsigned int uiIndex);
     bool fn_bGetDataBin(clDataBin *po_Data, unsigned int uiIndex);
     bool fn_bGetList(clDataList *po_List, unsigned int uiIndex);
-    bool fn_bGetText(char *szText, int iIndex);
     bool fn_bGetTextCut(char *szText, int iIndex, int iSize);
     bool fn_bGetInt(int *p_iValue, int iIndex);
     bool fn_bGetShort(short *p_wValue, int iIndex);
@@ -422,6 +421,17 @@ public:
     unsigned char m_ucKind;
     unsigned char m_ucType;
     unsigned char m_ucPriority;
+};
+
+/* places for the texts of the online service, with the end */
+enum
+{
+    NET_C_iPlayerNameSize = 16,
+    NET_C_iNameSize = 33,           /* group, game, arena */
+    NET_C_iAddressSize = 129,
+    NET_C_iTextSize = 129,
+    NET_C_iDataSize = 1024,
+    NET_C_iLongTextSize = 1025
 };
 
 /* clArena, m_ucState */
@@ -810,8 +820,8 @@ public:
 
 struct clArena
 {
-    char                     m_a33_cName[33];
-    char                     m_a129_cAddress[129];
+    char                     m_a33_cName[NET_C_iNameSize];
+    char                     m_a129_cAddress[NET_C_iAddressSize];
     short                    m_wPort;
     int                      m_iNbIds;
     unsigned char            m_ucState;

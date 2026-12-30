@@ -62,6 +62,9 @@
 | 58 | `NET/netgamelan.cpp` `fn_bReadList`, a packet of the LAN list | The size written in the packet is believed: with a wrong one, whatever lies behind the received bytes is read as well, or a negative number of bytes. Any program on the LAN can send such a packet. | The size is compared with the bytes received; a packet that does not fit is refused. |
 | 59 | `NET/netgamehost.cpp` `fn_bRegisterPlayer`, `netgameplayers.cpp` `fn_iNewPlayerEvent`, name of a player | A name of 16 letters is allowed but fills its place in the message, so it has no end: host and players read on behind it and copy too much. | The host cuts the name to 15 letters, a player ends it after 16. |
 | 60 | `NET/netgamehostlists.cpp` `clGroup`, group of players on the host | The numbers of the members are allocated by the library and freed by C++, which is another memory. | The group holds the numbers themselves. |
+| 61 | `NET/netgamelogin.cpp`, `netgamesession.cpp`, `netgamelobby.cpp`, texts in the messages of the online service | Names, addresses and texts are copied into places of 11 to 1024 letters without a look at their length: a long one writes over the stack. | Each is read with the size of its place; a message with a text that is too long is refused like one with a part missing. |
+| 62 | `NET/netgamesession.cpp` `fn_bReadFindGroup`, answer to the search for a group | `size() - 1 > 0` is true for an empty list, whose first element is then removed: the memory is damaged. | The list needs more than one element. |
+| 63 | `NET/netgameclient.cpp`, `netgamequeue.cpp`, `netgamelobby.cpp`, answers of the online service and names given to it | An answer without the number of the message it belongs to is sorted by whatever stands in memory, and a name that fills its place has no end. | Such an answer belongs to nothing and is deleted; names are cut with their end. |
 
 # Original bugs still open
 

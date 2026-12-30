@@ -24,7 +24,7 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
 
         if (po_Message->m_ucType == NET_eGS_LOBBY_MSG)
         {
-            unsigned short wLobby;
+            unsigned short wLobby = 0;
 
             po_Message->m_poData->fn_bGetShort((short *)&wLobby, 0);
             if (wLobby == ucType)
@@ -36,7 +36,7 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
             if (wLobby == NET_eGS_GSSUCCESS || wLobby == NET_eGS_GSFAIL)
             {
                 clDataList oAnswer;
-                unsigned short wAnswered;
+                unsigned short wAnswered = 0;
 
                 po_Message->m_poData->fn_bGetList(&oAnswer, 1);
                 oAnswer.fn_bGetShort((short *)&wAnswered, 0);
@@ -56,7 +56,7 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
         }
         if (po_Message->m_ucType == NET_eGS_GSSUCCESS || po_Message->m_ucType == NET_eGS_GSFAIL)
         {
-            unsigned char ucSub;
+            unsigned char ucSub = 0;
 
             if (!po_Message->m_poData->fn_bGetBytes(&ucSub, 1, 0))
                 po_Message->m_poData->fn_bGetChar((char *)&ucSub, 0);
@@ -85,13 +85,13 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
 
         if (po_Message->m_ucType == NET_eGS_LOBBY_MSG)
         {
-            unsigned short wType;
+            unsigned short wType = 0;
 
             po_Message->m_poData->fn_bGetShort((short *)&wType, 0);
             if (wType == NET_eGS_GSSUCCESS || wType == NET_eGS_GSFAIL)
             {
                 clDataList oList;
-                unsigned short wSubType;
+                unsigned short wSubType = 0;
 
                 po_Message->m_poData->fn_bGetList(&oList, 1);
                 oList.fn_bGetShort((short *)&wSubType, 0);
@@ -103,7 +103,7 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
         }
         if (po_Message->m_ucType == NET_eGS_GSSUCCESS || po_Message->m_ucType == NET_eGS_GSFAIL)
         {
-            char ucSub;
+            char ucSub = 0;
 
             po_Message->m_poData->fn_bGetBytes(&ucSub, 1, 0);
             SDL_UnlockMutex(m_hMutex);

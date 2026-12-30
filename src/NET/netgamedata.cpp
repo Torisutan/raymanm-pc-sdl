@@ -356,17 +356,6 @@ bool clDataList::fn_bGetList(clDataList *po_List, unsigned int uiIndex)
     return !bError;
 }
 
-/* 0x005581C0 */
-bool clDataList::fn_bGetText(char *szText, int iIndex)
-{
-    clDataStr oText;
-    bool      bOk = fn_bGetDataStr(&oText, iIndex);
-
-    if (bOk)
-        strcpy(szText, oText.c_str());
-    return bOk;
-}
-
 /* 0x005582D0 */
 bool clDataList::fn_bGetTextCut(char *szText, int iIndex, int iSize)
 {

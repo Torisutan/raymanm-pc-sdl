@@ -1,12 +1,12 @@
 #include "NET/netgamelobby.hpp"
-#include <string.h>
+#include <SDL3/SDL_stdinc.h>
 
 extern clLobbyServer *NET_g_poLobbyServer;
 
 /* 0x005684D0 */
 bool clArenaConnection::fn_bConnectTo(const char *szAddress, int iPort)
 {
-    strcpy(m_a132_cServer, szAddress);
+    SDL_strlcpy(m_a132_cServer, szAddress, sizeof(m_a132_cServer));
     m_iServerPort = iPort;
     return fn_bConnect(m_a132_cServer, m_iServerPort);
 }
