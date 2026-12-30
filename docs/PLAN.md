@@ -188,7 +188,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] clean-up of `GAM` and `SND`: values nothing reads, functions without content, members nobody uses
   - [x] branches of compile switches nothing sets (debug memory, editor, N64, DS and other systems)
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
-- [ ] calls of SDL and of the system (its texts and numbers, `SDL_stdinc.h`, count as C library and may stay) moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
+- [x] calls of SDL and of the system (its texts and numbers, `SDL_stdinc.h`, count as C library and may stay) moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
       renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
 - [ ] renderer, step 3 (early, before Phase 6): does SDL_GPU run on the Raspberry Pi 4? An OpenGL renderer only if it does not
