@@ -110,10 +110,10 @@ static void fn_vTestNumbers(void)
 }
 
 /* bits uiFirst to uiFirst + uiNb of a buffer to a message and back; the bits behind them must not move */
-/* the ping of the servers: five threads that ask this computer */
+/* the ping of the servers: five threads that ask this computer, one that asks an address no packet can be sent to */
 static void fn_vTestPing(void)
 {
-    clPingServer oServer("127.0.0.1");
+    clPingServer oServer("127.0.0.1"), oNobody("240.0.0.1");
     int              iPing;
     int              iWait;
 
@@ -125,6 +125,10 @@ static void fn_vTestPing(void)
             SDL_Delay(10);
         M_CHECK(oServer.m_a_iResults[iPing] >= 0 && oServer.m_a_iResults[iPing] < 2000, iPing, oServer.m_a_iResults[iPing]);
     }
+    oNobody.fn_vPing();
+    for (iWait = 0; iWait < 500 && oNobody.m_a_iResults[0] == -1; iWait++)
+        SDL_Delay(10);
+    M_CHECK(oNobody.m_a_iResults[0] == -2, 0, oNobody.m_a_iResults[0]);
 }
 
 /* numbers in packets have the same bytes on every system: the lowest first in game messages, the highest first in lists */
