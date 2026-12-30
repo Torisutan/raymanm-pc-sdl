@@ -573,11 +573,15 @@ public:
 class clConnectSocket;
 class clTCPClient;
 
+#define NET_C_iMaxConnectId 254
+
+int NET_fn_iGetNextConnectId(void);
+
 class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clConnectElem(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout);
-    clConnectElem(int iFlags, clTCPClient *po_Client, clConnectSocket *po_Parent, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout, int iIdOffset);
+    clConnectElem(int iFlags, clTCPClient *po_Client, clConnectSocket *po_Parent, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout, int iId);
     ~clConnectElem();
     bool fn_bConnect(const char *szAddress, unsigned short uwPort);
     bool fn_bClose(void);

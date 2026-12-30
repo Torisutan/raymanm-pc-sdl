@@ -31,9 +31,19 @@ int clConnectList::fn_iAccept(int iIdOffset)
     clConnectElem *po_Elem;
 
     po_Client = m_poSocket->fn_poAccept();
+    if (po_Client && size() >= NET_C_iMaxConnectId)
+    {
+        delete po_Client;
+        return 0;
+    }
     if (po_Client)
     {
-        po_Elem = new clConnectElem(2, po_Client, m_poSocket, m_iKeepAliveTime, m_ucSender, m_ucReceiver, m_iTimeout, iIdOffset);
+        int iId;
+
+        do      /* who came long ago may still be there */
+            iId = NET_fn_iGetNextConnectId() + iIdOffset;
+        while (find(iId) != end());
+        po_Elem = new clConnectElem(2, po_Client, m_poSocket, m_iKeepAliveTime, m_ucSender, m_ucReceiver, m_iTimeout, iId);
         insert(value_type(po_Elem->m_iId, po_Elem));
         return po_Elem->m_iId;
     }

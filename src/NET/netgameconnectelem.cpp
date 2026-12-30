@@ -4,7 +4,7 @@
 
 static long long NET_g_llClockStart;
 static bool NET_g_bClockStopped = true;
-int NET_g_iNextConnectId = 1;
+static int gs_iNextConnectId = 1;
 
 static long long fn_llGetCounter(void)
 {
@@ -30,11 +30,19 @@ int NET_fn_iGetClock(void)
     return (int)((fn_llGetCounter() - NET_g_llClockStart) * 1000 / fn_ulTimerTickPerSecond(C_wTimerFrequencyMedium));
 }
 
+/* the owner of a shared object is sent as 8 bits, and 255 is the host: the numbers start again behind 254 */
+int NET_fn_iGetNextConnectId(void)
+{
+    int iId = gs_iNextConnectId;
+
+    gs_iNextConnectId = iId < NET_C_iMaxConnectId ? iId + 1 : 1;
+    return iId;
+}
+
 /* 0x0056C8B0 */
 clConnectElem::clConnectElem(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)
 {
-    m_iId = NET_g_iNextConnectId;
-    NET_g_iNextConnectId++;
+    m_iId = NET_fn_iGetNextConnectId();
     strcpy(m_a132_cAddress, "");
     m_iKeepAliveTime = iKeepAliveTime;
     m_ucSender = ucSender;
@@ -49,10 +57,9 @@ clConnectElem::clConnectElem(int iFlags, int iKeepAliveTime, unsigned char ucSen
 }
 
 /* 0x0056CA50 */
-clConnectElem::clConnectElem(int iFlags, clTCPClient *po_Client, clConnectSocket *po_Parent, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout, int iIdOffset)
+clConnectElem::clConnectElem(int iFlags, clTCPClient *po_Client, clConnectSocket *po_Parent, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout, int iId)
 {
-    m_iId = NET_g_iNextConnectId + iIdOffset;
-    NET_g_iNextConnectId++;
+    m_iId = iId;
     m_poParent = po_Parent;
     m_iKeepAliveTime = iKeepAliveTime;
     m_ucSender = ucSender;

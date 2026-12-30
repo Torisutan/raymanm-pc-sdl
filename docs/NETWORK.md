@@ -207,7 +207,7 @@ Reliable messages are repeated in every packet until the other side has counted 
 | 4 | to server | for player (32), own id (32), own number (32), length (32), name |
 | 4 | to client | id (32), number (32), length (32), name |
 
-Player numbers go from 1 to 4. The host has id 255; the others have the number of their connection.
+Player numbers go from 1 to 4. The host has id 255; the others have the number of their connection. A number above 254 is not given: they start again at 1.
 
 ### Type 2: shared objects (first field 3 bits)
 

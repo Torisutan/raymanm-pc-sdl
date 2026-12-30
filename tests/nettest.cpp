@@ -131,6 +131,37 @@ static void fn_vTestPing(void)
     M_CHECK(oNobody.m_a_iResults[0] == -2, 0, oNobody.m_a_iResults[0]);
 }
 
+extern char *NET_g_szLocalAddress;
+
+/* a player's number fits into 8 bits and is not the host's, however many came before; who came first keeps the own one */
+static void fn_vTestConnectNumbers(void)
+{
+    clConnectList  oList(2, 30, 9, 4, 0);
+    clTCPClient    oFirst;
+    int            iPort;
+    int            iFirst = 0, i, iWait, iId;
+
+    NET_fn_bLibraryInit((char *)"127.0.0.1");
+    iPort = oList.fn_iListen(47200, 1);     /* or the next one that is free */
+    M_CHECK(iPort > 0, 0, iPort);
+    if (iPort <= 0)
+        return;
+    M_CHECK(oFirst.fn_bConnect(NET_g_szLocalAddress, (unsigned short)iPort), 0, 0);
+    for (iWait = 0; iWait < 500 && !iFirst; iWait++, SDL_Delay(1))
+        iFirst = oList.fn_iAccept(0);
+    for (i = 0; i < 300 && gs_iErrors < 20; i++)
+    {
+        clTCPClient oClient;
+
+        M_CHECK(oClient.fn_bConnect(NET_g_szLocalAddress, (unsigned short)iPort), i, 0);
+        for (iId = 0, iWait = 0; iWait < 500 && !(iId = oList.fn_iAccept(0)); iWait++)
+            SDL_Delay(1);
+        M_CHECK(iId >= 1 && iId <= NET_C_iMaxConnectId && iId != iFirst, i, iId);
+        oList.erase(iId);
+    }
+    M_CHECK(oList.size() == 1, 0, oList.size());
+}
+
 /* numbers in packets have the same bytes on every system: the lowest first in game messages, the highest first in lists */
 static void fn_vTestByteOrder(void)
 {
@@ -1365,6 +1396,7 @@ int main(int argc, char **argv)
     fn_vTestNumbers();
     fn_vTestSections();
     fn_vTestPing();
+    fn_vTestConnectNumbers();
     fn_vTestByteOrder();
     fn_vTestFields();
     fn_vTestConfig();
