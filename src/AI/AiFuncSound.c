@@ -11,7 +11,7 @@ tdstNodeInterpret* fn_p_stOptionGetHandle(HIE_tdstSuperObject* p_SuperObjPerso, 
 {
     (void)p_SuperObjPerso;
     *(int*)p_stValue = SND_fn_hGetCurrentSoundHandle();
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -45,7 +45,7 @@ tdstNodeInterpret* fn_p_stOptionGetTypeVolume(HIE_tdstSuperObject* p_SuperObjPer
             break;
     }
 
-    p_stValue->uParam.lValue = SND_fn_s32GetVolumeLineSound(s32_LineId); p_stValue->eType = E_vt_Integer;
+    M_Full_GetSetParam_Integer(p_stValue, SND_fn_s32GetVolumeLineSound(s32_LineId));
     return p_stTree;
 }
 
@@ -61,8 +61,7 @@ tdstNodeInterpret* fn_p_stIsSoundPlaying(HIE_tdstSuperObject* p_SuperObjPerso, t
 
     bIsPlaying = SND_fn_bIsSoundPlaying(u_RefEvt);
 
-    p_stValue->uParam.lValue = (unsigned char)bIsPlaying;
-    p_stValue->eType = E_vt_Integer;
+    M_Full_GetSetParam_Integer(p_stValue, (unsigned char)bIsPlaying);
     return p_stTree;
 }
 

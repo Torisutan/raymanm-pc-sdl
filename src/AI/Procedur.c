@@ -4988,9 +4988,9 @@ tdstNodeInterpret *fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit)
     if (M_NodeToSkip(p_stTreeInit))
         return p_stTreeInit + M_NodeToSkip(p_stTreeInit);
 
-    while (M_GetTypeInterpret(p_stTree) != 8)
+    while (M_GetTypeInterpret(p_stTree) != E_ti_EndTree)
     {
-        if (M_GetTypeInterpret(p_stTree) == 4)
+        if (M_GetTypeInterpret(p_stTree) == E_ti_Procedure)
         {
             if (M_eProcedureIdInterpret(p_stTree) == eKeyWord_Boucle)
             {

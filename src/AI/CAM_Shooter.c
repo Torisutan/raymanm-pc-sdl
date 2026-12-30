@@ -65,8 +65,7 @@ tdstNodeInterpret* fn_p_BackMode(HIE_tdstSuperObject* hCamera, tdstNodeInterpret
 
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    p_stValue->uParam.lValue = (long)fn_BackMode(pcs);
-    p_stValue->eType = 6;
+    M_Full_GetSetParam_Integer(p_stValue, (long)fn_BackMode(pcs));
     return p_stTree;
 }
 
@@ -77,8 +76,7 @@ tdstNodeInterpret* fn_p_MarioMode(HIE_tdstSuperObject* hCamera, tdstNodeInterpre
 
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    p_stValue->uParam.lValue = (long)fn_MarioMode(pcs);
-    p_stValue->eType = 6;
+    M_Full_GetSetParam_Integer(p_stValue, (long)fn_MarioMode(pcs));
     return p_stTree;
 }
 
@@ -89,8 +87,7 @@ tdstNodeInterpret* fn_p_StrafeLockMode(HIE_tdstSuperObject* hCamera, tdstNodeInt
 
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    p_stValue->uParam.lValue = (long)fn_StrafeLockMode(pcs);
-    p_stValue->eType = 6;
+    M_Full_GetSetParam_Integer(p_stValue, (long)fn_StrafeLockMode(pcs));
     return p_stTree;
 }
 static __inline void fn_InitBackMode(struct CAM_Shooter_* pcs);
@@ -246,8 +243,7 @@ tdstNodeInterpret* fn_p_GetViewFinderDistance(HIE_tdstSuperObject* p_SuperObjPer
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     MTH3D_M_vSubVector(&vTemp, &pcs->vViewFinderPosition, pcs->pTargetActor_position);
-    p_stValue->uParam.xValue = MTH3D_M_xNormVector(&vTemp);
-    p_stValue->eType = E_vt_Float;
+    M_Full_GetSetParam_Float(p_stValue, MTH3D_M_xNormVector(&vTemp));
     return p_stTree;
 }
 
@@ -274,7 +270,6 @@ tdstNodeInterpret* fn_p_RegisterDesignVar(HIE_tdstSuperObject* p_SuperObjPerso, 
     AI_tdstMind* p_stMind;
     tdeProcedureId eProcedureId;
     HIE_tdstSuperObject* hCamera;
-    HIE_tdstSuperObject* p_stResultOwnerPerso;
 
     eProcedureId = (p_stTree - 1)->uParam.ulValue;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -282,16 +277,7 @@ tdstNodeInterpret* fn_p_RegisterDesignVar(HIE_tdstSuperObject* p_SuperObjPerso, 
     pCamShooter = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     iCSVarId = stValue.uParam.ucValue;
-    if (p_stTree->eType == 2)
-    {
-        p_stTree++;
-        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &p_stResultOwnerPerso);
-    }
-    else
-        p_stResultOwnerPerso = p_SuperObjPerso;
-    p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-    ucVarId = p_stTree->uParam.ucValue;
-    p_stTree++;
+    M_vEvalNextVarId(p_stMind, ucVarId);
 
     switch (eProcedureId)
     {

@@ -854,7 +854,7 @@ tdstNodeInterpret* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject* p_SuperObjPe
             hCine->lGenerateEvent = 0;
         } else
             lLastEvent = 0;
-        p_stValue->uParam.lValue = lLastEvent; p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, lLastEvent);
         return p_stTree;
     } else {
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -941,8 +941,7 @@ tdstNodeInterpret *fn_p_stPS2Function(HIE_tdstSuperObject *p_SuperObjPerso, tdst
 	default:
 		return p_stTree;
 	}
-	p_stValue->uParam.lValue = ulValue;
-	p_stValue->eType = (enum tdeVariableType_)6;
+	M_Full_GetSetParam_Integer(p_stValue, ulValue);
 	return p_stTree;
 }
 

@@ -2,8 +2,6 @@
 #include "AI.h"
 #include "ORB/ORBApi.h"
 
-#define M_ORB_lNumber(stValue) ((stValue).eType == 8 ? (long)(stValue).uParam.xValue : (stValue).uParam.lValue)
-
 /* 0x004FFD10 */
 tdstNodeInterpret *fn_p_stORBMenuGetCurrentFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {

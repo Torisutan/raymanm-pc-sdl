@@ -1615,7 +1615,6 @@ tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso,
 tdstNodeInterpret *fn_p_stCallSubRoutine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	tdstGetSetParam stParam;
-	HIE_tdstSuperObject *hOwner;
 	unsigned char ucVarId;
 	unsigned char uc;
 	AI_tdstMind *p_stMind;
@@ -1624,17 +1623,11 @@ tdstNodeInterpret *fn_p_stCallSubRoutine(HIE_tdstSuperObject *p_SuperObjPerso, t
 	tdstListOfMacro *p_stListOfMacro;
 	tdstDsgMem *p_stDsgMem;
 
-	if (p_stTree->eType != 11)
+	if (p_stTree->eType != E_ti_DsgVarRef)
 		return p_stTree + 1;
-	if (p_stTree->eType == 2)
-		p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner);
-	else
-		hOwner = p_SuperObjPerso;
-	p_stMind = AI_M_stGetMindOfSuperObj(hOwner);
-	ucVarId = p_stTree->uParam.ucValue;
-	p_stTree++;
+	M_vEvalNextVarId(p_stMind, ucVarId);
 	p_stDsgMem = M_GetDsgMem(p_stMind);
-	if (M_GetDsgVarType(p_stMind, ucVarId) == 10)
+	if (M_GetDsgVarType(p_stMind, ucVarId) == eDsgVarType_Comport)
 	{
 		p_vVarAddr = p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
 		fn_ucGetDsgVarComport(p_vVarAddr, ucVarId, &stParam);

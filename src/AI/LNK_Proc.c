@@ -134,14 +134,12 @@ MTH3D_M_vCopyVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hG
         p_link->ui_BCPTimeRead = p_link->bIsGhost ? 1 : 0;
         p_link->uiLag = 0;
         p_link->bIsMessageSent = 1;
-        p_stValue->uParam.lValue = 1;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, 1);
         return p_stTree;
     }
     else
     {
-        p_stValue->uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, 0);
         return p_stTree;
     }
 }
@@ -292,14 +290,12 @@ tdstNodeInterpret* LNK_fn_p_DoBehaviour(HIE_tdstSuperObject* p_SuperObjPerso, td
                 k = 1;
             break;
         }
-        p_stValue->uParam.lValue = k;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, k);
         return p_stTree;
     }
     else
     {
-        p_stValue->uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, 0);
         return p_stTree;
     }
 }
@@ -317,14 +313,12 @@ tdstNodeInterpret* LNK_fn_p_Kill(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeI
     if (p_link)
     {
         fn_ChangeLinkState(p_link, LS_Sleep, 1);
-        p_stValue->uParam.lValue = 1;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, 1);
         return p_stTree;
     }
     else
     {
-        p_stValue->uParam.lValue = 0;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, 0);
         return p_stTree;
     }
 }
@@ -341,8 +335,7 @@ tdstNodeInterpret* LNK_fn_p_GetNoCutPoints(HIE_tdstSuperObject* p_SuperObjPerso,
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     uwNumber = p_link ? p_link->ui_CutPointNb : 0;
-    p_stValue->uParam.ulValue = uwNumber;
-    p_stValue->eType = E_vt_Integer;
+    M_Full_GetSetParam_Integer(p_stValue, uwNumber);
     return p_stTree;
 }
 
@@ -365,19 +358,19 @@ tdstNodeInterpret* LNK_fn_p_GetCutPoint(HIE_tdstSuperObject* p_SuperObjPerso, td
         if (i < p_link->ui_CutPointNb && i >= 0)
         {
             MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &p_link->a_Cutpoint[i].Position);
-            p_stValue->eType = (tdeVariableType)0x15;
+            p_stValue->eType = E_vt_Vector;
         }
         else
         {
             MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &vNullVector);
         }
-        p_stValue->eType = (tdeVariableType)0x15;
+        p_stValue->eType = E_vt_Vector;
     }
     else
     {
         MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &vNullVector);
     }
-    p_stValue->eType = (tdeVariableType)0x15;
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 
@@ -395,7 +388,7 @@ tdstNodeInterpret* LNK_fn_p_SetGaugeSpeed(HIE_tdstSuperObject* p_SuperObjPerso, 
     if (p_link)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        p_link->xGaugeSpeedFactor = (stValue.eType == 8) ? stValue.uParam.xValue : (double)stValue.uParam.lValue;
+        p_link->xGaugeSpeedFactor = (stValue.eType == E_vt_Float) ? stValue.uParam.xValue : (double)stValue.uParam.lValue;
     }
     return p_stTree;
 }
@@ -477,7 +470,7 @@ tdstNodeInterpret* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject* p_SuperObjP
     if (p_link)
     {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        xSpeed = (stValue.eType == 8) ? stValue.uParam.xValue : (double)stValue.uParam.lValue;
+        xSpeed = (stValue.eType == E_vt_Float) ? stValue.uParam.xValue : (double)stValue.uParam.lValue;
         if (xSpeed <= 0.0f)
             xSpeed = p_link->xLaunchSpeed;
         cp = p_link->ui_CutPointNb;
@@ -513,7 +506,7 @@ tdstNodeInterpret* LNK_fn_p_FollowLinkDirection(HIE_tdstSuperObject* p_SuperObjP
         }
     }
     MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &vDirection);
-    p_stValue->eType = (tdeVariableType)0x15;
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 

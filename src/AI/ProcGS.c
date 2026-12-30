@@ -11,12 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define M_GS_vGetVariableOwner(hOwner) \
-    if (p_stTree->eType == 2) \
-        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner); \
-    else \
-        hOwner = p_SuperObjPerso;
-
 /* 0x004F3C20 */
 tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -27,18 +21,11 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
     unsigned long ulFlags, ulFlag, ulMode, ulNumber;
     long lTimeOut;
     long lType;
+    struct AI_tdstMind_ *p_stMind;
 
-    {
-        HIE_tdstSuperObject *hOwner;
-        struct AI_tdstMind_ *p_stMind;
-
-        M_GS_vGetVariableOwner(hOwner)
-        p_stMind = hOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-        ucVarId = p_stTree->uParam.ucValue;
-        p_stTree++;
-        lType = M_GetDsgVarType(p_stMind, ucVarId);
-        p_vVariable = M_GetDsgVarAddr(p_stMind, ucVarId);
-    }
+    M_vEvalNextVarId(p_stMind, ucVarId);
+    lType = M_GetDsgVarType(p_stMind, ucVarId);
+    p_vVariable = M_GetDsgVarAddr(p_stMind, ucVarId);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulFlags = stParam.uParam.ulValue;
     ulNumber = ulFlags >> 3;
@@ -142,16 +129,12 @@ tdstNodeInterpret *fn_p_stNetFourNumbers(HIE_tdstSuperObject *p_SuperObjPerso, t
 tdstNodeInterpret *fn_p_stNetVarProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject *hOwner;
     unsigned char ucVarId;
     void *p_vVariable;
     tdstGetSetParam stParam;
     struct AI_tdstMind_ *p_stMind;
 
-    M_GS_vGetVariableOwner(hOwner)
-    p_stMind = hOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-    ucVarId = p_stTree->uParam.ucValue;
-    p_stTree++;
+    M_vEvalNextVarId(p_stMind, ucVarId);
     p_vVariable = M_GetDsgVarAddr(p_stMind, ucVarId);
     switch (eProcedureId)
     {
@@ -189,42 +172,12 @@ tdstNodeInterpret *fn_p_stNetNewDeadReckoningProcedure(HIE_tdstSuperObject *p_Su
     }
     else
     {
-        {
-            HIE_tdstSuperObject *hOwner;
-
-            if (p_stTree->eType == 2)
-                p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner);
-            else
-                hOwner = p_SuperObjPerso;
-            p_stMind = hOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-            ucVarId1 = p_stTree->uParam.ucValue;
-            p_stTree++;
-            p_vVariable1 = M_GetDsgVarAddr(p_stMind, ucVarId1);
-        }
-        {
-            HIE_tdstSuperObject *hOwner;
-
-            if (p_stTree->eType == 2)
-                p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner);
-            else
-                hOwner = p_SuperObjPerso;
-            p_stMind = hOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-            ucVarId = p_stTree->uParam.ucValue;
-            p_stTree++;
-            p_vVariable2 = M_GetDsgVarAddr(p_stMind, ucVarId);
-        }
-        {
-            HIE_tdstSuperObject *hOwner;
-
-            if (p_stTree->eType == 2)
-                p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner);
-            else
-                hOwner = p_SuperObjPerso;
-            p_stMind = hOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-            ucVarId = p_stTree->uParam.ucValue;
-            p_stTree++;
-            p_vVariable3 = M_GetDsgVarAddr(p_stMind, ucVarId);
-        }
+        M_vEvalNextVarId(p_stMind, ucVarId1);
+        p_vVariable1 = M_GetDsgVarAddr(p_stMind, ucVarId1);
+        M_vEvalNextVarId(p_stMind, ucVarId);
+        p_vVariable2 = M_GetDsgVarAddr(p_stMind, ucVarId);
+        M_vEvalNextVarId(p_stMind, ucVarId);
+        p_vVariable3 = M_GetDsgVarAddr(p_stMind, ucVarId);
         NET_fn_vAddVar(p_SuperObjPerso, NET_fn_p_vNewDeadReckoning(ucVarId1, p_vVariable1, p_vVariable2, p_vVariable3));
     }
     return p_stTree;
@@ -340,7 +293,6 @@ tdstNodeInterpret *fn_p_stNetGetOnlineSessionProcedure(HIE_tdstSuperObject *p_Su
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
-    HIE_tdstSuperObject *hOwner;
     unsigned char ucVarId;
     void *p_vVariable;
     long l1, lText;
@@ -350,10 +302,7 @@ tdstNodeInterpret *fn_p_stNetGetOnlineSessionProcedure(HIE_tdstSuperObject *p_Su
     l1 = stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lText = stParam.uParam.lValue;
-    M_GS_vGetVariableOwner(hOwner)
-    p_stMind = hOwner->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-    ucVarId = p_stTree->uParam.ucValue;
-    p_stTree++;
+    M_vEvalNextVarId(p_stMind, ucVarId);
     p_vVariable = M_GetDsgVarAddr(p_stMind, ucVarId);
     if (eProcedureId == eProc_NetGetOnlineSession)
     {
@@ -415,6 +364,7 @@ tdstNodeInterpret *fn_p_stNetPersoProcedure(HIE_tdstSuperObject *p_SuperObjPerso
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *h_UltraAbleObject;
+    struct AI_tdstMind_ *p_stMind;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
     if (eProcedureId == eProc_NetPersoNothing)
@@ -426,13 +376,7 @@ tdstNodeInterpret *fn_p_stNetPersoProcedure(HIE_tdstSuperObject *p_SuperObjPerso
     }
     else if (eProcedureId == eProc_NetSetDeadReckoningType)
     {
-
-        {
-            HIE_tdstSuperObject *hOwner;
-            M_GS_vGetVariableOwner(hOwner)
-        }
-        ucVarId = p_stTree->uParam.ucValue;
-        p_stTree++;
+        M_vEvalNextVarId(p_stMind, ucVarId);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NET_fn_vSetDeadReckoningType(p_SuperObjPerso, ucVarId, stParam.uParam.lValue);
     }

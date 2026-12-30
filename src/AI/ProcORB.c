@@ -3,8 +3,6 @@
 #include "AI/AITools.h"
 #include "ORB/ORBApi.h"
 
-#define M_ORB_lNumber(stValue) ((stValue).eType == 8 ? (long)(stValue).uParam.xValue : (stValue).uParam.lValue)
-
 HIE_tdxHandleToSuperObject fn_hORBAllocateAlways(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel);
 void fn_vORBKillRemovedObjects(void);
 

@@ -387,9 +387,9 @@ tdstNodeInterpret* fn_p_stSetRollOffDistances(HIE_tdstSuperObject* p_SuperObjPer
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    xSatur = (stParam.eType == 8) ? stParam.uParam.xValue : (double)stParam.uParam.lValue;
+    xSatur = (stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (double)stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    xBackGround = (stParam.eType == 8) ? stParam.uParam.xValue : (double)stParam.uParam.lValue;
+    xBackGround = (stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (double)stParam.uParam.lValue;
 
     st_RollOff.rDistSatur = (int)(65536.0 * xSatur);
     st_RollOff.rDistBackGround = (int)(65536.0f * xBackGround);

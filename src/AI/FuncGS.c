@@ -6,12 +6,6 @@
 #include "NET/netsession.h"
 #include "SND/snd3d.h"
 
-#define M_GS_vGetVariableOwner(hOwner) \
-    if (p_stTree->eType == 2) \
-        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner); \
-    else \
-        hOwner = p_SuperObjPerso;
-
 extern long fn_lNetGetNothing(HIE_tdstSuperObject *hPerso);
 extern long g_lSoundObjectTypeAnim, g_lSoundObjectTypeVoice, g_lSoundObjectTypeMenu, g_lSoundObjectTypeMusic, g_lSoundObjectTypeAmbiance;
 

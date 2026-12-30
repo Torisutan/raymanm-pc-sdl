@@ -247,6 +247,9 @@ typedef struct tdstGetSetParam_
 	: ( MTH_M_xLongToReal(M_GetSetParam_lValue(n)) ) \
   )
 
+/* the number cut to an integer, for the commands of the menus */
+#define M_ORB_lNumber(stValue) ((stValue).eType == E_vt_Float ? (long)(stValue).uParam.xValue : (stValue).uParam.lValue)
+
 #define M_Full_GetSetParam_Integer(p_stValue,lValue) \
    M_GetSetParam_lValue(p_stValue)=(long) (lValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Integer;

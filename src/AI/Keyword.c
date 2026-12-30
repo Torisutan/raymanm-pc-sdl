@@ -281,9 +281,9 @@ tdstNodeInterpret* fn_p_stSkipWhile(tdstNodeInterpret* p_stTreeInit)
     iLevel = 0;
     p_stTree = p_stTreeInit;
     if (p_stTreeInit->uwNodeToSkip) return p_stTreeInit + p_stTreeInit->uwNodeToSkip;
-    while (p_stTree->eType != 8)
+    while (p_stTree->eType != E_ti_EndTree)
     {
-        if (p_stTree->eType == 0)
+        if (p_stTree->eType == E_ti_KeyWord)
         {
             if (p_stTree->uId.eKeyWordId == eKeyWord_While)
             {

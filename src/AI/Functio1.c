@@ -156,7 +156,7 @@ tdstNodeInterpret *fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject *p_SuperObjP
 	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
 
 	M_Full_GetSetParam_Integer(p_stValue, (g_hSuperObjectHit != NULL));
-	p_stValue->eType = (enum tdeVariableType_)6;
+	p_stValue->eType = E_vt_Integer;
 	return p_stTree;
 }
 
@@ -370,7 +370,7 @@ tdstNodeInterpret* fn_p_GetCollidedSPO(HIE_tdstSuperObject* p_SuperObjPerso, tds
         }
     }
     p_stValue->uParam.lValue = (long)p_CollidedSPO;
-    p_stValue->eType = (tdeVariableType)30;
+    p_stValue->eType = E_vt_SuperObject;
     return p_stTree;
 }
 
@@ -506,22 +506,21 @@ tdstNodeInterpret *fn_p_ComputeJumpImpulsion(
 /* 0x004E3950 */
 tdstNodeInterpret* fn_p_stGetDriversAvailable(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
-    p_stValue->uParam.lValue = 0; p_stValue->eType = (tdeVariableType)6;
+    M_Full_GetSetParam_Integer(p_stValue, 0);
     return p_stTree;
 }
 
 /* 0x004E3990 */
 tdstNodeInterpret* fn_p_stGetNbLanguages(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
-    p_stValue->uParam.lValue = g_stEngineStructure.ucNbLanguages; p_stValue->eType = (tdeVariableType)6;
+    M_Full_GetSetParam_Integer(p_stValue, g_stEngineStructure.ucNbLanguages);
     return p_stTree;
 }
 
 /* 0x004E3B20 */
 tdstNodeInterpret* fn_p_stGetVideoOptions(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
-    p_stValue->uParam.lValue = 1;
-    p_stValue->eType = (tdeVariableType)6;
+    M_Full_GetSetParam_Integer(p_stValue, 1);
     return p_stTree;
 }
 
@@ -546,7 +545,7 @@ tdstNodeInterpret* fn_p_stGetCurrentFrame(HIE_tdstSuperObject* p_SuperObjPerso, 
             break;
         }
     }
-    p_stValue->uParam.lValue = ulValue; p_stValue->eType = (tdeVariableType)6;
+    M_Full_GetSetParam_Integer(p_stValue, ulValue);
     return p_stTree;
 }
 
@@ -604,7 +603,7 @@ tdstNodeInterpret* fn_p_stComputeNot(HIE_tdstSuperObject* p_SuperObjPerso, tdstN
     tdstGetSetParam stParam1;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
     p_stValue->uParam.lValue = ~stParam1.uParam.lValue;
-    p_stValue->eType = (tdeVariableType)7;
+    p_stValue->eType = E_vt_PositiveInteger;
     return p_stTree;
 }
 

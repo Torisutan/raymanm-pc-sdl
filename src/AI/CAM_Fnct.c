@@ -581,7 +581,7 @@ tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPe
 
     case eFunc_Cam_GetMirrorFlag:
         bValue = CAM_fn_bGetMirrorFlag(hCineinfo);
-        p_stValue->uParam.lValue = (long)bValue; p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, (long)bValue);
         return p_stTree;
     }
 
@@ -601,7 +601,7 @@ tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_Supe
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
 
     lValue = CAM_fn_ucGetTransparencyFlag(hCineinfo);
-    p_stValue->uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
+    M_Full_GetSetParam_Integer(p_stValue, lValue);
     return p_stTree;
 }
 

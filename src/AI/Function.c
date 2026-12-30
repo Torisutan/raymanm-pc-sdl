@@ -3785,8 +3785,7 @@ tdstNodeInterpret* fn_p_stGetRadiusWP(HIE_tdstSuperObject* p_SuperObjPerso, tdst
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xReal = WP_fnx_WayPoint_GetRadius(p_stValue->uParam.m_hWayPoint);
-    p_stValue->uParam.xValue = xReal;
-    p_stValue->eType = E_vt_Float;
+    M_Full_GetSetParam_Float(p_stValue, xReal);
     return p_stTree;
 }
 
@@ -3851,7 +3850,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 
 	if (hNext == NULL || hPrevious == NULL || hCurrent == NULL)
 	{
-		p_stValue->uParam.xValue = -10.0f; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, -10.0f);
 		return p_stTree;
 	}
 
@@ -3902,19 +3901,19 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 
 	if (xDP1 < xRadiusPrevious)
 	{
-		p_stValue->uParam.xValue = -3.0f; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, -3.0f);
 		return p_stTree;
 	}
 
 	if (xDC2 < xRadiusNext)
 	{
-		p_stValue->uParam.xValue = 3.0f; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, 3.0f);
 		return p_stTree;
 	}
 
 	if ((xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 > xRadius) || (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 > xRadius))
 	{
-		p_stValue->uParam.xValue = 4.0f; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, 4.0f);
 		return p_stTree;
 	}
 
@@ -3924,7 +3923,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 		fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
 		MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &stV1); stParam.eType = E_vt_Vector;
 		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
-		p_stValue->uParam.xValue = -2.0f; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, -2.0f);
 		return p_stTree;
 	}
 
@@ -3934,7 +3933,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 		fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
 		MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &stV2); stParam.eType = E_vt_Vector;
 		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
-		p_stValue->uParam.xValue = 2.0f; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, 2.0f);
 		return p_stTree;
 	}
 
@@ -3957,7 +3956,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 		}
 		else
 		{
-			p_stValue->uParam.xValue = -11.0f; p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, -11.0f);
 			return p_stTree;
 		}
 
@@ -3985,7 +3984,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 		}
 		else
 		{
-			p_stValue->uParam.xValue = -12.0f; p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, -12.0f);
 			return p_stTree;
 		}
 
@@ -3997,7 +3996,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 		MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &stSighting); stParam.eType = E_vt_Vector;
 		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
-		p_stValue->uParam.xValue = xReturnValue; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, xReturnValue);
 		return p_stTree;
 	}
 	else
@@ -4021,7 +4020,7 @@ tdstNodeInterpret *fn_p_stInterpolationBt3WP(HIE_tdstSuperObject *p_SuperObjPers
 		MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &stV1); stParam.eType = E_vt_Vector;
 		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
 
-		p_stValue->uParam.xValue = xReturnValue; p_stValue->eType = E_vt_Float;
+		M_Full_GetSetParam_Float(p_stValue, xReturnValue);
 		return p_stTree;
 	}
 }
@@ -4771,8 +4770,7 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
 		hEntryElement = (IPT_tdstEntryElement*)p_stValue->uParam.lValue;
-		p_stValue->uParam.ulValue = IPT_fn_ulGetUniqueValueForHandle(hEntryElement);
-		p_stValue->eType = E_vt_Integer;
+		M_Full_GetSetParam_Integer(p_stValue, IPT_fn_ulGetUniqueValueForHandle(hEntryElement));
 		break;
 	}
 	case eFunc_RM116:
@@ -4781,13 +4779,11 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uParam.xValue : (double)p_stValue->uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_RM116)
 		{
-			p_stValue->uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX)));
 		}
 		else if (eFuncId == eFunc_RM117)
 		{
-			p_stValue->uParam.xValue = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeX), 1);
-			p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeX), 1));
 		}
 		break;
 	case eFunc_RM118:
@@ -4796,13 +4792,11 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uParam.xValue : (double)p_stValue->uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_RM118)
 		{
-			p_stValue->uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY)));
 		}
 		else if (eFuncId == eFunc_RM119)
 		{
-			p_stValue->uParam.xValue = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeY), 1);
-			p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeY), 1));
 		}
 		break;
 	case eFunc_RM115:
@@ -4815,13 +4809,11 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uParam.xValue : (double)p_stValue->uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_InputAnalogicValueX)
 		{
-			p_stValue->uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX)));
 		}
 		else if (eFuncId == eFunc_InputRealAnalogicValueX)
 		{
-			p_stValue->uParam.xValue = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeX), 1);
-			p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeX), 1));
 		}
 		break;
 	case eFunc_InputAnalogicValueY:
@@ -4830,13 +4822,11 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)((p_stValue->eType == E_vt_Float) ? p_stValue->uParam.xValue : (double)p_stValue->uParam.lValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_InputAnalogicValueY)
 		{
-			p_stValue->uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY)));
 		}
 		else if (eFuncId == eFunc_InputRealAnalogicValueY)
 		{
-			p_stValue->uParam.xValue = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeY), 1);
-			p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeY), 1));
 		}
 		break;
 	case eFunc_InputAnalogicValue:
@@ -4844,18 +4834,15 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
 		if (eFuncId == eFunc_InputAnalogicValue)
 		{
-			p_stValue->uParam.lValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement*)p_stValue->uParam.lValue));
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement*)p_stValue->uParam.lValue)));
 		}
 		else if (eFuncId == eFunc_InputRealAnalogicValue)
 		{
-			p_stValue->uParam.xValue = MTH_M_xMul(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement*)p_stValue->uParam.lValue), 1);
-			p_stValue->eType = E_vt_Float;
+			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement*)p_stValue->uParam.lValue), 1));
 		}
 		break;
 	case eFunc_GetFirstActivePad:
-		p_stValue->uParam.lValue = IPT_fn_ucGetFirstValidJoystick();
-		p_stValue->eType = E_vt_Integer;
+		M_Full_GetSetParam_Integer(p_stValue, IPT_fn_ucGetFirstValidJoystick());
 		break;
 	}
 
@@ -4941,7 +4928,7 @@ tdstNodeInterpret *fn_p_stVisualMaterialFunction(HIE_tdstSuperObject *p_SuperObj
 			return p_stTree;
 		case eFunc_GetVMTSpecularExponant:
 			GLI_xGetMaterialSpecularCoef(hVisualMaterial, &lValue, &stColor);
-			p_stValue->uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, lValue);
 			return p_stTree;
 		case eFunc_GetVMTDiffuseCoef:
 			GLI_xGetMaterialDiffuseCoef(hVisualMaterial, &stColor);
@@ -4960,17 +4947,15 @@ tdstNodeInterpret *fn_p_stVisualMaterialFunction(HIE_tdstSuperObject *p_SuperObj
 			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(fV, 1));
 			return p_stTree;
 		case eFunc_GetVMTFrame:
-			p_stValue->uParam.lValue = GLI_lGetCurrentAnimatedTextureNumber(hVisualMaterial);
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, GLI_lGetCurrentAnimatedTextureNumber(hVisualMaterial));
 			return p_stTree;
 		case eFunc_GetVMTNumberOfFrames:
-			p_stValue->uParam.lValue = GLI_lGetMaterialNumberOfAnimatedTexture(hVisualMaterial);
-			p_stValue->eType = E_vt_Integer;
+			M_Full_GetSetParam_Integer(p_stValue, GLI_lGetMaterialNumberOfAnimatedTexture(hVisualMaterial));
 			return p_stTree;
 		}
 	}
 
-	p_stValue->uParam.lValue = 0; p_stValue->eType = E_vt_Integer;
+	M_Full_GetSetParam_Integer(p_stValue, 0);
 	return p_stTree;
 }
 
@@ -5243,17 +5228,14 @@ tdstNodeInterpret* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject* p_SuperObjPe
     switch (eFuncId)
     {
     case eFunc_MP_GetNumberOfPlayers:
-        p_stValue->uParam.ulValue = GAM_MultiVP_fn_ucGetNumberOfPlayers();
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, GAM_MultiVP_fn_ucGetNumberOfPlayers());
         break;
     case eFunc_MP_GetMaxNumberOfPlayers:
-        p_stValue->uParam.ulValue = GAM_MultiVP_fn_ucGetMaxNumberOfPlayers();
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, GAM_MultiVP_fn_ucGetMaxNumberOfPlayers());
         break;
     case eFunc_MP_GetViewportNumberOfPlayer:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        p_stValue->uParam.ulValue = GAM_MultiVP_fn_vGetViewPortFromPlayer(fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame));
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, GAM_MultiVP_fn_vGetViewPortFromPlayer(fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame)));
         break;
     }
 
@@ -5290,8 +5272,6 @@ tdstNodeInterpret* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject* p_SuperObjPe
     tdeFuncId eFuncId;
     tdstGetSetParam stParam;
     HIE_tdstSuperObject* pp_SuperObjArray[5];
-    tdstEngineObject* p_stEng;
-    HIE_tdstSuperObject* hS;
     int NumberOfActiveSPO;
     AI_tdstMind* p_stMind;
     unsigned char ucVarId;
@@ -5309,15 +5289,15 @@ tdstNodeInterpret* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject* p_SuperObjPe
             M_vEvalNextVarId(p_stMind, ucVarId);
             if (fn_ucGetDsgVar(ucVarId, 0, p_stMind, &stParam) == 1)
             {
-hS = pp_SuperObjArray[i]; if (hS == NULL)
- stParam.uParam.p_stEngObjValue = NULL;
-else { if (hS->ulTypeOfLinkedObject != 2) p_stEng = NULL; else p_stEng = hS->hLinkedObject.p_stCharacter; stParam.uParam.p_stEngObjValue = p_stEng; }
+                if (pp_SuperObjArray[i] == NULL)
+                    stParam.uParam.p_stEngObjValue = NULL;
+                else
+                    stParam.uParam.p_stEngObjValue = M_GetEngineObject(pp_SuperObjArray[i]);
                 fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
             }
         }
 
-        p_stValue->uParam.lValue = NumberOfActiveSPO;
-        p_stValue->eType = (tdeVariableType)6;
+        M_Full_GetSetParam_Integer(p_stValue, NumberOfActiveSPO);
         break;
     }
 
@@ -5338,8 +5318,7 @@ tdstNodeInterpret* fn_p_st_RLIFunction(HIE_tdstSuperObject* p_SuperObjPerso, tds
     case eFunc_GetRLITableIndex:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pszString = fn_szGetStringFromTextOrStringParam(&stParam);
-        p_stValue->uParam.ulValue = IPO_fn_ucGetRLITableIndex(pszString);
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, IPO_fn_ucGetRLITableIndex(pszString));
         break;
     }
 
@@ -5368,28 +5347,22 @@ tdstNodeInterpret* fn_p_st_PAD2_Function(HIE_tdstSuperObject* p_SuperObjPerso, t
         p_stValue->eType = E_vt_Vector;
         break;
     case eFunc_PAD2_GetHorizontalAxis:
-        p_stValue->uParam.lValue = IPT_fn_vGetHAxisForPadNumber(ucPadNumber);
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, IPT_fn_vGetHAxisForPadNumber(ucPadNumber));
         break;
     case eFunc_PAD2_GetVerticalAxis:
-        p_stValue->uParam.lValue = IPT_fn_wGetVAxisForPadNumber(ucPadNumber);
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, IPT_fn_wGetVAxisForPadNumber(ucPadNumber));
         break;
     case eFunc_PAD2_GetAnalogForce:
-        p_stValue->uParam.xValue = IPT_fn_xGetAnalogForceForPadNumber(ucPadNumber);
-        p_stValue->eType = E_vt_Float;
+        M_Full_GetSetParam_Float(p_stValue, IPT_fn_xGetAnalogForceForPadNumber(ucPadNumber));
         break;
     case eFunc_PAD2_GetTrueAnalogForce:
-        p_stValue->uParam.xValue = IPT_fn_xGetTrueAnalogForceForPadNumber(ucPadNumber);
-        p_stValue->eType = E_vt_Float;
+        M_Full_GetSetParam_Float(p_stValue, IPT_fn_xGetTrueAnalogForceForPadNumber(ucPadNumber));
         break;
     case eFunc_PAD2_GetRotationAngle:
-        p_stValue->uParam.xValue = IPT_fn_xGetRotationAngleForPadNumber(ucPadNumber);
-        p_stValue->eType = E_vt_Float;
+        M_Full_GetSetParam_Float(p_stValue, IPT_fn_xGetRotationAngleForPadNumber(ucPadNumber));
         break;
     case eFunc_PAD2_GetPadSector:
-        p_stValue->uParam.lValue = IPT_fn_xGetSectorForPadNumber(ucPadNumber);
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, IPT_fn_xGetSectorForPadNumber(ucPadNumber));
         break;
     }
 
@@ -5425,8 +5398,7 @@ tdstNodeInterpret* fn_p_st_TXT_Function(HIE_tdstSuperObject* p_SuperObjPerso, td
                     pszTempString = NULL;
             }
         }
-        p_stValue->uParam.lValue = lNumberOfLines + 1;
-        p_stValue->eType = E_vt_Integer;
+        M_Full_GetSetParam_Integer(p_stValue, lNumberOfLines + 1);
         break;
     }
 
@@ -5468,17 +5440,14 @@ tdstNodeInterpret *fn_p_stSAV2SaveFunction(HIE_tdstSuperObject *p_SuperObjPerso,
 		break;
 	case eFunc_RM123:
 		SAV2_fn_bReadHeader(p_szElementName, &stHeader);
-		p_stValue->uParam.ulValue = stHeader.ulTime;
-		p_stValue->eType = E_vt_Integer;
+		M_Full_GetSetParam_Integer(p_stValue, stHeader.ulTime);
 		break;
 	case eFunc_RM124:
 		SAV2_fn_bReadHeader(p_szElementName, &stHeader);
-		p_stValue->uParam.ulValue = stHeader.ulDate;
-		p_stValue->eType = E_vt_Integer;
+		M_Full_GetSetParam_Integer(p_stValue, stHeader.ulDate);
 		break;
 	case eFunc_RM122:
-		p_stValue->uParam.ulValue = SAV2_fn_ucGetNumberOfExistingSave();
-		p_stValue->eType = E_vt_Integer;
+		M_Full_GetSetParam_Integer(p_stValue, SAV2_fn_ucGetNumberOfExistingSave());
 		break;
 	}
 	return p_stTree;
@@ -5535,37 +5504,21 @@ tdstNodeInterpret* fn_p_stFFBFunctions(HIE_tdstSuperObject* p_SuperObjPerso, tds
         break;
     }
 
-    p_stValue->uParam.lValue = cEffectNumber;
-    p_stValue->eType = E_vt_Integer;
+    M_Full_GetSetParam_Integer(p_stValue, cEffectNumber);
     return p_stTree;
 }
 
 /* 0x004E7D60 */
 tdstNodeInterpret* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
-    HIE_tdstSuperObject* p_stResultOwnerPerso;
-    long lChannel;
-    char* szVarName;
     tdstGetSetParam stValue;
     AI_tdstMind* p_stMind;
     unsigned char ucVarId;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    szVarName = fn_szGetStringFromTextOrStringParam(&stValue);
-    if (p_stTree->eType == 2)
-    {
-        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
-    }
-    else
-    {
-        p_stResultOwnerPerso = p_SuperObjPerso;
-    }
-    p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
-    ucVarId = p_stTree->uParam.ucValue;
-    lChannel = fn_wBbDeclareVariable2Monitor();
-    p_stValue->uParam.lValue = lChannel;
-    p_stValue->eType = (tdeVariableType)6;
-    return p_stTree + 1;
+    M_vEvalNextVarId(p_stMind, ucVarId);
+    M_Full_GetSetParam_Integer(p_stValue, fn_wBbDeclareVariable2Monitor());
+    return p_stTree;
 }
 
 /* a command of Rayman Arena that is not written yet */
