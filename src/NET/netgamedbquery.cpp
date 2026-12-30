@@ -28,74 +28,74 @@ bool clExpectedPlayers::fn_bIsExpected(const char *szName)
 }
 
 /* 0x00562C40 */
-CUnknown00562C40::CUnknown00562C40(void)
+clDBResult::clDBResult(void)
 {
-    m_iUnknown10 = 0;
-    m_iUnknown4 = 0;
-    m_uiUnknown8 = 0;
-    m_iUnknownC = 0;
-    m_poUnknown18 = NULL;
-    m_poUnknown1C = NULL;
+    m_iValue3 = 0;
+    m_iValue0 = 0;
+    m_uiNbRows = 0;
+    m_iValue2 = 0;
+    m_poColumns = NULL;
+    m_poRows = NULL;
 }
 
 /* 0x00562C70 */
-CUnknown00562C40::CUnknown00562C40(const CUnknown00562C40 *po_Result)
+clDBResult::clDBResult(const clDBResult *po_Result)
 {
-    m_iUnknown10 = po_Result->m_iUnknown10;
-    m_iUnknown4 = po_Result->m_iUnknown4;
-    m_uiUnknown8 = po_Result->m_uiUnknown8;
-    m_iUnknownC = po_Result->m_iUnknownC;
-    m_poUnknown18 = new clDataList(po_Result->m_poUnknown18);
-    m_poUnknown1C = new clDataList(po_Result->m_poUnknown1C);
+    m_iValue3 = po_Result->m_iValue3;
+    m_iValue0 = po_Result->m_iValue0;
+    m_uiNbRows = po_Result->m_uiNbRows;
+    m_iValue2 = po_Result->m_iValue2;
+    m_poColumns = new clDataList(po_Result->m_poColumns);
+    m_poRows = new clDataList(po_Result->m_poRows);
 }
 
 /* 0x00562D40 */
-CUnknown00562C40::~CUnknown00562C40()
+clDBResult::~clDBResult()
 {
-    delete m_poUnknown18;
-    delete m_poUnknown1C;
+    delete m_poColumns;
+    delete m_poRows;
 }
 
 /* 0x00562D60 */
-clData *CUnknown00562C40::FUN_00562D60(unsigned int uiIndex)
+clData *clDBResult::fn_poGetRow(unsigned int uiIndex)
 {
-    return m_poUnknown1C->fn_poGetData(uiIndex);
+    return m_poRows->fn_poGetData(uiIndex);
 }
 
 /* 0x00562D70 */
-int CUnknown00562C40::FUN_00562D70(clDataList *po_Data)
+int clDBResult::fn_iRead(clDataList *po_Data)
 {
-    delete m_poUnknown18;
-    delete m_poUnknown1C;
-    m_poUnknown18 = new clDataList;
-    m_poUnknown1C = new clDataList;
-    if (!po_Data->fn_bGetInt(&m_iUnknown4, 0))
+    delete m_poColumns;
+    delete m_poRows;
+    m_poColumns = new clDataList;
+    m_poRows = new clDataList;
+    if (!po_Data->fn_bGetInt(&m_iValue0, 0))
         return 0;
-    if (!po_Data->fn_bGetInt((int *)&m_uiUnknown8, 1))
+    if (!po_Data->fn_bGetInt((int *)&m_uiNbRows, 1))
         return 0;
-    if (!po_Data->fn_bGetInt(&m_iUnknownC, 2))
+    if (!po_Data->fn_bGetInt(&m_iValue2, 2))
         return 0;
-    if (!po_Data->fn_bGetInt(&m_iUnknown10, 3))
+    if (!po_Data->fn_bGetInt(&m_iValue3, 3))
         return 0;
-    if (!po_Data->fn_bGetInt(&m_iUnknown14, 4))
+    if (!po_Data->fn_bGetInt(&m_iValue4, 4))
         return 0;
-    if (!po_Data->fn_bGetList(m_poUnknown18, 5))
+    if (!po_Data->fn_bGetList(m_poColumns, 5))
         return 0;
-    if (!po_Data->fn_bGetList(m_poUnknown1C, 6))
+    if (!po_Data->fn_bGetList(m_poRows, 6))
         return 0;
     return 1;
 }
 
 /* 0x00562F80 */
-CUnknown00562F80::CUnknown00562F80(void)
+clDBQuery::clDBQuery(void)
 {
     m_szText = NULL;
     m_poValues = NULL;
-    m_iUnknown8 = 0;
+    m_iValue1 = 0;
 }
 
 /* 0x00562FB0 */
-CUnknown00562F80::~CUnknown00562F80()
+clDBQuery::~clDBQuery()
 {
     if (m_szText)
         NET_fn_vFree(m_szText);
@@ -103,7 +103,7 @@ CUnknown00562F80::~CUnknown00562F80()
 }
 
 /* 0x00562FD0 */
-int CUnknown00562F80::FUN_00562FD0(const char *szText, ...)
+int clDBQuery::fn_iAddText(const char *szText, ...)
 {
     va_list pArgs;
     int     iSize = strlen(szText);
@@ -139,15 +139,15 @@ int CUnknown00562F80::FUN_00562FD0(const char *szText, ...)
     for (; iNb > 0; iNb--)
     {
         void *p_vData = va_arg(pArgs, void *);
-        int   iUnknown1 = va_arg(pArgs, int);
-        int   iUnknown2 = va_arg(pArgs, int);
+        int   iType = va_arg(pArgs, int);
+        int   iSqlType = va_arg(pArgs, int);
         int   iLength = va_arg(pArgs, int);
         int   iMax = va_arg(pArgs, int);
 
         if (m_poValues == NULL)
             m_poValues = new clDataList;
-        m_poValues->fn_vAddNumber(iUnknown1);
-        m_poValues->fn_vAddNumber(iUnknown2);
+        m_poValues->fn_vAddNumber(iType);
+        m_poValues->fn_vAddNumber(iSqlType);
         m_poValues->fn_vAddNumber(iLength);
         m_poValues->fn_vAddNumber(iMax);
         m_poValues->fn_vAddBytes(p_vData, iLength);
@@ -157,7 +157,7 @@ int CUnknown00562F80::FUN_00562FD0(const char *szText, ...)
 }
 
 /* 0x005631B0 */
-clDataList *CUnknown00562F80::FUN_005631B0(void)
+clDataList *clDBQuery::fn_poGetData(void)
 {
     if (m_szText == NULL)
         return NULL;
@@ -166,7 +166,7 @@ clDataList *CUnknown00562F80::FUN_005631B0(void)
     clDataList *po_List = new clDataList;
 
     po_List->fn_vAddNumber(iSize);
-    po_List->fn_vAddNumber(m_iUnknown8);
+    po_List->fn_vAddNumber(m_iValue1);
     po_List->fn_vAddBytes(m_szText, iSize);
     if (m_poValues)
         po_List->fn_vAddList(m_poValues);
@@ -174,7 +174,7 @@ clDataList *CUnknown00562F80::FUN_005631B0(void)
 }
 
 /* 0x00563270 */
-void CUnknown00562F80::FUN_00563270(int iId)
+void clDBQuery::fn_vTrace(int iId)
 {
     char    a16_cDigits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
     tString oText;

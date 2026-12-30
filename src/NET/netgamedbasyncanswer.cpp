@@ -8,10 +8,10 @@
 extern clTraces *NET_g_poTraces;
 
 /* 0x00563E50 */
-clSimpleResultSet::clSimpleResultSet(int iId, const CUnknown00562C40 *po_Result)
+clSimpleResultSet::clSimpleResultSet(int iId, const clDBResult *po_Result)
 {
     m_iId = iId;
-    m_poResult = new CUnknown00562C40(po_Result);
+    m_poResult = new clDBResult(po_Result);
 }
 
 /* 0x00563EE0 */
@@ -25,21 +25,21 @@ clAsyncDBQuery::clAsyncDBQuery(void)
 {
     m_iState = 0;
     m_ucMode = 1;
-    m_iUnknown24 = 1;
+    m_iValue24 = 1;
 }
 
 /* 0x00563F80 */
-int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Result)
+int clAsyncDBQuery::fn_iUpdate(clBaseList *po_Bases, clDBResult *po_Result)
 {
     if (m_iState == 0)
     {
         clDataList    oList;
-        unsigned char ucMode = po_Bases->FUN_00562420();
+        unsigned char ucMode = po_Bases->fn_ucGetState();
 
         if (ucMode >= 3 && ucMode <= 4)
             return -1;
 
-        clDataList *po_Text = FUN_005631B0();
+        clDataList *po_Text = fn_poGetData();
 
         if (po_Text == NULL)
         {
@@ -47,12 +47,12 @@ int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Resu
             return 1;
         }
         oList.fn_vAddList(po_Text);
-        m_iId = po_Bases->FUN_005624C0(m_ucMode, 0x6F, &oList);
-        FUN_00563270(m_iId);
+        m_iId = po_Bases->fn_iSend(m_ucMode, 0x6F, &oList);
+        fn_vTrace(m_iId);
         delete po_Text;
         if (m_ucMode == 2)
             return 1;
-        fn_vSetTimeInlined();
+        fn_vSetTime();
         m_iState = 1;
     }
     if (m_iState == 1)
@@ -60,7 +60,7 @@ int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Resu
         clDataList    oAnswer;
         unsigned char ucType;
 
-        if (po_Bases->FUN_005624F0(m_iId, &ucType, &oAnswer))
+        if (po_Bases->fn_bGetAnswer(m_iId, &ucType, &oAnswer))
         {
             if (ucType == 0x26)
             {
@@ -69,7 +69,7 @@ int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Resu
                     m_iState = -1;
                     return -1;
                 }
-                po_Result->FUN_00562D70(&oAnswer);
+                po_Result->fn_iRead(&oAnswer);
                 m_iState = -1;
                 return 1;
             }
@@ -77,7 +77,7 @@ int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Resu
             m_iState = -1;
             return -1;
         }
-        if (fn_iGetIdleTimeInlined() > 120)
+        if (fn_iGetIdleTime() > 120)
         {
             NET_g_poTraces->fn_bTraceText(5, "DATABASE", "DATABASE", "COMMENTS", "Query timed out");
             m_iState = -1;

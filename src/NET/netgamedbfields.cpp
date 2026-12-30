@@ -22,7 +22,7 @@ clField::~clField()
 }
 
 /* 0x00564380 */
-void clField::FUN_00564380(const void *p_vData)
+void clField::fn_vSet(const void *p_vData)
 {
     if (p_vData)
     {
@@ -33,7 +33,7 @@ void clField::FUN_00564380(const void *p_vData)
 }
 
 /* 0x005643D0 */
-void clField::FUN_005643D0(const void *p_vData, int iSize)
+void clField::fn_vSetCut(const void *p_vData, int iSize)
 {
     if (p_vData)
     {
@@ -52,7 +52,7 @@ clFieldList::clFieldList(const char *szSetProc, const char *szGetProc)
 }
 
 /* 0x00564560 */
-void clFieldList::FUN_00564560(const char *szName, int iType, const char *szValue, int iSize)
+void clFieldList::fn_vAdd(const char *szName, int iType, const char *szValue, int iSize)
 {
     clField *po_Field;
 
@@ -80,7 +80,7 @@ void clFieldList::FUN_00564560(const char *szName, int iType, const char *szValu
         break;
     case 4:
     {
-        char *p_cBytes = FUN_00564990((char *)szValue);
+        char *p_cBytes = fn_p_cReadBytes((char *)szValue);
 
         po_Field = new clField(szName, iType, p_cBytes, iSize);
         push_back(po_Field);
@@ -91,7 +91,7 @@ void clFieldList::FUN_00564560(const char *szName, int iType, const char *szValu
 }
 
 /* 0x005646D0 */
-void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
+void clFieldList::fn_vReadRow(clDataList *po_Data, char *szName)
 {
     clDataBin oData;
     char      szText[32];
@@ -108,7 +108,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
 
             po_Data->fn_bGetBytesCut(szText, iPos, sizeof(szText));
             lValue = atol(szText);
-            (*oIt)->FUN_00564380(&lValue);
+            (*oIt)->fn_vSet(&lValue);
             break;
         }
         case 2:
@@ -117,7 +117,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
 
             po_Data->fn_bGetBytesCut(szText, iPos, sizeof(szText));
             fValue = atof(szText);
-            (*oIt)->FUN_00564380(&fValue);
+            (*oIt)->fn_vSet(&fValue);
             break;
         }
         case 3:
@@ -127,7 +127,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
             char *p_cBytes = (char *)NET_fn_p_vMalloc(oData.size());
 
             std::copy(oData.begin(), oData.end(), p_cBytes);
-            (*oIt)->FUN_005643D0(p_cBytes, oData.size());
+            (*oIt)->fn_vSetCut(p_cBytes, oData.size());
             NET_fn_vFree(p_cBytes);
             break;
         }
@@ -138,7 +138,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
             char *p_cBytes = (char *)NET_fn_p_vMalloc(oData.size());
 
             std::copy(oData.begin(), oData.end(), p_cBytes);
-            (*oIt)->FUN_00564380(p_cBytes);
+            (*oIt)->fn_vSet(p_cBytes);
             NET_fn_vFree(p_cBytes);
             break;
         }
@@ -148,7 +148,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
 }
 
 /* 0x005648D0 */
-char *clFieldList::FUN_005648D0(int *p_iSize)
+char *clFieldList::fn_p_cGetData(int *p_iSize)
 {
     int      iSize = 0;
     iterator oIt;
@@ -169,20 +169,20 @@ char *clFieldList::FUN_005648D0(int *p_iSize)
 }
 
 /* 0x00564950 */
-bool clFieldList::FUN_00564950(const char *p_cData)
+bool clFieldList::fn_bSetData(const char *p_cData)
 {
     int iPos = 0;
 
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
-        (*oIt)->FUN_00564380(p_cData + iPos);
+        (*oIt)->fn_vSet(p_cData + iPos);
         iPos += (*oIt)->m_iSize;
     }
     return true;
 }
 
 /* 0x00564990 */
-char *clFieldList::FUN_00564990(char *szBytes)
+char *clFieldList::fn_p_cReadBytes(char *szBytes)
 {
     char *szCopy = (char *)NET_fn_p_vMalloc(strlen(szBytes) + 1);
     int   iNb;

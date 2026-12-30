@@ -323,7 +323,7 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
         if (m_poScores)
             m_poScores->fn_bAddPlayer(uwPlayer, szName);
         if (m_poBases)
-            fn_bAddQuery(m_poValues->FUN_00560EF0(m_poBases, uwPlayer, szName));
+            fn_bAddQuery(m_poValues->fn_poNewGetQuery(m_poBases, uwPlayer, szName));
         if (!ucInvisible)
         {
             if (NET_fn_bLobbyIsUsed())

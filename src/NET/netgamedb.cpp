@@ -10,33 +10,33 @@
 
 extern clTraces *NET_g_poTraces;
 
-static bool DAT_005BE62C = true;
+static bool gs_bConnectAtOnce = true;
 
 /* 0x00561960 */
-clDBInfo::clDBInfo(const char *szName, const char *szAddress, int iPort, int iType, const char *szUnknown24)
+clDBInfo::clDBInfo(const char *szName, const char *szAddress, int iPort, int iType, const char *szUser)
 {
     strncpy(m_a32_cName, szName, sizeof(m_a32_cName));
     strncpy(m_a129_cAddress, szAddress, sizeof(m_a129_cAddress));
-    strncpy(m_a33_cUnknown24, szUnknown24, sizeof(m_a33_cUnknown24));
+    strncpy(m_a33_cUser, szUser, sizeof(m_a33_cUser));
     m_iType = iType;
     m_iPort = iPort;
 }
 
 /* 0x005619D0 */
-CUnknown005619D0::CUnknown005619D0(const char *szName, const char *szAddress, int iPort, int iType, const char *szUnknown144) : clConnectElem(2, 45, 1, 6, 90)
+clDBConnection::clDBConnection(const char *szName, const char *szAddress, int iPort, int iType, const char *szUser) : clConnectElem(2, 45, 1, 6, 90)
 {
     strncpy(m_a32_cName, szName, sizeof(m_a32_cName));
     strncpy(m_a129_cAddress, szAddress, sizeof(m_a129_cAddress));
-    strncpy(m_a33_cUnknown144, szUnknown144, sizeof(m_a33_cUnknown144));
+    strncpy(m_a33_cUser, szUser, sizeof(m_a33_cUser));
     m_iDBPort = iPort;
     m_bConnected = false;
-    if (DAT_005BE62C)
-        FUN_00561B10();
+    if (gs_bConnectAtOnce)
+        fn_bOpen();
     m_iDBPort = iPort;
 }
 
 /* 0x00561B10 */
-bool CUnknown005619D0::FUN_00561B10(void)
+bool clDBConnection::fn_bOpen(void)
 {
     clDataList oList;
 
@@ -48,9 +48,9 @@ bool CUnknown005619D0::FUN_00561B10(void)
     {
         char szText[1024];
 
-        oList.fn_vAddText(m_a33_cUnknown144);
+        oList.fn_vAddText(m_a33_cUser);
         oList.fn_vAddText(m_a32_cName);
-        FUN_00561CD0(2, 2, &oList);
+        fn_iSend(2, 2, &oList);
         sprintf(szText, "Connection with database (address=%s port=%d name=%s)", m_a129_cAddress, m_iDBPort, m_a32_cName);
         NET_g_poTraces->fn_bTraceText(0, m_a32_cName, "DATABASE", "COMMENTS", szText);
         m_bConnected = true;
@@ -59,10 +59,10 @@ bool CUnknown005619D0::FUN_00561B10(void)
 }
 
 /* 0x00561CD0 */
-int CUnknown005619D0::FUN_00561CD0(unsigned char ucMode, unsigned char ucType, clDataList *po_Data)
+int clDBConnection::fn_iSend(unsigned char ucMode, unsigned char ucType, clDataList *po_Data)
 {
     clDataList oList;
-    int        iId = FUN_00561E40(ucMode);
+    int        iId = fn_iNewId(ucMode);
 
     oList.fn_vAddBytes(&iId, sizeof(iId));
     oList.fn_vAddList(po_Data);
@@ -72,7 +72,7 @@ int CUnknown005619D0::FUN_00561CD0(unsigned char ucMode, unsigned char ucType, c
 }
 
 /* 0x00561E40 */
-int CUnknown005619D0::FUN_00561E40(unsigned char ucMode)
+int clDBConnection::fn_iNewId(unsigned char ucMode)
 {
     static int s_iId = 1;
 
@@ -87,7 +87,7 @@ int CUnknown005619D0::FUN_00561E40(unsigned char ucMode)
 }
 
 /* 0x00561E80 */
-bool CUnknown005619D0::FUN_00561E80(void)
+bool clDBConnection::fn_bReceive(void)
 {
     clGSMessage *po_Message;
     clDBMessage *po_New = NULL;
@@ -114,7 +114,7 @@ bool CUnknown005619D0::FUN_00561E80(void)
 }
 
 /* 0x00562070 */
-bool CUnknown005619D0::FUN_00562070(int iId, unsigned char *p_ucType, clDataList *po_Data)
+bool clDBConnection::fn_bGetAnswer(int iId, unsigned char *p_ucType, clDataList *po_Data)
 {
     for (clPointerList<clDBMessage *>::iterator oIt = m_oAnswers.begin(); oIt != m_oAnswers.end(); ++oIt)
     {
@@ -130,7 +130,7 @@ bool CUnknown005619D0::FUN_00562070(int iId, unsigned char *p_ucType, clDataList
 }
 
 /* 0x005620E0 */
-void CUnknown005619D0::FUN_005620E0(void)
+void clDBConnection::fn_vDeleteOldAnswers(void)
 {
     int iTime = time(NULL);
     clPointerList<clDBMessage *>::iterator oIt = m_oAnswers.begin();
@@ -154,7 +154,7 @@ clBaseList::~clBaseList()
 }
 
 /* 0x005622C0 */
-bool clBaseList::FUN_005622C0(void)
+bool clBaseList::fn_bUpdate(void)
 {
     static int s_iTime;
 
@@ -165,69 +165,69 @@ bool clBaseList::FUN_005622C0(void)
         break;
     case 3:
         if (m_poMain)
-            FUN_00562730(&m_poMain);
+            fn_bClose(&m_poMain);
         if (time(NULL) - s_iTime > m_iDelay)
         {
             s_iTime = time(NULL);
-            m_poMain = FUN_00562620(1);
+            m_poMain = fn_poConnect(1);
             if (m_poMain)
             {
                 m_ucMode = 1;
                 break;
             }
-            m_poMain = FUN_00562620(2);
+            m_poMain = fn_poConnect(2);
             if (m_poMain)
                 m_ucMode = 2;
         }
         break;
     case 2:
-        if (!FUN_005625B0(m_poMain))
+        if (!fn_bCheck(m_poMain))
             m_ucMode = 4;
         if (time(NULL) - s_iTime > m_iDelay)
         {
             s_iTime = time(NULL);
-            m_poBackup = FUN_00562620(1);
+            m_poBackup = fn_poConnect(1);
             if (m_poBackup)
             {
-                FUN_00562730(&m_poBackup);
-                m_poMain = FUN_00562620(1);
+                fn_bClose(&m_poBackup);
+                m_poMain = fn_poConnect(1);
                 if (m_poMain)
                     m_ucMode = 1;
             }
         }
-        FUN_00562820();
+        fn_vDeleteOldAnswers();
         break;
     case 1:
-        if (!FUN_005625B0(m_poMain))
+        if (!fn_bCheck(m_poMain))
             m_ucMode = 3;
-        FUN_00562820();
+        fn_vDeleteOldAnswers();
         break;
     }
     return true;
 }
 
 /* 0x00562420 */
-unsigned char clBaseList::FUN_00562420(void)
+unsigned char clBaseList::fn_ucGetState(void)
 {
     return m_ucMode;
 }
 
 /* 0x00562430 */
-void clBaseList::FUN_00562430(unsigned char ucMode)
+void clBaseList::fn_vSetState(unsigned char ucMode)
 {
     m_ucMode = ucMode;
 }
 
 /* 0x00562440 */
-bool clBaseList::FUN_00562440(void)
+bool clBaseList::fn_bReceive(void)
 {
     if (m_poMain)
-        m_poMain->FUN_00561E80();
+        m_poMain->fn_bReceive();
     return true;
 }
 
 /* 0x00562450 */
-bool clBaseList::FUN_00562450(const char *szName, const char *szAddress, int iPort, int iType)
+bool clBaseList::fn_bAdd(const char *szName, const char *szAddress, int iPort, int iType)
 {
     clDBInfo *po_Info = new clDBInfo(szName, szAddress, iPort, iType, m_a33_cName);
 
@@ -236,23 +236,23 @@ bool clBaseList::FUN_00562450(const char *szName, const char *szAddress, int iPo
 }
 
 /* 0x005624C0 */
-int clBaseList::FUN_005624C0(unsigned char ucMode, unsigned char ucType, clDataList *po_Data)
+int clBaseList::fn_iSend(unsigned char ucMode, unsigned char ucType, clDataList *po_Data)
 {
     if (m_poMain)
-        return m_poMain->FUN_00561CD0(ucMode, ucType, po_Data);
+        return m_poMain->fn_iSend(ucMode, ucType, po_Data);
     return 0;
 }
 
 /* 0x005624F0 */
-bool clBaseList::FUN_005624F0(int iId, unsigned char *p_ucType, clDataList *po_Data)
+bool clBaseList::fn_bGetAnswer(int iId, unsigned char *p_ucType, clDataList *po_Data)
 {
     if (m_poMain)
-        return m_poMain->FUN_00562070(iId, p_ucType, po_Data);
+        return m_poMain->fn_bGetAnswer(iId, p_ucType, po_Data);
     return false;
 }
 
 /* 0x00562510 */
-clDBInfo *clBaseList::FUN_00562510(int iFirst, int iType)
+clDBInfo *clBaseList::fn_poFindFirst(int iFirst, int iType)
 {
     m_iPos = 0;
     if (iFirst > (int)size())
@@ -275,13 +275,13 @@ clDBInfo *clBaseList::FUN_00562510(int iFirst, int iType)
 }
 
 /* 0x00562590 */
-clDBInfo *clBaseList::FUN_00562590(int iType)
+clDBInfo *clBaseList::fn_poFindNext(int iType)
 {
-    return FUN_00562510(m_iPos, iType);
+    return fn_poFindFirst(m_iPos, iType);
 }
 
 /* 0x005625B0 */
-bool clBaseList::FUN_005625B0(CUnknown005619D0 *po_Base)
+bool clBaseList::fn_bCheck(clDBConnection *po_Base)
 {
     if (po_Base == NULL)
         return false;
@@ -298,24 +298,24 @@ bool clBaseList::FUN_005625B0(CUnknown005619D0 *po_Base)
 }
 
 /* 0x00562620 */
-CUnknown005619D0 *clBaseList::FUN_00562620(int iType)
+clDBConnection *clBaseList::fn_poConnect(int iType)
 {
-    clDBInfo *po_Info = FUN_00562510(0, iType);
+    clDBInfo *po_Info = fn_poFindFirst(0, iType);
 
     while (po_Info)
     {
-        CUnknown005619D0 *po_Base = new CUnknown005619D0(po_Info->m_a32_cName, po_Info->m_a129_cAddress, po_Info->m_iPort, po_Info->m_iType, po_Info->m_a33_cUnknown24);
+        clDBConnection *po_Base = new clDBConnection(po_Info->m_a32_cName, po_Info->m_a129_cAddress, po_Info->m_iPort, po_Info->m_iType, po_Info->m_a33_cUser);
 
         if (po_Base->fn_bUpdate())
             return po_Base;
         delete po_Base;
-        po_Info = FUN_00562590(iType);
+        po_Info = fn_poFindNext(iType);
     }
     return NULL;
 }
 
 /* 0x00562730 */
-bool clBaseList::FUN_00562730(CUnknown005619D0 **p_po_Base)
+bool clBaseList::fn_bClose(clDBConnection **p_po_Base)
 {
     if (*p_po_Base)
     {
@@ -329,8 +329,8 @@ bool clBaseList::FUN_00562730(CUnknown005619D0 **p_po_Base)
 }
 
 /* 0x00562820 */
-void clBaseList::FUN_00562820(void)
+void clBaseList::fn_vDeleteOldAnswers(void)
 {
     if (m_poMain)
-        m_poMain->FUN_005620E0();
+        m_poMain->fn_vDeleteOldAnswers();
 }

@@ -588,7 +588,7 @@ void NET_fn_vThrowError(const char *szText);
 void NET_fn_vThrowErrorNumber(int iError);
 void NET_fn_vThrowError(const char *szText);
 extern "C" bool NET_fn_bLibraryInit(char *szText);
-int FUN_004AE720(void);
+int NET_fn_iShareGameEnded(void);
 extern "C" bool NET_fn_bLibraryClose(void);
 
 #endif

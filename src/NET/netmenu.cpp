@@ -15,7 +15,7 @@ static long gs_lGameLaunched;
 /* 0x0049CDA0 */
 extern "C" void NET_fn_vInitLauncher(void)
 {
-    FUN_004AE520("RAYMANMP", (int)FUN_004013E0());
+    NET_fn_iShareInit("RAYMANMP", (int)FUN_004013E0());
 }
 
 /* 0x0049CDC0 */
@@ -48,7 +48,7 @@ extern "C" void NET_fn_vWaitForLauncher(void)
     int  iPort = 0;
     int  iPort2 = 0;
 
-    while (FUN_004AE5B0(szName, szAddress, &iPort2, szAddress2, &iPort, szText) != 1)
+    while (NET_fn_iShareGetGame(szName, szAddress, &iPort2, szAddress2, &iPort, szText) != 1)
         SDL_Delay(100);
     NET_fn_poGetOptions()->fn_vSetMode(1);
     NET_fn_poGetOptions()->fn_vSetAddress(szAddress2);

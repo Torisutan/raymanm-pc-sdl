@@ -40,24 +40,24 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
     clConfigFile oConfig(szConfig);
 
     strcpy(szText, "DATABASE");
-    oConfig.FUN_005735E0(szText, "Name", "", szDBName, 256);
-    oConfig.FUN_005735E0(szText, "IPAddress", "", szAddress, 129);
+    oConfig.fn_vGetText(szText, "Name", "", szDBName, 256);
+    oConfig.fn_vGetText(szText, "IPAddress", "", szAddress, 129);
 
-    int iDBPort = oConfig.FUN_005736E0("DATABASE", "Port", 0);
+    int iDBPort = oConfig.fn_iGetInt("DATABASE", "Port", 0);
 
-    oConfig.FUN_005735E0("DATABASE", "UpdateProc", "", szUpdate, 30);
-    oConfig.FUN_005735E0("DATABASE", "GetInfoProc", "", szGetInfo, 30);
+    oConfig.fn_vGetText("DATABASE", "UpdateProc", "", szUpdate, 30);
+    oConfig.fn_vGetText("DATABASE", "GetInfoProc", "", szGetInfo, 30);
     NET_fn_vPrintDebug("##################################################################\n");
     NET_fn_vPrintDebug("   GAMEMODULE: %s     Game=%s\n", szName, szGame);
     NET_fn_vPrintDebug("##################################################################\n");
-    oConfig.FUN_005735E0("TRACES", "Enable", "no", szText, 4);
+    oConfig.fn_vGetText("TRACES", "Enable", "no", szText, 4);
     if (strcmp(szText, "yes") == 0)
     {
-        oConfig.FUN_005735E0("TRACES", "Directory", ".", m_a128_cDirectory, sizeof(m_a128_cDirectory));
+        oConfig.fn_vGetText("TRACES", "Directory", ".", m_a128_cDirectory, sizeof(m_a128_cDirectory));
 
-        int iLevel = oConfig.FUN_005736E0("TRACES", "Level", 0);
+        int iLevel = oConfig.fn_iGetInt("TRACES", "Level", 0);
 
-        oConfig.FUN_005735E0("TRACES", "DisplayScreen", "no", szText, sizeof(szText));
+        oConfig.fn_vGetText("TRACES", "DisplayScreen", "no", szText, sizeof(szText));
         if (strcmp(szText, "yes") == 0)
             iLevel = -iLevel;
         NET_fn_vPrintDebug("Traces file=%s\n", m_a128_cDirectory);
@@ -68,31 +68,31 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
         NET_g_poTraces = new clTraces(NULL, 0, 0);
     sprintf(szText, "Name=%s  Game=%s", szName, szGame);
     NET_g_poTraces->fn_bTraceText(0, szName, "", "START_PROCESS", szText);
-    iTimeout = oConfig.FUN_005736E0("SYSTEM", "ClientTimeout", 90);
+    iTimeout = oConfig.fn_iGetInt("SYSTEM", "ClientTimeout", 90);
     NET_fn_vPrintDebug("Read timeout %d Default %d\n", iTimeout, 90);
-    oConfig.FUN_005735E0("SYSTEM", "ArenaConnected", "yes", szText, 32);
+    oConfig.fn_vGetText("SYSTEM", "ArenaConnected", "yes", szText, 32);
     bArena = strcmp(szText, "yes") == 0;
-    oConfig.FUN_005735E0("SYSTEM", "Eternel", "no", szText, 32);
+    oConfig.fn_vGetText("SYSTEM", "Eternel", "no", szText, 32);
     if (strcmp(szText, "yes") == 0)
         m_iFlags = 4;
     else
         m_iFlags = 0;
-    m_uwPort = oConfig.FUN_005736E0("SYSTEM", "PlayerStartPort", 41500);
+    m_uwPort = oConfig.fn_iGetInt("SYSTEM", "PlayerStartPort", 41500);
     if (strcmp(szAddress, "") != 0 && iDBPort > 0)
     {
         NET_fn_vPrintDebug("DB Address: %s\tDB Port:  %d\nDB Update Proc: %s\nDB Get Info Proc: %s\n", szAddress, iDBPort, szUpdate, szGetInfo);
         sprintf(szDBText, "creating DB object name= %s address=%s port=%d", szDBName, szAddress, iDBPort);
         NET_g_poTraces->fn_bTraceText(0, "", "DATABASE", "COMMENTS", szDBText);
         m_poBases = new clBaseList;
-        m_poBases->FUN_00562450(szDBName, szAddress, iDBPort, true);
-        m_poValues = new CUnknown00560D60(szUpdate, szGetInfo);
+        m_poBases->fn_bAdd(szDBName, szAddress, iDBPort, true);
+        m_poValues = new clPlayerFields(szUpdate, szGetInfo);
         m_poScores = new clScoreList;
         iIndex = 1;
         do
         {
             sprintf(szSection, "FIELD%d", iIndex);
-            oConfig.FUN_005735E0(szSection, "Name", "", szField, 33);
-            oConfig.FUN_005735E0(szSection, "Type", "LONG", szType, 32);
+            oConfig.fn_vGetText(szSection, "Name", "", szField, 33);
+            oConfig.fn_vGetText(szSection, "Type", "LONG", szType, 32);
             iType = 1;
             if (strcmp(szType, "FLOAT") == 0)
                 iType = 2;
@@ -100,11 +100,11 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
                 iType = 3;
             if (strcmp(szType, "BIN") == 0)
                 iType = 4;
-            iSize = oConfig.FUN_005736E0(szSection, "Size", 0);
-            oConfig.FUN_005735E0(szSection, "Default", "", szText, 4090);
+            iSize = oConfig.fn_iGetInt(szSection, "Size", 0);
+            oConfig.fn_vGetText(szSection, "Default", "", szText, 4090);
             if (strcmp(szField, "") != 0)
             {
-                m_poValues->FUN_00560E30(szField, iType, szText, iSize);
+                m_poValues->fn_vAdd(szField, iType, szText, iSize);
                 NET_fn_vPrintDebug("FIELD: %s  Type=%s  Size=%d  Default=%s\n", szField, szType, iSize, szText);
             }
             iIndex++;
@@ -114,7 +114,7 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
         do
         {
             sprintf(szSection, "PROC%d", iIndex);
-            oConfig.FUN_005735E0(szSection, "Name", "", szField, 33);
+            oConfig.fn_vGetText(szSection, "Name", "", szField, 33);
             if (strcmp(szField, "") != 0)
             {
                 po_Proc = m_poProcs->fn_poAdd(szField);
@@ -126,7 +126,7 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
                 {
                     iType = 0;
                     sprintf(szArg, "Type%d", iArg);
-                    oConfig.FUN_005735E0(szSection, szArg, "", szType, 33);
+                    oConfig.fn_vGetText(szSection, szArg, "", szType, 33);
                     if (strcmp(szType, "") != 0)
                     {
                         if (strcmp(szType, "LONG") == 0)
@@ -139,7 +139,7 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
                             iType = 4;
                     }
                     sprintf(szArg, "Size%d", iArg);
-                    iSize = oConfig.FUN_005736E0(szSection, szArg, 0);
+                    iSize = oConfig.fn_iGetInt(szSection, szArg, 0);
                     if (iType && iSize)
                     {
                         po_Proc->fn_vAddArg(iType, iSize);

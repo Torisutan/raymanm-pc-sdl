@@ -74,7 +74,7 @@ public:
     unsigned short m_uwPort;
     clPlayerList  *m_poPlayers;
     clBaseList    *m_poBases;
-    CUnknown00560D60 *m_poValues;
+    clPlayerFields *m_poValues;
     clScoreList   *m_poScores;
     clStoredProcList *m_poProcs;
     unsigned short m_uwMaster;

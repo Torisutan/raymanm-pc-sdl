@@ -13,7 +13,7 @@ clSection::clSection(const char *szName, int iId)
 }
 
 /* 0x00572F60 */
-void clSection::FUN_00572F60(const char *szKey, const char *szDefault, char *p_cValue, int iSize)
+void clSection::fn_vGetText(const char *szKey, const char *szDefault, char *p_cValue, int iSize)
 {
     iterator oIt = find(szKey);
 
@@ -25,7 +25,7 @@ void clSection::FUN_00572F60(const char *szKey, const char *szDefault, char *p_c
 }
 
 /* 0x00573040 */
-int clSection::FUN_00573040(const char *szKey, int iDefault)
+int clSection::fn_iGetInt(const char *szKey, int iDefault)
 {
     iterator oIt = find(szKey);
 
@@ -35,7 +35,7 @@ int clSection::FUN_00573040(const char *szKey, int iDefault)
 }
 
 /* 0x00573110 */
-void clSection::FUN_00573110(const char *szKey, const char *szValue)
+void clSection::fn_vSetText(const char *szKey, const char *szValue)
 {
     iterator oIt = find(szKey);
 
@@ -68,7 +68,7 @@ clConfigFile::clConfigFile(const char *szFile)
             strcpy(a128_cSection, "");
             while (fgets(a1024_cLine, 1024, p_stFile))
             {
-                if (FUN_005739A0(a1024_cLine, a128_cName))
+                if (fn_bReadSection(a1024_cLine, a128_cName))
                 {
                     clSection *po_Section = new clSection(a128_cName, m_iNbSections);
 
@@ -76,10 +76,10 @@ clConfigFile::clConfigFile(const char *szFile)
                     (*this)[a128_cName] = po_Section;
                     strcpy(a128_cSection, a128_cName);
                 }
-                else if (FUN_00573A60(a1024_cLine, a128_cKey, a128_cName))
+                else if (fn_bReadElement(a1024_cLine, a128_cKey, a128_cName))
                 {
                     if (strcmp(a128_cSection, "") != 0)
-                        FUN_005737B0(a128_cSection, a128_cKey, a128_cName);
+                        fn_vSetText(a128_cSection, a128_cKey, a128_cName);
                 }
             }
             fclose(p_stFile);
@@ -88,45 +88,45 @@ clConfigFile::clConfigFile(const char *szFile)
 }
 
 /* 0x005735E0 */
-void clConfigFile::FUN_005735E0(const char *szSection, const char *szKey, const char *szDefault, char *p_cValue, int iSize)
+void clConfigFile::fn_vGetText(const char *szSection, const char *szKey, const char *szDefault, char *p_cValue, int iSize)
 {
     iterator oIt = find(szSection);
 
     if (oIt != end())
-        (*oIt).second->FUN_00572F60(szKey, szDefault, p_cValue, iSize - 1);
+        (*oIt).second->fn_vGetText(szKey, szDefault, p_cValue, iSize - 1);
     else
         strncpy(p_cValue, szDefault, iSize - 1);
 }
 
 /* 0x005736E0 */
-int clConfigFile::FUN_005736E0(const char *szSection, const char *szKey, int iDefault)
+int clConfigFile::fn_iGetInt(const char *szSection, const char *szKey, int iDefault)
 {
     iterator oIt = find(szSection);
 
     if (oIt == end())
         return iDefault;
-    return (*oIt).second->FUN_00573040(szKey, iDefault);
+    return (*oIt).second->fn_iGetInt(szKey, iDefault);
 }
 
 /* 0x005737B0 */
-void clConfigFile::FUN_005737B0(const char *szSection, const char *szKey, const char *szValue)
+void clConfigFile::fn_vSetText(const char *szSection, const char *szKey, const char *szValue)
 {
     iterator oIt = find(szSection);
 
     if (oIt != end())
-        (*oIt).second->FUN_00573110(szKey, szValue);
+        (*oIt).second->fn_vSetText(szKey, szValue);
     else
     {
         clSection *po_Section = new clSection(szSection, m_iNbSections);
 
         m_iNbSections++;
-        po_Section->FUN_00573110(szKey, szValue);
+        po_Section->fn_vSetText(szKey, szValue);
         (*this)[szSection] = po_Section;
     }
 }
 
 /* 0x005739A0 */
-bool clConfigFile::FUN_005739A0(const char *szLine, char *p_cName)
+bool clConfigFile::fn_bReadSection(const char *szLine, char *p_cName)
 {
     int  iName = 0;
     bool bOpen = false;
@@ -164,7 +164,7 @@ bool clConfigFile::FUN_005739A0(const char *szLine, char *p_cName)
 }
 
 /* 0x00573A60 */
-bool clConfigFile::FUN_00573A60(const char *szLine, char *p_cKey, char *p_cValue)
+bool clConfigFile::fn_bReadElement(const char *szLine, char *p_cKey, char *p_cValue)
 {
     int i = 0;
     int iSize = strlen(szLine);

@@ -1,7 +1,7 @@
 #include "NET/netgame.hpp"
 #include "NET/netsession.h"
 
-int SDLCALL FUN_00566D20(void *p_vThread);
+int SDLCALL fn_iPingThread(void *p_vThread);
 
 /* 0x00565D00 */
 CServerPingEx::CServerPingEx(void)
@@ -14,7 +14,7 @@ CServerPingEx::~CServerPingEx()
 }
 
 /* 0x00565D80 */
-int CServerPingEx::FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout, SDL_Semaphore *hStop)
+int CServerPingEx::fn_iPing(unsigned long ulAddress, unsigned long ulTimeout, SDL_Semaphore *hStop)
 {
     if (ulAddress == INADDR_NONE)
         return -2;
@@ -24,7 +24,7 @@ int CServerPingEx::FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout
 }
 
 /* 0x00565ED0 */
-CUnknown00565ED0::CUnknown00565ED0(void)
+clPingThread::clPingThread(void)
 {
     m_bStarted = false;
     m_hStop = NULL;
@@ -36,20 +36,20 @@ CUnknown00565ED0::CUnknown00565ED0(void)
 }
 
 /* 0x00565F20 */
-CUnknown00565ED0::~CUnknown00565ED0()
+clPingThread::~clPingThread()
 {
     while (m_hStop)
-        FUN_005660D0();
-    FUN_00565FB0();
+        fn_bStop();
+    fn_bRelease();
     SDL_DestroySemaphore(m_hMutex);
 }
 
 /* 0x00565F50 */
-bool CUnknown00565ED0::FUN_00565F50(void)
+bool clPingThread::fn_bStart(void)
 {
     if (SDL_WaitSemaphoreTimeout(m_hMutex, 300))
     {
-        m_hThread = SDL_CreateThread(FUN_00566D20, "Ping", this);
+        m_hThread = SDL_CreateThread(fn_iPingThread, "Ping", this);
         m_bStarted = true;
         SDL_SignalSemaphore(m_hMutex);
         return true;
@@ -58,7 +58,7 @@ bool CUnknown00565ED0::FUN_00565F50(void)
 }
 
 /* 0x00565FB0 */
-bool CUnknown00565ED0::FUN_00565FB0(void)
+bool clPingThread::fn_bRelease(void)
 {
     if (m_hStop)
         SDL_DestroySemaphore(m_hStop);
@@ -73,14 +73,14 @@ bool CUnknown00565ED0::FUN_00565FB0(void)
 }
 
 /* 0x00565FF0 */
-bool CUnknown00565ED0::FUN_00565FF0(const char *szAddress, int *p_iResult)
+bool clPingThread::fn_bInit(const char *szAddress, int *p_iResult)
 {
     if (SDL_WaitSemaphoreTimeout(m_hMutex, 300))
     {
         m_hStop = SDL_CreateSemaphore(0);
         m_hStopped = SDL_CreateSemaphore(0);
         m_p_iResult = p_iResult;
-        FUN_00566050(szAddress);
+        fn_bFindAddress(szAddress);
         SDL_SignalSemaphore(m_hMutex);
         return true;
     }
@@ -88,7 +88,7 @@ bool CUnknown00565ED0::FUN_00565FF0(const char *szAddress, int *p_iResult)
 }
 
 /* 0x00566050 */
-bool CUnknown00565ED0::FUN_00566050(const char *szAddress)
+bool clPingThread::fn_bFindAddress(const char *szAddress)
 {
     if (m_ulAddress == INADDR_NONE)
     {
@@ -106,12 +106,12 @@ bool CUnknown00565ED0::FUN_00566050(const char *szAddress)
 }
 
 /* 0x00566090 */
-bool CUnknown00565ED0::FUN_00566090(int iResult)
+bool clPingThread::fn_bEnd(int iResult)
 {
     if (SDL_WaitSemaphoreTimeout(m_hMutex, 300))
     {
         *m_p_iResult = iResult;
-        FUN_00565FB0();
+        fn_bRelease();
         SDL_SignalSemaphore(m_hMutex);
         return true;
     }
@@ -119,7 +119,7 @@ bool CUnknown00565ED0::FUN_00566090(int iResult)
 }
 
 /* 0x005660D0 */
-bool CUnknown00565ED0::FUN_005660D0(void)
+bool clPingThread::fn_bStop(void)
 {
     if (SDL_WaitSemaphoreTimeout(m_hMutex, 500))
     {
@@ -128,7 +128,7 @@ bool CUnknown00565ED0::FUN_005660D0(void)
             SDL_SignalSemaphore(m_hStop);
             SDL_WaitSemaphore(m_hStopped);
         }
-        FUN_00565FB0();
+        fn_bRelease();
         SDL_SignalSemaphore(m_hMutex);
         return true;
     }
@@ -136,7 +136,7 @@ bool CUnknown00565ED0::FUN_005660D0(void)
 }
 
 /* 0x00566130 */
-CUnknown005663E0::CUnknown005663E0(int iNb, const char *szAddress, const char *szName, int iId)
+clPingServer::clPingServer(int iNb, const char *szAddress, const char *szName, int iId)
 {
     m_oAddress = szAddress;
     m_oName = szName;
@@ -144,89 +144,89 @@ CUnknown005663E0::CUnknown005663E0(int iNb, const char *szAddress, const char *s
     m_iNb = iNb;
     m_iCurrent = 0;
     m_p_iResults = (int *)NET_fn_p_vMalloc(iNb * sizeof(int));
-    m_p_oThreads = new CUnknown00565ED0[iNb];
+    m_p_oThreads = new clPingThread[iNb];
     for (int iResult = 0; iResult < m_iNb; iResult++)
         m_p_iResults[iResult] = -1;
 }
 
 /* 0x00566360 */
-CUnknown005663E0::~CUnknown005663E0()
+clPingServer::~clPingServer()
 {
     delete [] m_p_oThreads;
     NET_fn_vFree(m_p_iResults);
 }
 
 /* 0x005663E0 */
-bool CUnknown005663E0::FUN_005663E0(void)
+bool clPingServer::fn_bPing(void)
 {
-    m_p_oThreads[m_iCurrent].FUN_005660D0();
-    m_p_oThreads[m_iCurrent].FUN_00565FF0(m_oAddress.c_str(), &m_p_iResults[m_iCurrent]);
-    m_p_oThreads[m_iCurrent].FUN_00565F50();
+    m_p_oThreads[m_iCurrent].fn_bStop();
+    m_p_oThreads[m_iCurrent].fn_bInit(m_oAddress.c_str(), &m_p_iResults[m_iCurrent]);
+    m_p_oThreads[m_iCurrent].fn_bStart();
     m_iCurrent = (m_iCurrent + 1) % m_iNb;
     return true;
 }
 
 /* 0x00566430 */
-CUnknown00566430::CUnknown00566430(void)
+clPingList::clPingList(void)
 {
 }
 
 /* 0x00566590 */
-CUnknown00566430::~CUnknown00566430()
+clPingList::~clPingList()
 {
-    FUN_00566A70();
+    fn_vClear();
 }
 
 /* 0x00566720 */
-bool CUnknown00566430::FUN_00566720(char *szUnknown0, char *szUnknown1, int iId)
+bool clPingList::fn_bAdd(char *szName, char *szAddress, int iId)
 {
-    if (find(szUnknown1) == end())
+    if (find(szAddress) == end())
     {
-        CUnknown005663E0 *po_Server = new CUnknown005663E0(5, szUnknown1, szUnknown0, iId);
+        clPingServer *po_Server = new clPingServer(5, szAddress, szName, iId);
 
-        insert(value_type(szUnknown0, po_Server));
+        insert(value_type(szName, po_Server));
         if (iId != 0)
-            m_oUnknown10[iId] = szUnknown0;
+            m_oNames[iId] = szName;
     }
     return true;
 }
 
 /* 0x00566950 */
-void CUnknown00566430::FUN_00566950(void)
+void clPingList::fn_vDeleteAll(void)
 {
     for (iterator oIt = begin(); oIt != end(); oIt++)
         delete (*oIt).second;
     clear();
-    m_oUnknown10.clear();
+    m_oNames.clear();
 }
 
 /* 0x00566A30 */
-void CUnknown00566430::FUN_00566A30(void)
+void clPingList::fn_vPingAll(void)
 {
     for (iterator oIt = begin(); oIt != end(); oIt++)
-        (*oIt).second->FUN_005663E0();
+        (*oIt).second->fn_bPing();
 }
 
 /* 0x00566A70 */
-void CUnknown00566430::FUN_00566A70(void)
+void clPingList::fn_vClear(void)
 {
-    FUN_00566950();
+    fn_vDeleteAll();
 }
 
 /* 0x00566A80 */
-void CUnknown00566430::FUN_00566A80(int iId)
+void clPingList::fn_vRemoveId(int iId)
 {
-    std::map<int, tString, std::less<int>, ExtAlloc::Allocator<std::pair<const int, tString> > >::iterator oIt = m_oUnknown10.find(iId);
+    std::map<int, tString, std::less<int>, ExtAlloc::Allocator<std::pair<const int, tString> > >::iterator oIt = m_oNames.find(iId);
 
-    if (oIt != m_oUnknown10.end())
+    if (oIt != m_oNames.end())
     {
-        FUN_00566AE0((*oIt).second.c_str());
-        m_oUnknown10.erase(oIt);
+        fn_vRemove((*oIt).second.c_str());
+        m_oNames.erase(oIt);
     }
 }
 
 /* 0x00566AE0 */
-void CUnknown00566430::FUN_00566AE0(const char *szName)
+void clPingList::fn_vRemove(const char *szName)
 {
     iterator oIt = find(szName);
 
@@ -238,17 +238,17 @@ void CUnknown00566430::FUN_00566AE0(const char *szName)
 }
 
 /* 0x00566BF0 */
-bool CUnknown00566430::FUN_00566BF0(int iId, int iUnknown1)
+bool clPingList::fn_bPingId(int iId, int iNb)
 {
-    std::map<int, tString, std::less<int>, ExtAlloc::Allocator<std::pair<const int, tString> > >::iterator oIt = m_oUnknown10.find(iId);
+    std::map<int, tString, std::less<int>, ExtAlloc::Allocator<std::pair<const int, tString> > >::iterator oIt = m_oNames.find(iId);
 
-    if (oIt != m_oUnknown10.end())
-        return FUN_00566C30((*oIt).second.c_str(), iUnknown1);
+    if (oIt != m_oNames.end())
+        return fn_bPing((*oIt).second.c_str(), iNb);
     return false;
 }
 
 /* 0x00566C30 */
-bool CUnknown00566430::FUN_00566C30(const char *szName, int iNb)
+bool clPingList::fn_bPing(const char *szName, int iNb)
 {
     iterator oIt = find(szName);
 
@@ -257,23 +257,23 @@ bool CUnknown00566430::FUN_00566C30(const char *szName, int iNb)
         if (iNb >= 5)
             iNb = 5;
         for (int iServer = 0; iServer < iNb; iServer++)
-            (*oIt).second->FUN_005663E0();
+            (*oIt).second->fn_bPing();
         return true;
     }
     return false;
 }
 
 /* 0x00566D20 */
-int SDLCALL FUN_00566D20(void *p_vThread)
+int SDLCALL fn_iPingThread(void *p_vThread)
 {
     CServerPingEx     oPing;
-    CUnknown00565ED0 *po_Thread = (CUnknown00565ED0 *)p_vThread;
+    clPingThread *po_Thread = (clPingThread *)p_vThread;
     int               iResult;
 
     SDL_SetCurrentThreadPriority(SDL_THREAD_PRIORITY_LOW);
-    iResult = oPing.FUN_00565D80(po_Thread->m_ulAddress, 2000, po_Thread->m_hStop);
+    iResult = oPing.fn_iPing(po_Thread->m_ulAddress, 2000, po_Thread->m_hStop);
     if (SDL_GetSemaphoreValue(po_Thread->m_hStop) == 0)
-        po_Thread->FUN_00566090(iResult);
+        po_Thread->fn_bEnd(iResult);
     SDL_SignalSemaphore(po_Thread->m_hStopped);
     return iResult;
 }

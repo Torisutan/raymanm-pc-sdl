@@ -703,18 +703,18 @@ class clPlayerResult : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     ~clPlayerResult();
-    int                               m_iUnknown4;
+    int                               m_iId;
     clPointerMap<tString, clResult *> m_oResults;
-    clData                           *m_poUnknown1C;
+    clData                           *m_poData;
 };
 
 class clGameResult : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    ~clGameResult() { delete m_poUnknown1C; }
-    int                                     m_iUnknown4;
+    ~clGameResult() { delete m_poData; }
+    int                                     m_iId;
     clPointerMap<tString, clPlayerResult *> m_oPlayers;
-    clData                                 *m_poUnknown1C;
+    clData                                 *m_poData;
 };
 
 class clOnlineLogin : public virtual ExtAlloc::OverrideAllocOperators
@@ -835,20 +835,20 @@ class CServerPingEx : public virtual ExtAlloc::OverrideAllocOperators
 public:
     CServerPingEx(void);
     virtual ~CServerPingEx();
-    int FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout, SDL_Semaphore *hStop);
+    int fn_iPing(unsigned long ulAddress, unsigned long ulTimeout, SDL_Semaphore *hStop);
 };
 
-class CUnknown00565ED0 : public virtual ExtAlloc::OverrideAllocOperators
+class clPingThread : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown00565ED0(void);
-    ~CUnknown00565ED0();
-    bool FUN_00565F50(void);
-    bool FUN_00565FB0(void);
-    bool FUN_00565FF0(const char *szAddress, int *p_iResult);
-    bool FUN_00566050(const char *szAddress);
-    bool FUN_00566090(int iResult);
-    bool FUN_005660D0(void);
+    clPingThread(void);
+    ~clPingThread();
+    bool fn_bStart(void);
+    bool fn_bRelease(void);
+    bool fn_bInit(const char *szAddress, int *p_iResult);
+    bool fn_bFindAddress(const char *szAddress);
+    bool fn_bEnd(int iResult);
+    bool fn_bStop(void);
     bool           m_bStarted;
     SDL_Semaphore *m_hMutex;    /* of 1: a mutex that can be waited for with a time limit */
     SDL_Semaphore *m_hStop;
@@ -858,42 +858,42 @@ public:
     SDL_Thread    *m_hThread;
 };
 
-class CUnknown005663E0 : public virtual ExtAlloc::OverrideAllocOperators
+class clPingServer : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown005663E0(int iNb, const char *szAddress, const char *szName, int iId);
-    ~CUnknown005663E0();
-    bool FUN_005663E0(void);
+    clPingServer(int iNb, const char *szAddress, const char *szName, int iId);
+    ~clPingServer();
+    bool fn_bPing(void);
     tString           m_oName;
     int               m_iId;
     tString           m_oAddress;
-    int               m_iUnknown20;
+    int               m_iValue20;
     int               m_iCurrent;
     int               m_iNb;
     int              *m_p_iResults;
-    CUnknown00565ED0 *m_p_oThreads;
+    clPingThread *m_p_oThreads;
 };
 
-class CUnknown00566430 : public ExtAlloc::map<tString, CUnknown005663E0 *>
+class clPingList : public ExtAlloc::map<tString, clPingServer *>
 {
 public:
-    CUnknown00566430(void);
-    ~CUnknown00566430();
-    bool FUN_00566720(char *szUnknown0, char *szUnknown1, int iId);
-    void FUN_00566950(void);
-    void FUN_00566A30(void);
-    void FUN_00566A70(void);
-    void FUN_00566A80(int iId);
-    void FUN_00566AE0(const char *szName);
-    bool FUN_00566BF0(int iId, int iUnknown1);
-    bool FUN_00566C30(const char *szName, int iNb);
-    ExtAlloc::map<int, tString> m_oUnknown10;
+    clPingList(void);
+    ~clPingList();
+    bool fn_bAdd(char *szName, char *szAddress, int iId);
+    void fn_vDeleteAll(void);
+    void fn_vPingAll(void);
+    void fn_vClear(void);
+    void fn_vRemoveId(int iId);
+    void fn_vRemove(const char *szName);
+    bool fn_bPingId(int iId, int iNb);
+    bool fn_bPing(const char *szName, int iNb);
+    ExtAlloc::map<int, tString> m_oNames;
 };
 
-class CUnknown004A9D40 : public CUnknown00566430
+class clArenaPingList : public clPingList
 {
 public:
-    CUnknown004A9D40(void) {}
+    clArenaPingList(void) {}
 };
 
 class CArenaConnectionList : public CConnectionList
@@ -923,7 +923,7 @@ public:
     ExtAlloc::list<clArenaMessage *>      m_oWaiting;
     ExtAlloc::map<int, clGroupEnd *>  m_oEnds;
     ExtAlloc::list<int>                     m_oEnded;
-    CUnknown004A9D40                        m_oPings;
+    clArenaPingList                        m_oPings;
     ExtAlloc::map<int, clArena>    m_oArenas;
     char                                    m_a36_cName[36];
     CConnection                       *m_poConnection;

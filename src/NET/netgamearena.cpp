@@ -29,7 +29,7 @@ bool CArenaConnectionList::fn_bAddArena(int iId, int iNbIds, char *szName, char 
 {
     if (m_oArenas.find(iId) != m_oArenas.end())
         return false;
-    if (!m_oPings.FUN_00566720(szName, szAddress, iId))
+    if (!m_oPings.fn_bAdd(szName, szAddress, iId))
         return false;
 
     clArena oArena;
@@ -41,7 +41,7 @@ bool CArenaConnectionList::fn_bAddArena(int iId, int iNbIds, char *szName, char 
     oArena.m_ucState = NET_eArena_Closed;
     oArena.m_lEmptyTime = 0;
     m_oArenas.insert(tArenas::value_type(iId, oArena));
-    m_oPings.FUN_00566BF0(iId, 3);
+    m_oPings.fn_bPingId(iId, 3);
     return true;
 }
 
@@ -254,7 +254,7 @@ CCurMessage *CArenaConnectionList::fn_poReceiveMessage(void)
 
     if (gs_tPingTime + 30 < tNow)
     {
-        m_oPings.FUN_00566A30();
+        m_oPings.fn_vPingAll();
         gs_tPingTime = tNow;
     }
     if (m_oEnded.size() != 0)
@@ -305,7 +305,7 @@ bool CArenaConnectionList::fn_bRemoveArena(int iId)
     }
     fn_bCloseArena(iId);
     m_oArenas.erase(oIt);
-    m_oPings.FUN_00566A80(iId);
+    m_oPings.fn_vRemoveId(iId);
     return true;
 }
 
@@ -352,7 +352,7 @@ void CArenaConnectionList::fn_vClearArenas(void)
 {
     fn_vCloseArenas();
     m_oArenas.clear();
-    m_oPings.FUN_00566A70();
+    m_oPings.fn_vClear();
     fn_vDeleteMessages();
     for (tEnds::iterator oIt = m_oEnds.begin(); oIt != m_oEnds.end(); oIt++)
         delete (*oIt).second;

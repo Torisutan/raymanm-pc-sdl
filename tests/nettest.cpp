@@ -109,12 +109,12 @@ static void fn_vTestNumbers(void)
 /* the ping of the servers: five threads that ask this computer */
 static void fn_vTestPing(void)
 {
-    CUnknown005663E0 oServer(5, "127.0.0.1", "local", 1);
+    clPingServer oServer(5, "127.0.0.1", "local", 1);
     int              iPing;
     int              iWait;
 
     for (iPing = 0; iPing < 5; iPing++)
-        oServer.FUN_005663E0();
+        oServer.fn_bPing();
     for (iPing = 0; iPing < 5; iPing++)
     {
         for (iWait = 0; iWait < 500 && oServer.m_p_iResults[iPing] == -1; iWait++)

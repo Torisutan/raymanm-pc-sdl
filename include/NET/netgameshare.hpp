@@ -38,36 +38,36 @@ public:
 };
 }
 
-struct CUnknown00000508
+struct tdstShareMessage
 {
     char          a128_cTarget[128];
     char          a128_cSender[128];
-    int           iUnknown100;
+    int           iWindow;
     unsigned char ucType;
     char          a1024_cText[1024];
 };
 
-struct CUnknown006276E4
+struct tdstShareMemory
 {
     short wNbMessages;
     int   a_iOffsets[1];
 };
 
-class CUnknown004AE770 : public ExtAlloc::list<CUnknown00000508>
+class clShare : public ExtAlloc::list<tdstShareMessage>
 {
 public:
-    CUnknown004AE770(const char *szName, int iUnknown98);
-    int FUN_004AE8A0(unsigned char ucType, const char *szSender, const char *szText);
-    int FUN_004AE9B0(unsigned char ucType, const char *szTarget, char *p_cText, unsigned int uiSize, int bRemove);
-    int FUN_004AEB50(void);
-    int FUN_004AEBF0(void);
-    int FUN_004AEC30(void);
-    int FUN_004AED90(void);
-    int FUN_004AEE30(unsigned char ucType, const char *szTarget, const char *szSender);
+    clShare(const char *szName, int iUnknown98);
+    int fn_iAddMessage(unsigned char ucType, const char *szSender, const char *szText);
+    int fn_iGetMessage(unsigned char ucType, const char *szTarget, char *p_cText, unsigned int uiSize, int bRemove);
+    int fn_iOpen(void);
+    int fn_iClose(void);
+    int fn_iRead(void);
+    int fn_iWrite(void);
+    int fn_iRemoveMessages(unsigned char ucType, const char *szTarget, const char *szSender);
 
     int    m_bOpen;
     char   m_a128_cName[128];
-    int    m_iUnknown98;
+    int    m_iWindow;
 };
 
 #endif

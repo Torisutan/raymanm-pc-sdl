@@ -2,21 +2,21 @@
 #include "NET/netgameshare.hpp"
 #include <string.h>
 
-CUnknown006276E4 *g_p_stUnknown006276E4;
+tdstShareMemory *gs_p_stMemory;
 
 /* 0x004AE770 */
-CUnknown004AE770::CUnknown004AE770(const char *szName, int iUnknown98)
+clShare::clShare(const char *szName, int iUnknown98)
 {
     char a1024_cText[1024];
 
     strncpy(m_a128_cName, szName, 128);
-    m_iUnknown98 = iUnknown98;
-    if (FUN_004AEB50())
+    m_iWindow = iUnknown98;
+    if (fn_iOpen())
     {
         m_bOpen = TRUE;
-        if (!FUN_004AE9B0(1, m_a128_cName, a1024_cText, 1024, FALSE))
+        if (!fn_iGetMessage(1, m_a128_cName, a1024_cText, 1024, FALSE))
             return;
-        FUN_004AEBF0();
+        fn_iClose();
         m_bOpen = FALSE;
     }
     else
@@ -24,36 +24,36 @@ CUnknown004AE770::CUnknown004AE770(const char *szName, int iUnknown98)
 }
 
 /* 0x004AE8A0 */
-int CUnknown004AE770::FUN_004AE8A0(unsigned char ucType, const char *szSender, const char *szText)
+int clShare::fn_iAddMessage(unsigned char ucType, const char *szSender, const char *szText)
 {
-    CUnknown00000508 stMessage;
+    tdstShareMessage stMessage;
 
     if (!m_bOpen)
         return 0;
-    FUN_004AEC30();
-    FUN_004AEE30(ucType, m_a128_cName, szSender);
+    fn_iRead();
+    fn_iRemoveMessages(ucType, m_a128_cName, szSender);
     strncpy(stMessage.a128_cTarget, m_a128_cName, 128);
     strncpy(stMessage.a128_cSender, szSender, 128);
-    stMessage.iUnknown100 = m_iUnknown98;
+    stMessage.iWindow = m_iWindow;
     stMessage.ucType = ucType;
     if (szText != NULL)
         strncpy(stMessage.a1024_cText, szText, 1024);
     else
         strcpy(stMessage.a1024_cText, "");
     push_back(stMessage);
-    FUN_004AED90();
+    fn_iWrite();
     return 1;
 }
 
 /* 0x004AE9B0 */
-int CUnknown004AE770::FUN_004AE9B0(unsigned char ucType, const char *szTarget, char *p_cText, unsigned int uiSize, int bRemove)
+int clShare::fn_iGetMessage(unsigned char ucType, const char *szTarget, char *p_cText, unsigned int uiSize, int bRemove)
 {
     iterator oIt;
     int      bSame;
 
     if (!m_bOpen)
         return 0;
-    FUN_004AEC30();
+    fn_iRead();
     for (oIt = begin(); oIt != end(); ++oIt)
     {
         bSame = (strcmp((*oIt).a128_cTarget, szTarget) == 0) & ((*oIt).ucType == ucType);
@@ -65,10 +65,10 @@ int CUnknown004AE770::FUN_004AE9B0(unsigned char ucType, const char *szTarget, c
             if (bRemove)
             {
                 erase(oIt);
-                FUN_004AED90();
+                fn_iWrite();
                 return 1;
             }
-            FUN_004AED90();
+            fn_iWrite();
             return 1;
         }
     }
@@ -76,31 +76,31 @@ int CUnknown004AE770::FUN_004AE9B0(unsigned char ucType, const char *szTarget, c
 }
 
 /* 0x004AEB50 */
-int CUnknown004AE770::FUN_004AEB50(void)
+int clShare::fn_iOpen(void)
 {
     /* a memory of this program alone; retail shared it with the program of Ubi's service, which is no more */
-    g_p_stUnknown006276E4 = (CUnknown006276E4 *)SDL_calloc(1, 0x10000);
-    if (g_p_stUnknown006276E4 == NULL)
+    gs_p_stMemory = (tdstShareMemory *)SDL_calloc(1, 0x10000);
+    if (gs_p_stMemory == NULL)
         return 0;
     m_bOpen = TRUE;
     return 1;
 }
 
 /* 0x004AEBF0 */
-int CUnknown004AE770::FUN_004AEBF0(void)
+int clShare::fn_iClose(void)
 {
     if (!m_bOpen)
         return 0;
-    SDL_free(g_p_stUnknown006276E4);
-    g_p_stUnknown006276E4 = NULL;
+    SDL_free(gs_p_stMemory);
+    gs_p_stMemory = NULL;
     return 1;
 }
 
 /* 0x004AEC30 */
-int CUnknown004AE770::FUN_004AEC30(void)
+int clShare::fn_iRead(void)
 {
-    CUnknown00000508  stMessage;
-    CUnknown00000508 *p_stMessage;
+    tdstShareMessage  stMessage;
+    tdstShareMessage *p_stMessage;
     int               i;
     iterator          oIt;
 
@@ -109,10 +109,10 @@ int CUnknown004AE770::FUN_004AEC30(void)
     oIt = begin();
     while (oIt != end())
         oIt = erase(oIt);
-    for (i = 0; i < g_p_stUnknown006276E4->wNbMessages; i++)
+    for (i = 0; i < gs_p_stMemory->wNbMessages; i++)
     {
-        p_stMessage = (CUnknown00000508 *)((char *)g_p_stUnknown006276E4 + g_p_stUnknown006276E4->a_iOffsets[i]);
-        stMessage.iUnknown100 = p_stMessage->iUnknown100;
+        p_stMessage = (tdstShareMessage *)((char *)gs_p_stMemory + gs_p_stMemory->a_iOffsets[i]);
+        stMessage.iWindow = p_stMessage->iWindow;
         strncpy(stMessage.a1024_cText, p_stMessage->a1024_cText, 1024);
         strncpy(stMessage.a128_cSender, p_stMessage->a128_cSender, 128);
         strncpy(stMessage.a128_cTarget, p_stMessage->a128_cTarget, 128);
@@ -123,9 +123,9 @@ int CUnknown004AE770::FUN_004AEC30(void)
 }
 
 /* 0x004AED90 */
-int CUnknown004AE770::FUN_004AED90(void)
+int clShare::fn_iWrite(void)
 {
-    CUnknown00000508 *p_stMessage;
+    tdstShareMessage *p_stMessage;
     iterator          oIt;
     int               iNb;
 
@@ -134,26 +134,26 @@ int CUnknown004AE770::FUN_004AED90(void)
     iNb = 0;
     for (oIt = begin(); oIt != end(); ++oIt)
         iNb++;
-    g_p_stUnknown006276E4->wNbMessages = iNb;
-    p_stMessage = (CUnknown00000508 *)&g_p_stUnknown006276E4->a_iOffsets[iNb + 1];
+    gs_p_stMemory->wNbMessages = iNb;
+    p_stMessage = (tdstShareMessage *)&gs_p_stMemory->a_iOffsets[iNb + 1];
     iNb = 0;
     for (oIt = begin(); oIt != end(); ++oIt)
     {
         *p_stMessage = *oIt;
-        g_p_stUnknown006276E4->a_iOffsets[iNb++] = (char *)p_stMessage - (char *)g_p_stUnknown006276E4;
+        gs_p_stMemory->a_iOffsets[iNb++] = (char *)p_stMessage - (char *)gs_p_stMemory;
         p_stMessage++;
     }
     return 1;
 }
 
 /* 0x004AEE30 */
-int CUnknown004AE770::FUN_004AEE30(unsigned char ucType, const char *szTarget, const char *szSender)
+int clShare::fn_iRemoveMessages(unsigned char ucType, const char *szTarget, const char *szSender)
 {
     iterator oIt;
 
     if (!m_bOpen)
         return 0;
-    FUN_004AEC30();
+    fn_iRead();
     oIt = begin();
     while (oIt != end())
     {
@@ -162,6 +162,6 @@ int CUnknown004AE770::FUN_004AEE30(unsigned char ucType, const char *szTarget, c
         else
             ++oIt;
     }
-    FUN_004AED90();
+    fn_iWrite();
     return 1;
 }
