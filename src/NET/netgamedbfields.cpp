@@ -97,7 +97,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
     char      szText[32];
     int       iPos = 1;
 
-    po_Data->FUN_00558830(szName, 0, 16);
+    po_Data->fn_bGetBytesCut(szName, 0, 16);
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
         switch ((*oIt)->m_iType)
@@ -106,7 +106,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
         {
             long lValue;
 
-            po_Data->FUN_00558830(szText, iPos, sizeof(szText));
+            po_Data->fn_bGetBytesCut(szText, iPos, sizeof(szText));
             lValue = atol(szText);
             (*oIt)->FUN_00564380(&lValue);
             break;
@@ -115,14 +115,14 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
         {
             float fValue;
 
-            po_Data->FUN_00558830(szText, iPos, sizeof(szText));
+            po_Data->fn_bGetBytesCut(szText, iPos, sizeof(szText));
             fValue = atof(szText);
             (*oIt)->FUN_00564380(&fValue);
             break;
         }
         case 3:
         {
-            po_Data->FUN_005580B0(&oData, iPos);
+            po_Data->fn_bGetDataBin(&oData, iPos);
 
             char *p_cBytes = (char *)NET_fn_p_vMalloc(oData.size());
 
@@ -133,7 +133,7 @@ void clFieldList::FUN_005646D0(clDataList *po_Data, char *szName)
         }
         case 4:
         {
-            po_Data->FUN_005580B0(&oData, iPos);
+            po_Data->fn_bGetDataBin(&oData, iPos);
 
             char *p_cBytes = (char *)NET_fn_p_vMalloc(oData.size());
 

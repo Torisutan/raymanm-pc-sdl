@@ -4,10 +4,10 @@
 #include "NET/netgamesocket.hpp"
 
 
-bool FUN_005542A0(unsigned long *p_ulAddress, unsigned long *p_ulMask);
-bool FUN_00554380(char *p_cAddress, char *p_cMask);
-bool FUN_00554410(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadcast);
-bool FUN_00554580(const char *szAddress, const char *szMask, char *p_cBroadcast);
+bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask);
+bool NET_fn_bGetNetworkText(char *p_cAddress, char *p_cMask);
+bool NET_fn_bMakeBroadcast(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadcast);
+bool NET_fn_bMakeBroadcastText(const char *szAddress, const char *szMask, char *p_cBroadcast);
 
 class CUnknown004B0B90 : public virtual ExtAlloc::OverrideAllocOperators
 {
@@ -24,10 +24,10 @@ public:
     char              m_a129_cAddress[129];
     unsigned short    m_uwPort;
     int               m_iUnknown108;
-    CUnknown005545F0 *m_poReceive;
-    CUnknown005545F0 *m_poReceiveBroadcast;     /* if NET_C_bBroadcastSocket */
-    CUnknown005545F0 *m_poBroadcast;
-    CUnknown005545F0 *m_poSend;
+    clUDPSocket *m_poReceive;
+    clUDPSocket *m_poReceiveBroadcast;     /* if NET_C_bBroadcastSocket */
+    clUDPSocket *m_poBroadcast;
+    clUDPSocket *m_poSend;
 };
 
 class CUnknown004AF1A0 : public virtual ExtAlloc::OverrideAllocOperators
@@ -59,8 +59,8 @@ public:
     long long        FUN_004B07C0(char *p_cId);
     char          *FUN_004B0850(clDataList *po_List, int *p_iSize);
     bool           FUN_004B0970(const char *p_cData, clDataList *po_List);
-    void           FUN_00570030(char *p_cHead, int iSize);
-    unsigned short FUN_004B0A70(const char *p_cHead);
+    void           fn_vSetHeadSize(char *p_cHead, int iSize);
+    unsigned short fn_uwGetHeadSize(const char *p_cHead);
     void           fn_vSetOnlineInlined(unsigned short uwOnline) { m_uwOnline = uwOnline; }
 
     clDataSerialize            *m_poSerialize;

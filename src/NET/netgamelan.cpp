@@ -66,13 +66,13 @@ bool CUnknown004AF1A0::FUN_004AF5A0(const char *szAddress, const char *szMask)
     {
         if (szAddress == NULL)
         {
-            if (FUN_00554380(m_a129_cAddress, m_a129_cMask))
+            if (NET_fn_bGetNetworkText(m_a129_cAddress, m_a129_cMask))
             {
                 unsigned long ulAddress = 0;
                 unsigned long ulMask = 0;
 
-                FUN_005542A0(&ulAddress, &ulMask);
-                FUN_00554410(ulAddress, ulMask, m_a129_cBroadcast);
+                NET_fn_bGetNetwork(&ulAddress, &ulMask);
+                NET_fn_bMakeBroadcast(ulAddress, ulMask, m_a129_cBroadcast);
                 return true;
             }
         }
@@ -80,13 +80,13 @@ bool CUnknown004AF1A0::FUN_004AF5A0(const char *szAddress, const char *szMask)
         {
             char a129_cAddress[129];
 
-            FUN_00554380(a129_cAddress, m_a129_cMask);
+            NET_fn_bGetNetworkText(a129_cAddress, m_a129_cMask);
             strncpy(m_a129_cAddress, szAddress, 128);
-            if (!FUN_00554580(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast))
+            if (!NET_fn_bMakeBroadcastText(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast))
             {
-                if (!FUN_00554380(m_a129_cAddress, m_a129_cMask))
+                if (!NET_fn_bGetNetworkText(m_a129_cAddress, m_a129_cMask))
                     return false;
-                return FUN_00554580(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast);
+                return NET_fn_bMakeBroadcastText(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast);
             }
             return true;
         }
@@ -95,11 +95,11 @@ bool CUnknown004AF1A0::FUN_004AF5A0(const char *szAddress, const char *szMask)
     {
         strncpy(m_a129_cAddress, szAddress, 128);
         strncpy(m_a129_cMask, szMask, 128);
-        if (!FUN_00554580(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast))
+        if (!NET_fn_bMakeBroadcastText(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast))
         {
-            if (!FUN_00554380(m_a129_cAddress, m_a129_cMask))
+            if (!NET_fn_bGetNetworkText(m_a129_cAddress, m_a129_cMask))
                 return false;
-            return FUN_00554580(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast);
+            return NET_fn_bMakeBroadcastText(m_a129_cAddress, m_a129_cMask, m_a129_cBroadcast);
         }
         return true;
     }
@@ -117,12 +117,12 @@ int CUnknown004AF1A0::FUN_004AF700(void)
     clDataList  oValues;
     clDataList *po_New = new clDataList;
 
-    oValues.FUN_00557C50(FUN_004B0770());
-    oValues.FUN_00557F70(FUN_004B07A0());
-    oMessage.FUN_00557F70(4);
-    oMessage.FUN_00557E90(&oValues);
-    po_New->FUN_00557C50(a161_cId);
-    po_New->FUN_00557E90(&oMessage);
+    oValues.fn_vAddText(FUN_004B0770());
+    oValues.fn_vAddNumber(FUN_004B07A0());
+    oMessage.fn_vAddNumber(4);
+    oMessage.fn_vAddList(&oValues);
+    po_New->fn_vAddText(a161_cId);
+    po_New->fn_vAddList(&oMessage);
     m_oToBroadcast.push_back(po_New);
     return 1;
 }
@@ -141,41 +141,41 @@ int CUnknown004AF1A0::FUN_004AF900(const char *szAddress, unsigned short uwPort)
     FUN_004B07C0(a161_cId);
     if (szAddress != NULL && uwPort != 0)
     {
-        oValues.FUN_00557C50(m_a33_cUnknown40);
-        oValues.FUN_00557C50(m_a33_cUnknown61);
-        oValues.FUN_00557C50(m_a129_cUnknown82);
-        oValues.FUN_00557F70(m_uwUnknown104);
-        oValues.FUN_00557C50(m_a1025_cUnknown106);
-        oValues.FUN_00557F70(m_iUnknown508);
-        oValues.FUN_00557F70(m_iUnknown50C);
-        oValues.FUN_00557F70(m_iUnknown510);
-        oValues.FUN_00557F70(m_iUnknown514);
-        oMessage.FUN_00557F70(6);
-        oMessage.FUN_00557E90(&oValues);
-        oSend.FUN_00557C50(a161_cId);
-        oSend.FUN_00557E90(&oMessage);
-        po_New->FUN_00557C50(p_cAddress);
-        po_New->FUN_00557F70(uwPort);
-        po_New->FUN_00557E90(&oSend);
+        oValues.fn_vAddText(m_a33_cUnknown40);
+        oValues.fn_vAddText(m_a33_cUnknown61);
+        oValues.fn_vAddText(m_a129_cUnknown82);
+        oValues.fn_vAddNumber(m_uwUnknown104);
+        oValues.fn_vAddText(m_a1025_cUnknown106);
+        oValues.fn_vAddNumber(m_iUnknown508);
+        oValues.fn_vAddNumber(m_iUnknown50C);
+        oValues.fn_vAddNumber(m_iUnknown510);
+        oValues.fn_vAddNumber(m_iUnknown514);
+        oMessage.fn_vAddNumber(6);
+        oMessage.fn_vAddList(&oValues);
+        oSend.fn_vAddText(a161_cId);
+        oSend.fn_vAddList(&oMessage);
+        po_New->fn_vAddText(p_cAddress);
+        po_New->fn_vAddNumber(uwPort);
+        po_New->fn_vAddList(&oSend);
         m_oToSend.push_back(po_New);
         iResult = 1;
         return iResult;
     }
     else
     {
-        oValues.FUN_00557C50(m_a33_cUnknown40);
-        oValues.FUN_00557C50(m_a33_cUnknown61);
-        oValues.FUN_00557C50(m_a129_cUnknown82);
-        oValues.FUN_00557F70(m_uwUnknown104);
-        oValues.FUN_00557C50(m_a1025_cUnknown106);
-        oValues.FUN_00557F70(m_iUnknown508);
-        oValues.FUN_00557F70(m_iUnknown50C);
-        oValues.FUN_00557F70(m_iUnknown510);
-        oValues.FUN_00557F70(m_iUnknown514);
-        oMessage.FUN_00557F70(6);
-        oMessage.FUN_00557E90(&oValues);
-        po_New->FUN_00557C50(a161_cId);
-        po_New->FUN_00557E90(&oMessage);
+        oValues.fn_vAddText(m_a33_cUnknown40);
+        oValues.fn_vAddText(m_a33_cUnknown61);
+        oValues.fn_vAddText(m_a129_cUnknown82);
+        oValues.fn_vAddNumber(m_uwUnknown104);
+        oValues.fn_vAddText(m_a1025_cUnknown106);
+        oValues.fn_vAddNumber(m_iUnknown508);
+        oValues.fn_vAddNumber(m_iUnknown50C);
+        oValues.fn_vAddNumber(m_iUnknown510);
+        oValues.fn_vAddNumber(m_iUnknown514);
+        oMessage.fn_vAddNumber(6);
+        oMessage.fn_vAddList(&oValues);
+        po_New->fn_vAddText(a161_cId);
+        po_New->fn_vAddList(&oMessage);
         m_oToBroadcast.push_back(po_New);
     }
     iResult = 1;
@@ -194,9 +194,9 @@ int CUnknown004AF1A0::FUN_004AFD50(void)
     memset(a129_cAddress, 0, sizeof(a129_cAddress));
     for (clPointerList<clDataList *>::iterator oIt = m_oToSend.begin(); oIt != m_oToSend.end();)
     {
-        (*oIt)->FUN_005582D0(a129_cAddress, 0, 128);
-        (*oIt)->FUN_00558520((short *)&uwPort, 1);
-        (*oIt)->FUN_00558140(&oList, 2);
+        (*oIt)->fn_bGetTextCut(a129_cAddress, 0, 128);
+        (*oIt)->fn_bGetShort((short *)&uwPort, 1);
+        (*oIt)->fn_bGetList(&oList, 2);
         p_cData = FUN_004B0850(&oList, &iSize);
         m_poSockets->FUN_004B0E40(p_cData, iSize, a129_cAddress, uwPort);
         NET_fn_vFree(p_cData);
@@ -233,11 +233,11 @@ int CUnknown004AF1A0::FUN_004AFF40(void)
                 NET_fn_vFree(p_cData);
                 return 0;
             }
-            if (oList.FUN_005582D0(a161_cId, 0, 160))
+            if (oList.fn_bGetTextCut(a161_cId, 0, 160))
             {
                 clDataList oMessage;
 
-                oList.FUN_00558140(&oMessage, 1);
+                oList.fn_bGetList(&oMessage, 1);
                 FUN_004B0160(&oMessage);
             }
         }
@@ -257,7 +257,7 @@ int CUnknown004AF1A0::FUN_004B0160(clDataList *po_Message)
     clDataList oValues;
     iType = 0;
 
-    if (po_Message->FUN_00558410(&iType, 0) && po_Message->FUN_00558140(&oValues, 1))
+    if (po_Message->fn_bGetInt(&iType, 0) && po_Message->fn_bGetList(&oValues, 1))
     {
         switch (iType)
         {
@@ -267,8 +267,8 @@ int CUnknown004AF1A0::FUN_004B0160(clDataList *po_Message)
             {
                 unsigned short uwPort;
 
-                oValues.FUN_005582D0(a129_cAddress, 0, 128);
-                oValues.FUN_005582D0(a32_cPort, 1, 31);
+                oValues.fn_bGetTextCut(a129_cAddress, 0, 128);
+                oValues.fn_bGetTextCut(a32_cPort, 1, 31);
                 uwPort = atoi(a32_cPort);
                 FUN_004AF900(a129_cAddress, uwPort);
             }
@@ -277,7 +277,7 @@ int CUnknown004AF1A0::FUN_004B0160(clDataList *po_Message)
             FUN_004B0350(&oValues);
             break;
         default:
-            FUN_00576520("Bad message type.\n");
+            NET_fn_vPrintDebug("Bad message type.\n");
             break;
         }
     }
@@ -310,10 +310,10 @@ int CUnknown004AF1A0::FUN_004B0350(clDataList *po_Message)
         iUnknown6 = 0;
         iUnknown7 = 0;
         iUnknown8 = 0;
-        if (po_Message->FUN_005582D0(a33_cUnknown0, 0, 32) && po_Message->FUN_005582D0(a33_cUnknown1, 1, 32)
-            && po_Message->FUN_005582D0(a129_cAddress, 2, 128) && po_Message->FUN_00558520((short *)&uwPort, 3)
-            && po_Message->FUN_005582D0(a1025_cUnknown4, 4, 1024) && po_Message->FUN_00558410(&iUnknown5, 5)
-            && po_Message->FUN_00558410(&iUnknown6, 6) && po_Message->FUN_00558410(&iUnknown7, 7) && po_Message->FUN_00558410(&iUnknown8, 8))
+        if (po_Message->fn_bGetTextCut(a33_cUnknown0, 0, 32) && po_Message->fn_bGetTextCut(a33_cUnknown1, 1, 32)
+            && po_Message->fn_bGetTextCut(a129_cAddress, 2, 128) && po_Message->fn_bGetShort((short *)&uwPort, 3)
+            && po_Message->fn_bGetTextCut(a1025_cUnknown4, 4, 1024) && po_Message->fn_bGetInt(&iUnknown5, 5)
+            && po_Message->fn_bGetInt(&iUnknown6, 6) && po_Message->fn_bGetInt(&iUnknown7, 7) && po_Message->fn_bGetInt(&iUnknown8, 8))
         {
             m_pf_vUnknown520(a33_cUnknown0, a33_cUnknown1, a129_cAddress, uwPort, a1025_cUnknown4, iUnknown5, iUnknown6, iUnknown7, iUnknown8);
             return 1;
@@ -472,12 +472,12 @@ char *CUnknown004AF1A0::FUN_004B0850(clDataList *po_List, int *p_iSize)
 
     if (m_poSerialize == NULL)
         return NULL;
-    m_poSerialize->FUN_00559020(po_List, &oData);
+    m_poSerialize->fn_bWrite(po_List, &oData);
     iSize = oData.size() + 3;
     *p_iSize = iSize;
     p_cData = (char *)NET_fn_p_vMalloc(iSize);
     memset(p_cData, 0, 3);
-    FUN_00570030(p_cData, iSize);
+    fn_vSetHeadSize(p_cData, iSize);
     std::copy(oData.begin(), oData.end(), p_cData + 3);
     return p_cData;
 }
@@ -487,14 +487,14 @@ bool CUnknown004AF1A0::FUN_004B0970(const char *p_cData, clDataList *po_List)
 {
     clDataBin oData;
 
-    oData.fv_vSet(p_cData + 3, FUN_004B0A70(p_cData) - 3);
-    if (m_poSerialize != NULL && m_poSerialize->FUN_00558A10(&oData, po_List))
+    oData.fv_vSet(p_cData + 3, fn_uwGetHeadSize(p_cData) - 3);
+    if (m_poSerialize != NULL && m_poSerialize->fn_bRead(&oData, po_List))
         return true;
     return false;
 }
 
 /* 0x004B0A70 */
-int FUN_004B0A70(const char *p_cHead)
+int NET_fn_iGetHeadSize(const char *p_cHead)
 {
     int iSize = 0;
 
@@ -502,7 +502,7 @@ int FUN_004B0A70(const char *p_cHead)
     return ntohl(iSize);
 }
 
-unsigned short CUnknown004AF1A0::FUN_004B0A70(const char *p_cHead)
+unsigned short CUnknown004AF1A0::fn_uwGetHeadSize(const char *p_cHead)
 {
     int iSize = 0;
 
@@ -510,7 +510,7 @@ unsigned short CUnknown004AF1A0::FUN_004B0A70(const char *p_cHead)
     return ntohl(iSize);
 }
 
-void CUnknown004AF1A0::FUN_00570030(char *p_cHead, int iSize)
+void CUnknown004AF1A0::fn_vSetHeadSize(char *p_cHead, int iSize)
 {
     iSize = htonl(iSize);
     memcpy(p_cHead, (char *)&iSize + 1, 3);

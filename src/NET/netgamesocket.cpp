@@ -12,7 +12,7 @@ clInternetSocket::clInternetSocket(void)
 }
 
 /* 0x00555370 */
-bool clInternetSocket::FUN_00555370(void)
+bool clInternetSocket::fn_bUpdateClosedSockets(void)
 {
     bool bWaiting = false;
     char a32_cData[32];
@@ -48,7 +48,7 @@ bool clInternetSocket::FUN_00555370(void)
 }
 
 /* 0x00555430 */
-bool clInternetSocket::FUN_00555430(int iType, int iProtocol, int iFamily)
+bool clInternetSocket::fv_bCreate(int iType, int iProtocol, int iFamily)
 {
     bool bError = false;
 
@@ -65,7 +65,7 @@ bool clInternetSocket::FUN_00555430(int iType, int iProtocol, int iFamily)
 }
 
 /* 0x00555480 */
-bool clInternetSocket::FUN_00555480(NET_tdhSocket hSocket)
+bool clInternetSocket::fn_bSetSocket(NET_tdhSocket hSocket)
 {
     m_hSocket = hSocket;
     return true;
@@ -77,7 +77,7 @@ bool clInternetSocket::FUN_00555490(unsigned short uwPort, const char *szAddress
     struct sockaddr_in stAddress;
     bool               bError = false;
 
-    if (!FUN_00556630(szAddress, uwPort, &stAddress) || bind(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
+    if (!fn_bMakeAddress(szAddress, uwPort, &stAddress) || bind(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
     {
         m_iError = NET_fn_iGetSocketError();
         bError = true;
@@ -86,7 +86,7 @@ bool clInternetSocket::FUN_00555490(unsigned short uwPort, const char *szAddress
 }
 
 /* 0x005554E0 */
-bool clInternetSocket::FUN_005554E0(const struct sockaddr *p_stAddress, int iSize)
+bool clInternetSocket::fv_bBindAddress(const struct sockaddr *p_stAddress, int iSize)
 {
     bool bError = false;
 
@@ -99,12 +99,12 @@ bool clInternetSocket::FUN_005554E0(const struct sockaddr *p_stAddress, int iSiz
 }
 
 /* 0x00555520 */
-bool clInternetSocket::FUN_00555520(unsigned short uwPort, const tString &r_oAddress)
+bool clInternetSocket::fv_bBind(unsigned short uwPort, const tString &r_oAddress)
 {
     struct sockaddr_in stAddress;
     bool               bError = false;
 
-    if (!FUN_00556630(r_oAddress.c_str(), uwPort, &stAddress) || bind(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
+    if (!fn_bMakeAddress(r_oAddress.c_str(), uwPort, &stAddress) || bind(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
     {
         m_iError = NET_fn_iGetSocketError();
         bError = true;
@@ -113,7 +113,7 @@ bool clInternetSocket::FUN_00555520(unsigned short uwPort, const tString &r_oAdd
 }
 
 /* 0x00555580 */
-bool clInternetSocket::FUN_00555580(int iBacklog)
+bool clInternetSocket::fv_bListen(int iBacklog)
 {
     bool bError = false;
 
@@ -133,7 +133,7 @@ bool clInternetSocket::FUN_005555B0(clInternetSocket *po_Socket, struct sockaddr
 
     hSocket = accept(m_hSocket, p_stAddress, (socklen_t *)p_iSize);
     if (hSocket != NET_C_hNoSocket)
-        po_Socket->FUN_00555480(hSocket);
+        po_Socket->fn_bSetSocket(hSocket);
     else
     {
         m_iError = NET_fn_iGetSocketError();
@@ -143,7 +143,7 @@ bool clInternetSocket::FUN_005555B0(clInternetSocket *po_Socket, struct sockaddr
 }
 
 /* 0x00555600 */
-bool clInternetSocket::FUN_00555600(clInternetSocket *po_Socket, tString *po_Address, unsigned short *p_uwPort)
+bool clInternetSocket::fv_bAccept(clInternetSocket *po_Socket, tString *po_Address, unsigned short *p_uwPort)
 {
     bool               bError = false;
     int                iSize = sizeof(struct sockaddr_in);
@@ -154,8 +154,8 @@ bool clInternetSocket::FUN_00555600(clInternetSocket *po_Socket, tString *po_Add
     hSocket = accept(m_hSocket, (struct sockaddr *)&stAddress, (socklen_t *)&iSize);
     if (hSocket != NET_C_hNoSocket)
     {
-        po_Socket->FUN_00555480(hSocket);
-        if (FUN_005566D0(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
+        po_Socket->fn_bSetSocket(hSocket);
+        if (fn_bReadAddress(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
             *po_Address = a128_cAddress;
         else
         {
@@ -178,7 +178,7 @@ bool clInternetSocket::FUN_00555720(const char *szAddress, unsigned short uwPort
     bool               bError = false;
 
     m_iError = 0;
-    if (!FUN_00556630(szAddress, uwPort, &stAddress) || connect(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
+    if (!fn_bMakeAddress(szAddress, uwPort, &stAddress) || connect(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
     {
         m_iError = NET_fn_iGetSocketError();
         bError = true;
@@ -201,7 +201,7 @@ bool clInternetSocket::FUN_00555780(const struct sockaddr *p_stAddress, int iSiz
 }
 
 /* 0x005557C0 */
-bool clInternetSocket::FUN_005557C0(const tString &r_oAddress, unsigned short uwPort)
+bool clInternetSocket::fv_bConnect(const tString &r_oAddress, unsigned short uwPort)
 {
     struct sockaddr_in stAddress;
     fd_set             stSet;
@@ -211,7 +211,7 @@ bool clInternetSocket::FUN_005557C0(const tString &r_oAddress, unsigned short uw
     bool               bError = false;
 
     m_iError = 0;
-    if (FUN_00556630(r_oAddress.c_str(), uwPort, &stAddress))
+    if (fn_bMakeAddress(r_oAddress.c_str(), uwPort, &stAddress))
     {
         if (connect(m_hSocket, (struct sockaddr *)&stAddress, sizeof(stAddress)) == NET_C_iSocketError)
         {
@@ -225,7 +225,7 @@ bool clInternetSocket::FUN_005557C0(const tString &r_oAddress, unsigned short uw
                 stTime.tv_usec = 0;
                 /* a refused connection is writable too, except on Windows */
                 if (select(FD_SETSIZE, NULL, &stSet, NULL, &stTime) == 1 && FD_ISSET(m_hSocket, &stSet)
-                    && FUN_00556290(SOL_SOCKET, SO_ERROR, (char *)&iError, &iSize) && iError == 0)
+                    && fv_bGetOption(SOL_SOCKET, SO_ERROR, (char *)&iError, &iSize) && iError == 0)
                 {
                     bError = false;
                     m_iError = 0;
@@ -244,7 +244,7 @@ bool clInternetSocket::FUN_005557C0(const tString &r_oAddress, unsigned short uw
 }
 
 /* 0x005558C0 */
-int clInternetSocket::FUN_005558C0(const char *p_cData, int iSize, int iFlags)
+int clInternetSocket::fv_iSend(const char *p_cData, int iSize, int iFlags)
 {
     int iSent;
     int iError;
@@ -285,7 +285,7 @@ int clInternetSocket::FUN_00555970(const char *p_cData, int iSize, const char *s
     struct sockaddr_in stAddress;
     int                iSent = 0;
 
-    if (FUN_00556630(szAddress, uwPort, &stAddress))
+    if (fn_bMakeAddress(szAddress, uwPort, &stAddress))
     {
         iSent = sendto(m_hSocket, p_cData, iSize, iFlags, (struct sockaddr *)&stAddress, sizeof(stAddress));
         if (iSent == NET_C_iSocketError)
@@ -297,7 +297,7 @@ int clInternetSocket::FUN_00555970(const char *p_cData, int iSize, const char *s
 }
 
 /* 0x005559D0 */
-int clInternetSocket::FUN_005559D0(const char *p_cData, int iSize, const struct sockaddr *p_stAddress, int iAddressSize, int iFlags)
+int clInternetSocket::fv_iSendToAddress(const char *p_cData, int iSize, const struct sockaddr *p_stAddress, int iAddressSize, int iFlags)
 {
     int iSent;
 
@@ -314,7 +314,7 @@ int clInternetSocket::FUN_00555A10(const tBytes &r_oData, const tString &r_oAddr
     char              *p_cData;
     int                iSent;
 
-    if (FUN_00556630(r_oAddress.c_str(), uwPort, &stAddress))
+    if (fn_bMakeAddress(r_oAddress.c_str(), uwPort, &stAddress))
     {
         p_cData = (char *)NET_fn_p_vMalloc(r_oData.size());
         std::copy(r_oData.begin(), r_oData.end(), p_cData);
@@ -344,7 +344,7 @@ int clInternetSocket::FUN_00555AB0(const tBytes &r_oData, const struct sockaddr 
 }
 
 /* 0x00555B20 */
-int clInternetSocket::FUN_00555B20(char *p_cData, int iSize, int iFlags)
+int clInternetSocket::fv_iReceive(char *p_cData, int iSize, int iFlags)
 {
     int iRead;
     int iError;
@@ -390,7 +390,7 @@ int clInternetSocket::FUN_00555BF0(tBytes &r_oData, int iFlags)
 }
 
 /* 0x00555C90 */
-int clInternetSocket::FUN_00555C90(char *p_cData, int iSize, struct sockaddr *p_stAddress, int *p_iAddressSize, int iFlags)
+int clInternetSocket::fv_iReceiveFromAddress(char *p_cData, int iSize, struct sockaddr *p_stAddress, int *p_iAddressSize, int iFlags)
 {
     int iRead;
 
@@ -411,7 +411,7 @@ int clInternetSocket::FUN_00555CD0(char *p_cData, int iSize, tString &r_oAddress
     iRead = recvfrom(m_hSocket, p_cData, iSize, iFlags, (struct sockaddr *)&stAddress, (socklen_t *)&iAddressSize);
     if (iRead != NET_C_iSocketError)
     {
-        if (FUN_005566D0(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
+        if (fn_bReadAddress(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
             r_oAddress = a128_cAddress;
     }
     else
@@ -450,7 +450,7 @@ int clInternetSocket::FUN_00555E90(tBytes &r_oData, tString &r_oAddress, unsigne
     {
         r_oData.clear();
         r_oData.insert(r_oData.begin(), a1000_cData, a1000_cData + iRead);
-        if (FUN_005566D0(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
+        if (fn_bReadAddress(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
             r_oAddress = a128_cAddress;
     }
     else
@@ -459,14 +459,14 @@ int clInternetSocket::FUN_00555E90(tBytes &r_oData, tString &r_oAddress, unsigne
 }
 
 /* 0x00555FF0 */
-bool clInternetSocket::FUN_00555FF0(tString &r_oAddress, unsigned short *p_uwPort)
+bool clInternetSocket::fv_bGetPeer(tString &r_oAddress, unsigned short *p_uwPort)
 {
     bool               bError = false;
     int                iSize = sizeof(struct sockaddr_in);
     struct sockaddr_in stAddress;
     char               a128_cAddress[128];
 
-    if (getpeername(m_hSocket, (struct sockaddr *)&stAddress, (socklen_t *)&iSize) == NET_C_iSocketError || !FUN_005566D0(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
+    if (getpeername(m_hSocket, (struct sockaddr *)&stAddress, (socklen_t *)&iSize) == NET_C_iSocketError || !fn_bReadAddress(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
     {
         m_iError = NET_fn_iGetSocketError();
         bError = true;
@@ -490,14 +490,14 @@ bool clInternetSocket::FUN_00556100(struct sockaddr *p_stAddress, int *p_iSize)
 }
 
 /* 0x00556140 */
-bool clInternetSocket::FUN_00556140(tString &r_oAddress, unsigned short *p_uwPort)
+bool clInternetSocket::fv_bGetLocal(tString &r_oAddress, unsigned short *p_uwPort)
 {
     bool               bError = false;
     int                iSize = sizeof(struct sockaddr_in);
     struct sockaddr_in stAddress;
     char               a128_cAddress[128];
 
-    if (getsockname(m_hSocket, (struct sockaddr *)&stAddress, (socklen_t *)&iSize) == NET_C_iSocketError || !FUN_005566D0(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
+    if (getsockname(m_hSocket, (struct sockaddr *)&stAddress, (socklen_t *)&iSize) == NET_C_iSocketError || !fn_bReadAddress(&stAddress, a128_cAddress, sizeof(a128_cAddress), p_uwPort))
     {
         m_iError = NET_fn_iGetSocketError();
         bError = true;
@@ -521,7 +521,7 @@ bool clInternetSocket::FUN_00556250(struct sockaddr *p_stAddress, int *p_iSize)
 }
 
 /* 0x00556290 */
-bool clInternetSocket::FUN_00556290(int iLevel, int iName, char *p_cValue, int *p_iSize)
+bool clInternetSocket::fv_bGetOption(int iLevel, int iName, char *p_cValue, int *p_iSize)
 {
     bool bError = false;
 
@@ -534,7 +534,7 @@ bool clInternetSocket::FUN_00556290(int iLevel, int iName, char *p_cValue, int *
 }
 
 /* 0x005562D0 */
-bool clInternetSocket::FUN_005562D0(int iLevel, int iName, const char *p_cValue, int iSize)
+bool clInternetSocket::fv_bSetOption(int iLevel, int iName, const char *p_cValue, int iSize)
 {
     bool bError = false;
 
@@ -553,7 +553,7 @@ int clInternetSocket::FUN_00556310(int iUnknown0, int iUnknown1)
 }
 
 /* 0x00556320 */
-bool clInternetSocket::FUN_00556320(long lCommand, unsigned long *p_ulValue)
+bool clInternetSocket::fv_bControl(long lCommand, unsigned long *p_ulValue)
 {
     bool bError = false;
 
@@ -566,7 +566,7 @@ bool clInternetSocket::FUN_00556320(long lCommand, unsigned long *p_ulValue)
 }
 
 /* 0x00556360 */
-bool clInternetSocket::FUN_00556360(void)
+bool clInternetSocket::fv_bClose(void)
 {
     bool bError = false;
 
@@ -586,7 +586,7 @@ bool clInternetSocket::FUN_005563A0(void)
 {
     ExtAlloc::vector<char> oData;
 
-    if (FUN_00556560(NET_C_iBothWays))
+    if (fv_bShutdown(NET_C_iBothWays))
     {
         tdSocketClosed *p_stClosed = (tdSocketClosed *)NET_fn_p_vMalloc(sizeof(tdSocketClosed));
 
@@ -603,14 +603,14 @@ bool clInternetSocket::FUN_005563A0(void)
 
         stLinger.l_onoff = 1;
         stLinger.l_linger = 0;
-        FUN_005562D0(SOL_SOCKET, SO_LINGER, (const char *)&stLinger, sizeof(stLinger));
-        FUN_00556360();
+        fv_bSetOption(SOL_SOCKET, SO_LINGER, (const char *)&stLinger, sizeof(stLinger));
+        fv_bClose();
         return false;
     }
 }
 
 /* 0x00556560 */
-bool clInternetSocket::FUN_00556560(int iHow)
+bool clInternetSocket::fv_bShutdown(int iHow)
 {
     bool bError = false;
 
@@ -623,7 +623,7 @@ bool clInternetSocket::FUN_00556560(int iHow)
 }
 
 /* 0x00556590 */
-bool clInternetSocket::FUN_00556590(unsigned int uiSeconds, int iWhat)
+bool clInternetSocket::fn_bWait(unsigned int uiSeconds, int iWhat)
 {
     bool           bError = false;
     struct timeval stTime;
@@ -652,7 +652,7 @@ bool clInternetSocket::FUN_00556590(unsigned int uiSeconds, int iWhat)
 }
 
 /* 0x00556630 */
-bool clInternetSocket::FUN_00556630(const char *szAddress, unsigned short uwPort, struct sockaddr_in *p_stAddress)
+bool clInternetSocket::fn_bMakeAddress(const char *szAddress, unsigned short uwPort, struct sockaddr_in *p_stAddress)
 {
     bool            bError = false;
     unsigned long   ulAddress;
@@ -682,7 +682,7 @@ bool clInternetSocket::FUN_00556630(const char *szAddress, unsigned short uwPort
 }
 
 /* 0x005566D0 */
-bool clInternetSocket::FUN_005566D0(const struct sockaddr_in *p_stAddress, char *szAddress, unsigned int uiSize, unsigned short *p_uwPort)
+bool clInternetSocket::fn_bReadAddress(const struct sockaddr_in *p_stAddress, char *szAddress, unsigned int uiSize, unsigned short *p_uwPort)
 {
     bool  bError = false;
     char *szName;
@@ -698,6 +698,7 @@ bool clInternetSocket::FUN_005566D0(const struct sockaddr_in *p_stAddress, char 
     return bError ? false : true;
 }
 
-extern "C" void FUN_00576520(const char *szFormat, ...)
+/* 0x00576520 */
+extern "C" void NET_fn_vPrintDebug(const char *szFormat, ...)
 {
 }

@@ -46,7 +46,7 @@ int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Resu
             m_iState = -1;
             return 1;
         }
-        oList.FUN_00557E90(po_Text);
+        oList.fn_vAddList(po_Text);
         m_iId = po_Bases->FUN_005624C0(m_ucMode, 0x6F, &oList);
         FUN_00563270(m_iId);
         delete po_Text;

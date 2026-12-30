@@ -53,8 +53,9 @@ bool NET_fn_bIsConnectionLost(int iError)
         || iError == EPIPE || iError == ETIMEDOUT;
 }
 
-/* the first network that is not the computer itself, as FUN_005542A0 of PC_Socket.cpp */
-bool FUN_005542A0(unsigned long *p_ulAddress, unsigned long *p_ulMask)
+/* the first network that is not the computer itself, as NET_fn_bGetNetwork of PC_Socket.cpp */
+/* 0x005542A0 */
+bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask)
 {
     struct ifaddrs *p_stFirst;
     struct ifaddrs *p_st;

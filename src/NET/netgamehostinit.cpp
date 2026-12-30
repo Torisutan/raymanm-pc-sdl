@@ -47,9 +47,9 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
 
     oConfig.FUN_005735E0("DATABASE", "UpdateProc", "", szUpdate, 30);
     oConfig.FUN_005735E0("DATABASE", "GetInfoProc", "", szGetInfo, 30);
-    FUN_00576520("##################################################################\n");
-    FUN_00576520("   GAMEMODULE: %s     Game=%s\n", szName, szGame);
-    FUN_00576520("##################################################################\n");
+    NET_fn_vPrintDebug("##################################################################\n");
+    NET_fn_vPrintDebug("   GAMEMODULE: %s     Game=%s\n", szName, szGame);
+    NET_fn_vPrintDebug("##################################################################\n");
     oConfig.FUN_005735E0("TRACES", "Enable", "no", szText, 4);
     if (strcmp(szText, "yes") == 0)
     {
@@ -60,7 +60,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
         oConfig.FUN_005735E0("TRACES", "DisplayScreen", "no", szText, sizeof(szText));
         if (strcmp(szText, "yes") == 0)
             iLevel = -iLevel;
-        FUN_00576520("Traces file=%s\n", m_a128_cDirectory);
+        NET_fn_vPrintDebug("Traces file=%s\n", m_a128_cDirectory);
         sprintf(szFile, "%s/%s.log", m_a128_cDirectory, szName);
         g_poUnknown0076621C = new CUnknown0056EDA0(szFile, iLevel, 0);
     }
@@ -69,7 +69,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
     sprintf(szText, "Name=%s  Game=%s", szName, szGame);
     g_poUnknown0076621C->FUN_0056F8F0(0, szName, "", "START_PROCESS", szText);
     iTimeout = oConfig.FUN_005736E0("SYSTEM", "ClientTimeout", 90);
-    FUN_00576520("Read timeout %d Default %d\n", iTimeout, 90);
+    NET_fn_vPrintDebug("Read timeout %d Default %d\n", iTimeout, 90);
     oConfig.FUN_005735E0("SYSTEM", "ArenaConnected", "yes", szText, 32);
     bArena = strcmp(szText, "yes") == 0;
     oConfig.FUN_005735E0("SYSTEM", "Eternel", "no", szText, 32);
@@ -80,7 +80,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
     m_uwPort = oConfig.FUN_005736E0("SYSTEM", "PlayerStartPort", 41500);
     if (strcmp(szAddress, "") != 0 && iDBPort > 0)
     {
-        FUN_00576520("DB Address: %s\tDB Port:  %d\nDB Update Proc: %s\nDB Get Info Proc: %s\n", szAddress, iDBPort, szUpdate, szGetInfo);
+        NET_fn_vPrintDebug("DB Address: %s\tDB Port:  %d\nDB Update Proc: %s\nDB Get Info Proc: %s\n", szAddress, iDBPort, szUpdate, szGetInfo);
         sprintf(szDBText, "creating DB object name= %s address=%s port=%d", szDBName, szAddress, iDBPort);
         g_poUnknown0076621C->FUN_0056F8F0(0, "", "DATABASE", "COMMENTS", szDBText);
         m_poBases = new clBaseList;
@@ -105,7 +105,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
             if (strcmp(szField, "") != 0)
             {
                 m_poValues->FUN_00560E30(szField, iType, szText, iSize);
-                FUN_00576520("FIELD: %s  Type=%s  Size=%d  Default=%s\n", szField, szType, iSize, szText);
+                NET_fn_vPrintDebug("FIELD: %s  Type=%s  Size=%d  Default=%s\n", szField, szType, iSize, szText);
             }
             iIndex++;
         } while (strcmp(szField, "") != 0);
@@ -118,7 +118,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
             if (strcmp(szField, "") != 0)
             {
                 po_Proc = m_poProcs->FUN_00560A80(szField);
-                FUN_00576520("Stored proc: %d) %s\tArguments: ", iIndex, szField);
+                NET_fn_vPrintDebug("Stored proc: %d) %s\tArguments: ", iIndex, szField);
 
                 int iArg = 1;
 
@@ -143,7 +143,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
                     if (iType && iSize)
                     {
                         po_Proc->FUN_00560A50(iType, iSize);
-                        FUN_00576520("%s (%d)\t", szType, iSize);
+                        NET_fn_vPrintDebug("%s (%d)\t", szType, iSize);
                     }
                     iArg++;
                 } while (iType || iSize);
@@ -154,7 +154,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
     }
     else
     {
-        FUN_00576520("No Database required\n");
+        NET_fn_vPrintDebug("No Database required\n");
         m_poValues = NULL;
         m_poBases = NULL;
         m_poScores = NULL;
@@ -179,7 +179,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
         }
     }
     else
-        FUN_00576520("DO NOT NEED CONNECTION ON A ARENA\n");
+        NET_fn_vPrintDebug("DO NOT NEED CONNECTION ON A ARENA\n");
     strcpy(m_a18_cMaster, "");
     m_uwMaster = 0;
     m_uwNbMax = 0;

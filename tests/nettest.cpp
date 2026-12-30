@@ -834,7 +834,7 @@ static void fn_vTestMessages(void)
 
 static void fn_vMessage(tdBytes oData, bool bUDP, bool bToServer, tdstKnown *p_stKnown)
 {
-    unsigned int uiSize = FUN_004B0A70((char *)oData.data());
+    unsigned int uiSize = NET_fn_iGetHeadSize((char *)oData.data());
     tdBytes      oCopy = oData;
     char        *p_cNew;
     int          iSize;
@@ -844,9 +844,9 @@ static void fn_vMessage(tdBytes oData, bool bUDP, bool bToServer, tdstKnown *p_s
         fn_vError("another size in the head", uiSize, oData.size());
         return;
     }
-    if (FUN_0056FDB0((char *)oData.data()) == 0)
+    if (NET_fn_ucGetHeadKind((char *)oData.data()) == 0)
     {
-        clGSMessage *po_Message = FUN_00570440((char *)oCopy.data());
+        clGSMessage *po_Message = NET_fn_poReadGSMessage((char *)oCopy.data());
 
         if (po_Message == NULL)
         {
@@ -854,12 +854,12 @@ static void fn_vMessage(tdBytes oData, bool bUDP, bool bToServer, tdstKnown *p_s
             return;
         }
         fn_vCount("library message %d", po_Message->m_ucType);
-        p_cNew = po_Message->fv_p_cUnknown1(&iSize);
+        p_cNew = po_Message->fv_p_cWrite(&iSize);
         delete po_Message;
     }
     else
     {
-        clGameMessage *po_Message = FUN_00572360((char *)oCopy.data());
+        clGameMessage *po_Message = NET_fn_poReadGameMessage((char *)oCopy.data());
         unsigned int   uiTimes = bUDP ? 8 : 0;
         unsigned char  ucChannel = 0;
 
@@ -873,7 +873,7 @@ static void fn_vMessage(tdBytes oData, bool bUDP, bool bToServer, tdstKnown *p_s
         }
         if (ucChannel == 1)
             fn_vSessionPacket(tdBytes(po_Message->m_p_ucData + uiTimes + 1, po_Message->m_p_ucData + po_Message->m_iSize), bToServer, p_stKnown);
-        p_cNew = po_Message->fv_p_cUnknown1(&iSize);
+        p_cNew = po_Message->fv_p_cWrite(&iSize);
         delete po_Message;
     }
     fn_vCompare(oData, tdBytes(p_cNew, p_cNew + iSize), 0, "another message: first byte, size");
@@ -890,14 +890,14 @@ static void fn_vLan(const tdBytes &r_oData)
     clDataSerialize oSerialize;
     char            a16_cType[16];
 
-    M_CHECK(FUN_004B0A70((const char *)r_oData.data()) == (int)r_oData.size(), r_oData.size(), 0);
+    M_CHECK(NET_fn_iGetHeadSize((const char *)r_oData.data()) == (int)r_oData.size(), r_oData.size(), 0);
     oOld.fv_vSet((const char *)r_oData.data() + 3, r_oData.size() - 3);
-    if (!oSerialize.FUN_00558A10(&oOld, &oList) || !oList.FUN_00558140(&oInner, 1) || !oInner.FUN_005582D0(a16_cType, 0, sizeof(a16_cType)))
+    if (!oSerialize.fn_bRead(&oOld, &oList) || !oList.fn_bGetList(&oInner, 1) || !oInner.fn_bGetTextCut(a16_cType, 0, sizeof(a16_cType)))
     {
         fn_vError("list message not read");
         return;
     }
-    oSerialize.FUN_00559020(&oList, &oNew);
+    oSerialize.fn_bWrite(&oList, &oNew);
     fn_vCount("list message %d", atoi(a16_cType));
     fn_vCompare(tdBytes(r_oData.begin() + 3, r_oData.end()), tdBytes(oNew.begin(), oNew.end()), 0, "another list message: first byte, size");
 }
@@ -959,7 +959,7 @@ int main(void)
             r_oStream.insert(r_oStream.end(), oData.begin(), oData.end());
             while (r_oStream.size() >= 3)
             {
-                unsigned int uiSize = FUN_004B0A70((char *)r_oStream.data());
+                unsigned int uiSize = NET_fn_iGetHeadSize((char *)r_oStream.data());
 
                 if (uiSize < 6)
                 {

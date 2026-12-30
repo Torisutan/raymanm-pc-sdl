@@ -7,10 +7,10 @@ CUnknown004B0B90::CUnknown004B0B90(void)
 {
     memset(m_a129_cBroadcast, 0, sizeof(m_a129_cBroadcast));
     memset(m_a129_cAddress, 0, sizeof(m_a129_cAddress));
-    m_poReceive = new CUnknown005545F0;
-    m_poReceiveBroadcast = new CUnknown005545F0;
-    m_poBroadcast = new CUnknown005545F0;
-    m_poSend = new CUnknown005545F0;
+    m_poReceive = new clUDPSocket;
+    m_poReceiveBroadcast = new clUDPSocket;
+    m_poBroadcast = new clUDPSocket;
+    m_poSend = new clUDPSocket;
     m_uwPort = 0;
 }
 
@@ -52,14 +52,14 @@ int CUnknown004B0B90::FUN_004B0D00(const char *szBroadcast, const char *szAddres
 int CUnknown004B0B90::FUN_004B0D50(unsigned short uwPort)
 {
     if (m_poReceive->m_iState != 0)
-        m_poReceive->FUN_00554F10();
+        m_poReceive->fn_bClose();
     if (m_poReceiveBroadcast->m_iState != 0)
-        m_poReceiveBroadcast->FUN_00554F10();
-    if (NET_C_bBroadcastSocket && !m_poReceiveBroadcast->FUN_00554970(uwPort, m_a129_cBroadcast))
+        m_poReceiveBroadcast->fn_bClose();
+    if (NET_C_bBroadcastSocket && !m_poReceiveBroadcast->fn_bOpenShared(uwPort, m_a129_cBroadcast))
         return 0;
     if (m_poBroadcast->m_iState != 0)
-        m_poBroadcast->FUN_00554F10();
-    if (m_poReceive->FUN_00554970(uwPort, m_a129_cAddress) && m_poBroadcast->FUN_00554D00(m_a129_cBroadcast, uwPort))
+        m_poBroadcast->fn_bClose();
+    if (m_poReceive->fn_bOpenShared(uwPort, m_a129_cAddress) && m_poBroadcast->fn_bConnectBroadcast(m_a129_cBroadcast, uwPort))
         return 1;
     return 0;
 }
@@ -75,9 +75,9 @@ char *CUnknown004B0B90::FUN_004B0DC0(void)
         char          *p_cReceived;
         char          *p_cData;
 
-        p_cReceived = m_poReceive->FUN_00555050(&ulAddress, &uwPort, &iSize);
+        p_cReceived = m_poReceive->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
         if (p_cReceived == NULL)
-            p_cReceived = m_poReceiveBroadcast->FUN_00555050(&ulAddress, &uwPort, &iSize);
+            p_cReceived = m_poReceiveBroadcast->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
         if (p_cReceived != NULL)
         {
             p_cData = (char *)NET_fn_p_vMalloc(iSize);
@@ -92,9 +92,9 @@ char *CUnknown004B0B90::FUN_004B0DC0(void)
 /* 0x004B0E40 */
 int CUnknown004B0B90::FUN_004B0E40(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort)
 {
-    if (m_poSend->FUN_00554A60(szAddress, uwPort) && m_poSend->FUN_00554F20(p_cData, iSize, 0, 0))
+    if (m_poSend->fn_bConnect(szAddress, uwPort) && m_poSend->fn_bSend(p_cData, iSize, 0, 0))
     {
-        m_poSend->FUN_00554F10();
+        m_poSend->fn_bClose();
         return 1;
     }
     return 0;
@@ -105,5 +105,5 @@ int CUnknown004B0B90::FUN_004B0EA0(const char *p_cData, int iSize)
 {
     if (m_poBroadcast->m_iState == 0)
         return 0;
-    return m_poBroadcast->FUN_00554F20(p_cData, iSize, 0, 0) ? 1 : 0;
+    return m_poBroadcast->fn_bSend(p_cData, iSize, 0, 0) ? 1 : 0;
 }

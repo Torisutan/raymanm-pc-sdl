@@ -59,7 +59,7 @@ CUnknown00562C40::~CUnknown00562C40()
 /* 0x00562D60 */
 clData *CUnknown00562C40::FUN_00562D60(unsigned int uiIndex)
 {
-    return m_poUnknown1C->FUN_00558950(uiIndex);
+    return m_poUnknown1C->fn_poGetData(uiIndex);
 }
 
 /* 0x00562D70 */
@@ -69,19 +69,19 @@ int CUnknown00562C40::FUN_00562D70(clDataList *po_Data)
     delete m_poUnknown1C;
     m_poUnknown18 = new clDataList;
     m_poUnknown1C = new clDataList;
-    if (!po_Data->FUN_00558410(&m_iUnknown4, 0))
+    if (!po_Data->fn_bGetInt(&m_iUnknown4, 0))
         return 0;
-    if (!po_Data->FUN_00558410((int *)&m_uiUnknown8, 1))
+    if (!po_Data->fn_bGetInt((int *)&m_uiUnknown8, 1))
         return 0;
-    if (!po_Data->FUN_00558410(&m_iUnknownC, 2))
+    if (!po_Data->fn_bGetInt(&m_iUnknownC, 2))
         return 0;
-    if (!po_Data->FUN_00558410(&m_iUnknown10, 3))
+    if (!po_Data->fn_bGetInt(&m_iUnknown10, 3))
         return 0;
-    if (!po_Data->FUN_00558410(&m_iUnknown14, 4))
+    if (!po_Data->fn_bGetInt(&m_iUnknown14, 4))
         return 0;
-    if (!po_Data->FUN_00558140(m_poUnknown18, 5))
+    if (!po_Data->fn_bGetList(m_poUnknown18, 5))
         return 0;
-    if (!po_Data->FUN_00558140(m_poUnknown1C, 6))
+    if (!po_Data->fn_bGetList(m_poUnknown1C, 6))
         return 0;
     return 1;
 }
@@ -146,11 +146,11 @@ int CUnknown00562F80::FUN_00562FD0(const char *szText, ...)
 
         if (m_poValues == NULL)
             m_poValues = new clDataList;
-        m_poValues->FUN_00557F70(iUnknown1);
-        m_poValues->FUN_00557F70(iUnknown2);
-        m_poValues->FUN_00557F70(iLength);
-        m_poValues->FUN_00557F70(iMax);
-        m_poValues->FUN_00557DB0(p_vData, iLength);
+        m_poValues->fn_vAddNumber(iUnknown1);
+        m_poValues->fn_vAddNumber(iUnknown2);
+        m_poValues->fn_vAddNumber(iLength);
+        m_poValues->fn_vAddNumber(iMax);
+        m_poValues->fn_vAddBytes(p_vData, iLength);
     }
     va_end(pArgs);
     return 1;
@@ -165,11 +165,11 @@ clDataList *CUnknown00562F80::FUN_005631B0(void)
     int         iSize = strlen(m_szText);
     clDataList *po_List = new clDataList;
 
-    po_List->FUN_00557F70(iSize);
-    po_List->FUN_00557F70(m_iUnknown8);
-    po_List->FUN_00557DB0(m_szText, iSize);
+    po_List->fn_vAddNumber(iSize);
+    po_List->fn_vAddNumber(m_iUnknown8);
+    po_List->fn_vAddBytes(m_szText, iSize);
     if (m_poValues)
-        po_List->FUN_00557E90(m_poValues);
+        po_List->fn_vAddList(m_poValues);
     return po_List;
 }
 
@@ -192,14 +192,14 @@ void CUnknown00562F80::FUN_00563270(int iId)
 
         for (int iValue = 0; iValue < iNb; iValue++)
         {
-            m_poValues->FUN_00558410(&iSize, iValue * 5 + 2);
-            m_poValues->FUN_00558410(&iType, iValue * 5);
+            m_poValues->fn_bGetInt(&iSize, iValue * 5 + 2);
+            m_poValues->fn_bGetInt(&iType, iValue * 5);
 
             unsigned char *p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize + 1);
             char          *szValue;
 
             memset(p_ucData, 0, iSize + 1);
-            m_poValues->FUN_00558740(p_ucData, iSize, iValue * 5 + 4);
+            m_poValues->fn_bGetBytes(p_ucData, iSize, iValue * 5 + 4);
             switch (iType)
             {
             case 4:

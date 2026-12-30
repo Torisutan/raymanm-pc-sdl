@@ -3,7 +3,7 @@
 #include <string.h>
 #include "NET/netsession.h"
 
-extern char *DAT_006276C8;
+extern char *NET_g_szLocalAddress;
 
 /* the address of the sockets, if the options gave none: that of the network. An empty one, or 0.0.0.0 without a network, is all */
 void NET_fn_vInitLocalAddress(void)
@@ -11,20 +11,20 @@ void NET_fn_vInitLocalAddress(void)
     unsigned long ulAddress = 0;
     unsigned long ulMask;
 
-    if (DAT_006276C8 != NULL)
+    if (NET_g_szLocalAddress != NULL)
         return;
-    FUN_005542A0(&ulAddress, &ulMask);
-    DAT_006276C8 = (char *)NET_fn_p_vMalloc(129);
-    strncpy(DAT_006276C8, inet_ntoa(*(struct in_addr *)&ulAddress), 129);
+    NET_fn_bGetNetwork(&ulAddress, &ulMask);
+    NET_g_szLocalAddress = (char *)NET_fn_p_vMalloc(129);
+    strncpy(NET_g_szLocalAddress, inet_ntoa(*(struct in_addr *)&ulAddress), 129);
 }
 
 /* 0x00554380 */
-bool FUN_00554380(char *p_cAddress, char *p_cMask)
+bool NET_fn_bGetNetworkText(char *p_cAddress, char *p_cMask)
 {
     unsigned long ulAddress;
     unsigned long ulMask;
 
-    if (FUN_005542A0(&ulAddress, &ulMask))
+    if (NET_fn_bGetNetwork(&ulAddress, &ulMask))
     {
         strncpy(p_cAddress, inet_ntoa(*(struct in_addr *)&ulAddress), 128);
         strncpy(p_cMask, inet_ntoa(*(struct in_addr *)&ulMask), 128);
@@ -36,7 +36,7 @@ bool FUN_00554380(char *p_cAddress, char *p_cMask)
 }
 
 /* 0x00554410 */
-bool FUN_00554410(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadcast)
+bool NET_fn_bMakeBroadcast(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadcast)
 {
     char  a5_a4_cResult[5][4]; /* 1 to 4 are the parts */
     char  a5_a4_cMask[5][4];
@@ -83,7 +83,7 @@ bool FUN_00554410(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadc
 }
 
 /* 0x00554580 */
-bool FUN_00554580(const char *szAddress, const char *szMask, char *p_cBroadcast)
+bool NET_fn_bMakeBroadcastText(const char *szAddress, const char *szMask, char *p_cBroadcast)
 {
     unsigned long ulAddress;
     unsigned long ulMask;
@@ -91,8 +91,8 @@ bool FUN_00554580(const char *szAddress, const char *szMask, char *p_cBroadcast)
     ulAddress = inet_addr(szAddress);
     ulMask = inet_addr(szMask);
     if (ulAddress != INADDR_NONE && ulMask != INADDR_NONE)
-        return FUN_00554410(ulAddress, ulMask, p_cBroadcast);
-    FUN_005542A0(&ulAddress, &ulMask);
-    FUN_00554410(ulAddress, ulMask, p_cBroadcast);
+        return NET_fn_bMakeBroadcast(ulAddress, ulMask, p_cBroadcast);
+    NET_fn_bGetNetwork(&ulAddress, &ulMask);
+    NET_fn_bMakeBroadcast(ulAddress, ulMask, p_cBroadcast);
     return false;
 }

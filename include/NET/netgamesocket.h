@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void FUN_00576520(const char *szFormat, ...);
+void NET_fn_vPrintDebug(const char *szFormat, ...);
 
 #ifdef __cplusplus
 }

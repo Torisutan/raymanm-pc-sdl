@@ -38,21 +38,21 @@ int CUnknown00595908::FUN_004A4540(void)
 
     if (po_Connection)
     {
-        if (!po_Connection->FUN_005654C0())
+        if (!po_Connection->fn_bUpdate())
             return -1;
         if (m_poMessage)
         {
             delete m_poMessage;
             m_poMessage = NULL;
         }
-        m_poMessage = po_Connection->FUN_00565580();
+        m_poMessage = po_Connection->fn_poReceive();
         if (m_poMessage)
         {
             if (m_poMessage->m_ucType >= 0x26 && m_poMessage->m_ucType <= 0x27)
             {
                 unsigned char ucType;
 
-                m_poMessage->m_poData->FUN_00558740(&ucType, 1, 0);
+                m_poMessage->m_poData->fn_bGetBytes(&ucType, 1, 0);
                 iType = ucType;
             }
             else
@@ -60,12 +60,12 @@ int CUnknown00595908::FUN_004A4540(void)
             switch (iType)
             {
             case 0x3B:
-                FUN_00576520("PING!!\n");
+                NET_fn_vPrintDebug("PING!!\n");
                 break;
             case 0x52:
                 if (bSession)
                 {
-                    m_oSessionQueue.FUN_005651B0(m_poMessage);
+                    m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
                     int           iUnknown;
                     unsigned char ucUnknown;
@@ -77,7 +77,7 @@ int CUnknown00595908::FUN_004A4540(void)
             case 0x8D:
                 if (bSession)
                 {
-                    m_oSessionQueue.FUN_005651B0(m_poMessage);
+                    m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
                     m_poSession->FUN_004A6C30();
                 }
@@ -86,7 +86,7 @@ int CUnknown00595908::FUN_004A4540(void)
             case 0x90:
                 if (bSession)
                 {
-                    m_oSessionQueue.FUN_005651B0(m_poMessage);
+                    m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
                     m_poSession->FUN_004A6D40();
                 }
@@ -122,16 +122,16 @@ int CUnknown00595908::FUN_004A4540(void)
             switch (m_poMessage->m_ucType)
             {
             case 0x3B:
-                m_oSessionQueue.FUN_005651B0(m_poMessage);
+                m_oSessionQueue.fn_vAddMessage(m_poMessage);
                 m_poMessage = NULL;
                 m_poSession->FUN_004A82E0();
                 return 0;
             case 0x26:
             case 0x27:
-                m_poMessage->m_poData->FUN_00558740(&ucType, 1, 0);
+                m_poMessage->m_poData->fn_bGetBytes(&ucType, 1, 0);
                 if (ucType == 0x68)
                 {
-                    m_oSessionQueue.FUN_005651B0(m_poMessage);
+                    m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
                     m_poSession->FUN_004A7E50();
                     return 0;
@@ -162,7 +162,7 @@ int CUnknown00595908::FUN_004A47D0(void)
     case 0x62:
     case 0x66:
     case 0xB5:
-        m_poLoginQueue->FUN_005651B0(m_poMessage);
+        m_poLoginQueue->fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
     case 0x08:
@@ -182,7 +182,7 @@ int CUnknown00595908::FUN_004A47D0(void)
     case 0x85:
     case 0x98:
     case 0xC8:
-        m_oFriendsQueue.FUN_005651B0(m_poMessage);
+        m_oFriendsQueue.fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
     case 0x11:
@@ -211,7 +211,7 @@ int CUnknown00595908::FUN_004A47D0(void)
     case 0xCD:
     case 0xD3:
     case 0xD4:
-        m_oSessionQueue.FUN_005651B0(m_poMessage);
+        m_oSessionQueue.fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;
     default:
@@ -230,7 +230,7 @@ bool CUnknown00595908::FUN_004A4950(void)
         m_poLogin->FUN_004AA740();
         return true;
     }
-    switch (m_poLoginQueue->FUN_00564FD0())
+    switch (m_poLoginQueue->fn_ucGetFirstType())
     {
     case 0x13:
         m_poLogin->FUN_004AA4F0();
@@ -356,7 +356,7 @@ bool CUnknown00595908::FUN_004A4CB0(void)
         m_poSession->FUN_004A9AC0();
         return true;
     }
-    switch (m_oSessionQueue.FUN_00564FD0())
+    switch (m_oSessionQueue.fn_ucGetFirstType())
     {
     case 0x28:
         m_poSession->FUN_004A92A0();

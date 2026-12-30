@@ -6,7 +6,7 @@
 /* 0x00560910 */
 void clProcArg::FUN_00560910(void)
 {
-    FUN_00576520("Arg : Type=%d COLZ=%d\n", m_iType, m_iSize);
+    NET_fn_vPrintDebug("Arg : Type=%d COLZ=%d\n", m_iType, m_iSize);
 }
 
 /* 0x00560930 */

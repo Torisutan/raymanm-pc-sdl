@@ -18,7 +18,7 @@ clMemoryElement::~clMemoryElement()
 }
 
 /* 0x00576590 */
-bool clMemoryElement::FUN_00576590(const char *p_cData, int *p_iSize)
+bool clMemoryElement::fn_bWrite(const char *p_cData, int *p_iSize)
 {
     int iNb;
 
@@ -34,7 +34,7 @@ bool clMemoryElement::FUN_00576590(const char *p_cData, int *p_iSize)
 }
 
 /* 0x005765F0 */
-bool clMemoryElement::FUN_005765F0(int *p_iSize, char *p_cData)
+bool clMemoryElement::fn_bPeek(int *p_iSize, char *p_cData)
 {
     int iNb;
 
@@ -49,7 +49,7 @@ bool clMemoryElement::FUN_005765F0(int *p_iSize, char *p_cData)
 }
 
 /* 0x00576640 */
-bool clMemoryElement::FUN_00576640(int *p_iSize, char *p_cData)
+bool clMemoryElement::fn_bRead(int *p_iSize, char *p_cData)
 {
     int iNb;
 
@@ -65,7 +65,7 @@ bool clMemoryElement::FUN_00576640(int *p_iSize, char *p_cData)
 }
 
 /* 0x005766A0 */
-bool clMemoryElement::FUN_005766A0(void)
+bool clMemoryElement::fn_bIsRead(void)
 {
     return m_iRead == m_iWrite ? true : false;
 }
@@ -77,14 +77,14 @@ clFifo::clFifo(void)
 }
 
 /* 0x00576720 */
-bool clFifo::FUN_00576720(const char *p_cData, int iSize)
+bool clFifo::fn_bWrite(const char *p_cData, int iSize)
 {
     int iLeft = iSize;
 
     while (iLeft)
     {
         if (!empty())
-            (*rbegin())->FUN_00576590(p_cData + iSize - iLeft, &iLeft);
+            (*rbegin())->fn_bWrite(p_cData + iSize - iLeft, &iLeft);
         if (iLeft)
             push_back(new clMemoryElement);
     }
@@ -93,7 +93,7 @@ bool clFifo::FUN_00576720(const char *p_cData, int iSize)
 }
 
 /* 0x005767D0 */
-bool clFifo::FUN_005767D0(int iSize, char *p_cData)
+bool clFifo::fn_bRead(int iSize, char *p_cData)
 {
     int iLeft;
 
@@ -102,8 +102,8 @@ bool clFifo::FUN_005767D0(int iSize, char *p_cData)
         iLeft = iSize;
         while (iLeft && !empty())
         {
-            front()->FUN_00576640(&iLeft, p_cData + iSize - iLeft);
-            if (front()->FUN_005766A0())
+            front()->fn_bRead(&iLeft, p_cData + iSize - iLeft);
+            if (front()->fn_bIsRead())
                 erase(begin());
         }
         m_iSize += iLeft - iSize;
@@ -113,19 +113,19 @@ bool clFifo::FUN_005767D0(int iSize, char *p_cData)
 }
 
 /* 0x00576860 */
-bool clFifo::FUN_00576860(int iSize, char *p_cData)
+bool clFifo::fn_bPeek(int iSize, char *p_cData)
 {
     int iLeft = iSize;
 
     for (iterator oIt = begin(); oIt != end() && iLeft; ++oIt)
-        (*oIt)->FUN_005765F0(&iLeft, p_cData + iSize - iLeft);
+        (*oIt)->fn_bPeek(&iLeft, p_cData + iSize - iLeft);
     if (iLeft == 0)
         return true;
     return false;
 }
 
 /* 0x005768C0 */
-bool clFifo::FUN_005768C0(void)
+bool clFifo::fn_bEmpty(void)
 {
     iterator oIt = begin();
 

@@ -8,7 +8,7 @@ void CUnknown00595900::FUN_004A9EB0(unsigned char ucType)
         delete m_poMessage;
         m_poMessage = NULL;
     }
-    m_poMessage = m_poQueue->FUN_00564D90(ucType);
+    m_poMessage = m_poQueue->fn_poGetMessage(ucType);
 }
 
 /* 0x004A9EF0 */
@@ -27,7 +27,7 @@ bool CUnknown00595900::FUN_004A9F10(unsigned char ucType, unsigned char *p_ucUnk
     *p_ucUnknown0 = m_poMessage->m_ucType;
     if (*p_ucUnknown0 != 0x26 && *p_ucUnknown0 != 0x27)
         return false;
-    if (!m_poMessage->m_poData->FUN_00558740(&ucAnswered, 1, 0))
+    if (!m_poMessage->m_poData->fn_bGetBytes(&ucAnswered, 1, 0))
         return false;
     if (ucAnswered != ucType)
         return false;
@@ -35,9 +35,9 @@ bool CUnknown00595900::FUN_004A9F10(unsigned char ucType, unsigned char *p_ucUnk
     {
         clDataList oList;
 
-        if (!m_poMessage->m_poData->FUN_00558140(&oList, 1))
+        if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
             return false;
-        if (!oList.FUN_00558740(p_iUnknown1, 4, 0))
+        if (!oList.fn_bGetBytes(p_iUnknown1, 4, 0))
             return false;
     }
     return true;
@@ -58,7 +58,7 @@ bool CUnknown00595900::FUN_004AA0F0(const char *szAddress, int iPort)
 {
     if (!m_poConnection)
         return false;
-    if (!m_poConnection->FUN_005653C0(szAddress, iPort, 1, 30, 0, 0))
+    if (!m_poConnection->fn_bConnect(szAddress, iPort, 1, 30, 0, 0))
         return false;
     return true;
 }
@@ -68,7 +68,7 @@ bool CUnknown00595900::FUN_004AA120(void)
 {
     if (!m_poConnection)
         return false;
-    if (!m_poConnection->FUN_00565490())
+    if (!m_poConnection->fn_bClose())
         return false;
     return true;
 }
@@ -78,10 +78,10 @@ bool CUnknown00595900::FUN_004AA140(char *szUnknown0, char *szUnknown1, char *sz
 {
     clDataList oList;
 
-    oList.FUN_00557C50(szUnknown0);
-    oList.FUN_00557C50(szUnknown1);
-    oList.FUN_00557C50(szUnknown2);
-    m_poConnection->FUN_005654E0(0x66, 1, &oList);
+    oList.fn_vAddText(szUnknown0);
+    oList.fn_vAddText(szUnknown1);
+    oList.fn_vAddText(szUnknown2);
+    m_poConnection->fn_bSend(0x66, 1, &oList);
     return true;
 }
 
@@ -90,8 +90,8 @@ bool CUnknown00595900::FUN_004AA260(char *szName)
 {
     clDataList oList;
 
-    oList.FUN_00557C50(szName);
-    m_poConnection->FUN_005654E0(0x4D, 1, &oList);
+    oList.fn_vAddText(szName);
+    m_poConnection->fn_bSend(0x4D, 1, &oList);
     return true;
 }
 
@@ -100,7 +100,7 @@ bool CUnknown00595900::FUN_004AA360(void)
 {
     clDataList oList;
 
-    m_poConnection->FUN_005654E0(0x5D, 1, &oList);
+    m_poConnection->fn_bSend(0x5D, 1, &oList);
     return true;
 }
 
@@ -264,21 +264,21 @@ bool CUnknown00595900::FUN_004AA750(unsigned char *p_ucUnknown0, char *szUnknown
         return false;
     if (*p_ucUnknown0 == 0x27)
         return true;
-    if (!m_poMessage->m_poData->FUN_00558140(&oList, 1))
+    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
         return false;
-    if (!oList.FUN_005581C0(szUnknown6, 0))
+    if (!oList.fn_bGetText(szUnknown6, 0))
         return false;
-    if (!oList.FUN_005581C0(szUnknown1, 1))
+    if (!oList.fn_bGetText(szUnknown1, 1))
         return false;
-    if (!oList.FUN_005581C0(szUnknown2, 2))
+    if (!oList.fn_bGetText(szUnknown2, 2))
         return false;
-    if (!oList.FUN_005581C0(szUnknown3, 3))
+    if (!oList.fn_bGetText(szUnknown3, 3))
         return false;
-    if (!oList.FUN_005581C0(szUnknown4, 4))
+    if (!oList.fn_bGetText(szUnknown4, 4))
         return false;
-    if (!oList.FUN_005581C0(szUnknown5, 5))
+    if (!oList.fn_bGetText(szUnknown5, 5))
         return false;
-    if (!oList.FUN_005581C0(szUnknown7, 6))
+    if (!oList.fn_bGetText(szUnknown7, 6))
         return false;
     return true;
 }
@@ -295,13 +295,13 @@ bool CUnknown00595900::FUN_004AA990(unsigned char *p_ucUnknown0, char *szUnknown
         return false;
     if (*p_ucUnknown0 == 0x27)
         return true;
-    if (!m_poMessage->m_poData->FUN_00558140(&oList, 1))
+    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
         return false;
-    if (!oList.FUN_00558990(&po_Text, 0))
+    if (!oList.fn_bFindDataStr(&po_Text, 0))
         return false;
     szText = (char *)po_Text->c_str();
     FUN_004A9EF0(szUnknown1, szText);
-    if (!oList.FUN_00558740(p_iUnknown2, 4, 1))
+    if (!oList.fn_bGetBytes(p_iUnknown2, 4, 1))
         return false;
     return true;
 }
@@ -334,9 +334,9 @@ bool CUnknown00595900::FUN_004AAC10(int *p_iUnknown0, char *szUnknown1)
         return false;
     if (m_poMessage->m_ucType != 0xB5)
         return false;
-    if (!m_poMessage->m_poData->FUN_00558740(p_iUnknown0, 4, 0))
+    if (!m_poMessage->m_poData->fn_bGetBytes(p_iUnknown0, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->FUN_00558990(&po_Text, 1))
+    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 1))
         return false;
     FUN_004A9EF0(szUnknown1, po_Text->c_str());
     return true;

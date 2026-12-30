@@ -20,12 +20,12 @@ int FUN_004AEF20(char *p_cAddress, unsigned short uwPort, const char *szAddress,
         g_poUnknown006276EC->FUN_004B0760(uwPort);
         if (g_poUnknown006276EC->FUN_004AF5A0(szAddress, szMask) && g_poUnknown006276EC->FUN_004AF570())
         {
-            FUN_00576520("\nLobbyLan library initialised successfully.\nLocal ip: %s\nBroadcast ip: %s:%hd\nNetmask: %s\n", g_poUnknown006276EC->FUN_004B0770(),
+            NET_fn_vPrintDebug("\nLobbyLan library initialised successfully.\nLocal ip: %s\nBroadcast ip: %s:%hd\nNetmask: %s\n", g_poUnknown006276EC->FUN_004B0770(),
                 g_poUnknown006276EC->FUN_004B0790(), g_poUnknown006276EC->FUN_004B07B0(), g_poUnknown006276EC->FUN_004B0780());
             strncpy(p_cAddress, g_poUnknown006276EC->FUN_004B0770(), 128);
             return 1;
         }
-        FUN_00576520("\nLobbyLan library initialisation failure.\n");
+        NET_fn_vPrintDebug("\nLobbyLan library initialisation failure.\n");
         if (g_poUnknown006276EC != NULL)
         {
             delete g_poUnknown006276EC;
@@ -38,7 +38,7 @@ int FUN_004AEF20(char *p_cAddress, unsigned short uwPort, const char *szAddress,
 /* 0x004AF030 */
 int FUN_004AF030(void)
 {
-    FUN_00576520("\nLobbyLan library uninitialized.\n");
+    NET_fn_vPrintDebug("\nLobbyLan library uninitialized.\n");
     if (g_poUnknown006276EC != NULL)
     {
         delete g_poUnknown006276EC;

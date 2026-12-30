@@ -18,7 +18,7 @@ bool CUnknown0055BC50::FUN_0055E520(void)
     unsigned char  ucWay;
     clGameMessage *po_Message;
 
-    while ((iId = m_poPlayers->FUN_0056D5F0()) != 0)
+    while ((iId = m_poPlayers->fn_iUpdate()) != 0)
     {
         sprintf(szText, "Disconnection of player Id=%d", iId);
         g_poUnknown0076621C->FUN_0056F8F0(0, "PLAYER", "PLAYER", "COMMENTS", szText);
@@ -26,16 +26,16 @@ bool CUnknown0055BC50::FUN_0055E520(void)
     }
     if (m_uwNb == 0 && !(m_iFlags & 4) && m_iPlayersEnd == 0)
         m_iPlayersEnd = time(NULL) + 60;
-    iId = m_poPlayers->FUN_0056D420(m_iUnknown148);
+    iId = m_poPlayers->fn_iAccept(m_iUnknown148);
     if (iId != 0)
     {
-        m_poPlayers->FUN_0056D6C0(iId, szAddress);
+        m_poPlayers->fn_bGetAddress(iId, szAddress);
         sprintf(szText, "Player connection from %s  Id=%d", szAddress, iId);
         g_poUnknown0076621C->FUN_0056F8F0(0, szAddress, "PLAYER", "COMMENTS", szText);
     }
-    while ((po_Message = (clGameMessage *)m_poPlayers->FUN_0056D880(&iId, &ucWay)) != NULL)
+    while ((po_Message = (clGameMessage *)m_poPlayers->fn_poReceive(&iId, &ucWay)) != NULL)
     {
-        if (po_Message->m_ucUnknown8 == 1)
+        if (po_Message->m_ucKind == 1)
         {
             unsigned short uwId = iId;
 
@@ -49,23 +49,23 @@ bool CUnknown0055BC50::FUN_0055E520(void)
                 switch (po_Message->m_ucType)
                 {
                 case 4:
-                    FUN_00576520("******* SENT TO SERVER ***********\n");
+                    NET_fn_vPrintDebug("******* SENT TO SERVER ***********\n");
                     FUN_0055E7F0(uwId, po_Message);
                     break;
                 case 1:
-                    FUN_00576520("****** SEND TO ALL OTHER PLAYERS *******\n");
+                    NET_fn_vPrintDebug("****** SEND TO ALL OTHER PLAYERS *******\n");
                     m_poPlayers->FUN_005601F0(uwId, po_Message);
                     break;
                 case 5:
-                    FUN_00576520("****** SEND TO ALL PLAYERS *******\n");
+                    NET_fn_vPrintDebug("****** SEND TO ALL PLAYERS *******\n");
                     m_poPlayers->FUN_005601F0(0, po_Message);
                     break;
                 case 3:
-                    FUN_00576520("***** SEND TO ONE PLAYER **********\n");
+                    NET_fn_vPrintDebug("***** SEND TO ONE PLAYER **********\n");
                     FUN_0055EB20(uwId, po_Message);
                     break;
                 case 2:
-                    FUN_00576520("***** SEND TO PLAYER GROUP ********\n");
+                    NET_fn_vPrintDebug("***** SEND TO PLAYER GROUP ********\n");
                     FUN_0055EBC0(uwId, po_Message);
                     break;
                 }
@@ -73,7 +73,7 @@ bool CUnknown0055BC50::FUN_0055E520(void)
         }
         delete po_Message;
     }
-    clInternetSocket::FUN_00555370();
+    clInternetSocket::fn_bUpdateClosedSockets();
     return true;
 }
 
@@ -191,7 +191,7 @@ bool CUnknown0055BC50::FUN_0055EB20(unsigned short uwPlayer, clGameMessage *po_M
 
     p_cData[0] = ucType;
     memcpy(p_cData + 1, p_ucData, iData - 1);
-    m_poPlayers->FUN_005600A0(uwTo, 3, uwPlayer, po_Message->m_ucUnknownA, p_cData, iData);
+    m_poPlayers->FUN_005600A0(uwTo, 3, uwPlayer, po_Message->m_ucPriority, p_cData, iData);
     NET_fn_vFree(p_cData);
     return true;
 }
@@ -214,7 +214,7 @@ bool CUnknown0055BC50::FUN_0055EBC0(unsigned short uwPlayer, clGameMessage *po_M
 
     p_cData[0] = ucType;
     memcpy(p_cData + 1, p_ucData, iSize - 1);
-    m_poPlayers->FUN_00560240(uwPlayer, ucGroup, 3, po_Message->m_ucUnknownA, p_cData, iSize);
+    m_poPlayers->FUN_00560240(uwPlayer, ucGroup, 3, po_Message->m_ucPriority, p_cData, iSize);
     NET_fn_vFree(p_cData);
     return true;
 }
@@ -262,7 +262,7 @@ bool CUnknown0055BC50::FUN_0055ED60(int iPlayer)
     unsigned short uwId;
 
     uwId = iPlayer;
-    m_poPlayers->FUN_0056D660(iPlayer);
+    m_poPlayers->fn_bRemove(iPlayer);
     if (m_poPlayers->FUN_005603E0(uwId, szName))
     {
         if (FUN_00567AC0() && !FUN_00567BB0(szName))
@@ -482,7 +482,7 @@ bool CUnknown0055BC50::FUN_0055F400(unsigned short uwPlayer)
 {
     struct timeval stTime;
 
-    FUN_0056FD60(&stTime);
+    NET_fn_vGetTimeOfDay(&stTime);
     stTime.tv_usec /= 1000;
 
     int   iSize = sizeof(stTime);

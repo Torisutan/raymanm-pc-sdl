@@ -15,7 +15,7 @@ CMsgQueue::~CMsgQueue()
 }
 
 /* 0x00564D90 */
-CCurMessage *CMsgQueue::FUN_00564D90(unsigned char ucType)
+CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
 {
     SDL_LockMutex(m_hMutex);
     for (std::list<CCurMessage *, ExtAlloc::Allocator<CCurMessage *> >::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
@@ -26,7 +26,7 @@ CCurMessage *CMsgQueue::FUN_00564D90(unsigned char ucType)
         {
             unsigned short wLobby;
 
-            po_Message->m_poData->FUN_00558520((short *)&wLobby, 0);
+            po_Message->m_poData->fn_bGetShort((short *)&wLobby, 0);
             if (wLobby == ucType)
             {
                 m_oMessages.erase(oIt);
@@ -38,8 +38,8 @@ CCurMessage *CMsgQueue::FUN_00564D90(unsigned char ucType)
                 clDataList oAnswer;
                 unsigned short wAnswered;
 
-                po_Message->m_poData->FUN_00558140(&oAnswer, 1);
-                oAnswer.FUN_00558520((short *)&wAnswered, 0);
+                po_Message->m_poData->fn_bGetList(&oAnswer, 1);
+                oAnswer.fn_bGetShort((short *)&wAnswered, 0);
                 if (wAnswered == ucType)
                 {
                     m_oMessages.erase(oIt);
@@ -58,8 +58,8 @@ CCurMessage *CMsgQueue::FUN_00564D90(unsigned char ucType)
         {
             unsigned char ucSub;
 
-            if (!po_Message->m_poData->FUN_00558740(&ucSub, 1, 0))
-                po_Message->m_poData->FUN_00558630((char *)&ucSub, 0);
+            if (!po_Message->m_poData->fn_bGetBytes(&ucSub, 1, 0))
+                po_Message->m_poData->fn_bGetChar((char *)&ucSub, 0);
             if (ucSub == ucType)
             {
                 m_oMessages.erase(oIt);
@@ -73,7 +73,7 @@ CCurMessage *CMsgQueue::FUN_00564D90(unsigned char ucType)
 }
 
 /* 0x00564FD0 */
-unsigned char CMsgQueue::FUN_00564FD0(void)
+unsigned char CMsgQueue::fn_ucGetFirstType(void)
 {
     std::list<CCurMessage *, ExtAlloc::Allocator<CCurMessage *> >::iterator oIt;
 
@@ -87,14 +87,14 @@ unsigned char CMsgQueue::FUN_00564FD0(void)
         {
             unsigned short wType;
 
-            po_Message->m_poData->FUN_00558520((short *)&wType, 0);
+            po_Message->m_poData->fn_bGetShort((short *)&wType, 0);
             if (wType == 0x26 || wType == 0x27)
             {
                 clDataList oList;
                 unsigned short wSubType;
 
-                po_Message->m_poData->FUN_00558140(&oList, 1);
-                oList.FUN_00558520((short *)&wSubType, 0);
+                po_Message->m_poData->fn_bGetList(&oList, 1);
+                oList.fn_bGetShort((short *)&wSubType, 0);
                 SDL_UnlockMutex(m_hMutex);
                 return (unsigned char)wSubType;
             }
@@ -105,7 +105,7 @@ unsigned char CMsgQueue::FUN_00564FD0(void)
         {
             char ucSub;
 
-            po_Message->m_poData->FUN_00558740(&ucSub, 1, 0);
+            po_Message->m_poData->fn_bGetBytes(&ucSub, 1, 0);
             SDL_UnlockMutex(m_hMutex);
             return ucSub;
         }
@@ -117,7 +117,7 @@ unsigned char CMsgQueue::FUN_00564FD0(void)
 }
 
 /* 0x005651B0 */
-void CMsgQueue::FUN_005651B0(CCurMessage *po_Message)
+void CMsgQueue::fn_vAddMessage(CCurMessage *po_Message)
 {
     SDL_LockMutex(m_hMutex);
     m_oMessages.push_back(po_Message);

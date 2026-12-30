@@ -114,7 +114,7 @@ int FUN_0055A280(void)
 CUnknown0055A290::CUnknown0055A290(void)
 {
     m_poConnection = new clConnectElem(0x2A, 30, 4, 9, 0);
-    FUN_0056C820();
+    NET_fn_bInitClock();
     m_iUnknown4C = -30000;
     m_pfnUnknown78 = NULL;
     m_pfnUnknown7C = NULL;
@@ -135,7 +135,7 @@ CUnknown0055A290::CUnknown0055A290(void)
 /* 0x0055A710 */
 CUnknown0055A290::~CUnknown0055A290()
 {
-    m_poConnection->FUN_0056CCF0();
+    m_poConnection->fn_bClose();
     delete m_poConnection;
 }
 
@@ -144,16 +144,16 @@ int CUnknown0055A290::FUN_0055A860(const char *szAddress, unsigned int uiPort)
 {
     if (uiPort < 0x400)
         return -7;
-    if (!CUnknown0056DC80::FUN_0056E9C0(szAddress))
+    if (!clConnectSocket::fn_bIsAddress(szAddress))
         return -14;
     if (m_bConnected)
         return -10;
     m_oPlayers.clear();
-    m_poConnection->FUN_0056CDA0();
-    if (!m_poConnection->FUN_0056CCA0(szAddress, uiPort))
+    m_poConnection->fn_bEmptyQueues();
+    if (!m_poConnection->fn_bConnect(szAddress, uiPort))
         return -6;
     m_bConnected = true;
-    m_iUnknown54 = FUN_0056C850();
+    m_iUnknown54 = NET_fn_iGetClock();
     return 1;
 }
 
@@ -162,10 +162,10 @@ int CUnknown0055A290::FUN_0055A8F0(void)
 {
     if (m_bConnected)
     {
-        m_poConnection->FUN_0056CCF0();
+        m_poConnection->fn_bClose();
         m_bConnected = false;
         m_oPlayers.clear();
-        m_poConnection->FUN_0056CDA0();
+        m_poConnection->fn_bEmptyQueues();
         return 1;
     }
     return -6;
@@ -184,7 +184,7 @@ int CUnknown0055A290::FUN_0055A930(unsigned char ucType, unsigned char ucFlags, 
     if (p_vData)
         memcpy(p_cData + 1, p_vData, iSize);
     ucUnknown |= ucFlags;
-    m_poConnection->FUN_0056CE70(4, m_uwId, ucUnknown, p_cData, iSize + 1);
+    m_poConnection->fn_bSendGameData(4, m_uwId, ucUnknown, p_cData, iSize + 1);
     NET_fn_vFree(p_cData);
     return 1;
 }
@@ -198,7 +198,7 @@ int CUnknown0055A290::FUN_0055A9C0(void)
     unsigned char  ucUnknown;
     clGameMessage *po_Message;
 
-    while ((po_Message = (clGameMessage *)m_poConnection->FUN_0056D110(&ucUnknown)) != NULL)
+    while ((po_Message = (clGameMessage *)m_poConnection->fn_poReceive(&ucUnknown)) != NULL)
     {
         if (po_Message->m_ucType != 0x3A && po_Message->m_ucType != 0x3B)
         {
@@ -242,14 +242,14 @@ int CUnknown0055A290::FUN_0055A9C0(void)
 /* 0x0055AB60 */
 int CUnknown0055A290::FUN_0055AB60(void)
 {
-    if (m_bConnected && !m_poConnection->FUN_0056CD00())
+    if (m_bConnected && !m_poConnection->fn_bUpdate())
     {
         m_bConnected = false;
         if (m_pfnUnknown84)
             m_pfnUnknown84();
     }
 
-    int iTime = FUN_0056C850();
+    int iTime = NET_fn_iGetClock();
 
     if (m_bUnknown50 && iTime - m_iUnknown4C > m_iUnknown68 && !m_bUnknown51)
     {
@@ -355,7 +355,7 @@ int CUnknown0055A290::FUN_0055AD50(const unsigned char *p_ucData, int iSize)
     m_bUnknown51 = false;
     m_bUnknown52 = true;
     memcpy(&m_stTime, p_ucData, iSize);
-    m_iUnknown48 = FUN_0056C850();
+    m_iUnknown48 = NET_fn_iGetClock();
 
     int iDelay = (m_iUnknown48 - m_iUnknown4C) / 2;
 

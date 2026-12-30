@@ -2,15 +2,15 @@
 #include <iostream>
 
 /* 0x0056D160 */
-clConnectList::clConnectList(int iFlags, int iUnknown18, unsigned char ucUnknown1C, unsigned char ucUnknown1D, int iUnknown20)
+clConnectList::clConnectList(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)
 {
     iFlags |= 0x10;
-    m_iUnknown18 = iUnknown18;
-    m_ucUnknown1C = ucUnknown1C;
-    m_ucUnknown1D = ucUnknown1D;
-    m_iUnknown20 = iUnknown20;
+    m_iKeepAliveTime = iKeepAliveTime;
+    m_ucSender = ucSender;
+    m_ucReceiver = ucReceiver;
+    m_iTimeout = iTimeout;
     m_iFlags = iFlags;
-    m_poSocket = new CUnknown0056DC80(iFlags, iUnknown18, ucUnknown1C, ucUnknown1D, iUnknown20);
+    m_poSocket = new clConnectSocket(iFlags, iKeepAliveTime, ucSender, ucReceiver, iTimeout);
 }
 
 /* 0x0056D280 */
@@ -20,21 +20,21 @@ clConnectList::~clConnectList()
 }
 
 /* 0x0056D410 */
-int clConnectList::FUN_0056D410(unsigned short uwPort, int iMode)
+int clConnectList::fn_iListen(unsigned short uwPort, int iMode)
 {
-    return m_poSocket->FUN_0056E2A0(uwPort, iMode);
+    return m_poSocket->fn_iListen(uwPort, iMode);
 }
 
 /* 0x0056D420 */
-int clConnectList::FUN_0056D420(int iIdOffset)
+int clConnectList::fn_iAccept(int iIdOffset)
 {
     clTCPClient   *po_Client;
     clConnectElem *po_Elem;
 
-    po_Client = m_poSocket->FUN_0056E3D0();
+    po_Client = m_poSocket->fn_poAccept();
     if (po_Client)
     {
-        po_Elem = new clConnectElem(2, po_Client, m_poSocket, m_iUnknown18, m_ucUnknown1C, m_ucUnknown1D, m_iUnknown20, iIdOffset);
+        po_Elem = new clConnectElem(2, po_Client, m_poSocket, m_iKeepAliveTime, m_ucSender, m_ucReceiver, m_iTimeout, iIdOffset);
         insert(value_type(po_Elem->m_iId, po_Elem));
         return po_Elem->m_iId;
     }
@@ -42,13 +42,13 @@ int clConnectList::FUN_0056D420(int iIdOffset)
 }
 
 /* 0x0056D5F0 */
-int clConnectList::FUN_0056D5F0(void)
+int clConnectList::fn_iUpdate(void)
 {
     int iId;
 
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
-        if (!(*oIt).second->FUN_0056CD00())
+        if (!(*oIt).second->fn_bUpdate())
         {
             iId = (*oIt).first;
             erase(oIt);
@@ -59,7 +59,7 @@ int clConnectList::FUN_0056D5F0(void)
 }
 
 /* 0x0056D660 */
-bool clConnectList::FUN_0056D660(int iId)
+bool clConnectList::fn_bRemove(int iId)
 {
     iterator oIt = find(iId);
 
@@ -72,7 +72,7 @@ bool clConnectList::FUN_0056D660(int iId)
 }
 
 /* 0x0056D6C0 */
-bool clConnectList::FUN_0056D6C0(int iId, char *szAddress)
+bool clConnectList::fn_bGetAddress(int iId, char *szAddress)
 {
     iterator oIt = find(iId);
 
@@ -88,13 +88,13 @@ bool clConnectList::FUN_0056D6C0(int iId, char *szAddress)
 }
 
 /* 0x0056D740 */
-clMessage *clConnectList::FUN_0056D740(int *p_iId)
+clMessage *clConnectList::fn_poReceiveByTCP(int *p_iId)
 {
     clMessage *po_Message;
 
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
-        po_Message = (*oIt).second->FUN_0056D0B0();
+        po_Message = (*oIt).second->fn_poReceiveByTCP();
         if (po_Message)
         {
             *p_iId = (*oIt).second->m_iId;
@@ -105,22 +105,22 @@ clMessage *clConnectList::FUN_0056D740(int *p_iId)
 }
 
 /* 0x0056D7A0 */
-clMessage *clConnectList::FUN_0056D7A0(int *p_iId)
+clMessage *clConnectList::fn_poReceiveByUDP(int *p_iId)
 {
     unsigned long  ulAddress = 0;
     unsigned short uwPort = 0;
-    int            iUnknown0;
-    int            iUnknown1;
+    int            iPeerTime;
+    int            iOwnTime;
     clConnectElem *po_Elem;
     clMessage     *po_Message;
 
-    po_Message = m_poSocket->FUN_0056E5C0(&iUnknown0, &iUnknown1, &ulAddress, &uwPort);
+    po_Message = m_poSocket->fn_poReceiveByUDP(&iPeerTime, &iOwnTime, &ulAddress, &uwPort);
     if (po_Message)
     {
-        po_Elem = FUN_0056D8F0(ulAddress, uwPort);
+        po_Elem = fn_poFind(ulAddress, uwPort);
         if (po_Elem)
         {
-            po_Elem->FUN_0056D140(iUnknown1, iUnknown0);
+            po_Elem->fn_vSetPeerTime(iOwnTime, iPeerTime);
             *p_iId = po_Elem->m_iId;
             return po_Message;
         }
@@ -128,7 +128,7 @@ clMessage *clConnectList::FUN_0056D7A0(int *p_iId)
     }
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
-        po_Message = (*oIt).second->FUN_0056D0C0();
+        po_Message = (*oIt).second->fn_poReceiveByUDP();
         if (po_Message)
         {
             *p_iId = (*oIt).second->m_iId;
@@ -139,38 +139,38 @@ clMessage *clConnectList::FUN_0056D7A0(int *p_iId)
 }
 
 /* 0x0056D880 */
-clMessage *clConnectList::FUN_0056D880(int *p_iId, unsigned char *p_ucUnknown)
+clMessage *clConnectList::fn_poReceive(int *p_iId, unsigned char *p_ucWay)
 {
     clMessage *po_Message;
 
-    po_Message = FUN_0056D740(p_iId);
-    *p_ucUnknown = 2;
+    po_Message = fn_poReceiveByTCP(p_iId);
+    *p_ucWay = 2;
     if (po_Message == NULL)
     {
-        *p_ucUnknown = 8;
-        po_Message = FUN_0056D7A0(p_iId);
+        *p_ucWay = 8;
+        po_Message = fn_poReceiveByUDP(p_iId);
     }
     return po_Message;
 }
 
 /* 0x0056D8B0 */
-bool clConnectList::FUN_0056D8B0(int iId, clGameMessage *po_Message)
+bool clConnectList::fn_bSendGameMessage(int iId, clGameMessage *po_Message)
 {
     iterator oIt = find(iId);
 
     if (oIt != end())
     {
-        if (po_Message->m_ucUnknownA & 0x20)
-            (*oIt).second->FUN_0056CF50(po_Message);
+        if (po_Message->m_ucPriority & 0x20)
+            (*oIt).second->fn_bSendGameMessage(po_Message);
         else
-            (*oIt).second->FUN_0056CF50(po_Message);
+            (*oIt).second->fn_bSendGameMessage(po_Message);
         return true;
     }
     return false;
 }
 
 /* 0x0056D8F0 */
-clConnectElem *clConnectList::FUN_0056D8F0(unsigned long ulAddress, unsigned short uwPort)
+clConnectElem *clConnectList::fn_poFind(unsigned long ulAddress, unsigned short uwPort)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {

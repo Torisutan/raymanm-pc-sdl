@@ -4,11 +4,11 @@
 #include "NET/netsession.h"
 
 /* 0x005727C0 */
-clRcvElement::clRcvElement(unsigned char ucUnknown4, unsigned char ucUnknown5, short wUnknown6, clMessage *po_Message)
+clRcvElement::clRcvElement(unsigned char ucKind, unsigned char ucPriority, short wSender, clMessage *po_Message)
 {
-    m_ucUnknown4 = ucUnknown4;
-    m_ucUnknown5 = ucUnknown5;
-    m_wUnknown6 = wUnknown6;
+    m_ucKind = ucKind;
+    m_ucPriority = ucPriority;
+    m_wSender = wSender;
     m_poMessage = po_Message;
 }
 
@@ -25,7 +25,7 @@ clRcvMsgQueue::clRcvMsgQueue(void)
 }
 
 /* 0x00572880 */
-bool clRcvMsgQueue::FUN_00572880(short wSender, const char *p_cData)
+bool clRcvMsgQueue::fn_bAddMessage(short wSender, const char *p_cData)
 {
     clMessage    *po_Message;
     clRcvElement *po_New;
@@ -40,13 +40,13 @@ bool clRcvMsgQueue::FUN_00572880(short wSender, const char *p_cData)
     unsigned char ucElementPriority;
     iterator      oIt;
 
-    switch (FUN_0056FDB0(p_cData))
+    switch (NET_fn_ucGetHeadKind(p_cData))
     {
         case 0:
-            po_Message = FUN_00570440((char *)p_cData);
+            po_Message = NET_fn_poReadGSMessage((char *)p_cData);
             break;
         case 1:
-            po_Message = FUN_00572360((char *)p_cData);
+            po_Message = NET_fn_poReadGameMessage((char *)p_cData);
             break;
         default:
             po_Message = NULL;
@@ -54,21 +54,21 @@ bool clRcvMsgQueue::FUN_00572880(short wSender, const char *p_cData)
     }
     if (!po_Message)
     {
-        FUN_00576520("Erreur decodage message\n");
+        NET_fn_vPrintDebug("Erreur decodage message\n");
         return false;
     }
-    po_New = new clRcvElement(po_Message->m_ucUnknown8, po_Message->m_ucUnknownA, wSender, po_Message);
-    ucPriority = po_Message->m_ucUnknownA & 0x1F;
-    bLast = (po_Message->m_ucUnknownA & 0x20) > 0;
+    po_New = new clRcvElement(po_Message->m_ucKind, po_Message->m_ucPriority, wSender, po_Message);
+    ucPriority = po_Message->m_ucPriority & 0x1F;
+    bLast = (po_Message->m_ucPriority & 0x20) > 0;
     bDone = false;
     for (oIt = begin(); oIt != end() && !bDone;)
     {
         po_Element = *oIt;
-        bSame = po_Message->m_ucUnknown8 == po_Element->m_ucUnknown4;
-        ucElementPriority = po_Element->m_ucUnknown5 & 0x1F;
+        bSame = po_Message->m_ucKind == po_Element->m_ucKind;
+        ucElementPriority = po_Element->m_ucPriority & 0x1F;
         bSame &= ucPriority == ucElementPriority;
-        bSame &= wSender == po_Element->m_wUnknown6;
-        bElementLast = (po_Element->m_ucUnknown5 & 0x20) > 0;
+        bSame &= wSender == po_Element->m_wSender;
+        bElementLast = (po_Element->m_ucPriority & 0x20) > 0;
         if (bElementLast & bSame)
         {
             oIt = erase(oIt);
@@ -83,14 +83,14 @@ bool clRcvMsgQueue::FUN_00572880(short wSender, const char *p_cData)
     for (oIt = begin(); oIt != end() && !bDone; ++oIt)
     {
         po_Element = *oIt;
-        ucElementPriority = po_Element->m_ucUnknown5 & 0x1F;
-        bElementLast = (po_Element->m_ucUnknown5 & 0x20) > 0;
+        ucElementPriority = po_Element->m_ucPriority & 0x1F;
+        bElementLast = (po_Element->m_ucPriority & 0x20) > 0;
         bBefore = ucPriority > ucElementPriority;
         if (!bBefore && ucPriority == ucElementPriority)
         {
             bBefore = bLast > bElementLast;
             if (!bBefore && bLast == bElementLast)
-                bBefore = wSender > po_Element->m_wUnknown6;
+                bBefore = wSender > po_Element->m_wSender;
         }
         if (bFound)
         {
@@ -110,7 +110,7 @@ bool clRcvMsgQueue::FUN_00572880(short wSender, const char *p_cData)
 }
 
 /* 0x00572AA0 */
-clMessage *clRcvMsgQueue::FUN_00572AA0(void)
+clMessage *clRcvMsgQueue::fn_poGetMessage(void)
 {
     if (!empty())
     {
@@ -125,11 +125,11 @@ clMessage *clRcvMsgQueue::FUN_00572AA0(void)
 }
 
 /* 0x00572AF0 */
-clSendElement::clSendElement(unsigned char ucUnknown4, unsigned char ucUnknown5, short wUnknown6, char *p_cData, int iSize)
+clSendElement::clSendElement(unsigned char ucKind, unsigned char ucPriority, short wSender, char *p_cData, int iSize)
 {
-    m_ucUnknown4 = ucUnknown4;
-    m_ucUnknown5 = ucUnknown5;
-    m_wUnknown6 = wUnknown6;
+    m_ucKind = ucKind;
+    m_ucPriority = ucPriority;
+    m_wSender = wSender;
     m_p_cData = p_cData;
     m_iSize = iSize;
 }
@@ -147,7 +147,7 @@ clSendMsgQueue::clSendMsgQueue(void)
 }
 
 /* 0x00572BB0 */
-bool clSendMsgQueue::FUN_00572BB0(short wSender, clMessage *po_Message)
+bool clSendMsgQueue::fn_bAddMessage(short wSender, clMessage *po_Message)
 {
     char          *p_cData;
     int            iSize;
@@ -163,19 +163,19 @@ bool clSendMsgQueue::FUN_00572BB0(short wSender, clMessage *po_Message)
     unsigned char  ucElementPriority;
     iterator       oIt;
 
-    p_cData = po_Message->fv_p_cUnknown1(&iSize);
-    po_New = new clSendElement(po_Message->m_ucUnknown8, po_Message->m_ucUnknownA, wSender, p_cData, iSize);
-    ucPriority = po_Message->m_ucUnknownA & 0x1F;
-    bLast = (po_Message->m_ucUnknownA & 0x20) > 0;
+    p_cData = po_Message->fv_p_cWrite(&iSize);
+    po_New = new clSendElement(po_Message->m_ucKind, po_Message->m_ucPriority, wSender, p_cData, iSize);
+    ucPriority = po_Message->m_ucPriority & 0x1F;
+    bLast = (po_Message->m_ucPriority & 0x20) > 0;
     bDone = false;
     for (oIt = begin(); oIt != end() && !bDone;)
     {
         po_Element = *oIt;
-        bSame = po_Message->m_ucUnknown8 == po_Element->m_ucUnknown4;
-        ucElementPriority = po_Element->m_ucUnknown5 & 0x1F;
+        bSame = po_Message->m_ucKind == po_Element->m_ucKind;
+        ucElementPriority = po_Element->m_ucPriority & 0x1F;
         bSame &= ucPriority == ucElementPriority;
-        bSame &= wSender == po_Element->m_wUnknown6;
-        bElementLast = (po_Element->m_ucUnknown5 & 0x20) > 0;
+        bSame &= wSender == po_Element->m_wSender;
+        bElementLast = (po_Element->m_ucPriority & 0x20) > 0;
         if (bElementLast & bSame)
         {
             oIt = erase(oIt);
@@ -190,14 +190,14 @@ bool clSendMsgQueue::FUN_00572BB0(short wSender, clMessage *po_Message)
     for (oIt = begin(); oIt != end() && !bDone; ++oIt)
     {
         po_Element = *oIt;
-        ucElementPriority = po_Element->m_ucUnknown5 & 0x1F;
-        bElementLast = (po_Element->m_ucUnknown5 & 0x20) > 0;
+        ucElementPriority = po_Element->m_ucPriority & 0x1F;
+        bElementLast = (po_Element->m_ucPriority & 0x20) > 0;
         bBefore = ucPriority > ucElementPriority;
         if (!bBefore && ucPriority == ucElementPriority)
         {
             bBefore = bLast > bElementLast;
             if (!bBefore && bLast == bElementLast)
-                bBefore = wSender >= po_Element->m_wUnknown6;
+                bBefore = wSender >= po_Element->m_wSender;
         }
         if (bFound && !bBefore)
         {
@@ -214,7 +214,7 @@ bool clSendMsgQueue::FUN_00572BB0(short wSender, clMessage *po_Message)
 }
 
 /* 0x00572DB0 */
-char *clSendMsgQueue::FUN_00572DB0(int iMaxSize, int *p_iSize)
+char *clSendMsgQueue::fn_p_cGetData(int iMaxSize, int *p_iSize)
 {
     char    *p_cData = NULL;
     int      iTotal = 0;
@@ -259,7 +259,7 @@ char *clSendMsgQueue::FUN_00572DB0(int iMaxSize, int *p_iSize)
 }
 
 /* 0x00572EA0 */
-bool clSendMsgQueue::FUN_00572EA0(int iSize)
+bool clSendMsgQueue::fn_bRemoveData(int iSize)
 {
     int      iDone = 0;
     iterator oIt = begin();

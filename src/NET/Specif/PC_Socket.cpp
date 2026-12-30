@@ -46,7 +46,7 @@ bool NET_fn_bIsConnectionLost(int iError)
 }
 
 /* 0x005542A0 */
-bool FUN_005542A0(unsigned long *p_ulAddress, unsigned long *p_ulMask)
+bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask)
 {
     SOCKET          hSocket;
     INTERFACE_INFO *a_stInterfaces;

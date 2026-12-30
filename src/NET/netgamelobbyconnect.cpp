@@ -8,7 +8,7 @@ bool CUnknown005684D0::FUN_005684D0(const char *szAddress, int iPort)
 {
     strcpy(m_a132_cServer, szAddress);
     m_iServerPort = iPort;
-    return FUN_0056CCA0(m_a132_cServer, m_iServerPort);
+    return fn_bConnect(m_a132_cServer, m_iServerPort);
 }
 
 /* 0x00568510 */
@@ -18,7 +18,7 @@ bool CUnknown005684D0::FUN_00568510(unsigned char ucType, clDataList *po_Data)
 
     if (g_poUnknown00766240->m_poLog)
         g_poUnknown00766240->m_poLog->FUN_0056EEA0(5, "ARENA", "DEBUG", "SEND", po_Message);
-    FUN_0056CE50(po_Message);
+    fn_bSendMessage(po_Message);
     delete po_Message;
     return true;
 }

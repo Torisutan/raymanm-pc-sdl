@@ -3,7 +3,7 @@
 #include "NET/netsession.h"
 
 /* 0x0056DC80 */
-CUnknown0056DC80::CUnknown0056DC80(int iFlags, int iUnknown34, unsigned char ucUnknown38, unsigned char ucUnknown39, int iTimeout)
+clConnectSocket::clConnectSocket(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)
 {
     m_iFlags = iFlags;
     if (iFlags & 0x10)
@@ -11,7 +11,7 @@ CUnknown0056DC80::CUnknown0056DC80(int iFlags, int iUnknown34, unsigned char ucU
         if (iFlags & 2)
         {
             m_poProtocol = new clTCPServer;
-            m_poProtocol->FUN_005759A0(iTimeout);
+            m_poProtocol->fn_bSetTimeout(iTimeout);
         }
     }
     else
@@ -19,57 +19,57 @@ CUnknown0056DC80::CUnknown0056DC80(int iFlags, int iUnknown34, unsigned char ucU
         if (iFlags & 2)
         {
             m_poProtocol = new clTCPClient;
-            m_poProtocol->FUN_005759A0(iTimeout);
+            m_poProtocol->fn_bSetTimeout(iTimeout);
         }
     }
     if (iFlags & 8)
-        m_poUDP = new CUnknown005545F0;
+        m_poUDP = new clUDPSocket;
     else
         m_poUDP = NULL;
-    m_bUnknown40 = iUnknown34 > 0 ? true : false;
+    m_bKeepAlive = iKeepAliveTime > 0 ? true : false;
     fn_vSetTimeInlined();
-    m_iUnknown34 = iUnknown34;
-    m_ucUnknown38 = ucUnknown38;
-    m_ucUnknown39 = ucUnknown39;
+    m_iKeepAliveTime = iKeepAliveTime;
+    m_ucSender = ucSender;
+    m_ucReceiver = ucReceiver;
 }
 
 /* 0x0056DFD0 */
-CUnknown0056DC80::CUnknown0056DC80(int iFlags, clTCPClient *po_Client, int iUnknown34, unsigned char ucUnknown38, unsigned char ucUnknown39, int iTimeout)
+clConnectSocket::clConnectSocket(int iFlags, clTCPClient *po_Client, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)
 {
     m_iFlags = iFlags;
-    m_bUnknown40 = iUnknown34 > 0 ? true : false;
+    m_bKeepAlive = iKeepAliveTime > 0 ? true : false;
     m_iTime = time(NULL);
-    m_iUnknown34 = iUnknown34;
-    m_ucUnknown38 = ucUnknown38;
-    m_ucUnknown39 = ucUnknown39;
+    m_iKeepAliveTime = iKeepAliveTime;
+    m_ucSender = ucSender;
+    m_ucReceiver = ucReceiver;
     m_poProtocol = po_Client;
     m_poUDP = NULL;
-    m_poProtocol->FUN_005759A0(iTimeout);
+    m_poProtocol->fn_bSetTimeout(iTimeout);
 }
 
 /* 0x0056E0A0 */
-CUnknown0056DC80::~CUnknown0056DC80()
+clConnectSocket::~clConnectSocket()
 {
-    FUN_0056E3F0();
+    fn_bClose();
     delete m_poProtocol;
     delete m_poUDP;
 }
 
 /* 0x0056E1B0 */
-bool CUnknown0056DC80::FUN_0056E1B0(const char *szAddress, unsigned short uwPort)
+bool clConnectSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
 {
     bool bOk;
 
     if (!(m_iFlags & 0x10) && (m_iFlags & 2))
     {
-        bOk = ((clTCPClient *)m_poProtocol)->FUN_00575D60(szAddress, uwPort);
+        bOk = ((clTCPClient *)m_poProtocol)->fn_bConnect(szAddress, uwPort);
         if (bOk)
         {
             if (m_poUDP)
-                bOk &= m_poUDP->FUN_00554A60(szAddress, uwPort + 1);
+                bOk &= m_poUDP->fn_bConnect(szAddress, uwPort + 1);
             if (!bOk)
             {
-                FUN_0056E3F0();
+                fn_bClose();
                 return false;
             }
             return true;
@@ -79,7 +79,7 @@ bool CUnknown0056DC80::FUN_0056E1B0(const char *szAddress, unsigned short uwPort
 }
 
 /* 0x0056E2A0 */
-int CUnknown0056DC80::FUN_0056E2A0(unsigned short uwPort, int iMode)
+int clConnectSocket::fn_iListen(unsigned short uwPort, int iMode)
 {
     unsigned short uwTCPPort;
     unsigned short uwUDPPort;
@@ -93,31 +93,31 @@ int CUnknown0056DC80::FUN_0056E2A0(unsigned short uwPort, int iMode)
             switch (iMode)
             {
             case 1:
-                while (!((clTCPServer *)m_poProtocol)->FUN_00575E50(uwTCPPort))
+                while (!((clTCPServer *)m_poProtocol)->fn_bListen(uwTCPPort))
                 {
                     if (uwTCPPort >= 0xFFFF)
                         uwTCPPort = 0x401;
                     else
                         uwTCPPort++;
                 }
-                FUN_00576520("TCP port %d reserved\n", uwTCPPort);
+                NET_fn_vPrintDebug("TCP port %d reserved\n", uwTCPPort);
                 uwUDPPort = uwTCPPort + 1;
                 break;
             case 2:
-                if (!((clTCPServer *)m_poProtocol)->FUN_00575E50(uwPort))
+                if (!((clTCPServer *)m_poProtocol)->fn_bListen(uwPort))
                     return -1;
                 break;
             }
             if (m_poUDP == NULL)
                 break;
-            FUN_00576520("Trying to reserve UPD port %d\n", uwUDPPort);
-            if (m_poUDP->FUN_005546B0(uwUDPPort))
+            NET_fn_vPrintDebug("Trying to reserve UPD port %d\n", uwUDPPort);
+            if (m_poUDP->fn_bOpen(uwUDPPort))
                 break;
             switch (iMode)
             {
             case 1:
-                m_poProtocol->FUN_00575BA0();
-                FUN_00576520("TCP port %d closed\n", uwTCPPort);
+                m_poProtocol->fn_bClose();
+                NET_fn_vPrintDebug("TCP port %d closed\n", uwTCPPort);
                 uwTCPPort = uwUDPPort + 1;
                 continue;
             case 2:
@@ -126,50 +126,50 @@ int CUnknown0056DC80::FUN_0056E2A0(unsigned short uwPort, int iMode)
             break;
         }
         if (m_poProtocol)
-            FUN_00576520("Port %d reserved for TCP connections\n", uwTCPPort);
+            NET_fn_vPrintDebug("Port %d reserved for TCP connections\n", uwTCPPort);
         if (m_poUDP)
-            FUN_00576520("Port %d reserved for UDP connections\n", uwUDPPort);
+            NET_fn_vPrintDebug("Port %d reserved for UDP connections\n", uwUDPPort);
         return uwTCPPort;
     }
     return -1;
 }
 
 /* 0x0056E3D0 */
-clTCPClient *CUnknown0056DC80::FUN_0056E3D0(void)
+clTCPClient *clConnectSocket::fn_poAccept(void)
 {
     if (!(m_iFlags & 0x12))
         return NULL;
-    return ((clTCPServer *)m_poProtocol)->FUN_00576130();
+    return ((clTCPServer *)m_poProtocol)->fn_poAccept();
 }
 
 /* 0x0056E3F0 */
-bool CUnknown0056DC80::FUN_0056E3F0(void)
+bool clConnectSocket::fn_bClose(void)
 {
-    m_poProtocol->FUN_00575BA0();
+    m_poProtocol->fn_bClose();
     if (m_poUDP)
-        m_poUDP->FUN_00554F10();
+        m_poUDP->fn_bClose();
     return true;
 }
 
 /* 0x0056E410 */
-bool CUnknown0056DC80::FUN_0056E410(clMessage *po_Message)
+bool clConnectSocket::fn_bSendByTCP(clMessage *po_Message)
 {
     if (po_Message == NULL)
         return false;
-    switch (po_Message->m_ucUnknown8)
+    switch (po_Message->m_ucKind)
     {
     case 0:
-        m_oToSend.FUN_00572BB0(0, po_Message);
+        m_oToSend.fn_bAddMessage(0, po_Message);
         break;
     case 1:
-        m_oToSend.FUN_00572BB0(((clGameMessage *)po_Message)->m_wSender, po_Message);
+        m_oToSend.fn_bAddMessage(((clGameMessage *)po_Message)->m_wSender, po_Message);
         break;
     }
     return true;
 }
 
 /* 0x0056E450 */
-bool CUnknown0056DC80::FUN_0056E450(clMessage *po_Message, int iUnknown1, int iUnknown2, unsigned long ulAddress, unsigned short uwPort)
+bool clConnectSocket::fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerTime, unsigned long ulAddress, unsigned short uwPort)
 {
     clGameMessage *po_Game;
     clGameMessage *po_New;
@@ -179,11 +179,11 @@ bool CUnknown0056DC80::FUN_0056E450(clMessage *po_Message, int iUnknown1, int iU
 
     if (m_poUDP && po_Message)
     {
-        po_Message->m_ucUnknownA |= 0x1F;
-        switch (po_Message->m_ucUnknown8)
+        po_Message->m_ucPriority |= 0x1F;
+        switch (po_Message->m_ucKind)
         {
         case 0:
-            m_oToSend.FUN_00572BB0(0, po_Message);
+            m_oToSend.fn_bAddMessage(0, po_Message);
             break;
         case 1:
             if (m_poUDP)
@@ -191,14 +191,14 @@ bool CUnknown0056DC80::FUN_0056E450(clMessage *po_Message, int iUnknown1, int iU
                 po_Game = (clGameMessage *)po_Message;
                 iSize = po_Game->m_iSize;
                 p_iBuffer = (int *)NET_fn_p_vMalloc(iSize + 8);
-                p_iBuffer[0] = iUnknown1;
-                p_iBuffer[1] = iUnknown2;
+                p_iBuffer[0] = iTime;
+                p_iBuffer[1] = iPeerTime;
                 memcpy(&p_iBuffer[2], po_Game->m_p_ucData, iSize);
                 iSize += 8;
-                po_New = new clGameMessage(po_Game->m_wSender, po_Game->m_ucType, po_Game->m_ucUnknownA, (char *)p_iBuffer, iSize);
+                po_New = new clGameMessage(po_Game->m_wSender, po_Game->m_ucType, po_Game->m_ucPriority, (char *)p_iBuffer, iSize);
                 NET_fn_vFree(p_iBuffer);
-                p_cData = po_New->fv_p_cUnknown1(&iSize);
-                m_poUDP->FUN_00554F20(p_cData, iSize, ulAddress, uwPort);
+                p_cData = po_New->fv_p_cWrite(&iSize);
+                m_poUDP->fn_bSend(p_cData, iSize, ulAddress, uwPort);
                 NET_fn_vFree(p_cData);
                 delete po_New;
                 return true;
@@ -210,21 +210,21 @@ bool CUnknown0056DC80::FUN_0056E450(clMessage *po_Message, int iUnknown1, int iU
 }
 
 /* 0x0056E5A0 */
-clMessage *CUnknown0056DC80::FUN_0056E5A0(unsigned char *p_ucUnknown)
+clMessage *clConnectSocket::fn_poReceiveByTCP(unsigned char *p_ucKind)
 {
     clMessage *po_Message;
 
-    po_Message = m_oReceived.FUN_00572AA0();
+    po_Message = m_oReceived.fn_poGetMessage();
     if (po_Message)
     {
-        *p_ucUnknown = po_Message->m_ucUnknown8;
+        *p_ucKind = po_Message->m_ucKind;
         return po_Message;
     }
     return NULL;
 }
 
 /* 0x0056E5C0 */
-clMessage *CUnknown0056DC80::FUN_0056E5C0(int *p_iUnknown0, int *p_iUnknown1, unsigned long *p_ulAddress, unsigned short *p_uwPort)
+clMessage *clConnectSocket::fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime, unsigned long *p_ulAddress, unsigned short *p_uwPort)
 {
     clGameMessage *po_Game;
     clMessage     *po_Message;
@@ -234,19 +234,19 @@ clMessage *CUnknown0056DC80::FUN_0056E5C0(int *p_iUnknown0, int *p_iUnknown1, un
 
     if (m_poUDP)
     {
-        p_cData = m_poUDP->FUN_00555050(p_ulAddress, p_uwPort, &iSize);
+        p_cData = m_poUDP->fn_p_cReceive(p_ulAddress, p_uwPort, &iSize);
         if (p_cData)
         {
-            switch (FUN_0056FDB0(p_cData))
+            switch (NET_fn_ucGetHeadKind(p_cData))
             {
             case 0:
-                po_Message = FUN_00570440(p_cData);
+                po_Message = NET_fn_poReadGSMessage(p_cData);
                 NET_fn_vFree(p_cData);
                 return po_Message;
             case 1:
-                po_Game = FUN_00572360(p_cData);
-                *p_iUnknown0 = ((int *)po_Game->m_p_ucData)[0];
-                *p_iUnknown1 = ((int *)po_Game->m_p_ucData)[1];
+                po_Game = NET_fn_poReadGameMessage(p_cData);
+                *p_iPeerTime = ((int *)po_Game->m_p_ucData)[0];
+                *p_iOwnTime = ((int *)po_Game->m_p_ucData)[1];
                 p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize - 8);
                 po_Game->m_iSize -= 8;
                 memcpy(p_ucData, po_Game->m_p_ucData + 8, po_Game->m_iSize);
@@ -262,32 +262,32 @@ clMessage *CUnknown0056DC80::FUN_0056E5C0(int *p_iUnknown0, int *p_iUnknown1, un
 }
 
 /* 0x0056E690 */
-bool CUnknown0056DC80::FUN_0056E690(void)
+bool clConnectSocket::fn_bUpdate(void)
 {
     if (m_poProtocol)
     {
         if (!m_poProtocol->m_bConnected)
             return false;
-        if (!m_poProtocol->FUN_00575A60())
+        if (!m_poProtocol->fn_bSendWaiting())
             return false;
-        if (!m_poProtocol->FUN_005759B0())
+        if (!m_poProtocol->fn_bReceive())
         {
-            FUN_0056E3F0();
+            fn_bClose();
             return false;
         }
-        if (!FUN_0056E890())
+        if (!fn_bReadMessages())
             return false;
-        FUN_0056E930();
+        fn_bWriteMessages();
 
         int iIdleTime = m_poProtocol->fn_iGetIdleTimeInlined();
 
-        if (iIdleTime > m_iUnknown34 && m_bUnknown40)
+        if (iIdleTime > m_iKeepAliveTime && m_bKeepAlive)
         {
             clDataList   oList;
             clGSMessage *po_Message;
 
-            po_Message = new clGSMessage(0x3A, 0, m_ucUnknown38, m_ucUnknown39, &oList);
-            FUN_0056E410(po_Message);
+            po_Message = new clGSMessage(0x3A, 0, m_ucSender, m_ucReceiver, &oList);
+            fn_bSendByTCP(po_Message);
             delete po_Message;
         }
 
@@ -305,7 +305,7 @@ bool CUnknown0056DC80::FUN_0056E690(void)
 }
 
 /* 0x0056E890 */
-bool CUnknown0056DC80::FUN_0056E890(void)
+bool clConnectSocket::fn_bReadMessages(void)
 {
     char  a8_cHead[8];
     char *p_cData;
@@ -319,20 +319,20 @@ bool CUnknown0056DC80::FUN_0056E890(void)
             return true;
         if (iNb > 7)
             iNb = 7;
-        if (!m_poProtocol->m_oReceived.FUN_00576860(iNb, a8_cHead))
+        if (!m_poProtocol->m_oReceived.fn_bPeek(iNb, a8_cHead))
             return true;
-        iSize = FUN_004B0A70(a8_cHead);
-        if (!FUN_00570100(a8_cHead, iNb))
+        iSize = NET_fn_iGetHeadSize(a8_cHead);
+        if (!NET_fn_bIsHeadValid(a8_cHead, iNb))
             return false;
         if (m_poProtocol->m_oReceived.m_iSize < iSize)
             return true;
         p_cData = (char *)NET_fn_p_vMalloc(iSize);
-        if (!m_poProtocol->m_oReceived.FUN_005767D0(iSize, p_cData))
+        if (!m_poProtocol->m_oReceived.fn_bRead(iSize, p_cData))
         {
             NET_fn_vFree(p_cData);
             return false;
         }
-        if (!m_oReceived.FUN_00572880(0, p_cData))
+        if (!m_oReceived.fn_bAddMessage(0, p_cData))
         {
             NET_fn_vFree(p_cData);
             return false;
@@ -342,7 +342,7 @@ bool CUnknown0056DC80::FUN_0056E890(void)
 }
 
 /* 0x0056E930 */
-bool CUnknown0056DC80::FUN_0056E930(void)
+bool clConnectSocket::fn_bWriteMessages(void)
 {
     bool  bOk;
     char *p_cData;
@@ -353,17 +353,17 @@ bool CUnknown0056DC80::FUN_0056E930(void)
     bOk = true;
     while (m_oToSend.m_wNb && bOk)
     {
-        p_cData = m_oToSend.FUN_00572DB0(1000, &iSize);
-        bOk = m_poProtocol->FUN_00575AE0(p_cData, iSize);
+        p_cData = m_oToSend.fn_p_cGetData(1000, &iSize);
+        bOk = m_poProtocol->fn_bSend(p_cData, iSize);
         if (bOk)
-            m_oToSend.FUN_00572EA0(iSize);
+            m_oToSend.fn_bRemoveData(iSize);
         NET_fn_vFree(p_cData);
     }
     return true;
 }
 
 /* 0x0056E9A0 */
-bool CUnknown0056DC80::FUN_0056E9A0(void)
+bool clConnectSocket::fn_bEmptyQueues(void)
 {
     m_oToSend.clear();
     m_oReceived.clear();
@@ -371,7 +371,7 @@ bool CUnknown0056DC80::FUN_0056E9A0(void)
 }
 
 /* 0x0056E9C0 */
-bool CUnknown0056DC80::FUN_0056E9C0(const char *szAddress)
+bool clConnectSocket::fn_bIsAddress(const char *szAddress)
 {
     if (inet_addr(szAddress) == INADDR_NONE)
         return gethostbyname(szAddress) != NULL ? true : false;
@@ -379,7 +379,7 @@ bool CUnknown0056DC80::FUN_0056E9C0(const char *szAddress)
 }
 
 /* 0x0056E9F0 */
-void CUnknown0056DC80::FUN_0056E9F0(char *szAddress)
+void clConnectSocket::fn_vGetAddress(char *szAddress)
 {
     if (m_iFlags & 0x10)
         strcpy(szAddress, "");

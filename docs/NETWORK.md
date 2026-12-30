@@ -88,7 +88,7 @@ A LAN game has no thread of its own: all sockets are non-blocking and are read f
 | Clock | Used for |
 |---|---|
 | `clock()` (`NET_fn_ulGetTicks`) | session time, resending, ping. The client adds an offset, so that both sides have the host's time |
-| `QueryPerformanceCounter`, ms (`FUN_0056C850`, `FUN_0056FD90`) | library: UDP hello, own time in UDP packets |
+| `QueryPerformanceCounter`, ms (`NET_fn_iGetClock`, `NET_fn_iGetTime`) | library: UDP hello, own time in UDP packets |
 | `time(NULL)`, seconds | announcement every 10 s, TCP silence |
 
 All three are virtual in the harness.
@@ -121,7 +121,7 @@ A 3-byte size (big endian), then a list `["counter-address", [type, [values]]]` 
 | 5 | library message: two numbers of 4 bits, data from byte 6 |
 | 5-6 | game message: sender, little endian; data from byte 7 |
 
-The data is scrambled by `FUN_0056FE40` (order and xor, no key). Over UDP the data of a game message starts with two more
+The data is scrambled by `NET_fn_vCryptData` (order and xor, no key). Over UDP the data of a game message starts with two more
 32-bit numbers: the sender's time and the last time it received.
 
 Game message types: 1 to the others, 2 to a group, 3 to one player, 4 to the server, 5 to all. The first data byte is the

@@ -303,11 +303,11 @@ public:
     virtual int  fv_iGetSize(void);
     virtual void fv_vSet(const char *p_cData, int iSize);
     virtual void clear(void);
-    void FUN_00556B00(const tBytes &r_oData);
+    void fn_vCopy(const tBytes &r_oData);
     void fn_vSet(const clDataBin *po_Data)
     {
         if (po_Data != this)
-            FUN_00556B00(*(const tBytes *)po_Data);
+            fn_vCopy(*(const tBytes *)po_Data);
     }
 };
 
@@ -349,25 +349,25 @@ public:
     virtual int  fv_iGetSize(void);
     virtual int  fv_iGetNbElements(void);
     void fn_vRemoveFirstInlined(void) { pop_front(); }
-    void FUN_00557410(const clDataList *po_List);
+    void fn_vCopy(const clDataList *po_List);
     bool fn_bUnknownInlinedHas(unsigned int uiIndex) { return uiIndex < size(); }
-    void FUN_00557C50(const char *szText);
-    void FUN_00557DB0(const void *p_vData, int iSize);
-    void FUN_00557E90(clDataList *po_List);
-    void FUN_00557F70(const int &r_iValue);
-    bool FUN_00557FB0(clDataStr *po_Text, unsigned int uiIndex);
-    bool FUN_005580B0(clDataBin *po_Data, unsigned int uiIndex);
-    bool FUN_00558140(clDataList *po_List, unsigned int uiIndex);
-    bool FUN_005581C0(char *szText, int iIndex);
-    bool FUN_005582D0(char *szText, int iIndex, int iSize);
-    bool FUN_00558410(int *p_iValue, int iIndex);
-    bool FUN_00558520(short *p_wValue, int iIndex);
-    bool FUN_00558630(char *p_cValue, int iIndex);
-    bool FUN_00558740(void *p_vValue, int iSize, int iIndex);
-    bool FUN_00558830(void *p_vValue, int iIndex, unsigned int uiSize);
-    clData *FUN_00558950(unsigned int uiIndex);
-    bool FUN_00558990(clDataStr **p_po_Text, int iIndex);
-    bool FUN_005589D0(clDataBin **p_po_Data, int iIndex);
+    void fn_vAddText(const char *szText);
+    void fn_vAddBytes(const void *p_vData, int iSize);
+    void fn_vAddList(clDataList *po_List);
+    void fn_vAddNumber(const int &r_iValue);
+    bool fn_bGetDataStr(clDataStr *po_Text, unsigned int uiIndex);
+    bool fn_bGetDataBin(clDataBin *po_Data, unsigned int uiIndex);
+    bool fn_bGetList(clDataList *po_List, unsigned int uiIndex);
+    bool fn_bGetText(char *szText, int iIndex);
+    bool fn_bGetTextCut(char *szText, int iIndex, int iSize);
+    bool fn_bGetInt(int *p_iValue, int iIndex);
+    bool fn_bGetShort(short *p_wValue, int iIndex);
+    bool fn_bGetChar(char *p_cValue, int iIndex);
+    bool fn_bGetBytes(void *p_vValue, int iSize, int iIndex);
+    bool fn_bGetBytesCut(void *p_vValue, int iIndex, unsigned int uiSize);
+    clData *fn_poGetData(unsigned int uiIndex);
+    bool fn_bFindDataStr(clDataStr **p_po_Text, int iIndex);
+    bool fn_bFindDataBin(clDataBin **p_po_Data, int iIndex);
 };
 
 class clDataSerialize : public virtual ExtAlloc::OverrideAllocOperators
@@ -375,16 +375,16 @@ class clDataSerialize : public virtual ExtAlloc::OverrideAllocOperators
 public:
     clDataSerialize(void) : m_cOpen('['), m_cClose(']'), m_cText('s'), m_cLong('L'), m_cBytes('b') {}
     virtual ~clDataSerialize() {}
-    bool FUN_00558A10(const clDataBin *po_Source, clDataList *po_List);
-    bool FUN_00558AD0(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
-    bool FUN_00558C70(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
-    bool FUN_00558E20(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
-    bool FUN_00558ED0(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
-    bool FUN_00559020(const clDataList *po_List, clDataBin *po_Dest);
-    bool FUN_00559050(const clDataList *po_List, clDataBin *po_Dest);
-    bool FUN_00559150(const clDataStr *po_Text, clDataBin *po_Dest);
-    bool FUN_00559230(const clDataLong *po_Long, clDataBin *po_Dest);
-    bool FUN_00559370(const clDataBin *po_Data, clDataBin *po_Dest);
+    bool fn_bRead(const clDataBin *po_Source, clDataList *po_List);
+    bool fn_bReadList(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
+    bool fn_bReadText(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
+    bool fn_bReadLong(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
+    bool fn_bReadBytes(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
+    bool fn_bWrite(const clDataList *po_List, clDataBin *po_Dest);
+    bool fn_bWriteList(const clDataList *po_List, clDataBin *po_Dest);
+    bool fn_bWriteText(const clDataStr *po_Text, clDataBin *po_Dest);
+    bool fn_bWriteLong(const clDataLong *po_Long, clDataBin *po_Dest);
+    bool fn_bWriteBytes(const clDataBin *po_Data, clDataBin *po_Dest);
     char m_cOpen;
     char m_cClose;
     char m_cText;
@@ -410,9 +410,9 @@ class CMsgQueue : public virtual ExtAlloc::OverrideAllocOperators
 public:
     CMsgQueue(void);
     virtual ~CMsgQueue();
-    void FUN_005651B0(CCurMessage *po_Message);
-    CCurMessage *FUN_00564D90(unsigned char ucType);
-    unsigned char FUN_00564FD0(void);
+    void fn_vAddMessage(CCurMessage *po_Message);
+    CCurMessage *fn_poGetMessage(unsigned char ucType);
+    unsigned char fn_ucGetFirstType(void);
     ExtAlloc::list<CCurMessage *> m_oMessages;
     SDL_Mutex                    *m_hMutex;
 };
@@ -421,78 +421,78 @@ class clMessage : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     virtual ~clMessage() {}
-    virtual char *fv_p_cUnknown1(int *p_iSize) { return NULL; }
-    virtual void  fv_vUnknown2(std::ostream &r_oStream) {}
-    virtual void  fv_vUnknown3(void) {}
-    unsigned char m_ucUnknown8;
+    virtual char *fv_p_cWrite(int *p_iSize) { return NULL; }
+    virtual void  fv_vPrintTo(std::ostream &r_oStream) {}
+    virtual void  fv_vPrint(void) {}
+    unsigned char m_ucKind;
     unsigned char m_ucType;
-    unsigned char m_ucUnknownA;
+    unsigned char m_ucPriority;
 };
 
 class clGSMessage : public clMessage
 {
 public:
-    clGSMessage(unsigned char ucType, unsigned char ucUnknownA, unsigned char ucUnknownC, unsigned char ucUnknownD, const clDataList *po_Data);
+    clGSMessage(unsigned char ucType, unsigned char ucPriority, unsigned char ucSender, unsigned char ucReceiver, const clDataList *po_Data);
     virtual ~clGSMessage();
-    virtual char *fv_p_cUnknown1(int *p_iSize);
-    virtual void  fv_vUnknown2(std::ostream &r_oStream);
-    virtual void  fv_vUnknown3(void);
-    void FUN_00570680(unsigned short uwType, char *szName);
+    virtual char *fv_p_cWrite(int *p_iSize);
+    virtual void  fv_vPrintTo(std::ostream &r_oStream);
+    virtual void  fv_vPrint(void);
+    void fn_vGetLobbyTypeName(unsigned short uwType, char *szName);
     clDataList *fn_po_UnknownInlinedData(void) { return m_poData; }
-    void FUN_00570A70(unsigned char ucType, char *szName);
-    unsigned char m_ucUnknownC;
-    unsigned char m_ucUnknownD;
+    void fn_vGetTypeName(unsigned char ucType, char *szName);
+    unsigned char m_ucSender;
+    unsigned char m_ucReceiver;
     clDataList   *m_poData;
 };
 
 class clGameMessage : public clMessage
 {
 public:
-    clGameMessage(short wSender, unsigned char ucType, unsigned char ucUnknownA, const char *p_cData, int iSize);
+    clGameMessage(short wSender, unsigned char ucType, unsigned char ucPriority, const char *p_cData, int iSize);
     clGameMessage(const clGameMessage &r_oMessage);
     virtual ~clGameMessage();
-    virtual char *fv_p_cUnknown1(int *p_iSize);
-    virtual void  fv_vUnknown2(std::ostream &r_oStream);
-    virtual void  fv_vUnknown3(void);
-    void FUN_005723D0(unsigned char ucType, char *szName);
-    void FUN_00572490(char *szName);
+    virtual char *fv_p_cWrite(int *p_iSize);
+    virtual void  fv_vPrintTo(std::ostream &r_oStream);
+    virtual void  fv_vPrint(void);
+    void fn_vGetTypeName(unsigned char ucType, char *szName);
+    void fn_vGetEventName(char *szName);
     unsigned char *m_p_ucData;
     int            m_iSize;
     short          m_wSender;
 };
 
-class CUnknown0056DC80;
+class clConnectSocket;
 class clTCPClient;
 
 class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    clConnectElem(int iFlags, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC);
-    clConnectElem(int iFlags, clTCPClient *po_Client, CUnknown0056DC80 *po_Parent, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC, int iIdOffset);
+    clConnectElem(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout);
+    clConnectElem(int iFlags, clTCPClient *po_Client, clConnectSocket *po_Parent, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout, int iIdOffset);
     ~clConnectElem();
-    bool FUN_0056CCA0(const char *szAddress, unsigned short uwPort);
-    bool FUN_0056CCF0(void);
-    bool FUN_0056CD00(void);
-    bool FUN_0056CDA0(void);
-    bool FUN_0056CDC0(unsigned char ucType, unsigned char ucUnknownC, unsigned char ucUnknownD, const clDataList *po_Data);
-    bool FUN_0056CE50(clMessage *po_Message);
-    bool FUN_0056CE70(unsigned char ucType, short wSender, unsigned char ucUnknownA, const char *p_cData, int iSize);
-    bool FUN_0056CF50(clGameMessage *po_Message);
-    clMessage *FUN_0056D0B0(void);
-    clMessage *FUN_0056D0C0(void);
-    clMessage *FUN_0056D110(unsigned char *p_ucUnknown);
-    void FUN_0056D140(int iUnknown30, int iUnknown2C);
-    int                            m_iUnknown4;
-    unsigned char                  m_ucUnknown8;
-    unsigned char                  m_ucUnknown9;
-    int                            m_iUnknownC;
-    CUnknown0056DC80              *m_poSocket;
-    CUnknown0056DC80              *m_poParent;
+    bool fn_bConnect(const char *szAddress, unsigned short uwPort);
+    bool fn_bClose(void);
+    bool fn_bUpdate(void);
+    bool fn_bEmptyQueues(void);
+    bool fn_bSendGSMessage(unsigned char ucType, unsigned char ucSender, unsigned char ucReceiver, const clDataList *po_Data);
+    bool fn_bSendMessage(clMessage *po_Message);
+    bool fn_bSendGameData(unsigned char ucType, short wSender, unsigned char ucPriority, const char *p_cData, int iSize);
+    bool fn_bSendGameMessage(clGameMessage *po_Message);
+    clMessage *fn_poReceiveByTCP(void);
+    clMessage *fn_poReceiveByUDP(void);
+    clMessage *fn_poReceive(unsigned char *p_ucWay);
+    void fn_vSetPeerTime(int iOwnTime, int iPeerTime);
+    int                            m_iKeepAliveTime;
+    unsigned char                  m_ucSender;
+    unsigned char                  m_ucReceiver;
+    int                            m_iTimeout;
+    clConnectSocket               *m_poSocket;
+    clConnectSocket               *m_poParent;
     int                            m_iFlags;
     int                            m_iUnknown1C;
     clPointerList<clGameMessage *> m_oMessages;
-    int                            m_iUnknown2C;
-    int                            m_iUnknown30;
+    int                            m_iPeerTime;
+    int                            m_iPeerTimeReceived;
     int                            m_iUnknown34;
     int                            m_iUnknown38;
     int                            m_iUnknown3C;
@@ -509,13 +509,13 @@ class CConnection : public virtual ExtAlloc::OverrideAllocOperators
 public:
     CConnection(void);
     ~CConnection();
-    bool FUN_005653C0(const char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5);
-    bool FUN_00565490(void);
-    bool FUN_005654C0(void);
-    bool FUN_005654E0(unsigned char ucType, unsigned char ucUnknown1, clDataList *po_Data);
-    CCurMessage *FUN_00565580(void);
-    clConnectElem *m_poUnknown4;
-    int               m_iUnknown8;
+    bool fn_bConnect(const char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5);
+    bool fn_bClose(void);
+    bool fn_bUpdate(void);
+    bool fn_bSend(unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data);
+    CCurMessage *fn_poReceive(void);
+    clConnectElem    *m_poElem;
+    int               m_iId;
     int               m_iUnknownC;
     char              m_a132_cAddress[132];
     int               m_iPort;
@@ -626,12 +626,12 @@ class CConnectionList : public clPointerList<CConnection *>
 public:
     CConnectionList(void);
     virtual ~CConnectionList();
-    bool FUN_00565840(char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iId, int iUnknown5);
-    bool FUN_00565910(int iId);
-    int  FUN_00565960(void);
-    bool FUN_00565990(int iId, unsigned char ucType, unsigned char ucUnknown2, clDataList *po_Data);
-    CCurMessage *FUN_005659C0(void);
-    CConnection *FUN_00565AC0(int iId);
+    bool fn_bAdd(char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5);
+    bool fn_bRemove(int iId);
+    int  fn_iUpdate(void);
+    bool fn_bSend(int iId, unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data);
+    CCurMessage *fn_poReceive(void);
+    CConnection *fn_poFind(int iId);
     clPointerList<CCurMessage *> m_oMessages;
     char                         m_a132_cName[132];
 };
@@ -759,7 +759,7 @@ public:
     void FUN_004AC2C0(int iUnknown);
     bool fn_bOpenInlined(char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iId, int iUnknown5)
     {
-        return FUN_00565840(szAddress, uwPort, iUnknown2, iUnknown3, iId, iUnknown5);
+        return fn_bAdd(szAddress, uwPort, iUnknown2, iUnknown3, iId, iUnknown5);
     }
     void FUN_004AC9C0(int iUnknown);
     void FUN_004ACA50(void);

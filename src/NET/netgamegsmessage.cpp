@@ -5,58 +5,58 @@
 #include "NET/netsession.h"
 
 /* 0x0056FD60 */
-void FUN_0056FD60(struct timeval *p_stTime)
+void NET_fn_vGetTimeOfDay(struct timeval *p_stTime)
 {
-    int iTime = FUN_0056C850();
+    int iTime = NET_fn_iGetClock();
 
     p_stTime->tv_sec = iTime / 1000;
     p_stTime->tv_usec = iTime % 1000 * 1000;
 }
 
 /* 0x0056FD90 */
-int FUN_0056FD90(void)
+int NET_fn_iGetTime(void)
 {
-    return FUN_0056C850();
+    return NET_fn_iGetClock();
 }
 
 /* 0x0056FDB0 */
-unsigned char FUN_0056FDB0(const char *p_cHead)
+unsigned char NET_fn_ucGetHeadKind(const char *p_cHead)
 {
     return (unsigned char)p_cHead[3] >> 6;
 }
 
 /* 0x0056FDC0 */
-unsigned char FUN_0056FDC0(const char *p_cHead)
+unsigned char NET_fn_ucGetHeadPriority(const char *p_cHead)
 {
     return p_cHead[3] & 0x3F;
 }
 
 /* 0x0056FDD0 */
-unsigned char FUN_0056FDD0(const char *p_cHead)
+unsigned char NET_fn_ucGetHeadType(const char *p_cHead)
 {
     return p_cHead[4];
 }
 
 /* 0x0056FDE0 */
-unsigned char FUN_0056FDE0(const char *p_cHead)
+unsigned char NET_fn_ucGetHeadSender(const char *p_cHead)
 {
     return (unsigned char)p_cHead[5] >> 4;
 }
 
 /* 0x0056FDF0 */
-unsigned char FUN_0056FDF0(const char *p_cHead)
+unsigned char NET_fn_ucGetHeadReceiver(const char *p_cHead)
 {
     return p_cHead[5] & 0xF;
 }
 
 /* 0x0056FE00 */
-short FUN_0056FE00(const char *p_cHead)
+short NET_fn_wGetHeadPlayer(const char *p_cHead)
 {
     return *(short *)&p_cHead[5];
 }
 
 /* 0x0056FE10 */
-void FUN_0056FE10(char *p_cData, int iSize)
+void NET_fn_vXorData(char *p_cData, int iSize)
 {
     int i;
 
@@ -65,7 +65,7 @@ void FUN_0056FE10(char *p_cData, int iSize)
 }
 
 /* 0x0056FE40 */
-void FUN_0056FE40(char *p_cData, int iSize)
+void NET_fn_vCryptData(char *p_cData, int iSize)
 {
     double dSide;
     int    iSide;
@@ -75,7 +75,7 @@ void FUN_0056FE40(char *p_cData, int iSize)
     int    iNb;
     short *p_wSquare;
 
-    FUN_0056FE10(p_cData, iSize);
+    NET_fn_vXorData(p_cData, iSize);
     dSide = sqrt(iSize);
     iSide = (int)dSide;
     if (iSide < dSide)
@@ -114,7 +114,7 @@ void FUN_0056FE40(char *p_cData, int iSize)
 }
 
 /* 0x0056FF30 */
-void FUN_0056FF30(char *p_cData, int iSize)
+void NET_fn_vDecryptData(char *p_cData, int iSize)
 {
     double dSide;
     int    iSide;
@@ -179,62 +179,62 @@ void FUN_0056FF30(char *p_cData, int iSize)
         iLine--;
         iColumn++;
     }
-    FUN_0056FE10(p_cData, iSize);
+    NET_fn_vXorData(p_cData, iSize);
     NET_fn_vFree(p_cSquare);
 }
 
 /* 0x00570030 */
-void FUN_00570030(char *p_cHead, int iSize)
+void NET_fn_vSetHeadSize(char *p_cHead, int iSize)
 {
     iSize = htonl(iSize);
     memcpy(p_cHead, (char *)&iSize + 1, 3);
 }
 
 /* 0x00570060 */
-void FUN_00570060(char *p_cHead, unsigned char ucKind)
+void NET_fn_vSetHeadKind(char *p_cHead, unsigned char ucKind)
 {
     p_cHead[3] = (p_cHead[3] & 0x1F) | (ucKind << 6);
 }
 
 /* 0x00570080 */
-void FUN_00570080(char *p_cHead, unsigned char ucUnknown)
+void NET_fn_vSetHeadPriority(char *p_cHead, unsigned char ucPriority)
 {
-    p_cHead[3] |= ucUnknown & 0x20;
+    p_cHead[3] |= ucPriority & 0x20;
 }
 
 /* 0x005700A0 */
-void FUN_005700A0(char *p_cHead, unsigned char ucType)
+void NET_fn_vSetHeadType(char *p_cHead, unsigned char ucType)
 {
     p_cHead[4] = ucType;
 }
 
 /* 0x005700B0 */
-void FUN_005700B0(char *p_cHead, unsigned char ucUnknown)
+void NET_fn_vSetHeadSender(char *p_cHead, unsigned char ucSender)
 {
-    p_cHead[5] = (p_cHead[5] & 0xF) | (ucUnknown << 4);
+    p_cHead[5] = (p_cHead[5] & 0xF) | (ucSender << 4);
 }
 
 /* 0x005700D0 */
-void FUN_005700D0(char *p_cHead, unsigned char ucUnknown)
+void NET_fn_vSetHeadReceiver(char *p_cHead, unsigned char ucReceiver)
 {
     p_cHead[5] &= 0xF0;
-    p_cHead[5] |= ucUnknown & 0xF;
+    p_cHead[5] |= ucReceiver & 0xF;
 }
 
 /* 0x005700F0 */
-void FUN_005700F0(char *p_cHead, short wSender)
+void NET_fn_vSetHeadPlayer(char *p_cHead, short wSender)
 {
     *(short *)&p_cHead[5] = wSender;
 }
 
 /* 0x00570100 */
-bool FUN_00570100(const char *p_cHead, int iSize)
+bool NET_fn_bIsHeadValid(const char *p_cHead, int iSize)
 {
     int iMessageSize;
 
     if (iSize >= 3)
     {
-        iMessageSize = FUN_004B0A70(p_cHead);
+        iMessageSize = NET_fn_iGetHeadSize(p_cHead);
         if (iMessageSize > 3000000)
         {
             printf("On a lSize>MAXMESSAGESIZE\n");
@@ -250,13 +250,13 @@ bool FUN_00570100(const char *p_cHead, int iSize)
 }
 
 /* 0x00570150 */
-clGSMessage::clGSMessage(unsigned char ucType, unsigned char ucUnknownA, unsigned char ucUnknownC, unsigned char ucUnknownD, const clDataList *po_Data)
+clGSMessage::clGSMessage(unsigned char ucType, unsigned char ucPriority, unsigned char ucSender, unsigned char ucReceiver, const clDataList *po_Data)
 {
-    m_ucUnknown8 = 0;
+    m_ucKind = 0;
     m_ucType = ucType;
-    m_ucUnknownA = ucUnknownA;
-    m_ucUnknownC = ucUnknownC;
-    m_ucUnknownD = ucUnknownD;
+    m_ucPriority = ucPriority;
+    m_ucSender = ucSender;
+    m_ucReceiver = ucReceiver;
     if (po_Data)
         m_poData = new clDataList(po_Data);
     else
@@ -270,57 +270,57 @@ clGSMessage::~clGSMessage()
 }
 
 /* 0x005702D0 */
-char *clGSMessage::fv_p_cUnknown1(int *p_iSize)
+char *clGSMessage::fv_p_cWrite(int *p_iSize)
 {
     clDataBin       oBin;
     clDataSerialize oSerialize;
     char           *p_cMessage;
     int             iSize;
 
-    oSerialize.FUN_00559020(m_poData, &oBin);
+    oSerialize.fn_bWrite(m_poData, &oBin);
     iSize = oBin.size() + 6;
     *p_iSize = iSize;
     p_cMessage = (char *)NET_fn_p_vMalloc(iSize);
     memset(p_cMessage, 0, 6);
-    FUN_00570030(p_cMessage, iSize);
-    FUN_00570060(p_cMessage, 0);
-    FUN_00570080(p_cMessage, m_ucUnknownA);
-    FUN_005700A0(p_cMessage, m_ucType);
-    FUN_005700B0(p_cMessage, m_ucUnknownC);
-    FUN_005700D0(p_cMessage, m_ucUnknownD);
+    NET_fn_vSetHeadSize(p_cMessage, iSize);
+    NET_fn_vSetHeadKind(p_cMessage, 0);
+    NET_fn_vSetHeadPriority(p_cMessage, m_ucPriority);
+    NET_fn_vSetHeadType(p_cMessage, m_ucType);
+    NET_fn_vSetHeadSender(p_cMessage, m_ucSender);
+    NET_fn_vSetHeadReceiver(p_cMessage, m_ucReceiver);
     std::copy(oBin.begin(), oBin.end(), p_cMessage + 6);
-    FUN_0056FE40(p_cMessage + 6, iSize - 6);
+    NET_fn_vCryptData(p_cMessage + 6, iSize - 6);
     return p_cMessage;
 }
 
 /* 0x00570440 */
-clGSMessage *FUN_00570440(char *p_cData)
+clGSMessage *NET_fn_poReadGSMessage(char *p_cData)
 {
     clDataBin       oBin;
     clDataSerialize oSerialize;
     clDataList      oList;
     int             iSize;
-    unsigned char   ucUnknownA;
+    unsigned char   ucPriority;
     unsigned char   ucType;
-    unsigned char   ucUnknownC;
-    unsigned char   ucUnknownD;
+    unsigned char   ucSender;
+    unsigned char   ucReceiver;
 
-    iSize = FUN_004B0A70(p_cData);
-    ucUnknownA = FUN_0056FDC0(p_cData);
-    ucType = FUN_0056FDD0(p_cData);
-    ucUnknownC = FUN_0056FDE0(p_cData);
-    ucUnknownD = FUN_0056FDF0(p_cData);
+    iSize = NET_fn_iGetHeadSize(p_cData);
+    ucPriority = NET_fn_ucGetHeadPriority(p_cData);
+    ucType = NET_fn_ucGetHeadType(p_cData);
+    ucSender = NET_fn_ucGetHeadSender(p_cData);
+    ucReceiver = NET_fn_ucGetHeadReceiver(p_cData);
     p_cData += 6;
-    FUN_0056FF30(p_cData, iSize - 6);
+    NET_fn_vDecryptData(p_cData, iSize - 6);
     iSize -= 3;
     oBin.fv_vSet(p_cData, iSize - 3);
-    if (!oSerialize.FUN_00558A10(&oBin, &oList))
+    if (!oSerialize.fn_bRead(&oBin, &oList))
         return NULL;
-    return new clGSMessage(ucType, ucUnknownA, ucUnknownC, ucUnknownD, &oList);
+    return new clGSMessage(ucType, ucPriority, ucSender, ucReceiver, &oList);
 }
 
 /* 0x00570680 */
-void clGSMessage::FUN_00570680(unsigned short uwType, char *szName)
+void clGSMessage::fn_vGetLobbyTypeName(unsigned short uwType, char *szName)
 {
     switch (uwType)
     {
@@ -421,7 +421,7 @@ void clGSMessage::FUN_00570680(unsigned short uwType, char *szName)
 }
 
 /* 0x00570A70 */
-void clGSMessage::FUN_00570A70(unsigned char ucType, char *szName)
+void clGSMessage::fn_vGetTypeName(unsigned char ucType, char *szName)
 {
     switch (ucType)
     {
@@ -816,11 +816,11 @@ void clGSMessage::FUN_00570A70(unsigned char ucType, char *szName)
 }
 
 /* 0x00571990 */
-void clGSMessage::fv_vUnknown3(void)
+void clGSMessage::fv_vPrint(void)
 {
     char a128_cName[128];
 
-    FUN_00570A70(m_ucType, a128_cName);
+    fn_vGetTypeName(m_ucType, a128_cName);
     printf("[%s] ", a128_cName);
     if (m_ucType == 38 || m_ucType == 39)
     {
@@ -828,14 +828,14 @@ void clGSMessage::fv_vUnknown3(void)
         unsigned char ucType;
         short         wType;
 
-        if (!m_poData->FUN_00558740(&ucType, 1, 0))
+        if (!m_poData->fn_bGetBytes(&ucType, 1, 0))
         {
-            m_poData->FUN_00558520(&wType, 0);
+            m_poData->fn_bGetShort(&wType, 0);
             ucType = (unsigned char)wType;
         }
-        FUN_00570A70(ucType, a128_cName);
+        fn_vGetTypeName(ucType, a128_cName);
         printf("[%s", a128_cName);
-        if (m_poData->FUN_00558140(&oList, 1))
+        if (m_poData->fn_bGetList(&oList, 1))
             oList.fv_vPrint();
         printf("]\n");
     }
@@ -848,21 +848,21 @@ void clGSMessage::fv_vUnknown3(void)
             char       a16_cLobby[16];
             short      wType;
 
-            m_poData->FUN_00558520(&wType, 0);
+            m_poData->fn_bGetShort(&wType, 0);
             if (wType == 0)
             {
                 clDataList oLobby;
 
-                m_poData->FUN_005582D0(a16_cLobby, 0, sizeof(a16_cLobby));
-                m_poData->FUN_00558140(&oLobby, 1);
-                oLobby.FUN_00558520(&wType, 0);
-                oLobby.FUN_00558140(&oList, 1);
+                m_poData->fn_bGetTextCut(a16_cLobby, 0, sizeof(a16_cLobby));
+                m_poData->fn_bGetList(&oLobby, 1);
+                oLobby.fn_bGetShort(&wType, 0);
+                oLobby.fn_bGetList(&oList, 1);
                 printf("[\"%s\" ", a16_cLobby);
                 bLobby = true;
             }
             else
-                m_poData->FUN_00558140(&oList, 1);
-            FUN_00570680(wType, a128_cName);
+                m_poData->fn_bGetList(&oList, 1);
+            fn_vGetLobbyTypeName(wType, a128_cName);
             printf("[%s", a128_cName);
             if (wType != 38 && wType != 39)
                 oList.fv_vPrint();
@@ -871,10 +871,10 @@ void clGSMessage::fv_vUnknown3(void)
                 clDataList oSub;
                 short      wSubType;
 
-                oList.FUN_00558520(&wSubType, 0);
-                FUN_00570680(wSubType, a128_cName);
+                oList.fn_bGetShort(&wSubType, 0);
+                fn_vGetLobbyTypeName(wSubType, a128_cName);
                 printf("[%s", a128_cName);
-                if (oList.FUN_00558140(&oSub, 1))
+                if (oList.fn_bGetList(&oSub, 1))
                     oSub.fv_vPrint();
             }
             if (bLobby)
@@ -890,11 +890,11 @@ void clGSMessage::fv_vUnknown3(void)
 }
 
 /* 0x00571D60 */
-void clGSMessage::fv_vUnknown2(std::ostream &r_oStream)
+void clGSMessage::fv_vPrintTo(std::ostream &r_oStream)
 {
     char a128_cName[128];
 
-    FUN_00570A70(m_ucType, a128_cName);
+    fn_vGetTypeName(m_ucType, a128_cName);
     r_oStream << "[";
     r_oStream << a128_cName;
     r_oStream << "] ";
@@ -904,16 +904,16 @@ void clGSMessage::fv_vUnknown2(std::ostream &r_oStream)
         unsigned char ucType;
         short         wType;
 
-        if (!m_poData->FUN_00558740(&ucType, 1, 0))
+        if (!m_poData->fn_bGetBytes(&ucType, 1, 0))
         {
-            m_poData->FUN_00558520(&wType, 0);
+            m_poData->fn_bGetShort(&wType, 0);
             ucType = (unsigned char)wType;
         }
-        FUN_00570A70(ucType, a128_cName);
+        fn_vGetTypeName(ucType, a128_cName);
         r_oStream << "[ ";
         r_oStream << a128_cName;
         r_oStream << " ";
-        if (m_poData->FUN_00558140(&oList, 1))
+        if (m_poData->fn_bGetList(&oList, 1))
             oList.fv_vPrintShort(r_oStream);
         r_oStream << "]\n";
     }
@@ -925,24 +925,24 @@ void clGSMessage::fv_vUnknown2(std::ostream &r_oStream)
             clDataList oList;
             short      wType;
 
-            m_poData->FUN_00558520(&wType, 0);
+            m_poData->fn_bGetShort(&wType, 0);
             if (wType == 0)
             {
                 clDataList oLobby;
                 char       a16_cLobby[16];
 
-                m_poData->FUN_005582D0(a16_cLobby, 0, sizeof(a16_cLobby));
-                m_poData->FUN_00558140(&oLobby, 1);
-                oLobby.FUN_00558520(&wType, 0);
-                oLobby.FUN_00558140(&oList, 1);
+                m_poData->fn_bGetTextCut(a16_cLobby, 0, sizeof(a16_cLobby));
+                m_poData->fn_bGetList(&oLobby, 1);
+                oLobby.fn_bGetShort(&wType, 0);
+                oLobby.fn_bGetList(&oList, 1);
                 r_oStream << "[\"";
                 r_oStream << a16_cLobby;
                 r_oStream << "\" ";
                 bLobby = true;
             }
             else
-                m_poData->FUN_00558140(&oList, 1);
-            FUN_00570680(wType, a128_cName);
+                m_poData->fn_bGetList(&oList, 1);
+            fn_vGetLobbyTypeName(wType, a128_cName);
             r_oStream << "[ ";
             r_oStream << a128_cName;
             r_oStream << " ";
@@ -953,12 +953,12 @@ void clGSMessage::fv_vUnknown2(std::ostream &r_oStream)
                 clDataList oSub;
                 short      wSubType;
 
-                oList.FUN_00558520(&wSubType, 0);
-                FUN_00570680(wSubType, a128_cName);
+                oList.fn_bGetShort(&wSubType, 0);
+                fn_vGetLobbyTypeName(wSubType, a128_cName);
                 r_oStream << "[ ";
                 r_oStream << a128_cName;
                 r_oStream << " ";
-                if (oList.FUN_00558140(&oSub, 1))
+                if (oList.fn_bGetList(&oSub, 1))
                     oSub.fv_vPrintShort(r_oStream);
             }
             if (bLobby)
@@ -974,11 +974,11 @@ void clGSMessage::fv_vUnknown2(std::ostream &r_oStream)
 }
 
 /* 0x005721B0 */
-clGameMessage::clGameMessage(short wSender, unsigned char ucType, unsigned char ucUnknownA, const char *p_cData, int iSize)
+clGameMessage::clGameMessage(short wSender, unsigned char ucType, unsigned char ucPriority, const char *p_cData, int iSize)
 {
-    m_ucUnknown8 = 1;
+    m_ucKind = 1;
     m_ucType = ucType;
-    m_ucUnknownA = ucUnknownA;
+    m_ucPriority = ucPriority;
     m_wSender = wSender;
     m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize);
     memcpy(m_p_ucData, p_cData, iSize);
@@ -988,9 +988,9 @@ clGameMessage::clGameMessage(short wSender, unsigned char ucType, unsigned char 
 /* 0x00572240 */
 clGameMessage::clGameMessage(const clGameMessage &r_oMessage)
 {
-    m_ucUnknown8 = 1;
+    m_ucKind = 1;
     m_ucType = r_oMessage.m_ucType;
-    m_ucUnknownA = r_oMessage.m_ucUnknownA;
+    m_ucPriority = r_oMessage.m_ucPriority;
     m_wSender = r_oMessage.m_wSender;
     m_iSize = r_oMessage.m_iSize;
     m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(m_iSize);
@@ -1005,7 +1005,7 @@ clGameMessage::~clGameMessage()
 }
 
 /* 0x005722D0 */
-char *clGameMessage::fv_p_cUnknown1(int *p_iSize)
+char *clGameMessage::fv_p_cWrite(int *p_iSize)
 {
     char *p_cMessage;
     int   iSize;
@@ -1014,35 +1014,35 @@ char *clGameMessage::fv_p_cUnknown1(int *p_iSize)
     *p_iSize = iSize;
     p_cMessage = (char *)NET_fn_p_vMalloc(iSize);
     memset(p_cMessage, 0, 7);
-    FUN_00570030(p_cMessage, iSize);
-    FUN_00570060(p_cMessage, 1);
-    FUN_00570080(p_cMessage, m_ucUnknownA);
-    FUN_005700A0(p_cMessage, m_ucType);
-    FUN_005700F0(p_cMessage, m_wSender);
+    NET_fn_vSetHeadSize(p_cMessage, iSize);
+    NET_fn_vSetHeadKind(p_cMessage, 1);
+    NET_fn_vSetHeadPriority(p_cMessage, m_ucPriority);
+    NET_fn_vSetHeadType(p_cMessage, m_ucType);
+    NET_fn_vSetHeadPlayer(p_cMessage, m_wSender);
     memcpy(p_cMessage + 7, m_p_ucData, m_iSize);
-    FUN_0056FE40(p_cMessage + 7, m_iSize);
+    NET_fn_vCryptData(p_cMessage + 7, m_iSize);
     return p_cMessage;
 }
 
 /* 0x00572360 */
-clGameMessage *FUN_00572360(char *p_cData)
+clGameMessage *NET_fn_poReadGameMessage(char *p_cData)
 {
     int           iSize;
-    unsigned char ucUnknownA;
+    unsigned char ucPriority;
     unsigned char ucType;
     short         wSender;
 
-    iSize = FUN_004B0A70(p_cData);
-    ucUnknownA = FUN_0056FDC0(p_cData);
-    ucType = FUN_0056FDD0(p_cData);
-    wSender = FUN_0056FE00(p_cData);
+    iSize = NET_fn_iGetHeadSize(p_cData);
+    ucPriority = NET_fn_ucGetHeadPriority(p_cData);
+    ucType = NET_fn_ucGetHeadType(p_cData);
+    wSender = NET_fn_wGetHeadPlayer(p_cData);
     p_cData += 7;
-    FUN_0056FF30(p_cData, iSize - 7);
-    return new clGameMessage(wSender, ucType, ucUnknownA, p_cData, iSize - 7);
+    NET_fn_vDecryptData(p_cData, iSize - 7);
+    return new clGameMessage(wSender, ucType, ucPriority, p_cData, iSize - 7);
 }
 
 /* 0x005723D0 */
-void clGameMessage::FUN_005723D0(unsigned char ucType, char *szName)
+void clGameMessage::fn_vGetTypeName(unsigned char ucType, char *szName)
 {
     switch (ucType)
     {
@@ -1068,7 +1068,7 @@ void clGameMessage::FUN_005723D0(unsigned char ucType, char *szName)
 }
 
 /* 0x00572490 */
-void clGameMessage::FUN_00572490(char *szName)
+void clGameMessage::fn_vGetEventName(char *szName)
 {
     switch (m_p_ucData[0])
     {
@@ -1100,14 +1100,14 @@ void clGameMessage::FUN_00572490(char *szName)
 }
 
 /* 0x00572590 */
-void clGameMessage::fv_vUnknown3(void)
+void clGameMessage::fv_vPrint(void)
 {
     char a128_cName[128];
     int  i;
 
-    FUN_005723D0(m_ucType, a128_cName);
+    fn_vGetTypeName(m_ucType, a128_cName);
     printf("%s:", a128_cName);
-    FUN_00572490(a128_cName);
+    fn_vGetEventName(a128_cName);
     printf("%s:   ", a128_cName);
     printf("  Sender=%d", m_wSender);
     printf("  Message=");
@@ -1117,15 +1117,15 @@ void clGameMessage::fv_vUnknown3(void)
 }
 
 /* 0x00572630 */
-void clGameMessage::fv_vUnknown2(std::ostream &r_oStream)
+void clGameMessage::fv_vPrintTo(std::ostream &r_oStream)
 {
     char a128_cName[128];
     int  i;
 
-    FUN_005723D0(m_ucType, a128_cName);
+    fn_vGetTypeName(m_ucType, a128_cName);
     r_oStream << a128_cName;
     r_oStream << ":";
-    FUN_00572490(a128_cName);
+    fn_vGetEventName(a128_cName);
     r_oStream << a128_cName;
     r_oStream << ":   ";
     r_oStream << "  Sender=";

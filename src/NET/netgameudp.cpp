@@ -2,85 +2,85 @@
 #include "NET/netgamesocket.h"
 #include "NET/netsession.h"
 
-extern char *DAT_006276C8;
+extern char *NET_g_szLocalAddress;
 void NET_fn_vInitLocalAddress(void);
 
 /* 0x005545F0 */
-CUnknown005545F0::CUnknown005545F0(void)
+clUDPSocket::clUDPSocket(void)
 {
     m_iState = 0;
 }
 
 /* 0x00554660 */
-CUnknown005545F0::~CUnknown005545F0()
+clUDPSocket::~clUDPSocket()
 {
-    m_oSocket.FUN_00556360();
+    m_oSocket.fv_bClose();
 }
 
 /* 0x005546B0 */
-bool CUnknown005545F0::FUN_005546B0(unsigned short uwPort)
+bool clUDPSocket::fn_bOpen(unsigned short uwPort)
 {
     unsigned long ulNonBlocking;
     unsigned long ulLocal;
 
     if (m_iState == 2)
         return false;
-    m_oSocket.FUN_00555430(SOCK_DGRAM, 0, AF_INET);
+    m_oSocket.fv_bCreate(SOCK_DGRAM, 0, AF_INET);
     ulNonBlocking = 1;
-    m_oSocket.FUN_00556320(FIONBIO, &ulNonBlocking);
+    m_oSocket.fv_bControl(FIONBIO, &ulNonBlocking);
 
     tString oAddress;
 
     NET_fn_vInitLocalAddress();
-    oAddress = DAT_006276C8;
-    ulLocal = inet_addr(DAT_006276C8);
+    oAddress = NET_g_szLocalAddress;
+    ulLocal = inet_addr(NET_g_szLocalAddress);
     if (ulLocal == INADDR_NONE)
         ulLocal = 0;
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
     m_stLocal.sin_addr.s_addr = ulLocal;
     m_stLocal.sin_port = htons(uwPort);
-    if (!m_oSocket.FUN_00555520(uwPort, oAddress))
+    if (!m_oSocket.fv_bBind(uwPort, oAddress))
     {
-        FUN_00576520("Udp bind error\n");
+        NET_fn_vPrintDebug("Udp bind error\n");
         m_iError = fn_iGetErrorInlined();
         return false;
     }
-    FUN_00576520("Socket=%d\n", m_oSocket.fn_hGetSocketInlined());
+    NET_fn_vPrintDebug("Socket=%d\n", m_oSocket.fn_hGetSocketInlined());
     fn_vSetStateInlined(1);
     return true;
 }
 
 /* 0x00554970 */
-bool CUnknown005545F0::FUN_00554970(unsigned short uwPort, const char *szAddress)
+bool clUDPSocket::fn_bOpenShared(unsigned short uwPort, const char *szAddress)
 {
     unsigned long ulNonBlocking;
     int           iReuse;
 
     if (m_iState == 2)
         return false;
-    m_oSocket.FUN_00555430(SOCK_DGRAM, 0, AF_INET);
+    m_oSocket.fv_bCreate(SOCK_DGRAM, 0, AF_INET);
     ulNonBlocking = 1;
     iReuse = 1;
-    m_oSocket.FUN_005562D0(SOL_SOCKET, SO_REUSEADDR, (const char *)&iReuse, sizeof(iReuse));
-    m_oSocket.FUN_00556320(FIONBIO, &ulNonBlocking);
+    m_oSocket.fv_bSetOption(SOL_SOCKET, SO_REUSEADDR, (const char *)&iReuse, sizeof(iReuse));
+    m_oSocket.fv_bControl(FIONBIO, &ulNonBlocking);
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
     m_stLocal.sin_addr.s_addr = inet_addr(szAddress);
     m_stLocal.sin_port = htons(uwPort);
-    if (!m_oSocket.FUN_005554E0((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
+    if (!m_oSocket.fv_bBindAddress((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
     {
-        FUN_00576520("Udp bind error\n");
-        m_iError = m_oSocket.FUN_00555300();
+        NET_fn_vPrintDebug("Udp bind error\n");
+        m_iError = m_oSocket.fv_iGetError();
         return false;
     }
-    FUN_00576520("Socket=%d\n", m_oSocket.m_hSocket);
+    NET_fn_vPrintDebug("Socket=%d\n", m_oSocket.m_hSocket);
     m_iState = 1;
     return true;
 }
 
 /* 0x00554A60 */
-bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort)
+bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
 {
     unsigned long   ulNonBlocking;
     unsigned long   ulAddress;
@@ -91,9 +91,9 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
 
     if (m_iState == 1)
         return false;
-    m_oSocket.FUN_00555430(SOCK_DGRAM, 0, AF_INET);
+    m_oSocket.fv_bCreate(SOCK_DGRAM, 0, AF_INET);
     ulNonBlocking = 1;
-    m_oSocket.FUN_00556320(FIONBIO, &ulNonBlocking);
+    m_oSocket.fv_bControl(FIONBIO, &ulNonBlocking);
     ulAddress = inet_addr(szAddress);
     if (ulAddress == INADDR_NONE)
     {
@@ -104,28 +104,28 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
                 ;
             ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
             sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
-            FUN_00576520("UDPConnect to %s\n", a16_cAddress);
+            NET_fn_vPrintDebug("UDPConnect to %s\n", a16_cAddress);
             ulAddress = htonl(ulAddress);
         }
         else
-            FUN_00576520("Could not resolve hostname!\n");
+            NET_fn_vPrintDebug("Could not resolve hostname!\n");
     }
     memset(&m_stRemote, 0, sizeof(m_stRemote));
     m_stRemote.sin_family = AF_INET;
     m_stRemote.sin_addr.s_addr = ulAddress;
     m_stRemote.sin_port = htons(uwPort);
     NET_fn_vInitLocalAddress();
-    ulLocal = inet_addr(DAT_006276C8);
+    ulLocal = inet_addr(NET_g_szLocalAddress);
     if (ulLocal == INADDR_NONE)
         ulLocal = 0;
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
     m_stLocal.sin_addr.s_addr = ulLocal;
     m_stLocal.sin_port = htons(0);
-    if (!m_oSocket.FUN_005554E0((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
+    if (!m_oSocket.fv_bBindAddress((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
     {
-        FUN_00576520("Erreur bind udp\n");
-        m_iError = m_oSocket.FUN_00555300();
+        NET_fn_vPrintDebug("Erreur bind udp\n");
+        m_iError = m_oSocket.fv_iGetError();
         return false;
     }
     m_iState = 2;
@@ -133,7 +133,7 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
 }
 
 /* 0x00554D00 */
-bool CUnknown005545F0::FUN_00554D00(const char *szAddress, unsigned short uwPort)
+bool clUDPSocket::fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort)
 {
     unsigned long   ulNonBlocking;
     int             iBroadcast;
@@ -143,11 +143,11 @@ bool CUnknown005545F0::FUN_00554D00(const char *szAddress, unsigned short uwPort
 
     if (m_iState == 1)
         return false;
-    m_oSocket.FUN_00555430(SOCK_DGRAM, 0, AF_INET);
+    m_oSocket.fv_bCreate(SOCK_DGRAM, 0, AF_INET);
     ulNonBlocking = 1;
     iBroadcast = 1;
-    m_oSocket.FUN_005562D0(SOL_SOCKET, SO_BROADCAST, (const char *)&iBroadcast, sizeof(iBroadcast));
-    m_oSocket.FUN_00556320(FIONBIO, &ulNonBlocking);
+    m_oSocket.fv_bSetOption(SOL_SOCKET, SO_BROADCAST, (const char *)&iBroadcast, sizeof(iBroadcast));
+    m_oSocket.fv_bControl(FIONBIO, &ulNonBlocking);
     ulAddress = inet_addr(szAddress);
     if (ulAddress == INADDR_NONE)
         ulAddress = 0;
@@ -157,15 +157,15 @@ bool CUnknown005545F0::FUN_00554D00(const char *szAddress, unsigned short uwPort
     m_stRemote.sin_port = htons(uwPort);
     /* the network that the broadcast belongs to. Retail: the first address of the computer's own name, or no value at all */
     ulLocal = 0;
-    FUN_005542A0(&ulLocal, &ulMask);
+    NET_fn_bGetNetwork(&ulLocal, &ulMask);
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
     m_stLocal.sin_addr.s_addr = ulLocal;
     m_stLocal.sin_port = htons(0);
-    if (!m_oSocket.FUN_005554E0((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
+    if (!m_oSocket.fv_bBindAddress((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
     {
-        FUN_00576520("Erreur bind udp\n");
-        m_iError = m_oSocket.FUN_00555300();
+        NET_fn_vPrintDebug("Erreur bind udp\n");
+        m_iError = m_oSocket.fv_iGetError();
         return false;
     }
     m_iState = 2;
@@ -173,20 +173,20 @@ bool CUnknown005545F0::FUN_00554D00(const char *szAddress, unsigned short uwPort
 }
 
 /* 0x00554F10 */
-bool CUnknown005545F0::FUN_00554F10(void)
+bool clUDPSocket::fn_bClose(void)
 {
-    m_oSocket.FUN_00556360();
+    m_oSocket.fv_bClose();
     return true;
 }
 
 /* 0x00554F20 */
-bool CUnknown005545F0::FUN_00554F20(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort)
+bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort)
 {
     struct sockaddr_in stAddress;
     unsigned long      ulTo;
     char               a128_cAddress[128];
 
-    FUN_00576520("SendUDPMessage to ");
+    NET_fn_vPrintDebug("SendUDPMessage to ");
     if (m_iState == 0)
         return false;
     if (ulAddress)
@@ -200,12 +200,12 @@ bool CUnknown005545F0::FUN_00554F20(const char *p_cData, int iSize, unsigned lon
         stAddress = m_stRemote;
     ulTo = ntohl(stAddress.sin_addr.s_addr);
     sprintf(a128_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulTo)[3], ((unsigned char *)&ulTo)[2], ((unsigned char *)&ulTo)[1], ((unsigned char *)&ulTo)[0]);
-    FUN_00576520("%s %d\n", a128_cAddress, ntohs(stAddress.sin_port));
-    return m_oSocket.FUN_005559D0(p_cData, iSize, (struct sockaddr *)&stAddress, sizeof(stAddress), 0) == iSize ? true : false;
+    NET_fn_vPrintDebug("%s %d\n", a128_cAddress, ntohs(stAddress.sin_port));
+    return m_oSocket.fv_iSendToAddress(p_cData, iSize, (struct sockaddr *)&stAddress, sizeof(stAddress), 0) == iSize ? true : false;
 }
 
 /* 0x00555050 */
-char *CUnknown005545F0::FUN_00555050(unsigned long *p_ulAddress, unsigned short *p_uwPort, int *p_iSize)
+char *clUDPSocket::fn_p_cReceive(unsigned long *p_ulAddress, unsigned short *p_uwPort, int *p_iSize)
 {
     int                iAddressSize;
     struct sockaddr_in stAddress;
@@ -215,7 +215,7 @@ char *CUnknown005545F0::FUN_00555050(unsigned long *p_ulAddress, unsigned short 
     if (m_iState != 0)
     {
         iAddressSize = sizeof(stAddress);
-        *p_iSize = m_oSocket.FUN_00555C90(a1024_cData, sizeof(a1024_cData), (struct sockaddr *)&stAddress, &iAddressSize, 0);
+        *p_iSize = m_oSocket.fv_iReceiveFromAddress(a1024_cData, sizeof(a1024_cData), (struct sockaddr *)&stAddress, &iAddressSize, 0);
         if (*p_iSize > 0)
         {
             p_cData = (char *)NET_fn_p_vMalloc(*p_iSize);

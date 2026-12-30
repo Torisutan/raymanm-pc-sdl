@@ -63,7 +63,7 @@ bool CArenaConnectionList::FUN_004ABA90(void)
     int    iId;
     time_t tNow;
 
-    while ((iId = FUN_00565960()) != 0)
+    while ((iId = fn_iUpdate()) != 0)
         FUN_004AC5E0(iId);
     tNow = time(NULL);
     if (m_oUnknownDC.size() == 0 && m_oUnknownB4.size() == 0)
@@ -130,7 +130,7 @@ bool CArenaConnectionList::FUN_004ABD80(int iUnknown)
     {
         if ((!(*oMsg)->m_bUnknownC && FUN_004AC250((*oMsg)->m_iUnknown0) == iUnknown) || ((*oMsg)->m_bUnknownC && (*oMsg)->m_iUnknown0 == iUnknown))
         {
-            FUN_00565990(iUnknown, (*oMsg)->m_ucUnknown4, (*oMsg)->m_ucUnknown5, (*oMsg)->m_poData);
+            fn_bSend(iUnknown, (*oMsg)->m_ucUnknown4, (*oMsg)->m_ucUnknown5, (*oMsg)->m_poData);
             delete (*oMsg)->m_poData;
             NET_fn_vFree(*oMsg);
             oMsg = m_oUnknown9C.erase(oMsg);
@@ -151,7 +151,7 @@ bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
     if (oIt != m_oUnknownDC.end())
     {
         (*oIt).second.m_wUnknownA2 = iUnknown1;
-        if (!FUN_00565AC0(iUnknown0) && (*oIt).second.m_ucUnknownA8 == 1)
+        if (!fn_poFind(iUnknown0) && (*oIt).second.m_ucUnknownA8 == 1)
         {
             bool bOk = fn_bOpenInlined((*oIt).second.m_a129_cUnknown21, (*oIt).second.m_wUnknownA2, 2, 30, iUnknown0, (*oIt).second.m_iUnknownA4);
 
@@ -162,11 +162,11 @@ bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
                 return false;
             }
 
-            CConnection *po_Connection = FUN_00565AC0(iUnknown0);
+            CConnection *po_Connection = fn_poFind(iUnknown0);
             clDataList   oList;
 
-            oList.FUN_00557C50(m_a36_cName);
-            bOk = po_Connection->FUN_005654E0(0x68, 2, &oList);
+            oList.fn_vAddText(m_a36_cName);
+            bOk = po_Connection->fn_bSend(0x68, 2, &oList);
             if (!bOk)
             {
                 (*oIt).second.m_ucUnknownA8 = 0;
@@ -191,8 +191,8 @@ bool CArenaConnectionList::FUN_004AC020(int iUnknown)
 
     clDataList oList;
 
-    oList.FUN_00557DB0(&iUnknown, sizeof(iUnknown));
-    if (!m_poConnection->FUN_005654E0(0x52, 1, &oList))
+    oList.fn_vAddBytes(&iUnknown, sizeof(iUnknown));
+    if (!m_poConnection->fn_bSend(0x52, 1, &oList))
         return false;
     (*oIt).second.m_ucUnknownA8 = 1;
     return true;
@@ -207,7 +207,7 @@ bool CArenaConnectionList::FUN_004AC170(int iUnknown)
         return false;
     (*oIt).second.m_ucUnknownA8 = 0;
     (*oIt).second.m_lUnknownC4 = 0;
-    return FUN_00565910(iUnknown);
+    return fn_bRemove(iUnknown);
 }
 
 /* 0x004AC1B0 */
@@ -281,7 +281,7 @@ CCurMessage *CArenaConnectionList::FUN_004AC350(void)
             {
                 clDataList oList;
 
-                oList.FUN_00557DB0(&iId, sizeof(iId));
+                oList.fn_vAddBytes(&iId, sizeof(iId));
                 po_Message = new CCurMessage(0x91, &oList);
             }
             else
@@ -289,15 +289,15 @@ CCurMessage *CArenaConnectionList::FUN_004AC350(void)
                 int        iUnknown = (*oIt).second->m_iUnknown4;
                 clDataList oList;
 
-                oList.FUN_00557DB0(&iId, sizeof(iId));
-                oList.FUN_00557DB0(&iUnknown, sizeof(iUnknown));
+                oList.fn_vAddBytes(&iId, sizeof(iId));
+                oList.fn_vAddBytes(&iUnknown, sizeof(iUnknown));
                 po_Message = new CCurMessage(0x8E, &oList);
             }
         }
         FUN_004AC9C0(iId);
         return po_Message;
     }
-    return FUN_005659C0();
+    return fn_poReceive();
 }
 
 /* 0x004AC5E0 */
@@ -384,7 +384,7 @@ bool CArenaConnectionList::FUN_004ACB70(int iUnknown0, unsigned char ucType, uns
 
     if (oIt == m_oUnknownDC.end())
         return false;
-    if (!FUN_00565AC0(iUnknown0) && ucType == 0xB6)
+    if (!fn_poFind(iUnknown0) && ucType == 0xB6)
     {
         if (!(*oIt).second.m_ucUnknownA8)
             FUN_004AC020(iUnknown0);
@@ -400,5 +400,5 @@ bool CArenaConnectionList::FUN_004ACB70(int iUnknown0, unsigned char ucType, uns
         m_oUnknown9C.push_back(po_Message);
         return true;
     }
-    return FUN_00565990(iUnknown0, ucType, ucUnknown2, po_Data);
+    return fn_bSend(iUnknown0, ucType, ucUnknown2, po_Data);
 }

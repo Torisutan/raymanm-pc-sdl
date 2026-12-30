@@ -1,7 +1,7 @@
 #include "NET/netgame.hpp"
 #include "NET/netsession.h"
 
-char             *DAT_006276C8 = NULL;
+char             *NET_g_szLocalAddress = NULL;
 CUnknown00595908 *DAT_006276CC = NULL;
 
 /* 0x004A3E60 */
@@ -9,8 +9,8 @@ bool FUN_004A3E60(char *szText)
 {
     if (szText)
     {
-        DAT_006276C8 = (char *)NET_fn_p_vMalloc(129);
-        strncpy(DAT_006276C8, szText, 129);
+        NET_g_szLocalAddress = (char *)NET_fn_p_vMalloc(129);
+        strncpy(NET_g_szLocalAddress, szText, 129);
     }
     return NET_fn_bStartSockets();
 }
@@ -18,8 +18,8 @@ bool FUN_004A3E60(char *szText)
 /* 0x004A3EB0 */
 bool FUN_004A3EB0(void)
 {
-    NET_fn_vFree(DAT_006276C8);
-    DAT_006276C8 = NULL;
+    NET_fn_vFree(NET_g_szLocalAddress);
+    NET_g_szLocalAddress = NULL;
     return NET_fn_bStopSockets();
 }
 

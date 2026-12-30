@@ -71,7 +71,7 @@ bool clGroup::FUN_0055FD40(unsigned short uwId)
 void clGroup::FUN_0055FD70(void)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
-        FUN_00576520("%d -", **oIt);
+        NET_fn_vPrintDebug("%d -", **oIt);
 }
 
 /* 0x0055FDA0 */
@@ -165,7 +165,7 @@ void clPlayer::FUN_00560050(void)
 /* 0x00560080 */
 unsigned short clPlayerList::FUN_00560080(unsigned short uwPort)
 {
-    m_uwPort = FUN_0056D410(uwPort, 1);
+    m_uwPort = fn_iListen(uwPort, 1);
     return m_uwPort;
 }
 
@@ -182,7 +182,7 @@ bool clPlayerList::FUN_005600A0(unsigned short uwPlayer, unsigned char ucType, u
 /* 0x00560130 */
 bool clPlayerList::FUN_00560130(unsigned short uwPlayer, clGameMessage *po_Message)
 {
-    if (FUN_0056D8B0(uwPlayer, po_Message))
+    if (fn_bSendGameMessage(uwPlayer, po_Message))
     {
         char szSender[32];
         char szPlayer[32];

@@ -46,14 +46,14 @@ bool CUnknown0056EDA0::FUN_0056EEA0(int iLevel, const char *szUnknown1, const ch
     {
         if (!FUN_0056FBB0(po_Message->m_ucType))
             return true;
-        if (po_Message->m_ucType == 0xD1 && po_Message->m_ucUnknown8 == 0)
+        if (po_Message->m_ucType == 0xD1 && po_Message->m_ucKind == 0)
         {
-            if (!((clGSMessage *)po_Message)->m_poData->FUN_00558520(&wType, 0))
+            if (!((clGSMessage *)po_Message)->m_poData->fn_bGetShort(&wType, 0))
             {
                 clDataList oList;
 
-                ((clGSMessage *)po_Message)->m_poData->FUN_00558140(&oList, 1);
-                oList.FUN_00558520(&wType, 0);
+                ((clGSMessage *)po_Message)->m_poData->fn_bGetList(&oList, 1);
+                oList.fn_bGetShort(&wType, 0);
             }
             if (!FUN_0056FBB0((unsigned short)wType))
                 return true;
@@ -64,7 +64,7 @@ bool CUnknown0056EDA0::FUN_0056EEA0(int iLevel, const char *szUnknown1, const ch
         else
             sprintf(a128_cName, "[%s]", szUnknown2);
         oStream << a128_cDate << " [" << szUnknown3 << "] " << a128_cName << " ";
-        po_Message->fv_vUnknown2(oStream);
+        po_Message->fv_vPrintTo(oStream);
         oStream << std::ends;
         if (m_p_stFile)
         {
@@ -98,12 +98,12 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
         {
             short wType;
 
-            if (!po_Data->FUN_00558520(&wType, 0))
+            if (!po_Data->fn_bGetShort(&wType, 0))
             {
                 clDataList oList;
 
-                po_Data->FUN_00558140(&oList, 1);
-                oList.FUN_00558520(&wType, 0);
+                po_Data->fn_bGetList(&oList, 1);
+                oList.fn_bGetShort(&wType, 0);
             }
             if (!FUN_0056FBB0((unsigned short)wType))
                 return true;
@@ -147,7 +147,7 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
         }
         oStream << a128_cDate << " " << "[" << szUnknown3 << "] [" << a128_cOther << "] " << a128_cName << " ";
         po_Message = new clGSMessage(ucType, 0, ucUnknownC, ucUnknownD, po_Data);
-        po_Message->fv_vUnknown2(oStream);
+        po_Message->fv_vPrintTo(oStream);
         delete po_Message;
         oStream << std::ends;
         if (m_p_stFile)

@@ -28,66 +28,66 @@ CCurMessage::~CCurMessage()
 /* 0x00565340 */
 CConnection::CConnection(void)
 {
-    m_poUnknown4 = NULL;
+    m_poElem = NULL;
     strcpy(m_a132_cAddress, "");
     m_iPort = 0;
-    m_iUnknown8 = 0;
+    m_iId = 0;
     m_iUnknownC = 0;
 }
 
 /* 0x00565390 */
 CConnection::~CConnection()
 {
-    delete m_poUnknown4;
-    m_poUnknown4 = NULL;
+    delete m_poElem;
+    m_poElem = NULL;
 }
 
 /* 0x005653C0 */
-bool CConnection::FUN_005653C0(const char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iUnknown4, int iUnknown5)
+bool CConnection::fn_bConnect(const char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5)
 {
-    if (m_poUnknown4)
+    if (m_poElem)
     {
-        delete m_poUnknown4;
-        m_poUnknown4 = NULL;
+        delete m_poElem;
+        m_poElem = NULL;
     }
-    m_poUnknown4 = new clConnectElem(0x22, iUnknown3, 4, iUnknown2, 180);
+    m_poElem = new clConnectElem(0x22, iKeepAliveTime, 4, iReceiver, 180);
 
-    bool bOk = m_poUnknown4->FUN_0056CCA0(szAddress, uwPort) == true;
+    bool bOk = m_poElem->fn_bConnect(szAddress, uwPort) == true;
 
     strcpy(m_a132_cAddress, szAddress);
     m_iPort = uwPort;
-    m_iUnknown8 = iUnknown4;
+    m_iId = iId;
     m_iUnknownC = iUnknown5;
     return bOk;
 }
 
 /* 0x00565490 */
-bool CConnection::FUN_00565490(void)
+bool CConnection::fn_bClose(void)
 {
-    if (m_poUnknown4)
+    if (m_poElem)
     {
-        delete m_poUnknown4;
-        m_poUnknown4 = NULL;
+        delete m_poElem;
+        m_poElem = NULL;
     }
     return true;
 }
 
 /* 0x005654C0 */
-bool CConnection::FUN_005654C0(void)
+bool CConnection::fn_bUpdate(void)
 {
-    if (m_poUnknown4)
-        return (m_poUnknown4->FUN_0056CD00() == 1) ? true : false;
+    if (m_poElem)
+        return (m_poElem->fn_bUpdate() == 1) ? true : false;
     return false;
 }
 
 /* 0x005654E0 */
-bool CConnection::FUN_005654E0(unsigned char ucType, unsigned char ucUnknown1, clDataList *po_Data)
+bool CConnection::fn_bSend(unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data)
 {
-    if (m_poUnknown4)
+    if (m_poElem)
     {
-        clGSMessage *po_Message = new clGSMessage(ucType, 0, 4, ucUnknown1, po_Data);
+        clGSMessage *po_Message = new clGSMessage(ucType, 0, 4, ucReceiver, po_Data);
 
-        m_poUnknown4->FUN_0056CE50(po_Message);
+        m_poElem->fn_bSendMessage(po_Message);
         delete po_Message;
         return true;
     }
@@ -95,11 +95,11 @@ bool CConnection::FUN_005654E0(unsigned char ucType, unsigned char ucUnknown1, c
 }
 
 /* 0x00565580 */
-CCurMessage *CConnection::FUN_00565580(void)
+CCurMessage *CConnection::fn_poReceive(void)
 {
-    if (m_poUnknown4)
+    if (m_poElem)
     {
-        clGSMessage *po_Message = (clGSMessage *)m_poUnknown4->FUN_0056D0B0();
+        clGSMessage *po_Message = (clGSMessage *)m_poElem->fn_poReceiveByTCP();
 
         if (po_Message)
         {
@@ -125,18 +125,18 @@ CConnectionList::CConnectionList(void)
 }
 
 /* 0x00565840 */
-bool CConnectionList::FUN_00565840(char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iId, int iUnknown5)
+bool CConnectionList::fn_bAdd(char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5)
 {
-    CConnection *po_Connection = FUN_00565AC0(iId);
+    CConnection *po_Connection = fn_poFind(iId);
 
     if (!po_Connection)
     {
         po_Connection = new CConnection;
-        if (po_Connection->FUN_005653C0(szAddress, uwPort, iUnknown2, iUnknown3, iId, iUnknown5))
+        if (po_Connection->fn_bConnect(szAddress, uwPort, iReceiver, iKeepAliveTime, iId, iUnknown5))
         {
             iterator oIt;
 
-            for (oIt = begin(); oIt != end() && iId >= (*oIt)->m_iUnknown8; oIt++)
+            for (oIt = begin(); oIt != end() && iId >= (*oIt)->m_iId; oIt++)
                 ;
             insert(oIt, po_Connection);
             return true;
@@ -147,15 +147,15 @@ bool CConnectionList::FUN_00565840(char *szAddress, unsigned short uwPort, int i
 }
 
 /* 0x00565910 */
-bool CConnectionList::FUN_00565910(int iId)
+bool CConnectionList::fn_bRemove(int iId)
 {
     iterator oIt;
 
     for (oIt = begin(); oIt != end(); oIt++)
     {
-        if ((*oIt)->m_iUnknown8 == iId)
+        if ((*oIt)->m_iId == iId)
             break;
-        if ((*oIt)->m_iUnknown8 > iId)
+        if ((*oIt)->m_iId > iId)
             return false;
     }
     if (oIt == end())
@@ -165,34 +165,34 @@ bool CConnectionList::FUN_00565910(int iId)
 }
 
 /* 0x00565960 */
-int CConnectionList::FUN_00565960(void)
+int CConnectionList::fn_iUpdate(void)
 {
     for (iterator oIt = begin(); oIt != end(); oIt++)
     {
-        if (!(*oIt)->FUN_005654C0())
-            return (*oIt)->m_iUnknown8;
+        if (!(*oIt)->fn_bUpdate())
+            return (*oIt)->m_iId;
     }
     return 0;
 }
 
 /* 0x00565990 */
-bool CConnectionList::FUN_00565990(int iId, unsigned char ucType, unsigned char ucUnknown2, clDataList *po_Data)
+bool CConnectionList::fn_bSend(int iId, unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data)
 {
-    CConnection *po_Connection = FUN_00565AC0(iId);
+    CConnection *po_Connection = fn_poFind(iId);
 
     if (po_Connection)
-        return po_Connection->FUN_005654E0(ucType, ucUnknown2, po_Data);
+        return po_Connection->fn_bSend(ucType, ucReceiver, po_Data);
     return false;
 }
 
 /* 0x005659C0 */
-CCurMessage *CConnectionList::FUN_005659C0(void)
+CCurMessage *CConnectionList::fn_poReceive(void)
 {
     CCurMessage *po_Message;
 
     for (iterator oIt = begin(); oIt != end(); oIt++)
     {
-        po_Message = (*oIt)->FUN_00565580();
+        po_Message = (*oIt)->fn_poReceive();
 
         if (po_Message)
             m_oMessages.push_back(po_Message);
@@ -207,13 +207,13 @@ CCurMessage *CConnectionList::FUN_005659C0(void)
 }
 
 /* 0x00565AC0 */
-CConnection *CConnectionList::FUN_00565AC0(int iId)
+CConnection *CConnectionList::fn_poFind(int iId)
 {
     for (iterator oIt = begin(); oIt != end(); oIt++)
     {
-        if ((*oIt)->m_iUnknown8 == iId)
+        if ((*oIt)->m_iId == iId)
             return *oIt;
-        if ((*oIt)->m_iUnknown8 > iId)
+        if ((*oIt)->m_iId > iId)
             break;
     }
     return NULL;

@@ -40,16 +40,16 @@ bool CUnknown005619D0::FUN_00561B10(void)
 {
     clDataList oList;
 
-    FUN_00576520("m_szAddress=%s\n", m_a129_cAddress);
+    NET_fn_vPrintDebug("m_szAddress=%s\n", m_a129_cAddress);
 
-    bool bOk = FUN_0056CCA0(m_a129_cAddress, m_iDBPort);
+    bool bOk = fn_bConnect(m_a129_cAddress, m_iDBPort);
 
     if (bOk)
     {
         char szText[1024];
 
-        oList.FUN_00557C50(m_a33_cUnknown144);
-        oList.FUN_00557C50(m_a32_cName);
+        oList.fn_vAddText(m_a33_cUnknown144);
+        oList.fn_vAddText(m_a32_cName);
         FUN_00561CD0(2, 2, &oList);
         sprintf(szText, "Connection with database (address=%s port=%d name=%s)", m_a129_cAddress, m_iDBPort, m_a32_cName);
         g_poUnknown0076621C->FUN_0056F8F0(0, m_a32_cName, "DATABASE", "COMMENTS", szText);
@@ -65,10 +65,10 @@ int CUnknown005619D0::FUN_00561CD0(unsigned char ucMode, unsigned char ucType, c
     clDataList oList;
     int        iId = FUN_00561E40(ucMode);
 
-    oList.FUN_00557DB0(&iId, sizeof(iId));
-    oList.FUN_00557E90(po_Data);
+    oList.fn_vAddBytes(&iId, sizeof(iId));
+    oList.fn_vAddList(po_Data);
     g_poUnknown0076621C->FUN_0056F230(5, m_a32_cName, "DATABASE", "SEND", ucType, 1, 6, &oList);
-    FUN_0056CDC0(ucType, 1, 6, &oList);
+    fn_bSendGSMessage(ucType, 1, 6, &oList);
     return iId;
 }
 
@@ -93,9 +93,9 @@ bool CUnknown005619D0::FUN_00561E80(void)
     clGSMessage *po_Message;
     clDBMessage *po_New = NULL;
 
-    while ((po_Message = (clGSMessage *)FUN_0056D0B0()) != NULL)
+    while ((po_Message = (clGSMessage *)fn_poReceiveByTCP()) != NULL)
     {
-        if (po_Message->m_ucUnknown8 == 0)
+        if (po_Message->m_ucKind == 0)
         {
             g_poUnknown0076621C->FUN_0056EEA0(5, m_a32_cName, "DATABASE", "RCV", po_Message);
             if (po_Message->m_ucType != 0x3A)
@@ -103,8 +103,8 @@ bool CUnknown005619D0::FUN_00561E80(void)
                 clDataList oList;
                 int        iId;
 
-                po_Message->m_poData->FUN_00558740(&iId, sizeof(iId), 0);
-                po_Message->m_poData->FUN_00558140(&oList, 1);
+                po_Message->m_poData->fn_bGetBytes(&iId, sizeof(iId), 0);
+                po_Message->m_poData->fn_bGetList(&oList, 1);
                 po_New = new clDBMessage(iId, po_Message->m_ucType, &oList);
                 m_oAnswers.push_back(po_New);
             }
@@ -121,7 +121,7 @@ bool CUnknown005619D0::FUN_00562070(int iId, unsigned char *p_ucType, clDataList
     {
         if ((*oIt)->m_iId == iId)
         {
-            po_Data->FUN_00557410((*oIt)->m_poData);
+            po_Data->fn_vCopy((*oIt)->m_poData);
             *p_ucType = (*oIt)->m_ucType;
             m_oAnswers.erase(oIt);
             return true;
@@ -288,7 +288,7 @@ bool clBaseList::FUN_005625B0(CUnknown005619D0 *po_Base)
 {
     if (po_Base == NULL)
         return false;
-    if (!po_Base->FUN_0056CD00())
+    if (!po_Base->fn_bUpdate())
     {
         if (po_Base->m_bConnected)
         {
@@ -310,7 +310,7 @@ CUnknown005619D0 *clBaseList::FUN_00562620(int iType)
     {
         CUnknown005619D0 *po_Base = new CUnknown005619D0(po_Info->m_a32_cName, po_Info->m_a129_cAddress, po_Info->m_iPort, po_Info->m_iType, po_Info->m_a33_cUnknown24);
 
-        if (po_Base->FUN_0056CD00())
+        if (po_Base->fn_bUpdate())
             return po_Base;
         delete po_Base;
         po_Info = FUN_00562590(iType);
@@ -323,8 +323,8 @@ bool clBaseList::FUN_00562730(CUnknown005619D0 **p_po_Base)
 {
     if (*p_po_Base)
     {
-        (*p_po_Base)->FUN_0056CDA0();
-        (*p_po_Base)->FUN_0056CCF0();
+        (*p_po_Base)->fn_bEmptyQueues();
+        (*p_po_Base)->fn_bClose();
         delete *p_po_Base;
         *p_po_Base = NULL;
         return true;

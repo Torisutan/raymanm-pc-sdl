@@ -23,7 +23,7 @@ ostream &operator<<(ostream &r_oStream, const clDataStr &r_oText)
 }
 
 /* 0x00556B00 */
-void clDataBin::FUN_00556B00(const tBytes &r_oData)
+void clDataBin::fn_vCopy(const tBytes &r_oData)
 {
     if (&r_oData != this)
     {
@@ -153,7 +153,7 @@ clDataList::clDataList(const clDataList *po_List) : clData(C_iList)
 }
 
 /* 0x00557410 */
-void clDataList::FUN_00557410(const clDataList *po_List)
+void clDataList::fn_vCopy(const clDataList *po_List)
 {
     clData        *po_New = NULL;
     const_iterator oIt = po_List->begin();
@@ -257,7 +257,7 @@ int clDataList::fv_iGetNbElements(void)
 }
 
 /* 0x00557C50 */
-void clDataList::FUN_00557C50(const char *szText)
+void clDataList::fn_vAddText(const char *szText)
 {
     clDataStr *po_Text = new clDataStr;
 
@@ -266,7 +266,7 @@ void clDataList::FUN_00557C50(const char *szText)
 }
 
 /* 0x00557DB0 */
-void clDataList::FUN_00557DB0(const void *p_vData, int iSize)
+void clDataList::fn_vAddBytes(const void *p_vData, int iSize)
 {
     clDataBin *po_Data = new clDataBin;
 
@@ -275,25 +275,25 @@ void clDataList::FUN_00557DB0(const void *p_vData, int iSize)
 }
 
 /* 0x00557E90 */
-void clDataList::FUN_00557E90(clDataList *po_List)
+void clDataList::fn_vAddList(clDataList *po_List)
 {
     clDataList *po_New = new clDataList;
 
-    po_New->FUN_00557410(po_List);
+    po_New->fn_vCopy(po_List);
     push_back(po_New);
 }
 
 /* 0x00557F70 */
-void clDataList::FUN_00557F70(const int &r_iValue)
+void clDataList::fn_vAddNumber(const int &r_iValue)
 {
     char a32_cText[32];
 
     sprintf(a32_cText, "%d", r_iValue);
-    FUN_00557C50(a32_cText);
+    fn_vAddText(a32_cText);
 }
 
 /* 0x00557FB0 */
-bool clDataList::FUN_00557FB0(clDataStr *po_Text, unsigned int uiIndex)
+bool clDataList::fn_bGetDataStr(clDataStr *po_Text, unsigned int uiIndex)
 {
     bool bError = false;
 
@@ -314,7 +314,7 @@ bool clDataList::FUN_00557FB0(clDataStr *po_Text, unsigned int uiIndex)
 }
 
 /* 0x005580B0 */
-bool clDataList::FUN_005580B0(clDataBin *po_Data, unsigned int uiIndex)
+bool clDataList::fn_bGetDataBin(clDataBin *po_Data, unsigned int uiIndex)
 {
     bool bError = false;
 
@@ -335,7 +335,7 @@ bool clDataList::FUN_005580B0(clDataBin *po_Data, unsigned int uiIndex)
 }
 
 /* 0x00558140 */
-bool clDataList::FUN_00558140(clDataList *po_List, unsigned int uiIndex)
+bool clDataList::fn_bGetList(clDataList *po_List, unsigned int uiIndex)
 {
     bool bError = false;
 
@@ -347,7 +347,7 @@ bool clDataList::FUN_00558140(clDataList *po_List, unsigned int uiIndex)
         for (unsigned int uiElt = 0; uiElt < uiIndex; uiElt++)
             ++oIt;
         if ((*oIt)->m_iType == C_iList)
-            po_List->FUN_00557410((clDataList *)*oIt);
+            po_List->fn_vCopy((clDataList *)*oIt);
         else
             bError = true;
     }
@@ -357,10 +357,10 @@ bool clDataList::FUN_00558140(clDataList *po_List, unsigned int uiIndex)
 }
 
 /* 0x005581C0 */
-bool clDataList::FUN_005581C0(char *szText, int iIndex)
+bool clDataList::fn_bGetText(char *szText, int iIndex)
 {
     clDataStr oText;
-    bool      bOk = FUN_00557FB0(&oText, iIndex);
+    bool      bOk = fn_bGetDataStr(&oText, iIndex);
 
     if (bOk)
         strcpy(szText, oText.c_str());
@@ -368,10 +368,10 @@ bool clDataList::FUN_005581C0(char *szText, int iIndex)
 }
 
 /* 0x005582D0 */
-bool clDataList::FUN_005582D0(char *szText, int iIndex, int iSize)
+bool clDataList::fn_bGetTextCut(char *szText, int iIndex, int iSize)
 {
     clDataStr oText;
-    bool      bOk = FUN_00557FB0(&oText, iIndex);
+    bool      bOk = fn_bGetDataStr(&oText, iIndex);
 
     if (bOk)
     {
@@ -386,10 +386,10 @@ bool clDataList::FUN_005582D0(char *szText, int iIndex, int iSize)
 }
 
 /* 0x00558410 */
-bool clDataList::FUN_00558410(int *p_iValue, int iIndex)
+bool clDataList::fn_bGetInt(int *p_iValue, int iIndex)
 {
     clDataStr oText;
-    bool      bOk = FUN_00557FB0(&oText, iIndex);
+    bool      bOk = fn_bGetDataStr(&oText, iIndex);
 
     if (bOk)
         *p_iValue = atoi(oText.c_str());
@@ -397,10 +397,10 @@ bool clDataList::FUN_00558410(int *p_iValue, int iIndex)
 }
 
 /* 0x00558520 */
-bool clDataList::FUN_00558520(short *p_wValue, int iIndex)
+bool clDataList::fn_bGetShort(short *p_wValue, int iIndex)
 {
     clDataStr oText;
-    bool      bOk = FUN_00557FB0(&oText, iIndex);
+    bool      bOk = fn_bGetDataStr(&oText, iIndex);
 
     if (bOk)
         *p_wValue = atoi(oText.c_str());
@@ -408,10 +408,10 @@ bool clDataList::FUN_00558520(short *p_wValue, int iIndex)
 }
 
 /* 0x00558630 */
-bool clDataList::FUN_00558630(char *p_cValue, int iIndex)
+bool clDataList::fn_bGetChar(char *p_cValue, int iIndex)
 {
     clDataStr oText;
-    bool      bOk = FUN_00557FB0(&oText, iIndex);
+    bool      bOk = fn_bGetDataStr(&oText, iIndex);
 
     if (bOk)
         *p_cValue = atoi(oText.c_str());
@@ -419,10 +419,10 @@ bool clDataList::FUN_00558630(char *p_cValue, int iIndex)
 }
 
 /* 0x00558740 */
-bool clDataList::FUN_00558740(void *p_vValue, int iSize, int iIndex)
+bool clDataList::fn_bGetBytes(void *p_vValue, int iSize, int iIndex)
 {
     clDataBin oData;
-    bool      bOk = FUN_005580B0(&oData, iIndex);
+    bool      bOk = fn_bGetDataBin(&oData, iIndex);
 
     if (bOk)
         bOk &= iSize == oData.size();
@@ -432,10 +432,10 @@ bool clDataList::FUN_00558740(void *p_vValue, int iSize, int iIndex)
 }
 
 /* 0x00558830 */
-bool clDataList::FUN_00558830(void *p_vValue, int iIndex, unsigned int uiSize)
+bool clDataList::fn_bGetBytesCut(void *p_vValue, int iIndex, unsigned int uiSize)
 {
     clDataBin    oData;
-    bool         bOk = FUN_005580B0(&oData, iIndex);
+    bool         bOk = fn_bGetDataBin(&oData, iIndex);
 
     if (bOk)
         bOk &= oData.size() <= uiSize;
@@ -449,7 +449,7 @@ bool clDataList::FUN_00558830(void *p_vValue, int iIndex, unsigned int uiSize)
 }
 
 /* 0x00558950 */
-clData *clDataList::FUN_00558950(unsigned int uiIndex)
+clData *clDataList::fn_poGetData(unsigned int uiIndex)
 {
     if (uiIndex < size())
     {
@@ -463,10 +463,10 @@ clData *clDataList::FUN_00558950(unsigned int uiIndex)
 }
 
 /* 0x00558990 */
-bool clDataList::FUN_00558990(clDataStr **p_po_Text, int iIndex)
+bool clDataList::fn_bFindDataStr(clDataStr **p_po_Text, int iIndex)
 {
     bool    bError = false;
-    clData *po_Data = FUN_00558950(iIndex);
+    clData *po_Data = fn_poGetData(iIndex);
 
     if (po_Data != NULL && po_Data->m_iType == C_iText)
         *p_po_Text = (clDataStr *)po_Data;
@@ -476,10 +476,10 @@ bool clDataList::FUN_00558990(clDataStr **p_po_Text, int iIndex)
 }
 
 /* 0x005589D0 */
-bool clDataList::FUN_005589D0(clDataBin **p_po_Data, int iIndex)
+bool clDataList::fn_bFindDataBin(clDataBin **p_po_Data, int iIndex)
 {
     bool    bError = false;
-    clData *po_Data = FUN_00558950(iIndex);
+    clData *po_Data = fn_poGetData(iIndex);
 
     if (po_Data != NULL && po_Data->m_iType == C_iBytes)
         *p_po_Data = (clDataBin *)po_Data;
@@ -489,7 +489,7 @@ bool clDataList::FUN_005589D0(clDataBin **p_po_Data, int iIndex)
 }
 
 /* 0x00558A10 */
-bool clDataSerialize::FUN_00558A10(const clDataBin *po_Source, clDataList *po_List)
+bool clDataSerialize::fn_bRead(const clDataBin *po_Source, clDataList *po_List)
 {
     bool        bError = false;
     const char *p_cPos;
@@ -503,22 +503,22 @@ bool clDataSerialize::FUN_00558A10(const clDataBin *po_Source, clDataList *po_Li
         if (*p_cPos == m_cOpen)
         {
             ++p_cPos;
-            bError = !FUN_00558AD0(po_Source, p_cPos, po_List);
+            bError = !fn_bReadList(po_Source, p_cPos, po_List);
         }
         else if (*p_cPos == m_cText)
         {
             ++p_cPos;
-            bError = !FUN_00558C70(po_Source, p_cPos, po_List);
+            bError = !fn_bReadText(po_Source, p_cPos, po_List);
         }
         else if (*p_cPos == m_cLong)
         {
             ++p_cPos;
-            bError = !FUN_00558E20(po_Source, p_cPos, po_List);
+            bError = !fn_bReadLong(po_Source, p_cPos, po_List);
         }
         else if (*p_cPos == m_cBytes)
         {
             ++p_cPos;
-            bError = !FUN_00558ED0(po_Source, p_cPos, po_List);
+            bError = !fn_bReadBytes(po_Source, p_cPos, po_List);
         }
         else
             bError = true;
@@ -527,7 +527,7 @@ bool clDataSerialize::FUN_00558A10(const clDataBin *po_Source, clDataList *po_Li
 }
 
 /* 0x00558AD0 */
-bool clDataSerialize::FUN_00558AD0(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
+bool clDataSerialize::fn_bReadList(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
 {
     bool        bError = false;
     const char *p_cPos = r_p_cPos;
@@ -539,22 +539,22 @@ bool clDataSerialize::FUN_00558AD0(const clDataBin *po_Source, const char *&r_p_
         if (*p_cPos == m_cOpen)
         {
             ++p_cPos;
-            bError = !FUN_00558AD0(po_Source, p_cPos, po_New);
+            bError = !fn_bReadList(po_Source, p_cPos, po_New);
         }
         else if (*p_cPos == m_cText)
         {
             ++p_cPos;
-            bError = !FUN_00558C70(po_Source, p_cPos, po_New);
+            bError = !fn_bReadText(po_Source, p_cPos, po_New);
         }
         else if (*p_cPos == m_cLong)
         {
             ++p_cPos;
-            bError = !FUN_00558E20(po_Source, p_cPos, po_New);
+            bError = !fn_bReadLong(po_Source, p_cPos, po_New);
         }
         else if (*p_cPos == m_cBytes)
         {
             ++p_cPos;
-            bError = !FUN_00558ED0(po_Source, p_cPos, po_New);
+            bError = !fn_bReadBytes(po_Source, p_cPos, po_New);
         }
         else
             bError = true;
@@ -569,7 +569,7 @@ bool clDataSerialize::FUN_00558AD0(const clDataBin *po_Source, const char *&r_p_
 }
 
 /* 0x00558C70 */
-bool clDataSerialize::FUN_00558C70(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
+bool clDataSerialize::fn_bReadText(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
 {
     tString     oText("");
     bool        bError = false;
@@ -592,7 +592,7 @@ bool clDataSerialize::FUN_00558C70(const clDataBin *po_Source, const char *&r_p_
 }
 
 /* 0x00558E20 */
-bool clDataSerialize::FUN_00558E20(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
+bool clDataSerialize::fn_bReadLong(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
 {
     bool        bError = false;
     const char *p_cPos = r_p_cPos;
@@ -614,7 +614,7 @@ bool clDataSerialize::FUN_00558E20(const clDataBin *po_Source, const char *&r_p_
 }
 
 /* 0x00558ED0 */
-bool clDataSerialize::FUN_00558ED0(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
+bool clDataSerialize::fn_bReadBytes(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
 {
     bool        bError = false;
     const char *p_cPos = r_p_cPos;
@@ -648,14 +648,14 @@ bool clDataSerialize::FUN_00558ED0(const clDataBin *po_Source, const char *&r_p_
 }
 
 /* 0x00559020 */
-bool clDataSerialize::FUN_00559020(const clDataList *po_List, clDataBin *po_Dest)
+bool clDataSerialize::fn_bWrite(const clDataList *po_List, clDataBin *po_Dest)
 {
     po_Dest->clear();
-    return FUN_00559050(po_List, po_Dest);
+    return fn_bWriteList(po_List, po_Dest);
 }
 
 /* 0x00559050 */
-bool clDataSerialize::FUN_00559050(const clDataList *po_List, clDataBin *po_Dest)
+bool clDataSerialize::fn_bWriteList(const clDataList *po_List, clDataBin *po_Dest)
 {
     bool bError = false;
     clDataList::const_iterator oEnd = po_List->end();
@@ -666,23 +666,23 @@ bool clDataSerialize::FUN_00559050(const clDataList *po_List, clDataBin *po_Dest
         if ((*oIt)->m_iType == clData::C_iList)
         {
             po_Dest->push_back(m_cOpen);
-            bError = !FUN_00559050((const clDataList *)(*oIt), po_Dest);
+            bError = !fn_bWriteList((const clDataList *)(*oIt), po_Dest);
             po_Dest->push_back(m_cClose);
             oIt++;
         }
         else if ((*oIt)->m_iType == clData::C_iText)
         {
-            bError = !FUN_00559150((const clDataStr *)(*oIt), po_Dest);
+            bError = !fn_bWriteText((const clDataStr *)(*oIt), po_Dest);
             oIt++;
         }
         else if ((*oIt)->m_iType == clData::C_iLong)
         {
-            bError = !FUN_00559230((const clDataLong *)(*oIt), po_Dest);
+            bError = !fn_bWriteLong((const clDataLong *)(*oIt), po_Dest);
             oIt++;
         }
         else if ((*oIt)->m_iType == clData::C_iBytes)
         {
-            bError = !FUN_00559370((const clDataBin *)(*oIt), po_Dest);
+            bError = !fn_bWriteBytes((const clDataBin *)(*oIt), po_Dest);
             oIt++;
         }
         else
@@ -694,7 +694,7 @@ bool clDataSerialize::FUN_00559050(const clDataList *po_List, clDataBin *po_Dest
 }
 
 /* 0x00559150 */
-bool clDataSerialize::FUN_00559150(const clDataStr *po_Text, clDataBin *po_Dest)
+bool clDataSerialize::fn_bWriteText(const clDataStr *po_Text, clDataBin *po_Dest)
 {
     po_Dest->push_back(m_cText);
     po_Dest->insert(po_Dest->end(), po_Text->begin(), po_Text->end());
@@ -703,7 +703,7 @@ bool clDataSerialize::FUN_00559150(const clDataStr *po_Text, clDataBin *po_Dest)
 }
 
 /* 0x00559230 */
-bool clDataSerialize::FUN_00559230(const clDataLong *po_Long, clDataBin *po_Dest)
+bool clDataSerialize::fn_bWriteLong(const clDataLong *po_Long, clDataBin *po_Dest)
 {
     po_Dest->push_back(m_cLong);
     for (unsigned int uiByte = 0; uiByte < sizeof(po_Long->m_ulNetValue); uiByte++)
@@ -712,7 +712,7 @@ bool clDataSerialize::FUN_00559230(const clDataLong *po_Long, clDataBin *po_Dest
 }
 
 /* 0x00559370 */
-bool clDataSerialize::FUN_00559370(const clDataBin *po_Data, clDataBin *po_Dest)
+bool clDataSerialize::fn_bWriteBytes(const clDataBin *po_Data, clDataBin *po_Dest)
 {
     bool bError = false;
 
