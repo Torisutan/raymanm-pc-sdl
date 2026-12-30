@@ -7,7 +7,7 @@
 #include "AI/WP_Handl.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/Actions/MSUnk2C.h"
+#include "GAM/Actions/MSNet.h"
 #include "AI/Specif/LoadAI.h"
 #include "COL/Specif/LoadCol.h"
 #include "GAM/Specif/LoadFam.h"
@@ -31,7 +31,7 @@ static MNC_tdfnLoad fn_vLoadMSLight;
 static MNC_tdfnLoad fn_vLoadSectInfo;
 static MNC_tdfnLoad fn_vLoadMicro;
 static MNC_tdfnLoad fn_vLoadMSSound;
-static MNC_tdfnLoad fn_vLoadMSUnk2C;
+static MNC_tdfnLoad fn_vLoadMSNet;
 static MNC_tdfnLoad fn_vLoadInternalCineinfo;
 static MNC_tdfnLoad fn_vLoadZdxList;
 static MNC_tdfnLoad fn_vLoadGeometricZdxList;
@@ -56,7 +56,7 @@ static const MNC_tdstLoader gs_stLoadMSLight = { "tdstMSLight", fn_vLoadMSLight,
 static const MNC_tdstLoader gs_stLoadSectInfo = { "tdstSectInfo", fn_vLoadSectInfo, 0x18, sizeof(struct tdstSectInfo_) };
 static const MNC_tdstLoader gs_stLoadMicro = { "tdstMicro", fn_vLoadMicro, 0x8, sizeof(struct tdstMicro_) };
 static const MNC_tdstLoader gs_stLoadMSSound = { "tdstMSSound", fn_vLoadMSSound, 0xC, sizeof(struct tdstMSSound_) };
-static const MNC_tdstLoader gs_stLoadMSUnk2C = { "tdstMSUnk2C", fn_vLoadMSUnk2C, 0xF0, sizeof(struct tdstMSUnk2C_) };
+static const MNC_tdstLoader gs_stLoadMSNet = { "tdstMSNet", fn_vLoadMSNet, 0xF0, sizeof(struct tdstMSNet_) };
 static const MNC_tdstLoader gs_stLoadInternalCineinfo = { "tdstInternalStructurCineinfo", fn_vLoadInternalCineinfo, 0x7C, sizeof(struct tdstInternalStructurCineinfo_) };
 static const MNC_tdstLoader gs_stLoadZdxList = { "tdstZdxList", fn_vLoadZdxList, 0x10, sizeof(struct tdstZdxList_) };
 static const MNC_tdstLoader gs_stLoadGeometricZdxList = { "tdstGeometricZdxList", fn_vLoadGeometricZdxList, 0x8, sizeof(struct tdstGeometricZdxList_) };
@@ -81,7 +81,7 @@ static void fn_vLoadEngineObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_stEngineObject->h_SectInfo, _xAddress + 0x20, &gs_stLoadSectInfo, 1);
     MNC_fn_vLoad(&p_stEngineObject->h_Micro, _xAddress + 0x24, &gs_stLoadMicro, 1);
     MNC_fn_vLoad(&p_stEngineObject->h_MSSound, _xAddress + 0x28, &gs_stLoadMSSound, 1);
-    MNC_fn_vLoad(&p_stEngineObject->h_Unknown_2C, _xAddress + 0x2C, &gs_stLoadMSUnk2C, 1);
+    MNC_fn_vLoad(&p_stEngineObject->h_Net, _xAddress + 0x2C, &gs_stLoadMSNet, 1);
 }
 
 /* tdst3dData, 0x158 bytes, in Rayman Arena 0x15C */
@@ -386,41 +386,41 @@ static void fn_vLoadMSSound(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoadPlace(&p_stMSSound->stRollOff.rDistBackGround, _xAddress + 0x04);
 }
 
-/* tdstMSUnk2C, 0xF0 bytes */
-static void fn_vLoadMSUnk2C(void *_p_vObject, MNC_tdxAddress _xAddress)
+/* tdstMSNet, 0xF0 bytes */
+static void fn_vLoadMSNet(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
-    struct tdstMSUnk2C_ *p_stMSUnk2C = (struct tdstMSUnk2C_ *)_p_vObject;
+    struct tdstMSNet_ *p_stMSNet = (struct tdstMSNet_ *)_p_vObject;
     long i, j;
 
-    /* never in the files: hUnknown14 */
-    p_stMSUnk2C->lUnknown00 = MNC_fn_lRead(_xAddress + 0x00);
-    p_stMSUnk2C->cUnknown04 = (char)MNC_fn_ucRead(_xAddress + 0x04);
-    p_stMSUnk2C->cUnknown05 = (char)MNC_fn_ucRead(_xAddress + 0x05);
-    p_stMSUnk2C->cUnknown06 = (char)MNC_fn_ucRead(_xAddress + 0x06);
-    p_stMSUnk2C->cUnknown07 = (char)MNC_fn_ucRead(_xAddress + 0x07);
-    p_stMSUnk2C->cUnknown08 = (char)MNC_fn_ucRead(_xAddress + 0x08);
-    p_stMSUnk2C->xUnknown0C = MNC_fn_xRead(_xAddress + 0x0C);
-    p_stMSUnk2C->xUnknown10 = MNC_fn_xRead(_xAddress + 0x10);
-    p_stMSUnk2C->lUnknown18 = MNC_fn_lRead(_xAddress + 0x18);
-    p_stMSUnk2C->lUnknown1C = MNC_fn_lRead(_xAddress + 0x1C);
+    /* never in the files: p_vSharedSlot */
+    p_stMSNet->lFlags = MNC_fn_lRead(_xAddress + 0x00);
+    p_stMSNet->cOwner = (char)MNC_fn_ucRead(_xAddress + 0x04);
+    p_stMSNet->cSharePosition = (char)MNC_fn_ucRead(_xAddress + 0x05);
+    p_stMSNet->cNotUsed06 = (char)MNC_fn_ucRead(_xAddress + 0x06);
+    p_stMSNet->cShareRotation = (char)MNC_fn_ucRead(_xAddress + 0x07);
+    p_stMSNet->cNotUsed08 = (char)MNC_fn_ucRead(_xAddress + 0x08);
+    p_stMSNet->xNotUsed0C = MNC_fn_xRead(_xAddress + 0x0C);
+    p_stMSNet->xNotUsed10 = MNC_fn_xRead(_xAddress + 0x10);
+    p_stMSNet->lNotUsed18 = MNC_fn_lRead(_xAddress + 0x18);
+    p_stMSNet->lNotUsed1C = MNC_fn_lRead(_xAddress + 0x1C);
     for (i = 0; i < 3; i++)
     {
-        p_stMSUnk2C->a_stUnknown20[i].lUnknown00 = MNC_fn_lRead(_xAddress + i * 0x3C + 0x20);
-        p_stMSUnk2C->a_stUnknown20[i].lUnknown04 = MNC_fn_lRead(_xAddress + i * 0x3C + 0x24);
+        p_stMSNet->a3_stNotUsed20[i].lNotUsed00 = MNC_fn_lRead(_xAddress + i * 0x3C + 0x20);
+        p_stMSNet->a3_stNotUsed20[i].lNotUsed04 = MNC_fn_lRead(_xAddress + i * 0x3C + 0x24);
         for (j = 0; j < 13; j++)
-            p_stMSUnk2C->a_stUnknown20[i].a_lUnknown08[j] = MNC_fn_lRead(_xAddress + i * 0x3C + j * 0x04 + 0x28);
+            p_stMSNet->a3_stNotUsed20[i].a13_lNotUsed08[j] = MNC_fn_lRead(_xAddress + i * 0x3C + j * 0x04 + 0x28);
     }
-    p_stMSUnk2C->lUnknownD4 = MNC_fn_lRead(_xAddress + 0xD4);
+    p_stMSNet->lNotUsedD4 = MNC_fn_lRead(_xAddress + 0xD4);
     for (i = 0; i < 6; i++)
-        p_stMSUnk2C->a_lUnknownD8[i] = MNC_fn_lRead(_xAddress + i * 0x04 + 0xD8);
+        p_stMSNet->a6_lNotUsedD8[i] = MNC_fn_lRead(_xAddress + i * 0x04 + 0xD8);
     /* the list of the saved values leads to these */
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown04, _xAddress + 0x04);
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown05, _xAddress + 0x05);
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown06, _xAddress + 0x06);
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown07, _xAddress + 0x07);
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->cUnknown08, _xAddress + 0x08);
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->xUnknown0C, _xAddress + 0x0C);
-    MNC_fn_vLoadPlace(&p_stMSUnk2C->xUnknown10, _xAddress + 0x10);
+    MNC_fn_vLoadPlace(&p_stMSNet->cOwner, _xAddress + 0x04);
+    MNC_fn_vLoadPlace(&p_stMSNet->cSharePosition, _xAddress + 0x05);
+    MNC_fn_vLoadPlace(&p_stMSNet->cNotUsed06, _xAddress + 0x06);
+    MNC_fn_vLoadPlace(&p_stMSNet->cShareRotation, _xAddress + 0x07);
+    MNC_fn_vLoadPlace(&p_stMSNet->cNotUsed08, _xAddress + 0x08);
+    MNC_fn_vLoadPlace(&p_stMSNet->xNotUsed0C, _xAddress + 0x0C);
+    MNC_fn_vLoadPlace(&p_stMSNet->xNotUsed10, _xAddress + 0x10);
 }
 
 /* tdstInternalStructurCineinfo, 0x7C bytes */

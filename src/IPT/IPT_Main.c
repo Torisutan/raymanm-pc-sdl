@@ -322,7 +322,7 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 unsigned char IPT_g_bInputEnabled = 1;
 
 char *IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-char *DAT_005AD300 = " ,.;:?/-+&!";
+char *IPT_g_p_szValidKeyForChat = " ,.;:?/-+&!";
 
 /* 0x004037B0 */
 void IPT_fn_vFirstInitInput(void)
@@ -331,7 +331,7 @@ void IPT_fn_vFirstInitInput(void)
 }
 
 /* 0x00403980 */
-INO_tdhDevice FUN_00403980(long i)
+INO_tdhDevice fn_hCreatePad(long i)
 {
     INO_tdhDevice hDevice;
     long          j;
@@ -371,7 +371,7 @@ INO_tdhDevice FUN_00403980(long i)
 }
 
 /* 0x00403A50 */
-void FUN_00403A50(struct SDL_Window *_p_stWindow, long lParam)
+void IPT_fn_vInitDevices(struct SDL_Window *_p_stWindow, long lParam)
 {
     INO_tdhDevice hDevice;
     long          i;
@@ -389,7 +389,7 @@ void FUN_00403A50(struct SDL_Window *_p_stWindow, long lParam)
         for (i = 0; i < IPT_E_MouseDeviceEvent - IPT_E_Pad00DeviceEvent; i++)
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = 0;
         for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
-            FUN_00403980(i);
+            fn_hCreatePad(i);
         IPT_PC_g_bMouseEnabled = 1;
         IPT_fn_vCreateMouseDevice(lParam);
     }
@@ -403,7 +403,7 @@ void IPT_fn_vAddPads(void)
     INO_fn_vOpenPads();
     for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
         if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle == NULL)
-            FUN_00403980(i);
+            fn_hCreatePad(i);
 }
 
 /* 0x00403B00 */
@@ -441,7 +441,7 @@ void IPT_fn_vDesinitInputWhenLoadSnapshot()
 }
 
 /* 0x00403B90 */
-void FUN_00403B90(IPT_tdstPadReadingOutput *p_stPadReadingOutput)
+void fn_vResetPadReadingOutput(IPT_tdstPadReadingOutput *p_stPadReadingOutput)
 {
     p_stPadReadingOutput->wHorizontalAxis = 0;
     p_stPadReadingOutput->wVerticalAxis = 0;
@@ -462,7 +462,7 @@ void IPT_fn_vResetInputEntry(void)
         IPT_g_hInputStructure.d_stEntryElementArray[i].xAnalogicValue = 0.0f;
     }
     for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
-        FUN_00403B90(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
+        fn_vResetPadReadingOutput(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
 }
 
 /* 0x00403C60 */
@@ -1021,7 +1021,7 @@ unsigned char IPT_fn_ucGetLastKeyPressedForChat(void)
     ucKey = INO_PC_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle)->wLastASCII;
     if (ucKey == 27 || ucKey == 13 || ucKey == 8 || (ucKey >= 'a' && ucKey <= 'z') || ucKey <= 9 || (ucKey >= 'A' && ucKey <= 'Z'))
         return ucKey;
-    if (strchr(DAT_005AD300, ucKey) == NULL)
+    if (strchr(IPT_g_p_szValidKeyForChat, ucKey) == NULL)
         return -1;
     return ucKey;
 }

@@ -20,7 +20,7 @@ long g_lSoundVolumeLineMusic = -1;
 long g_lSoundVolumeLineAmbiance = -1;
 long g_lSoundVolumeLineMenu = -1;
 
-int FUN_0043D440(int s32_ObjectId, RollOffParam* pst_RollOff);
+int fn_bRetRollOffFactor(int s32_ObjectId, RollOffParam* pst_RollOff);
 
 /* 0x0043CB40 */
 void RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
@@ -383,7 +383,7 @@ int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_Mic
 /* 0x0043D420 */
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, RollOffParam* pst_RollOff)
 {
-    return FUN_0043D440(s32_ObjectId, pst_RollOff);
+    return fn_bRetRollOffFactor(s32_ObjectId, pst_RollOff);
 }
 
 #include "SND/sndslider.h"
@@ -405,7 +405,7 @@ int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffe
 }
 
 /* 0x0043D440 */
-int FUN_0043D440(int s32_ObjectId, RollOffParam* pst_RollOff)
+int fn_bRetRollOffFactor(int s32_ObjectId, RollOffParam* pst_RollOff)
 {
     HIE_tdstSuperObject* h_Object;
     MS_tdxHandleToMSSound h_MSSound;

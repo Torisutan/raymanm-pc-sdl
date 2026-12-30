@@ -73,7 +73,7 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
 void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType);
 void SAV2_fn_vDeletePipelineElement(char* p_szElementName);
-void FUN_00440610(void);
+void SAV2_fn_vFirstInit(void);
 void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, SAV2_tdeDataType* p_ucType, unsigned char* p_bStatic, unsigned char* p_bSave);
 unsigned char SAV2_fn_bIsExist(char* p_szElementName);
 void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
@@ -89,10 +89,10 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName);
 unsigned char SAV2_fn_bReadHeader(char* p_szSaveName, SAV2_tdstHeader* p_stHeader);
 unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName);
 unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName);
-void FUN_00441a90(void);
+void SAV2_fn_vCloseSearchOfSaves(void);
 unsigned char SAV2_fn_bActualizeExistingSave(void);
 char*SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber);
 void FON_fn_vFirstInit(void);
-void FUN_00441BA0(void);
+void GAM_fn_vInitLoadingLevelProperties(void);
 
 #endif

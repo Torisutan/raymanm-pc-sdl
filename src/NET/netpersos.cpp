@@ -34,10 +34,10 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
 {
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
-    if (!p_stObject->h_Unknown_2C)
+    if (!p_stObject->h_Net)
         return false;
 
-    CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
+    CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Net->p_vSharedSlot;
 
     if (po_Shared && po_Shared->fn_bIsDescribed())
         return false;
@@ -47,19 +47,19 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
 
     m_poVars = new CSharedVarList(ulType, !fn_ucIsAnAlwaysObject(p_stObject));
     m_hPerso = hPerso;
-    if (p_stObject->h_Unknown_2C->cUnknown05 || p_stObject->h_Unknown_2C->cUnknown07)
+    if (p_stObject->h_Net->cSharePosition || p_stObject->h_Net->cShareRotation)
     {
         int iType;
 
-        if (p_stObject->h_Unknown_2C->cUnknown05)
-            iType = p_stObject->h_Unknown_2C->cUnknown07 ? 3 : 1;
+        if (p_stObject->h_Net->cSharePosition)
+            iType = p_stObject->h_Net->cShareRotation ? 3 : 1;
         else
             iType = 2;
         fn_vAddVar(hPerso, new CMatrixVar((unsigned long)-1, hPerso, iType));
     }
-    if (p_stObject->h_Unknown_2C->lUnknown00 & 2)
+    if (p_stObject->h_Net->lFlags & 2)
         fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulCustomBits), (unsigned long)-2, 0, 0, 0));
-    if (p_stObject->h_Unknown_2C->lUnknown00 & 4)
+    if (p_stObject->h_Net->lFlags & 4)
         fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulAICustomBits), (unsigned long)-3, 0, 0, 0));
     return true;
 }
@@ -69,10 +69,10 @@ void CPersoPort::fn_vAddVar(HIE_tdstSuperObject *hPerso, CSharedVar *po_Var)
 {
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
-    if (!p_stObject->h_Unknown_2C)
+    if (!p_stObject->h_Net)
         return;
 
-    CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
+    CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Net->p_vSharedSlot;
 
     if (po_Shared && po_Shared->fn_bIsDescribed())
         return;
@@ -85,7 +85,7 @@ CSharedVar *CPersoPort::fn_poGetVar(HIE_tdstSuperObject *hPerso, unsigned char u
 {
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
-    if (!p_stObject->h_Unknown_2C)
+    if (!p_stObject->h_Net)
         return NULL;
     if (m_poVars && m_hPerso == hPerso)
         return m_poVars->fn_poGetVar(ucVarId);
@@ -97,10 +97,10 @@ void CPersoPort::fn_vEndDescription(HIE_tdstSuperObject *hPerso)
 {
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
-    if (!p_stObject->h_Unknown_2C)
+    if (!p_stObject->h_Net)
         return;
 
-    CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
+    CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Net->p_vSharedSlot;
 
     if (po_Shared && po_Shared->fn_bIsDescribed())
         return;
@@ -131,7 +131,7 @@ void CPersoPort::fn_vNewSlot(HIE_tdstSuperObject *hPerso, CSharedVarList *po_Var
 {
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
-    if (p_stObject->h_Unknown_2C->hUnknown14)
+    if (p_stObject->h_Net->p_vSharedSlot)
         return;
     try
     {
@@ -141,7 +141,7 @@ void CPersoPort::fn_vNewSlot(HIE_tdstSuperObject *hPerso, CSharedVarList *po_Var
             po_Shared = new CAlwaysSlot(po_Vars, hPerso);
         else
             po_Shared = new CNamedPersoSlot(po_Vars, hPerso);
-        p_stObject->h_Unknown_2C->hUnknown14 = po_Shared;
+        p_stObject->h_Net->p_vSharedSlot = po_Shared;
     }
     catch (int iError)
     {
@@ -151,7 +151,7 @@ void CPersoPort::fn_vNewSlot(HIE_tdstSuperObject *hPerso, CSharedVarList *po_Var
 /* 0x004A1D00 */
 void CPersoPort::fn_vInitPerso(HIE_tdstSuperObject *hPerso, bool bAlways)
 {
-    if ((hPerso->hLinkedObject.p_stCharacter->h_Unknown_2C->lUnknown00 & 1) && fn_bStartDescription(hPerso))
+    if ((hPerso->hLinkedObject.p_stCharacter->h_Net->lFlags & 1) && fn_bStartDescription(hPerso))
         fn_vEndDescription(hPerso);
 }
 

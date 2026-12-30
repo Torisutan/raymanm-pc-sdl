@@ -123,7 +123,7 @@ typedef struct AGO2_BeeParticle_
 
 struct GLD_tdstViewportAttributes_;
 struct HIE_tdstSuperObject_;
-void FUN_0051a270(void);
+void AGO2_fn_vInit(void);
 void AGO2_vProcessAllParts(void);
 void AGO2_vClearParticlesOfThatType(unsigned int PartType);
 void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned int Channel);

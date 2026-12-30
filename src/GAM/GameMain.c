@@ -5,7 +5,7 @@
 #include "GAM/STRUCTUR/Input_s.h"
 #include "GAM/Actions/3dData.h"
 #include "GAM/Specif/PC/DspFix.h"
-#include "GAM/Actions/MSUnk2C.h"
+#include "GAM/Actions/MSNet.h"
 
 #undef D_GameGlobals
 
@@ -23,7 +23,7 @@ tdstStructureHandleFunction g_a_stStructureHandleFunction[]
  {fn_vSectInfoCopyClone,fn_ulSectInfoSizeOf,fn_vSectInfoAlloc,fn_vSectInfoFree,fn_vSectInfoInit,fn_vSectInfoDesinit},
  {fn_vMicroCopyClone,fn_ulMicroSizeOf,fn_vMicroAlloc,fn_vMicroFree,fn_vMicroInit,fn_vMicroDesinit},
  {fn_vMSSoundCopyClone,fn_ulMSSoundSizeOf,fn_vMSSoundAlloc,fn_vMSSoundFree,fn_vMSSoundInit,fn_vMSSoundDesinit},
- {FUN_00443b00,FUN_00443990,FUN_004439a0,FUN_004439f0,FUN_00443a30,FUN_00443ad0},
+ {fn_vNetCopyClone,fn_ulNetSizeOf,fn_vNetAlloc,fn_vNetFree,fn_vNetInit,fn_vNetDesinit},
 
  {(tdfn_vCopyCloneMSFunction*)0x00000001,(tdfn_ulSizeofHandleFunction *)0x00000002,(tdfn_vAllocHandleFunction *)0x00000003,(tdfn_vAllocHandleFunction *)0x00000004,(tdfn_vInitHandleFunction *)0x00000005,(tdfn_vInitHandleFunction *)0x00000006}
 };

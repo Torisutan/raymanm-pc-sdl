@@ -11,10 +11,10 @@
 #include <stdio.h>
 #include <string.h>
 
-unsigned long g_ulUnknown006264F4 = 0;   /* 0x006264F4 */
+unsigned long gs_ulSnapShotNumber = 0;   /* 0x006264F4 */
 
 /* 0x00449F40 */
-void FUN_00449F40(void)
+void fn_vGetAndSaveSnapShotOfScreen(void)
 {
     char szFormat[4];
     FIL_tdstGF stGF;
@@ -29,27 +29,27 @@ void FUN_00449F40(void)
     stGF.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(stGF.lWidth * stGF.lHeight * 3, 1);
     GLI_fn_bSnapShotOfViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.lWidth, stGF.lHeight, stGF.p_ucBitMap);
     bFree = FALSE;
-    while (!bFree && g_ulUnknown006264F4 < 10000)
+    while (!bFree && gs_ulSnapShotNumber < 10000)
     {
         bFree = TRUE;
-        sprintf(szFileName, "%sSnapShot/Snap%04lu.bmp", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.bmp", FIL_fn_szGetUserFolder(), gs_ulSnapShotNumber);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        sprintf(szFileName, "%sSnapShot/Snap%04lu.jpg", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.jpg", FIL_fn_szGetUserFolder(), gs_ulSnapShotNumber);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        sprintf(szFileName, "%sSnapShot/Snap%04lu.png", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.png", FIL_fn_szGetUserFolder(), gs_ulSnapShotNumber);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        sprintf(szFileName, "%sSnapShot/Snap%04lu.gf", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4);
+        sprintf(szFileName, "%sSnapShot/Snap%04lu.gf", FIL_fn_szGetUserFolder(), gs_ulSnapShotNumber);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = FALSE;
-        g_ulUnknown006264F4++;
+        gs_ulSnapShotNumber++;
     }
-    g_ulUnknown006264F4--;
+    gs_ulSnapShotNumber--;
     strcpy(szFormat, "Bmp");
-    FUN_0042DA30("RaymanM", "SnapShotFormat", 4, szFormat);
-    sprintf(szFileName, "%sSnapShot/Snap%04lu.%s", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4, szFormat);
+    GAM_fn_vReadStringInUbiIniFile("RaymanM", "SnapShotFormat", 4, szFormat);
+    sprintf(szFileName, "%sSnapShot/Snap%04lu.%s", FIL_fn_szGetUserFolder(), gs_ulSnapShotNumber, szFormat);
     if (!SDL_strcasecmp(szFormat, "Bmp"))
         FIL_fn_vSaveBMP(szFileName, &stGF);
     else if (!SDL_strcasecmp(szFormat, "Jpg"))

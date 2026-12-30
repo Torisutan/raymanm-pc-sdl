@@ -2380,3 +2380,185 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_0050ED20` | `GEO_xGrowSphereWithPoint` | Rayman 2 |
 | `FUN_00527EB0` | `POS_fn_xGetMaxScale` | Rayman 2 |
 | `FUN_00526490` | `MAT_fn_vComputeType` | inferred |
+
+## `GAM`, and what was left in the small modules
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_004013E0` | `GAM_fn_p_vGetWindowHandle` | by analogy |
+| `FUN_004013F0` | `GAM_fn_vGiveMouseToGame` | inferred |
+| `DAT_005C0044` | `gs_bMouseBelongsToGame` | inferred |
+| `FUN_00401400` | `GAM_fn_vCaptureMouse` | inferred |
+| `FUN_00401480` | `fn_vReleaseMouse` | inferred |
+| `FUN_00403A50` | `IPT_fn_vInitDevices` | inferred |
+| `FUN_0042BFD0` | `fn_vInitSoundDirectories` | inferred |
+| `FUN_0042C180` | `fn_vInitSound` | inferred |
+| `FUN_0042C1C0` | `fn_vInitDataPaths` | inferred |
+| `FUN_0042C3D0` | `fn_vInitEngineStructure` | inferred |
+| `FUN_0042C470` | `fn_vPlayIntroVideos` | inferred |
+| `FUN_0042C580` | `fn_vInitStorageBankOfFix` | inferred |
+| `FUN_0042C860` | `fn_vReloadLevel` | inferred |
+| `FUN_0042D270` | `fn_vSetGameDataPathToMenu` | inferred |
+| `FUN_0042D360` | `fn_vInitFontOfGame` | inferred |
+| `FUN_0042DA30` | `GAM_fn_vReadStringInUbiIniFile` | `GAM/Basic.h` |
+| `FUN_0042DB40` | `GAM_fn_szGetTexturesFileName` | program's texts |
+| `FUN_0042DBE0` | `GAM_fn_szGetVignettesFileName` | program's texts |
+| `g_szUnknown00879AA0` | `g_szTexturesFileName` | program's texts |
+| `g_szUnknown00879980` | `g_szVignettesFileName` | program's texts |
+| `FUN_0042E460` | `fn_lCreateAllViewPorts` | by analogy |
+| `FUN_0042EE60` | `fn_vCreateFixCamera` | `GAM/Basic.h` |
+| `FUN_0042EFB0` | `fn_vDestroyFixViewPort` | `GAM/Basic.h` |
+| `FUN_00432740` | `GAM_fn_p_stGetMorphData` | Rayman 2 port |
+| `FUN_00435540` | `fn_ucActorIsDeformed` | inferred |
+| `FUN_00435560` | `fn_vInitSwapInfo` | inferred |
+| `FUN_004355F0` | `fn_vCopyPointsInSwapInfo` | inferred |
+| `FUN_00435640` | `fn_vAllocVectors` | inferred |
+| `FUN_00435670` | `fn_p_stAllocSwapInfo` | inferred |
+| `FUN_00435690` | `fn_vSwapPhysicalObject` | inferred |
+| `FUN_00435730` | `fn_p_vGetDeformationSetInfo` | inferred |
+| `FUN_004324a0` | `fn_xGetDistanceBetweenSuperObjects` | inferred |
+| `FUN_004357f0` | `fn_vDeformObject` | inferred |
+| `DAT_00615698` | `g_a32_stDeformationMatrices` | inferred |
+| `DAT_0085AF00` | `g_a10000_stVectorAllocation` | inferred |
+| `FUN_00437E60` | `fn_vInitStorageBanks` | by analogy |
+| `FUN_00437F60` | `fn_vSetMaxOfStorageBank` | by analogy |
+| `FUN_00437F90` | `fn_vLockStorageBanks` | by analogy |
+| `FUN_00438A10` | `fn_vInitListOfFamiliesToLoad` | inferred |
+| `FUN_00439D50` | `DEMO_fn_vResetUnused` | inferred |
+| `FUN_00439E60` | `DEMO_fn_vStopAutoPlay` | inferred |
+| `FUN_0043B4F0` | `DEMO_fn_vStopKeybTest` | inferred |
+| `FUN_0043B510` | `DEMO_fn_vForgetSOList` | inferred |
+| `FUN_0043D440` | `fn_bRetRollOffFactor` | `GAM/Actions/MSSound.h` |
+| `FUN_0043E660` | `GAM_fn_vDeactivateSectorAndNeighbours` | inferred |
+| `FUN_0043E6A0` | `GAM_fn_vActivateSectorAndNeighbours` | inferred |
+| `FUN_0043E6E0` | `GAM_fn_vResolveActivityOfSectors` | inferred |
+| `FUN_0043E700` | `fn_vUpdateDynamicHierarchy` | Rayman 2 port |
+| `FUN_0043F200` | `fn_hGetGeneratorOfAlways` | inferred |
+| `FUN_0043F440` | `fn_vTestCheatOfMirror` | inferred |
+| `gs_a256_cUnknown00626368` | `gs_a256_cLastKeys` | inferred |
+| `DAT_008528CC` | `gs_bDebugCameraIsOn` | inferred |
+| `FUN_00440210` | `CHAT_fn_vInit` | inferred |
+| `FUN_00440250` | `CHAT_fn_vActivate` | inferred |
+| `FUN_00440280` | `CHAT_fn_ucIsActive` | inferred |
+| `FUN_00440290` | `CHAT_fn_szGetText` | inferred |
+| `FUN_004402a0` | `CHAT_fn_vClearText` | inferred |
+| `FUN_004402b0` | `CHAT_fn_ucAddKey` | inferred |
+| `FUN_00440370` | `CHAT_fn_vDeleteLastKey` | inferred |
+| `FUN_004403a0` | `CHAT_fn_vReadKey` | inferred |
+| `FUN_004403d0` | `CHAT_fn_vAddLine` | inferred |
+| `DAT_00626480` | `CHAT_g_bIsActive` | inferred |
+| `DAT_00626481` | `CHAT_g_bIgnoreNextKey` | inferred |
+| `DAT_00852780` | `CHAT_g_a_stLine` | inferred |
+| `DAT_008528A0` | `CHAT_g_a33_cText` | inferred |
+| `FUN_00440610` | `SAV2_fn_vFirstInit` | by analogy |
+| `FUN_004406e0` | `SAV2_fn_vFree` | by analogy |
+| `FUN_004408b0` | `SAV2_fn_vSetDataInformation` | inferred |
+| `FUN_004408d0` | `SAV2_fn_ucIsToSave` | inferred |
+| `FUN_00440950` | `SAV2_fn_ucIsTypeCompatible` | inferred |
+| `FUN_00440970` | `SAV2_fn_p_stCreateElement` | by analogy |
+| `FUN_00440ca0` | `SAV2_fn_vDeleteSavedElements` | by analogy |
+| `FUN_00441a90` | `SAV2_fn_vCloseSearchOfSaves` | inferred |
+| `FUN_00441BA0` | `GAM_fn_vInitLoadingLevelProperties` | inferred |
+| `FUN_00441F00` | `fn_vSetAllAlwaysActiveCharacters` | by analogy |
+| `FUN_00442500` | `CINE_fn_vChangeComport` | inferred |
+| `FUN_00443790` | `fn_vInitTransparentSuperObjects` | inferred |
+| `FUN_00443990` | `fn_ulNetSizeOf` | by analogy |
+| `FUN_004439a0` | `fn_vNetAlloc` | by analogy |
+| `FUN_004439e0` | `fn_h_NetRealAlloc` | by analogy |
+| `FUN_004439f0` | `fn_vNetFree` | by analogy |
+| `FUN_00443a30` | `fn_vNetInit` | by analogy |
+| `FUN_00443ad0` | `fn_vNetDesinit` | by analogy |
+| `FUN_00443b00` | `fn_vNetCopyClone` | by analogy |
+| `FUN_00443b30` | `fn_lNetDeleteSlot` | inferred |
+| `FUN_00443b70` | `fn_vNetInitValueSAI` | by analogy |
+| `FUN_00443bd0` | `fn_vNetFreeInitValueSAI` | by analogy |
+| `FUN_00443c30` | `fn_vNetReset` | inferred |
+| `FUN_00447f00` | `fn_ulStateSizeOf` | by analogy |
+| `FUN_004488D0` | `fn_ucGetPriorityOfEvent` | inferred |
+| `FUN_004492E0` | `fn_vReinitSOLTranslationOfWaypoint` | by analogy |
+| `FUN_00449350` | `fn_vTranslateDynamicsTo` | by analogy |
+| `FUN_004493C0` | `fn_vReinitSOLTranslationWithDynamics` | by analogy |
+| `FUN_00449420` | `fn_vReinitSOLTranslationWithoutDynamics` | by analogy |
+| `FUN_00449460` | `fn_vReinitSOLTranslationOfCharacter` | by analogy |
+| `FUN_00449480` | `fn_vReinitSOLRotationOfSPO` | by analogy |
+| `FUN_00449500` | `fn_vReinitSOLRotationWithDynamics` | by analogy |
+| `FUN_00449550` | `fn_vReinitSOLRotationWithoutDynamics` | by analogy |
+| `FUN_00449AF0` | `fn_vRotateSOLWithDynamics` | by analogy |
+| `FUN_00449B40` | `fn_vTranslateSOLWithoutDynamics` | by analogy |
+| `FUN_00449F40` | `fn_vGetAndSaveSnapShotOfScreen` | by analogy |
+| `g_ulUnknown006264F4` | `gs_ulSnapShotNumber` | program's texts |
+| `FUN_005072A0` | `INT_fn_vFirstInit` | by analogy |
+| `FUN_00524360` | `MAT_fn_vFirstInit` | by analogy |
+| `FUN_00524F30` | `MTH4D_vMulScalarVector` | by analogy |
+| `FUN_00524f60` | `MTH4D_vInvertMatrix` | by analogy |
+| `FUN_00526b10` | `MAT_fn_vSetRotationMatrixAndTranslation` | by analogy |
+| `FUN_005280B0` | `MTH4D_vSetVectorElements` | by analogy |
+| `FUN_0053BE10` | `SAI_fn_vIsolateCurrentMemoryLevel` | by analogy |
+| `FUN_0053ceb0` | `SECT_fn_vSetPositionOfCamera` | inferred |
+| `FUN_0050cab0` | `fn_szGetSaveDataPath` | by analogy |
+| `FUN_004323c0` | `fn_vCopyLightVector` | inferred |
+| `FUN_00510a20` | `AGO_fn_vSetBitmap` | inferred |
+| `FUN_00519c00` | `AGO_fn_vInitRibbons` | inferred |
+| `FUN_00519c20` | `AGO_fn_vAddPointToRibbon` | inferred |
+| `FUN_00519d10` | `AGO_fn_vActualizeRibbons` | inferred |
+| `FUN_00519dc0` | `AGO_fn_vDisplayRibbons` | inferred |
+| `FUN_00519ff0` | `AGO_fn_vDisplayLums` | inferred |
+| `FUN_0051a060` | `AGO_fn_vAddCirclingSprites` | inferred |
+| `FUN_0051a0c0` | `AGO_fn_vDisplayCirclingSprites` | inferred |
+| `FUN_0051a1e0` | `AGO_fn_vDisplayAllCirclingSprites` | inferred |
+| `FUN_0051a230` | `AGO_fn_vResetCirclingSprites` | inferred |
+| `FUN_0051a240` | `AGO2_fn_vInitCosTable` | inferred |
+| `FUN_0051a270` | `AGO2_fn_vInit` | inferred |
+| `FUN_0051ec00` | `AGO2_fn_vRotateVector` | inferred |
+| `FUN_0051fe50` | `AGO2_MEM_vCopy` | by analogy |
+| `FUN_005202f0` | `IPO_fn_ucCreateRadiosityFromRLI` | inferred |
+| `FUN_005219b0` | `ISI_fn_p_xCreateLightMapU` | by analogy |
+| `hUnknownD0` | `hNotUsedD0` | mechanical |
+| `hUnknownD8` | `hNotUsedD8` | mechanical |
+| `h_Unknown_2C` | `h_Net` | inferred |
+| `hUnknown14` | `p_vSharedSlot` | inferred |
+| `cUnknown04` | `cOwner` | inferred |
+| `cUnknown05` | `cSharePosition` | inferred |
+| `cUnknown06` | `cNotUsed06` | mechanical |
+| `cUnknown07` | `cShareRotation` | inferred |
+| `cUnknown08` | `cNotUsed08` | mechanical |
+| `xUnknown0C` | `xNotUsed0C` | mechanical |
+| `xUnknown10` | `xNotUsed10` | mechanical |
+| `lUnknown18` | `lNotUsed18` | mechanical |
+| `lUnknown1C` | `lNotUsed1C` | mechanical |
+| `a_stUnknown20` | `a3_stNotUsed20` | mechanical |
+| `a_lUnknown08` | `a13_lNotUsed08` | mechanical |
+| `lUnknownD4` | `lNotUsedD4` | mechanical |
+| `a_lUnknownD8` | `a6_lNotUsedD8` | mechanical |
+| `tdstMSUnk2CElement` | `tdstMSNetElement` | inferred |
+| `tdstMSUnk2CElement_` | `tdstMSNetElement_` | inferred |
+| `tdstMSUnk2C` | `tdstMSNet` | inferred |
+| `tdstMSUnk2C_` | `tdstMSNet_` | inferred |
+| `MS_tdxHandleToMSUnk2C` | `MS_tdxHandleToMSNet` | inferred |
+| `C_MSUnk2C_SAIInitFlags` | `C_MSNet_SAIInitFlags` | inferred |
+| `hMSUnk2C` | `hMSNet` | inferred |
+| `p_stMSUnk2C` | `p_stMSNet` | inferred |
+| `FUN_00514b80` | `CreateType4AGO` | mechanical |
+| `FUN_00514ee0` | `CreateType14AGO` | mechanical |
+| `FUN_00513d40` | `CreateType2021AGO` | mechanical |
+| `DAT_007737D0` | `gs_bErmInited` | mechanical |
+| `DAT_00773832` | `gs_bMmgInited` | mechanical |
+| `FUN_004C2E70` | `fn_p_vAlloc` | mechanical |
+| `FUN_004C2ED0` | `fn_vFree` | mechanical |
+| `DAT_005BB9E4` | `gs_ucErmModuleId` | mechanical |
+| `DAT_007C7130` | `IPT_g_hAnalysedEntryElement` | inferred |
+| `DAT_007C7140` | `gs_szCommandLineAction` | by analogy |
+| `DAT_007C718E` | `gs_szCommandLineAllParameters` | by analogy |
+| `DAT_007C71DC` | `gs_a_szCommandLineParameter` | by analogy |
+| `DAT_007C74E8` | `gs_ucNumberOfParameters` | by analogy |
+| `DAT_005ADFB8` | `gs_szNoCommand` | inferred |
+| `DAT_005AD300` | `IPT_g_p_szValidKeyForChat` | by analogy |
+| `FUN_00403980` | `fn_hCreatePad` | inferred |
+| `FUN_00403B90` | `fn_vResetPadReadingOutput` | inferred |
+| `FUN_005288E0` | `fn_vApplyPreviousFallSpeed` | inferred |
+| `FUN_005251A0` | `MTH4D_fn_vTransposeRotationMatrix` | inferred |
+| `FUN_004E6390` | `MTH4D_fn_vMulMatrixVectorNoAlias` | inferred |
+| `EM_ModeUnknown_0A` | `EM_ModeNotUsed10` | mechanical |
+| `EM_ModeUnknown_0B` | `EM_ModeNotUsed11` | mechanical |
+| `eSOL_UnknownPersistence` | `eSOL_NoPersistence` | inferred |
+| `a5_lUnknown_14` | `a5_lNotUsed14` | mechanical |

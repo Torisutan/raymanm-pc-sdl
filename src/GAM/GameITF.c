@@ -41,7 +41,7 @@ static char          gs_szCmdLine[256];
 static int           gs_bExit = 0;              /* the window was closed */
 static int           gs_bPaused = 0;            /* the window has lost the focus */
 static unsigned long gs_ulTimeOfReturn = 0;     /* when it got the focus back */
-static unsigned char DAT_005C0044 = 0;          /* 0x005C0044: the mouse belongs to the game (name not known) */
+static unsigned char gs_bMouseBelongsToGame = 0;          /* 0x005C0044: the mouse belongs to the game (name not known) */
 
 /* 0x00401000 */
 static void GAM_PC_fn_vInitModulesWhenInitApplication(void)
@@ -126,21 +126,21 @@ struct SDL_Window *GAM_fn_p_stGetWindow(void)
 }
 
 /* 0x004013E0. The window for Direct3D. */
-void *FUN_004013E0(void)
+void *GAM_fn_p_vGetWindowHandle(void)
 {
     return SDL_GetPointerProperty(SDL_GetWindowProperties(gs_p_stWindow), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
 }
 
 /* 0x004013F0 */
-void FUN_004013F0(void)
+void GAM_fn_vGiveMouseToGame(void)
 {
-    DAT_005C0044 = 1;
+    gs_bMouseBelongsToGame = 1;
 }
 
 /* 0x00401400 */
-void FUN_00401400(void)
+void GAM_fn_vCaptureMouse(void)
 {
-    if (DAT_005C0044)
+    if (gs_bMouseBelongsToGame)
     {
         SDL_SetWindowMouseGrab(gs_p_stWindow, true);
         SDL_HideCursor();
@@ -148,7 +148,7 @@ void FUN_00401400(void)
 }
 
 /* 0x00401480 */
-static void FUN_00401480(void)
+static void fn_vReleaseMouse(void)
 {
     SDL_SetWindowMouseGrab(gs_p_stWindow, false);
     SDL_ShowCursor();
@@ -158,7 +158,7 @@ static void FUN_00401480(void)
 void fn_vInitSoundStruct(SND_tdstInitStruct *p_stInit)
 {
     p_stInit->hProcessInstance = NULL;
-    p_stInit->hMainWindow = FUN_004013E0();
+    p_stInit->hMainWindow = GAM_fn_p_vGetWindowHandle();
     p_stInit->hMutexDX = NULL;
 }
 
@@ -173,7 +173,7 @@ static void GAM_PC_fn_vEnterPauseOnDeactivate(void)
     VIDSPE_fn_vPause(TRUE);
     if (GLI_fn_lIsFullScreenMode())
         VIDSPE_fn_vLoseTexture();
-    FUN_00401480();
+    fn_vReleaseMouse();
 }
 
 /* 0x00401860. In full screen Direct3D has lost what was in the memory of the display. */
@@ -207,7 +207,7 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
     }
     g_stEngineStructure.eInputMode = 0;
     SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle);
-    FUN_00401400();
+    GAM_fn_vCaptureMouse();
     gs_bPaused = 0;
     VIDSPE_fn_vPause(FALSE);
     gs_ulTimeOfReturn = TMR_fn_ulGetTicks();
@@ -340,7 +340,7 @@ int GAM_fn_iMain(int argc, char **argv)
     GLD_bFlipDeviceWithSynchro(g_hDeviceHandle, C_NoSynchro);
     SDL_HideCursor();
     fn_uiEngineMainLoop();
-    FUN_00401480();
+    fn_vReleaseMouse();
     GLI_vCloseGli();
     fn_vChangeEngineMode(EM_ModeStoppingProgram);
     GLD_bReleaseViewportAndDevice(g_hDeviceHandle, g_hViewport);

@@ -114,12 +114,12 @@ char *fn_szGetGameDataPath(void)
 }
 
 /* 0x0050CAB0, the folder of the saves */
-char *FUN_0050cab0(void)
+char *fn_szGetSaveDataPath(void)
 {
     static char szFolder[260];
 
     SDL_snprintf(szFolder, sizeof(szFolder), "%sSaveGame", FIL_fn_szGetUserFolder());
-    FUN_0042DA30("RaymanM", "SaveDir", sizeof(szFolder), szFolder);
+    GAM_fn_vReadStringInUbiIniFile("RaymanM", "SaveDir", sizeof(szFolder), szFolder);
     return szFolder;
 }
 

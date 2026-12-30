@@ -15,7 +15,7 @@ void SAI_fn_vFirstInit(void)
 }
 
 /* 0x0053BE10 */
-void FUN_0053BE10(void)
+void SAI_fn_vIsolateCurrentMemoryLevel(void)
 {
     SAI_fn_vIsolateAllListEntryByMemoryLevel(&SAI_g_stInternalStructure, HMU_fn_ucGetLevelNormalMemoryBlock());
 }

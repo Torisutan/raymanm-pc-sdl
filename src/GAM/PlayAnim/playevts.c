@@ -6,7 +6,7 @@
 #include "SND/SND.h"
 
 extern unsigned short g_DEMO_AutoPlay;
-extern unsigned char FUN_004488D0(tdstEvent *_p_stEvent);
+extern unsigned char fn_ucGetPriorityOfEvent(tdstEvent *_p_stEvent);
 #include "AI/FuncRay2.h"
 /* 0x00448060 */
 void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFirstFrame)
@@ -283,7 +283,7 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 				lChannel = -1;
 			lType = g_lSoundObjectTypeAnim;
 			SoundEvt.pstPtr=GAM_fn_p_xGetEventOfEvent(p_stEvent);
-			lPriority = FUN_004488D0(p_stEvent);
+			lPriority = fn_ucGetPriorityOfEvent(p_stEvent);
 			lSemaphore = GAM_fn_ulGetBinaryEventIdOfEvent(p_stEvent);
 			if (lSemaphore != -3)
 				lType = g_lSoundObjectTypeVoice;
@@ -371,7 +371,7 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(tdstEvent *_p_stEvent)
 }
 
 /* 0x004488D0 */
-unsigned char FUN_004488D0(tdstEvent *_p_stEvent)
+unsigned char fn_ucGetPriorityOfEvent(tdstEvent *_p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ucPriority;
 }

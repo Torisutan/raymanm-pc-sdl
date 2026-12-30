@@ -110,7 +110,7 @@ void fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,
 void fn_vFreeLevelAllowedMemory(void)
 {
     GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
-    FUN_0053BE10();
+    SAI_fn_vIsolateCurrentMemoryLevel();
     PLD_fn_vUnLoadLevel();
     HMU_fn_vSetMemoriesInFixMode();
 }

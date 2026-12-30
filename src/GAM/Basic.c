@@ -83,7 +83,7 @@ long fn_lAToI(char *szString)
 #include <string.h>
 
 /* 0x0042D360 */
-void FUN_0042D360(void)
+void fn_vInitFontOfGame(void)
 {
     TXT_fn_vInitFont();
 }
@@ -427,7 +427,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
 
     if (ucType == 2)
     {
-        FUN_00510a20(0, NumeroBitmap, (MTH_tdxReal *)p_stVect1, (MTH_tdxReal *)p_stVect2, 0, 0, 0);
+        AGO_fn_vSetBitmap(0, NumeroBitmap, (MTH_tdxReal *)p_stVect1, (MTH_tdxReal *)p_stVect2, 0, 0, 0);
         return 1;
     }
     if (ucType == 1)
@@ -490,7 +490,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
         return 0;
     }
     GLI_fn_vUnlockSurfaceForBlit(p_stSurface, &p_ucBuffer);
-    FUN_00510a20(NumeroVp, NumeroBitmap, (MTH_tdxReal *)p_stVect1, (MTH_tdxReal *)p_stVect2, p_stSurface, ulWidth, stGF.lHeight);
+    AGO_fn_vSetBitmap(NumeroVp, NumeroBitmap, (MTH_tdxReal *)p_stVect1, (MTH_tdxReal *)p_stVect2, p_stSurface, ulWidth, stGF.lHeight);
     FIL_fn_vFreePicture(&stGF);
     return 1;
 }

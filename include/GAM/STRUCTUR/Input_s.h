@@ -62,9 +62,9 @@ struct tdst_EntryActions_
     IPT_tdxHandleToEntryElement hEngineMenu_Help;
     IPT_tdxHandleToEntryElement hStartStopStep;
     IPT_tdxHandleToEntryElement hPulseStep;
-    IPT_tdxHandleToEntryElement hUnknownD0;
+    IPT_tdxHandleToEntryElement hNotUsedD0;
     IPT_tdxHandleToEntryElement hDebugCamera;
-    IPT_tdxHandleToEntryElement hUnknownD8;
+    IPT_tdxHandleToEntryElement hNotUsedD8;
 };
 
 EXTERN struct tdst_EntryActions_ g_st_3DOS_EntryActions;

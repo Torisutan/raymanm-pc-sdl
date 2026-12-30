@@ -10,7 +10,7 @@ extern "C"
 {
 #include "GAM.h"
 #include "GAM/STRUCTUR/Objects.h"
-#include "GAM/Actions/MSUnk2C.h"
+#include "GAM/Actions/MSNet.h"
 #include "HMU.h"
 }
 

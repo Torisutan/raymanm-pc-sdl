@@ -68,7 +68,7 @@ unsigned long CAM_fn_ulCineinfoSizeOf(void)
     return 0x258;
 }
 
-extern void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo);
+extern void fn_vInitTransparentSuperObjects(MS_tdxHandleToCineinfo _hCineinfo);
 
 /* 0x00442AB0 */
 void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
@@ -125,7 +125,7 @@ void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
 	_p_stObject->h_Cineinfo->hInit->cChannel = -1;
 	_p_stObject->h_Cineinfo->hInit->bIsActive = 0;
 
-	FUN_00443790(_p_stObject->h_Cineinfo);
+	fn_vInitTransparentSuperObjects(_p_stObject->h_Cineinfo);
 	_p_stObject->h_Cineinfo->fTransparency = 128.0f;
 	_p_stObject->h_Cineinfo->fTransparencySpeed = 1.0f;
 	_p_stObject->h_Cineinfo->bLightComputation = 0;
@@ -205,7 +205,7 @@ void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
     CAM_fn_vUpdateTargetPosition(hCineinfo);
     g_hOldTargetedPerso = NULL;
 
-    FUN_00443790(hCineinfo);
+    fn_vInitTransparentSuperObjects(hCineinfo);
 
     CAM_fn_vSetCineinfoCurrentFromInit(hCineinfo);
 }
@@ -538,7 +538,7 @@ void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_
 }
 
 /* 0x00443790 */
-void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo)
+void fn_vInitTransparentSuperObjects(MS_tdxHandleToCineinfo _hCineinfo)
 {
 	tdstTransparentSuperObjectForCamera *p_stElement, *p_stEnd;
 

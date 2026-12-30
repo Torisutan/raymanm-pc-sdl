@@ -26,7 +26,7 @@ extern HIE_tdstSuperObject* gp_stActualWorld;
 extern unsigned char IPO_g_ucNumberOfRLITables;
 
 /* 0x005202F0 */
-unsigned char FUN_005202f0(IPO_tdstInstanciatedPhysicalObject* _hIPO, unsigned char _ucIndex)
+unsigned char IPO_fn_ucCreateRadiosityFromRLI(IPO_tdstInstanciatedPhysicalObject* _hIPO, unsigned char _ucIndex)
 {
 
     if (_ucIndex == 0)
@@ -37,7 +37,7 @@ unsigned char FUN_005202f0(IPO_tdstInstanciatedPhysicalObject* _hIPO, unsigned c
         {
             _hIPO->a_hRadiosity[0] = (ACP_tdxHandleToRadiosity)ISI_fn_hCreateISI(1);
             ISI_fn_hCreateISILOD(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->hReceivedLightIntensity, 0));
-            FUN_005219b0(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->hReceivedLightIntensity, 0));
+            ISI_fn_p_xCreateLightMapU(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->hReceivedLightIntensity, 0));
             if (IPO_g_ucNumberOfRLITables < 1)
                 IPO_g_ucNumberOfRLITables = 1;
         }

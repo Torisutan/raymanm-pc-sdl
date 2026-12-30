@@ -29,7 +29,7 @@ typedef struct tdstDemoSOList_
 } tdstDemoSOList;
 
 void DEMO_fn_vAllocateMemory(void);
-void FUN_00439D50(void);
+void DEMO_fn_vResetUnused(void);
 void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO);
 unsigned char DEMO_fn_bUpdateDynamicHierarchy(void);
 

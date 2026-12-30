@@ -89,16 +89,16 @@ void fn_vChooseTheGoodInit(void)
             if (SDL_strcasecmp(szLastFixLoaded, szPath))
             {
                 SND_fn_vPurgeDataDirectory();
-                FUN_0042BFD0();
+                fn_vInitSoundDirectories();
                 IPT_fn_vDesinitInput();
                 PLD_fn_vUnLoadFix();
                 PLD_fn_vLoadFix();
-                FUN_00403A50(GAM_fn_p_stGetWindow(), 0);
+                IPT_fn_vInitDevices(GAM_fn_p_stGetWindow(), 0);
                 GLI_fn_vCloseBigFileTextures();
                 VIG_fn_vCloseBigFileVignette();
-                sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), FUN_0042DB40());
+                sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), GAM_fn_szGetTexturesFileName());
                 GLI_fn_vOpenBigFileTextures(szFixName);
-                sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), FUN_0042DBE0());
+                sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), GAM_fn_szGetVignettesFileName());
                 VIG_fn_vOpenBigFileVignette(szFixName);
                 VIG_fn_vFreeVignette();
                 VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");
@@ -201,7 +201,7 @@ void fn_vOneTrame(void)
             fn_vDisplayFix(4);
             fn_vClearPlayanimTempGeometricObjects();
             fn_vEngineReadInput();
-            FUN_00439D50();
+            DEMO_fn_vResetUnused();
         }
     }
 }

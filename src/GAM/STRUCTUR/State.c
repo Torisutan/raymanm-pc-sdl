@@ -76,7 +76,7 @@ tdxHandleToState fn_h_TmpStateAlloc(void)
     tdxHandleToState h_State;
     unsigned long ulSize;
 
-    ulSize = FUN_00447f00();
+    ulSize = fn_ulStateSizeOf();
     h_State = (tdxHandleToState)HMU_fn_p_vMalloc(ulSize, 1);
     if (h_State == NULL)
         return NULL;

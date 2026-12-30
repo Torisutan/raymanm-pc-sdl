@@ -73,7 +73,7 @@ void SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_stSourceM
 }
 
 /* 0x0053CEB0 */
-void FUN_0053ceb0(HIE_tdstSuperObject* _hCamera, float _xX, float _xY, float _xZ)
+void SECT_fn_vSetPositionOfCamera(HIE_tdstSuperObject* _hCamera, float _xX, float _xY, float _xZ)
 {
     MTH3D_tdstVector stPosition;
 
@@ -333,7 +333,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                         MTH3D_M_vCopyVector(&stJCam, (MTH3D_tdstVector*)&hMatrix->stTransformMatrix.stCol_1);
                         MTH3D_M_vCopyVector(&stKCam, (MTH3D_tdstVector*)&hMatrix->stTransformMatrix.stCol_2);
                     }
-                    FUN_0053ceb0(hMainCamera, stGlobalPositionOfSymCamera.xX, stGlobalPositionOfSymCamera.xY, stGlobalPositionOfSymCamera.xZ);
+                    SECT_fn_vSetPositionOfCamera(hMainCamera, stGlobalPositionOfSymCamera.xX, stGlobalPositionOfSymCamera.xY, stGlobalPositionOfSymCamera.xZ);
                     fn_v_SetRotationOneCharacterImmediateTeleportation(hMainCamera, &stICam, &stJCam, &stKCam);
                     CAM_fn_vActualizeAViewport(0);
                     GLD_fn_vSetViewport(_p_stVpt);
@@ -375,7 +375,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                 }
                 else
                 {
-                    FUN_0053ceb0(hMainCamera, stPreviousPos.xX, stPreviousPos.xY, stPreviousPos.xZ);
+                    SECT_fn_vSetPositionOfCamera(hMainCamera, stPreviousPos.xX, stPreviousPos.xY, stPreviousPos.xZ);
                     fn_v_SetRotationOneCharacterImmediateTeleportation(hMainCamera, &stPreviousICam, &stPreviousJCam, &stPreviousKCam);
                     CAM_fn_vActualizeAViewport(0);
                     GLD_fn_vSetViewport(_p_stVpt);

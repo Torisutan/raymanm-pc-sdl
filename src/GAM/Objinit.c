@@ -457,7 +457,7 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdstSuperObj
 }
 
 /* 0x00438A10 */
-void FUN_00438A10(struct stListOfFamiliesToLoad_* pList)
+void fn_vInitListOfFamiliesToLoad(struct stListOfFamiliesToLoad_* pList)
 {
     pList->u32NbElements = 0;
 }
@@ -489,7 +489,7 @@ unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned ch
 /* 0x00438A80 */
 void GAM_fn_vInitFamiliesToLoad(void)
 {
-    FUN_00438A10(&GAM_g_stTheListOfFamiliesToLoad);
+    fn_vInitListOfFamiliesToLoad(&GAM_g_stTheListOfFamiliesToLoad);
 }
 
 /* 0x00438A90 */
@@ -511,7 +511,7 @@ unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId)
 /* 0x00438AE0 */
 void GAM_fn_vInitActorsToLoad(void)
 {
-    FUN_00438A10(&GAM_g_stTheListOfActorsToLoad);
+    fn_vInitListOfFamiliesToLoad(&GAM_g_stTheListOfActorsToLoad);
 }
 
 /* 0x00438AF0 */

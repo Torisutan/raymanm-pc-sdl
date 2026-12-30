@@ -10,7 +10,7 @@ extern void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _uc
 
 /* 0x0042E460 */
 void fn_vCreateViewPort(unsigned char _ucIndex);
-long FUN_0042E460(void)
+long fn_lCreateAllViewPorts(void)
 {
     unsigned char ucIndex;
 
@@ -256,12 +256,12 @@ void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1,
 /* 0x0042EBD0 */
 void GAM_fn_vCreateGameDeviceAndViewPorts(void)
 {
-    FUN_0042E460();
+    fn_lCreateAllViewPorts();
 }
 
 /* 0x0042EE60 */
 void fn_vInitCameraMatrix(GLI_tdstCamera* _p_tdstCamera);
-void FUN_0042EE60(unsigned char _ucIndex)
+void fn_vCreateFixCamera(unsigned char _ucIndex)
 {
     GLI_tdstCamera *p_stCam;
 
@@ -294,7 +294,7 @@ void fn_vCreateViewPort(unsigned char _ucIndex)
         M_GameFatalError(E_uwGameCantCreateFixViewPort);
     GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
     if (g_stEngineStructure.a_p_stFixCamera[_ucIndex] == NULL)
-        FUN_0042EE60(_ucIndex);
+        fn_vCreateFixCamera(_ucIndex);
     GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
     GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
     GLI_fn_vSetCameraMirrorMode(g_stEngineStructure.a_p_stFixCamera[_ucIndex], 0);
@@ -342,7 +342,7 @@ void fn_vInitCameraMatrix(GLI_tdstCamera* _p_tdstCamera)
 }
 
 /* 0x0042EFB0 */
-void FUN_0042EFB0(void)
+void fn_vDestroyFixViewPort(void)
 {
     unsigned char i;
 
@@ -353,7 +353,7 @@ void FUN_0042EFB0(void)
 /* 0x0042EFA0 */
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
-    FUN_0042EFB0();
+    fn_vDestroyFixViewPort();
 }
 
 /* 0x0042EFE0 */

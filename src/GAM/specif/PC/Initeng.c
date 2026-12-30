@@ -71,7 +71,7 @@ extern float *GLI_g_d_xNoise;
 extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
 
 /* 0x0042BFD0 */
-void FUN_0042BFD0(void)
+void fn_vInitSoundDirectories(void)
 {
     char szSound[2 * FIL_PATH_BUFFER_SIZE];
     char szPath[3 * FIL_PATH_BUFFER_SIZE];
@@ -105,7 +105,7 @@ void FUN_0042BFD0(void)
 }
 
 /* 0x0042C180 */
-void FUN_0042C180(void)
+void fn_vInitSound(void)
 {
     SND_tdstInitStruct stSndInit;
 
@@ -116,7 +116,7 @@ void FUN_0042C180(void)
 }
 
 /* 0x0042C1C0 */
-void FUN_0042C1C0(void)
+void fn_vInitDataPaths(void)
 {
     char szPath[2 * FIL_PATH_BUFFER_SIZE];
 
@@ -127,12 +127,12 @@ void FUN_0042C1C0(void)
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\World\\Levels");
     fn_vSetLevelsDataPath(szPath);
-    FUN_0042BFD0();
+    fn_vInitSoundDirectories();
     VIG_fn_vCloseBigFileVignette();
-    sprintf(szPath, "%sBIN\\%s", FIL_PATH_BUFFER(0), FUN_0042DBE0());
+    sprintf(szPath, "%sBIN\\%s", FIL_PATH_BUFFER(0), GAM_fn_szGetVignettesFileName());
     VIG_fn_vOpenBigFileVignette(szPath);
     GLI_fn_vCloseBigFileTextures();
-    sprintf(szPath, "%sBIN\\%s", FIL_PATH_BUFFER(0), FUN_0042DB40());
+    sprintf(szPath, "%sBIN\\%s", FIL_PATH_BUFFER(0), GAM_fn_szGetTexturesFileName());
     GLI_fn_vOpenBigFileTextures(szPath);
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\Vignette");
@@ -145,7 +145,7 @@ void FUN_0042C1C0(void)
 }
 
 /* 0x0042C3D0 */
-void FUN_0042C3D0(void)
+void fn_vInitEngineStructure(void)
 {
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.eInputMode = IM_Normal;
@@ -163,11 +163,11 @@ void FUN_0042C3D0(void)
 }
 
 /* 0x0042C470 */
-void FUN_0042C470(void)
+void fn_vPlayIntroVideos(void)
 {
     char szLanguage[256] = "English";
 
-    FUN_0042DA30("RaymanM", "Language", 255, szLanguage);
+    GAM_fn_vReadStringInUbiIniFile("RaymanM", "Language", 255, szLanguage);
     if (GAM_fn_lReadIntInUbiIniFile("YamakasiVideo", 1) && !SDL_strcasecmp(szLanguage, "French"))
     {
         VID_fn_vPlayVideoFile("Videos\\Yamakasi.bik", 0, 0, 0, 0x4000);
@@ -178,21 +178,21 @@ void FUN_0042C470(void)
 }
 
 /* 0x0042C580 */
-void FUN_0042C580(void)
+void fn_vInitStorageBankOfFix(void)
 {
-    FUN_00437F60(0, 0, 1500);
-    FUN_00437F60(0, 1, 65534);
-    FUN_00437F60(0, 2, 60000);
-    FUN_00437F60(0, 3, 5000);
-    FUN_00437F60(0, 4, 40000);
-    FUN_00437F60(0, 5, 30000);
-    FUN_00437F60(0, 6, 30000);
-    FUN_00437F60(0, 7, 52000);
-    FUN_00437F60(0, 8, 230000);
-    FUN_00437F60(0, 9, 70000);
-    FUN_00437F60(0, 10, 10000);
-    FUN_00437F60(0, 11, 30000);
-    FUN_00437F60(0, 12, 3000);
+    fn_vSetMaxOfStorageBank(0, 0, 1500);
+    fn_vSetMaxOfStorageBank(0, 1, 65534);
+    fn_vSetMaxOfStorageBank(0, 2, 60000);
+    fn_vSetMaxOfStorageBank(0, 3, 5000);
+    fn_vSetMaxOfStorageBank(0, 4, 40000);
+    fn_vSetMaxOfStorageBank(0, 5, 30000);
+    fn_vSetMaxOfStorageBank(0, 6, 30000);
+    fn_vSetMaxOfStorageBank(0, 7, 52000);
+    fn_vSetMaxOfStorageBank(0, 8, 230000);
+    fn_vSetMaxOfStorageBank(0, 9, 70000);
+    fn_vSetMaxOfStorageBank(0, 10, 10000);
+    fn_vSetMaxOfStorageBank(0, 11, 30000);
+    fn_vSetMaxOfStorageBank(0, 12, 3000);
 }
 
 /* 0x0042C640 */
@@ -201,8 +201,8 @@ void fn_vFirstInitEngine(void)
     GAM_g_lNbLoadedLevels = 0;
     fn_vInitDefaultValuesForSoundVolumes();
     GLI_fn_vCreateFadeMaterial();
-    FUN_00440210();
-    FUN_0042C3D0();
+    CHAT_fn_vInit();
+    fn_vInitEngineStructure();
     MTH_fn_vInit();
     g_ucIsEdInGhostMode = 0;
     fn_vFirstInitEngineClock();
@@ -213,23 +213,23 @@ void fn_vFirstInitEngine(void)
     VIG_fn_vInitVignette();
     FON_fn_vInitFonts();
     DEMO_fn_vAllocateMemory();
-    FUN_0042C470();
-    FUN_00437E60();
-    FUN_0042C1C0();
+    fn_vPlayIntroVideos();
+    fn_vInitStorageBanks();
+    fn_vInitDataPaths();
     VIG_fn_vFreeVignette();
     VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");
     VIG_fn_vDisplayVignette(1);
-    FUN_0042C580();
-    FUN_004013F0();
-    FUN_00401400();
+    fn_vInitStorageBankOfFix();
+    GAM_fn_vGiveMouseToGame();
+    GAM_fn_vCaptureMouse();
     fn_v_InitInterpol();
-    FUN_0042C180();
+    fn_vInitSound();
     GAM_fn_bInitSoundTypes();
     fn_vInitMicrosFunction();
     GAM_fn_vCreateListOfLevel();
     fn_vFirstInitObjectTypeStructure();
     PLD_fn_vLoadFix();
-    FUN_00403A50(GAM_fn_p_stGetWindow(), 0);
+    IPT_fn_vInitDevices(GAM_fn_p_stGetWindow(), 0);
     PLA_fn_vCreateAndInitHeaps();
     fn_vFirstTimeInitCollisionGeometricObject();
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
@@ -251,23 +251,23 @@ void fn_vInitEngineWhenInitApplication(void)
     if (g_ucGameModuleId == 0xFF)
         g_ucGameModuleId = Erm_fn_ucInitErrMsg();
     GAM_fn_vReadUbiIniFileForGame();
-    FUN_00441BA0();
+    GAM_fn_vInitLoadingLevelProperties();
     GAM_fn_vTreatExeParameters();
     g_stEngineStructure.eEngineMode = 1;
     GEO_xInitGEOError();
     IPT_fn_vFirstInitInput();
     RND_fn_vFirstInitRandom();
-    FUN_005072A0();
+    INT_fn_vFirstInit();
     SAI_fn_vFirstInit();
     FIL_fn_vFirstInit();
     FON_fn_vFirstInit();
     AI_fn_vFirstInit();
-    FUN_00524360();
+    MAT_fn_vFirstInit();
     SCT_fn_vFirstInit();
     VID_fn_vFirstInit();
     VIG_fn_vFirstInit();
-    FUN_00440610();
-    FUN_0042D360();
+    SAV2_fn_vFirstInit();
+    fn_vInitFontOfGame();
     HMU_fn_vInitNormalFixMemory(600000);
     HMU_fn_vSetMemoriesInFixMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
@@ -278,7 +278,7 @@ void fn_vInitEngineWhenInitApplication(void)
 }
 
 /* 0x0042C860 */
-void FUN_0042C860(void)
+void fn_vReloadLevel(void)
 {
     float a_xNear[C_ucMaxNbViewports];
     tdstEngineTimerStructure stEngineTimer;
@@ -324,9 +324,9 @@ void fn_vInitLevelLoop(void)
     int j;
 
     SECT_fnvInitGlobalsForActivity();
-    FUN_0042C860();
+    fn_vReloadLevel();
     if (GAM_g_eEdition == GAM_eRaymanArena)
-        FUN_00441F00();
+        fn_vSetAllAlwaysActiveCharacters();
     GAM_fn_vInitFamiliesToLoad();
     GAM_fn_vInitActorsToLoad();
     GLI_g_bSaveFog = 0;
@@ -363,7 +363,7 @@ void fn_vInitLevelLoop(void)
     memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
     AGO_vInit();
     szLanguage[0] = 0;
-    FUN_0042DA30("RaymanM", "Language", 260, szLanguage);
+    GAM_fn_vReadStringInUbiIniFile("RaymanM", "Language", 260, szLanguage);
     j = 0;
     g_stEngineStructure.ucCurrentLanguage = (unsigned char)j;
     for (; j < g_stEngineStructure.ucNbLanguages; j++)
@@ -386,7 +386,7 @@ void fn_vInitLevelLoop(void)
 /* 0x0042CBF0 */
 void fn_vDesInitLevelLoop(void)
 {
-    FUN_00441a90();
+    SAV2_fn_vCloseSearchOfSaves();
     GLI_fn_vFreeBuffersOfGeometricObjects();
     GLI_g_d_xNoise = NULL;
     GLI_g_hQuadMaterial = NULL;
@@ -401,7 +401,7 @@ void fn_vDesInitLevelLoop(void)
     fn_vDesinitFamilyStructureForPriority(HMU_fn_ucGetLevelNormalMemoryBlock());
     fn_vDestroyAllHierarchy(gp_stActualWorld);
     fn_vLastDeinitMorphTaskList();
-    FUN_00437F90();
+    fn_vLockStorageBanks();
     g_hLoadedSuperObjectRoot = 0;
     fn_vRemoveAllMicros();
     fn_vReputGameViewportCamera();

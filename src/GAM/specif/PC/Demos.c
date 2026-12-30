@@ -33,7 +33,7 @@ int gl_DEMO_ConstantSpeed = 0;
 unsigned long gl_DEMO_NumberOfFrames = 0;
 unsigned long gl_DEMO_CurrentFrame = 0;
 unsigned long g_ulDEMO_ElapsedDemoTimerCount = 0;
-extern void FUN_0043B4F0(void);
+extern void DEMO_fn_vStopKeybTest(void);
 tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO);
 #include "GLI/watrplan.h"
 #include "SND/SND.h"
@@ -93,19 +93,19 @@ void fn_vDecompressTransform(MAT_tdstTransformation *_p_stMatrix, tdstDemoCompre
     _p_stMatrix->eType = _p_stCompressedTransform->uwType;
     p_coef = _p_stCompressedTransform->a_sCoef;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_0;
-    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    MTH4D_vSetVectorElements(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_1;
-    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    MTH4D_vSetVectorElements(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_2;
-    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    MTH4D_vSetVectorElements(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_3;
-    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    MTH4D_vSetVectorElements(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stScaleVector;
-    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    MTH4D_vSetVectorElements(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
 }
 
 /* 0x004390D0 */
@@ -243,11 +243,11 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompresse
         gp_DEMO_CurrentPosInMemory += 8;
         MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
         xScale = fn_fUncompressNumber(_p_stCompressedTransform->a_sCoef[16]);
-        FUN_00524F30(&stMatrix.stCol_0, xScale, &stMatrix.stCol_0);
+        MTH4D_vMulScalarVector(&stMatrix.stCol_0, xScale, &stMatrix.stCol_0);
         stMatrix.stCol_0.xW = 0.0f;
-        FUN_00524F30(&stMatrix.stCol_1, xScale, &stMatrix.stCol_1);
+        MTH4D_vMulScalarVector(&stMatrix.stCol_1, xScale, &stMatrix.stCol_1);
         stMatrix.stCol_1.xW = 0.0f;
-        FUN_00524F30(&stMatrix.stCol_2, xScale, &stMatrix.stCol_2);
+        MTH4D_vMulScalarVector(&stMatrix.stCol_2, xScale, &stMatrix.stCol_2);
         stMatrix.stCol_2.xW = 0.0f;
         p_coef = _p_stCompressedTransform->a_sCoef;
         p_stVector = &stMatrix.stCol_0;
@@ -334,7 +334,7 @@ void DEMO_fn_vPrepareForRead(int _iNbFramesToWait)
 short DAT_00626350 = 0;
 
 /* 0x00439D50 */
-void FUN_00439D50(void)
+void DEMO_fn_vResetUnused(void)
 {
     DAT_00626350 = 0;
 }
@@ -355,7 +355,7 @@ void DEMO_fn_vAskToLoadDemo(char *szDemoName)
 }
 
 /* 0x00439E60 */
-void FUN_00439E60(void)
+void DEMO_fn_vStopAutoPlay(void)
 {
     g_DEMO_AutoPlay = 0;
     fn_vChangeEngineMode(2);
@@ -1257,7 +1257,7 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
         DEMO_fn_vMoveModuleDelayedHandling();
         return TRUE;
     }
-    FUN_0043B4F0();
+    DEMO_fn_vStopKeybTest();
     if (g_szMapNameToLoadWhenDemoFinished[0])
     {
         GAM_fn_vAskToChangeLevel(g_szMapNameToLoadWhenDemoFinished, FALSE);
@@ -1267,15 +1267,15 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
 }
 
 /* 0x0043B4F0 */
-void FUN_0043B4F0(void)
+void DEMO_fn_vStopKeybTest(void)
 {
     g_DEMO_KeybTest = 0;
     if (g_DEMO_AutoPlay == 1)
-        FUN_00439E60();
+        DEMO_fn_vStopAutoPlay();
 }
 
 /* 0x0043B510 */
-void FUN_0043B510(void)
+void DEMO_fn_vForgetSOList(void)
 {
     g_hDemoSOList = NULL;
 }
@@ -1283,5 +1283,5 @@ void FUN_0043B510(void)
 /* 0x0043B520 */
 void DEMO_fn_vDesInitGame(void)
 {
-    FUN_0043B510();
+    DEMO_fn_vForgetSOList();
 }

@@ -20,7 +20,7 @@ unsigned char SAI_fn_bInitAllTableWhen(struct SAI_tdstInternalStructure_ *p_stIn
 
 unsigned char SAI_fn_ucComputeBitPosition( unsigned char _ucMask );
 
-void FUN_0053BE10(void);
+void SAI_fn_vIsolateCurrentMemoryLevel(void);
 
 #if defined(__cplusplus)
 }

@@ -78,7 +78,7 @@ void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_ *_hElement, un
 
 void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 struct SDL_Window;
-void FUN_00403A50(struct SDL_Window *_p_stWindow, long lParam);
+void IPT_fn_vInitDevices(struct SDL_Window *_p_stWindow, long lParam);
 void IPT_fn_vAddPads(void);
 void IPT_fn_vEnableInput(unsigned char bEnable);
 unsigned long IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement);

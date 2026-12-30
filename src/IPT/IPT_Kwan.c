@@ -75,7 +75,7 @@ unsigned char IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement)
 {
     unsigned char ucIsValid = IPT_C_FALSE;
 
-    DAT_007C7130 = _hEntryElement;
+    IPT_g_hAnalysedEntryElement = _hEntryElement;
     _hEntryElement->xAnalogicValue = 0.0f;
 
     IPT_g_hNextParameter = _hEntryElement->d_stKeyWordElementArray;
@@ -671,7 +671,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdstKeyWordElement
         lAngle = (long)fAngle;
         ucReturn = (lAngle >= lMinValue && lAngle <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
-            DAT_007C7130->xAnalogicValue = fAngle;
+            IPT_g_hAnalysedEntryElement->xAnalogicValue = fAngle;
     }
 
     IPT_g_hNextParameter++;
@@ -733,7 +733,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdstKeyWordElemen
         lNorm = (long)dNorm;
         ucReturn = (lNorm >= lMinValue && lNorm <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
-            DAT_007C7130->xAnalogicValue = (double)dNorm;
+            IPT_g_hAnalysedEntryElement->xAnalogicValue = (double)dNorm;
     }
 
     IPT_g_hNextParameter++;
@@ -807,7 +807,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdstKeyWordE
         lValue = (long)xValue;
         ucReturn = (lValue >= lMinValue && lValue <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
-            DAT_007C7130->xAnalogicValue = xValue;
+            IPT_g_hAnalysedEntryElement->xAnalogicValue = xValue;
     }
 
     IPT_g_hNextParameter++;
@@ -854,7 +854,7 @@ unsigned char IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdstKeyWordElement *_h
         lValue = (long)dfTest;
         ucReturn = (lValue >= lMinValue && lValue <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
-            DAT_007C7130->xAnalogicValue = dfTest;
+            IPT_g_hAnalysedEntryElement->xAnalogicValue = dfTest;
     }
 
     IPT_g_hNextParameter++;
@@ -1064,7 +1064,7 @@ unsigned char IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdstKeyWordElement *_h
         }
     }
 
-    DAT_007C7130->xAnalogicValue = dfPosition * IPT_KW_xJoyAxisScale;
+    IPT_g_hAnalysedEntryElement->xAnalogicValue = dfPosition * IPT_KW_xJoyAxisScale;
 
     IPT_g_hNextParameter++;
 
@@ -1123,7 +1123,7 @@ unsigned char IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdstKeyWordElement *_hKey
     ucReturn = (lTest >= lMinValue && lTest <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
 
     if (ucReturn == IPT_C_TRUE)
-        DAT_007C7130->xAnalogicValue = dfTest;
+        IPT_g_hAnalysedEntryElement->xAnalogicValue = dfTest;
 
     IPT_g_hNextParameter++;
 

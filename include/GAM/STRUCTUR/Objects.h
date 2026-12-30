@@ -64,7 +64,7 @@ typedef struct tdstEngineObject_
  MS_tdxHandleToMSMagnet h_MSMagnet;
 #endif
 
- struct tdstMSUnk2C_ *h_Unknown_2C;
+ struct tdstMSNet_ *h_Net;
 } tdstEngineObject;
 
 #if !defined(U64) && !defined(NITRO)

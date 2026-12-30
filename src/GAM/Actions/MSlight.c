@@ -503,7 +503,7 @@ float fn_xComputeAngleOfPerso(HIE_tdstSuperObject* p_SuperObjPerso)
     return xAngle;
 }
 
-extern void FUN_004323c0(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc);
+extern void fn_vCopyLightVector(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc);
 
 /* 0x00431E60 */
 void fn_vUpdateLight(HIE_tdxHandleToSuperObject hSupObject)
@@ -528,9 +528,9 @@ void fn_vUpdateLight(HIE_tdxHandleToSuperObject hSupObject)
         MAT_fn_vSetIdentity(&stMatrix3);
         POS_fn_vSetTranslationVector(&stMatrix3, &stOffsetVect);
         fn_vTurnMatrixZ(&stMatrix3, xAnglePerso);
-        FUN_004323c0(&stOffsetVect, POS_fn_p_stGetTranslationVector(&stMatrix3));
+        fn_vCopyLightVector(&stOffsetVect, POS_fn_p_stGetTranslationVector(&stMatrix3));
 
-        FUN_004323c0(&stTransVect, POS_fn_p_stGetTranslationVector(p_stMatrix));
+        fn_vCopyLightVector(&stTransVect, POS_fn_p_stGetTranslationVector(p_stMatrix));
         MTH3D_M_vAddVector(&stTransVect, &stTransVect, &stOffsetVect);
 
         fn_vMSLightGetDirection(M_GetEngineObject(hSupObject)->h_MSLight, &x, &y, &z);
@@ -595,7 +595,7 @@ void fn_vUpdateLight(HIE_tdxHandleToSuperObject hSupObject)
 }
 
 /* 0x004323C0 */
-void FUN_004323c0(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc)
+void fn_vCopyLightVector(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc)
 {
     p_stDest->xX = p_stSrc->xX;
     p_stDest->xY = p_stSrc->xY;

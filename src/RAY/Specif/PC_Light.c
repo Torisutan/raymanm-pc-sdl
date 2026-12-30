@@ -70,7 +70,7 @@ void RAY_fn_vFinishAllIPO(HIE_tdstSuperObject *p_stNode, long bLightMap)
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
             ISI_ColGEOToISI((short *)d_stVertexColor, &RAY_gs_a10000_stColor[0].xR, xNbVertex);
         }
-        FUN_005202f0(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
+        IPO_fn_ucCreateRadiosityFromRLI(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
     }
     for (p_stChild = p_stNode->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
         RAY_fn_vFinishAllIPO(p_stChild, bLightMap);
@@ -104,7 +104,7 @@ void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
             {
                 GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
                 ISI_fn_hCreateISILOD(hRLI, sLOD, hObject->xNbPoints);
-                FUN_005219b0(hRLI, sLOD, hObject->xNbPoints);
+                ISI_fn_p_xCreateLightMapU(hRLI, sLOD, hObject->xNbPoints);
             }
             IPO_fn_vSetRadiosity(HIE_fn_hGetSuperObjectObject(p_stNode), hRLI);
         }
@@ -120,7 +120,7 @@ void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
             ISI_ColGEOToISI((short *)d_stVertexColor, &RAY_gs_a10000_stColor[0].xR, xNbVertex);
         }
-        FUN_005202f0(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
+        IPO_fn_ucCreateRadiosityFromRLI(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
     }
     for (p_stChild = p_stNode->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
         RAY_vComputeAllIPOInSector(p_stChild, bShadows);

@@ -49,7 +49,7 @@ static __inline HIE_tdstSuperObject *CINE_GetChannelSupObject(MS_tdxHandleTo3dDa
         return h_3dData->hArrayOfChannels[usChannel].hSupObject;
     return NULL;
 }
-extern void FUN_00442500(struct tdstIntelligence_ *p_stIntelligence, struct tdstComport_ *p_stComport);
+extern void CINE_fn_vChangeComport(struct tdstIntelligence_ *p_stIntelligence, struct tdstComport_ *p_stComport);
 
 /* 0x00442240 */
 void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
@@ -113,9 +113,9 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
             }
         }
         if (h_Current3dData->h_CurrentCineActor->bChangeComportEnd && h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL)
-            FUN_00442500(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
+            CINE_fn_vChangeComport(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
         if (h_Current3dData->h_CurrentCineActor->bChangeReflexEnd && h_Current3dData->h_CurrentCineActor->p_stReflexBegin != NULL)
-            FUN_00442500(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
+            CINE_fn_vChangeComport(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
     }
     if (bEnd)
     {
@@ -143,7 +143,7 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
 }
 
 /* 0x00442500 */
-void FUN_00442500(struct tdstIntelligence_ *p_stIntelligence, struct tdstComport_ *p_stComport)
+void CINE_fn_vChangeComport(struct tdstIntelligence_ *p_stIntelligence, struct tdstComport_ *p_stComport)
 {
     if (p_stIntelligence->p_stCurrentComport != p_stComport)
         fn_ucChangeComportIntell(p_stIntelligence, p_stComport);

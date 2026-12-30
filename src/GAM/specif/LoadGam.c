@@ -177,9 +177,9 @@ static void fn_vLoadEntryActions(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoadReference(&p_stEntryActions->hEngineMenu_Help, _xAddress + 0xC4, &IPT_g_stLoadEntryElement);
     MNC_fn_vLoadReference(&p_stEntryActions->hStartStopStep, _xAddress + 0xC8, &IPT_g_stLoadEntryElement);
     MNC_fn_vLoadReference(&p_stEntryActions->hPulseStep, _xAddress + 0xCC, &IPT_g_stLoadEntryElement);
-    MNC_fn_vLoadReference(&p_stEntryActions->hUnknownD0, _xAddress + 0xD0, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hNotUsedD0, _xAddress + 0xD0, &IPT_g_stLoadEntryElement);
     MNC_fn_vLoadReference(&p_stEntryActions->hDebugCamera, _xAddress + 0xD4, &IPT_g_stLoadEntryElement);
-    MNC_fn_vLoadReference(&p_stEntryActions->hUnknownD8, _xAddress + 0xD8, &IPT_g_stLoadEntryElement);
+    MNC_fn_vLoadReference(&p_stEntryActions->hNotUsedD8, _xAddress + 0xD8, &IPT_g_stLoadEntryElement);
 }
 
 /* tdstNodeCamera, 0x10 bytes */

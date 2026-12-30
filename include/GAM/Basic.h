@@ -100,7 +100,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
 void GAM_fn_vGetRandomMapAndDemoName(char **pp_cMapName, char **pp_cDemoName);
 void GAM_fn_vSetLoadingLevel(char *_szLevelTag);
 
-void FUN_0042D360(void);
+void fn_vInitFontOfGame(void);
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName, ACP_tdxBool _bAskForAutosave);
 

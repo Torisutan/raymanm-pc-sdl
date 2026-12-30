@@ -15,12 +15,12 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector *p_stVertex1, MTH3D_
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
 
-unsigned char DAT_005BB9E4 = 0xFF;
+unsigned char gs_ucErmModuleId = 0xFF;
 /* 0x005072A0 */
-void FUN_005072A0(void)
+void INT_fn_vFirstInit(void)
 {
-    if (DAT_005BB9E4 == 0xFF)
-        DAT_005BB9E4 = Erm_fn_ucInitErrMsg();
+    if (gs_ucErmModuleId == 0xFF)
+        gs_ucErmModuleId = Erm_fn_ucInitErrMsg();
 }
 
 /* 0x005072C0 */

@@ -76,7 +76,7 @@ extern void AGO2_FadeFlow(AGO2_Part *p);
 extern void AGO2_ProcessIce(AGO2_Part *p);
 
 /* 0x0051A240 */
-void FUN_0051a240(void)
+void AGO2_fn_vInitCosTable(void)
 {
     int i;
     double xAngle;
@@ -90,11 +90,11 @@ void FUN_0051a240(void)
 }
 
 /* 0x0051A270 */
-void FUN_0051a270(void)
+void AGO2_fn_vInit(void)
 {
     g_ulNumberOfAgos2 = 0;
     AGO2_MEM_Init();
-    FUN_0051a240();
+    AGO2_fn_vInitCosTable();
 }
 
 /* 0x0051A6A0 */
@@ -148,7 +148,7 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
 {
     memset(g_pAGO2Types, 0, sizeof(g_pAGO2Types));
     g_ulNumberOfAgos2 = 0;
-    FUN_0051a270();
+    AGO2_fn_vInit();
 
     g_pAGO2Types[0].pStartDisplayFunction = NULL;
     g_pAGO2Types[0].pDisplayFunction = NULL;
@@ -2061,7 +2061,7 @@ unsigned char AGO2_CreateIce(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D 
 }
 
 /* 0x0051EC00 */
-void FUN_0051ec00(MTH3D_tdstVector *p_stDest, MTH3D_tdstVector *p_stSource)
+void AGO2_fn_vRotateVector(MTH3D_tdstVector *p_stDest, MTH3D_tdstVector *p_stSource)
 {
     double x;
     MTH3D_tdstVector stTemp;
@@ -2085,9 +2085,9 @@ void DisplayIcePic(AGO2_Part *p, float radius, float smallRadius, MTH3D_tdstVect
     MTH3D_tdstVector R2;
     MTH3D_tdstVector R3;
 
-    FUN_0051ec00(&R1, Temp1);
-    FUN_0051ec00(&R2, Temp2);
-    FUN_0051ec00(&R3, Temp3);
+    AGO2_fn_vRotateVector(&R1, Temp1);
+    AGO2_fn_vRotateVector(&R2, Temp2);
+    AGO2_fn_vRotateVector(&R3, Temp3);
     SourceVtx1.xX = p->Position.xX - (double)R2.xX * smallRadius - (double)R3.xX * smallRadius;
     SourceVtx1.xY = p->Position.xY - (double)R2.xY * smallRadius - (double)R3.xY * smallRadius;
     SourceVtx1.xZ = p->Position.xZ - (double)R2.xZ * smallRadius - (double)R3.xZ * smallRadius;

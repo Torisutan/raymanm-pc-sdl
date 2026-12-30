@@ -17,7 +17,7 @@ typedef struct ISI_tdstISI_
 } ISI_tdstISI;
 
 struct ISI_tdstColor_;
-float*FUN_005219b0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+float*ISI_fn_p_xCreateLightMapU(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
 struct ISI_tdstColor_*ISI_fn_dGetVertexRLI(void* _hISI);
 float *ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD);
 short ISI_fn_xGetNbVertexRLI(void* _hISI);

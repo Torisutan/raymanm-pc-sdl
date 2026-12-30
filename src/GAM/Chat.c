@@ -14,121 +14,121 @@ typedef struct tdstChatLine_
     float xTime;
 } tdstChatLine;
 
-tdstChatLine DAT_00852780[CHAT_C_NbLines];
-char DAT_008528A0[0x20 + 1];
-unsigned char DAT_00626480 = 0;
-unsigned char DAT_00626481 = 0;
+tdstChatLine CHAT_g_a_stLine[CHAT_C_NbLines];
+char CHAT_g_a33_cText[0x20 + 1];
+unsigned char CHAT_g_bIsActive = 0;
+unsigned char CHAT_g_bIgnoreNextKey = 0;
 
-void FUN_004402a0(void);
-void FUN_00440370(void);
+void CHAT_fn_vClearText(void);
+void CHAT_fn_vDeleteLastKey(void);
 
 /* 0x00440210 */
-void FUN_00440210(void)
+void CHAT_fn_vInit(void)
 {
     char i;
 
-    FUN_004402a0();
-    DAT_00626480 = 0;
+    CHAT_fn_vClearText();
+    CHAT_g_bIsActive = 0;
     for (i = 0; i < CHAT_C_NbLines; i++)
     {
-        strcpy(DAT_00852780[i].szText, "");
-        strcpy(DAT_00852780[i].szName, "");
-        DAT_00852780[i].xTime = 0.0f;
+        strcpy(CHAT_g_a_stLine[i].szText, "");
+        strcpy(CHAT_g_a_stLine[i].szName, "");
+        CHAT_g_a_stLine[i].xTime = 0.0f;
     }
-    DAT_00626481 = 0;
+    CHAT_g_bIgnoreNextKey = 0;
 }
 
 /* 0x00440250 */
-void FUN_00440250(unsigned char _bActive)
+void CHAT_fn_vActivate(unsigned char _bActive)
 {
-    if (_bActive != DAT_00626480)
+    if (_bActive != CHAT_g_bIsActive)
     {
         IPT_fn_vEnableInput((unsigned char)(_bActive == 0));
-        DAT_00626481 = 1;
-        DAT_00626480 = _bActive;
+        CHAT_g_bIgnoreNextKey = 1;
+        CHAT_g_bIsActive = _bActive;
     }
 }
 
 /* 0x00440280 */
-unsigned char FUN_00440280(void)
+unsigned char CHAT_fn_ucIsActive(void)
 {
-    return DAT_00626480;
+    return CHAT_g_bIsActive;
 }
 
 /* 0x00440290 */
-char *FUN_00440290(void)
+char *CHAT_fn_szGetText(void)
 {
-    return DAT_008528A0;
+    return CHAT_g_a33_cText;
 }
 
 /* 0x004402A0 */
-void FUN_004402a0(void)
+void CHAT_fn_vClearText(void)
 {
-    strcpy(DAT_008528A0, "");
+    strcpy(CHAT_g_a33_cText, "");
 }
 
 /* 0x004402B0 */
-unsigned char FUN_004402b0(char _cKey)
+unsigned char CHAT_fn_ucAddKey(char _cKey)
 {
     unsigned long ulLength;
 
-    if (DAT_00626481)
+    if (CHAT_g_bIgnoreNextKey)
     {
-        DAT_00626481 = 0;
+        CHAT_g_bIgnoreNextKey = 0;
         return 0;
     }
-    if (!FUN_00440280())
+    if (!CHAT_fn_ucIsActive())
         return 0;
     if (_cKey == 0)
         return 0;
     if (_cKey == '\r')
     {
-        NET_fn_vSendChatText(FUN_00440290());
-        FUN_004402a0();
-        FUN_00440250(0);
+        NET_fn_vSendChatText(CHAT_fn_szGetText());
+        CHAT_fn_vClearText();
+        CHAT_fn_vActivate(0);
         return 1;
     }
     if (_cKey == 0x1B)
     {
-        FUN_004402a0();
-        FUN_00440250(0);
+        CHAT_fn_vClearText();
+        CHAT_fn_vActivate(0);
         return 1;
     }
     if (_cKey == '\b')
     {
-        FUN_00440370();
+        CHAT_fn_vDeleteLastKey();
         return 1;
     }
-    ulLength = strlen(DAT_008528A0);
+    ulLength = strlen(CHAT_g_a33_cText);
     if (ulLength >= 0x20)
         return 0;
-    DAT_008528A0[ulLength] = _cKey;
-    DAT_008528A0[ulLength + 1] = 0;
+    CHAT_g_a33_cText[ulLength] = _cKey;
+    CHAT_g_a33_cText[ulLength + 1] = 0;
     return 1;
 }
 
 /* 0x00440370 */
-void FUN_00440370(void)
+void CHAT_fn_vDeleteLastKey(void)
 {
-    if (FUN_00440280() && strlen(DAT_008528A0) != 0)
-        DAT_008528A0[strlen(DAT_008528A0) - 1] = 0;
+    if (CHAT_fn_ucIsActive() && strlen(CHAT_g_a33_cText) != 0)
+        CHAT_g_a33_cText[strlen(CHAT_g_a33_cText) - 1] = 0;
 }
 
 /* 0x004403A0 */
-void FUN_004403a0(void)
+void CHAT_fn_vReadKey(void)
 {
     unsigned char ucKey;
 
-    if (FUN_00440280())
+    if (CHAT_fn_ucIsActive())
     {
         ucKey = IPT_fn_ucGetLastKeyPressedForChat();
         if (ucKey != 0xFF)
-            FUN_004402b0(ucKey);
+            CHAT_fn_ucAddKey(ucKey);
     }
 }
 
 /* 0x004403D0 */
-void FUN_004403d0(char *_szName, char *_szText)
+void CHAT_fn_vAddLine(char *_szName, char *_szText)
 {
     char bFound = 0;
     char cLine = CHAT_C_NbLines - 1;
@@ -136,7 +136,7 @@ void FUN_004403d0(char *_szName, char *_szText)
 
     for (i = 0; i < CHAT_C_NbLines && !bFound; i++)
     {
-        if (DAT_00852780[i].xTime == 0.0)
+        if (CHAT_g_a_stLine[i].xTime == 0.0)
         {
             cLine = i;
             bFound = 1;
@@ -144,10 +144,10 @@ void FUN_004403d0(char *_szName, char *_szText)
     }
     if (!bFound)
     {
-        memmove(&DAT_00852780[0], &DAT_00852780[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
+        memmove(&CHAT_g_a_stLine[0], &CHAT_g_a_stLine[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
         cLine = CHAT_C_NbLines - 1;
     }
-    sprintf(DAT_00852780[cLine].szText, "%.32s", _szText);
-    sprintf(DAT_00852780[cLine].szName, "%.15s", _szName);
-    DAT_00852780[cLine].xTime = CHAT_C_xLineDuration;
+    sprintf(CHAT_g_a_stLine[cLine].szText, "%.32s", _szText);
+    sprintf(CHAT_g_a_stLine[cLine].szName, "%.15s", _szName);
+    CHAT_g_a_stLine[cLine].xTime = CHAT_C_xLineDuration;
 }

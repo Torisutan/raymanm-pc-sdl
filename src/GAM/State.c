@@ -2,7 +2,7 @@
 #include "GAM/State.h"
 
 /* 0x00447F00 */
-unsigned long FUN_00447f00(void)
+unsigned long fn_ulStateSizeOf(void)
 {
     return sizeof(tdstState);
 }

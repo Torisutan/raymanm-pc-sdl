@@ -87,13 +87,13 @@ int				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALS
 #include "GAM/Specif/PC/SnapShot.h"
 #include <string.h>
 
-unsigned char DAT_008528CC;
+unsigned char gs_bDebugCameraIsOn;
 
-static char gs_a256_cUnknown00626368[256] = {0};
+static char gs_a256_cLastKeys[256] = {0};
 unsigned char g_ucDebugCamera = 0;
 
 /* 0x0043F440 */
-void FUN_0043F440(void)
+void fn_vTestCheatOfMirror(void)
 {
     tdxHandleToNodeCamera p_stNode;
     long i;
@@ -104,9 +104,9 @@ void FUN_0043F440(void)
     ucKey = IPT_fn_ucScanForAnASCIIKey();
     if (ucKey)
     {
-        memmove(&gs_a256_cUnknown00626368[1], gs_a256_cUnknown00626368, 255);
-        gs_a256_cUnknown00626368[0] = ucKey;
-        if (!strncmp(gs_a256_cUnknown00626368, "esrever", 7))
+        memmove(&gs_a256_cLastKeys[1], gs_a256_cLastKeys, 255);
+        gs_a256_cLastKeys[0] = ucKey;
+        if (!strncmp(gs_a256_cLastKeys, "esrever", 7))
         {
             hCineinfo = M_GetMSHandle(g_stEngineStructure.hCameraList.hFirstElementDyn->p_stSuperObjectCamera, Cineinfo);
             if (CAM_fn_bGetMirrorFlag(hCineinfo))
@@ -124,21 +124,21 @@ void FUN_0043F440(void)
     if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hScreenSnapShot) == TRUE)
     {
         fn_vSaveEngineClock();
-        FUN_00449F40();
+        fn_vGetAndSaveSnapShotOfScreen();
         fn_vLoadEngineClock();
     }
     if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hDebugCamera) == TRUE && g_stEngineStructure.h_DbgCamCharacter)
     {
-        if (g_ucDebugCamera && !DAT_008528CC)
+        if (g_ucDebugCamera && !gs_bDebugCameraIsOn)
         {
-            DAT_008528CC = TRUE;
+            gs_bDebugCameraIsOn = TRUE;
             g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
             return;
         }
         g_ucDebugCamera++;
         if (g_ucDebugCamera < LST2_M_DynamicGetNumberOfElements(&g_stEngineStructure.hCameraList))
         {
-            DAT_008528CC = FALSE;
+            gs_bDebugCameraIsOn = FALSE;
             hCamera = fn_hGetDebugCamera(g_ucDebugCamera);
             if (hCamera)
             {
@@ -169,8 +169,8 @@ void fn_vEngineReadInput(void)
     if (g_stEngineStructure.eInputMode == 0)
     {
         IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
-        FUN_0043F440();
+        fn_vTestCheatOfMirror();
     }
-    FUN_004403a0();
+    CHAT_fn_vReadKey();
 }
 

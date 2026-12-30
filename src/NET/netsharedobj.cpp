@@ -121,7 +121,7 @@ CBitWriter *NET_fn_poWritePerso(CBitWriter *po_Bits, HIE_tdxHandleToSuperObject 
     }
     else
     {
-        CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Unknown_2C->hUnknown14;
+        CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Net->p_vSharedSlot;
 
         if (!po_Shared)
             throw CSlaveSlotFactoryException();
@@ -173,8 +173,8 @@ CPersoSlot::CPersoSlot(unsigned long ulType, unsigned long ulId, CBitReader *po_
 /* 0x004A2CD0 */
 CPersoSlot::~CPersoSlot()
 {
-    if (m_p_stObject && m_p_stObject->h_Unknown_2C)
-        m_p_stObject->h_Unknown_2C->hUnknown14 = NULL;
+    if (m_p_stObject && m_p_stObject->h_Net)
+        m_p_stObject->h_Net->p_vSharedSlot = NULL;
 }
 
 /* 0x004A2D30 */
@@ -283,7 +283,7 @@ CAlwaysSlot::CAlwaysSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPe
 
     oFlags.m_ulFlags |= 1;
 
-    int iMode = p_stObject->h_Unknown_2C->cUnknown04 == 9;
+    int iMode = p_stObject->h_Net->cOwner == 9;
 
     fn_vCreate(fn_otStandardGameGetModelType(fn_p_stGetObject()->h_StandardGame), iMode, oFlags, &oBits);
 }
@@ -303,7 +303,7 @@ CAlwaysSlot::CAlwaysSlot(unsigned long ulType, unsigned long ulId, CBitReader *p
 
     HIE_tdxHandleToSuperObject hObject = fn_p_stAllocateAlways(ulType, gp_stDynamicWorld, hGenerator, 0, &stMatrix);
 
-    hObject->hLinkedObject.p_stCharacter->h_Unknown_2C->hUnknown14 = this;
+    hObject->hLinkedObject.p_stCharacter->h_Net->p_vSharedSlot = this;
     CPersoSlot::fv_vAttach(NULL, hObject->hLinkedObject.p_stCharacter);
 
     NET_g_poPersoPort->m_poNewAlways = NULL;
@@ -331,7 +331,7 @@ bool CAlwaysSlot::fv_bDelete(bool bByOwner)
         g_stAlways.d_hAlwaysGenerator[m_p_stObject->h_StandardGame->otObjectPersonalType - 0x10000] = 0;
     if (!bByOwner && m_p_stObject)
     {
-        if (m_p_stObject->h_Unknown_2C->lUnknown00 & 8)
+        if (m_p_stObject->h_Net->lFlags & 8)
             return false;
         fn_vKillAlwaysByPersonalType(m_p_stObject->h_StandardGame->otObjectPersonalType);
     }
@@ -362,9 +362,9 @@ CNamedPersoSlot::CNamedPersoSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperOb
     CNetGroups oFlags;
 
     oFlags.m_ulFlags |= 1;
-    if (p_stObject->h_Unknown_2C->cUnknown04 == 9)
+    if (p_stObject->h_Net->cOwner == 9)
         iMode = 1;
-    else if ((unsigned char)p_stObject->h_Unknown_2C->cUnknown04 == NET_fn_lGetPlayerID())
+    else if ((unsigned char)p_stObject->h_Net->cOwner == NET_fn_lGetPlayerID())
         iMode = 5;
     fn_vCreateNamed(fn_otStandardGameGetModelType(p_stObject->h_StandardGame), iMode, oFlags, szName);
 }
@@ -395,7 +395,7 @@ void CChatPort::fv_vReceive(CBitReader *po_Bits)
 
     NET_fn_uiReadText(po_Bits, szName, sizeof(szName), 8);
     NET_fn_uiReadText(po_Bits, szText, sizeof(szText), 8);
-    FUN_004403d0(szName, szText);
+    CHAT_fn_vAddLine(szName, szText);
 }
 
 /* 0x004A3510 */

@@ -28,8 +28,8 @@ M_BeginDeclareEnumerate(tdeEngineMode)
  EM_ModeDeadLoop,
  EM_ModePlayerDead,
  EM_ModePlaying,
- EM_ModeUnknown_0A,
- EM_ModeUnknown_0B,
+ EM_ModeNotUsed10,
+ EM_ModeNotUsed11,
 
  NbTotalEngineMode
 M_EndDeclareEnumerate(tdeEngineMode, unsigned char)

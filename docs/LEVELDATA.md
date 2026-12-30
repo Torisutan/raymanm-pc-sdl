@@ -52,7 +52,7 @@ By number the script nodes are the most (2.5 million in all levels), then vector
 Places that a loader must treat apart:
 
 - **Saved values** (`SAI_tdstListEntry`): `p_vDataPointer` points into the middle of another structure. It is a fixed set of fields, the same in both
-  editions: of lights, `tdstMSLight`, `tdstMSSound`, `tdstMSUnk2C`, `tdstCollSet`, `tdstStandardGame`, the main character's node and matrices; never a
+  editions: of lights, `tdstMSLight`, `tdstMSSound`, `tdstMSNet`, `tdstCollSet`, `tdstStandardGame`, the main character's node and matrices; never a
   script variable. Their loaders name them (`MNC_fn_vLoadPlace`).
 - **Sound events**: numbers in the file, turned into pointers when the banks are loaded. The sound event table names their places as offsets in the
   image: exactly the events in tables of type 0, the script nodes and variables of the type sound event and the elements of such arrays. The loaders

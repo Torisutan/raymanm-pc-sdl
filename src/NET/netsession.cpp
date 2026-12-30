@@ -4,7 +4,7 @@
 extern "C" long NET_fn_lGetClientOfPlayer(long lPlayer);
 extern "C" long NET_fn_lOpenSession(void);
 
-#define M_poGetShared(hPerso) ((CPersoSlot *)((hPerso)->hLinkedObject.p_stCharacter->h_Unknown_2C->hUnknown14))
+#define M_poGetShared(hPerso) ((CPersoSlot *)((hPerso)->hLinkedObject.p_stCharacter->h_Net->p_vSharedSlot))
 
 CSession *NET_g_poSession = NULL;
 unsigned long NET_g_ulFramesToSkip;

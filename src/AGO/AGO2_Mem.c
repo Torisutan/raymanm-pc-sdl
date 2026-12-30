@@ -12,7 +12,7 @@ char g_AGO2_Main_Memory[1048576] = {0};
 unsigned int g_AGO2_MEM_CurrentHandle = 1;
 
 /* 0x0051FE50 */
-void FUN_0051fe50(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize)
+void AGO2_MEM_vCopy(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize)
 {
     unsigned int i;
 
@@ -77,7 +77,7 @@ void AGO2_MEM_Shrink(void)
         if (Found)
         {
             if (pCurrentPosition != pSmallest)
-                FUN_0051fe50((unsigned long *)pCurrentPosition, (unsigned long *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
+                AGO2_MEM_vCopy((unsigned long *)pCurrentPosition, (unsigned long *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
             g_AGO2_MEM_HandleDescriptors[SmallestIndex].Shrinked = 1;
             g_AGO2_MEM_HandleDescriptors[SmallestIndex].Pointer = (long)pCurrentPosition;
             pCurrentPosition += g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size;

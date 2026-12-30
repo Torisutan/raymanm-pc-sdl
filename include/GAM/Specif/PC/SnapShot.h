@@ -2,6 +2,6 @@
 #ifndef GAM_SPECIF_PC_SNAPSHOT_H
 #define GAM_SPECIF_PC_SNAPSHOT_H
 
-void FUN_00449F40(void);
+void fn_vGetAndSaveSnapShotOfScreen(void);
 
 #endif

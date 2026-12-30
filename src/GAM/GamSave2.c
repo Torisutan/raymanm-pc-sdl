@@ -19,7 +19,7 @@ unsigned char SAV2_g_ulSizeByType[7];
 SAV2_tdstList SAV2_g_stList;
 
 /* 0x00440610 */
-void FUN_00440610(void)
+void SAV2_fn_vFirstInit(void)
 {
     if (g_ucSAV2ModuleId == C_ucModuleNotInitialized)
         g_ucSAV2ModuleId = Erm_fn_ucInitErrMsg();
@@ -47,7 +47,7 @@ void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 }
 
 /* 0x004406E0 */
-void FUN_004406e0(void *p_vData)
+void SAV2_fn_vFree(void *p_vData)
 {
     if (p_vData != NULL)
     {
@@ -88,13 +88,13 @@ void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, SAV2_td
 }
 
 /* 0x004408B0 */
-void FUN_004408b0(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
+void SAV2_fn_vSetDataInformation(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
 {
     p_stElement->ucDataInformation = (unsigned char)((bStatic * 0x10) | (bSave * 0x30) | ucType);
 }
 
 /* 0x004408D0 */
-unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement)
+unsigned char SAV2_fn_ucIsToSave(SAV2_tdstElement *p_stElement)
 {
     return (unsigned char)(p_stElement->ucDataInformation & 0x20);
 }
@@ -125,28 +125,28 @@ void SAV2_fn_vFreeAnElement(SAV2_tdstElement* p_stElement)
         if ((p_stElement->ucDataInformation & 0xF) == SAV2_eVector)
         {
             for (ulIndex = 0; ulIndex < p_stElement->ucNumberOfData; ulIndex++)
-                FUN_004406e0(((void **)p_stElement->uData.p_vArray)[ulIndex]);
+                SAV2_fn_vFree(((void **)p_stElement->uData.p_vArray)[ulIndex]);
         }
         else if ((p_stElement->ucDataInformation & 0xF) == SAV2_eString)
         {
             for (ulIndex = 0; ulIndex < p_stElement->ucNumberOfData; ulIndex++)
-                FUN_004406e0(((void **)p_stElement->uData.p_vArray)[ulIndex]);
+                SAV2_fn_vFree(((void **)p_stElement->uData.p_vArray)[ulIndex]);
         }
-        FUN_004406e0((void *)p_stElement->uData.p_vArray);
+        SAV2_fn_vFree((void *)p_stElement->uData.p_vArray);
     }
     else
     {
         if ((p_stElement->ucDataInformation & 0xF) == SAV2_eVector)
-            FUN_004406e0(p_stElement->uData.p_stVector);
+            SAV2_fn_vFree(p_stElement->uData.p_stVector);
         else if ((p_stElement->ucDataInformation & 0xF) == SAV2_eString)
-            FUN_004406e0((void *)p_stElement->uData.p_szString);
+            SAV2_fn_vFree((void *)p_stElement->uData.p_szString);
     }
-    FUN_004406e0((void *)p_stElement->p_szElementName);
-    FUN_004406e0(p_stElement);
+    SAV2_fn_vFree((void *)p_stElement->p_szElementName);
+    SAV2_fn_vFree(p_stElement);
 }
 
 /* 0x00440970 */
-SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
+SAV2_tdstElement *SAV2_fn_p_stCreateElement(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
 {
     SAV2_tdstElement *p_stElement;
 
@@ -154,7 +154,7 @@ SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, uns
     p_stElement->p_szElementName = (long)SAV2_fn_p_vMalloc(strlen(p_szElementName) + 1);
     strcpy((char *)p_stElement->p_szElementName, p_szElementName);
     p_stElement->uData.p_vArray = 0;
-    FUN_004408b0(p_stElement, bStatic, bSave, ucType);
+    SAV2_fn_vSetDataInformation(p_stElement, bStatic, bSave, ucType);
     return p_stElement;
 }
 
@@ -194,7 +194,7 @@ SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType)
 }
 
 /* 0x00440950 */
-unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType)
+unsigned char SAV2_fn_ucIsTypeCompatible(SAV2_tdeDataType eType, tdeVariableType _eIAType)
 {
     unsigned char bOk = 0;
 
@@ -218,7 +218,7 @@ void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNu
     if (p_stElement != NULL)
         SAV2_fn_vFreeAnElement(p_stElement);
 
-    p_stElement = FUN_00440970(p_szElementName, bStatic, bSave, ucType);
+    p_stElement = SAV2_fn_p_stCreateElement(p_szElementName, bStatic, bSave, ucType);
     p_stElement->ucNumberOfData = (unsigned char)ulNumberOfElement;
     if (ulNumberOfElement != 1)
         p_stElement->uData.p_vArray = (long)SAV2_fn_p_vMalloc(SAV2_g_ulSizeByType[ucType] * ulNumberOfElement);
@@ -297,7 +297,7 @@ void SAV2_fn_vDeleteAllList(void)
 }
 
 /* 0x00440CA0 */
-void FUN_00440ca0(void)
+void SAV2_fn_vDeleteSavedElements(void)
 {
     SAV2_tdstElement* p_stNextElement;
     SAV2_tdstElement* p_stElement;
@@ -306,7 +306,7 @@ void FUN_00440ca0(void)
     p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL;
     while (p_stElement != NULL)
     {
-        if (FUN_004408d0(p_stElement))
+        if (SAV2_fn_ucIsToSave(p_stElement))
             SAV2_fn_vFreeAnElement(p_stElement);
         else
             printf("\nVar name: %s", (char*)p_stElement->p_szElementName);
@@ -326,7 +326,7 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
     if (p_stElement == NULL)
         return;
 
-    if (FUN_00440950((SAV2_tdeDataType)(p_stElement->ucDataInformation & 0x0F), p_stParamAI->eType))
+    if (SAV2_fn_ucIsTypeCompatible((SAV2_tdeDataType)(p_stElement->ucDataInformation & 0x0F), p_stParamAI->eType))
     {
         if (ulElementNumber < p_stElement->ucNumberOfData)
         {
@@ -347,14 +347,14 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
                     p_stElement->uData.fFloat = p_stParamAI->uParam.xValue;
                     break;
                 case SAV2_eVector:
-                    if (p_stElement->uData.p_stVector != NULL) FUN_004406e0(p_stElement->uData.p_stVector);
+                    if (p_stElement->uData.p_stVector != NULL) SAV2_fn_vFree(p_stElement->uData.p_stVector);
                     p_stElement->uData.p_stVector = (MTH3D_tdstVector*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector));
                     *p_stElement->uData.p_stVector = *(MTH3D_tdstVector*)&p_stParamAI->uParam;
                     break;
                 case SAV2_eString:
                     p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
                     if (p_stElement->uData.p_szString != 0)
-                        FUN_004406e0((void *)p_stElement->uData.p_szString);
+                        SAV2_fn_vFree((void *)p_stElement->uData.p_szString);
                     p_stElement->uData.p_szString = (int)SAV2_fn_p_vMalloc(strlen(p_szString) + 1);
                     strcpy((char*)p_stElement->uData.p_szString, p_szString);
 
@@ -383,14 +383,14 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
                     ((float*)p_stElement->uData.p_vArray)[ulElementNumber] = p_stParamAI->uParam.xValue;
                     break;
                 case SAV2_eVector:
-                    if (((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL) FUN_004406e0(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ulElementNumber]);
+                    if (((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL) SAV2_fn_vFree(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ulElementNumber]);
                     ((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ulElementNumber] = (MTH3D_tdstVector*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector));
                     *((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ulElementNumber] = *(MTH3D_tdstVector*)&p_stParamAI->uParam;
                     break;
                 case SAV2_eString:
                     p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
                     if (((char**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL)
-                        FUN_004406e0(((char**)p_stElement->uData.p_vArray)[ulElementNumber]);
+                        SAV2_fn_vFree(((char**)p_stElement->uData.p_vArray)[ulElementNumber]);
                     ((char**)p_stElement->uData.p_vArray)[ulElementNumber] = (char*)SAV2_fn_p_vMalloc(strlen(p_szString) + 1);
                     strcpy(((char**)p_stElement->uData.p_vArray)[ulElementNumber], p_szString);
 
@@ -536,7 +536,7 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     unsigned char ucElementNumber;
     FILE* hFile;
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveDataPath(), p_szSaveName);
     TMR_fn_vGetLocalTime(&stTime);
     if (strlen(p_szSaveName) < 10)
     {
@@ -638,7 +638,7 @@ unsigned char SAV2_fn_bReadHeader(char* p_szSaveName, SAV2_tdstHeader* p_stHeade
     char szPath[260];
     FILE* hFile;
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveDataPath(), p_szSaveName);
     hFile = FIL_fn_p_stOpenFile(szPath, "rb");
     if (hFile != NULL)
     {
@@ -664,11 +664,11 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
     ucElementNumber = 0;
     ucDataInformation = 0;
     ucTempU8 = 0;
-    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveDataPath(), p_szSaveName);
     hFile = FIL_fn_p_stOpenFile(szPath, "rb");
     if (hFile != NULL)
     {
-        FUN_00440ca0();
+        SAV2_fn_vDeleteSavedElements();
         fread(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader), 1, hFile);
         fread(&g_stGameOptions, sizeof(tdstGameOptions), 1, hFile);
         fread(&ucElementNumber, 1, 1, hFile);
@@ -756,7 +756,7 @@ unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
 {
     char szPath[260];
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveDataPath(), p_szSaveName);
     FIL_fn_vFindPath(szPath);
     if (SDL_GetPathInfo(szPath, NULL) && SDL_RemovePath(szPath))
     {
@@ -769,7 +769,7 @@ unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
 }
 
 /* 0x00441A90 */
-void FUN_00441a90(void)
+void SAV2_fn_vCloseSearchOfSaves(void)
 {
     if (SAV2_g_hExistSaveOnDisk != NULL)
         FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
@@ -786,7 +786,7 @@ unsigned char SAV2_fn_bActualizeExistingSave(void)
     if (SAV2_g_hExistSaveOnDisk != NULL)
         FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
 
-    sprintf(szPath, "%s\\*.sav", FUN_0050cab0());
+    sprintf(szPath, "%s\\*.sav", fn_szGetSaveDataPath());
     SAV2_g_hExistSaveOnDisk = FIL_fn_hSearchFile(szPath, 0);
     LST2_M_DynamicForEachElementOf(&SAV2_g_hExistSaveOnDisk->hFileNameListAnchor, hElement, i)
     {
@@ -836,7 +836,7 @@ void FON_fn_vFirstInit(void)
 }
 
 /* 0x00441BA0 */
-void FUN_00441BA0(void)
+void GAM_fn_vInitLoadingLevelProperties(void)
 {
     GAM_g_a_stLoadingLevel_Properties[0].uwMaskValue = 1;
     strcpy(GAM_g_a_stLoadingLevel_Properties[0].szScriptTag, "S");

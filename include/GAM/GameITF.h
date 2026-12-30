@@ -6,9 +6,9 @@
 int GAM_fn_iMain(int argc, char **argv);
 int GAM_PC_fn_bExitEventOrEndOfGame(void);
 void fn_vPumpWindowEvents(void);
-void FUN_00401400(void);
-void FUN_004013F0(void);
-void *FUN_004013E0(void);
+void GAM_fn_vCaptureMouse(void);
+void GAM_fn_vGiveMouseToGame(void);
+void *GAM_fn_p_vGetWindowHandle(void);
 struct SDL_Window *GAM_fn_p_stGetWindow(void);
 GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 char *GAM_PC_fn_szGetCmdLine(void);

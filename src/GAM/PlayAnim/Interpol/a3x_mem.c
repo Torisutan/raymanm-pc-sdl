@@ -36,7 +36,7 @@ tdstMorphData *gp_stMorphData;
 tdstPLA_DeformationLink *gp_stDeformations;
 
 /* 0x00437E60 */
-void FUN_00437E60(void)
+void fn_vInitStorageBanks(void)
 {
     long i, j;
 
@@ -79,21 +79,21 @@ void fn_v_InitInterpol(void)
 }
 
 /* 0x00437F60 */
-void FUN_00437F60(long lBank, unsigned short uwType, unsigned long ulNumber)
+void fn_vSetMaxOfStorageBank(long lBank, unsigned short uwType, unsigned long ulNumber)
 {
     if (g_tdstStackInfos[lBank][uwType].ulMaxPos == 0)
         g_tdstStackInfos[lBank][uwType].ulMaxPos = ulNumber;
 }
 
 /* 0x00437F90 */
-void FUN_00437F90(void)
+void fn_vLockStorageBanks(void)
 {
     unsigned long i;
     unsigned short j;
 
     for (i = 1; i < 100; i++)
         for (j = 0; j < 13; j++)
-            FUN_00437F60(i, j, 0);
+            fn_vSetMaxOfStorageBank(i, j, 0);
     fn_vChangeStorageBank(0);
 }
 

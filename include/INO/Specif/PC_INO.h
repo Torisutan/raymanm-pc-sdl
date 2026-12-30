@@ -72,7 +72,7 @@ typedef struct INO_PC_tdstMouseState_
     long            lRawX;
     long            lRawY;
     long            lRawZ;
-    long            a5_lUnknown_14[5];
+    long            a5_lNotUsed14[5];
     short           hGLDDevice;
     unsigned char   aucPad3[2];
     float           fScale;

@@ -357,7 +357,7 @@ void MEC_fn_vWalkManager(DNM_tdstDynamics *p_stDynamic, HIE_tdxHandleToSuperObje
 }
 
 /* 0x005288E0 */
-void FUN_005288E0(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
+void fn_vApplyPreviousFallSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
     if (!DNM_M_bDynamicsIsNoGravity(p_stDynamic))
         POS_fn_vSetZTranslationInlined(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic),
@@ -576,12 +576,12 @@ DNM_tdstDynamics *MEC_p_stDynamicsBaseMechanics(
 				MEC_fn_vGravitySpeed (p_stDynamic,xDelta);
 		}
 		else if ( DNM_M_bDynamicsIsGravity(p_stDynamic) )
-			FUN_005288E0 (p_stDynamic,xDelta);
+			fn_vApplyPreviousFallSpeed (p_stDynamic,xDelta);
 		if (DNM_M_bDynamicsIsImposeSpeed(p_stDynamic))
 		{
 			MEC_fn_vImposeSpeed (p_stDynamic,xDelta,hRefMatrix,hInvRefMatrix);
 			if (g_iNewMecaTribe && lFrame)
-				FUN_005288E0 (p_stDynamic,xDelta);
+				fn_vApplyPreviousFallSpeed (p_stDynamic,xDelta);
 		}
 		if (g_iNewMecaTribe)
 		{

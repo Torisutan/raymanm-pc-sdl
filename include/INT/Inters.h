@@ -2,6 +2,6 @@
 #ifndef INT_INTERS_H
 #define INT_INTERS_H
 
-void FUN_005072A0(void);
+void INT_fn_vFirstInit(void);
 
 #endif

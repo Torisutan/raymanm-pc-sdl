@@ -64,10 +64,10 @@ extern void fn_v_InitInterpol( void );
 #endif
 
 struct tdstA3dGENERAL_ForTransitions_;
-void FUN_00437E60(void);
+void fn_vInitStorageBanks(void);
 void fn_vChangeStorageBank(unsigned char ucBank);
-void FUN_00437F60(long lBank, unsigned short uwType, unsigned long ulNumber);
-void FUN_00437F90(void);
+void fn_vSetMaxOfStorageBank(long lBank, unsigned short uwType, unsigned long ulNumber);
+void fn_vLockStorageBanks(void);
 struct tdstA3dGENERAL_ForTransitions_ *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_uwIndex);
 void fn_vReleaseMergeA3dGeneral(unsigned short _uwIndex);
 struct tdstA3dGENERAL_ForTransitions_ *fn_p_GetA3dGENERALForTransitions(unsigned short uwIndex);

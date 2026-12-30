@@ -4,7 +4,7 @@
 #include "IPT/IPT_Hist.h"
 #include "GAM.h"
 
-IPT_tdstEntryElement   *DAT_007C7130;
+IPT_tdstEntryElement   *IPT_g_hAnalysedEntryElement;
 IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 #include "INO/INO.h"

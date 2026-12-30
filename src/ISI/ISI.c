@@ -30,7 +30,7 @@ ISI_tdstColor* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, short _xNbVe
 }
 
 /* 0x005219B0 */
-float* FUN_005219b0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
+float* ISI_fn_p_xCreateLightMapU(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
 {
     short xI;
     float* d_fLightMapU;

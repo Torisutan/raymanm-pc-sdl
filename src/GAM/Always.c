@@ -21,7 +21,7 @@ static int g_swAlwaysNumber = -1;
 
 #include "SCT/SectExt.h"
 
-#include "GAM/Actions/MSUnk2C.h"
+#include "GAM/Actions/MSNet.h"
 #include <stddef.h>
 
 /* 0x0043EA10 */
@@ -296,8 +296,8 @@ void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
         Erm_M_ClearLastError(C_ucErmDefaultChannel);
     }
 
-    if (p_stEngineObject->h_Unknown_2C && p_stEngineObject->h_Unknown_2C->hUnknown14)
-        FUN_00443b30(p_stEngineObject, ulRank);
+    if (p_stEngineObject->h_Net && p_stEngineObject->h_Net->p_vSharedSlot)
+        fn_lNetDeleteSlot(p_stEngineObject, ulRank);
     else
         g_stAlways.d_hAlwaysGenerator[ ulRank ] = NULL;
     fn_vRemoveObjectInSectorList(h_SuperObject);
@@ -416,18 +416,18 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
     }
 }
 
-extern HIE_tdstSuperObject *FUN_0043F200(HIE_tdstSuperObject *_hAlways);
+extern HIE_tdstSuperObject *fn_hGetGeneratorOfAlways(HIE_tdstSuperObject *_hAlways);
 
 /* 0x0043F1D0 */
 unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject * _hAlways, HIE_tdstSuperObject * _hGenerator)
 {
     if (_hGenerator == NULL)
         return 0;
-    return (unsigned char)(FUN_0043F200(_hAlways) == _hGenerator);
+    return (unsigned char)(fn_hGetGeneratorOfAlways(_hAlways) == _hGenerator);
 }
 
 /* 0x0043F200 */
-HIE_tdstSuperObject *FUN_0043F200(HIE_tdstSuperObject *_hAlways)
+HIE_tdstSuperObject *fn_hGetGeneratorOfAlways(HIE_tdstSuperObject *_hAlways)
 {
     if (_hAlways != NULL && M_GetMSHandle(_hAlways, StandardGame) != NULL)
     {

@@ -74,7 +74,7 @@ void fn_vReInitAllDynamicAlwaysActiveState(void)
 }
 
 /* Rayman Arena 0x00441F00: marks the characters of the list. Rayman M tests the mark and never sets it. */
-void FUN_00441F00(void)
+void fn_vSetAllAlwaysActiveCharacters(void)
 {
     tdstAlwaysActiveCharacter* hCharNode;
 

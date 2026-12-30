@@ -13,7 +13,7 @@ typedef enum tdeSOL_ObjType_ {
 } tdeSOL_ObjType;
 
 typedef enum tdeSOL_ObjPersistence_ {
-    eSOL_UnknownPersistence = 0,
+    eSOL_NoPersistence = 0,
     eSOL_Persistent = 1,
     eSOL_NonPersistent = 2,
 } tdeSOL_ObjPersistence;

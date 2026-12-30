@@ -91,8 +91,8 @@ int IPT_PC_g_bMouseEnabled = 0;
 
 extern unsigned char g_ucGLDModuleId;
 
-short DAT_007737D0;
-short DAT_00773832;
+short gs_bErmInited;
+short gs_bMmgInited;
 
 /* Key code -> SDL scancode; NumLock is 0x45 and Pause 0xC5 */
 static const unsigned short gs_a_uwKeyToScancode[256] =
@@ -197,7 +197,7 @@ void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
 }
 
 /* 0x004C2E70 */
-void * FUN_004C2E70(unsigned long ulSize)
+void * fn_p_vAlloc(unsigned long ulSize)
 {
     void *p_vMem;
 
@@ -213,7 +213,7 @@ void * FUN_004C2E70(unsigned long ulSize)
 }
 
 /* 0x004C2ED0 */
-void FUN_004C2ED0(void *p_vMem)
+void fn_vFree(void *p_vMem)
 {
     Mmg_M_SetModeAlloc4Ch(INO, E_ucDynamic, 0);
     Mmg_fn_vFree4Ch(p_vMem, 0);
@@ -242,15 +242,15 @@ short INO_fn_wInit(struct SDL_Window *_p_stWindow)
 
     if (INO_PC_g_bInited == 0)
     {
-        if (!DAT_007737D0)
+        if (!gs_bErmInited)
         {
             Erm_M_InitErrMsg(INO)
-            DAT_007737D0 = 1;
+            gs_bErmInited = 1;
         }
-        if (!DAT_00773832)
+        if (!gs_bMmgInited)
         {
             Mmg_fn_v_InitMmg(g_ucINOModuleId, 4, C_ulDefaultMaxNbDynamicMalloc);
-            DAT_00773832 = 1;
+            gs_bMmgInited = 1;
         }
         for (i = 0; i < INO_C_wNbMaxDevice; i++)
             INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
@@ -302,7 +302,7 @@ INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
             INO_fn_vUpdateLastError(E_uwINO_TooManyDevice);
             return (INO_tdhDevice)0;
         }
-        pDevice = (INO_tdstDevice *)FUN_004C2E70(sizeof(INO_tdstDevice));
+        pDevice = (INO_tdstDevice *)fn_p_vAlloc(sizeof(INO_tdstDevice));
         if (pDevice == (INO_tdstDevice *)0)
         {
             INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
@@ -324,32 +324,32 @@ INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
             return (INO_tdhDevice)0;
         }
 
-        pDevice->m_p_stCaps = (INO_tdstDevCaps *)FUN_004C2E70(uCapsSize);
+        pDevice->m_p_stCaps = (INO_tdstDevCaps *)fn_p_vAlloc(uCapsSize);
         if (pDevice->m_p_stCaps == (INO_tdstDevCaps *)0)
         {
             INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
-            FUN_004C2ED0(pDevice);
+            fn_vFree(pDevice);
             return (INO_tdhDevice)0;
         }
         memset(pDevice->m_p_stCaps, 0, uCapsSize);
 
-        pDevice->m_p_stState = (INO_tdstDevState *)FUN_004C2E70(uStateSize);
+        pDevice->m_p_stState = (INO_tdstDevState *)fn_p_vAlloc(uStateSize);
         if (pDevice->m_p_stState == (INO_tdstDevState *)0)
         {
             INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
-            FUN_004C2ED0(pDevice->m_p_stCaps);
-            FUN_004C2ED0(pDevice);
+            fn_vFree(pDevice->m_p_stCaps);
+            fn_vFree(pDevice);
             return (INO_tdhDevice)0;
         }
         memset(pDevice->m_p_stState, 0, uStateSize);
 
-        pDevice->m_pvHistoric = FUN_004C2E70(iHistStride * wHistoricSize);
+        pDevice->m_pvHistoric = fn_p_vAlloc(iHistStride * wHistoricSize);
         if (pDevice->m_pvHistoric == (void *)0)
         {
             INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
-            FUN_004C2ED0(pDevice->m_p_stState);
-            FUN_004C2ED0(pDevice->m_p_stCaps);
-            FUN_004C2ED0(pDevice);
+            fn_vFree(pDevice->m_p_stState);
+            fn_vFree(pDevice->m_p_stCaps);
+            fn_vFree(pDevice);
             return (INO_tdhDevice)0;
         }
         pDevice->m_wHistoricSize = wHistoricSize;
@@ -367,9 +367,9 @@ INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
                 INO_fn_wActivateDevice(pDevice);
             return pDevice;
         }
-        FUN_004C2ED0(pDevice->m_p_stState);
-        FUN_004C2ED0(pDevice->m_p_stCaps);
-        FUN_004C2ED0(pDevice);
+        fn_vFree(pDevice->m_p_stState);
+        fn_vFree(pDevice->m_p_stCaps);
+        fn_vFree(pDevice);
     }
     return (INO_tdhDevice)0;
 }
@@ -398,10 +398,10 @@ short INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
     }
     INO_PC_wReleaseDeviceSlot(hDevice);
     INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
-    FUN_004C2ED0(hDevice->m_p_stState);
-    FUN_004C2ED0(hDevice->m_p_stCaps);
-    FUN_004C2ED0(hDevice->m_pvHistoric);
-    FUN_004C2ED0(hDevice);
+    fn_vFree(hDevice->m_p_stState);
+    fn_vFree(hDevice->m_p_stCaps);
+    fn_vFree(hDevice->m_pvHistoric);
+    fn_vFree(hDevice);
     INO_PC_g_wDeviceCount--;
     return 1;
 }

@@ -3,7 +3,7 @@
 #define GAM_STATE_H
 
 struct tdstState_;
-unsigned long FUN_00447f00(void);
+unsigned long fn_ulStateSizeOf(void);
 void fn_vSetRepeatAnimationInState(struct tdstState_* h_State, unsigned char ucRepeatAnimation);
 void fn_vSetSpeedInState(struct tdstState_* h_State, signed char scSpeedAnim);
 

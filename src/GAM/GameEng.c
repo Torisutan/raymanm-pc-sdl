@@ -28,10 +28,10 @@ char gc_EraseBackground=1;
 
 extern unsigned short g_DEMO_KeybTest;
 void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject *_hSO);
-void FUN_0043E660(HIE_tdstSuperObject* hSectorSO);
-void FUN_0043E6A0(HIE_tdstSuperObject* hSectorSO);
-void FUN_0043E6E0(void);
-void FUN_0043E700(unsigned char _bIsAnInit);
+void GAM_fn_vDeactivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO);
+void GAM_fn_vActivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO);
+void GAM_fn_vResolveActivityOfSectors(void);
+void fn_vUpdateDynamicHierarchy(unsigned char _bIsAnInit);
 
 void GAM_fn_vUpdateDynamicHierarchy_New(void);
 static __inline HIE_tdstSuperObject *fn_hGetFixedCamera(void)
@@ -638,7 +638,7 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
             if (hCurrentSector != g_a_hSOCurrentMainSector[ucIndex])
             {
                 if (g_a_hSOCurrentMainSector[ucIndex] != NULL)
-                    FUN_0043E660(g_a_hSOCurrentMainSector[ucIndex]);
+                    GAM_fn_vDeactivateSectorAndNeighbours(g_a_hSOCurrentMainSector[ucIndex]);
                 g_a_hSOCurrentMainSector[ucIndex] = hCurrentSector;
             }
             hMCN = MC_fn_hGetNextMainCharNode(hMCN);
@@ -653,17 +653,17 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
                 ucIndex++;
                 continue;
             }
-            FUN_0043E6A0(g_a_hSOCurrentMainSector[ucIndex]);
+            GAM_fn_vActivateSectorAndNeighbours(g_a_hSOCurrentMainSector[ucIndex]);
             hMCN = MC_fn_hGetNextMainCharNode(hMCN);
             ucIndex++;
         }
-        FUN_0043E700(bIsAnInit);
-        FUN_0043E6E0();
+        fn_vUpdateDynamicHierarchy(bIsAnInit);
+        GAM_fn_vResolveActivityOfSectors();
     }
 }
 
 /* 0x0043E660 */
-void FUN_0043E660(HIE_tdstSuperObject* hSectorSO)
+void GAM_fn_vDeactivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO)
 {
     SECT_tdxHandleOfElementLstActivityInteraction hNode;
     long i;
@@ -674,7 +674,7 @@ void FUN_0043E660(HIE_tdstSuperObject* hSectorSO)
 }
 
 /* 0x0043E6A0 */
-void FUN_0043E6A0(HIE_tdstSuperObject* hSectorSO)
+void GAM_fn_vActivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO)
 {
     SECT_tdxHandleOfElementLstActivityInteraction hNode;
     long i;
@@ -688,7 +688,7 @@ void FUN_0043E6A0(HIE_tdstSuperObject* hSectorSO)
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
-void FUN_0043E700(unsigned char _bIsAnInit)
+void fn_vUpdateDynamicHierarchy(unsigned char _bIsAnInit)
 {
     GAM_fn_vRemoveActorsFromNewlyInactiveSectors();
     GAM_fn_vAddActorsFromNewlyActiveSectors();
@@ -697,7 +697,7 @@ void FUN_0043E700(unsigned char _bIsAnInit)
 }
 
 /* 0x0043E6E0 */
-void FUN_0043E6E0(void)
+void GAM_fn_vResolveActivityOfSectors(void)
 {
     HIE_tdstSuperObject *p_stNode;
 
