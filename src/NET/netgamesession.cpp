@@ -702,8 +702,8 @@ bool clOnlineSession::fn_bSetDisconnected(void (*pf_vCallback)(void))
 bool clOnlineSession::fn_bBeginGameEvent(void)
 {
     unsigned char ucResult;
-    int iError;
-    int iId;
+    int iError = 0;
+    int iId = 0;
 
     if (fn_bReadBeginGame(&ucResult, &iError, &iId))
     {
@@ -717,12 +717,12 @@ bool clOnlineSession::fn_bBeginGameEvent(void)
 bool clOnlineSession::fn_bBeginClientHostGameEvent(void)
 {
     unsigned char ucResult;
-    int iError;
-    int iId;
-    char szText1[NET_C_iNameSize];
-    char szText2[NET_C_iNameSize];
-    char szAddress[NET_C_iAddressSize];
-    int iPort;
+    int iError = 0;
+    int iId = 0;
+    char szText1[NET_C_iNameSize] = "";
+    char szText2[NET_C_iNameSize] = "";
+    char szAddress[NET_C_iAddressSize] = "";
+    int iPort = 0;
 
     if (fn_bReadBeginClientHostGame(&ucResult, &iError, &iId, szText1, szText2, szAddress, &iPort))
     {
@@ -736,9 +736,9 @@ bool clOnlineSession::fn_bBeginClientHostGameEvent(void)
 bool clOnlineSession::fn_bCreateSessionEvent(void)
 {
     unsigned char ucResult;
-    int iError;
-    char szName[NET_C_iNameSize];
-    int iId;
+    int iError = 0;
+    char szName[NET_C_iNameSize] = "";
+    int iId = 0;
 
     if (fn_bReadCreateSession(&ucResult, &iError, szName, &iId))
     {
@@ -823,8 +823,8 @@ bool clOnlineSession::fn_bJoinFailedEvent(void)
 bool clOnlineSession::fn_bJoinSessionEvent(void)
 {
     unsigned char ucResult;
-    int iError;
-    int iId;
+    int iError = 0;
+    int iId = 0;
 
     if (fn_bReadJoinSession(&ucResult, &iError, &iId))
     {
@@ -838,7 +838,7 @@ bool clOnlineSession::fn_bJoinSessionEvent(void)
 bool clOnlineSession::fn_bLoginSessionEvent(void)
 {
     unsigned char ucResult;
-    int iError;
+    int iError = 0;
 
     if (fn_bReadLoginSession(&ucResult, &iError))
     {
@@ -1012,8 +1012,8 @@ bool clOnlineSession::fn_bSessionRemoveEvent(void)
 bool clOnlineSession::fn_bMessage147Event(void)
 {
     unsigned char ucResult;
-    int iError;
-    int iId;
+    int iError = 0;
+    int iId = 0;
 
     if (fn_bReadMessage147(&ucResult, &iError, &iId))
     {
@@ -1093,8 +1093,8 @@ bool clOnlineSession::fn_bDisconnectedEvent(void)
 bool clOnlineSession::fn_bSetGroupSzDataEvent(void)
 {
     unsigned char ucResult;
-    int iError;
-    int iId;
+    int iError = 0;
+    int iId = 0;
 
     if (fn_bReadSetGroupSzData(&ucResult, &iError, &iId))
     {

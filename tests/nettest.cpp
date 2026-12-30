@@ -1031,7 +1031,7 @@ static void fn_vOnlineMessage(bool bLogin, int iMessage, unsigned char ucAnswer,
         M_CHECK((gs_iCallback == iMessage) == bGood, iMessage, iCase);
         if (bGood)
         {
-            /* what is not given has no value: only its place counts */
+            /* what is not given is empty or 0 */
             std::string oGot;
             size_t      uiPos = 0;
 
@@ -1039,7 +1039,9 @@ static void fn_vOnlineMessage(bool bLogin, int iMessage, unsigned char ucAnswer,
             {
                 size_t uiEnd = gs_oArgs.find('|', uiPos);
 
-                oGot += (r_oArg == "-" ? "-" : gs_oArgs.substr(uiPos, uiEnd - uiPos)) + "|";
+                std::string oArg = gs_oArgs.substr(uiPos, uiEnd - uiPos);
+
+                oGot += (r_oArg == "-" && (oArg == "" || oArg == "0") ? "-" : oArg) + "|";
                 uiPos = uiEnd + 1;
             }
             if (oGot != oExpected)

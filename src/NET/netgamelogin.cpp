@@ -124,14 +124,14 @@ bool clOnlineLogin::fn_bSetDisconnected(void (*pf_vCallback)(void))
 bool clOnlineLogin::fn_bPlayerInfoEvent(void)
 {
     unsigned char ucResult;
-    char          szName[NET_C_iPlayerNameSize];
-    char          szText2[NET_C_iNameSize];
-    char          szText3[NET_C_iNameSize];
-    char          szText4[65];
-    char          szText5[NET_C_iTextSize];
-    char          szText6[11];
-    char          szText7[NET_C_iTextSize];
-    int           iError;
+    char          szName[NET_C_iPlayerNameSize] = "";
+    char          szText2[NET_C_iNameSize] = "";
+    char          szText3[NET_C_iNameSize] = "";
+    char          szText4[65] = "";
+    char          szText5[NET_C_iTextSize] = "";
+    char          szText6[11] = "";
+    char          szText7[NET_C_iTextSize] = "";
+    int           iError = 0;
 
     if (fn_bReadPlayerInfo(&ucResult, szName, szText2, szText3, szText4, szText5, szText6, szText7, &iError))
     {
@@ -145,9 +145,9 @@ bool clOnlineLogin::fn_bPlayerInfoEvent(void)
 bool clOnlineLogin::fn_bJoinWaitModuleEvent(void)
 {
     unsigned char ucResult;
-    char          szAddress[NET_C_iAddressSize];
-    int           iPort;
-    int           iError;
+    char          szAddress[NET_C_iAddressSize] = "";
+    int           iPort = 0;
+    int           iError = 0;
 
     if (fn_bReadJoinWaitModule(&ucResult, szAddress, &iPort, &iError))
     {
@@ -161,7 +161,7 @@ bool clOnlineLogin::fn_bJoinWaitModuleEvent(void)
 bool clOnlineLogin::fn_bLoginEvent(void)
 {
     unsigned char ucResult;
-    int           iError;
+    int           iError = 0;
 
     if (fn_bReadLogin(&ucResult, &iError))
     {
@@ -175,7 +175,7 @@ bool clOnlineLogin::fn_bLoginEvent(void)
 bool clOnlineLogin::fn_bLoginWaitModuleEvent(void)
 {
     unsigned char ucResult;
-    int           iError;
+    int           iError = 0;
 
     if (fn_bReadLoginWaitModule(&ucResult, &iError))
     {
@@ -203,7 +203,7 @@ bool clOnlineLogin::fn_bSystemPageEvent(void)
 bool clOnlineLogin::fn_bNewUserRequestEvent(void)
 {
     unsigned char ucResult;
-    int           iError;
+    int           iError = 0;
 
     if (fn_bReadNewUserRequest(&ucResult, &iError))
     {
@@ -217,7 +217,7 @@ bool clOnlineLogin::fn_bNewUserRequestEvent(void)
 bool clOnlineLogin::fn_bModifyUserEvent(void)
 {
     unsigned char ucResult;
-    int           iError;
+    int           iError = 0;
 
     if (fn_bReadModifyUser(&ucResult, &iError))
     {
