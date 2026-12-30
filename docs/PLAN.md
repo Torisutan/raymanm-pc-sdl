@@ -189,9 +189,12 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] branches of compile switches nothing sets (debug memory, editor, N64, DS and other systems)
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [x] calls of SDL and of the system (its texts and numbers, `SDL_stdinc.h`, count as C library and may stay) moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
-- [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
+- [x] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/Render.h` (textures, pictures), so that another system's
       renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
-- [ ] renderer, step 3 (early, before Phase 6): does SDL_GPU run on the Raspberry Pi 4? An OpenGL renderer only if it does not
+- [x] renderer, step 3 (early, before Phase 6): SDL_GPU runs on the Raspberry Pi 4 (V3D, Vulkan) with SDL 3.4, once the program says that it
+      does without depth clamping; no OpenGL renderer. The renderer alone: 24 lit elements with 49152 triangles 13 ms a frame at 640x480,
+      25 at 1280x720, 48 at 1920x1080. To do with the game itself there (Phase 6): its speed, and a test run without a display, which queues
+      frames without end and runs out of memory
 - [x] sockets portable (Winsock / BSD, in `NET/Specif`), threads and shared-memory objects of the network code portable
 - [ ] LAN packets the same on every system: byte order, sizes and layout fixed, for big-endian systems (Wii) too
 - [ ] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address
@@ -229,7 +232,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 2: all 29 levels run; ten runs equal the original program's in every frame. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 2, the rest: commands that differ, settings and saves of each edition apart. All 29 levels run; ten runs equal the original program's in every frame. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in

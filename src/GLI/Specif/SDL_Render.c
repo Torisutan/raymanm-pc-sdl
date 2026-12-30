@@ -163,9 +163,16 @@ void GLI_fn_vStartRender(void *_p_vWindow, long lWidth, long lHeight)
 {
     static const Uint32 c_ulWhite = 0xFFFFFFFF;
     SDL_Window *p_stWindow = _p_vWindow;
+    SDL_PropertiesID ulProperties;
 
     gs_p_stWindow = p_stWindow;
-    gs_p_stDevice = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_SPIRV, false, NULL);
+    ulProperties = SDL_CreateProperties();
+    SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
+    SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
+    /* everything is clipped at the near and the far end: a card need not be able to clamp there (Raspberry Pi 4) */
+    SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN, false);
+    gs_p_stDevice = SDL_CreateGPUDeviceWithProperties(ulProperties);
+    SDL_DestroyProperties(ulProperties);
     if (gs_p_stDevice == NULL || !SDL_ClaimWindowForGPUDevice(gs_p_stDevice, p_stWindow))
         fn_vFatal();
     if (REGRESS_fn_bActive() && SDL_WindowSupportsGPUPresentMode(gs_p_stDevice, p_stWindow, SDL_GPU_PRESENTMODE_IMMEDIATE))
