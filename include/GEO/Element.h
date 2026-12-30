@@ -71,7 +71,7 @@ typedef struct GEO_tdstElementIndexedTriangles_
   ACP_tdxIndex					*d_stListOfIndexUsedByThisElement;
   ACP_tdxIndex					xNumberOfIndexsUsed;
 		ACP_tdxIndex			xIndexOfParallelBox;
-  unsigned long					p_vBuffers;
+  void *					p_vBuffers;
   unsigned char					bVisibleInPortal;
   unsigned char					ucIsOpaque;
   ACP_tdxIndex					xNbOptimizedVertices;

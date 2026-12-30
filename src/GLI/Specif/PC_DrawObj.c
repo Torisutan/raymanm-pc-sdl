@@ -658,7 +658,7 @@ long GLI_fn_lFillSharedBuffersOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxHa
         HMU_fn_vFree((void **)&d_ulColor, 1);
     if ((p_stElement->ulLayerMode == 3 || p_stElement->ulLayerMode == 4 || p_stElement->ulLayerMode == 6) && d_ulLightMapColor)
         HMU_fn_vFree((void **)&d_ulLightMapColor, 1);
-    p_stElement->p_vBuffers = (unsigned long)p_stBuffers;
+    p_stElement->p_vBuffers = p_stBuffers;
     return 1;
 }
 
@@ -843,7 +843,7 @@ long GLI_fn_lCreateBuffersOfElement(ACP_tdxHandleOfObject hObject, void *hRLI, s
         p_stBuffers->ulLightMapUVSet = (unsigned long)-1;
     if (d_ulColor)
         HMU_fn_vFree((void **)&d_ulColor, 1);
-    p_stElement->p_vBuffers = (unsigned long)p_stBuffers;
+    p_stElement->p_vBuffers = p_stBuffers;
     return 1;
 }
 
@@ -851,12 +851,12 @@ long GLI_fn_lCreateBuffersOfElement(ACP_tdxHandleOfObject hObject, void *hRLI, s
 long GLI_fn_lFreeShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short xElement)
 {
     GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
-    GLI_tdstElementBuffers          *p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+    GLI_tdstElementBuffers          *p_stBuffers = p_stElement->p_vBuffers;
 
     SDL_free(p_stBuffers->d_xVertex);
     SDL_free(p_stBuffers->d_xFaceIndex);
     HMU_fn_vFree((void **)&p_stBuffers, 1);
-    p_stElement->p_vBuffers = 0;
+    p_stElement->p_vBuffers = NULL;
     return 1;
 }
 
@@ -886,7 +886,7 @@ void GLI_fn_vFillShadowBuffersOfElement(short xElement, ACP_tdxHandleOfObject hO
     short i, j;
 
     p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
-    p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+    p_stBuffers = p_stElement->p_vBuffers;
     ucSize = 6;
     if ((p_stBuffers->ulVertexFormat & 0xF00) <= 0x500)
         ucSize += (unsigned char)((p_stBuffers->ulVertexFormat & 0xF00) >> 7);
@@ -921,7 +921,7 @@ void GLI_fn_vUpdateBuffersOfElement(short xElement, ACP_tdxHandleOfObject hObjec
     p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
     d_stPoint = hObject->d_stListOfPoints;
     d_stNormal = hObject->d_stListOfPointsNormals;
-    p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+    p_stBuffers = p_stElement->p_vBuffers;
     p_xIndex = p_stBuffers->a_xIndex;
     ucSize = 6;
     if (p_stBuffers->ulVertexFormat & 0x40)
@@ -1040,7 +1040,7 @@ void GLI_xSetRLIForNextObjectToDraw(ISI_tdstColor *p_ListOfRLI, GEO_tdstGeometri
 }
 
 /* 0x00413240 */
-void GLI_fn_vSetLightMapUForNextObjectToDraw(void *p_v)
+void GLI_fn_vSetLightMapUForNextObjectToDraw(float *p_v)
 {
     GLI_BIG_GLOBALS->d_xLightMapU = p_v;
 }
@@ -1219,7 +1219,7 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
 void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals = GLI_BIG_GLOBALS;
-    GLI_tdstDrawList *p_stList = (GLI_tdstDrawList *)p_stGlobals->p_TheZListe;
+    GLI_tdstDrawList *p_stList = p_stGlobals->p_TheZListe;
     GLI_tdstDrawElement *p_stElement;
     GLI_tdstDrawMatrix *p_stMatrix;
 
@@ -1421,7 +1421,7 @@ void GLI_fn_vSetAmbientColorOfDrawState(unsigned long ulColor)
 void GLI_fn_vApplyDrawState(void)
 {
     GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals = GLI_BIG_GLOBALS;
-    GLI_tdstDrawList **p_p_stList = (GLI_tdstDrawList **)&GLI_BIG_GLOBALS->p_TheZListe;
+    GLI_tdstDrawList **p_p_stList = &GLI_BIG_GLOBALS->p_TheZListe;
     GLI_tdstDrawState *p_stState = (*p_p_stList)->stStates.p_stCurrent;
     struct GLI_tdstLight_ *p_stLight;
     GLI_tdstDeviceLight *p_stDeviceLight;
@@ -1573,7 +1573,7 @@ extern long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuf
 void GLI_fn_vDrawIndexedTriangles(void *p_vElement)
 {
     GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)p_vElement;
-    GLI_tdstElementBuffers *p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+    GLI_tdstElementBuffers *p_stBuffers = p_stElement->p_vBuffers;
     long lPass;
     long lFirst;
 
@@ -1610,7 +1610,7 @@ void GLI_fn_vDrawIndexedTriangles(void *p_vElement)
     if (HIE_g_p_stCurrentIPO && (AGO_g_ulNbLights || (p_stBuffers->ulFlags & 2)))
     {
         GLI_fn_vAddAGOLightsToElement(GLI_BIG_GLOBALS->p_stObj, p_stElement, IPO_fn_hGetRadiosity(HIE_g_p_stCurrentIPO), GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency, GLI_BIG_GLOBALS->p_stObj->xNbPoints);
-        p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+        p_stBuffers = p_stElement->p_vBuffers;
     }
     do
     {
@@ -2094,7 +2094,7 @@ long GLI_fn_lCreateShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short x
     p_stBuffers->ulFlags = 0;
     for (i = 0; i < 5; i++)
         p_stBuffers->a5_d_ulColor[i] = NULL;
-    p_stElement->p_vBuffers = (unsigned long)p_stBuffers;
+    p_stElement->p_vBuffers = p_stBuffers;
     return 1;
 }
 
@@ -2173,7 +2173,7 @@ void GLI_fn_vFreeBuffersOfElement(ACP_tdxHandleOfObject hObject, short xElement)
     long                    i;
     GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
 
-    p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+    p_stBuffers = p_stElement->p_vBuffers;
     if (p_stBuffers != NULL && !GLI_fn_lIsParticleMaterial(*(ACP_tdxHandleOfMaterial *)p_stElement))
     {
         if (!p_stBuffers->lFirstVertex)
@@ -2185,7 +2185,7 @@ void GLI_fn_vFreeBuffersOfElement(ACP_tdxHandleOfObject hObject, short xElement)
         SDL_free(p_stBuffers->d_xFaceIndex);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
     }
-    ((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement])->p_vBuffers = 0;
+    ((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement])->p_vBuffers = NULL;
 }
 
 /* 0x00417650 */
@@ -3311,7 +3311,7 @@ void GLI_vDoOpaqueTextureSelection(void)
         break;
     }
     GLI_g_p_stCurrentLayer = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
-    GLI_BIG_GLOBALS->lLightMapPassIsDone = NULL;
+    GLI_BIG_GLOBALS->lLightMapPassIsDone = 0;
     if (GLI_g_p_stCurrentLayer->pst_Texture && GLI_g_p_stCurrentLayer->pst_Texture->ucIsLoaded)
         bAlpha = 1;
     else
@@ -3519,7 +3519,7 @@ void GLI_vDoTransparentTextureSelection(void)
 
     GLI_g_p_stCurrentLayer = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
     GLI_M_vSetTextureStage(1, GLI_C_lOpOff, GLI_C_lArgTexture, GLI_C_lArgDiffuse, GLI_C_lOpOff, GLI_C_lArgTexture, GLI_C_lArgDiffuse);
-    GLI_BIG_GLOBALS->lLightMapPassIsDone = NULL;
+    GLI_BIG_GLOBALS->lLightMapPassIsDone = 0;
     GLI_fn_vApplyDrawState();
     GLI_g_stRenderStates.lCullMode = GLI_C_lCullNone;
     if (GLI_g_p_stCurrentLayer->c_Operator != 0xFF)
@@ -3853,7 +3853,7 @@ void GLI_fn_vDoLayersTextureSelection(unsigned long ulParam)
     long bAlpha;
 
     GLI_g_p_stCurrentLayer = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
-    p_stGlobals->lLightMapPassIsDone = NULL;
+    p_stGlobals->lLightMapPassIsDone = 0;
     if (GLI_g_p_stCurrentLayer->pst_Texture && GLI_g_p_stCurrentLayer->pst_Texture->ucIsLoaded)
         bAlpha = 1;
     else
@@ -4217,7 +4217,7 @@ long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, u
             GLI_M_vSetTextureStage(0, GLI_C_lOpModulate, GLI_C_lArgTexture, GLI_C_lArgDiffuse, GLI_C_lOpModulate, GLI_C_lArgTexture, GLI_C_lArgDiffuse);
             GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendDstColor;
             GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendSrcColor;
-            GLI_g_a2_stTextureStage[0].p_stTexture = (SDL_GPUTexture *)((struct GLI_tdstTexture_ *)GLI_BIG_GLOBALS->p_stLightMapTexture)->p_stSpecParam;
+            GLI_g_a2_stTextureStage[0].p_stTexture = (SDL_GPUTexture *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam;
             GLI_g_a2_stTextureStage[0].lCoordinate = p_stBuffers->ulLightMapUVSet;
             GLI_g_stTextureMatrix.a4_a4_f[0][0] = 1.0f;
             GLI_g_stTextureMatrix.a4_a4_f[1][1] = 1.0f;
@@ -4234,7 +4234,7 @@ long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, u
             GLI_g_a2_stTextureStage[0].lAddressU = GLI_C_lAddressClamp;
             GLI_g_a2_stTextureStage[0].lAddressV = GLI_C_lAddressClamp;
         }
-        GLI_BIG_GLOBALS->lLightMapPassIsDone = (void *)1;
+        GLI_BIG_GLOBALS->lLightMapPassIsDone = 1;
         return 1;
     }
     if (GLI_g_ucDepthTestIsEqual)

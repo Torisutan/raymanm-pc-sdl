@@ -662,7 +662,7 @@ ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObjec
         }
         if (_pGeometricObjectToCopy->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles)
         {
-            ((GEO_tdstElementIndexedTriangles *)pNew->d_stListOfElements[i])->p_vBuffers = 0;
+            ((GEO_tdstElementIndexedTriangles *)pNew->d_stListOfElements[i])->p_vBuffers = NULL;
             ((GEO_tdstElementIndexedTriangles *)pNew->d_stListOfElements[i])->d_stListOfFacesEdges = ((GEO_tdstElementIndexedTriangles *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesEdges;
         }
     }

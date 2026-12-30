@@ -49,9 +49,9 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
     struct GEO_tdstColor_ GLI_stColorsAdd;
     struct GEO_tdstColor_ GLI_stColorsMul;
 
-    void *d_xLightMapU;
-    void *p_stLightMapTexture;
-    void *lLightMapPassIsDone;
+    float *d_xLightMapU;
+    struct GLI_tdstTexture_ *p_stLightMapTexture;
+    long lLightMapPassIsDone;
     POS_tdstCompletePosition *gs_st_CameraMatrix;
     POS_tdstCompletePosition *gs_st_CurrentMatrix;
     POS_tdstCompletePosition gs_st_CurrentMatrixInverted;
@@ -62,7 +62,7 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
     long xWaterPlaneDistance;
     GLI_tdstAligned3DVector stWaterPlanNormale;
     unsigned long ulColorInitForSprite;
-    void *p_TheZListe;
+    struct GLI_tdstDrawList_ *p_TheZListe;
     float a4_a4_fWorldMatrix[4][4];
 
     struct tdstFogParams_ *p_stActiveFog;

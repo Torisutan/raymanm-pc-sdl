@@ -19,7 +19,7 @@ void GLI_vEndWorldSprites(void);
 void GLI_vDoMaterialSelection(void);
 void GLI_fn_vDoSpriteTextureSelection(void);
 long GLI_fn_lSetViewMatrix(struct GLI_tdstCamera_ *p_stCam);
-void GLI_fn_vSetLightMapUForNextObjectToDraw(void *p_v);
+void GLI_fn_vSetLightMapUForNextObjectToDraw(float *p_v);
 void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned long ulSuperObjectFlag);
 void GLI_xClearViewingList(void);
 void GLI_fn_vUpdateBuffersOfObject(ACP_tdxHandleOfObject hObject, char bNormals);

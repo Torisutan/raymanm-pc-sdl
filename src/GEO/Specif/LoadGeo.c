@@ -61,7 +61,7 @@ static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xA
     p_stElementIndexedTriangles->xNumberOfIndexsUsed = (short)MNC_fn_uwRead(_xAddress + 0x28);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfIndexUsedByThisElement, _xAddress + 0x24, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNumberOfIndexsUsed);
     p_stElementIndexedTriangles->xIndexOfParallelBox = (short)MNC_fn_uwRead(_xAddress + 0x2A);
-    p_stElementIndexedTriangles->p_vBuffers = MNC_fn_ulRead(_xAddress + 0x2C);
+    p_stElementIndexedTriangles->p_vBuffers = NULL;
     p_stElementIndexedTriangles->bVisibleInPortal = MNC_fn_ucRead(_xAddress + 0x30);
     p_stElementIndexedTriangles->ucIsOpaque = MNC_fn_ucRead(_xAddress + 0x31);
     p_stElementIndexedTriangles->xNbOptimizedVertices = (short)MNC_fn_uwRead(_xAddress + 0x32);

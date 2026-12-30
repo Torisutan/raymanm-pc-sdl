@@ -89,7 +89,7 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
     d_stVertexRLI = ISI_fn_dGetVertexRLILOD(hRLI, 0);
     if (d_stVertexRLI == NULL)
         return;
-    p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
+    p_stBuffers = p_stElement->p_vBuffers;
     p_stPoint = hObject->d_stListOfPoints;
     p_stNormal = hObject->d_stListOfPointsNormals;
     if (p_stNormal == NULL || p_stPoint == NULL || p_stBuffers == NULL)

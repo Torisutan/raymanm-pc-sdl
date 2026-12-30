@@ -643,7 +643,7 @@ void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement
     ISI_tdstColor *p_stRLI;
 
     d_stPoint = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
-    p_stBuffer = (GLI_tdstQuadBuffer *)p_stElement->p_vBuffers;
+    p_stBuffer = p_stElement->p_vBuffers;
     if (HIE_g_p_stCurrentIPO)
         hRLI = IPO_fn_hGetRadiosity(HIE_g_p_stCurrentIPO);
     else
@@ -672,7 +672,7 @@ void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement
             p_stBuffer = (GLI_tdstQuadBuffer *)HMU_fn_p_vMalloc(sizeof(GLI_tdstQuadBuffer), 1);
             d_stParticle = p_stBuffer->a_stParticle;
             p_stNewBuffer = p_stBuffer;
-            p_stElement->p_vBuffers = (unsigned long)p_stBuffer;
+            p_stElement->p_vBuffers = p_stBuffer;
         }
         else
             d_stParticle = a_stParticle;
