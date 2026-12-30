@@ -3,7 +3,7 @@
 
 #include "NET/netgamesocket.hpp"
 
-class clGroup : public clPointerList<unsigned short *>
+class clGroup : public ExtAlloc::list<unsigned short>
 {
 public:
     clGroup(unsigned char ucId);

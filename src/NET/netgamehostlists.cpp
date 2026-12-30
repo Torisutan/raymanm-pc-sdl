@@ -20,11 +20,7 @@ bool clGroup::fn_bAdd(unsigned short uwId)
 {
     if (fn_bHas(uwId))
         return false;
-
-    unsigned short *p_uwId = (unsigned short *)NET_fn_p_vMalloc(sizeof(unsigned short));
-
-    *p_uwId = uwId;
-    push_back(p_uwId);
+    push_back(uwId);
     return true;
 }
 
@@ -33,7 +29,7 @@ bool clGroup::fn_bRemove(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
-        if (**oIt == uwId)
+        if (*oIt == uwId)
         {
             erase(oIt);
             return true;
@@ -50,7 +46,7 @@ unsigned short clGroup::fn_uwGetId(unsigned short uwIndex)
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
         if (uwPos == uwIndex)
-            return **oIt;
+            return *oIt;
         uwPos++;
     }
     return 0;
@@ -61,7 +57,7 @@ bool clGroup::fn_bHas(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
-        if (**oIt == uwId)
+        if (*oIt == uwId)
             return true;
     }
     return false;
@@ -71,7 +67,7 @@ bool clGroup::fn_bHas(unsigned short uwId)
 void clGroup::fn_vPrint(void)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
-        NET_fn_vPrintDebug("%d -", **oIt);
+        NET_fn_vPrintDebug("%d -", *oIt);
 }
 
 /* 0x0055FDA0 */
