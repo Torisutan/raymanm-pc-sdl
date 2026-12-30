@@ -1,6 +1,7 @@
 #include "NET/netmatch.hpp"
 
 CMatchPort *NET_g_poMatchPort = NULL;
+bool NET_g_bPlayerValues = false;
 
 CMatchPort::CMatchPort(void) : m_bEveryoneReady(false), m_bResultsReported(false)
 {

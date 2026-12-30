@@ -158,7 +158,7 @@ void CNetOptions::fn_vNewSession(void)
         po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
         po_Server->fn_vAddPorts(2, po_Slots, new CPersoPort);
         po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
-        if (GAM_g_eEdition == GAM_eRaymanArena)
+        if (GAM_g_eEdition == GAM_eRaymanArena || NET_g_bPlayerValues)
             po_Server->fn_vAddPorts(NET_C_ulMatchPort, new CMatchServerPort(po_Slots), new CMatchPort);
         NET_g_poSession = po_Server;
     }
@@ -169,7 +169,7 @@ void CNetOptions::fn_vNewSession(void)
         po_Session->fn_vAddPort(1, new CControlPort(NULL));
         po_Session->fn_vAddPort(2, new CPersoPort);
         po_Session->fn_vAddPort(3, new CChatPort);
-        if (GAM_g_eEdition == GAM_eRaymanArena)
+        if (GAM_g_eEdition == GAM_eRaymanArena || NET_g_bPlayerValues)
             po_Session->fn_vAddPort(NET_C_ulMatchPort, new CMatchPort);
         NET_g_poSession = po_Session;
     }

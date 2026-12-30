@@ -137,6 +137,7 @@ void fn_vChooseTheGoodDesInit(void)
 
     case 6:
         
+        GAM_fn_vEndLanRace();
         fn_vDesInitLevelLoop();
         fn_vSetLevelName(fn_p_szGetNextLevelName());
         fn_vChangeEngineMode(5);

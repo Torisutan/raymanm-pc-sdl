@@ -39,6 +39,9 @@ Those of Rayman M record what the original does, its bugs included (`docs/BUGS.m
 reference crashes there. For the laps the script places the players around the finish line (`FRAME =X_Y_Z`); `I:` before a line
 is for one instance only, and `FRAME END` ends an instance like a crash.
 
+`lan-menu` goes through the LAN menu the port adds to Rayman M ("net 2 menu" in the first line): a race of one lap with two characters,
+back to the title, then a second game. The original has no such menu: the lines are the port's own, and the reference cannot run it.
+
 Rayman Arena has a LAN menu, so its scenarios need no help of the harness ("net 2 menu" in the first line): the menu creates, finds and
 joins the session. The instances take turns from the first frame on. While the client waits to join, its frames stand still and the host's go
 on: from then on its clock is about 0.65 s ahead of the host's at the same frame. The original program cannot run them (`docs/NETWORK.md`, type 4),

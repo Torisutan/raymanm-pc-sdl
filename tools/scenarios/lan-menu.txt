@@ -1,0 +1,49 @@
+# frames 5800 net 2 menu
+540 548 ENTER          # title
+720 @155_345
+780 788 CLICK          # LAN game
+0:860 @420_190
+0:900 908 CLICK        # to create a game
+0:960 @420_190
+0:1000 1008 CLICK      # laps: 5
+0:1030 1038 CLICK      # 1
+0:1110 @420_213
+0:1140 1148 CLICK      # create
+1:860 @420_142
+1:900 908 CLICK        # character: the next one
+1:940 @420_118
+1:980 988 CLICK        # player name
+1:1010 1016 A
+1:1040 1048 ENTER
+1:1300 @420_237
+1:1340 1348 CLICK      # join
+1700 3000 UP
+# a lap: round the finish line and across it
+0:2100 =-6_-30_60
+0:2105 =-6_30_60
+0:2110 =-6_30_6
+0:2120 =-6_5_6
+0:2124 =-6_-5_6
+1:2250 =-6_-30_60
+1:2255 =-6_30_60
+1:2260 =-6_30_6
+1:2270 =-6_5_6
+1:2274 =-6_-5_6
+# result, podium, then back to the title
+2700 2708 SPACE
+3000 3008 SPACE
+3300 3308 SPACE
+3500 3508 UP
+3560 3568 ENTER
+# a second game, in a new session
+3900 3908 ENTER
+4080 @155_345
+4140 4148 CLICK
+0:4220 @420_190
+0:4260 4268 CLICK
+0:4320 @420_213
+0:4500 4508 CLICK
+1:4220 @420_237
+1:4700 4708 CLICK
+5000 5700 UP
+1:5650 END           # before the host, whose clock is behind: when a client hears of the end of the host is chance

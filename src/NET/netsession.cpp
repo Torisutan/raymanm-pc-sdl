@@ -200,6 +200,12 @@ extern "C" long NET_fn_bIsTimeKnown(void)
     return NET_fn_lGetSessionState() == 3;
 }
 
+/* for sessions opened from now on in Rayman M; those of Rayman Arena always have them */
+extern "C" void NET_fn_vUsePlayerValues(void)
+{
+    NET_g_bPlayerValues = true;
+}
+
 /* Rayman Arena, 0x004B1430: Arena keeps the speed of the line in the upper four bits, which only its online service needs */
 extern "C" void NET_fn_vSetPlayerValue(long lValue)
 {

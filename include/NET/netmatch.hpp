@@ -63,5 +63,6 @@ public:
 };
 
 extern CMatchPort *NET_g_poMatchPort;
+extern bool NET_g_bPlayerValues;    /* Rayman M: the sessions of its LAN menu have this channel too; the original stumbles over it */
 
 #endif

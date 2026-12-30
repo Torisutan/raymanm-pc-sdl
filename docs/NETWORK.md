@@ -80,8 +80,25 @@ Read in the scripts of `MenuBin/menu/menu.lvl`; the numbers are places in that f
   frame and title of all of them. The page writes its texts (procedure 653 -> `JFFTXT_vAddText`, in thousandths) and pictures
   (`MP_SetIcon` -> `AGO_vSetIcon`, in hundredths) itself; both stay until the same number is used again.
 - The pointer is in the variables 0 and 1 of `FRA_MouseController_I1`, in hundredths.
+- In a window sound event 62 is for moving, 54 for confirming, 59 for closing it.
+- `XTE_Waitress_I1` starts a level (0x15FA88 ff.): when its variable 171 is set it writes all settings as named values, the player's options
+  included, and changes the map. Before, a page fills its variables: 32 game (1 race), 22 people, 23 computer players, 12 `itribe_gamemode`,
+  33 one or several players (one: always three laps), 13 laps, 14 bonus mode, 15 kill time, 35 level, and for each player 24 character, 25 costume, 26 device, 27 colour. The first is the
+  own player, the others follow by their number in the session.
+  The demo after 30 s (0x1993B8) is the shortest example.
+- Levels: 21 to 44 are the texts 87 to 110. Characters 0 to 7: Rayman, Henchman 800, Razorbeard, Teensies, Globox, Tily, Razorwife,
+  Henchman 1000; 1, 3, 4 and 7 have four costumes.
 - The materials are in the level: `windows\angolo` (corner), `tubo_orizontale`, `tubo_verticale` (frame), `sfondo` (ground),
   `illumina_testo` (line chosen), `mouse_pc`; the icons of the discs are `icons\icona_*`. There is none for a network.
+
+### The LAN menu of Rayman M in the port
+
+`GAM/MenuLan.c`. The host announces level and laps as the settings `MapName` and `LapNumber` of the game, as Rayman Arena does. Each
+player's character goes to the others as the player's value in channel 4 (`NET/netmatch.cpp`). When all players are there and all
+characters known, every machine starts the race by itself through `XTE_Waitress_I1`; the race then waits for the others.
+
+The session ends when the race level is left for the front end, before the level is freed: its slots point to the level's actors.
+The named value `imenu_rollingdemo`, which the demo sets too, lets the front end begin with the title and the main menu.
 
 ### The LAN menu of Rayman Arena (USA)
 
