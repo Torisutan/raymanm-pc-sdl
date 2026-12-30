@@ -6,14 +6,14 @@ unsigned int usnd::CIdObjInfo::ms_uiLoadedVersion;
 
 /* 0x00479B70 */
 usnd::CIdObjInfo::CIdObjInfo(const CUUID &ro_Id, const sstring &ro_ClassName, unsigned int uiPos)
-    : m_oClassName(ro_ClassName), m_oId(ro_Id), m_uiPos(uiPos), m_bLoadWithFile(false), m_bUnknown25(false)
+    : m_oClassName(ro_ClassName), m_oId(ro_Id), m_uiPos(uiPos), m_bLoadWithFile(false)
 {
 }
 
 /* 0x00479C80 */
 usnd::CIdObjInfo::CIdObjInfo(const CIdObjInfo &ro_Info)
     : m_oClassName(ro_Info.m_oClassName), m_oId(ro_Info.m_oId), m_uiPos(ro_Info.m_uiPos), m_oFileName(ro_Info.m_oFileName),
-      m_bLoadWithFile(ro_Info.m_bLoadWithFile), m_bUnknown25(ro_Info.m_bUnknown25), m_uiSize(ro_Info.m_uiSize), m_oRefs(ro_Info.m_oRefs)
+      m_bLoadWithFile(ro_Info.m_bLoadWithFile), m_uiSize(ro_Info.m_uiSize), m_oRefs(ro_Info.m_oRefs)
 {
 }
 

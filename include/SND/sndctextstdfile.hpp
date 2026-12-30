@@ -48,7 +48,6 @@ public:
     bool f_bIsAtLineEnd(void) const { return *m_p_cPos == '\n' || *m_p_cPos == '\r'; }
     char *f_p_cFindLineEnd(void);
     bool f_bReadLine(sstring &ro_Line);
-    int          m_a_iUnknown10[2];
     char        *m_p_cBlock1;
     char        *m_p_cBlock2;
     char        *m_p_cEnd;

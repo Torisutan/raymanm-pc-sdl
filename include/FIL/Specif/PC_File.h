@@ -26,10 +26,6 @@ char *fn_szGetGameDataPath(void);
 
 void  fn_vSetGameDataPath(char *szDirectory);
 
-char *fn_szGetEngineDLLPath(void);
-
-void  fn_vSetEngineDLLPath(char *szDirectory);
-
 extern unsigned char g_ucFILModuleId;
 
 char *fn_szGetSaveDataPath(void);

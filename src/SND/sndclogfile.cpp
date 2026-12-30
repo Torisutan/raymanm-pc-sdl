@@ -5,53 +5,9 @@
 using namespace usnd;
 
 /* 0x00477EA0 */
-bool usnd::CLogFile::fs_bPrint(CLogFile *poFile, const char *szFormat, ...)
+bool usnd::CLogFile::f_bWrite(const char *szText)
 {
-    bool bResult = false;
-
-    if (szFormat && poFile->m_p_stFile && (int)strlen(szFormat) > 0)
-    {
-        char         szText[1024];
-        char         szPart[1024];
-        int          iLength = 0;
-        int         *piArgument = (int *)&szFormat;
-        const char  *szCurrent = szFormat;
-
-        while (true)
-        {
-            const char *szNext = strchr(szCurrent + 1, '%');
-
-            if (!szNext)
-                szNext = szCurrent + strlen(szCurrent);
-            if (*szCurrent == '%')
-            {
-                const char *szSpace = strchr(szCurrent + 1, ' ');
-
-                if (szSpace && szSpace < szNext)
-                    szNext = szSpace;
-            }
-
-            int iCount = szNext - szCurrent;
-
-            if (iCount <= 0)
-                break;
-            if (*szCurrent != '%')
-            {
-                memcpy(szText + iLength, szCurrent, iCount);
-                iLength += iCount;
-            }
-            else
-            {
-                memcpy(szPart, szCurrent, iCount);
-                szPart[iCount] = 0;
-                iLength += sprintf(szText + iLength, szPart, *++piArgument);
-            }
-            szCurrent = szNext;
-        }
-
-        bResult = fwrite(szText, 1, iLength, poFile->m_p_stFile) == (size_t)iLength;
-    }
-    return bResult;
+    return m_p_stFile && fputs(szText, m_p_stFile) >= 0;
 }
 
 /* 0x00477FE0 */

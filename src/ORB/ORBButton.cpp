@@ -17,7 +17,6 @@ CORBButton::CORBButton(long lId, long lButtonSet)
     m_szName = NULL;
     m_szDescription = NULL;
     m_lType = 0;
-    m_lUnknown38 = 0;
     m_ucStatus = 0;
     m_lData = 0;
     m_hIcon = NULL;

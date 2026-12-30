@@ -11,7 +11,6 @@
 
 extern long g_iSoundOnHD;
 extern long g_iComplete;
-unsigned char DAT_00879BB0;
 
 /* 0x0042D270 */
 void fn_vSetGameDataPathToMenu(void)
@@ -104,7 +103,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     GLI_PC_fn_vParseTexturesMemIni(szValue);
     g_iSoundOnHD = GAM_fn_lReadIntInUbiIniFile("SoundOnHD", 0);
     g_iComplete = GAM_fn_lReadIntInUbiIniFile("Complete", 1);
-    DAT_00879BB0 = 0;
     strcpy(szValue, "Gamedata");
     GAM_fn_vReadStringInUbiIniFile("RaymanM", "StartDirectory", 260, szValue);
     fn_vSetGameDataPath(szValue);

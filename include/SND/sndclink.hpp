@@ -27,12 +27,6 @@ struct stMiniStackDesc
 
 class CLinkTypeActor;
 
-class CUnknown004659C0;
-
-struct CNetMap : public usnd::smap<sstring, CUnknown004659C0 *, usnd::less<sstring> >
-{
-};
-
 class CActorObj : public CResObj
 {
 public:
@@ -61,7 +55,6 @@ public:
     bool                 m_bPositioned;
     sstring              m_oInfo;
     bool                 m_b2DValid;
-    CNetMap          m_oUnknown8C;
     CVolumeActorModifier m_oVolModifier;
     CActorProgramContext m_oContext;
 };

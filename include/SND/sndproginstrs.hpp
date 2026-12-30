@@ -144,7 +144,6 @@ public:
     CEnumPtr(CProgExecContext &ro_Context);
     bool f_bWriteAccess(void);
     void f_vWrite(unsigned short uwValue);
-    void           *m_poUnknown08;
     unsigned short *m_p_uwValue;
 };
 
@@ -157,7 +156,6 @@ public:
     CVar     *m_poVar;
     CResObj **m_ppoValue;
     bool      m_bIsObjVar;
-    unsigned int m_a2_uiUnknown14[2];
 };
 
 class CStringPtr : public CValuePtr

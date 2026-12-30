@@ -39,7 +39,6 @@ public:
     float            m_xPartAngle;
     char            *m_szName;
     char            *m_szDescription;
-    long             m_lUnknown38;
     unsigned char    m_ucStatus;
     long             m_lType;
     long             m_lData;
@@ -65,7 +64,6 @@ public:
     long                                     m_lDisc;
     float                                    m_xAngle;
     float                                    m_xStartAngle;
-    long                                     m_lUnknown14;
     HIE_tdxHandleToSuperObject               m_hSeparator;
     CUnknownList<CORBButton *>           m_oButtons;
     CUnknownList<CORBButton *>::iterator m_oIt;
@@ -87,7 +85,6 @@ public:
     void              fn_vUpdate(void);
     long                                     m_lId;
     long                                     m_lOrbit;
-    long                                     m_lUnknownC;
     float                                    m_xStartAngle;
     HIE_tdxHandleToSuperObject               m_hSkin;
     char                                    *m_szName;
@@ -133,7 +130,6 @@ public:
     long              m_lId;
     long              m_lBackPage;
     char             *m_szName;
-    long              m_lUnknown10;
     void             *m_hCamera;
     void             *m_hTarget;
     void             *m_hCenter;
@@ -150,7 +146,6 @@ public:
     void fn_vSetStatusFlag(unsigned char ucFlag);
     void fn_vResetStatusFlag(unsigned char ucFlag);
     long             m_lId;
-    long             m_lUnknown8;
     char            *m_szName;
     MTH3D_tdstVector m_stTopLeft;
     MTH3D_tdstVector m_stBottomRight;

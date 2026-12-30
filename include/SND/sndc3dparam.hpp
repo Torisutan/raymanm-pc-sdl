@@ -5,12 +5,7 @@
 
 namespace usnd
 {
-struct CUnknown004857B0
-{
-    CUnknown004857B0(void) {}
-};
-
-struct V3Ds : public CUnknown004857B0
+struct V3Ds
 {
     V3Ds(void) : fX(0.0f), fY(0.0f), fZ(0.0f) {}
     V3Ds(const V3Ds &ro_V) { fX = ro_V.fX; fY = ro_V.fY; fZ = ro_V.fZ; }

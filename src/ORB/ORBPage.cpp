@@ -5,7 +5,6 @@ CORBPage::CORBPage(long lId, long lBackPage)
 {
     m_lId = lId;
     m_lBackPage = lBackPage;
-    m_lUnknown10 = 0;
     m_poOrbit = NULL;
     m_szName = NULL;
 }

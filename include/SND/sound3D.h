@@ -6,31 +6,7 @@
 #include "SND/sndreal.h"
 #include "SND/sndactor.h"
 
-extern void SND_fn_vKillObjectSound(long indice);
-extern void SND_fn_vKillAllObjectButTypeSound(long indice);
-
-extern long SND_fn_lAddVolumeLineSound(void);
 #define SND_fn_lAddObjectTypeSound(ptrfn) SND_fn_lAddObjectTypeSound2(ptrfn,SND_C_LINE_FANTOME)
-
-void SND_fn_vSetInfoForTypeSound(long type,td_pfn_vCopyString fct);
-
-void SND_fn_vGetInfoForObjectSound(long id, long type, char *str, long size_ptr);
-
-
-void SND_fn_vSetRollOffFunctionForTypeSound(long type,td_pfn_bRetRollOffFactor fct);
-
-extern long SND_fn_lGetVolumeLineSound(long lLine);
-
-extern int SND_fn_iTestInitSound(void);
-extern void SND_fn_vDesInitSound(void);
-
-extern void SND_fn_vDestroyAllMicroSound(void);
-
-extern SndBool SND_fn_bReleaseDriverSound(void);
-extern SndBool SND_fn_bRestoreDriverSound(void);
-extern void SND_fn_vReleaseDriverSound(void);
-extern void SND_fn_vRestoreDriverSound(void);
-
 
 #define EVT_FANTOME_PTR NULL
 #define SND_C_OBJET_FANTOME -1
@@ -44,25 +20,5 @@ extern void SND_fn_vRestoreDriverSound(void);
 #define SND_C_EVT_FAILED -2
 
 #define SND_C_NO_DOPPLER (M_IntToRealSnd(0))
-
-int SND_PC_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
-
-void SND_fn_vSetMusicFadeOut(double dValue);
-
-
-SndBool fn_bIsChannelActive(long key,long indice,long type);
-
-
-SndVector fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
-    SndVector stAxisX, SndVector stAxisY, SndVector stAxisZ);
-
-
-long SND_fn_lSendRequestChannelSound(long lPcExtra,long indice,long type,SND_tduRefEvt evt,long prio,void *proc);
-
-void desinit_object_type(void);
-
-void desinit_volume_lines(void);
-
-void fn_vSetDefaultRetChannelSound(long lTypeId);
 
 #endif

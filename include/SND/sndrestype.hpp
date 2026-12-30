@@ -63,13 +63,10 @@ public:
     CStdInterfaceMap m_oInterfaces;
 };
 
-typedef smap_class<unsigned int, CCmdDescr, less<unsigned int> > CResTypeMap;
-
 class CResType
 {
 public:
     CResType(const sstring &ro_DataClassName, const sstring &ro_Name);
-    CResTypeMap   m_oUnknown00;
     CCmdInterface m_oCommands;
     sstring       m_oDataClassName;
 };

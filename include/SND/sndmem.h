@@ -13,12 +13,4 @@ typedef enum e_ucSndStaticBlocks_{
 	E_ucSndMaxBlocksNb
 } e_ucSndStaticBlocks;
 
-void  SND_fn_vInitMallocSnd();
-void  SND_fn_vDesInitMallocSnd();
-void* SND_fn_pvMallocSnd(unsigned long nb_octets);
-void  SND_fn_vFreeSnd(void* ptr);
-void* SND_fn_pvMallocSndEx(unsigned char id,unsigned long nb_octets);
-void* SND_fn_pvReAllocSndEx(unsigned char id,void* ptr,unsigned long nb_octets);
-void  SND_fn_vFreeSndEx(unsigned char id,void* ptr);
-
 #endif

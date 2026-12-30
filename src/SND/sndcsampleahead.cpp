@@ -3,7 +3,7 @@
 using namespace usnd;
 
 /* 0x0048E7B0 */
-usnd::CSampleAhead::CSampleAhead(void) : m_bEnd(false), m_bDataRead(false)
+usnd::CSampleAhead::CSampleAhead(void) : m_bEnd(false)
 {
 }
 
@@ -36,7 +36,7 @@ void usnd::CSampleAhead::fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOu
 
         unsigned int uiPart = uiReady < uiSize ? uiReady : uiSize;
 
-        FUN_00468070(p_ucData, pv_Data, uiPart);
+        usnd_memcpy(p_ucData, pv_Data, uiPart);
         p_ucData += uiPart;
         uiDone += uiPart;
         uiSize -= uiPart;
@@ -117,5 +117,4 @@ void usnd::CSampleAhead::f_vStopAhead(void)
 {
     if (m_oTimer.m_p_stTimer)
         m_oTimer.f_vKill();
-    m_bDataRead = true;
 }

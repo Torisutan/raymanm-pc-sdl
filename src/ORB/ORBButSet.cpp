@@ -7,7 +7,6 @@ CORBButtonSet::CORBButtonSet(long lId, long lDisc)
     m_lDisc = lDisc;
     m_xAngle = 0.0f;
     m_xStartAngle = 0.0f;
-    m_lUnknown14 = 0;
     m_hSeparator = NULL;
 }
 

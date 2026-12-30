@@ -55,7 +55,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern void FUN_0056FD50(void *);
 long GAM_g_lNbLoadedLevels;
 extern char g_szTrueExePath[];
 extern char VIG_g_szBankOfLanguage[];
@@ -64,7 +63,6 @@ extern long g_AlphabetCharacterPointer;
 extern unsigned char GLI_g_bSaveFog;
 extern unsigned char g_bInGameMenu;
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
-long DAT_005AF790 = 1;
 extern long AGO_g_iIndexOfClippedSprite;
 extern char GLI_cGlobalFogIsOn;
 extern float *GLI_g_d_xNoise;
@@ -109,7 +107,6 @@ void fn_vInitSound(void)
 {
     SND_tdstInitStruct stSndInit;
 
-    FUN_0056FD50(fn_szGetEngineDLLPath());
     fn_vInitSoundStruct(&stSndInit);
     SND_fn_iInitSound(&stSndInit);
     SND_fn_bInitDataLoadSnd("RaymanM");
@@ -120,7 +117,6 @@ void fn_vInitDataPaths(void)
 {
     char szPath[2 * FIL_PATH_BUFFER_SIZE];
 
-    fn_vSetEngineDLLPath("DLL");
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\World");
     fn_vSetWorldDataPath(szPath);
@@ -354,7 +350,6 @@ void fn_vInitLevelLoop(void)
     InitArrayOfDynamicFunction(g_a_pfnDynamicFunction);
     IPT_fn_vResetInputEntry();
     PLA_fn_vInitHeaps();
-    DAT_005AF790 = 0;
     GLI_cGlobalFogIsOn = 0;
     GLI_vInitWaterplaneModule();
     IPT_fn_vActivateAllEntryElements();
@@ -414,6 +409,3 @@ void fn_vDesInitLevelLoop(void)
         VID_fn_vPlayVideoIfAskedAfterLevel();
 }
 
-void FUN_0056FD50(void *p_vUnknown)
-{
-}

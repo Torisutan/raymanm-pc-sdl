@@ -49,7 +49,7 @@ unsigned int usnd::CMemSrcFlow::fv_uiRead(void *pv_Data, unsigned int uiSize, un
         uiTotal = m_uiSize - m_uiPos;
         uiTotal -= uiTotal % uiSize;
     }
-    FUN_00468070(pv_Data, m_pcData + m_uiPos, uiTotal);
+    usnd_memcpy(pv_Data, m_pcData + m_uiPos, uiTotal);
     m_uiPos += uiTotal;
     return uiTotal / uiSize;
 }

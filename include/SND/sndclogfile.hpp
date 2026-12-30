@@ -21,10 +21,9 @@ struct CLogFile
         if (m_p_stFile)
             fclose(m_p_stFile);
     }
-    static bool fs_bPrint(CLogFile *poFile, const char *szFormat, ...);
+    bool f_bWrite(const char *szText);
     CStringHolder m_oName;
-    FILE            *m_p_stFile;
-    int              m_iUnknown10;
+    FILE         *m_p_stFile;
 };
 
 struct CLogFileMap : public smap<sstring, CLogFile *, less<sstring> >

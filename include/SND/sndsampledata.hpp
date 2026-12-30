@@ -98,7 +98,6 @@ public:
     CSampleSource *m_poSource;
     unsigned int      m_uiSourceOutput;
     bool              m_bEnd;
-    bool              m_bDataRead;
 };
 
 class CSampleDump : public CSampleSource, public CSampleDest

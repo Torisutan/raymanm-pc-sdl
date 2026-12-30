@@ -88,18 +88,6 @@ void FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement h
     HMU_fn_vFree((void **)&hFileNameListElement, 1);
 }
 
-/* 0x0050CA20 */
-void fn_vSetEngineDLLPath(char *szDirectory)
-{
-    strcpy(FIL_PATH_BUFFER(1), szDirectory);
-}
-
-/* 0x0050CA40 */
-char *fn_szGetEngineDLLPath(void)
-{
-    return FIL_PATH_BUFFER(1);
-}
-
 /* 0x0050CA50 */
 void fn_vSetGameDataPath(char *szDirectory)
 {

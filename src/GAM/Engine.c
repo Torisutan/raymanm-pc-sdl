@@ -201,7 +201,6 @@ void fn_vOneTrame(void)
             fn_vDisplayFix(4);
             fn_vClearPlayanimTempGeometricObjects();
             fn_vEngineReadInput();
-            DEMO_fn_vResetUnused();
         }
     }
 }

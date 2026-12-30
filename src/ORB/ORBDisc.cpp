@@ -5,7 +5,6 @@ CORBDisc::CORBDisc(long lId, long lOrbit)
 {
     m_lId = lId;
     m_lOrbit = lOrbit;
-    m_lUnknownC = 0;
     m_xStartAngle = 0.0f;
     m_hSkin = NULL;
     m_szName = NULL;

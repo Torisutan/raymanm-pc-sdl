@@ -140,7 +140,6 @@ public:
     CTimers          m_oTimers;
     CProgGlobals     m_oGlobals;
     tdpfn_poGetFn    m_pfnGetFn;
-    bool             m_bUnknown34;
     bool             m_bInitialised;
     CProgramContext *m_poContext;
 };

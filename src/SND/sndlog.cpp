@@ -13,10 +13,11 @@ extern "C" void SND_fn_vWriteErrorInLog(char *szMessage, const char *szFile, int
     sprintf(szText, "Error detected in file %s at line %d\r\n", szFile, iLine);
 
     char                    szName[] = "sound.log";
-    static CLogFileMap gs_oFiles;
-    CLogFile       *poFile = gs_oFiles.f_poFindLogFile(SND_fn_czGetProjectDirectory(), szName, "");
+    static CLogFileMap      gs_oFiles;
+    CLogFile               *poFile = gs_oFiles.f_poFindLogFile(SND_fn_czGetProjectDirectory(), szName, "");
 
     if (!poFile)
         poFile = gs_oFiles.f_poCreateLogFile(SND_fn_czGetProjectDirectory(), szName, "");
-    CLogFile::fs_bPrint(poFile, szText);
+    if (poFile)
+        poFile->f_bWrite(szText);
 }

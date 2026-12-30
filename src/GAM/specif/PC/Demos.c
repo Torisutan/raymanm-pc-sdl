@@ -331,14 +331,6 @@ void DEMO_fn_vPrepareForRead(int _iNbFramesToWait)
         g_iNbFramesToWaitBeforePlaying = _iNbFramesToWait;
 }
 
-short DAT_00626350 = 0;
-
-/* 0x00439D50 */
-void DEMO_fn_vResetUnused(void)
-{
-    DAT_00626350 = 0;
-}
-
 /* 0x00439D60 */
 void DEMO_fn_vAskToLoadDemo(char *szDemoName)
 {

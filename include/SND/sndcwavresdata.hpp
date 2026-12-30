@@ -227,8 +227,7 @@ public:
         SDL_AddAtomicInt(&m_stNbUsers, 1);
         return this;
     }
-    void f_vRemoveUser(void) { if (SDL_AddAtomicInt(&m_stNbUsers, -1) <= 0) f_vDelete(); }
-    void f_vDelete(void) { delete this; }
+    void f_vRemoveUser(void) { if (SDL_AddAtomicInt(&m_stNbUsers, -1) <= 0) delete this; }
     unsigned char *f_p_ucGetData(void)
     {
         if (!m_p_ucData)
@@ -587,7 +586,6 @@ public:
     CDeletableSampleSource *m_poSource;
     CPCStreamWavResObj *m_poNext;
     CNotifTarget     *m_poEndTarget;
-    int               a6_iUnknown40[6];
     tdoMarkers        m_oMarkers;
     tdoMarkers        m_oMarkers64;
     CNotifTarget     *m_poLoopTarget;

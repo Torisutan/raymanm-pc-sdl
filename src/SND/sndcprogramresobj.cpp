@@ -37,7 +37,7 @@ unsigned int usnd::CTimers::f_vAddTimer(unsigned int uiDelay, CNotifTarget *po_T
 
 /* 0x00481200 */
 usnd::CProgramResObj::CProgramResObj(CProgramResData &ro_ResData)
-    : CResObj(ro_ResData, CProgramResType::fs_roGetInst()), m_pfnGetFn(CProgInstrs::fs_poGetFn), m_bUnknown34(false), m_bInitialised(false), m_poContext(0)
+    : CResObj(ro_ResData, CProgramResType::fs_roGetInst()), m_pfnGetFn(CProgInstrs::fs_poGetFn), m_bInitialised(false), m_poContext(0)
 {
     unsigned char *p_ucProgram = ((CProgramResData &)f_roGetResData()).f_pcGetDataPtr();
 

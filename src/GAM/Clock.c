@@ -6,7 +6,6 @@
 
 #include "GLI/Specif/PC_DevVpt.h"
 #include <math.h>
-char DAT_0062647C = 0;
 /* 0x00437A80 */
 void fn_vFirstInitEngineClock(void)
 {
@@ -104,13 +103,6 @@ void fn_vActualizeEngineClock(void)
     unsigned long i;
     struct _stTimerCount stCurrentTimerCount;
     unsigned long ulDeltaTime;
-
-    if (DAT_0062647C)
-    {
-        fn_vLoadEngineClock();
-        SDL_Delay(33);
-        fn_vSaveEngineClock();
-    }
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber++;
 

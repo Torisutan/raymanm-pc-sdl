@@ -30,7 +30,6 @@ public:
     unsigned int     m_uiPos;
     sstring          m_oFileName;
     bool             m_bLoadWithFile;
-    bool             m_bUnknown25;
     unsigned int     m_uiSize;
     CIdObjRefs m_oRefs;
 };

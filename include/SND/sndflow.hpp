@@ -5,7 +5,7 @@
 #include "SND/sndcflowcontext.hpp"
 #include "SND/sndstdio.h"
 
-extern "C" void *FUN_00468070(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
+extern "C" void *usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
 
 namespace usnd
 {

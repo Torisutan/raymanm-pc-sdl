@@ -197,8 +197,8 @@ bool usnd::fn_bWriteBuffer(tdstSoundBuffer *p_stBuffer, unsigned int uiPos, cons
         return false;
     uiPart = SDL_min(uiSize, p_stBuffer->m_uiSize - uiPos);
     SDL_LockAudioStream(p_stBuffer->m_p_stStream);
-    FUN_00468070(p_stBuffer->m_p_ucData + uiPos, pv_Data, uiPart);
-    FUN_00468070(p_stBuffer->m_p_ucData, (const unsigned char *)pv_Data + uiPart, uiSize - uiPart);
+    usnd_memcpy(p_stBuffer->m_p_ucData + uiPos, pv_Data, uiPart);
+    usnd_memcpy(p_stBuffer->m_p_ucData, (const unsigned char *)pv_Data + uiPart, uiSize - uiPart);
     SDL_UnlockAudioStream(p_stBuffer->m_p_stStream);
     return true;
 }

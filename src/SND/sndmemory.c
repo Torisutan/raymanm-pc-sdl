@@ -2,7 +2,7 @@
 #include "HMU.h"
 
 /* 0x00468070 */
-void *FUN_00468070(void *pv_Dest, const void *pv_Src, unsigned int uiSize)
+void *usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize)
 {
     return memcpy(pv_Dest, pv_Src, uiSize);
 }

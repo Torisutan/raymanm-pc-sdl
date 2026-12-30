@@ -15,18 +15,12 @@ public:
     virtual void fv_vRunningObjAdded(CActorObj *po_Actor, CResObj *po_Obj) = 0;
     virtual void fv_vRunningObjRemoved(CActorObj *po_Actor, CResObj *po_Obj) = 0;
     virtual void fv_vVarCreated(CActorObj *po_Actor, CVar *po_Var) = 0;
-    virtual void fv_vUnknown3(void) = 0;
     virtual void fv_vActorCreated(CActorObj *po_Actor) = 0;
     virtual void fv_vActorDestroyed(CActorObj *po_Actor) = 0;
     virtual void fv_vActorInfoChanged(CActorObj *po_Actor) = 0;
 };
 
-struct CUnknownStringIsLess
-{
-    bool operator()(const char *sz_Left, const char *sz_Right) const { return strcmp(sz_Left, sz_Right) < 0; }
-};
-
-typedef smap_class<const char *, CVar *, CUnknownStringIsLess> CActorVarPtrMap;
+typedef smap_class<const char *, CVar *, CStringIsLess> CActorVarPtrMap;
 
 class CActorProgramContext : public CProgramContext, public CVarAccess
 {

@@ -2691,7 +2691,7 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_00473DB0` | `f_vAddReferencedRes` | inferred |
 | `FUN_00474B40` | `f_poAddState` | inferred |
 | `FUN_00474BF0` | `f_poFindState` | inferred |
-| `FUN_00477EA0` | `fs_bPrint` | inferred |
+| `FUN_00477EA0` | `f_bWrite` | inferred |
 | `FUN_00477FE0` | `fs_oMakeFileName` | inferred |
 | `FUN_004781A0` | `fs_oMakeDirectoryName` | inferred |
 | `FUN_00478530` | `f_poCreateLogFile` | inferred |
@@ -2916,3 +2916,4 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `fv_vUnknown6` | `fv_vActorInfoChanged` | inferred |
 | `usnd::CNotifTarget::fv_vUnknown1` | `fv_vNotCalled` | inferred |
 | `usnd::CProgramContext::fv_vUnknown2` | `fv_vGetRunningObjsByName` | inferred |
+| `FUN_00468070` | `usnd_memcpy` | by analogy |

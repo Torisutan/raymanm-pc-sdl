@@ -64,7 +64,6 @@ public:
     virtual void fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static const CClassInfo &ms_oClassInfo;
-    bool m_bUnknownC;
 };
 
 class CResObj;
