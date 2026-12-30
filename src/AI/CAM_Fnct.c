@@ -615,8 +615,8 @@ void fn_vGetViewportCoordinates(MTH3D_tdstVector* pDestination2D, MTH3D_tdstVect
     double xRatioY;
 
     p_stCamera = ((GLI_tdstSpecificAttributesFor3D*)_p_stViewport->p_vSpecificToXD)->p_stCam;
-    FUN_00424ED0(1, pWorldPoint, &stRotated, &p_stCamera->stMatrix);
-    FUN_00424DD0(p_stCamera, 1, &stRotated, &stProjected);
+    GLI_fn_vTransformPoints(1, pWorldPoint, &stRotated, &p_stCamera->stMatrix);
+    GLI_fn_vProjectPoints(p_stCamera, 1, &stRotated, &stProjected);
     if (_p_stViewport->dwHeightInPercent != 0 && _p_stViewport->dwWidthInPercent != 0)
     {
         xRatioY = (double)(_p_stViewport->dwHeightInPercent / _p_stViewport->dwWidthInPercent);

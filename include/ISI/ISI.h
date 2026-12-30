@@ -20,6 +20,6 @@ struct ISI_tdstColor_;
 float*FUN_005219b0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
 struct ISI_tdstColor_*ISI_fn_dGetVertexRLI(void* _hISI);
 float *ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD);
-short FUN_00522480(void* _hISI);
+short ISI_fn_xGetNbVertexRLI(void* _hISI);
 
 #endif

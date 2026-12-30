@@ -97,7 +97,7 @@ typedef struct GLI_tdstDrawList_
 	GLI_tdstDrawElement *p_stFirstSorted;
 } GLI_tdstDrawList;
 
-#define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->pvUnknown_5A664)
+#define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->p_TheZListe)
 
 typedef struct GLI_tdstDrawSprite_
 {

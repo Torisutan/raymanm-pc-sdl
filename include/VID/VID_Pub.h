@@ -27,12 +27,12 @@ typedef struct VID_tdstGeneral_
 	struct VID_tdstNextVideoToPlay_ stNextVideoToPlay;
 } VID_tdstGeneral;
 
-void FUN_005410D0(void);
+void VID_fn_vFirstInit(void);
 void VID_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume);
 void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt, unsigned char bLoop);
 void VID_fn_vPlayVideoAfterLevel(void);
 void VID_fn_vPlayVideoIfAskedAfterLevel(void);
 void VID_fn_vPlayVideoNow(void);
-void FUN_005411D0(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume);
+void VID_fn_vPlayVideoFile(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume);
 
 #endif

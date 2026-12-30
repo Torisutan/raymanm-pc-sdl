@@ -36,20 +36,20 @@ typedef struct VID_tdstPlayer_
 } VID_tdstPlayer;
 
 static VID_tdstPlayer gs_stPlayer;                       /* in the place of the Bink handle at 0x0080EFC0 */
-static IPT_tdxHandleToEntryElement DAT_0080F024;         /* 0x0080F024 */
-SDL_GPUTexture *DAT_0080F028;                         /* 0x0080F028 */
-long DAT_0080F030;                                    /* 0x0080F030 */
-unsigned long DAT_0080F034;                           /* 0x0080F034 */
-unsigned long DAT_0080F038;                          /* 0x0080F038 */
+static IPT_tdxHandleToEntryElement gs_hStopVideo;         /* 0x0080F024 */
+SDL_GPUTexture *gs_p_stVideoTexture;                         /* 0x0080F028 */
+long gs_lVideoSoundVolume;                                    /* 0x0080F030 */
+unsigned long gs_ulVideoWidth;                           /* 0x0080F034 */
+unsigned long gs_ulVideoHeight;                          /* 0x0080F038 */
 struct
 {
     long lTop;
     long lBottom;
     long lLeft;
     long lRight;
-} DAT_0080F03C;                                             /* 0x0080F03C, place of the video on the screen */
-unsigned char DAT_0080F04C;                             /* 0x0080F04C */
-unsigned long DAT_005C0258 = 0;                      /* 0x005C0258 */
+} gs_stVideoPlace;                                             /* 0x0080F03C, place of the video on the screen */
+unsigned char gs_ucVideoIsFinished;                             /* 0x0080F04C */
+unsigned long gs_ulNbLettersOfEsc = 0;                      /* 0x005C0258 */
 
 static void VIDSPE_fn_vClose(void)
 {
@@ -178,30 +178,30 @@ void VIDSPE_fn_vPause(unsigned char bPause)
 /* 0x0040B760 */
 void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume)
 {
-    DAT_0080F030 = ulVideoSoundVolume * 206;
+    gs_lVideoSoundVolume = ulVideoSoundVolume * 206;
 }
 
 /* 0x0040BEF0 */
-void FUN_0040BEF0(void)
+void VIDSPE_fn_vFlip(void)
 {
-    FUN_004245A0(DAT_0080F034, DAT_0080F038, DAT_0080F03C.lLeft, DAT_0080F03C.lTop, DAT_0080F03C.lRight, DAT_0080F03C.lBottom);
-    FUN_0040FAA0();
+    GLI_fn_vDrawBlitTexture(gs_ulVideoWidth, gs_ulVideoHeight, gs_stVideoPlace.lLeft, gs_stVideoPlace.lTop, gs_stVideoPlace.lRight, gs_stVideoPlace.lBottom);
+    GLI_fn_vDoInstantFadeIn();
     GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
 }
 
 /* 0x0040BFA0 */
-void FUN_0040BFA0(void)
+void VIDSPE_fn_vLoseTexture(void)
 {
-    if (gs_stPlayer.p_stFile && DAT_0080F028)
-        DAT_0080F028 = NULL;
+    if (gs_stPlayer.p_stFile && gs_p_stVideoTexture)
+        gs_p_stVideoTexture = NULL;
 }
 
 /* 0x0040BFD0 */
-void FUN_0040BFD0(void)
+void VIDSPE_fn_vRestoreTexture(void)
 {
-    if (gs_stPlayer.p_stFile && !DAT_0080F028)
+    if (gs_stPlayer.p_stFile && !gs_p_stVideoTexture)
     {
-        FUN_004243D0(&DAT_0080F028, DAT_0080F034, DAT_0080F038);
+        GLI_fn_vGetBlitTexture(&gs_p_stVideoTexture, gs_ulVideoWidth, gs_ulVideoHeight);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
         GLD_bClearViewportWithChoice(0, 0, 3);
         GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
@@ -210,40 +210,40 @@ void FUN_0040BFD0(void)
 }
 
 /* 0x0040BC70. The decoded picture goes to the screen */
-static void FUN_0040BC70(void)
+static void VIDSPE_fn_vShowFrame(void)
 {
     AVFrame *p_stFrame = gs_stPlayer.p_stFrame;
 
-    if (DAT_0080F028 == NULL || p_stFrame->format != AV_PIX_FMT_YUV420P || p_stFrame->width != DAT_0080F034 || p_stFrame->height != DAT_0080F038
+    if (gs_p_stVideoTexture == NULL || p_stFrame->format != AV_PIX_FMT_YUV420P || p_stFrame->width != gs_ulVideoWidth || p_stFrame->height != gs_ulVideoHeight
         || av_image_copy_to_buffer(gs_stPlayer.p_ucPlanes, gs_stPlayer.iPlanesSize, (const uint8_t * const *)p_stFrame->data,
                                    p_stFrame->linesize, p_stFrame->format, p_stFrame->width, p_stFrame->height, 1) < 0)
         return;
     SDL_ConvertPixelsAndColorspace(p_stFrame->width, p_stFrame->height, SDL_PIXELFORMAT_IYUV, SDL_COLORSPACE_BT601_LIMITED, 0,
                                    gs_stPlayer.p_ucPlanes, p_stFrame->width, SDL_PIXELFORMAT_XRGB8888, SDL_COLORSPACE_SRGB, 0,
                                    gs_stPlayer.p_ucPixels, p_stFrame->width * 4);
-    GLI_fn_vLoadTexture(DAT_0080F028, p_stFrame->width, p_stFrame->height, 1, SDL_PIXELFORMAT_XRGB8888, gs_stPlayer.p_ucPixels);
-    FUN_0040BEF0();
+    GLI_fn_vLoadTexture(gs_p_stVideoTexture, p_stFrame->width, p_stFrame->height, 1, SDL_PIXELFORMAT_XRGB8888, gs_stPlayer.p_ucPixels);
+    VIDSPE_fn_vFlip();
 }
 
 /* 0x0040BB20 */
-static void FUN_0040BB20(void)
+static void VIDSPE_fn_vPlayLoop(void)
 {
     const bool *a_bKey = SDL_GetKeyboardState(NULL);
     unsigned char bMore = VIDSPE_fn_bNextFrame();
 
-    while (!DAT_0080F04C)
+    while (!gs_ucVideoIsFinished)
     {
         gs_stPlayer.ulStart = TMR_fn_ulGetTicks();
         gs_stPlayer.ulFrame = 0;
         SDL_ResumeAudioStreamDevice(gs_stPlayer.p_stOutput);
-        while (!DAT_0080F04C && bMore)
+        while (!gs_ucVideoIsFinished && bMore)
         {
-            FUN_004014A0();
+            fn_vPumpWindowEvents();
             if (GAM_PC_fn_bExitEventOrEndOfGame())
-                DAT_0080F04C = 1;
+                gs_ucVideoIsFinished = 1;
             if (TMR_fn_ulGetTicks() - gs_stPlayer.ulStart >= VIDSPE_fn_ulGetTime(gs_stPlayer.ulFrame))
             {
-                FUN_0040BC70();
+                VIDSPE_fn_vShowFrame();
                 /* a picture whose successor is due as well is not shown, but the successor needs it */
                 do
                     bMore = VIDSPE_fn_bNextFrame();
@@ -254,22 +254,22 @@ static void FUN_0040BB20(void)
             if (VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt)
             {
                 IPT_fn_vReadInput(0);
-                if ((DAT_0080F024 && IPT_fn_bIsJustValidated(DAT_0080F024)) || a_bKey[SDL_SCANCODE_ESCAPE] || a_bKey[SDL_SCANCODE_SPACE])
-                    DAT_0080F04C = 1;
+                if ((gs_hStopVideo && IPT_fn_bIsJustValidated(gs_hStopVideo)) || a_bKey[SDL_SCANCODE_ESCAPE] || a_bKey[SDL_SCANCODE_SPACE])
+                    gs_ucVideoIsFinished = 1;
             }
-            if (a_bKey[SDL_SCANCODE_E] && DAT_005C0258 == 0)
-                DAT_005C0258 = 1;
-            else if (a_bKey[SDL_SCANCODE_S] && DAT_005C0258 == 1)
-                DAT_005C0258 = 2;
-            else if (a_bKey[SDL_SCANCODE_C] && DAT_005C0258 == 2)
-                DAT_005C0258 = 3;
-            else if (DAT_005C0258 == 3)
+            if (a_bKey[SDL_SCANCODE_E] && gs_ulNbLettersOfEsc == 0)
+                gs_ulNbLettersOfEsc = 1;
+            else if (a_bKey[SDL_SCANCODE_S] && gs_ulNbLettersOfEsc == 1)
+                gs_ulNbLettersOfEsc = 2;
+            else if (a_bKey[SDL_SCANCODE_C] && gs_ulNbLettersOfEsc == 2)
+                gs_ulNbLettersOfEsc = 3;
+            else if (gs_ulNbLettersOfEsc == 3)
             {
-                DAT_005C0258 = 0;
-                DAT_0080F04C = 1;
+                gs_ulNbLettersOfEsc = 0;
+                gs_ucVideoIsFinished = 1;
             }
         }
-        if (VID_g_stGeneralVideos.stNextVideoToPlay.bLoop && !DAT_0080F04C
+        if (VID_g_stGeneralVideos.stNextVideoToPlay.bLoop && !gs_ucVideoIsFinished
             && av_seek_frame(gs_stPlayer.p_stFile, gs_stPlayer.iPictureStream, 0, AVSEEK_FLAG_BACKWARD) >= 0)
         {
             avcodec_flush_buffers(gs_stPlayer.p_stPicture);
@@ -278,7 +278,7 @@ static void FUN_0040BB20(void)
             bMore = VIDSPE_fn_bNextFrame();
         }
         if (!bMore)
-            DAT_0080F04C = 1;
+            gs_ucVideoIsFinished = 1;
     }
 }
 
@@ -291,26 +291,26 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     double fRatio;
     unsigned long ulWidth, ulHeight;
 
-    DAT_0080F024 = IPT_fn_hGetEntryActionHandle("StopVideo");
+    gs_hStopVideo = IPT_fn_hGetEntryActionHandle("StopVideo");
     if (bStopSound)
         SND_fn_vKillAllObjectSound();
     if (p_szDirectFileName == NULL)
     {
-        SDL_snprintf(szFileName, sizeof(szFileName), "%s\\%s", FUN_0050CB80(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
+        SDL_snprintf(szFileName, sizeof(szFileName), "%s\\%s", fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
         p_szDirectFileName = szFileName;
     }
-    if (!VIDSPE_fn_bOpen(p_szDirectFileName, lVolume == -1 ? DAT_0080F030 : lVolume))
+    if (!VIDSPE_fn_bOpen(p_szDirectFileName, lVolume == -1 ? gs_lVideoSoundVolume : lVolume))
         return;
-    DAT_0080F04C = 0;
-    DAT_0080F034 = gs_stPlayer.p_stPicture->width;
-    DAT_0080F038 = gs_stPlayer.p_stPicture->height;
-    gs_stPlayer.iPlanesSize = av_image_get_buffer_size(AV_PIX_FMT_YUV420P, DAT_0080F034, DAT_0080F038, 1);
+    gs_ucVideoIsFinished = 0;
+    gs_ulVideoWidth = gs_stPlayer.p_stPicture->width;
+    gs_ulVideoHeight = gs_stPlayer.p_stPicture->height;
+    gs_stPlayer.iPlanesSize = av_image_get_buffer_size(AV_PIX_FMT_YUV420P, gs_ulVideoWidth, gs_ulVideoHeight, 1);
     gs_stPlayer.p_ucPlanes = gs_stPlayer.iPlanesSize > 0 ? SDL_malloc(gs_stPlayer.iPlanesSize) : NULL;
-    gs_stPlayer.p_ucPixels = SDL_malloc(DAT_0080F034 * DAT_0080F038 * 4);
-    FUN_004243D0(&DAT_0080F028, DAT_0080F034, DAT_0080F038);
-    if (DAT_0080F028 == NULL || gs_stPlayer.p_ucPlanes == NULL || gs_stPlayer.p_ucPixels == NULL)
+    gs_stPlayer.p_ucPixels = SDL_malloc(gs_ulVideoWidth * gs_ulVideoHeight * 4);
+    GLI_fn_vGetBlitTexture(&gs_p_stVideoTexture, gs_ulVideoWidth, gs_ulVideoHeight);
+    if (gs_p_stVideoTexture == NULL || gs_stPlayer.p_ucPlanes == NULL || gs_stPlayer.p_ucPixels == NULL)
     {
-        DAT_0080F028 = NULL;
+        gs_p_stVideoTexture = NULL;
         VIDSPE_fn_vClose();
         return;
     }
@@ -319,16 +319,16 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
     GLD_bClearViewportWithChoice(0, 0, 1);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-    fRatio = (double)((double)stViewAttrib.dwWidth / (double)(DAT_0080F034 * 2));
-    ulWidth = (unsigned long)(DAT_0080F034 * fRatio * 2.0f);
-    ulHeight = (unsigned long)(DAT_0080F038 * fRatio);
-    DAT_0080F03C.lTop = (stViewAttrib.dwHeight - ulHeight) / 2;
-    DAT_0080F03C.lLeft = (stViewAttrib.dwWidth - ulWidth) / 2;
-    DAT_0080F03C.lBottom = DAT_0080F03C.lTop + ulHeight;
-    DAT_0080F03C.lRight = DAT_0080F03C.lLeft + ulWidth;
+    fRatio = (double)((double)stViewAttrib.dwWidth / (double)(gs_ulVideoWidth * 2));
+    ulWidth = (unsigned long)(gs_ulVideoWidth * fRatio * 2.0f);
+    ulHeight = (unsigned long)(gs_ulVideoHeight * fRatio);
+    gs_stVideoPlace.lTop = (stViewAttrib.dwHeight - ulHeight) / 2;
+    gs_stVideoPlace.lLeft = (stViewAttrib.dwWidth - ulWidth) / 2;
+    gs_stVideoPlace.lBottom = gs_stVideoPlace.lTop + ulHeight;
+    gs_stVideoPlace.lRight = gs_stVideoPlace.lLeft + ulWidth;
     GLI_fn_vInitInstantFadeIn(4);
-    FUN_0040BB20();
-    DAT_0080F028 = NULL;
+    VIDSPE_fn_vPlayLoop();
+    gs_p_stVideoTexture = NULL;
     VIDSPE_fn_vClose();
     GLI_fn_vDoCompleteFadeOut(4);
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);

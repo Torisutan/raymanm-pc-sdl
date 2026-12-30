@@ -15,7 +15,7 @@ long HIE_gs_lCurrentFrame;
 #undef HIE_fn_vSetSuperObjectObjectAndType
 
 /* 0x0040A8F0 */
-long FUN_0040A8F0(HIE_tdxHandleToSuperObject _hSprObj)
+long HIE_fn_lIsSuperObjectValid(HIE_tdxHandleToSuperObject _hSprObj)
 {
     return _hSprObj != NULL;
 }
@@ -231,7 +231,7 @@ void HIE_fn_vUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
 /* 0x0040AD50 */
 HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdxHandleToSuperObject _hSprObj)
 {
-    if ((unsigned char)FUN_0040A8F0(_hSprObj))
+    if ((unsigned char)HIE_fn_lIsSuperObjectValid(_hSprObj))
         return _hSprObj->hNextBrotherDyn;
     return _hSprObj;
 }
@@ -239,7 +239,7 @@ HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdxHandleT
 /* 0x0040AD70 */
 HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdxHandleToSuperObject _hSprObj)
 {
-    if ((unsigned char)FUN_0040A8F0(_hSprObj))
+    if ((unsigned char)HIE_fn_lIsSuperObjectValid(_hSprObj))
         return _hSprObj->hPrevBrotherDyn;
     return _hSprObj;
 }

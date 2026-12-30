@@ -36,7 +36,7 @@ void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(
 }
 
 /* 0x0050CD80 */
-long FUN_0050CD80(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement)
+long GEO_lGetIndexedTrianglesNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement)
 {
     GEO_tdstElementIndexedTriangles *p =
         (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement];
@@ -115,7 +115,7 @@ GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles(ACP_tdxInd
     p_stLocalElement->d_stListOfIndexUsedByThisElement = NULL;
     p_stLocalElement->xIndexOfParallelBox = -1;
     p_stLocalElement->bVisibleInPortal = 1;
-    p_stLocalElement->xUnknown32 = 0;
+    p_stLocalElement->xNbOptimizedVertices = 0;
     return p_stLocalElement;
 }
 

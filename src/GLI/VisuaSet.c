@@ -90,7 +90,7 @@ void GLI_vGetVisualSetLOD ( GEO_tdxHandleToVisualSet p_stVisualSet, long lNumber
 }
 
 /* 0x00416870 */
-void FUN_00416870(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask)
+void GLI_fn_vSendVisualSetWithoutCameraMatrix(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask)
 {
     MTH3D_tdstVector stVector;
     float fDistance;
@@ -99,7 +99,7 @@ void FUN_00416870(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *
     MAT_fn_vApplyOnVertex(&stVector, g_p_stCurrentMatrix, _p_stCenter);
     fDistance = MTH3D_M_xNormVector(&stVector);
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
-    FUN_00413240(NULL);
+    GLI_fn_vSetLightMapUForNextObjectToDraw(NULL);
     for (sIndex = 0; sIndex < _hVS->xNbLodDefinitions - 1; sIndex++)
     {
         if (_hVS->d_xThresholdsTable[sIndex + 1] > fDistance)
@@ -117,7 +117,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
     short sIndex;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
-    FUN_00413240(NULL);
+    GLI_fn_vSetLightMapUForNextObjectToDraw(NULL);
     if (_hVS->xNbLodDefinitions == 1 &&
         (GLI_BIG_GLOBALS->xFogIsOn == 0 ||
          (GLI_BIG_GLOBALS->p_stActiveFog != NULL && GLI_BIG_GLOBALS->p_stActiveFog->xInfinite >= 50000.0f)))
@@ -139,7 +139,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_h
     if ((hISI != NULL) && (sIndex <= ISI_fn_xGetNbLOD(hISI)))
     {
         GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), _hVS->d_p_stLodDefinitions[sIndex]);
-        FUN_00413240(ISI_fn_dGetVertexRLILODLightMapU(hISI, sIndex));
+        GLI_fn_vSetLightMapUForNextObjectToDraw(ISI_fn_dGetVertexRLILODLightMapU(hISI, sIndex));
     }
     if (_hVS->d_p_stLodDefinitions[sIndex] != NULL)
         GLI_xSendObjectToViewportWithLights(_hVpt, _hVS->d_p_stLodDefinitions[sIndex], _lDrawMask);
@@ -153,7 +153,7 @@ void GLI_lSendVisualSetToViewportWithRLI2Flag(struct GLD_tdstViewportAttributes_
     short sIndex;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
-    FUN_00413240(NULL);
+    GLI_fn_vSetLightMapUForNextObjectToDraw(NULL);
     if (_hVS->xNbLodDefinitions == 1 &&
         (GLI_BIG_GLOBALS->xFogIsOn == 0 ||
          (GLI_BIG_GLOBALS->p_stActiveFog != NULL && GLI_BIG_GLOBALS->p_stActiveFog->xInfinite >= 50000.0f)))
@@ -175,7 +175,7 @@ void GLI_lSendVisualSetToViewportWithRLI2Flag(struct GLD_tdstViewportAttributes_
     if ((hISI != NULL) && (sIndex <= ISI_fn_xGetNbLOD(hISI)))
     {
         GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, sIndex), _hVS->d_p_stLodDefinitions[sIndex]);
-        FUN_00413240(ISI_fn_dGetVertexRLILODLightMapU(hISI, sIndex));
+        GLI_fn_vSetLightMapUForNextObjectToDraw(ISI_fn_dGetVertexRLILODLightMapU(hISI, sIndex));
     }
     if (_hVS->d_p_stLodDefinitions[sIndex] != NULL)
         GLI_xSendObjectToViewportWithLightsFlag(_hVpt, _hVS->d_p_stLodDefinitions[sIndex], _lDrawMask, ulSuperObjectFlag);
@@ -189,7 +189,7 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *_hVpt, 
     long sIndex;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
-    FUN_00413240(NULL);
+    GLI_fn_vSetLightMapUForNextObjectToDraw(NULL);
     if (_hVS->xNbLodDefinitions == 1 &&
         (GLI_BIG_GLOBALS->xFogIsOn == 0 ||
          (GLI_BIG_GLOBALS->p_stActiveFog != NULL && GLI_BIG_GLOBALS->p_stActiveFog->xInfinite >= 50000.0f)))

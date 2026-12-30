@@ -129,10 +129,6 @@ extern void GEO_fn_vCreateAndInitBoundingSphere
 								MTH3D_tdstVector				*_p_stCenter,
 								MTH_tdxReal						_xRadius
 							);
-extern void GEO_fn_vInitBoundingVolumeMaterial
-							(
-								void
-							);
 extern void GEO_fn_vAddObjectToBox2
 			(
 				ACP_tdxHandleOfObject			_hGeometricObject,

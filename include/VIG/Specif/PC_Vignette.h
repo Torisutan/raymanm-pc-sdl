@@ -54,11 +54,11 @@ void VIG_fn_vOpenBigFileVignette(char *path);
 void VIG_fn_vCloseBigFileVignette(void);
 
 /* Rayman M: pictures, GLI/Specif/PC_Surface.c (names not known) */
-unsigned char FUN_00423F90(SDL_Surface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
+unsigned char GLI_fn_ucCreateSurfaceForBlit(SDL_Surface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
 void GLI_fn_vFreeSurfaceForBlit(SDL_Surface **pp_stSurface);
-unsigned char *FUN_00424080(SDL_Surface *p_stSurface);
-void FUN_004240B0(SDL_Surface *p_stSurface, unsigned char **pp_ucBuffer);
-void FUN_004240D0(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat);
+unsigned char *GLI_fn_p_ucLockSurfaceForBlit(SDL_Surface *p_stSurface);
+void GLI_fn_vUnlockSurfaceForBlit(SDL_Surface *p_stSurface, unsigned char **pp_ucBuffer);
+void GLI_fn_vGetPixelFormatOfSurface(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat);
 void GLI_fn_vBlitSurfaceForBlitInBackBuffer(SDL_Surface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
 
 #endif

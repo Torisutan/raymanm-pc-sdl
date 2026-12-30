@@ -244,7 +244,7 @@ void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_ *hSectorRoot);
 struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
 struct HIE_tdstSuperObject_*SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject);
-void FUN_0053CB70(void);
+void SCT_fn_vFirstInit(void);
 void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdxHandleOfElementLstCharacter hCharacterElement, HIE_tdxHandleToSuperObject hSectorSuperObject);
 void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdxHandleOfElementLstDNMLights hDNMLightsElement, struct GLI_tdstLight_ *hDNMLights);
 

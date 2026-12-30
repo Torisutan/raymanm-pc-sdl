@@ -175,7 +175,7 @@ void fn_vOneTrame(void)
         {
             if (g_stEngineStructure.eEngineMode != 8)
             {
-                FUN_0040FAA0();
+                GLI_fn_vDoInstantFadeIn();
                 if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, 254))
                     M_GameFatalError(E_uwGameCantFlipDevice);
             }

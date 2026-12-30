@@ -51,12 +51,12 @@ void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
     }
 }
 
-long DAT_005BC500 = 1;
+long SCT_g_lShowLights = 1;
 
 /* 0x0053DE90 */
-void FUN_0053DE90(void)
+void SCT_fn_vShowLights(void)
 {
-    DAT_005BC500 = 1;
+    SCT_g_lShowLights = 1;
 }
 
 /* 0x0053DEA0 */

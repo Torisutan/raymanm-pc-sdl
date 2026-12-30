@@ -400,12 +400,12 @@ long GEO_lCullingSphere(
         &stCombined, p_stMatrix, _lCullingresult);
 }
 
-struct GLI_tdstMaterial_ *DAT_0078A9F8;
+struct GLI_tdstMaterial_ *GEO_g_hBoundingVolumeMaterial;
 
 /* 0x0050ED10 */
-void FUN_0050ED10(void)
+void GEO_fn_vInitBoundingVolumeMaterial(void)
 {
-    GLI_xCreateMaterial(&DAT_0078A9F8);
+    GLI_xCreateMaterial(&GEO_g_hBoundingVolumeMaterial);
 }
 
 /* 0x0050F010 */

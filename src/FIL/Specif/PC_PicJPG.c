@@ -15,27 +15,27 @@ struct my_error_mgr
     jmp_buf setjmp_buffer;
 };
 
-typedef struct tdstUnknown0044BF20_
+typedef struct FIL_tdstJPG_
 {
     struct my_error_mgr jerr;
     struct jpeg_decompress_struct dinfo;
     struct jpeg_compress_struct cinfo;
     unsigned char *image_data;
-} tdstUnknown0044BF20;
+} FIL_tdstJPG;
 
 /* 0x0044BF20 */
-void FUN_0044BF20(char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vSaveJPG(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    tdstUnknown0044BF20 stJpg;
+    FIL_tdstJPG stJpg;
     FIL_tdstMemFile stFile;
     JSAMPROW row_pointer[1];
     int row_stride;
 
     FIL_fn_bValidatePath(p_szFileName);
-    FUN_0044DAD0(&stFile, p_szFileName, "wb", 0);
+    FIL_fn_vOpenMemFile(&stFile, p_szFileName, "wb", 0);
     if (stFile.p_vCurrent)
     {
-        FUN_0044AF00(p_stGF);
+        FIL_fn_vSwapRedAndBlue(p_stGF);
         stJpg.cinfo.err = jpeg_std_error(&stJpg.jerr.pub);
         jpeg_create_compress(&stJpg.cinfo);
         jpeg_stdio_dest(&stJpg.cinfo, (FILE *)stFile.p_vCurrent);
@@ -53,13 +53,13 @@ void FUN_0044BF20(char *p_szFileName, FIL_tdstGF *p_stGF)
         }
         jpeg_finish_compress(&stJpg.cinfo);
         jpeg_destroy_compress(&stJpg.cinfo);
-        FUN_0044DB10(&stFile);
-        FUN_0044AF00(p_stGF);
+        FIL_fn_vCloseMemFile(&stFile);
+        FIL_fn_vSwapRedAndBlue(p_stGF);
     }
 }
 
 /* 0x0044C070 */
-void FUN_0044C070(j_common_ptr cinfo)
+void FIL_fn_vJPGErrorExit(j_common_ptr cinfo)
 {
     struct my_error_mgr *myerr = (struct my_error_mgr *)cinfo->err;
 
@@ -67,10 +67,10 @@ void FUN_0044C070(j_common_ptr cinfo)
 }
 
 /* 0x0044C090 */
-void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadJPG(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     char szFileName[260];
-    tdstUnknown0044BF20 stJpg;
+    FIL_tdstJPG stJpg;
     FIL_tdstMemFile stFile;
     JSAMPARRAY buffer;
     int row_stride;
@@ -81,21 +81,21 @@ void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             sprintf(szFileName, "%s\\%s", p_szPath, p_szFileName);
         else
             sprintf(szFileName, "%s", p_szFileName);
-        FUN_0044DAD0(&stFile, szFileName, "rb", 0);
+        FIL_fn_vOpenMemFile(&stFile, szFileName, "rb", 0);
     }
     else
-        FUN_0044DAD0(&stFile, p_szPath, "", 1);
+        FIL_fn_vOpenMemFile(&stFile, p_szPath, "", 1);
     stJpg.image_data = NULL;
     p_stGF->p_ucBitMap = NULL;
-    p_stGF->ucUnknown4 = 0;
+    p_stGF->ucNbLevels = 0;
     p_stGF->ucBytesPerPixel = 0;
     p_stGF->lWidth = 0;
     p_stGF->lHeight = 0;
-    p_stGF->lUnknown10 = 0;
+    p_stGF->lFormat = 0;
     if (stFile.p_vCurrent)
     {
         stJpg.dinfo.err = jpeg_std_error(&stJpg.jerr.pub);
-        stJpg.jerr.pub.error_exit = FUN_0044C070;
+        stJpg.jerr.pub.error_exit = FIL_fn_vJPGErrorExit;
         if (!setjmp(stJpg.jerr.setjmp_buffer))
         {
             jpeg_create_decompress(&stJpg.dinfo);
@@ -108,14 +108,14 @@ void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
                 if (stJpg.jerr.pub.num_warnings)
                 {
                     jpeg_destroy_decompress(&stJpg.dinfo);
-                    FUN_0044DB10(&stFile);
+                    FIL_fn_vCloseMemFile(&stFile);
                     return;
                 }
                 jpeg_start_decompress(&stJpg.dinfo);
                 p_stGF->ucBytesPerPixel = stJpg.dinfo.output_components;
                 p_stGF->lWidth = stJpg.dinfo.image_width;
                 p_stGF->lHeight = stJpg.dinfo.image_height;
-                p_stGF->lUnknown10 = 0x378;
+                p_stGF->lFormat = 0x378;
                 stJpg.image_data = (unsigned char *)HMU_fn_p_vMalloc(stJpg.dinfo.image_height * stJpg.dinfo.image_width * stJpg.dinfo.output_components, 1);
                 row_stride = stJpg.dinfo.output_width * stJpg.dinfo.output_components;
                 buffer = (*stJpg.dinfo.mem->alloc_sarray)((j_common_ptr)&stJpg.dinfo, JPOOL_IMAGE, row_stride, 1);
@@ -130,9 +130,9 @@ void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             }
         }
         jpeg_destroy_decompress(&stJpg.dinfo);
-        FUN_0044DB10(&stFile);
+        FIL_fn_vCloseMemFile(&stFile);
         p_stGF->p_ucBitMap = stJpg.image_data;
         if (stJpg.image_data)
-            FUN_0044AF00(p_stGF);
+            FIL_fn_vSwapRedAndBlue(p_stGF);
     }
 }

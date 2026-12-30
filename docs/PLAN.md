@@ -276,4 +276,4 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     engine's random numbers (effects only). Its draws need a stream of their own in the port as well.
   - `clock()` in `NET` (session time) is processor time on Linux: Phase 5 has to replace it.
   - AI scripts can ask whether a sound is playing (`src/AI/AiFuncSound.c`): real time can reach the game state there.
-  - The frame limiter `FUN_0040E3A0` waits in a loop on the clock; it is also the place of the present.
+  - The frame limiter `GLI_DRV_vFlipDevice` waits in a loop on the clock; it is also the place of the present.

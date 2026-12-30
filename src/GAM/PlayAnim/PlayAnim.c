@@ -541,7 +541,7 @@ void PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, float xCurrentFrame, HIE_tdstS
                             xMorphTaskIndex = MOR_fn_xMorphing2(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 4);
                             if (xMorphTaskIndex != -1)
                             {
-                                FUN_0053AD50(xMorphTaskIndex);
+                                MOR_fn_vMorphTask(xMorphTaskIndex);
                                 hPhysicalObject = MOR_fn_hGetMorphedObject(xMorphTaskIndex);
                                 HIE_fn_vSetSuperObjectObjectAndType(p_stTargetSO, hPhysicalObject, HIE_C_ulPO);
                             }
@@ -2054,7 +2054,7 @@ void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO)
             {
                 p_stSwapInfo = &gax_stSwapInfo[index];
                 FUN_00435690(p_stSwapInfo, pp_stPhysicalObject);
-                FUN_00413000(&p_stSwapInfo->stGeoObjTemp, 0);
+                GLI_fn_vUpdateBuffersOfObject(&p_stSwapInfo->stGeoObjTemp, 0);
                 uwCurrentChannel++;
                 continue;
             }
@@ -2071,7 +2071,7 @@ void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO)
                     FUN_00435640(lNbVertices, &p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, &p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals);
                     FUN_004355F0(p_stSwapInfo, lNbVertices);
                     FUN_004357f0(&p_stSwapInfo->stGeoObjTemp, lNbVertices, uwCurrentChannel, &stDeformation, p_stDeformationSetInfo);
-                    FUN_00413000(&p_stSwapInfo->stGeoObjTemp, 0);
+                    GLI_fn_vUpdateBuffersOfObject(&p_stSwapInfo->stGeoObjTemp, 0);
                 }
             }
             uwCurrentChannel++;

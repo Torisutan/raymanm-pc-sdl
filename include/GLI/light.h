@@ -117,7 +117,7 @@ void GLI_xGetLightColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ 
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstLight_;
 struct MTH3D_tdstVector_;
-void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor);
-void FUN_004176E0(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor);
+void GLI_vSendObjectToAmbientLight(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor);
+void GLI_fn_vAddIndividualLighting(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor);
 
 #endif

@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* 0x0044AD20 */
-unsigned long FUN_0044AD20(FIL_tdstGF *p_stGF)
+unsigned long FIL_fn_ulGetNumberOfPixels(FIL_tdstGF *p_stGF)
 {
     unsigned long ulWidth, ulHeight, ulSize;
     unsigned long i;
@@ -15,7 +15,7 @@ unsigned long FUN_0044AD20(FIL_tdstGF *p_stGF)
         ulWidth >>= 1;
     if (ulHeight != 1)
         ulHeight >>= 1;
-    for (i = 1; i < p_stGF->ucUnknown4; i++)
+    for (i = 1; i < p_stGF->ucNbLevels; i++)
     {
         ulSize += ulHeight * ulWidth;
         if (ulWidth != 1)
@@ -27,20 +27,20 @@ unsigned long FUN_0044AD20(FIL_tdstGF *p_stGF)
 }
 
 /* 0x0044AD70 */
-void FUN_0044AD70(FIL_tdstGF *p_stGF)
+void FIL_fn_vFreePicture(FIL_tdstGF *p_stGF)
 {
     if (p_stGF->p_ucBitMap)
         HMU_fn_vFree(&p_stGF->p_ucBitMap, 1);
     p_stGF->p_ucBitMap = NULL;
     p_stGF->ucBytesPerPixel = 0;
-    p_stGF->ucUnknown4 = 0;
-    p_stGF->lUnknown10 = 0;
+    p_stGF->ucNbLevels = 0;
+    p_stGF->lFormat = 0;
     p_stGF->lHeight = 0;
     p_stGF->lWidth = 0;
 }
 
 /* 0x0044ADA0 */
-void FUN_0044ADA0(FIL_tdstGF *p_stGF)
+void FIL_fn_vInvertPicture(FIL_tdstGF *p_stGF)
 {
     unsigned long ulWidth, ulHeight, ulNbLevels, i, y;
     unsigned char *p_ucBitMap;
@@ -52,7 +52,7 @@ void FUN_0044ADA0(FIL_tdstGF *p_stGF)
     p_ucBitMap = p_stGF->p_ucBitMap;
     if (p_stGF->ucBytesPerPixel == 1)
         p_ucBitMap += 0x400;
-    ulNbLevels = p_stGF->ucUnknown4 ? p_stGF->ucUnknown4 : 1;
+    ulNbLevels = p_stGF->ucNbLevels ? p_stGF->ucNbLevels : 1;
     for (i = 0; i < ulNbLevels; i++)
     {
         for (y = 0; y < ulHeight / 2; y++)
@@ -71,7 +71,7 @@ void FUN_0044ADA0(FIL_tdstGF *p_stGF)
 }
 
 /* 0x0044AF00 */
-void FUN_0044AF00(FIL_tdstGF *p_stGF)
+void FIL_fn_vSwapRedAndBlue(FIL_tdstGF *p_stGF)
 {
     unsigned long i;
     unsigned char ucTemp;
@@ -88,7 +88,7 @@ void FUN_0044AF00(FIL_tdstGF *p_stGF)
 }
 
 /* 0x0044AF50 */
-void FUN_0044AF50(tdstUnknown0044AF50 *p_stDst, tdstUnknown0044AF50 *p_stSrc)
+void FIL_fn_vAddColor(FIL_tdstPictureColor *p_stDst, FIL_tdstPictureColor *p_stSrc)
 {
     if (p_stDst->lType == p_stSrc->lType)
     {
@@ -111,7 +111,7 @@ void FUN_0044AF50(tdstUnknown0044AF50 *p_stDst, tdstUnknown0044AF50 *p_stSrc)
 }
 
 /* 0x0044AFC0 */
-void FUN_0044AFC0(tdstUnknown0044AF50 *p_stColor, float fDiv)
+void FIL_fn_vDivideColor(FIL_tdstPictureColor *p_stColor, float fDiv)
 {
     double fInv;
 
@@ -135,20 +135,20 @@ void FUN_0044AFC0(tdstUnknown0044AF50 *p_stColor, float fDiv)
 }
 
 /* 0x0044B080 */
-void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
+void FIL_fn_vHalveWidthOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
 {
     unsigned long ulWidth, ulHeight;
     unsigned char *p_ucDst, *p_ucSrc, *p_ucEnd;
     unsigned long *p_ulDst, *p_ulSrc, *p_ulEnd, ulAlpha;
     unsigned short *p_uwDst, *p_uwSrc, *p_uwEnd;
-    tdstUnknown0044AF50 stColor1, stColor2;
+    FIL_tdstPictureColor stColor1, stColor2;
 
     ulWidth = (unsigned long)p_stSrc->lWidth >> 1;
     ulHeight = p_stSrc->lHeight;
     if ((unsigned long)p_stSrc->lWidth <= 1)
     {
         p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
-        p_stDst->lUnknown10 = p_stSrc->lUnknown10;
+        p_stDst->lFormat = p_stSrc->lFormat;
         p_stDst->lHeight = p_stSrc->lHeight;
         p_stDst->lWidth = p_stSrc->lWidth;
         p_stDst->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDst->ucBytesPerPixel * p_stDst->lHeight * p_stDst->lWidth, 1);
@@ -156,7 +156,7 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
         return;
     }
     p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
-    p_stDst->lUnknown10 = p_stSrc->lUnknown10;
+    p_stDst->lFormat = p_stSrc->lFormat;
     p_stDst->lHeight = p_stSrc->lHeight;
     p_stDst->lWidth = (unsigned long)p_stSrc->lWidth >> 1;
     p_stDst->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDst->ucBytesPerPixel * p_stDst->lHeight * p_stDst->lWidth, 1);
@@ -169,7 +169,7 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
     p_ucSrc = (unsigned char *)p_ulSrc;
     p_ucDst = (unsigned char *)p_ulDst;
     p_ucEnd = p_ucDst + p_stSrc->ucBytesPerPixel * ulHeight * ulWidth;
-    if (p_stSrc->lUnknown10 == 0x378)
+    if (p_stSrc->lFormat == 0x378)
     {
         while (p_ucDst < p_ucEnd)
         {
@@ -183,8 +183,8 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             stColor2.u.stInt.ulG = p_ucSrc[4];
             stColor2.u.stInt.ulR = p_ucSrc[5];
             stColor2.u.stInt.ulA = 0;
-            FUN_0044AF50(&stColor1, &stColor2);
-            FUN_0044AFC0(&stColor1, 2.0f);
+            FIL_fn_vAddColor(&stColor1, &stColor2);
+            FIL_fn_vDivideColor(&stColor1, 2.0f);
             p_ucDst[0] = (unsigned char)stColor1.u.stInt.ulB;
             p_ucDst[1] = (unsigned char)stColor1.u.stInt.ulG;
             p_ucDst[2] = (unsigned char)stColor1.u.stInt.ulR;
@@ -192,7 +192,7 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_ucSrc += 6;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x22B8)
+    else if (p_stSrc->lFormat == 0x22B8)
     {
         while (p_ulDst < p_ulEnd)
         {
@@ -207,7 +207,7 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_ulSrc += 2;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x235)
+    else if (p_stSrc->lFormat == 0x235)
     {
         while (p_uwDst < p_uwEnd)
         {
@@ -216,7 +216,7 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_uwSrc += 2;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x115C)
+    else if (p_stSrc->lFormat == 0x115C)
     {
         while (p_uwDst < p_uwEnd)
         {
@@ -225,7 +225,7 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_uwSrc += 2;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x613)
+    else if (p_stSrc->lFormat == 0x613)
     {
         while (p_uwDst < p_uwEnd)
         {
@@ -237,21 +237,21 @@ void FUN_0044B080(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
 }
 
 /* 0x0044B370 */
-void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
+void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
 {
     unsigned long ulWidth, ulHeight;
     long x, y;
     unsigned char *p_ucDst, *p_ucSrc;
     unsigned long *p_ulDst, *p_ulSrc, ulAlpha;
     unsigned short *p_uwDst, *p_uwSrc;
-    tdstUnknown0044AF50 stColor1, stColor2;
+    FIL_tdstPictureColor stColor1, stColor2;
 
     ulWidth = p_stSrc->lWidth;
     ulHeight = (unsigned long)p_stSrc->lHeight >> 1;
     if ((unsigned long)p_stSrc->lHeight <= 1)
     {
         p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
-        p_stDst->lUnknown10 = p_stSrc->lUnknown10;
+        p_stDst->lFormat = p_stSrc->lFormat;
         p_stDst->lHeight = p_stSrc->lHeight;
         p_stDst->lWidth = p_stSrc->lWidth;
         p_stDst->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDst->ucBytesPerPixel * p_stDst->lHeight * p_stDst->lWidth, 1);
@@ -259,7 +259,7 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
         return;
     }
     p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
-    p_stDst->lUnknown10 = p_stSrc->lUnknown10;
+    p_stDst->lFormat = p_stSrc->lFormat;
     p_stDst->lHeight = (unsigned long)p_stSrc->lHeight >> 1;
     p_stDst->lWidth = p_stSrc->lWidth;
     p_stDst->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDst->ucBytesPerPixel * p_stDst->lHeight * p_stDst->lWidth, 1);
@@ -269,7 +269,7 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
     p_uwDst = (unsigned short *)p_ulDst;
     p_ucSrc = (unsigned char *)p_ulSrc;
     p_ucDst = (unsigned char *)p_ulDst;
-    if (p_stSrc->lUnknown10 == 0x378)
+    if (p_stSrc->lFormat == 0x378)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -285,8 +285,8 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
                 stColor2.u.stInt.ulG = p_ucSrc[p_stSrc->lWidth * 3 + 1];
                 stColor2.u.stInt.ulR = p_ucSrc[p_stSrc->lWidth * 3 + 2];
                 stColor2.u.stInt.ulA = 0;
-                FUN_0044AF50(&stColor1, &stColor2);
-                FUN_0044AFC0(&stColor1, 2.0f);
+                FIL_fn_vAddColor(&stColor1, &stColor2);
+                FIL_fn_vDivideColor(&stColor1, 2.0f);
                 p_ucDst[0] = (unsigned char)stColor1.u.stInt.ulB;
                 p_ucDst[1] = (unsigned char)stColor1.u.stInt.ulG;
                 p_ucDst[2] = (unsigned char)stColor1.u.stInt.ulR;
@@ -296,7 +296,7 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_ucSrc += p_stSrc->lWidth * 3;
         }
     }
-    if (p_stSrc->lUnknown10 == 0x22B8)
+    if (p_stSrc->lFormat == 0x22B8)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -315,7 +315,7 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_ulSrc += p_stSrc->lWidth;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x235)
+    else if (p_stSrc->lFormat == 0x235)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -328,7 +328,7 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_uwSrc += p_stSrc->lWidth;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x115C)
+    else if (p_stSrc->lFormat == 0x115C)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -341,7 +341,7 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
             p_uwSrc += p_stSrc->lWidth;
         }
     }
-    else if (p_stSrc->lUnknown10 == 0x613)
+    else if (p_stSrc->lFormat == 0x613)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -357,11 +357,11 @@ void FUN_0044B370(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
 }
 
 /* 0x0044B720 */
-void FUN_0044B720(FIL_tdstGF *p_v, FIL_tdstGF *p_stGF, long lParam)
+void FIL_fn_vHalvePicture(FIL_tdstGF *p_v, FIL_tdstGF *p_stGF, long lParam)
 {
     FIL_tdstGF stTemp;
 
-    FUN_0044B080(&stTemp, p_stGF, lParam);
-    FUN_0044B370(p_v, &stTemp, lParam);
-    FUN_0044AD70(&stTemp);
+    FIL_fn_vHalveWidthOfPicture(&stTemp, p_stGF, lParam);
+    FIL_fn_vHalveHeightOfPicture(p_v, &stTemp, lParam);
+    FIL_fn_vFreePicture(&stTemp);
 }

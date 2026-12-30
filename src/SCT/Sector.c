@@ -321,7 +321,7 @@ MTH3D_tdstVector* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector* _hSector)
 
 unsigned char g_ucSCTModuleId = 0xFF;
 /* 0x0053CB70 */
-void FUN_0053CB70(void)
+void SCT_fn_vFirstInit(void)
 {
     if (g_ucSCTModuleId == 0xFF)
         g_ucSCTModuleId = Erm_fn_ucInitErrMsg();

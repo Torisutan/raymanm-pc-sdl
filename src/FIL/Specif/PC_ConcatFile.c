@@ -444,7 +444,7 @@ FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(
 }
 
 /* 0x0044AB00 */
-unsigned long FUN_0044AB00(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
+unsigned long FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
 {
     unsigned long ulBytesRead;
     unsigned long ulIdx;
@@ -532,7 +532,7 @@ long FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
                     hHandleToFile->ulCacheSeek = hHandleToFile->ulCacheSize;
                 }
                 else
-                    FUN_0044AB00(hHandleToFile);
+                    FIL_vFillCacheFromFile(hHandleToFile);
             }
         }
     }

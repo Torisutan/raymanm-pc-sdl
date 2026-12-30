@@ -2488,7 +2488,7 @@ void AGO2_DisplayAuraStorm(AGO2_Part *p)
         anglex += ((double)0.81100f * time);
         GLI_vSetGlobalAlpha(((anglex - FRAC(anglex)) * 128.0f));
 
-        FUN_00419D30((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, &P3, &PMIDHIGH, &PMID, 0.0f, 1.0f, 0.5f, 0.0f, &PMIDHIGH, &P4, &PMID, 0.5f, 1.0f, 1.0f, 0.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        GLI_fn_vDrawTwoWorldTriangles((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, &P3, &PMIDHIGH, &PMID, 0.0f, 1.0f, 0.5f, 0.0f, &PMIDHIGH, &P4, &PMID, 0.5f, 1.0f, 1.0f, 0.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
 
         fi += 1.0f;
     }

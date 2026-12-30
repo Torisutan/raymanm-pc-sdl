@@ -61,7 +61,7 @@ static DWORD fn_ulBits(float x)
 static void fn_vStage(int i)
 {
     static const DWORD c_a_ulArg[] = { 0, 1, 2 };
-    const GLI_tdstTextureStage *p_st = &DAT_00847440[i];
+    const GLI_tdstTextureStage *p_st = &GLI_g_a2_stTextureStage[i];
     int iSets = i;
 
     D3D(SetTextureStageState)(gs_p_stDevice, i, 1, p_st->lColorOp);
@@ -75,7 +75,7 @@ static void fn_vStage(int i)
     D3D(SetTextureStageState)(gs_p_stDevice, i, 14, p_st->lAddressV);
     D3D(SetTextureStageState)(gs_p_stDevice, i, 16, 2);
     D3D(SetTextureStageState)(gs_p_stDevice, i, 17, 2);
-    D3D(SetTextureStageState)(gs_p_stDevice, i, 18, i == 0 ? DAT_008473A0.lMipFilter : 0);
+    D3D(SetTextureStageState)(gs_p_stDevice, i, 18, i == 0 ? GLI_g_stRenderStates.lMipFilter : 0);
     D3D(SetTextureStageState)(gs_p_stDevice, i, 24, p_st->lTransform ? 2 : 0);
     D3D(SetTransform)(gs_p_stDevice, 16 + i, &p_st->stMatrix);
     CHECK(D3D(SetTexture)(gs_p_stDevice, i, gs_a2_p_stBound[i]));
@@ -83,7 +83,7 @@ static void fn_vStage(int i)
 
 static void fn_vState(void)
 {
-    const GLI_tdstRenderStates *p_st = &DAT_008473A0;
+    const GLI_tdstRenderStates *p_st = &GLI_g_stRenderStates;
     D3DMATERIAL8 stMaterial = { 0 };
     int i;
 
@@ -109,9 +109,9 @@ static void fn_vState(void)
     D3D(SetTransform)(gs_p_stDevice, 256, &p_st->stWorld);
     D3D(SetTransform)(gs_p_stDevice, 2, &p_st->stView);
     D3D(SetTransform)(gs_p_stDevice, 3, &p_st->stProjection);
-    memcpy(&stMaterial.Diffuse, &DAT_008473E0.stDiffuse, sizeof(D3DCOLORVALUE));
-    memcpy(&stMaterial.Ambient, &DAT_008473E0.stAmbient, sizeof(D3DCOLORVALUE));
-    memcpy(&stMaterial.Emissive, &DAT_008473E0.stEmissive, sizeof(D3DCOLORVALUE));
+    memcpy(&stMaterial.Diffuse, &GLI_g_stDeviceMaterial.stDiffuse, sizeof(D3DCOLORVALUE));
+    memcpy(&stMaterial.Ambient, &GLI_g_stDeviceMaterial.stAmbient, sizeof(D3DCOLORVALUE));
+    memcpy(&stMaterial.Emissive, &GLI_g_stDeviceMaterial.stEmissive, sizeof(D3DCOLORVALUE));
     CHECK(D3D(SetMaterial)(gs_p_stDevice, &stMaterial));
     for (i = 0; i < 8; i++)
     {
@@ -256,7 +256,7 @@ static void fn_vViewport(long lLeft, long lTop, long lWidth, long lHeight)
 
 static void fn_vTexture(int iStage, const tdstTexture *p_st)
 {
-    DAT_00847440[iStage].p_stTexture = p_st ? p_st->p_stSdl : NULL;
+    GLI_g_a2_stTextureStage[iStage].p_stTexture = p_st ? p_st->p_stSdl : NULL;
     gs_a2_p_stBound[iStage] = p_st ? p_st->p_stD3d : NULL;
 }
 
@@ -274,13 +274,13 @@ static void fn_vIdentity(GLI_tdstDrawMatrix *p_st)
 /* rows: turned around x and y, each axis with its size, then moved */
 static void fn_vWorld(float xTurnX, float xTurnY, float xSizeX, float xSizeY, float xSizeZ, float xZ)
 {
-    float (*m)[4] = DAT_008473A0.stWorld.a4_a4_f;
+    float (*m)[4] = GLI_g_stRenderStates.stWorld.a4_a4_f;
     float cx = cosf(xTurnX), sx = sinf(xTurnX), cy = cosf(xTurnY), sy = sinf(xTurnY);
     float a3_a3_x[3][3] = { { cy, 0, -sy }, { sx * sy, cx, sx * cy }, { cx * sy, -sx, cx * cy } };
     float a3_xSize[3] = { xSizeX, xSizeY, xSizeZ };
     int i, j;
 
-    fn_vIdentity(&DAT_008473A0.stWorld);
+    fn_vIdentity(&GLI_g_stRenderStates.stWorld);
     for (i = 0; i < 3; i++)
         for (j = 0; j < 3; j++)
             m[i][j] = a3_a3_x[i][j] * a3_xSize[i];
@@ -363,11 +363,11 @@ static void fn_vMakeThings(void)
 /* the state each scene starts with: a textured surface without light over a background in two colours */
 static void fn_vBegin(void)
 {
-    GLI_tdstRenderStates *p_st = &DAT_008473A0;
+    GLI_tdstRenderStates *p_st = &GLI_g_stRenderStates;
     int i;
 
     memset(p_st, 0, sizeof(*p_st));
-    memset(DAT_00847440, 0, sizeof(GLI_tdstTextureStage) * 2);
+    memset(GLI_g_a2_stTextureStage, 0, sizeof(GLI_tdstTextureStage) * 2);
     p_st->lSrcBlend = GLI_C_lBlendOne;
     p_st->lDstBlend = GLI_C_lBlendZero;
     p_st->lCullMode = GLI_C_lCullNone;
@@ -386,14 +386,14 @@ static void fn_vBegin(void)
     fn_vWorld(0.5f, 0.6f, 1, 1, 1, 2.6f);
     for (i = 0; i < 2; i++)
     {
-        fn_vIdentity(&DAT_00847440[i].stMatrix);
-        DAT_00847440[i].lAddressU = DAT_00847440[i].lAddressV = GLI_C_lAddressWrap;
-        DAT_00847440[i].lCoordinate = i;
+        fn_vIdentity(&GLI_g_a2_stTextureStage[i].stMatrix);
+        GLI_g_a2_stTextureStage[i].lAddressU = GLI_g_a2_stTextureStage[i].lAddressV = GLI_C_lAddressWrap;
+        GLI_g_a2_stTextureStage[i].lCoordinate = i;
         fn_vTexture(i, NULL);
     }
-    DAT_008473E0.stDiffuse.xR = DAT_008473E0.stDiffuse.xG = DAT_008473E0.stDiffuse.xB = DAT_008473E0.stDiffuse.xA = 1.0f;
-    DAT_008473E0.stAmbient = DAT_008473E0.stDiffuse;
-    memset(&DAT_008473E0.stEmissive, 0, sizeof(DAT_008473E0.stEmissive));
+    GLI_g_stDeviceMaterial.stDiffuse.xR = GLI_g_stDeviceMaterial.stDiffuse.xG = GLI_g_stDeviceMaterial.stDiffuse.xB = GLI_g_stDeviceMaterial.stDiffuse.xA = 1.0f;
+    GLI_g_stDeviceMaterial.stAmbient = GLI_g_stDeviceMaterial.stDiffuse;
+    memset(&GLI_g_stDeviceMaterial.stEmissive, 0, sizeof(GLI_g_stDeviceMaterial.stEmissive));
     fn_vViewport(0, 0, C_lWidth, C_lHeight);
     fn_vClear(1, 1, 0x00305070);
 
@@ -462,7 +462,7 @@ static void fn_vEnd(const char *szName, double xLimit)
 
 static GLI_tdstDeviceLight *fn_p_stLight(float xType, float xR, float xG, float xB)
 {
-    GLI_tdstDeviceLight *p_st = &DAT_008473A0.a8_stLight[DAT_008473A0.lNbLights++];
+    GLI_tdstDeviceLight *p_st = &GLI_g_stRenderStates.a8_stLight[GLI_g_stRenderStates.lNbLights++];
 
     memset(p_st, 0, sizeof(*p_st));
     p_st->xType = xType;
@@ -475,7 +475,7 @@ static GLI_tdstDeviceLight *fn_p_stLight(float xType, float xR, float xG, float 
     p_st->xRange = 8.0f;
     p_st->a4_xAttenuation[0] = 1.0f;
     p_st->xCosTheta = p_st->xCosPhi = 1.0f;
-    DAT_008473A0.lLighting = 1;
+    GLI_g_stRenderStates.lLighting = 1;
     return p_st;
 }
 
@@ -491,9 +491,9 @@ static void fn_vBlendScenes(void)
     for (i = 0; i < SDL_arraysize(c_a_st); i++)
     {
         fn_vBegin();
-        DAT_008473A0.lAlphaBlend = 1;
-        DAT_008473A0.lSrcBlend = c_a_st[i].lSrc;
-        DAT_008473A0.lDstBlend = c_a_st[i].lDst;
+        GLI_g_stRenderStates.lAlphaBlend = 1;
+        GLI_g_stRenderStates.lSrcBlend = c_a_st[i].lSrc;
+        GLI_g_stRenderStates.lDstBlend = c_a_st[i].lDst;
         fn_vSurface(1 + i % 2);
         fn_vEnd(c_a_st[i].szName, C_xLimit);
     }
@@ -520,9 +520,9 @@ static void fn_vStageScenes(void)
         const long *a = c_a_st[i].a_l, *b = c_a_st[i].a_lSecond;
 
         fn_vBegin();
-        DAT_008473A0.lAlphaBlend = 1;
-        DAT_008473A0.lSrcBlend = GLI_C_lBlendSrcAlpha;
-        DAT_008473A0.lDstBlend = GLI_C_lBlendInvSrcAlpha;
+        GLI_g_stRenderStates.lAlphaBlend = 1;
+        GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendSrcAlpha;
+        GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendInvSrcAlpha;
         GLI_M_vSetTextureStage(0, a[0], a[1], a[2], a[3], a[4], a[5]);
         if (b[0] != GLI_C_lOpOff)
         {
@@ -547,16 +547,16 @@ static void fn_vLightScenes(void)
         fn_vBegin();
         if (i < 7)
             GLI_M_vSetTextureStage(0, GLI_C_lOpArg1, GLI_C_lArgDiffuse, GLI_C_lArgCurrent, GLI_C_lOpArg1, GLI_C_lArgDiffuse, GLI_C_lArgCurrent);
-        DAT_008473E0.stDiffuse.xG = 0.7f;
-        DAT_008473E0.stEmissive.xB = 0.1f;
+        GLI_g_stDeviceMaterial.stDiffuse.xG = 0.7f;
+        GLI_g_stDeviceMaterial.stEmissive.xB = 0.1f;
         if (i == 0)
         {
             fn_vSurface(0);
             fn_vEnd(c_a_sz[i], C_xLimit);
             continue;
         }
-        DAT_008473A0.lLighting = 1;
-        DAT_008473A0.ulAmbientColor = 0x00302010;
+        GLI_g_stRenderStates.lLighting = 1;
+        GLI_g_stRenderStates.ulAmbientColor = 0x00302010;
         if (i == 2 || i >= 7)
             fn_p_stLight(3, 0.9f, 0.7f, 0.5f);
         if (i == 3 || i >= 6)
@@ -586,7 +586,7 @@ static void fn_vLightScenes(void)
         if (i == 8)
         {
             fn_vWorld(0.5f, 0.6f, 1.4f, 0.8f, 1.7f, 3.0f);
-            DAT_008473A0.lNormalizeNormals = 1;
+            GLI_g_stRenderStates.lNormalizeNormals = 1;
         }
         fn_vSurface(i == 7 ? 1 : 0);
         fn_vEnd(c_a_sz[i], C_xLimit);
@@ -607,16 +607,16 @@ static void fn_vFogScenes(void)
     for (i = 0; i < 3; i++)
     {
         fn_vBegin();
-        DAT_008473A0.lFog = 1;
-        DAT_008473A0.ulFogColor = 0x00A0B0C0;
-        DAT_008473A0.xFogStart = i == 0 ? 2.0f : 5.0f;
-        DAT_008473A0.xFogEnd = i == 0 ? 3.2f : 20.0f;
+        GLI_g_stRenderStates.lFog = 1;
+        GLI_g_stRenderStates.ulFogColor = 0x00A0B0C0;
+        GLI_g_stRenderStates.xFogStart = i == 0 ? 2.0f : 5.0f;
+        GLI_g_stRenderStates.xFogEnd = i == 0 ? 3.2f : 20.0f;
         if (i == 0)
             fn_vSurface(1);
         else
         {
             /* a floor from behind the camera, or from its feet, to far away */
-            fn_vIdentity(&DAT_008473A0.stWorld);
+            fn_vIdentity(&GLI_g_stRenderStates.stWorld);
             for (j = 0; j < 4; j++)
             {
                 a4_st[j].a3_xPosition[0] = j == 1 || j == 2 ? 3.0f : -3.0f;
@@ -639,7 +639,7 @@ static void fn_vTextureScenes(void)
 
     for (i = 0; i < 8; i++)
     {
-        GLI_tdstTextureStage *p_st = &DAT_00847440[i == 4];
+        GLI_tdstTextureStage *p_st = &GLI_g_a2_stTextureStage[i == 4];
 
         fn_vBegin();
         if (i <= 1)
@@ -665,7 +665,7 @@ static void fn_vTextureScenes(void)
         }
         if (i >= 5)
         {
-            DAT_008473A0.lMipFilter = i - 5;
+            GLI_g_stRenderStates.lMipFilter = i - 5;
             fn_vTexture(0, &gs_stHoles);
             fn_vWorld(1.2f, 0.3f, 1, 1, 1, 3.5f);
         }
@@ -683,7 +683,7 @@ static void fn_vCullAndDepthScenes(void)
     for (i = 0; i < 4; i++)
     {
         fn_vBegin();
-        DAT_008473A0.lCullMode = i % 2 ? GLI_C_lCullCCW : GLI_C_lCullCW;
+        GLI_g_stRenderStates.lCullMode = i % 2 ? GLI_C_lCullCCW : GLI_C_lCullCW;
         fn_vWorld(1.3f, 0.4f, i >= 2 ? -1.0f : 1.0f, 1, 1, 2.6f);
         fn_vSurface(0);
         fn_vEnd(c_a_sz[i], C_xLimit);
@@ -691,14 +691,14 @@ static void fn_vCullAndDepthScenes(void)
 
     /* a strip, and a second layer where the first one left pixels */
     fn_vBegin();
-    DAT_008473A0.lAlphaTest = 1;
+    GLI_g_stRenderStates.lAlphaTest = 1;
     fn_vTexture(0, &gs_stHoles);
     fn_vSurface(0);
-    DAT_008473A0.lAlphaTest = 0;
-    DAT_008473A0.lZFunc = GLI_C_lDepthEqual;
-    DAT_008473A0.lAlphaBlend = 1;
-    DAT_008473A0.lSrcBlend = GLI_C_lBlendDstColor;
-    DAT_008473A0.lDstBlend = GLI_C_lBlendSrcColor;
+    GLI_g_stRenderStates.lAlphaTest = 0;
+    GLI_g_stRenderStates.lZFunc = GLI_C_lDepthEqual;
+    GLI_g_stRenderStates.lAlphaBlend = 1;
+    GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendDstColor;
+    GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendSrcColor;
     fn_vTexture(0, &gs_stPicture);
     fn_vSurface(1);
     fn_vEnd("depth-equal-alpha-test", C_xLimit);
@@ -709,10 +709,10 @@ static void fn_vCullAndDepthScenes(void)
         a_x[2 * i] = (short)(5 * (C_lGrid + 1) + i);
         a_x[2 * i + 1] = (short)(8 * (C_lGrid + 1) + i);
     }
-    DAT_008473A0.lCullMode = GLI_C_lCullCCW;
+    GLI_g_stRenderStates.lCullMode = GLI_C_lCullCCW;
     fn_vDraw(gs_a_stVertex, SDL_arraysize(gs_a_stVertex), a_x, SDL_arraysize(a_x), 1, 1);
-    DAT_008473A0.lCullMode = GLI_C_lCullNone;
-    DAT_008473A0.lZWriteEnable = 0;
+    GLI_g_stRenderStates.lCullMode = GLI_C_lCullNone;
+    GLI_g_stRenderStates.lZWriteEnable = 0;
     fn_vSprites();
     fn_vWorld(-0.8f, 0.2f, 1, 1, 1, 2.6f);
     fn_vSurface(1);
@@ -726,10 +726,10 @@ static void fn_vScreenScenes(void)
 
     /* textures pixel by pixel, at whole and half places */
     fn_vBegin();
-    DAT_008473A0.lZTest = 0;
-    DAT_008473A0.lAlphaBlend = 1;
-    DAT_008473A0.lSrcBlend = GLI_C_lBlendSrcAlpha;
-    DAT_008473A0.lDstBlend = GLI_C_lBlendInvSrcAlpha;
+    GLI_g_stRenderStates.lZTest = 0;
+    GLI_g_stRenderStates.lAlphaBlend = 1;
+    GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendSrcAlpha;
+    GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendInvSrcAlpha;
     fn_vRectangle(10.0f, 10.0f, 74.0f, 74.0f, 0.0f, 0xFFFFFFFF);
     fn_vRectangle(99.5f, 9.5f, 163.5f, 73.5f, 0.0f, 0xFFFFFFFF);
     fn_vRectangle(180.0f, 10.0f, 300.0f, 200.0f, 0.0f, 0x80FFC0FF);
@@ -761,7 +761,7 @@ static void fn_vScreenScenes(void)
     GLI_fn_vSetTarget(NULL, 0, 0);
     fn_vViewport(0, 0, C_lWidth, C_lHeight);
     fn_vTexture(0, &gs_stTarget);
-    DAT_008473A0.lMipFilter = GLI_C_lMipNone;
+    GLI_g_stRenderStates.lMipFilter = GLI_C_lMipNone;
     fn_vSurface(0);
     fn_vEnd("render-to-texture", C_xLimit);
     p_stBack->lpVtbl->Release(p_stBack);

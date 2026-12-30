@@ -48,7 +48,7 @@ void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
 }
 
 /* 0x00521C00 */
-void FUN_00521C00(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vColISIToRGBA32Root(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
 {
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
@@ -75,7 +75,7 @@ void FUN_00521C00(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
 }
 
 /* 0x00521D30 */
-void FUN_00521D30(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vColISIToRGBA32Square(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
 {
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
@@ -126,7 +126,7 @@ void FUN_00521D30(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
 }
 
 /* 0x00521EC0 */
-void FUN_00521EC0(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable)
+void ISI_fn_vColISIToRGBA32Table(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable)
 {
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;

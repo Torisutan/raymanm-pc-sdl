@@ -6,7 +6,7 @@
 #include "FIL/Specif/PC_Path.h"
 #include <stdio.h>
 
-typedef struct tdstUnknown0044BAB0_
+typedef struct FIL_tdstPNG_
 {
     unsigned char sig[8];
     png_struct *png_ptr;
@@ -20,25 +20,25 @@ typedef struct tdstUnknown0044BAB0_
     double gamma;
     unsigned char **row_pointers;
     unsigned char *image_data;
-} tdstUnknown0044BAB0;
+} FIL_tdstPNG;
 
 /* 0x0044BA60 */
-void FUN_0044BA60(png_struct *png_ptr, unsigned char *data, size_t length)
+void FIL_fn_vReadPNGData(png_struct *png_ptr, unsigned char *data, size_t length)
 {
-    if (FUN_0044DB30(data, 1, length, (FIL_tdstMemFile *)png_get_io_ptr(png_ptr)) != length)
+    if (FIL_fn_ulReadMemFile(data, 1, length, (FIL_tdstMemFile *)png_get_io_ptr(png_ptr)) != length)
         png_error(png_ptr, "end of file");
 }
 
 /* 0x0044BA80 */
-void FUN_0044BA80(png_struct *png_ptr, unsigned char *data, size_t length)
+void FIL_fn_vWritePNGData(png_struct *png_ptr, unsigned char *data, size_t length)
 {
     fwrite(data, 1, length, (FILE *)png_get_io_ptr(png_ptr));
 }
 
 /* 0x0044BAB0 */
-void FUN_0044BAB0(char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vSavePNG(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    tdstUnknown0044BAB0 stPng;
+    FIL_tdstPNG stPng;
     FILE *p_stFile;
     unsigned long i;
 
@@ -46,9 +46,9 @@ void FUN_0044BAB0(char *p_szFileName, FIL_tdstGF *p_stGF)
     p_stFile = FIL_fn_p_stOpenFile(p_szFileName, "wb");
     if (p_stFile)
     {
-        FUN_0044AF00(p_stGF);
+        FIL_fn_vSwapRedAndBlue(p_stGF);
         stPng.png_ptr = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
-        png_set_write_fn(stPng.png_ptr, p_stFile, FUN_0044BA80, NULL);
+        png_set_write_fn(stPng.png_ptr, p_stFile, FIL_fn_vWritePNGData, NULL);
         stPng.info_ptr = png_create_info_struct(stPng.png_ptr);
         if (p_stGF->ucBytesPerPixel == 3)
             png_set_IHDR(stPng.png_ptr, stPng.info_ptr, p_stGF->lWidth, p_stGF->lHeight, 8, 2, 0, 0, 0);
@@ -65,15 +65,15 @@ void FUN_0044BAB0(char *p_szFileName, FIL_tdstGF *p_stGF)
         fclose(p_stFile);
         HMU_fn_vFree(&stPng.row_pointers, 1);
         png_destroy_write_struct(&stPng.png_ptr, &stPng.info_ptr);
-        FUN_0044AF00(p_stGF);
+        FIL_fn_vSwapRedAndBlue(p_stGF);
     }
 }
 
 /* 0x0044BC10 */
-void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadPNG(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     char szFileName[260];
-    tdstUnknown0044BAB0 stPng;
+    FIL_tdstPNG stPng;
     FIL_tdstMemFile stFile;
     unsigned long i;
 
@@ -83,22 +83,22 @@ void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             sprintf(szFileName, "%s\\%s", p_szPath, p_szFileName);
         else
             sprintf(szFileName, "%s", p_szFileName);
-        FUN_0044DAD0(&stFile, szFileName, "rb", 0);
+        FIL_fn_vOpenMemFile(&stFile, szFileName, "rb", 0);
     }
     else
-        FUN_0044DAD0(&stFile, p_szPath, "", 1);
+        FIL_fn_vOpenMemFile(&stFile, p_szPath, "", 1);
     p_stGF->p_ucBitMap = NULL;
-    p_stGF->ucUnknown4 = 0;
+    p_stGF->ucNbLevels = 0;
     p_stGF->ucBytesPerPixel = 0;
     p_stGF->lWidth = 0;
     p_stGF->lHeight = 0;
-    p_stGF->lUnknown10 = 0;
+    p_stGF->lFormat = 0;
     if (stFile.p_vCurrent)
     {
         stPng.png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
-        png_set_read_fn(stPng.png_ptr, &stFile, FUN_0044BA60);
+        png_set_read_fn(stPng.png_ptr, &stFile, FIL_fn_vReadPNGData);
         stPng.info_ptr = png_create_info_struct(stPng.png_ptr);
-        FUN_0044DB30(stPng.sig, 8, 1, &stFile);
+        FIL_fn_ulReadMemFile(stPng.sig, 8, 1, &stFile);
         if (!png_sig_cmp(stPng.sig, 0, 8))
         {
             stPng.row_pointers = NULL;
@@ -130,10 +130,10 @@ void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
                 p_stGF->lWidth = stPng.width;
                 p_stGF->lHeight = stPng.height;
                 if (stPng.channels == 3)
-                    p_stGF->lUnknown10 = 0x378;
+                    p_stGF->lFormat = 0x378;
                 else if (stPng.channels == 4)
-                    p_stGF->lUnknown10 = 0x22B8;
-                FUN_0044AF00(p_stGF);
+                    p_stGF->lFormat = 0x22B8;
+                FIL_fn_vSwapRedAndBlue(p_stGF);
             }
             else
             {
@@ -144,6 +144,6 @@ void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             }
         }
         png_destroy_read_struct(&stPng.png_ptr, &stPng.info_ptr, NULL);
-        FUN_0044DB10(&stFile);
+        FIL_fn_vCloseMemFile(&stFile);
     }
 }

@@ -103,11 +103,11 @@ typedef struct FIL_tdstRealGFFileHeader_
 typedef struct FIL_tdstGF_
 {
  unsigned char *p_ucBitMap;
- unsigned char  ucUnknown4;
+ unsigned char  ucNbLevels;
  unsigned char  ucBytesPerPixel;
  long           lWidth;
  long           lHeight;
- long           lUnknown10;
+ long           lFormat;
 } FIL_tdstGF;
 
 

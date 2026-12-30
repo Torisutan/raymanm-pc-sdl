@@ -1963,3 +1963,416 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_00519f40` | `LUM_GetNumberOfActiveLums` | by analogy |
 | `FUN_0053F420` | `TXT_PauseIWantToDrawThisStringNumber` | inferred |
 | `FUN_00415740` | `GLI_fn_vDoNotLoadMaterialTextures` | script commands |
+
+## `GLI`: objects, sprites, lights, materials and the lists of what is drawn
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_004106A0` | `GLI_fn_ulGetNumberOfVerticesOfElement` | inferred |
+| `FUN_00410840` | `GLI_fn_lOneElementHasOwnColors` | inferred |
+| `FUN_00410960` | `GLI_fn_lObjectHasOnlyTriangles` | inferred |
+| `FUN_004109A0` | `GLI_fn_lCreateSharedBuffers` | inferred |
+| `FUN_00410F50` | `GLI_fn_lFillSharedBuffersOfElement` | inferred |
+| `FUN_00411FD0` | `GLI_fn_lFillSharedBuffersOfObject` | inferred |
+| `FUN_00412020` | `GLI_fn_lCreateBuffersOfElement` | inferred |
+| `FUN_00412AC0` | `GLI_fn_lCreateBuffersOfObject` | inferred |
+| `FUN_00412B30` | `GLI_fn_vFreeBuffersOfElement` | inferred |
+| `FUN_00412C10` | `GLI_fn_vFreeBuffersOfObject` | inferred |
+| `FUN_00412E10` | `GLI_fn_vUpdateBuffersOfElement` | inferred |
+| `FUN_00413000` | `GLI_fn_vUpdateBuffersOfObject` | inferred |
+| `FUN_00412900` | `GLI_fn_lCreateShadowBuffersOfElement` | inferred |
+| `FUN_004128C0` | `GLI_fn_lCreateShadowBuffersOfObject` | inferred |
+| `FUN_00414C50` | `GLI_fn_lCreateShadowBuffers` | inferred |
+| `FUN_00412850` | `GLI_fn_lFreeShadowBuffersOfElement` | inferred |
+| `FUN_00412810` | `GLI_fn_lFreeShadowBuffersOfObject` | inferred |
+| `FUN_00414C60` | `GLI_fn_lFreeShadowBuffers` | inferred |
+| `FUN_00412C40` | `GLI_fn_vFillShadowBuffersOfElement` | inferred |
+| `FUN_00412FD0` | `GLI_fn_vFillShadowBuffersOfObject` | inferred |
+| `FUN_00412F50` | `GLI_fn_vResetColorsOfElement` | inferred |
+| `FUN_00414C70` | `GLI_fn_vResetCurrentElement` | inferred |
+| `FUN_004083F0` | `SHW_fn_vFreeShadowBuffers` | inferred |
+| `FUN_00413040` | `GLI_fn_lSetViewMatrix` | inferred |
+| `FUN_004131A0` | `GLI_fn_lSetProjectionMatrix` | inferred |
+| `FUN_00413240` | `GLI_fn_vSetLightMapUForNextObjectToDraw` | inferred |
+| `FUN_00413260` | `GLI_fn_vSendElementToViewport` | inferred |
+| `FUN_00413280` | `GLI_fn_vSendElement` | inferred |
+| `FUN_00413380` | `GLI_xSendObjectElement` | Rayman 2 |
+| `FUN_00413AB0` | `GLI_fn_vDrawIndexedTriangles` | inferred |
+| `FUN_00413910` | `GLI_fn_vDrawIndexedSprites` | inferred |
+| `FUN_004141A0` | `GLI_xClearViewingList` | Rayman 2 |
+| `FUN_00414200` | `GLI_fn_vAddElementToViewingList` | inferred |
+| `FUN_00414440` | `GLI_fn_vAddMatrixToViewingList` | inferred |
+| `FUN_00414520` | `GLI_fn_vBeginDrawState` | inferred |
+| `FUN_00414630` | `GLI_fn_vAddLightToDrawState` | inferred |
+| `FUN_00414660` | `GLI_fn_vSetAmbientColorOfDrawState` | inferred |
+| `FUN_00414680` | `GLI_fn_vApplyDrawState` | inferred |
+| `FUN_00414B70` | `GLI_fn_vKeepDrawState` | inferred |
+| `FUN_00414BB0` | `GLI_fn_vResetDrawStates` | inferred |
+| `FUN_004170A0` | `GLI_fn_vSelectLightsForObject` | inferred |
+| `FUN_00417300` | `GLI_fn_lIsObjectIntersectWithLight` | by analogy |
+| `FUN_004173C0` | `GLI_vSendObjectToAmbientLight` | Rayman 2 |
+| `FUN_004176E0` | `GLI_fn_vAddIndividualLighting` | inferred |
+| `FUN_004159E0` | `GLI_fn_vSetGlobalAlpha` | inferred |
+| `FUN_00415A60` | `GLI_fn_xGetGlobalAlpha` | inferred |
+| `FUN_00415A70` | `GLI_fn_vDoMaterialSelectionForSorting` | inferred |
+| `FUN_00415B20` | `GLI_vDoMaterialSelection` | Rayman 2 |
+| `FUN_00416990` | `GLI_fn_vSetDrawWithEdges` | inferred |
+| `FUN_004169B0` | `GLI_fn_vComputeEdgesOfObject` | inferred |
+| `FUN_00417460` | `GLI_fn_vComputeEdgesOfElement` | inferred |
+| `FUN_004175A0` | `GLI_fn_xAddEdge` | inferred |
+| `FUN_00417650` | `GLI_fn_vCreateFadeMaterial` | inferred |
+| `FUN_00417A50` | `GLI_fn_vReserveSpriteVertices` | inferred |
+| `FUN_00417B50` | `GLI_fn_vClearWorldQuads` | inferred |
+| `FUN_00417B60` | `GLI_fn_vInitSpriteVertices` | inferred |
+| `FUN_00417C70` | `GLI_fn_vDrawWorldQuad` | inferred |
+| `FUN_00417D70` | `GLI_vDrawIndexedSprite` | Rayman 2 |
+| `FUN_00418240` | `GLI_fn_vDrawWorldTriangle` | inferred |
+| `FUN_00418820` | `GLI_fn_vSendWorldSprite` | inferred |
+| `FUN_00418C90` | `GLI_fn_vSendPlanarSprite` | inferred |
+| `FUN_00419210` | `GLI_fn_vSendOrthoPlanarSprite` | inferred |
+| `FUN_00419670` | `GLI_fn_vSendWorldQuad` | inferred |
+| `FUN_00419D30` | `GLI_fn_vDrawTwoWorldTriangles` | inferred |
+| `FUN_0041AA40` | `GLI_fn_vDrawSegment` | inferred |
+| `FUN_0041C280` | `GLI_fn_vDrawColoredRectangle` | inferred |
+| `FUN_0041C6B0` | `GLI_fn_vDrawSkyQuad` | inferred |
+| `FUN_0041D400` | `GLI_vDoOpaqueTextureSelection` | Rayman 2 |
+| `FUN_0041E8E0` | `GLI_vDoTransparentTextureSelection` | Rayman 2 |
+| `FUN_0041F900` | `GLI_fn_vDoSpriteTextureSelection` | by analogy |
+| `FUN_0041E880` | `GLI_fn_vSetZWriteByDrawMask` | inferred |
+| `FUN_004205E0` | `GLI_fn_vChooseLayerMode` | inferred |
+| `FUN_004206E0` | `GLI_fn_vSetLayersBlendedByAlpha` | inferred |
+| `FUN_00420ED0` | `GLI_fn_vSetLayersAdded` | inferred |
+| `FUN_004216C0` | `GLI_fn_vSetLayersModulated` | inferred |
+| `FUN_00421EA0` | `GLI_fn_vSetLayerDoubled` | inferred |
+| `FUN_004223A0` | `GLI_fn_vDoLayersTextureSelection` | by analogy |
+| `FUN_004226A0` | `GLI_fn_vDoLayersMaterialSelection` | by analogy |
+| `FUN_00422960` | `GLI_fn_lBeginNextPass` | inferred |
+| `FUN_0050F7E0` | `GLI_fn_vAddObjectsOfSuperObject` | inferred |
+| `FUN_0050F750` | `GLI_fn_vAddObjectsOfFamily` | inferred |
+| `FUN_0050F710` | `GLI_fn_vAddObject` | inferred |
+| `FUN_0042BAC0` | `GLI_fn_vCreateBuffersOfSectors` | inferred |
+| `FUN_0042B910` | `GLI_fn_vCreateBuffersOfFamilies` | inferred |
+| `FUN_0040E460` | `GLI_fn_vCreateBuffersOfGeometricObjects` | inferred |
+| `FUN_0040E4A0` | `GLI_fn_vFreeBuffersOfGeometricObjects` | inferred |
+| `FUN_0041D0D0` | `GLI_vSetFogParams` | Rayman 2 |
+| `FUN_0041D380` | `GLI_fn_vRefreshFogParams` | inferred |
+| `FUN_0041D3F0` | `GLI_fn_lBeginWrite` | inferred |
+| `FUN_0041D3C0` | `GLI_fn_vEnableZWrite` | inferred |
+| `FUN_004158A0` | `GLI_fn_vFindOpaqueElements` | inferred |
+| `FUN_004150F0` | `GLI_fn_vSetMaterialFlag2` | mechanical |
+| `FUN_00415110` | `GLI_fn_ulGetMaterialFlags` | mechanical |
+| `FUN_00415150` | `GLI_xRefreshAnimatedTexture` | Rayman 2 |
+| `FUN_00415490` | `GLI_Material_fn_p_stGetTexture` | mechanical |
+| `FUN_00415550` | `GLI_Material_fn_ulGetTextureOp` | by analogy |
+| `FUN_00415570` | `GLI_fn_vInitTextureSpeeds` | inferred |
+| `GLI_fn_vTransformVertexUnknownInlined` | `GLI_fn_vTransformSpriteVertex` | inferred |
+| `DAT_008473A0` | `GLI_g_stRenderStates` | inferred |
+| `DAT_008473E0` | `GLI_g_stDeviceMaterial` | inferred |
+| `DAT_00847440` | `GLI_g_a2_stTextureStage` | inferred |
+| `DAT_008473D0` | `GLI_g_p_stCurrentLayer` | inferred |
+| `DAT_008475A8` | `GLI_g_a_stSpriteVertex` | inferred |
+| `DAT_008475AC` | `GLI_g_ulNbSpriteVertices` | inferred |
+| `DAT_00611244` | `GLI_g_ulFirstSpriteVertexToDraw` | inferred |
+| `DAT_0061123C` | `GLI_g_hMaterialOfSpriteVertices` | inferred |
+| `DAT_00611240` | `GLI_g_p_stTextureOfSpriteVertices` | inferred |
+| `DAT_0084B658` | `GLI_g_ucColorsOfVertices` | inferred |
+| `DAT_008475A0` | `GLI_g_a_stScreenVertex` | inferred |
+| `DAT_008475A4` | `GLI_g_ulNbScreenVertices` | inferred |
+| `DAT_0084B5A0` | `GLI_g_stInverseCameraMatrix` | inferred |
+| `DAT_005AE798` | `GLI_g_stIdentityMatrix` | inferred |
+| `DAT_005AE820` | `GLI_g_stTextureMatrix` | inferred |
+| `DAT_0061125C` | `GLI_g_lTextureTransformIsReset` | inferred |
+| `DAT_00611266` | `GLI_g_ucDepthTestIsEqual` | inferred |
+| `DAT_005C02BC` | `GLI_g_xColorsAdded` | inferred |
+| `DAT_008483A4` | `GLI_g_d_stRLIForNextObjectToDraw` | by analogy |
+| `DAT_007D1168` | `HIE_g_p_stCurrentIPO` | inferred |
+| `DAT_005C0248` | `HIE_g_lCurrentDisplayPriority` | inferred |
+| `DAT_00845220` | `GLI_g_p_stCurrentViewport` | inferred |
+| `DAT_00847AB4` | `GLI_g_hFadeMaterial` | inferred |
+| `DAT_005C02F4` | `GLI_g_ucDrawWithEdges` | inferred |
+| `GLI_g_ulUnknown5AE7F0` | `GLI_g_ulEdgesColor` | inferred |
+| `GLI_g_xUnknown5AE7F4` | `GLI_g_xEdgesWidth` | inferred |
+| `DAT_00602238` | `GLI_g_a_stWorldQuad` | inferred |
+| `GLI_g_lUnknown611254` | `GLI_g_lNbWorldQuads` | inferred |
+| `DAT_0084B5F4` | `GLI_g_ulSharedVertexFormat` | inferred |
+| `DAT_0084B5F8` | `GLI_g_lSharedColorsAreApart` | inferred |
+| `DAT_0084B5FC` | `GLI_g_lSharedNbLayers` | inferred |
+| `DAT_0084B600` | `GLI_g_lSharedNbUVSets` | inferred |
+| `DAT_0084B608` | `GLI_g_a2_ulSharedNbVertices` | inferred |
+| `DAT_0084B610` | `GLI_g_ulSharedCurrentVertex` | inferred |
+| `DAT_0084B614` | `GLI_g_lSharedCurrentColor` | inferred |
+| `DAT_0084B618` | `GLI_g_lSharedCurrentFloat` | inferred |
+| `DAT_0084B61C` | `GLI_g_lSharedFloatsPerVertex` | inferred |
+| `DAT_0084B620` | `GLI_g_a5_a2_d_ulSharedColors` | inferred |
+| `DAT_0084B648` | `GLI_g_a2_d_xSharedVertices` | inferred |
+| `DAT_005C02C4` | `GLI_g_cCurrentSharedBuffer` | inferred |
+| `DAT_00879BF4` | `GLI_g_ucBuffersOfFamilies` | inferred |
+| `DAT_0087AC00` | `GLI_g_a_hObjectsInList` | inferred |
+| `DAT_0087A400` | `GLI_g_a_hRadiositiesInList` | inferred |
+| `GLI_g_d_vUnknown61529C` | `GLI_g_d_hGeometricObjects` | inferred |
+| `GLI_g_d_vUnknown6152A4` | `GLI_g_d_hRadiositiesOfGeometricObjects` | inferred |
+| `GLI_g_ulNbUnknown6152A0` | `GLI_g_ulNbGeometricObjects` | inferred |
+| `GLI_g_stUnknown00847880` | `GLI_g_stIndividualParallelLight` | inferred |
+| `GLI_g_stUnknown008479A0` | `GLI_g_stIndividualAmbientLight` | inferred |
+| `GLI_g_ulUnknown611258` | `GLI_g_ulFogColor` | by analogy |
+| `GLI_g_bUnknown6152EC` | `GLI_g_bTextGradient` | inferred |
+| `GLI_g_a3_ucUnknown80F4B0` | `GLI_g_a3_ucTextGradientColor` | inferred |
+| `GLI_g_a512_fUnknown84B720` | `GLI_g_a512_fLightMapTable` | inferred |
+| `DAT_005C02E4` | `GLI_g_ulNbTexturesNotToLoad` | inferred |
+| `DAT_008483C0` | `GLI_g_a50_a255_szTextureNotToLoad` | inferred |
+| `pvUnknown_5A588` | `d_xLightMapU` | inferred |
+| `pvUnknown_5A58C` | `p_stLightMapTexture` | inferred |
+| `pvUnknown_5A590` | `lLightMapPassIsDone` | inferred |
+| `pvUnknown_5A664` | `p_TheZListe` | Rayman 2 |
+| `a4_a4_fUnknown_5A668` | `a4_a4_fWorldMatrix` | inferred |
+| `wUnknown_5A6D0` | `wCurrentElement` | inferred |
+| `ulUnknown2C` | `p_vBuffers` | inferred |
+| `ucUnknown31` | `ucIsOpaque` | inferred |
+| `xUnknown32` | `xNbOptimizedVertices` | inferred |
+| `a2_d_xUnknown34` | `a2_d_xOptimizedVertexIndex` | inferred |
+| `a2_d_xUnknown40` | `a2_d_xOptimizedFaceIndex` | inferred |
+| `ulUnknown48` | `ulLayerMode` | inferred |
+| `ucUnknown3E` | `ucDrawnWithEdges` | inferred |
+| `ulUnknown00` | `ulCoefChangeCounter` | by analogy |
+| `ulUnknown04` | `ulLightMapUVSet` | inferred |
+| `ulUnknown34` | `ulFlags` | inferred |
+
+## `GLI`: device, textures, particles
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_0040D980` | `GLD_fn_vSetViewport` | inferred |
+| `FUN_0040DB90` | `GLI_fn_vInitLightMapTable` | inferred |
+| `FUN_0040DCC0` | `GLI_fn_vInitDrawing` | inferred |
+| `FUN_0040DDB0` | `GLI_fn_vInitDevice` | inferred |
+| `FUN_0040E240` | `GLI_fn_vCloseDevice` | inferred |
+| `FUN_0040E320` | `GLI_DRV_vClearDevice` | Rayman 2 |
+| `FUN_0040E390` | `GLI_DRV_vClearZBufferRegion` | Rayman 2 |
+| `FUN_0040E3A0` | `GLI_DRV_vFlipDevice` | Rayman 2 |
+| `FUN_0040E540` | `GLI_fn_vParseDisplayModeIni` | by analogy |
+| `FUN_0040E6A0` | `GLI_fn_vSetTrilinear` | inferred |
+| `FUN_0040E6F0` | `GLI_fn_bGetPictureOfScreen` | inferred |
+| `FUN_0040E890` | `GLI_fn_vDisableMipMapping` | inferred |
+| `FUN_0040E8B0` | `GLI_fn_vEnableMipMapping` | inferred |
+| `FUN_0040EBE0` | `GLI_fn_p_stCreateRenderingTexture` | inferred |
+| `FUN_0040EC30` | `GLI_fn_vFreeRenderingTexture` | inferred |
+| `FUN_0040EC40` | `GLI_fn_lReadTextureFile` | inferred |
+| `FUN_0040EF40` | `GLI_fn_lLoadTextureInBuffer` | inferred |
+| `FUN_0040F1F0` | `GLI_fn_vTextureError` | inferred |
+| `FUN_0040F250` | `GLI_DRV_vDownLoadTextures` | Rayman 2 |
+| `FUN_0040F560` | `GLI_DRV_vUnLoadTextures` | Rayman 2 |
+| `FUN_0040F7E0` | `GLI_fn_vInitInstantFadeOut` | by analogy |
+| `FUN_0040F800` | `GLI_fn_vDoInstantFadeOut` | by analogy |
+| `FUN_0040F930` | `GLI_fn_vDoCompleteFadeIn` | by analogy |
+| `FUN_0040FAA0` | `GLI_fn_vDoInstantFadeIn` | by analogy |
+| `FUN_004154D0` | `GLI_fn_lIsAnimatedParticleMaterial` | inferred |
+| `FUN_00415500` | `GLI_fn_lIsOrientedParticleMaterial` | inferred |
+| `FUN_00415530` | `GLI_fn_lIsParticleMaterial` | inferred |
+| `FUN_00416870` | `GLI_fn_vSendVisualSetWithoutCameraMatrix` | inferred |
+| `FUN_00423F90` | `GLI_fn_ucCreateSurfaceForBlit` | by analogy |
+| `FUN_00424080` | `GLI_fn_p_ucLockSurfaceForBlit` | by analogy |
+| `FUN_004240B0` | `GLI_fn_vUnlockSurfaceForBlit` | by analogy |
+| `FUN_004240D0` | `GLI_fn_vGetPixelFormatOfSurface` | inferred |
+| `FUN_00424230` | `GLI_fn_vCreateBlitTexture` | program's texts |
+| `FUN_004243A0` | `GLI_fn_vReleaseBlitTexture` | program's texts |
+| `FUN_004243D0` | `GLI_fn_vGetBlitTexture` | program's texts |
+| `FUN_004245A0` | `GLI_fn_vDrawBlitTexture` | program's texts |
+| `FUN_00424670` | `GLI_fn_vBeginRenderingToTexture` | program's texts |
+| `FUN_00424860` | `GLI_fn_vEndRenderingToTexture` | program's texts |
+| `FUN_004248A0` | `GLI_fn_p_stGetRenderingTexture` | program's texts |
+| `FUN_004248B0` | `GLI_fn_vReleaseRenderingTexture` | program's texts |
+| `FUN_00424AA0` | `GLI_fn_vConvert24bTo32b` | by analogy |
+| `FUN_00424B50` | `GLI_fn_bSnapShotOfViewport` | inferred |
+| `FUN_00424CC0` | `TEX_vSetTextureLoadPriority` | inferred |
+| `FUN_00424CD0` | `TEX_vSetTextureIsLightMap` | inferred |
+| `FUN_00424CE0` | `GLI_fn_szGetTexturesPath` | inferred |
+| `FUN_00424DD0` | `GLI_fn_vProjectPoints` | inferred |
+| `FUN_00424ED0` | `GLI_fn_vTransformPoints` | inferred |
+| `FUN_00425010` | `GLI_fn_vBeginParticleQuads` | inferred |
+| `FUN_00425160` | `GLI_fn_vAddParticleQuad` | inferred |
+| `FUN_004254B0` | `GLI_fn_vFlushQuads` | inferred |
+| `FUN_00425540` | `GLI_fn_vDisplayParticles` | inferred |
+| `FUN_004255E0` | `GLI_fn_vSetQuadAxisAlongMatrix` | inferred |
+| `FUN_00425730` | `GLI_fn_vSetQuadCamera` | inferred |
+| `FUN_00425750` | `GLI_fn_vDisplayAnimatedParticles` | inferred |
+| `FUN_00425C30` | `GLI_fn_vDisplayOrientedParticles` | inferred |
+| `FUN_00426090` | `GLI_fn_vDisplayAnimatedOrientedParticles` | inferred |
+| `FUN_00426620` | `GLI_fn_xGetDistanceToCamera` | inferred |
+| `FUN_004266C0` | `GLI_fn_vDrawParticlesOfElement` | inferred |
+| `FUN_004276E0` | `GLI_fn_vSetQuadAxisAlongVector` | inferred |
+| `FUN_00429680` | `GLI_fn_vResetAGOLights` | by analogy |
+| `FUN_00429700` | `GLI_fn_vAddAGOLightsToElement` | by analogy |
+| `FUN_00429B90` | `GLI_fn_vInitNoise` | inferred |
+| `FUN_00429BE0` | `GLI_fn_lGetNoiseIndex` | inferred |
+| `FUN_00429C10` | `GLI_fn_ucIsBetween` | inferred |
+| `FUN_00429C70` | `GLI_fn_xAbs` | mechanical |
+| `FUN_00429C90` | `GLI_fn_lIsSamePoint` | inferred |
+| `FUN_00429D00` | `GLI_fn_vMarkDoubleParticles` | inferred |
+| `FUN_00429D60` | `GLI_fn_ulFillTriangleWithParticles` | inferred |
+| `FUN_0042A1C0` | `GLI_fn_vCutSegment` | inferred |
+| `FUN_0042A2D0` | `GLI_fn_vCutEdge` | inferred |
+| `fn_xUnknownInlinedFirst` | `fn_xGetFirstStep` | inferred |
+| `fn_xUnknownInlinedLast` | `fn_xGetLastStep` | inferred |
+| `DAT_005AE62C` | `GLI_g_lFirstInit` | inferred |
+| `DAT_005AE6B8` | `GLI_g_ucFirstFlip` | inferred |
+| `DAT_005C02AC` | `GLI_g_ulTimeOfLastFlip` | inferred |
+| `DAT_005C02B0` | `GLI_g_ulTimeOfFlip` | inferred |
+| `DAT_005C02B4` | `GLI_g_ucHasWaitedForFlip` | inferred |
+| `DAT_0084B680` | `GLI_g_stRequestedDisplayMode` | by analogy |
+| `DAT_0084B690` | `GLI_g_stDisplayMode` | by analogy |
+| `DAT_0084B6A6` | `GLI_g_ucTrilinear` | inferred |
+| `GLI_g_xUnknown84B6C0` | `GLI_g_xDisplayModeRatio` | inferred |
+| `DAT_00611268` | `GLI_g_p_stBlitTexture` | program's texts |
+| `DAT_0061126C` | `GLI_g_hBlitMaterial` | program's texts |
+| `DAT_00611270` | `GLI_g_p_stRenderingTexture` | program's texts |
+| `DAT_006152D4` | `GLI_g_a500_stQuadVertex` | inferred |
+| `DAT_006152DC` | `GLI_g_hQuadMaterial` | inferred |
+| `DAT_005AF0EC` | `GLI_g_lMaxNbParticles` | inferred |
+| `DAT_006152C8` | `GLI_g_ulNbParticlesToDisplay` | inferred |
+| `DAT_006152B8` | `GLI_g_ulNbParticleTextures` | inferred |
+| `DAT_006152BC` | `GLI_g_ulCurrentParticleTexture` | inferred |
+| `DAT_006152CC` | `GLI_g_lNbParticlesOfElement` | inferred |
+| `DAT_006152E0` | `GLI_g_ulTotalNbParticles` | inferred |
+| `DAT_006152D0` | `GLI_g_lParticlesAreAnimated` | inferred |
+| `DAT_005AF0F0` | `GLI_g_lParticlesAreOriented` | inferred |
+| `DAT_008451F0` | `GLI_g_p_stNextQuad` | inferred |
+| `DAT_008451F4` | `GLI_g_p_stNextQuadColor` | inferred |
+| `DAT_008451F8` | `GLI_g_ulNbQuadVertices` | inferred |
+| `DAT_00845200` | `GLI_g_stQuadAxisY` | inferred |
+| `DAT_00845210` | `GLI_g_stQuadAxisX` | inferred |
+| `DAT_0084521C` | `GLI_g_p_stQuadCamera` | inferred |
+| `DAT_006152F0` | `GLI_g_d_xNoise` | inferred |
+| `DAT_006152F4` | `GLI_g_xNoiseAmplitude` | inferred |
+| `DAT_00845040` | `GLI_g_a12_stAGOLight` | by analogy |
+| `DAT_0080F4D0` | `GLI_g_stAGOLightsISI` | by analogy |
+| `DAT_0080F4C0` | `GLI_g_stAGOLightsISILOD` | by analogy |
+| `DAT_0083B400` | `GLI_g_a5000_stAGOLightsRLI` | by analogy |
+| `DAT_00827B80` | `GLI_g_a5000_stAGOLightsSum` | by analogy |
+| `DAT_0080F4E0` | `GLI_g_a5000_stAGOLightsColor` | by analogy |
+| `DAT_00822D60` | `GLI_g_a5000_xAGOLightsLightMapU` | by analogy |
+| `DAT_0080F4A0` | `GLI_g_stCameraAxisX` | inferred |
+| `DAT_0080F490` | `GLI_g_stCameraAxisY` | inferred |
+| `g_szUnknown00847240` | `GLI_g_szTexturesPath` | inferred |
+
+## `FIL`: pictures and files in memory
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_0044AB00` | `FIL_vFillCacheFromFile` | Rayman 2 |
+| `FUN_0044AD20` | `FIL_fn_ulGetNumberOfPixels` | inferred |
+| `FUN_0044AD70` | `FIL_fn_vFreePicture` | inferred |
+| `FUN_0044ADA0` | `FIL_fn_vInvertPicture` | by analogy |
+| `FUN_0044AF00` | `FIL_fn_vSwapRedAndBlue` | inferred |
+| `FUN_0044AF50` | `FIL_fn_vAddColor` | inferred |
+| `FUN_0044AFC0` | `FIL_fn_vDivideColor` | inferred |
+| `FUN_0044B080` | `FIL_fn_vHalveWidthOfPicture` | inferred |
+| `FUN_0044B370` | `FIL_fn_vHalveHeightOfPicture` | inferred |
+| `FUN_0044B720` | `FIL_fn_vHalvePicture` | inferred |
+| `FUN_0044B760` | `FIL_fn_vSaveBMP` | by analogy |
+| `FUN_0044B880` | `FIL_fn_vLoadBMPWithoutInvertPicture` | by analogy |
+| `FUN_0044B8B0` | `FIL_fn_vLoadBMP` | by analogy |
+| `FUN_0044BA60` | `FIL_fn_vReadPNGData` | inferred |
+| `FUN_0044BA80` | `FIL_fn_vWritePNGData` | inferred |
+| `FUN_0044BAB0` | `FIL_fn_vSavePNG` | by analogy |
+| `FUN_0044BC10` | `FIL_fn_vLoadPNG` | by analogy |
+| `FUN_0044BF20` | `FIL_fn_vSaveJPG` | by analogy |
+| `FUN_0044C070` | `FIL_fn_vJPGErrorExit` | inferred |
+| `FUN_0044C090` | `FIL_fn_vLoadJPG` | by analogy |
+| `FUN_0044C300` | `FIL_fn_vLoadTGAWithoutInvertPicture` | by analogy |
+| `FUN_0044C330` | `FIL_fn_vLoadTGA` | by analogy |
+| `FUN_0044C8D0` | `FIL_fn_vSaveGF` | by analogy |
+| `FUN_0044CD10` | `FIL_fn_vLoadGFWithoutInvertPicture` | by analogy |
+| `FUN_0044CD40` | `FIL_fn_vLoadGF` | by analogy |
+| `FUN_0044CFD0` | `FIL_fn_vLoadGFFromConcatFile` | by analogy |
+| `FUN_0044DAD0` | `FIL_fn_vOpenMemFile` | inferred |
+| `FUN_0044DB10` | `FIL_fn_vCloseMemFile` | inferred |
+| `FUN_0044DB30` | `FIL_fn_ulReadMemFile` | inferred |
+| `FUN_0044DB80` | `FIL_fn_ulWriteMemFile` | inferred |
+| `FUN_0044DBD0` | `FIL_fn_vSeekMemFile` | inferred |
+| `tdstUnknown0044AF50` | `FIL_tdstPictureColor` | inferred |
+| `tdstUnknown0044AF50_` | `FIL_tdstPictureColor_` | inferred |
+| `tdstUnknown0044B760` | `FIL_tdstBMP` | inferred |
+| `tdstUnknown0044B760_` | `FIL_tdstBMP_` | inferred |
+| `tdstUnknown0044BAB0` | `FIL_tdstPNG` | inferred |
+| `tdstUnknown0044BAB0_` | `FIL_tdstPNG_` | inferred |
+| `tdstUnknown0044BF20` | `FIL_tdstJPG` | inferred |
+| `tdstUnknown0044BF20_` | `FIL_tdstJPG_` | inferred |
+| `tdstUnknown0044C330` | `FIL_tdstTGAFileHeader` | inferred |
+| `tdstUnknown0044C330_` | `FIL_tdstTGAFileHeader_` | inferred |
+| `tdstUnknown0044C3B0` | `FIL_tdstTGA` | inferred |
+| `tdstUnknown0044C3B0_` | `FIL_tdstTGA_` | inferred |
+| `tdstUnknown0044CD40` | `FIL_tdstRMGF` | inferred |
+| `tdstUnknown0044CD40_` | `FIL_tdstRMGF_` | inferred |
+| `p_ucUnknown14` | `p_ucIdentification` | inferred |
+| `ucUnknown4` | `ucNbLevels` | inferred |
+| `ucUnknownD` | `ucNbLevels` | inferred |
+| `lUnknown10` | `lFormat` | inferred |
+
+## Small modules: `GEO`, `COL`, `SCT`, `ISI`, `MOR`, `HIE`, `RAY`, `PLD`, `TXT`, `AGO`, `VIG`, `VID`
+
+| Old name | New name | Source |
+|---|---|---|
+| `FUN_0050CD80` | `GEO_lGetIndexedTrianglesNbFaces` | by analogy |
+| `FUN_0050F180` | `GEO_hGetGameMaterialOfIndexedElement` | by analogy |
+| `FUN_0050F0D0` | `GEO_hAllocTMPGeometricObjectWithEdges` | by analogy |
+| `FUN_0050ED10` | `GEO_fn_vInitBoundingVolumeMaterial` | Rayman 2 |
+| `FUN_0050EE20` | `GEO_xComputeSpriteRadius` | Rayman 2 |
+| `DAT_0078A9F8` | `GEO_g_hBoundingVolumeMaterial` | Rayman 2 |
+| `ucUnknown3F` | `ucNotUsed3F` | mechanical |
+| `ulUnknown40` | `ulNotUsed40` | mechanical |
+| `ulUnknown50` | `ulNotUsed50` | mechanical |
+| `FUN_00509940` | `COL_hAllocCollideObject` | by analogy |
+| `FUN_005099A0` | `COL_vInitCollideObject` | by analogy |
+| `FUN_00509DE0` | `COL_vComputeObjectListOfParallelBox` | by analogy |
+| `FUN_0053CB70` | `SCT_fn_vFirstInit` | by analogy |
+| `FUN_0053DE90` | `SCT_fn_vShowLights` | inferred |
+| `DAT_005BC500` | `SCT_g_lShowLights` | inferred |
+| `FUN_00521C00` | `ISI_fn_vColISIToRGBA32Root` | inferred |
+| `FUN_00521D30` | `ISI_fn_vColISIToRGBA32Square` | inferred |
+| `FUN_00521EC0` | `ISI_fn_vColISIToRGBA32Table` | inferred |
+| `FUN_00522480` | `ISI_fn_xGetNbVertexRLI` | by analogy |
+| `FUN_0053AD50` | `MOR_fn_vMorphTask` | inferred |
+| `FUN_00409000` | `HIE_fn_p_stGetInCamCoordsMatrix` | inferred |
+| `FUN_0040A8F0` | `HIE_fn_lIsSuperObjectValid` | inferred |
+| `FUN_0040B0B0` | `HIE_fn_vSetRenderOnNearPlane` | inferred |
+| `DAT_0073F098` | `RAY_gs_a10000_stColor` | inferred |
+| `FUN_0053B630` | `RAY_fn_vComputeLightMapU` | inferred |
+| `FUN_0053B750` | `RAY_fn_vFinishAllIPO` | inferred |
+| `DAT_006152F8` | `PLD_g_szActorName` | inferred |
+| `DAT_005AF33C` | `PLD_g_szActorBankName` | inferred |
+| `FUN_0042A430` | `PLD_fn_szGetActorName` | inferred |
+| `FUN_0042A460` | `PLD_fn_szGetActorBankName` | inferred |
+| `DAT_00879BE0` | `GAM_g_lNbLoadedLevels` | inferred |
+| `FUN_0042ACF0` | `PLD_fn_vLoadAnimationsOfActor` | inferred |
+| `FUN_0042AD30` | `PLD_fn_vUnloadAnimationsOfActor` | inferred |
+| `FUN_0042B580` | `PLD_fn_vUnloadActorsBanks` | inferred |
+| `FUN_0042B740` | `PLD_fn_szGetAreaName` | inferred |
+| `FUN_0042B7F0` | `PLD_fn_szAddMultiPlayer` | inferred |
+| `FUN_005410C0` | `TXT_fn_vInitFont` | inferred |
+| `DAT_0079CD00` | `g_a50_stRibbon` | inferred |
+| `DAT_0079CBC0` | `g_a8_stCirclingSprites` | inferred |
+| `DAT_006288C4` | `g_lNbCirclingSprites` | inferred |
+| `DAT_005BBD80` | `g_a16_fCirclingSpriteAngle` | inferred |
+| `DAT_005BBDC0` | `g_a16_fCirclingSpriteSize` | inferred |
+| `DAT_0062889C` | `g_iAGO2IsInitialized` | inferred |
+| `FUN_00510650` | `AGO_fn_vFreeBitmaps` | inferred |
+| `DAT_0080F320` | `VIG_g_szBankOfLanguage` | inferred |
+| `DAT_0080F420` | `VIG_g_szVignettesPath` | inferred |
+| `FUN_005410D0` | `VID_fn_vFirstInit` | by analogy |
+| `FUN_005411D0` | `VID_fn_vPlayVideoFile` | inferred |
+| `DAT_0080F024` | `gs_hStopVideo` | program's texts |
+| `DAT_0080F028` | `gs_p_stVideoTexture` | inferred |
+| `DAT_0080F030` | `gs_lVideoSoundVolume` | by analogy |
+| `DAT_0080F034` | `gs_ulVideoWidth` | inferred |
+| `DAT_0080F038` | `gs_ulVideoHeight` | inferred |
+| `DAT_0080F03C` | `gs_stVideoPlace` | inferred |
+| `DAT_0080F04C` | `gs_ucVideoIsFinished` | inferred |
+| `DAT_005C0258` | `gs_ulNbLettersOfEsc` | inferred |
+| `FUN_0040BB20` | `VIDSPE_fn_vPlayLoop` | inferred |
+| `FUN_0040BC70` | `VIDSPE_fn_vShowFrame` | inferred |
+| `FUN_0040BEF0` | `VIDSPE_fn_vFlip` | inferred |
+| `FUN_0040BFA0` | `VIDSPE_fn_vLoseTexture` | inferred |
+| `FUN_0040BFD0` | `VIDSPE_fn_vRestoreTexture` | inferred |
+| `FUN_0050CB60` | `fn_vSetVideosDataPath` | by analogy |
+| `FUN_0050CB80` | `fn_szGetVideosDataPath` | by analogy |
+| `FUN_004014A0` | `fn_vPumpWindowEvents` | inferred |

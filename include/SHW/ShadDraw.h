@@ -3,7 +3,7 @@
 #define SHW_SHADDRAW_H
 
 struct HIE_tdstSuperObject_;
-void FUN_004083F0(short hDevice);
+void SHW_fn_vFreeShadowBuffers(short hDevice);
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter);
 
 #endif

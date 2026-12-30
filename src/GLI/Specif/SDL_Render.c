@@ -503,7 +503,7 @@ static void fn_vColor(float *a4_x, unsigned long ulColor)
 /* a draw with the state as it is now */
 static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, unsigned char bScreen, unsigned char bColor)
 {
-    const GLI_tdstRenderStates *p_stRS = &DAT_008473A0;
+    const GLI_tdstRenderStates *p_stRS = &GLI_g_stRenderStates;
     tdstDrawState stState, *p_stLast;
     tdstCommand *p_stCommand;
     int i;
@@ -525,7 +525,7 @@ static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, u
         stState.stVertex.a4_lFlags[3] = p_stRS->lNormalizeNormals != 0;
         if (p_stRS->lLighting)
         {
-            stState.stVertex.stMaterial = DAT_008473E0;
+            stState.stVertex.stMaterial = GLI_g_stDeviceMaterial;
             fn_vColor(&stState.stVertex.stAmbient.xR, p_stRS->ulAmbientColor);
             stState.stVertex.a4_lTextureFlags[2] = p_stRS->lNbLights;
             memcpy(stState.a8_stLight, p_stRS->a8_stLight, p_stRS->lNbLights * sizeof(GLI_tdstDeviceLight));
@@ -542,8 +542,8 @@ static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, u
 
     for (i = 0; i < 2; i++)
     {
-        const GLI_tdstTextureStage *p_stStage = &DAT_00847440[i];
-        unsigned char bOn = DAT_00847440[0].lColorOp != GLI_C_lOpOff && p_stStage->lColorOp != GLI_C_lOpOff;
+        const GLI_tdstTextureStage *p_stStage = &GLI_g_a2_stTextureStage[i];
+        unsigned char bOn = GLI_g_a2_stTextureStage[0].lColorOp != GLI_C_lOpOff && p_stStage->lColorOp != GLI_C_lOpOff;
 
         stState.a2_stTexture[i].texture = bOn && p_stStage->p_stTexture != NULL ? p_stStage->p_stTexture : gs_p_stWhite;
         stState.a2_stTexture[i].sampler = fn_p_stGetSampler(p_stStage, i == 0 ? p_stRS->lMipFilter : GLI_C_lMipNone);
@@ -615,8 +615,8 @@ long GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, long lPass)
     long a2_lUV[2], i, j;
 
     for (j = 0; j < 2; j++)
-        a2_lUV[j] = DAT_00847440[j].lCoordinate >= 0 && DAT_00847440[j].lCoordinate < lNbSets
-            ? 6 + (lColor > 0) + 2 * DAT_00847440[j].lCoordinate : -1;
+        a2_lUV[j] = GLI_g_a2_stTextureStage[j].lCoordinate >= 0 && GLI_g_a2_stTextureStage[j].lCoordinate < lNbSets
+            ? 6 + (lColor > 0) + 2 * GLI_g_a2_stTextureStage[j].lCoordinate : -1;
     if (p_ulColor != NULL)
         p_ulColor += p_stBuffers->lFirstVertex;
     gs_bElementColor = p_ulColor != NULL || lColor > 0;
@@ -720,20 +720,20 @@ static void fn_vFill(const SDL_Rect *p_stRect, SDL_GPUTexture *p_stTexture, unsi
     GLI_tdstScreenVertex a4_stVertex[4];
     int i;
 
-    s_stStates = DAT_008473A0;
-    memcpy(a2_stStage, DAT_00847440, sizeof(a2_stStage));
-    DAT_008473A0.lCullMode = GLI_C_lCullNone;
-    DAT_008473A0.lAlphaTest = 0;
-    DAT_008473A0.lAlphaBlend = !bColor;
-    DAT_008473A0.lSrcBlend = GLI_C_lBlendZero;
-    DAT_008473A0.lDstBlend = GLI_C_lBlendOne;
-    DAT_008473A0.lZTest = DAT_008473A0.lZWriteEnable = bDepth;
-    DAT_008473A0.lZFunc = GLI_C_lDepthAlways;
-    DAT_008473A0.lMipFilter = GLI_C_lMipNone;
+    s_stStates = GLI_g_stRenderStates;
+    memcpy(a2_stStage, GLI_g_a2_stTextureStage, sizeof(a2_stStage));
+    GLI_g_stRenderStates.lCullMode = GLI_C_lCullNone;
+    GLI_g_stRenderStates.lAlphaTest = 0;
+    GLI_g_stRenderStates.lAlphaBlend = !bColor;
+    GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendZero;
+    GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendOne;
+    GLI_g_stRenderStates.lZTest = GLI_g_stRenderStates.lZWriteEnable = bDepth;
+    GLI_g_stRenderStates.lZFunc = GLI_C_lDepthAlways;
+    GLI_g_stRenderStates.lMipFilter = GLI_C_lMipNone;
     GLI_M_vSetTextureStage(0, GLI_C_lOpArg1, p_stTexture ? GLI_C_lArgTexture : GLI_C_lArgDiffuse, 0, GLI_C_lOpArg1, GLI_C_lArgDiffuse, 0);
-    DAT_00847440[0].lAddressU = DAT_00847440[0].lAddressV = GLI_C_lAddressClamp;
-    DAT_00847440[0].p_stTexture = p_stTexture;
-    DAT_00847440[1].lColorOp = GLI_C_lOpOff;
+    GLI_g_a2_stTextureStage[0].lAddressU = GLI_g_a2_stTextureStage[0].lAddressV = GLI_C_lAddressClamp;
+    GLI_g_a2_stTextureStage[0].p_stTexture = p_stTexture;
+    GLI_g_a2_stTextureStage[1].lColorOp = GLI_C_lOpOff;
     for (i = 0; i < 4; i++)
     {
         a4_stVertex[i].xU = i == 1 || i == 2 ? 1.0f : 0.0f;
@@ -745,8 +745,8 @@ static void fn_vFill(const SDL_Rect *p_stRect, SDL_GPUTexture *p_stTexture, unsi
         a4_stVertex[i].ulColor = ulColor | 0xFF000000;
     }
     GLI_fn_vDrawScreen(a4_stVertex, 4, 1);
-    DAT_008473A0 = s_stStates;
-    memcpy(DAT_00847440, a2_stStage, sizeof(a2_stStage));
+    GLI_g_stRenderStates = s_stStates;
+    memcpy(GLI_g_a2_stTextureStage, a2_stStage, sizeof(a2_stStage));
 }
 
 /* the part of the target in the viewport */
@@ -837,8 +837,8 @@ void GLI_fn_vReleaseTexture(SDL_GPUTexture *p_stTexture)
     if (gs_stCommands.ulNumber)
         fn_vSubmit();
     for (i = 0; i < 2; i++)
-        if (DAT_00847440[i].p_stTexture == p_stTexture)
-            DAT_00847440[i].p_stTexture = NULL;
+        if (GLI_g_a2_stTextureStage[i].p_stTexture == p_stTexture)
+            GLI_g_a2_stTextureStage[i].p_stTexture = NULL;
     SDL_ReleaseGPUTexture(gs_p_stDevice, p_stTexture);
 }
 

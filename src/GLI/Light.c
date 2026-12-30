@@ -311,7 +311,7 @@ void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, long lNewType)
 }
 
 /* 0x004173C0 */
-void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor)
+void GLI_vSendObjectToAmbientLight(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor)
 {
     switch (p_stLight->ucIsAlpha)
     {
@@ -328,47 +328,47 @@ void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstCol
     }
 }
 
-struct GLI_tdstLight_ GLI_g_stUnknown00847880;
+struct GLI_tdstLight_ GLI_g_stIndividualParallelLight;
 
-struct GLI_tdstLight_ GLI_g_stUnknown008479A0;
+struct GLI_tdstLight_ GLI_g_stIndividualAmbientLight;
 
 /* 0x004176E0 */
-void FUN_004176E0(struct GLD_tdstViewportAttributes_ *_p_stVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor)
+void GLI_fn_vAddIndividualLighting(struct GLD_tdstViewportAttributes_ *_p_stVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor)
 {
 
-    GLI_g_stUnknown008479A0.lTypeOfLight = GLI_C_lAmbientLight;
-    MAT_fn_vSetIdentity(&GLI_g_stUnknown008479A0.stMatrix);
-    GLI_g_stUnknown008479A0.b_lOnOff = 1;
-    GLI_g_stUnknown008479A0.stColor.xR = _p_stAmbientColor->xX;
-    GLI_g_stUnknown008479A0.stColor.xG = _p_stAmbientColor->xY;
-    GLI_g_stUnknown008479A0.stColor.xB = _p_stAmbientColor->xZ;
-    GLI_g_stUnknown008479A0.stColor.xA = 0.0f;
-    GLI_g_stUnknown008479A0.stZBuffer.p_xZBufferMap = NULL;
-    GLI_g_stUnknown008479A0.bValid = 1;
-    GLI_g_stUnknown008479A0.bIsPainting = 0;
-    GLI_g_stUnknown008479A0.bCreatesShadows = 0;
-    GLI_vSetObjectLighted(&GLI_g_stUnknown008479A0, 2);
+    GLI_g_stIndividualAmbientLight.lTypeOfLight = GLI_C_lAmbientLight;
+    MAT_fn_vSetIdentity(&GLI_g_stIndividualAmbientLight.stMatrix);
+    GLI_g_stIndividualAmbientLight.b_lOnOff = 1;
+    GLI_g_stIndividualAmbientLight.stColor.xR = _p_stAmbientColor->xX;
+    GLI_g_stIndividualAmbientLight.stColor.xG = _p_stAmbientColor->xY;
+    GLI_g_stIndividualAmbientLight.stColor.xB = _p_stAmbientColor->xZ;
+    GLI_g_stIndividualAmbientLight.stColor.xA = 0.0f;
+    GLI_g_stIndividualAmbientLight.stZBuffer.p_xZBufferMap = NULL;
+    GLI_g_stIndividualAmbientLight.bValid = 1;
+    GLI_g_stIndividualAmbientLight.bIsPainting = 0;
+    GLI_g_stIndividualAmbientLight.bCreatesShadows = 0;
+    GLI_vSetObjectLighted(&GLI_g_stIndividualAmbientLight, 2);
     if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
         return;
-    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stUnknown008479A0;
-    GLI_g_stUnknown00847880.lTypeOfLight = GLI_C_lParallelLight;
-    MAT_fn_vSetIdentity(&GLI_g_stUnknown00847880.stMatrix);
-    GLI_g_stUnknown00847880.stMatrix.stTransformMatrix.stCol_2.xX = _p_stDirection->xX;
-    GLI_g_stUnknown00847880.stMatrix.stTransformMatrix.stCol_2.xY = _p_stDirection->xY;
-    GLI_g_stUnknown00847880.stMatrix.stTransformMatrix.stCol_2.xZ = _p_stDirection->xZ;
-    GLI_g_stUnknown00847880.b_lOnOff = 1;
-    GLI_g_stUnknown00847880.stColor.xR = _p_stColor->xX;
-    GLI_g_stUnknown00847880.stColor.xG = _p_stColor->xY;
-    GLI_g_stUnknown00847880.stColor.xB = _p_stColor->xZ;
-    GLI_g_stUnknown00847880.stColor.xA = 0.0f;
-    GLI_g_stUnknown00847880.stZBuffer.p_xZBufferMap = NULL;
-    GLI_g_stUnknown00847880.bValid = 1;
-    GLI_g_stUnknown00847880.bIsPainting = 0;
-    GLI_g_stUnknown00847880.bCreatesShadows = 0;
-    GLI_vSetObjectLighted(&GLI_g_stUnknown00847880, 2);
+    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stIndividualAmbientLight;
+    GLI_g_stIndividualParallelLight.lTypeOfLight = GLI_C_lParallelLight;
+    MAT_fn_vSetIdentity(&GLI_g_stIndividualParallelLight.stMatrix);
+    GLI_g_stIndividualParallelLight.stMatrix.stTransformMatrix.stCol_2.xX = _p_stDirection->xX;
+    GLI_g_stIndividualParallelLight.stMatrix.stTransformMatrix.stCol_2.xY = _p_stDirection->xY;
+    GLI_g_stIndividualParallelLight.stMatrix.stTransformMatrix.stCol_2.xZ = _p_stDirection->xZ;
+    GLI_g_stIndividualParallelLight.b_lOnOff = 1;
+    GLI_g_stIndividualParallelLight.stColor.xR = _p_stColor->xX;
+    GLI_g_stIndividualParallelLight.stColor.xG = _p_stColor->xY;
+    GLI_g_stIndividualParallelLight.stColor.xB = _p_stColor->xZ;
+    GLI_g_stIndividualParallelLight.stColor.xA = 0.0f;
+    GLI_g_stIndividualParallelLight.stZBuffer.p_xZBufferMap = NULL;
+    GLI_g_stIndividualParallelLight.bValid = 1;
+    GLI_g_stIndividualParallelLight.bIsPainting = 0;
+    GLI_g_stIndividualParallelLight.bCreatesShadows = 0;
+    GLI_vSetObjectLighted(&GLI_g_stIndividualParallelLight, 2);
     if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
         return;
-    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stUnknown00847880;
+    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stIndividualParallelLight;
 }
 
 MTH_tdxReal GLI_fn_xFogGetNear(struct GLI_tdstLight_ *p_stLight)

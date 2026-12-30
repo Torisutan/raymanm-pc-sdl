@@ -124,13 +124,13 @@ char *FUN_0050cab0(void)
 }
 
 /* 0x0050CB60 */
-void FUN_0050CB60(char *p_szPath)
+void fn_vSetVideosDataPath(char *p_szPath)
 {
     strcpy(FIL_PATH_BUFFER(13), p_szPath);
 }
 
 /* 0x0050CB80 */
-char *FUN_0050CB80(void)
+char *fn_szGetVideosDataPath(void)
 {
     return FIL_PATH_BUFFER(13);
 }

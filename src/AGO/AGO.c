@@ -263,7 +263,7 @@ void *g_pHeatSFXMaterial = NULL;
 extern void FUN_00519c00(void);
 extern void LUM_vInit(void);
 extern void FUN_0051a230(void);
-extern void FUN_00510650(void);
+extern void AGO_fn_vFreeBitmaps(void);
 
 float AGO2_g_pfCosTable[512];
 
@@ -283,7 +283,7 @@ void AGO_vInit(void)
     FUN_00519c00();
     InitGauges();
     InitIcones();
-    FUN_00510650();
+    AGO_fn_vFreeBitmaps();
     FUN_0051a270();
     AGO_vTrianglesInit();
     LUM_vInit();
@@ -515,7 +515,7 @@ void InitIcones(void)
 AGO_Bitmap g_stTheBitmaps[20];
 
 /* 0x00510650 */
-void FUN_00510650(void)
+void AGO_fn_vFreeBitmaps(void)
 {
     static unsigned char bFirstTime = 1;
     int k;
@@ -685,7 +685,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
 {
     int i;
 
-    FUN_0040E890();
+    GLI_fn_vDisableMipMapping();
     for (i = MAX_ICONES - 1; i >= 0; i--)
     {
         if (i == AGO_g_iIndexOfClippedSprite)
@@ -706,7 +706,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
         if (i == AGO_g_iIndexOfClippedSprite)
             GAM_fn_vResetClipFixObject(p_stVpt);
     }
-    FUN_0040E8B0();
+    GLI_fn_vEnableMipMapping();
     GLI_g_AnimatedTextureToUse = 0;
 }
 
@@ -794,7 +794,7 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
     void *NextTexture;
 
     GLI_vPrepareDisplayingAGOs(_p_stViewport);
-    FUN_00429680();
+    GLI_fn_vResetAGOLights();
     GLI_g_AnimatedTextureToUse = NULL;
     AGO2_vDisplayAllParts(_p_stViewport);
     FUN_00519dc0(_p_stViewport);
@@ -863,7 +863,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
     static int LastFrozen = 0;
 
     GLI_vPrepareDisplayingAGOs(_p_stViewport);
-    FUN_00429680();
+    GLI_fn_vResetAGOLights();
 
     g_ffFrameTime = AGO_fGetTimeInSeconds();
     if (g_ffLastFrameTime != MTH_C_ZERO)
@@ -1129,7 +1129,7 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
         }
         else if ((p->ulType & 0xf0000000) == 0x70000000)
         {
-            FUN_0041AA40((MTH3D_tdstVector *)p->a3_fPosition, (MTH3D_tdstVector *)p->a3_fDirection, p->VisualMaterial, p->fScale[0], _p_stViewport, (double)p->AnimTime, 1, 0.0f, 0.0f);
+            GLI_fn_vDrawSegment((MTH3D_tdstVector *)p->a3_fPosition, (MTH3D_tdstVector *)p->a3_fDirection, p->VisualMaterial, p->fScale[0], _p_stViewport, (double)p->AnimTime, 1, 0.0f, 0.0f);
         }
         else if ((p->ulType & 0xf0000000) == 0x80000000)
         {
@@ -1209,7 +1209,7 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
                 NewPos.xX += (double)VX.xX * dx + VY.xX * dy;
                 NewPos.xY += (double)VX.xY * dx + VY.xY * dy;
                 NewPos.xZ += (double)VX.xZ * dx + VY.xZ * dy;
-                FUN_0041AA40(&OldModifiedPos, &NewPos, p->VisualMaterial, p->fScale[0], _p_stViewport, (double)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
+                GLI_fn_vDrawSegment(&OldModifiedPos, &NewPos, p->VisualMaterial, p->fScale[0], _p_stViewport, (double)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
                 MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
             }
         }
@@ -2600,27 +2600,27 @@ typedef struct tdstRibbon_
     void *hMaterial;
     float fSize;
 } tdstRibbon;
-tdstRibbon DAT_0079CD00[50];
+tdstRibbon g_a50_stRibbon[50];
 typedef struct tdstCirclingSprites_
 {
     MTH3D_tdstVector stPosition;
     long lNb;
     void *hMaterial;
 } tdstCirclingSprites;
-tdstCirclingSprites DAT_0079CBC0[8];
-long DAT_006288C4 = 0;
-float DAT_005BBD80[16] =
+tdstCirclingSprites g_a8_stCirclingSprites[8];
+long g_lNbCirclingSprites = 0;
+float g_a16_fCirclingSpriteAngle[16] =
 {
     0.0f, 3.1415927f, 1.5707964f, 4.712389f, 0.7853982f, 3.926991f, 2.3561945f, 5.4977875f,
     0.3926991f, 3.5342917f, 2.7488937f, 1.1780972f, 1.9634955f, 5.8904862f, 4.31969f, 5.105088f
 };
-float DAT_005BBDC0[16] =
+float g_a16_fCirclingSpriteSize[16] =
 {
     0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f,
     0.125f, 0.135f, 0.115f, 0.145f, 0.125f, 0.133f, 0.115f, 0.115f
 };
 
-int DAT_0062889C = 0;
+int g_iAGO2IsInitialized = 0;
 
 /* 0x00514EE0 */
 void FUN_00514ee0(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
@@ -2854,9 +2854,9 @@ void AGO_vAddParticle(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MT
     float scale;
     g_AGO_AnimTimeScale = 1.0f;
     g_AGO_AnimTimeLag = 0;
-    if (!DAT_0062889C)
+    if (!g_iAGO2IsInitialized)
     {
-        DAT_0062889C = 1;
+        g_iAGO2IsInitialized = 1;
         AGO2_vFirstInitAndRegisterAGO2Types();
     }
     Copy_a3f_Array(Pos, p_stPosition);
@@ -4312,7 +4312,7 @@ void FUN_00519c00(void)
     unsigned long i;
 
     for (i = 0; i < 50; i++)
-        DAT_0079CD00[i].ulNbPoints = 0;
+        g_a50_stRibbon[i].ulNbPoints = 0;
 }
 
 /* 0x00519D10 */
@@ -4325,7 +4325,7 @@ void FUN_00519d10(void)
 
     for (i = 0; i < 50; i++)
     {
-        p_stRibbon = &DAT_0079CD00[i];
+        p_stRibbon = &g_a50_stRibbon[i];
         if (p_stRibbon->ulNbPoints != 0)
         {
             j = 0;
@@ -4360,7 +4360,7 @@ void FUN_00519c20(unsigned long ulRibbon, float *p_fPosition, void *hMaterial, f
     if (ulRibbon > 50)
         return;
 
-    p_stRibbon = &DAT_0079CD00[ulRibbon];
+    p_stRibbon = &g_a50_stRibbon[ulRibbon];
     p_stRibbon->hMaterial = hMaterial;
     if ((p_stRibbon->ulNbPoints != 0)
         && (p_stRibbon->a_fPoint[p_stRibbon->ulNbPoints - 1][0] == p_fPosition[0])
@@ -4405,16 +4405,16 @@ void FUN_00519dc0(GLD_tdstViewportAttributes *_p_stViewport)
     GLI_vEndWorldSprites();
     for (i = 0; i < 50; i++)
     {
-        if (DAT_0079CD00[i].ulNbPoints > 1)
+        if (g_a50_stRibbon[i].ulNbPoints > 1)
         {
-            fStep = 150.0f / (double)DAT_0079CD00[i].ulNbPoints;
+            fStep = 150.0f / (double)g_a50_stRibbon[i].ulNbPoints;
             GLI_vSetGlobalAlpha(200.0f);
-            for (j = 0; j < DAT_0079CD00[i].ulNbPoints - 1; j++)
+            for (j = 0; j < g_a50_stRibbon[i].ulNbPoints - 1; j++)
             {
-                if (j == DAT_0079CD00[i].ulNbPoints - 2)
-                    FUN_0041AA40((MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j], (MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j + 1], DAT_0079CD00[i].hMaterial, DAT_0079CD00[i].fSize, _p_stViewport, 1.0f, 0, (double)j * fStep, 0.0f);
+                if (j == g_a50_stRibbon[i].ulNbPoints - 2)
+                    GLI_fn_vDrawSegment((MTH3D_tdstVector *)g_a50_stRibbon[i].a_fPoint[j], (MTH3D_tdstVector *)g_a50_stRibbon[i].a_fPoint[j + 1], g_a50_stRibbon[i].hMaterial, g_a50_stRibbon[i].fSize, _p_stViewport, 1.0f, 0, (double)j * fStep, 0.0f);
                 else
-                    FUN_0041AA40((MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j], (MTH3D_tdstVector *)DAT_0079CD00[i].a_fPoint[j + 1], DAT_0079CD00[i].hMaterial, DAT_0079CD00[i].fSize, _p_stViewport, 1.0f, 0, (double)j * fStep, ((double)j + 1.0f) * fStep);
+                    GLI_fn_vDrawSegment((MTH3D_tdstVector *)g_a50_stRibbon[i].a_fPoint[j], (MTH3D_tdstVector *)g_a50_stRibbon[i].a_fPoint[j + 1], g_a50_stRibbon[i].hMaterial, g_a50_stRibbon[i].fSize, _p_stViewport, 1.0f, 0, (double)j * fStep, ((double)j + 1.0f) * fStep);
             }
         }
     }
@@ -4504,7 +4504,7 @@ void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites
 
     for (i = 0; i < p_stGroup->lNb; i++)
     {
-        fAngle = (double)g_ffFrameTime * 5.0f + DAT_005BBD80[i];
+        fAngle = (double)g_ffFrameTime * 5.0f + g_a16_fCirclingSpriteAngle[i];
         stPosition.xX = cos(fAngle) + p_stGroup->stPosition.xX;
         stPosition.xY = sin(fAngle) + p_stGroup->stPosition.xY;
         stPosition.xZ = p_stGroup->stPosition.xZ + 0.5f;
@@ -4515,7 +4515,7 @@ void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites
         lRow = lFrame >> 2;
         fU = (double)(lFrame - lRow * 4) * 0.25f;
         fV = (double)lRow * 0.25f;
-        GLI_vDrawWorldSpriteWithUVsOpt(&stPosition, p_stGroup->hMaterial, DAT_005BBDC0[i], DAT_005BBDC0[i], fU, fV, fU + 0.25f, fV + 0.25f, _p_stViewport, 1);
+        GLI_vDrawWorldSpriteWithUVsOpt(&stPosition, p_stGroup->hMaterial, g_a16_fCirclingSpriteSize[i], g_a16_fCirclingSpriteSize[i], fU, fV, fU + 0.25f, fV + 0.25f, _p_stViewport, 1);
     }
 }
 
@@ -4526,14 +4526,14 @@ void FUN_0051a1e0(GLD_tdstViewportAttributes *_p_stViewport)
 
     GLI_vEndWorldSprites();
     GLI_vSetGlobalAlpha(255.0f);
-    for (i = 0; i < DAT_006288C4; i++)
-        FUN_0051a0c0(_p_stViewport, &DAT_0079CBC0[i]);
+    for (i = 0; i < g_lNbCirclingSprites; i++)
+        FUN_0051a0c0(_p_stViewport, &g_a8_stCirclingSprites[i]);
 }
 
 /* 0x0051A230 */
 void FUN_0051a230(void)
 {
-    DAT_006288C4 = 0;
+    g_lNbCirclingSprites = 0;
 }
 
 /* 0x00519ED0 */
@@ -4556,13 +4556,13 @@ void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance)
 /* 0x0051A060 */
 void FUN_0051a060(MTH3D_tdstVector *p_stPosition, void *hMaterial, long lNb)
 {
-    if ((DAT_006288C4 < 8) && (lNb > 0))
+    if ((g_lNbCirclingSprites < 8) && (lNb > 0))
     {
-        MTH3D_M_vCopyVector(&DAT_0079CBC0[DAT_006288C4].stPosition, p_stPosition);
+        MTH3D_M_vCopyVector(&g_a8_stCirclingSprites[g_lNbCirclingSprites].stPosition, p_stPosition);
         if (lNb > 16)
             lNb = 16;
-        DAT_0079CBC0[DAT_006288C4].lNb = lNb;
-        DAT_0079CBC0[DAT_006288C4].hMaterial = hMaterial;
-        DAT_006288C4++;
+        g_a8_stCirclingSprites[g_lNbCirclingSprites].lNb = lNb;
+        g_a8_stCirclingSprites[g_lNbCirclingSprites].hMaterial = hMaterial;
+        g_lNbCirclingSprites++;
     }
 }

@@ -86,11 +86,11 @@ MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(COL_tdstBoundingSphere *_hBounding
 struct GMT_tdstGameMaterial_;
 void COL_vGetGameMaterialOfIndexedTriangles(COL_tdstCollideObject *hObject, short hElement, struct GMT_tdstGameMaterial_ **p_hMaterial);
 
-COL_tdstCollideObject *FUN_00509940(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
-void FUN_005099A0(COL_tdstCollideObject *hObject);
+COL_tdstCollideObject *COL_hAllocCollideObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void COL_vInitCollideObject(COL_tdstCollideObject *hObject);
 void COL_vCreateObjectListOfParallelBox(COL_tdstCollideObject *hObject, ACP_tdxIndex xNumberOfParallelBoxes);
 void COL_vComputeObjectParallelBox(COL_tdstCollideObject *hObject, ACP_tdxIndex xParallelBox);
-void FUN_00509DE0(COL_tdstCollideObject *hObject);
+void COL_vComputeObjectListOfParallelBox(COL_tdstCollideObject *hObject);
 void COL_vEndModifyObject(COL_tdstCollideObject *hObject);
 ACP_tdxIndex COL_xGetElementType(COL_tdstCollideObject *hObject, ACP_tdxIndex xElement);
 void COL_vSetPointOfObject(COL_tdstCollideObject *hObject, MTH3D_tdstVector *p_stPoint, ACP_tdxIndex xIndexOfPoint);

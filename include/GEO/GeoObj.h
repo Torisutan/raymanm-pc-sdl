@@ -73,13 +73,13 @@ typedef struct GEO_tdstGeometricObject_
     MTH3D_tdstVector                xBoudingSphereCenter;
     GEO_tdstDoubledIndex            *d_stListOfEdgesDI;
     ACP_tdxIndex                    xNbEdgesDI;
-    unsigned char                   ucUnknown3E;
-    unsigned char                   ucUnknown3F;
-    unsigned long                   ulUnknown40;
+    unsigned char                   ucDrawnWithEdges;
+    unsigned char                   ucNotUsed3F;
+    unsigned long                   ulNotUsed40;
     long                            bUsedForShadowDrawing;
     long                            bUsedForShadowCreating;
     unsigned long                   bIsStatic;
-    unsigned long                   ulUnknown50;
+    unsigned long                   ulNotUsed50;
 } GEO_tdstGeometricObject ;
 
 GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
@@ -193,4 +193,4 @@ extern void GEO_vTurnLookAt ( GEO_tdstGeometricObject *p_stObj,
                                          struct MAT_tdstTransformation_ * p_stCurrentMatrix) ;
 ACP_tdxBool GEO_bIsLookAt (GEO_tdstGeometricObject *p_stObj) ;
 
-GMT_tdxHandleToGameMaterial FUN_0050F180(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex);
+GMT_tdxHandleToGameMaterial GEO_hGetGameMaterialOfIndexedElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex);

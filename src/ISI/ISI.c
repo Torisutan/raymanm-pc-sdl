@@ -141,7 +141,7 @@ float *ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 }
 
 /* 0x00522480 */
-short FUN_00522480(void* _hISI)
+short ISI_fn_xGetNbVertexRLI(void* _hISI)
 {
     return ((ISI_tdstISI*)_hISI)->d_stISILOD->xNbVertexRLI;
 }

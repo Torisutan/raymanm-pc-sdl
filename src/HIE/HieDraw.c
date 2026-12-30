@@ -38,13 +38,13 @@ ACP_tdxBool bViewingInMirror;
 #include "HIE/HieMtStk.h"
 
 extern unsigned char g_ucCurrentViewport;
-struct IPO_tdstInstanciatedPhysicalObject_ *DAT_007D1168;
-long DAT_005C0248 = 0;
+struct IPO_tdstInstanciatedPhysicalObject_ *HIE_g_p_stCurrentIPO;
+long HIE_g_lCurrentDisplayPriority = 0;
 
 /* 0x00409B20 */
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
 {
-    return FUN_00409000();
+    return HIE_fn_p_stGetInCamCoordsMatrix();
 }
 
 /* 0x00409B30 */
@@ -64,7 +64,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
     HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
 
     if (_hSprObj->ulFlags & 0x80000)
-        FUN_00416990(1, _hSprObj->ulOutlineColor, 0.5f);
+        GLI_fn_vSetDrawWithEdges(1, _hSprObj->ulOutlineColor, 0.5f);
     if (_lCullingResult != GEO_C_lCullingOut)
     {
         if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ))
@@ -105,7 +105,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
         }
     }
     if (_hSprObj->ulFlags & 0x80000)
-        FUN_00416990(0, _hSprObj->ulOutlineColor, 0.5f);
+        GLI_fn_vSetDrawWithEdges(0, _hSprObj->ulOutlineColor, 0.5f);
     HIE_fn_bPopMatrix();
     HIE_fn_bPopOnCameraMatrixStack();
 }
@@ -307,7 +307,7 @@ void HIE_fn_vSendCharacterToViewport
     {
 
         if (_hSprObj->ulFlags & 0x80000)
-            FUN_00416990(1, _hSprObj->ulOutlineColor, 0.5f);
+            GLI_fn_vSetDrawWithEdges(1, _hSprObj->ulOutlineColor, 0.5f);
         ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter (_hSprObj, &ucIndex1, &ucIndex2, &xPercent) ;
         HIE_vSetCharactereRLI ( ucNbRLIUse, ucIndex1, ucIndex2, xPercent ) ;
         fn_v3dDataUpdateLightCounter(_hSprObj);
@@ -327,7 +327,7 @@ void HIE_fn_vSendCharacterToViewport
                 GLI_xSetViewportLightsOnOff(0);
             else if (GAM_g_eEdition == GAM_eRaymanArena)
                 GLI_xSetViewportLightsOnOff(1);
-            FUN_004176E0(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
+            GLI_fn_vAddIndividualLighting(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
         }
         else if ((GAM_g_eEdition == GAM_eRaymanArena) && (ucNbRLIUse == 0))
             GLI_xSetViewportLightsOnOff(1);
@@ -366,7 +366,7 @@ void HIE_fn_vSendCharacterToViewport
         HIE_vSetCharactereRLI ( 0, 0, 0, 0 ) ;
         fn_vPutBackOldGeometricObjectsBeforeAnimPlayer();
         if (_hSprObj->ulFlags & 0x80000)
-            FUN_00416990(0, _hSprObj->ulOutlineColor, 0.5f);
+            GLI_fn_vSetDrawWithEdges(0, _hSprObj->ulOutlineColor, 0.5f);
     }
     if( ulCustomBit & GAM_C_CustBitUsesTransparencyZone )
     {
@@ -588,7 +588,7 @@ void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsi
 }
 
 /* 0x0040B0B0 */
-void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj)
+void HIE_fn_vSetRenderOnNearPlane(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_tdstSuperObject *hChild;
     long i;
@@ -607,7 +607,7 @@ void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj)
     }
     _hSprObj->ulFlags |= HIE_C_Flag_ulRenderOnNearPlane;
     HIE_M_ForEachChildOf(_hSprObj, hChild, i)
-        FUN_0040B0B0(hChild);
+        HIE_fn_vSetRenderOnNearPlane(hChild);
 }
 
 /* 0x0040B110 */
@@ -627,8 +627,8 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     ACP_tdxHandleToRadiosity hRLI;
 
     GLI_vSetLensFlareRef(_hSprObj);
-    DAT_007D1168 = NULL;
-    DAT_005C0248 = 0;
+    HIE_g_p_stCurrentIPO = NULL;
+    HIE_g_lCurrentDisplayPriority = 0;
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
     fCullingTransparency = GEO_xGetZFarTransparencyLevel();
     GLI_vSetGlobalAlpha( fCullingTransparency * HIE_fn_fGetSuperObjectTransparenceLevel(_hSprObj) );
@@ -640,7 +640,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     {
         hBV = PO_fn_hGetBoundingVolume(HIE_fn_hGetSuperObjectObject(_hSprObj));
         if ((HIE_M_hGetSuperObjectFather(_hSprObj)->ulTypeOfLinkedObject == HIE_C_ulActor) && (HIE_M_hGetSuperObjectFather(_hSprObj)->ulFlags & HIE_C_Flag_ulRenderOnNearPlane))
-            FUN_0040B0B0(HIE_M_hGetSuperObjectFather(_hSprObj));
+            HIE_fn_vSetRenderOnNearPlane(HIE_M_hGetSuperObjectFather(_hSprObj));
         MTH3D_M_vCopyVector(&stCenter, COL_fn_pGetMinPointOfParallelBox(hBV));
         xRadius = COL_fn_xGetRadiusOfBoundingSphere(hBV);
         hVS = PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(_hSprObj));
@@ -666,7 +666,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
             else
             {
                 if ((hBV == NULL) && (hBBox == NULL))
-                    FUN_00416870(_hVpt, hVS, &stCenter, _lDrawMask);
+                    GLI_fn_vSendVisualSetWithoutCameraMatrix(_hVpt, hVS, &stCenter, _lDrawMask);
                 else
                     GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, xRadius, _lDrawMask);
             }
@@ -674,7 +674,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
         else
         {
             if ((hBV == NULL) && (hBBox == NULL))
-                FUN_00416870(_hVpt, hVS, &stCenter, _lDrawMask);
+                GLI_fn_vSendVisualSetWithoutCameraMatrix(_hVpt, hVS, &stCenter, _lDrawMask);
             else
                 GLI_lSendVisualSetToViewportBV2(_hVpt, hVS, &stCenter, xRadius, _lDrawMask);
         }
@@ -685,8 +685,8 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
         MTH3D_M_vCopyVector(&stCenter, COL_fn_pGetMinPointOfParallelBox(hBV));
         xRadius = COL_fn_xGetRadiusOfBoundingSphere(hBV);
         hIPO = HIE_fn_hGetSuperObjectObject(_hSprObj);
-        DAT_007D1168 = hIPO;
-        DAT_005C0248 = _hSprObj->lDisplayPrioriry;
+        HIE_g_p_stCurrentIPO = hIPO;
+        HIE_g_lCurrentDisplayPriority = _hSprObj->lDisplayPrioriry;
         hRLI = IPO_fn_hGetRadiosity(hIPO);
         IPO_fn_vComputeRadiosity(hIPO);
         GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, hRLI);

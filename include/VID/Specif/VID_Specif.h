@@ -6,7 +6,7 @@ void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume);
 void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume);
 void VIDSPE_fn_vPause(unsigned char bPause);
 
-void FUN_0040BFA0(void);
-void FUN_0040BFD0(void);
+void VIDSPE_fn_vLoseTexture(void);
+void VIDSPE_fn_vRestoreTexture(void);
 
 #endif

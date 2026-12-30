@@ -38,7 +38,7 @@ void  fn_vSetEngineDLLPath(char *szDirectory);
 extern unsigned char g_ucFILModuleId;
 
 char *FUN_0050cab0(void);
-void FUN_0050CB60(char *p_szPath);
-char *FUN_0050CB80(void);
+void fn_vSetVideosDataPath(char *p_szPath);
+char *fn_szGetVideosDataPath(void);
 
 #endif

@@ -21,9 +21,9 @@ void GLI_vCompressTex1555(struct GLI_tdstTexture_ *p_stTexture, unsigned long *p
 struct GLI_tdstMaterial_;
 long TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture);
 long TEX_fn_lGetTextureRealWidth(struct GLI_tdstTexture_ *p_stTexture);
-void FUN_00424CC0(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
-void FUN_00424CD0(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
-char *FUN_00424CE0(void);
+void TEX_vSetTextureLoadPriority(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
+void TEX_vSetTextureIsLightMap(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
+char *GLI_fn_szGetTexturesPath(void);
 struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
 
 extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;

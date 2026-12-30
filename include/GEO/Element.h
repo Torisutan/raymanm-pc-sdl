@@ -71,15 +71,15 @@ typedef struct GEO_tdstElementIndexedTriangles_
   ACP_tdxIndex					*d_stListOfIndexUsedByThisElement;
   ACP_tdxIndex					xNumberOfIndexsUsed;
 		ACP_tdxIndex			xIndexOfParallelBox;
-  unsigned long					ulUnknown2C;
+  unsigned long					p_vBuffers;
   unsigned char					bVisibleInPortal;
-  unsigned char					ucUnknown31;
-  ACP_tdxIndex					xUnknown32;
-  ACP_tdxIndex					*a2_d_xUnknown34[2];
+  unsigned char					ucIsOpaque;
+  ACP_tdxIndex					xNbOptimizedVertices;
+  ACP_tdxIndex					*a2_d_xOptimizedVertexIndex[2];
   ACP_tdxIndex					xNbStripIndices;
   ACP_tdxIndex					xNbListIndices;
-  ACP_tdxIndex					*a2_d_xUnknown40[2];
-  unsigned long					ulUnknown48;
+  ACP_tdxIndex					*a2_d_xOptimizedFaceIndex[2];
+  unsigned long					ulLayerMode;
 } GEO_tdstElementIndexedTriangles ;
 
 
@@ -382,5 +382,5 @@ GMT_tdxHandleToGameMaterial GEO_vGetGameMaterialOfIndexedCone(
 
 GEO_tdstElementSpheres *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages);
-long FUN_0050CD80(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
+long GEO_lGetIndexedTrianglesNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
 GEO_tdstElementAlignedBoxes *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);

@@ -164,7 +164,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
         GEO_vGetPointOfObject(hHandleOfGometricMirror, &a4_stPoint[i], xPointIndex);
     }
     MAT_fn_vCompose(&stMatrix, hGlobalMatrixOfCamera, hGlobalMatrixOfMirror);
-    FUN_00424ED0(4, a4_stPoint, a4_stCamPoint, &stMatrix);
+    GLI_fn_vTransformPoints(4, a4_stPoint, a4_stCamPoint, &stMatrix);
 
     xZMin = pstCamera->xFar;
     for ( i = 0 ; i < 4 ; i++ )
@@ -187,7 +187,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
 
     if ( bAllInFront )
     {
-        FUN_00424DD0(pstCamera, 4, a4_stCamPoint, a5_stProjPoint);
+        GLI_fn_vProjectPoints(pstCamera, 4, a4_stCamPoint, a5_stProjPoint);
         xMinX = xClipRight;
         xMaxX = xClipLeft;
         xMinY = xClipBottom;
@@ -237,7 +237,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
                 }
             }
         }
-        FUN_00424DD0(pstCamera, xNbPoints, a5_stClipPoint, a5_stProjPoint);
+        GLI_fn_vProjectPoints(pstCamera, xNbPoints, a5_stClipPoint, a5_stProjPoint);
         xMinX = xClipRight;
         xMaxX = xClipLeft;
         xMinY = xClipBottom;

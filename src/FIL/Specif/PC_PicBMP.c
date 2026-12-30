@@ -36,16 +36,16 @@ typedef struct
 } FIL_tdstPcBmpHeader;
 #pragma pack(pop)
 
-typedef struct tdstUnknown0044B760_
+typedef struct FIL_tdstBMP_
 {
     FIL_tdstPcBmpHeader stHeader;
     unsigned char *p_ucBitMap;
-} tdstUnknown0044B760;
+} FIL_tdstBMP;
 
 /* 0x0044B760 */
-void FUN_0044B760(char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vSaveBMP(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    tdstUnknown0044B760 stBmp;
+    FIL_tdstBMP stBmp;
     FILE *p_stFile;
     long x, y;
 
@@ -78,21 +78,21 @@ void FUN_0044B760(char *p_szFileName, FIL_tdstGF *p_stGF)
     }
 }
 
-extern void FUN_0044B8B0(char *, char *, FIL_tdstGF *);
+extern void FIL_fn_vLoadBMP(char *, char *, FIL_tdstGF *);
 
 /* 0x0044B880 */
-void FUN_0044B880(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadBMPWithoutInvertPicture(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    FUN_0044B8B0(p_szPath, p_szFileName, p_stGF);
+    FIL_fn_vLoadBMP(p_szPath, p_szFileName, p_stGF);
     if (p_stGF->p_ucBitMap)
-        FUN_0044ADA0(p_stGF);
+        FIL_fn_vInvertPicture(p_stGF);
 }
 
 /* 0x0044B8B0 */
-void FUN_0044B8B0(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     char szFileName[260];
-    tdstUnknown0044B760 stBmp;
+    FIL_tdstBMP stBmp;
     FIL_tdstMemFile stFile;
     unsigned long ulPaletteSize;
 
@@ -102,25 +102,25 @@ void FUN_0044B8B0(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             sprintf(szFileName, "%s\\%s", p_szPath, p_szFileName);
         else
             sprintf(szFileName, "%s", p_szFileName);
-        FUN_0044DAD0(&stFile, szFileName, "rb", 0);
+        FIL_fn_vOpenMemFile(&stFile, szFileName, "rb", 0);
     }
     else
-        FUN_0044DAD0(&stFile, p_szPath, "", 1);
+        FIL_fn_vOpenMemFile(&stFile, p_szPath, "", 1);
     p_stGF->p_ucBitMap = NULL;
-    p_stGF->ucUnknown4 = 0;
+    p_stGF->ucNbLevels = 0;
     p_stGF->ucBytesPerPixel = 0;
     p_stGF->lWidth = 0;
     p_stGF->lHeight = 0;
-    p_stGF->lUnknown10 = 0;
+    p_stGF->lFormat = 0;
     if (stFile.p_vCurrent)
     {
-        FUN_0044DB30(&stBmp.stHeader.stFileHeader, sizeof(FIL_tdstPcBmpFileHeader), 1, &stFile);
-        FUN_0044DB30(&stBmp.stHeader.stInfoHeader, sizeof(FIL_tdstPcBmpInfoHeader), 1, &stFile);
+        FIL_fn_ulReadMemFile(&stBmp.stHeader.stFileHeader, sizeof(FIL_tdstPcBmpFileHeader), 1, &stFile);
+        FIL_fn_ulReadMemFile(&stBmp.stHeader.stInfoHeader, sizeof(FIL_tdstPcBmpInfoHeader), 1, &stFile);
         if (stBmp.stHeader.stFileHeader.usType != 0x4D42 || stBmp.stHeader.stInfoHeader.usPlanes != 1
             || (stBmp.stHeader.stInfoHeader.usBitCount != 24 && stBmp.stHeader.stInfoHeader.usBitCount != 8)
             || stBmp.stHeader.stInfoHeader.ulCompression != 0)
         {
-            FUN_0044DB10(&stFile);
+            FIL_fn_vCloseMemFile(&stFile);
             return;
         }
         {
@@ -129,19 +129,19 @@ void FUN_0044B8B0(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             p_stGF->lHeight = stBmp.stHeader.stInfoHeader.lHeight;
             if (stBmp.stHeader.stInfoHeader.usBitCount == 8)
             {
-                p_stGF->lUnknown10 = 8;
+                p_stGF->lFormat = 8;
                 ulPaletteSize = 0x400;
             }
             else
             {
                 if (stBmp.stHeader.stInfoHeader.usBitCount == 24)
-                    p_stGF->lUnknown10 = 0x378;
+                    p_stGF->lFormat = 0x378;
                 ulPaletteSize = 0;
             }
             stBmp.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->lHeight * p_stGF->lWidth + ulPaletteSize, 1);
             p_stGF->p_ucBitMap = stBmp.p_ucBitMap;
-            FUN_0044DB30(stBmp.p_ucBitMap, 1, p_stGF->ucBytesPerPixel * p_stGF->lWidth * p_stGF->lHeight + ulPaletteSize, &stFile);
+            FIL_fn_ulReadMemFile(stBmp.p_ucBitMap, 1, p_stGF->ucBytesPerPixel * p_stGF->lWidth * p_stGF->lHeight + ulPaletteSize, &stFile);
         }
-        FUN_0044DB10(&stFile);
+        FIL_fn_vCloseMemFile(&stFile);
     }
 }

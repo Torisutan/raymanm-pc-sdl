@@ -101,7 +101,7 @@ void fn_uiEngineMainLoop(void)
         while (GAM_PC_fn_bExitEventOrEndOfOneStep() == 0)
         {
             g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
-            FUN_004014A0();
+            fn_vPumpWindowEvents();
             fn_vOneTrame();
         }
         fn_vChooseTheGoodDesInit();
@@ -172,7 +172,7 @@ static void GAM_PC_fn_vEnterPauseOnDeactivate(void)
     SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle " - pause");
     VIDSPE_fn_vPause(TRUE);
     if (GLI_fn_lIsFullScreenMode())
-        FUN_0040BFA0();
+        VIDSPE_fn_vLoseTexture();
     FUN_00401480();
 }
 
@@ -184,19 +184,19 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
     if (GLI_fn_lIsFullScreenMode())
     {
         SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle " - restoring data... please wait");
-        FUN_0040E4A0();
-        FUN_004083F0(g_stEngineStructure.hGLDDevice);
+        GLI_fn_vFreeBuffersOfGeometricObjects();
+        SHW_fn_vFreeShadowBuffers(g_stEngineStructure.hGLDDevice);
         VIG_fn_vFreeVignette();
-        FUN_0040F560();
+        GLI_DRV_vUnLoadTextures();
         GLI_vCloseGli();
         GLI_xInitGli();
         SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);
-        FUN_0040BFD0();
-        FUN_0042B910(0);
-        FUN_0042BAC0(0);
-        FUN_0042B910((void *)1);
-        FUN_0042BAC0(1);
-        FUN_0040E460();
+        VIDSPE_fn_vRestoreTexture();
+        GLI_fn_vCreateBuffersOfFamilies(0);
+        GLI_fn_vCreateBuffersOfSectors(0);
+        GLI_fn_vCreateBuffersOfFamilies((void *)1);
+        GLI_fn_vCreateBuffersOfSectors(1);
+        GLI_fn_vCreateBuffersOfGeometricObjects();
         GLI_vReloadTextures();
         switch (fn_eGetEngineMode())
         {
@@ -241,7 +241,7 @@ static void fn_vWindowEvent(const SDL_Event *_p_stEvent)
 }
 
 /* 0x004014A0. The window's events; without the focus the engine waits here (name not known). */
-void FUN_004014A0(void)
+void fn_vPumpWindowEvents(void)
 {
     SDL_Event stEvent;
 

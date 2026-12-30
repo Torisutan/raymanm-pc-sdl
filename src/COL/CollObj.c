@@ -4,7 +4,7 @@
 #include <string.h>
 
 /* 0x00509940 */
-COL_tdstCollideObject *FUN_00509940(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+COL_tdstCollideObject *COL_hAllocCollideObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
     COL_tdstCollideObject *hObject;
 
@@ -19,7 +19,7 @@ COL_tdstCollideObject *FUN_00509940(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElem
 }
 
 /* 0x005099A0 */
-void FUN_005099A0(COL_tdstCollideObject *hObject)
+void COL_vInitCollideObject(COL_tdstCollideObject *hObject)
 {
     ACP_tdxIndex i;
     ACP_tdxIndex xNb;
@@ -127,7 +127,7 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject *hObject, ACP_tdxIndex 
 }
 
 /* 0x00509DE0 */
-void FUN_00509DE0(COL_tdstCollideObject *hObject)
+void COL_vComputeObjectListOfParallelBox(COL_tdstCollideObject *hObject)
 {
     ACP_tdxIndex xIndex;
 
@@ -141,7 +141,7 @@ void FUN_00509DE0(COL_tdstCollideObject *hObject)
 /* 0x00509E20 */
 void COL_vEndModifyObject(COL_tdstCollideObject *hObject)
 {
-    FUN_00509DE0(hObject);
+    COL_vComputeObjectListOfParallelBox(hObject);
 
     hObject->xBoudingSphereCenter = hObject->d_stListOfPoints[0];
     hObject->xBoudingSphereRadius = 0.0f;
@@ -169,8 +169,8 @@ void COL_vGetPointOfObject(COL_tdstCollideObject *hObject, MTH3D_tdstVector *p_s
 /* 0x00509EE0 */
 void COL_vCreateCollideObject(COL_tdstCollideObject **p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
-    *p_hObject = FUN_00509940(xNbPoints, xNbElements);
-    FUN_005099A0(*p_hObject);
+    *p_hObject = COL_hAllocCollideObject(xNbPoints, xNbElements);
+    COL_vInitCollideObject(*p_hObject);
 }
 
 /* 0x00509F00 */

@@ -67,7 +67,7 @@ char *PLD_szAnimationName(char *szName)
 }
 
 /* 0x0042B740 */
-char *FUN_0042B740(long lType, char *szName)
+char *PLD_fn_szGetAreaName(long lType, char *szName)
 {
     return a_p_fn_szNameFunction[lType](szName);
 }
@@ -92,7 +92,7 @@ char *PLD_szPrependGamedataName(char *szName)
 }
 
 /* 0x0042B7F0 */
-char *FUN_0042B7F0(char *szName)
+char *PLD_fn_szAddMultiPlayer(char *szName)
 {
     if (GAM_fn_vGetLoadingLevel(2))
         strcat(szName, "MP");
@@ -102,5 +102,5 @@ char *FUN_0042B7F0(char *szName)
 /* 0x0042B830 */
 char *PLD_szLocationFromAreaId(long lType, char *szName)
 {
-    return PLD_szPrependGamedataName(FUN_0042B7F0(FUN_0042B740(lType, szName)));
+    return PLD_szPrependGamedataName(PLD_fn_szAddMultiPlayer(PLD_fn_szGetAreaName(lType, szName)));
 }

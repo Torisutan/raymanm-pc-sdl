@@ -101,14 +101,14 @@ int GLD_bClearDevice(short hDev)
 /* 0x0040CEF0 */
 int GLD_bClearViewportWithChoice(GLD_tdhDevice hDev_unused, GLD_tdhViewport hViewport_unused, short choice)
 {
-    FUN_0040E320(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
+    GLI_DRV_vClearDevice(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
     return 1;
 }
 
 /* 0x0040CEB0 */
 int GLD_bClearDeviceWithChoice(GLD_tdhDevice hNotUsed, short choice)
 {
-    FUN_0040E320(choice & 2, choice & 1, 0);
+    GLI_DRV_vClearDevice(choice & 2, choice & 1, 0);
     return TRUE;
 }
 
@@ -302,7 +302,7 @@ int GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD_
 /* 0x0040D460 */
 int GLD_bBeginWriteToDevice(GLD_tdhDevice hNotUsed)
 {
-    return FUN_0041D3F0();
+    return GLI_fn_lBeginWrite();
 }
 
 /* 0x0040D470 */
@@ -332,7 +332,7 @@ int GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
 
     p_stDev->lWriteInProgress = 1;
     GLI_vSetScissors(pstViewAttrib);
-    FUN_00413040(((GLI_tdstSpecificAttributesFor3D *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
+    GLI_fn_lSetViewMatrix(((GLI_tdstSpecificAttributesFor3D *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 
     return TRUE;
 }
@@ -437,7 +437,7 @@ void GLD_PC_fn_vRestartFrameTimer(void)
 int GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum Synchro eSynchro)
 {
     GLD_RenderingCounter++;
-    FUN_0040E3A0();
+    GLI_DRV_vFlipDevice();
     TMR_fn_wResetTimer((short)GLD_gs_wTimerForSmoothSyncro);
     TMR_fn_wStartTimer((short)GLD_gs_wTimerForSmoothSyncro);
     return 1;
@@ -539,8 +539,8 @@ int GLD_bReleaseViewportAndDevice(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
 }
 
 /* 0x0040D980 */
-void FUN_0040D980(GLD_tdpstViewportAttributes pstViewAttrib)
+void GLD_fn_vSetViewport(GLD_tdpstViewportAttributes pstViewAttrib)
 {
     GLI_vSetScissors(pstViewAttrib);
-    FUN_00413040(((GLI_tdstSpecificAttributesFor3D *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
+    GLI_fn_lSetViewMatrix(((GLI_tdstSpecificAttributesFor3D *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 }

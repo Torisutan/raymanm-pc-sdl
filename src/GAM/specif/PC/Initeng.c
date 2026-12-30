@@ -57,9 +57,9 @@
 #include <string.h>
 
 extern void FUN_0056FD50(void *);
-long DAT_00879BE0;
+long GAM_g_lNbLoadedLevels;
 extern char g_szTrueExePath[];
-extern char DAT_0080F320[];
+extern char VIG_g_szBankOfLanguage[];
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern long g_AlphabetCharacterPointer;
 extern unsigned char GLI_g_bSaveFog;
@@ -68,8 +68,8 @@ extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 long DAT_005AF790 = 1;
 extern long AGO_g_iIndexOfClippedSprite;
 extern char GLI_cGlobalFogIsOn;
-extern float *DAT_006152F0;
-extern struct GLI_tdstMaterial_ *DAT_006152DC;
+extern float *GLI_g_d_xNoise;
+extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
 
 /* 0x0042BFD0 */
 void FUN_0042BFD0(void)
@@ -98,9 +98,9 @@ void FUN_0042BFD0(void)
     SND_fn_bAddDataDirectory(szPath);
     sprintf(szPath, "%s%s\\", szSound, "musique");
     SND_fn_bAddDataDirectory(szPath);
-    if (strcmp(DAT_0080F320, ""))
+    if (strcmp(VIG_g_szBankOfLanguage, ""))
     {
-        sprintf(szPath, "%s%s\\", szSound, DAT_0080F320);
+        sprintf(szPath, "%s%s\\", szSound, VIG_g_szBankOfLanguage);
         SND_fn_bAddDataDirectory(szPath);
     }
 }
@@ -140,7 +140,7 @@ void FUN_0042C1C0(void)
     strcat(szPath, "\\Vignette");
     fn_vSetVignettesDataPath(szPath);
     strcpy(szPath, "Videos");
-    FUN_0050CB60(szPath);
+    fn_vSetVideosDataPath(szPath);
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\Options");
     fn_vSetOptionsDataPath(szPath);
@@ -172,11 +172,11 @@ void FUN_0042C470(void)
     FUN_0042DA30("RaymanM", "Language", 255, szLanguage);
     if (GAM_fn_lReadIntInUbiIniFile("YamakasiVideo", 1) && !SDL_strcasecmp(szLanguage, "French"))
     {
-        FUN_005411D0("Videos\\Yamakasi.bik", 0, 0, 0, 0x4000);
+        VID_fn_vPlayVideoFile("Videos\\Yamakasi.bik", 0, 0, 0, 0x4000);
         GAM_fn_vWriteStringInUbiIniFile("RaymanM", "YamakasiVideo", "0");
     }
-    FUN_005411D0("Videos\\Ubi.bik", 0, 0, 0, 0x4000);
-    FUN_005411D0("Videos\\Intro.bik", 1, 0, 0, 0x4000);
+    VID_fn_vPlayVideoFile("Videos\\Ubi.bik", 0, 0, 0, 0x4000);
+    VID_fn_vPlayVideoFile("Videos\\Intro.bik", 1, 0, 0, 0x4000);
 }
 
 /* 0x0042C580 */
@@ -200,10 +200,10 @@ void FUN_0042C580(void)
 /* 0x0042C640 */
 void fn_vFirstInitEngine(void)
 {
-    DAT_00879BE0 = 0;
+    GAM_g_lNbLoadedLevels = 0;
     FUN_00402EA0();
     fn_vInitDefaultValuesForSoundVolumes();
-    FUN_00417650();
+    GLI_fn_vCreateFadeMaterial();
     FUN_00440210();
     FUN_0042C3D0();
     MTH_fn_vInit();
@@ -240,7 +240,7 @@ void fn_vFirstInitEngine(void)
     g_stEngineStructure.bResurection = 0;
     FUN_00402EA0();
     HIE_fn_vCreateMatrixStack();
-    FUN_0050ED10();
+    GEO_fn_vInitBoundingVolumeMaterial();
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);
     GLI_xCreateMaterial(&g_hMaterialForText);
     GLI_xSetMaterialType(g_hMaterialForText, 0x4DDC47F6);
@@ -267,8 +267,8 @@ void fn_vInitEngineWhenInitApplication(void)
     FON_fn_vFirstInit();
     AI_fn_vFirstInit();
     FUN_00524360();
-    FUN_0053CB70();
-    FUN_005410D0();
+    SCT_fn_vFirstInit();
+    VID_fn_vFirstInit();
     VIG_fn_vFirstInit();
     FUN_00440610();
     FUN_0042D360();
@@ -327,7 +327,7 @@ void fn_vInitLevelLoop(void)
     char *sz;
     int j;
 
-    FUN_0053DE90();
+    SCT_fn_vShowLights();
     SECT_fnvInitGlobalsForActivity();
     FUN_0042C860();
     if (GAM_g_eEdition == GAM_eRaymanArena)
@@ -382,11 +382,11 @@ void fn_vInitLevelLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
     GLD_PC_fn_vRestartFrameTimer();
     AGO_g_iIndexOfClippedSprite = -1;
-    FUN_0042B910(0);
-    FUN_0042BAC0(0);
-    FUN_0042B910((void *)1);
-    FUN_0042BAC0(1);
-    FUN_0040E460();
+    GLI_fn_vCreateBuffersOfFamilies(0);
+    GLI_fn_vCreateBuffersOfSectors(0);
+    GLI_fn_vCreateBuffersOfFamilies((void *)1);
+    GLI_fn_vCreateBuffersOfSectors(1);
+    GLI_fn_vCreateBuffersOfGeometricObjects();
     GLI_fn_vDoCompleteFadeOut(4);
 }
 
@@ -394,9 +394,9 @@ void fn_vInitLevelLoop(void)
 void fn_vDesInitLevelLoop(void)
 {
     FUN_00441a90();
-    FUN_0040E4A0();
-    DAT_006152F0 = NULL;
-    DAT_006152DC = NULL;
+    GLI_fn_vFreeBuffersOfGeometricObjects();
+    GLI_g_d_xNoise = NULL;
+    GLI_g_hQuadMaterial = NULL;
     SND_fn_vKillAllObjectSound();
     FUN_00402EA0(0);
     fn_vDesInitDeadLoop();
@@ -413,7 +413,7 @@ void fn_vDesInitLevelLoop(void)
     g_hLoadedSuperObjectRoot = 0;
     fn_vRemoveAllMicros();
     fn_vReputGameViewportCamera();
-    FUN_004248B0();
+    GLI_fn_vReleaseRenderingTexture();
     fn_vFreeLevelAllowedMemory();
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);

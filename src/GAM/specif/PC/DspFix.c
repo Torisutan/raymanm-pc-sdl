@@ -27,7 +27,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
 
     if (g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette)
         GLI_RefreshUiSurfaceUnsynchronized();
-    FUN_004141A0();
+    GLI_xClearViewingList();
     if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], &bWriteEnabled))
     {
         M_GameFatalError(E_uwGameCantWriteToViewPort);

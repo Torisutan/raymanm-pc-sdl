@@ -97,8 +97,8 @@ void GAM_fn_vReadUbiIniFileForGame(void)
 
     strcpy(szValue, "0 - 640 x 480 x 32");
     FUN_0042DA30("RaymanM", "GLI_Mode", 255, szValue);
-    FUN_0040E540(szValue);
-    FUN_0040E6A0(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
+    GLI_fn_vParseDisplayModeIni(szValue);
+    GLI_fn_vSetTrilinear(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
     strcpy(szValue, "Agp");
     FUN_0042DA30("RaymanM", "TexturesMem", 255, szValue);
     GLI_PC_fn_vParseTexturesMemIni(szValue);

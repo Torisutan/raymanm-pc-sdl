@@ -23,11 +23,11 @@ void FUN_00449F40(void)
 
     stGF.lWidth = (long)g_stEngineStructure.a_stViewportAttr[4].dwWidth;
     stGF.lHeight = (long)g_stEngineStructure.a_stViewportAttr[4].dwHeight;
-    stGF.ucUnknown4 = 0;
+    stGF.ucNbLevels = 0;
     stGF.ucBytesPerPixel = 3;
-    stGF.lUnknown10 = 0x378;
+    stGF.lFormat = 0x378;
     stGF.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(stGF.lWidth * stGF.lHeight * 3, 1);
-    FUN_00424B50(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.lWidth, stGF.lHeight, stGF.p_ucBitMap);
+    GLI_fn_bSnapShotOfViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.lWidth, stGF.lHeight, stGF.p_ucBitMap);
     bFree = FALSE;
     while (!bFree && g_ulUnknown006264F4 < 10000)
     {
@@ -51,12 +51,12 @@ void FUN_00449F40(void)
     FUN_0042DA30("RaymanM", "SnapShotFormat", 4, szFormat);
     sprintf(szFileName, "%sSnapShot/Snap%04lu.%s", FIL_fn_szGetUserFolder(), g_ulUnknown006264F4, szFormat);
     if (!SDL_strcasecmp(szFormat, "Bmp"))
-        FUN_0044B760(szFileName, &stGF);
+        FIL_fn_vSaveBMP(szFileName, &stGF);
     else if (!SDL_strcasecmp(szFormat, "Jpg"))
-        FUN_0044BF20(szFileName, &stGF);
+        FIL_fn_vSaveJPG(szFileName, &stGF);
     else if (!SDL_strcasecmp(szFormat, "Png"))
-        FUN_0044BAB0(szFileName, &stGF);
+        FIL_fn_vSavePNG(szFileName, &stGF);
     else if (!SDL_strcasecmp(szFormat, "Gf"))
-        FUN_0044C8D0(szFileName, &stGF);
+        FIL_fn_vSaveGF(szFileName, &stGF);
     HMU_fn_vFree((void **)&stGF.p_ucBitMap, 1);
 }

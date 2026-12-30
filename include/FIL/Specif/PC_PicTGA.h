@@ -3,6 +3,6 @@
 #define FIL_SPECIF_PC_PICTGA_H
 
 struct FIL_tdstGF_;
-void FUN_0044C300(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadTGAWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 
 #endif

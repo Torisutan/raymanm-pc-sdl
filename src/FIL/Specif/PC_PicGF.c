@@ -13,23 +13,23 @@ typedef struct FIL_tdstRMGFFileHeader_
     unsigned long ulWidth;
     unsigned long ulHeight;
     unsigned char ucBpp;
-    unsigned char ucUnknownD;
+    unsigned char ucNbLevels;
     unsigned char ucRLECode;
 } FIL_tdstRMGFFileHeader;
 #pragma pack(pop)
-typedef struct tdstUnknown0044CD40_
+typedef struct FIL_tdstRMGF_
 {
     FIL_tdstRMGFFileHeader stHeader;
     unsigned char *p_ucBitMap;
-} tdstUnknown0044CD40;
+} FIL_tdstRMGF;
 
-extern void FUN_0044CD40(char *, char *, FIL_tdstGF *);
+extern void FIL_fn_vLoadGF(char *, char *, FIL_tdstGF *);
 
 /* 0x0044C8D0 */
-void FUN_0044C8D0(char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vSaveGF(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     unsigned long a_ulCount[256];
-    tdstUnknown0044CD40 stGF;
+    FIL_tdstRMGF stGF;
     unsigned char *p_ucSaved, *p_ucPixel;
     unsigned long ulNbPixels, ulPaletteSize, ulPixel, ulCount, i;
     long lPlane;
@@ -40,15 +40,15 @@ void FUN_0044C8D0(char *p_szFileName, FIL_tdstGF *p_stGF)
     stGF.stHeader.ucRLECode = 0;
     stGF.stHeader.ulHeight = p_stGF->lHeight;
     stGF.stHeader.ucBpp = p_stGF->ucBytesPerPixel;
-    stGF.stHeader.ulFormat = p_stGF->lUnknown10;
-    stGF.stHeader.ucUnknownD = p_stGF->ucUnknown4;
-    ulNbPixels = FUN_0044AD20(p_stGF);
+    stGF.stHeader.ulFormat = p_stGF->lFormat;
+    stGF.stHeader.ucNbLevels = p_stGF->ucNbLevels;
+    ulNbPixels = FIL_fn_ulGetNumberOfPixels(p_stGF);
     ulPaletteSize = (p_stGF->ucBytesPerPixel == 1) ? 0x400 : 0;
     p_ucSaved = p_stGF->p_ucBitMap;
     stGF.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize, 1);
     memcpy(stGF.p_ucBitMap, p_stGF->p_ucBitMap, p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize);
     p_stGF->p_ucBitMap = stGF.p_ucBitMap;
-    FUN_0044ADA0(p_stGF);
+    FIL_fn_vInvertPicture(p_stGF);
     memset(a_ulCount, 0, sizeof(a_ulCount));
     for (i = ulPaletteSize; i < p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize; i++)
         a_ulCount[stGF.p_ucBitMap[i]]++;
@@ -134,19 +134,19 @@ void FUN_0044C8D0(char *p_szFileName, FIL_tdstGF *p_stGF)
 }
 
 /* 0x0044CD10 */
-void FUN_0044CD10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadGFWithoutInvertPicture(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    FUN_0044CD40(p_szPath, p_szFileName, p_stGF);
+    FIL_fn_vLoadGF(p_szPath, p_szFileName, p_stGF);
     if (p_stGF->p_ucBitMap)
-        FUN_0044ADA0(p_stGF);
+        FIL_fn_vInvertPicture(p_stGF);
 }
 
 /* 0x0044CD40 */
-void FUN_0044CD40(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadGF(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     char szFileName[260];
     FIL_tdstMemFile stFile;
-    tdstUnknown0044CD40 stGF;
+    FIL_tdstRMGF stGF;
     unsigned long ulNbPixels, ulPaletteSize, ulPlane, ulPixel, i;
     unsigned char ucByte, ucRepeatVal, ucRepeatCount;
 
@@ -156,33 +156,33 @@ void FUN_0044CD40(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             sprintf(szFileName, "%s\\%s", p_szPath, p_szFileName);
         else
             sprintf(szFileName, "%s", p_szFileName);
-        FUN_0044DAD0(&stFile, szFileName, "rb", 0);
+        FIL_fn_vOpenMemFile(&stFile, szFileName, "rb", 0);
     }
     else
-        FUN_0044DAD0(&stFile, p_szPath, "", 1);
+        FIL_fn_vOpenMemFile(&stFile, p_szPath, "", 1);
     p_stGF->p_ucBitMap = NULL;
-    p_stGF->ucUnknown4 = 0;
+    p_stGF->ucNbLevels = 0;
     p_stGF->ucBytesPerPixel = 0;
     p_stGF->lWidth = 0;
     p_stGF->lHeight = 0;
-    p_stGF->lUnknown10 = 0;
+    p_stGF->lFormat = 0;
     if (stFile.p_vCurrent)
     {
-        FUN_0044DB30(&stGF.stHeader, sizeof(stGF.stHeader), 1, &stFile);
+        FIL_fn_ulReadMemFile(&stGF.stHeader, sizeof(stGF.stHeader), 1, &stFile);
         if (stGF.stHeader.ulFormat == 0x613 || stGF.stHeader.ulFormat == 0x235 || stGF.stHeader.ulFormat == 0x115C || stGF.stHeader.ulFormat == 0x58)
         {
-            p_stGF->ucUnknown4 = stGF.stHeader.ucUnknownD;
+            p_stGF->ucNbLevels = stGF.stHeader.ucNbLevels;
             p_stGF->ucBytesPerPixel = stGF.stHeader.ucBpp;
             p_stGF->lWidth = stGF.stHeader.ulWidth;
             p_stGF->lHeight = stGF.stHeader.ulHeight;
-            p_stGF->lUnknown10 = stGF.stHeader.ulFormat;
-            ulNbPixels = FUN_0044AD20(p_stGF);
+            p_stGF->lFormat = stGF.stHeader.ulFormat;
+            ulNbPixels = FIL_fn_ulGetNumberOfPixels(p_stGF);
             ulPaletteSize = (p_stGF->ucBytesPerPixel == 1) ? 0x400 : 0;
             stGF.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize, 1);
             p_stGF->p_ucBitMap = stGF.p_ucBitMap;
             if (p_stGF->ucBytesPerPixel == 1)
             {
-                FUN_0044DB30(stGF.p_ucBitMap, 1, ulPaletteSize, &stFile);
+                FIL_fn_ulReadMemFile(stGF.p_ucBitMap, 1, ulPaletteSize, &stFile);
                 stGF.p_ucBitMap += ulPaletteSize;
             }
             for (ulPlane = 0; ulPlane < stGF.stHeader.ucBpp; ulPlane++)
@@ -190,11 +190,11 @@ void FUN_0044CD40(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
                 ulPixel = 0;
                 while (ulPixel < ulNbPixels)
                 {
-                    FUN_0044DB30(&ucByte, 1, 1, &stFile);
+                    FIL_fn_ulReadMemFile(&ucByte, 1, 1, &stFile);
                     if (ucByte == stGF.stHeader.ucRLECode)
                     {
-                        FUN_0044DB30(&ucRepeatVal, 1, 1, &stFile);
-                        FUN_0044DB30(&ucRepeatCount, 1, 1, &stFile);
+                        FIL_fn_ulReadMemFile(&ucRepeatVal, 1, 1, &stFile);
+                        FIL_fn_ulReadMemFile(&ucRepeatCount, 1, 1, &stFile);
                         for (i = 0; i < ucRepeatCount; i++)
                             stGF.p_ucBitMap[(ulPixel + i) * p_stGF->ucBytesPerPixel + ulPlane] = ucRepeatVal;
                         ulPixel += ucRepeatCount;
@@ -208,7 +208,7 @@ void FUN_0044CD40(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             }
             if (p_stGF->ucBytesPerPixel == 1)
                 stGF.p_ucBitMap -= ulPaletteSize;
-            FUN_0044DB10(&stFile);
+            FIL_fn_vCloseMemFile(&stFile);
         }
     }
 }
@@ -216,35 +216,35 @@ void FUN_0044CD40(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 /* 0x0044CFA0 */
 void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    FUN_0044CFD0(hConcatFile, p_szPath, p_szFileName, p_stGF);
+    FIL_fn_vLoadGFFromConcatFile(hConcatFile, p_szPath, p_szFileName, p_stGF);
     if (p_stGF->p_ucBitMap)
-        FUN_0044ADA0(p_stGF);
+        FIL_fn_vInvertPicture(p_stGF);
 }
 
 /* 0x0044CFD0 */
-void FUN_0044CFD0(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+void FIL_fn_vLoadGFFromConcatFile(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     struct FIL_tdstFileInConcatFile_ *hStream;
-    tdstUnknown0044CD40 stGF;
+    FIL_tdstRMGF stGF;
     unsigned long ulNbPixels, ulPaletteSize, ulPlane, ulPixel, i;
     unsigned char ucByte, ucRepeatVal, ucRepeatCount;
 
     p_stGF->p_ucBitMap = NULL;
-    p_stGF->ucUnknown4 = 0;
+    p_stGF->ucNbLevels = 0;
     p_stGF->ucBytesPerPixel = 0;
     p_stGF->lWidth = 0;
     p_stGF->lHeight = 0;
-    p_stGF->lUnknown10 = 0;
+    p_stGF->lFormat = 0;
     hStream = (struct FIL_tdstFileInConcatFile_ *)FIL_fn_hOpenFileInConcatFile(hConcatFile, p_szPath, p_szFileName);
     if (hStream)
     {
         FIL_fn_lReadFileInConcatFile(&stGF.stHeader, sizeof(stGF.stHeader), 1, hStream);
-        p_stGF->ucUnknown4 = stGF.stHeader.ucUnknownD;
+        p_stGF->ucNbLevels = stGF.stHeader.ucNbLevels;
         p_stGF->ucBytesPerPixel = stGF.stHeader.ucBpp;
         p_stGF->lWidth = stGF.stHeader.ulWidth;
         p_stGF->lHeight = stGF.stHeader.ulHeight;
-        p_stGF->lUnknown10 = stGF.stHeader.ulFormat;
-        ulNbPixels = FUN_0044AD20(p_stGF);
+        p_stGF->lFormat = stGF.stHeader.ulFormat;
+        ulNbPixels = FIL_fn_ulGetNumberOfPixels(p_stGF);
         ulPaletteSize = (p_stGF->ucBytesPerPixel == 1) ? 0x400 : 0;
         stGF.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize, 1);
         p_stGF->p_ucBitMap = stGF.p_ucBitMap;

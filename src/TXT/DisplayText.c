@@ -70,7 +70,7 @@ extern char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
 extern void TXT_vDrawString(GLD_tdstViewportAttributes* p_stVpt, _JFFTXT_* p);
 static int TXT_bFirstAlert = 1;
 extern void TXT_vReinitStates(void);
-extern unsigned char GLI_g_bUnknown6152EC;
+extern unsigned char GLI_g_bTextGradient;
 
 static __inline unsigned int TXT_strlen(const char *s)
 {
@@ -321,7 +321,7 @@ void TXT_vAffiche(GLD_tdstViewportAttributes* p_stVpt, float fFrameLenght)
     MTH3D_tdstVector x1;
     MTH3D_tdstVector x2;
 
-    FUN_0040E890();
+    GLI_fn_vDisableMipMapping();
     for (i = 0; i < 200; i++)
     {
         p = &g_JFFTXT[i];
@@ -352,7 +352,7 @@ void TXT_vAffiche(GLD_tdstViewportAttributes* p_stVpt, float fFrameLenght)
 
                 if (p->bOther & 8)
                 {
-                    GLI_g_bUnknown6152EC = 0;
+                    GLI_g_bTextGradient = 0;
                     if (p->bOther & 0x40)
                         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 0;
                     else
@@ -374,7 +374,7 @@ void TXT_vAffiche(GLD_tdstViewportAttributes* p_stVpt, float fFrameLenght)
                     x2.xX = MTH_M_xAdd((double)TXT_g_StringExtents[2] * 100.0f / (double)p_stVpt->dwWidth, 1.0f);
                     x2.xY = MTH_M_xAdd((double)TXT_g_StringExtents[3] * 100.0f / (double)p_stVpt->dwHeight, 1.0f);
                     GLI_vDisplayFrame(&x1, &x2, MTH_M_xMul(p->ucTransparency, 0.7f), p_stVpt);
-                    GLI_g_bUnknown6152EC = 1;
+                    GLI_g_bTextGradient = 1;
                     g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
                 }
                 GLI_vSetGlobalAlpha((double)p->ucTransparency);
@@ -382,8 +382,8 @@ void TXT_vAffiche(GLD_tdstViewportAttributes* p_stVpt, float fFrameLenght)
             }
         }
     }
-    FUN_0040E8B0();
-    GLI_g_bUnknown6152EC = 0;
+    GLI_fn_vEnableMipMapping();
+    GLI_g_bTextGradient = 0;
 }
 
 /* 0x0053FA40 */
@@ -899,7 +899,7 @@ void TXT_vReinitStates(void)
 }
 
 /* 0x005410C0 */
-void FUN_005410C0(void)
+void TXT_fn_vInitFont(void)
 {
     fn_vInitFont();
 }

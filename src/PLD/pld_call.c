@@ -58,8 +58,8 @@ extern void *g_ax_pKeyFrames[100];
 extern void *g_ax_pEvents[100];
 extern void *g_ax_pMorphData[100];
 extern void *g_ax_pDeformations[100];
-char DAT_006152F8[8] = {0};
-char DAT_005AF33C[8] = "I";
+char PLD_g_szActorName[8] = {0};
+char PLD_g_szActorBankName[8] = "I";
 char szLastFixLoaded[2 * FIL_PATH_BUFFER_SIZE];
 typedef struct PLD_tdstLinksOfSuperObject_
 {
@@ -79,17 +79,17 @@ MNC_tdxAddress PLD_fn_xLoadArea(long lType, char *szName)
 }
 
 /* 0x0042A430 */
-char *FUN_0042A430(unsigned char ucId)
+char *PLD_fn_szGetActorName(unsigned char ucId)
 {
-    sprintf(DAT_006152F8, "%d", ucId);
-    return DAT_006152F8;
+    sprintf(PLD_g_szActorName, "%d", ucId);
+    return PLD_g_szActorName;
 }
 
 /* 0x0042A460 */
-char *FUN_0042A460(unsigned char ucId)
+char *PLD_fn_szGetActorBankName(unsigned char ucId)
 {
-    sprintf(&DAT_005AF33C[1], "%d", ucId);
-    return DAT_005AF33C;
+    sprintf(&PLD_g_szActorBankName[1], "%d", ucId);
+    return PLD_g_szActorBankName;
 }
 
 typedef struct FIL_tdstFoundFile_
@@ -109,13 +109,13 @@ typedef struct _tdstFixInfo_
 extern _tdstFixInfo g_stFixInfo;
 extern VID_tdstGeneral VID_g_stGeneralVideos;
 
-extern long DAT_00879BE0;
+extern long GAM_g_lNbLoadedLevels;
 extern unsigned char g_bFrozenWhenStart;
 extern unsigned char IPO_g_ucNumberOfRLITables;
 extern long COL_g_lMaxNumberOfTaggedFaces;
-extern unsigned long GLI_g_ulNbUnknown6152A0;
-extern void **GLI_g_d_vUnknown61529C;
-extern void **GLI_g_d_vUnknown6152A4;
+extern unsigned long GLI_g_ulNbGeometricObjects;
+extern void **GLI_g_d_hGeometricObjects;
+extern void **GLI_g_d_hRadiositiesOfGeometricObjects;
 extern void *g_hDemoSOList;
 
 /* the head of an area, one element after the other */
@@ -338,7 +338,7 @@ void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
 }
 
 /* 0x0042ACF0 */
-void FUN_0042ACF0(char *szName, unsigned char ucId)
+void PLD_fn_vLoadAnimationsOfActor(char *szName, unsigned char ucId)
 {
     MNC_tdxAddress xAddress;
 
@@ -351,7 +351,7 @@ void FUN_0042ACF0(char *szName, unsigned char ucId)
 }
 
 /* 0x0042AD30 */
-void FUN_0042AD30(unsigned char ucId)
+void PLD_fn_vUnloadAnimationsOfActor(unsigned char ucId)
 {
     PLD_fn_vClearAnimationsBanks(ucId, 1);
     MNC_fn_vCloseImage(ucId);
@@ -373,7 +373,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     struct tdstFamilyList_ *hFamily;
     HIE_tdstSuperObject *hSuperObject;
 
-    DAT_00879BE0++;
+    GAM_g_lNbLoadedLevels++;
     for (i = 0; i < g_stFixInfo.ulNbObject; i++)
     {
         hSuperObject = g_stFixInfo.a20_stObjects[i]->h_StandardGame->h_SuperObject;
@@ -443,7 +443,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     {
         PLD_M_ulRead(GLI_gs_aDEFTableOfTextureMemoryChannels[i]);
     }
-    PLD_M_vLoad(GLI_BIG_GLOBALS->pvUnknown_5A58C, &GLI_g_stLoadTexture, 1);
+    PLD_M_vLoad(GLI_BIG_GLOBALS->p_stLightMapTexture, &GLI_g_stLoadTexture, 1);
     PLD_M_vLoad(gp_stActualWorld, &HIE_g_stLoadSuperObject, 1);
     PLD_M_vLoad(gp_stDynamicWorld, &HIE_g_stLoadSuperObject, 1);
     PLD_M_vLoad(gp_stInactiveDynamicWorld, &HIE_g_stLoadSuperObject, 1);
@@ -482,9 +482,9 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     /* the table of the sound events: their loader knows them */
     xAddress += 8;
     PLD_M_vLoadInside(SAI_g_stInternalStructure, SAI_g_stLoadInternalStructure);
-    PLD_M_ulRead(GLI_g_ulNbUnknown6152A0);
-    PLD_fn_vLoadPointers(&GLI_g_d_vUnknown61529C, xAddress, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], GLI_g_ulNbUnknown6152A0);
-    PLD_fn_vLoadPointers(&GLI_g_d_vUnknown6152A4, xAddress + 4, &ISI_g_stLoadISI, GLI_g_ulNbUnknown6152A0);
+    PLD_M_ulRead(GLI_g_ulNbGeometricObjects);
+    PLD_fn_vLoadPointers(&GLI_g_d_hGeometricObjects, xAddress, &GEO_g_a_stLoadGeometricObject[GAM_g_eEdition], GLI_g_ulNbGeometricObjects);
+    PLD_fn_vLoadPointers(&GLI_g_d_hRadiositiesOfGeometricObjects, xAddress + 4, &ISI_g_stLoadISI, GLI_g_ulNbGeometricObjects);
     xAddress += 8;
     PLD_M_ulRead(GLI_g_ulNumberOfVisualMaterials);
     PLD_fn_vLoadPointers(&GLI_g_pArrayOfVisualMaterial, xAddress, &GLI_g_stLoadMaterial, GLI_g_ulNumberOfVisualMaterials);
@@ -500,9 +500,9 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     MNC_fn_vLoadInside(&g_stAlways, xAlways, &GAM_g_stLoadAlways, 1);
     MNC_fn_vFinishLoad();
     fn_vAllocMindForAlways();
-    FUN_0040DB90(GLI_BIG_GLOBALS->pvUnknown_5A58C);
+    GLI_fn_vInitLightMapTable(GLI_BIG_GLOBALS->p_stLightMapTexture);
     for (i = 0; i < GLI_g_ulNumberOfVisualMaterials; i++)
-        FUN_00415570(GLI_g_pArrayOfVisualMaterial[i]);
+        GLI_fn_vInitTextureSpeeds(GLI_g_pArrayOfVisualMaterial[i]);
     if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "tribe") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gametrib") == 0)
         SND_fn_bInitDataLoadSnd("Tribe");
     else if (SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "menu") == 0 || SDL_strcasecmp(FIL_g_aaszPathRegistry[0], "gamemenu") == 0)
@@ -535,8 +535,8 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
             if (!g_ax_pA3dGENERAL[hFamily->ucStorageBank] && GAM_fn_bIsFamilyToLoad(ucId))
             {
                 sprintf(szAnimName, "Anim\\ani%d", ucId);
-                FUN_0042ACF0(szAnimName, hFamily->ucStorageBank);
-                SND_fn_bLoadBank(FUN_0042A430(ucId));
+                PLD_fn_vLoadAnimationsOfActor(szAnimName, hFamily->ucStorageBank);
+                SND_fn_bLoadBank(PLD_fn_szGetActorName(ucId));
             }
         }
     }
@@ -549,7 +549,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
             if (GAM_fn_bIsActorToLoad(ucId))
             {
                 printf("loading !\n");
-                SND_fn_bLoadBank(FUN_0042A460(ucId));
+                SND_fn_bLoadBank(PLD_fn_szGetActorBankName(ucId));
             }
         }
     }
@@ -563,7 +563,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
 }
 
 /* 0x0042B580 */
-void FUN_0042B580(void)
+void PLD_fn_vUnloadActorsBanks(void)
 {
     HIE_tdstSuperObject *hSprObj;
     unsigned char ucId;
@@ -574,7 +574,7 @@ void FUN_0042B580(void)
         {
             ucId = fn_ucFindPersonalIdOfPersonalType(hSprObj->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType);
             if (GAM_fn_bIsActorToLoad(ucId))
-                SND_fn_bUnloadBank(FUN_0042A460(ucId));
+                SND_fn_bUnloadBank(PLD_fn_szGetActorBankName(ucId));
         }
     }
 }
@@ -584,13 +584,13 @@ void PLD_fn_vUnLoadLevelFamilies(void)
 {
     struct tdstFamilyList_ *hFamily;
 
-    FUN_0042B580();
+    PLD_fn_vUnloadActorsBanks();
     for (hFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn; hFamily; hFamily = hFamily->hNextBrotherDyn)
     {
         if (fn_bGetFamilyProperty(hFamily, 1) && g_ax_pA3dGENERAL[hFamily->ucStorageBank])
         {
-            FUN_0042AD30(hFamily->ucStorageBank);
-            SND_fn_bUnloadBank(FUN_0042A430(fn_ucFindFamilyIdOfFamilyType(hFamily->otObjectFamilyType)));
+            PLD_fn_vUnloadAnimationsOfActor(hFamily->ucStorageBank);
+            SND_fn_bUnloadBank(PLD_fn_szGetActorName(fn_ucFindFamilyIdOfFamilyType(hFamily->otObjectFamilyType)));
         }
     }
 }
@@ -608,7 +608,7 @@ void PLD_fn_vUnLoadLevel(void)
 void PLD_fn_vUnLoadFix(void)
 {
     MNC_fn_vCloseImage(0);
-    FUN_004083F0(g_stEngineStructure.hGLDDevice);
+    SHW_fn_vFreeShadowBuffers(g_stEngineStructure.hGLDDevice);
     SND_fn_bUnloadBank("fixe");
     strcpy(g_stEngineStructure.szLevelName, g_stEngineStructure.szNextLevelName);
     if (g_a_LinksOfSuperObjectInFix)

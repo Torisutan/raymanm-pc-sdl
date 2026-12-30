@@ -26,7 +26,7 @@ Triangle lists and strips, 16-bit indices, indexed and not (`DrawIndexedPrimitiv
 | position on the screen with 1/w, colour, 1 texture coordinate (FVF 0x144) | 28 | interface, menus, fades, videos |
 
 One buffer is dynamic (usage 0x208, FVF 0x144), the others are write-only by their flags. All the same the engine reads some
-back or changes them in place: `FUN_00413AB0` (water effect on positions, alpha of the vertices). A copy in memory is needed.
+back or changes them in place: `GLI_fn_vDrawIndexedTriangles` (water effect on positions, alpha of the vertices). A copy in memory is needed.
 
 ## Blend, depth, cull
 
@@ -56,7 +56,7 @@ At most two. The operations of a stage are the same few pairs, as (operation, ar
 | texture x diffuse | ADD of current and texture, alpha MODULATE |
 
 Source only: "texture alone" for colour and alpha both (layers with operator 0 or 5, and 2 or 8 with a colour operator that is
-not 2), a texture in the modulate 2x pass (`pvUnknown_5A58C`), and MODULATE in stage 1.
+not 2), a texture in the modulate 2x pass (`p_stLightMapTexture`), and MODULATE in stage 1.
 
 - Coordinates: any of the first four sets, times a 2D matrix (`TEXTURETRANSFORMFLAGS` 2, translation in the third row), one matrix per
   stage. Source only: the normal in camera space as coordinate (operator source 4, chrome).
@@ -79,8 +79,8 @@ not 2), a texture in the modulate 2x pass (`pvUnknown_5A58C`), and MODULATE in s
 - `Clear` of colour and depth over the whole target, then viewports: full, two halves side by side (320 x 480, and for
   a few frames in four battle levels 320 x 240 at 0,120 and 320,120). Depth range 0 to 1.
 - Projection with w = z, row vectors, left-handed. `Present` copies at
-  the vertical blank in a window (swap effect 4) and flips in full screen; the frame limiter `FUN_0040E3A0` holds the present.
-- Render to a texture (`FUN_00424670`, 512 x 512, the "TV" portals of `SCT/Sectmir.c`) was not used by any level or menu.
+  the vertical blank in a window (swap effect 4) and flips in full screen; the frame limiter `GLI_DRV_vFlipDevice` holds the present.
+- Render to a texture (`GLI_fn_vBeginRenderingToTexture`, 512 x 512, the "TV" portals of `SCT/Sectmir.c`) was not used by any level or menu.
 - Pictures of the screen: `GetFrontBuffer` for the fade out and the screenshots, the back buffer for the fade in.
 
 ## What followed for the port

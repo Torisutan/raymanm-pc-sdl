@@ -3,7 +3,7 @@
 #define FIL_SPECIF_PC_PICBMP_H
 
 struct FIL_tdstGF_;
-void FUN_0044B760(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0044B880(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vSaveBMP(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadBMPWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 
 #endif

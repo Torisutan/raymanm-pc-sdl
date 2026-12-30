@@ -56,25 +56,25 @@ void TEX_vSetTextureTilingMode(GLI_tdstTexture *p_stTexture, int bTilingX, int b
 }
 
 /* 0x00424CC0 */
-void FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
+void TEX_vSetTextureLoadPriority(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown5 = ucValue;
 }
 
 /* 0x00424CD0 */
-void FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
+void TEX_vSetTextureIsLightMap(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown6 = ucValue;
 }
 
-char g_szUnknown00847240[260];   /* 0x00847240 */
+char GLI_g_szTexturesPath[260];   /* 0x00847240 */
 struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = NULL;
 unsigned long GLI_g_ulNumberOfVisualMaterials = 0;
 
 /* 0x00424CE0 */
-char *FUN_00424CE0(void)
+char *GLI_fn_szGetTexturesPath(void)
 {
-    return g_szUnknown00847240;
+    return GLI_g_szTexturesPath;
 }
 
 /* 0x00424CF0 */

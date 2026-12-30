@@ -8,7 +8,7 @@ extern VID_tdstGeneral VID_g_stGeneralVideos;
 extern unsigned char g_ucVIDModuleId;
 
 /* 0x005410D0 */
-void FUN_005410D0(void)
+void VID_fn_vFirstInit(void)
 {
     Erm_M_InitErrMsg(VID);
 }
@@ -58,7 +58,7 @@ void VID_fn_vPlayVideoNow(void)
 }
 
 /* 0x005411D0 */
-void FUN_005411D0(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
+void VID_fn_vPlayVideoFile(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
 {
     VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt = bCanBeInterrupt;
     VID_g_stGeneralVideos.stNextVideoToPlay.bLoop = bLoop;

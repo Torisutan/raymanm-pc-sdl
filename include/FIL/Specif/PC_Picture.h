@@ -3,7 +3,7 @@
 
 #include "FIL/FIL_Pub.h"
 
-typedef struct tdstUnknown0044AF50_
+typedef struct FIL_tdstPictureColor_
 {
     long lType;
     union
@@ -11,15 +11,15 @@ typedef struct tdstUnknown0044AF50_
         struct { unsigned long ulR, ulG, ulB, ulA; } stInt;
         struct { float fR, fG, fB, fA; } stFloat;
     } u;
-} tdstUnknown0044AF50;
+} FIL_tdstPictureColor;
 
-unsigned long FUN_0044AD20(FIL_tdstGF *p_stGF);
-void FUN_0044AD70(FIL_tdstGF *p_stGF);
-void FUN_0044ADA0(FIL_tdstGF *p_stGF);
-void FUN_0044AF00(FIL_tdstGF *p_stGF);
-void FUN_0044AF50(tdstUnknown0044AF50 *p_stDst, tdstUnknown0044AF50 *p_stSrc);
-void FUN_0044AFC0(tdstUnknown0044AF50 *p_stColor, float fDiv);
+unsigned long FIL_fn_ulGetNumberOfPixels(FIL_tdstGF *p_stGF);
+void FIL_fn_vFreePicture(FIL_tdstGF *p_stGF);
+void FIL_fn_vInvertPicture(FIL_tdstGF *p_stGF);
+void FIL_fn_vSwapRedAndBlue(FIL_tdstGF *p_stGF);
+void FIL_fn_vAddColor(FIL_tdstPictureColor *p_stDst, FIL_tdstPictureColor *p_stSrc);
+void FIL_fn_vDivideColor(FIL_tdstPictureColor *p_stColor, float fDiv);
 
-void FUN_0044B720(FIL_tdstGF *p_v, FIL_tdstGF *p_stGF, long lParam);
+void FIL_fn_vHalvePicture(FIL_tdstGF *p_v, FIL_tdstGF *p_stGF, long lParam);
 
 #endif

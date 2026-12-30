@@ -8,6 +8,6 @@ void RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj, long bShadows);
 void RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj, long bShadows);
 
 struct GEO_tdstColor_;
-void FUN_0053B630(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex);
+void RAY_fn_vComputeLightMapU(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex);
 
 #endif

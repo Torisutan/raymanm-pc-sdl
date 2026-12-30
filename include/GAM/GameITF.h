@@ -5,7 +5,7 @@
 
 int GAM_fn_iMain(int argc, char **argv);
 int GAM_PC_fn_bExitEventOrEndOfGame(void);
-void FUN_004014A0(void);
+void fn_vPumpWindowEvents(void);
 void FUN_00401400(void);
 void FUN_004013F0(void);
 void *FUN_004013E0(void);

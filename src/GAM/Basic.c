@@ -85,7 +85,7 @@ long fn_lAToI(char *szString)
 /* 0x0042D360 */
 void FUN_0042D360(void)
 {
-    FUN_005410C0();
+    TXT_fn_vInitFont();
 }
 
 /* 0x0042D370 */
@@ -442,15 +442,15 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
         p_szName = szFile;
     }
 
-    FUN_0044C090(p_szPath, p_szName, &stGF);
+    FIL_fn_vLoadJPG(p_szPath, p_szName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0044BC10(p_szPath, p_szName, &stGF);
+        FIL_fn_vLoadPNG(p_szPath, p_szName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0044B880(p_szPath, p_szName, &stGF);
+        FIL_fn_vLoadBMPWithoutInvertPicture(p_szPath, p_szName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0044C300(p_szPath, p_szName, &stGF);
+        FIL_fn_vLoadTGAWithoutInvertPicture(p_szPath, p_szName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0044CD10(p_szPath, p_szName, &stGF);
+        FIL_fn_vLoadGFWithoutInvertPicture(p_szPath, p_szName, &stGF);
     if (stGF.p_ucBitMap == NULL)
         return 0;
 
@@ -468,30 +468,30 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
     else
         p_ucBitMap = stGF.p_ucBitMap;
 
-    ucSurfaceBits = FUN_00423F90(&p_stSurface, ulWidth, stGF.lHeight, ucBitsPerPixel);
-    p_ucBuffer = FUN_00424080(p_stSurface);
+    ucSurfaceBits = GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, ulWidth, stGF.lHeight, ucBitsPerPixel);
+    p_ucBuffer = GLI_fn_p_ucLockSurfaceForBlit(p_stSurface);
     if (ucSurfaceBits == ucBitsPerPixel)
         memcpy(p_ucBuffer, p_ucBitMap, (unsigned long)(ucSurfaceBits * stGF.lHeight * ulWidth) >> 3);
     else if (ucSurfaceBits == 32 && ucBitsPerPixel == 24)
-        FUN_00424AA0(p_ucBuffer, p_ucBitMap, ulWidth, stGF.lHeight);
+        GLI_fn_vConvert24bTo32b(p_ucBuffer, p_ucBitMap, ulWidth, stGF.lHeight);
     else if (ucSurfaceBits == 16 && ucBitsPerPixel == 24)
     {
         GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)p_ucBuffer, p_ucBitMap, ulWidth, stGF.lHeight);
         GLD_vSetDefinedPixelFormat(&stSrcFormat, 12);
-        FUN_004240D0(p_stSurface, &stDstFormat);
+        GLI_fn_vGetPixelFormatOfSurface(p_stSurface, &stDstFormat);
         GLD_vBitmapConvert16bPixelFormat(&stDstFormat, &stSrcFormat, (unsigned short *)p_ucBuffer, stGF.lHeight * ulWidth * 2);
     }
     else
     {
         if (p_ucBitMap != stGF.p_ucBitMap && p_ucBitMap != NULL)
             HMU_fn_vFree((void **)&p_ucBitMap, 1);
-        FUN_0044AD70(&stGF);
+        FIL_fn_vFreePicture(&stGF);
         GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
         return 0;
     }
-    FUN_004240B0(p_stSurface, &p_ucBuffer);
+    GLI_fn_vUnlockSurfaceForBlit(p_stSurface, &p_ucBuffer);
     FUN_00510a20(NumeroVp, NumeroBitmap, (MTH_tdxReal *)p_stVect1, (MTH_tdxReal *)p_stVect2, p_stSurface, ulWidth, stGF.lHeight);
-    FUN_0044AD70(&stGF);
+    FIL_fn_vFreePicture(&stGF);
     return 1;
 }
 

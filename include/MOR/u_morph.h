@@ -5,6 +5,6 @@
 
 void GEO_fn_vMorphAddInMainLoop(void);
 void fn_vLastDeinitMorphTaskList(void);
-void FUN_0053AD50(ACP_tdxIndex _xIndex);
+void MOR_fn_vMorphTask(ACP_tdxIndex _xIndex);
 
 #endif

@@ -46,7 +46,7 @@ By number the script nodes are the most (2.5 million in all levels), then vector
 | list of always active characters | besides the one in the head of the level a second one to which only its elements lead |
 | script tree | nodes until depth 0 |
 | key word of an entry action | the value may be a pointer to an entry action |
-| `GLI_g_d_vUnknown61529C`, `GLI_g_d_vUnknown6152A4` | lists of geometric objects and of their `ISI_tdstISI` |
+| `GLI_g_d_hGeometricObjects`, `GLI_g_d_hRadiositiesOfGeometricObjects` | lists of geometric objects and of their `ISI_tdstISI` |
 | `DAT_007C8FE0`, list of tagged faces, card of a state's mechanics, sound event table | pointers to plain data |
 
 Places that a loader must treat apart:

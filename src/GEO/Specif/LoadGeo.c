@@ -61,18 +61,18 @@ static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xA
     p_stElementIndexedTriangles->xNumberOfIndexsUsed = (short)MNC_fn_uwRead(_xAddress + 0x28);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfIndexUsedByThisElement, _xAddress + 0x24, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNumberOfIndexsUsed);
     p_stElementIndexedTriangles->xIndexOfParallelBox = (short)MNC_fn_uwRead(_xAddress + 0x2A);
-    p_stElementIndexedTriangles->ulUnknown2C = MNC_fn_ulRead(_xAddress + 0x2C);
+    p_stElementIndexedTriangles->p_vBuffers = MNC_fn_ulRead(_xAddress + 0x2C);
     p_stElementIndexedTriangles->bVisibleInPortal = MNC_fn_ucRead(_xAddress + 0x30);
-    p_stElementIndexedTriangles->ucUnknown31 = MNC_fn_ucRead(_xAddress + 0x31);
-    p_stElementIndexedTriangles->xUnknown32 = (short)MNC_fn_uwRead(_xAddress + 0x32);
-    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xUnknown34[0], _xAddress + 0x34, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xUnknown32);
-    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xUnknown34[1], _xAddress + 0x38, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xUnknown32 * p_stElementIndexedTriangles->xNbUVStages);
+    p_stElementIndexedTriangles->ucIsOpaque = MNC_fn_ucRead(_xAddress + 0x31);
+    p_stElementIndexedTriangles->xNbOptimizedVertices = (short)MNC_fn_uwRead(_xAddress + 0x32);
+    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xOptimizedVertexIndex[0], _xAddress + 0x34, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNbOptimizedVertices);
+    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xOptimizedVertexIndex[1], _xAddress + 0x38, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNbOptimizedVertices * p_stElementIndexedTriangles->xNbUVStages);
     p_stElementIndexedTriangles->xNbStripIndices = (short)MNC_fn_uwRead(_xAddress + 0x3C);
     p_stElementIndexedTriangles->xNbListIndices = (short)MNC_fn_uwRead(_xAddress + 0x3E);
-    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xUnknown40[0], _xAddress + 0x40, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNbStripIndices);
-    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xUnknown40[1], _xAddress + 0x44, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbListIndices);
+    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xOptimizedFaceIndex[0], _xAddress + 0x40, &MNC_g_stLoadWords, p_stElementIndexedTriangles->xNbStripIndices);
+    MNC_fn_vLoad(&p_stElementIndexedTriangles->a2_d_xOptimizedFaceIndex[1], _xAddress + 0x44, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbListIndices);
     if (GAM_g_eEdition == GAM_eRaymanM)
-        p_stElementIndexedTriangles->ulUnknown48 = MNC_fn_ulRead(_xAddress + 0x48);
+        p_stElementIndexedTriangles->ulLayerMode = MNC_fn_ulRead(_xAddress + 0x48);
 }
 
 /* GEO_tdstSprite, 0x18 bytes */
@@ -254,11 +254,11 @@ static void fn_vLoadGeometricObject(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vReadFloats(&p_stGeometricObject->xBoudingSphereCenter, _xAddress + 0x2C, 3);
     p_stGeometricObject->xNbEdgesDI = (short)MNC_fn_uwRead(_xAddress + 0x3C);
     MNC_fn_vLoad(&p_stGeometricObject->d_stListOfEdgesDI, _xAddress + 0x38, &MNC_g_stLoadWords, 2 * p_stGeometricObject->xNbEdgesDI);
-    p_stGeometricObject->ucUnknown3E = MNC_fn_ucRead(_xAddress + 0x3E);
-    p_stGeometricObject->ucUnknown3F = MNC_fn_ucRead(_xAddress + 0x3F);
-    p_stGeometricObject->ulUnknown40 = MNC_fn_ulRead(_xAddress + 0x40);
+    p_stGeometricObject->ucDrawnWithEdges = MNC_fn_ucRead(_xAddress + 0x3E);
+    p_stGeometricObject->ucNotUsed3F = MNC_fn_ucRead(_xAddress + 0x3F);
+    p_stGeometricObject->ulNotUsed40 = MNC_fn_ulRead(_xAddress + 0x40);
     p_stGeometricObject->bUsedForShadowDrawing = MNC_fn_lRead(_xAddress + 0x44);
     p_stGeometricObject->bUsedForShadowCreating = MNC_fn_lRead(_xAddress + 0x48);
     p_stGeometricObject->bIsStatic = MNC_fn_ulRead(_xAddress + 0x4C);
-    p_stGeometricObject->ulUnknown50 = MNC_fn_ulRead(_xAddress + 0x50);
+    p_stGeometricObject->ulNotUsed50 = MNC_fn_ulRead(_xAddress + 0x50);
 }

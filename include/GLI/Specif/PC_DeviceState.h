@@ -82,8 +82,8 @@ typedef struct GLI_tdstTextureStage_
  * vertices and colours: these belong to the one with lFirstVertex 0 */
 typedef struct GLI_tdstElementBuffers_
 {
-    unsigned long   ulUnknown00;
-    unsigned long   ulUnknown04;
+    unsigned long   ulCoefChangeCounter;
+    unsigned long   ulLightMapUVSet;
     float          *d_xVertex;
     unsigned long  *a5_d_ulColor[5];    /* per layer: colours in the place of those in the vertex, or NULL */
     long            lNbVertices;
@@ -91,23 +91,23 @@ typedef struct GLI_tdstElementBuffers_
     unsigned long   ulVertexFormat;     /* 0x12: position and normal, 0x40: colour, 0x100 for each set of coordinates */
     short          *d_xFaceIndex;
     long            lFirstVertex;
-    unsigned long   ulUnknown34;
+    unsigned long   ulFlags;
     short           a_xIndex[1];        /* per vertex: point index, then one UV index per stage */
 } GLI_tdstElementBuffers;
 
-extern GLI_tdstDeviceMaterial DAT_008473E0;         /* 0x008473E0 */
-extern GLI_tdstRenderStates   DAT_008473A0;         /* 0x008473A0 */
-extern GLI_tdstTextureStage   DAT_00847440[2];      /* 0x00847440 */
+extern GLI_tdstDeviceMaterial GLI_g_stDeviceMaterial;         /* 0x008473E0 */
+extern GLI_tdstRenderStates   GLI_g_stRenderStates;         /* 0x008473A0 */
+extern GLI_tdstTextureStage   GLI_g_a2_stTextureStage[2];      /* 0x00847440 */
 
 /* both operations of a stage with their arguments (name not known) */
 #define GLI_M_vSetTextureStage(_lStage, _lColorOp, _lColorArg1, _lColorArg2, _lAlphaOp, _lAlphaArg1, _lAlphaArg2) \
     ( \
-        DAT_00847440[_lStage].lColorOp = (_lColorOp), \
-        DAT_00847440[_lStage].lColorArg1 = (_lColorArg1), \
-        DAT_00847440[_lStage].lColorArg2 = (_lColorArg2), \
-        DAT_00847440[_lStage].lAlphaOp = (_lAlphaOp), \
-        DAT_00847440[_lStage].lAlphaArg1 = (_lAlphaArg1), \
-        DAT_00847440[_lStage].lAlphaArg2 = (_lAlphaArg2) \
+        GLI_g_a2_stTextureStage[_lStage].lColorOp = (_lColorOp), \
+        GLI_g_a2_stTextureStage[_lStage].lColorArg1 = (_lColorArg1), \
+        GLI_g_a2_stTextureStage[_lStage].lColorArg2 = (_lColorArg2), \
+        GLI_g_a2_stTextureStage[_lStage].lAlphaOp = (_lAlphaOp), \
+        GLI_g_a2_stTextureStage[_lStage].lAlphaArg1 = (_lAlphaArg1), \
+        GLI_g_a2_stTextureStage[_lStage].lAlphaArg2 = (_lAlphaArg2) \
     )
 
 #endif

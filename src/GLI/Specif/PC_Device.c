@@ -7,67 +7,67 @@
 #include <stdlib.h>
 #include <string.h>
 
-GLI_tdstDisplayMode  DAT_0084B680;          /* 0x0084B680 */
-GLI_tdstDisplayMode  DAT_0084B690;                /* 0x0084B690 */
-unsigned char        DAT_0084B6A6;                   /* 0x0084B6A6 */
-float                GLI_g_xUnknown84B6C0;               /* 0x0084B6C0 */
-unsigned long        DAT_005C02AC = 0;               /* 0x005C02AC */
-unsigned long        DAT_005C02B0 = 0;            /* 0x005C02B0 */
-unsigned char        DAT_005C02B4 = 0;               /* 0x005C02B4 */
-unsigned char        DAT_005AE6B8 = 1;               /* 0x005AE6B8 */
-void               **GLI_g_d_vUnknown61529C = NULL;             /* 0x0061529C */
-unsigned long        GLI_g_ulNbUnknown6152A0 = 0;            /* 0x006152A0 */
-void               **GLI_g_d_vUnknown6152A4 = NULL;             /* 0x006152A4 */
+GLI_tdstDisplayMode  GLI_g_stRequestedDisplayMode;          /* 0x0084B680 */
+GLI_tdstDisplayMode  GLI_g_stDisplayMode;                /* 0x0084B690 */
+unsigned char        GLI_g_ucTrilinear;                   /* 0x0084B6A6 */
+float                GLI_g_xDisplayModeRatio;               /* 0x0084B6C0 */
+unsigned long        GLI_g_ulTimeOfLastFlip = 0;               /* 0x005C02AC */
+unsigned long        GLI_g_ulTimeOfFlip = 0;            /* 0x005C02B0 */
+unsigned char        GLI_g_ucHasWaitedForFlip = 0;               /* 0x005C02B4 */
+unsigned char        GLI_g_ucFirstFlip = 1;               /* 0x005AE6B8 */
+void               **GLI_g_d_hGeometricObjects = NULL;             /* 0x0061529C */
+unsigned long        GLI_g_ulNbGeometricObjects = 0;            /* 0x006152A0 */
+void               **GLI_g_d_hRadiositiesOfGeometricObjects = NULL;             /* 0x006152A4 */
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 
-GLI_tdstRenderStates   DAT_008473A0;             /* 0x008473A0 */
-GLI_tdstTextureStage   DAT_00847440[2];       /* 0x00847440 */
-GLI_tdstDeviceMaterial DAT_008473E0;           /* 0x008473E0 */
+GLI_tdstRenderStates   GLI_g_stRenderStates;             /* 0x008473A0 */
+GLI_tdstTextureStage   GLI_g_a2_stTextureStage[2];       /* 0x00847440 */
+GLI_tdstDeviceMaterial GLI_g_stDeviceMaterial;           /* 0x008473E0 */
 
 /* 0x0040E240 */
-void FUN_0040E240(void)
+void GLI_fn_vCloseDevice(void)
 {
     GLI_fn_vStopRender();
 }
 
 /* 0x0040E320 */
-void FUN_0040E320(int bClearZBuffer, int bClearTarget, unsigned long ulColor)
+void GLI_DRV_vClearDevice(int bClearZBuffer, int bClearTarget, unsigned long ulColor)
 {
     if (GLI_xIsGliInit())
         GLI_fn_vClearTarget(bClearZBuffer != 0, bClearTarget != 0, ((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF));
 }
 
 /* 0x0040E390 */
-void FUN_0040E390(long lParam1, long lParam2, long lParam3, long lParam4)
+void GLI_DRV_vClearZBufferRegion(long lParam1, long lParam2, long lParam3, long lParam4)
 {
-    FUN_0040E320(TRUE, FALSE, 0);
+    GLI_DRV_vClearDevice(TRUE, FALSE, 0);
 }
 
 /* 0x0040E3A0 */
-void FUN_0040E3A0(void)
+void GLI_DRV_vFlipDevice(void)
 {
     if (!GLI_xIsGliInit())
         return;
-    if (DAT_005AE6B8)
+    if (GLI_g_ucFirstFlip)
     {
-        DAT_005AE6B8 = 0;
-        DAT_005C02B0 = DAT_005C02AC = TMR_fn_ulGetTicks();
+        GLI_g_ucFirstFlip = 0;
+        GLI_g_ulTimeOfFlip = GLI_g_ulTimeOfLastFlip = TMR_fn_ulGetTicks();
     }
     else
     {
         unsigned long ulTime = TMR_fn_ulGetTicks();
 
-        DAT_005C02B4 = 0;
+        GLI_g_ucHasWaitedForFlip = 0;
         while (1)
         {
-            DAT_005C02B0 = ulTime;
-            if ((DAT_005C02B0 - DAT_005C02AC) != 0 && 1000 / (DAT_005C02B0 - DAT_005C02AC) <= 70)
+            GLI_g_ulTimeOfFlip = ulTime;
+            if ((GLI_g_ulTimeOfFlip - GLI_g_ulTimeOfLastFlip) != 0 && 1000 / (GLI_g_ulTimeOfFlip - GLI_g_ulTimeOfLastFlip) <= 70)
                 break;
             ulTime = TMR_fn_ulGetTicks();
-            DAT_005C02B4 = 1;
+            GLI_g_ucHasWaitedForFlip = 1;
         }
-        DAT_005C02AC = DAT_005C02B0;
+        GLI_g_ulTimeOfLastFlip = GLI_g_ulTimeOfFlip;
     }
     GLI_BIG_GLOBALS->lAMirrorIsDetected = 0;
     GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
@@ -75,59 +75,59 @@ void FUN_0040E3A0(void)
 }
 
 /* 0x0040E460 */
-void FUN_0040E460(void)
+void GLI_fn_vCreateBuffersOfGeometricObjects(void)
 {
-    void **p_v1 = GLI_g_d_vUnknown61529C;
-    void **p_v2 = GLI_g_d_vUnknown6152A4;
-    void **p_vEnd = p_v1 + GLI_g_ulNbUnknown6152A0;
+    void **p_v1 = GLI_g_d_hGeometricObjects;
+    void **p_v2 = GLI_g_d_hRadiositiesOfGeometricObjects;
+    void **p_vEnd = p_v1 + GLI_g_ulNbGeometricObjects;
 
     for (; p_v1 < p_vEnd; p_v1++, p_v2++)
-        FUN_00412AC0(*p_v1, *p_v2);
+        GLI_fn_lCreateBuffersOfObject(*p_v1, *p_v2);
 }
 
 /* 0x0040E4A0 */
-void FUN_0040E4A0(void)
+void GLI_fn_vFreeBuffersOfGeometricObjects(void)
 {
-    void **p_v = GLI_g_d_vUnknown61529C;
-    void **p_vEnd = p_v + GLI_g_ulNbUnknown6152A0;
+    void **p_v = GLI_g_d_hGeometricObjects;
+    void **p_vEnd = p_v + GLI_g_ulNbGeometricObjects;
 
     for (; p_v < p_vEnd; p_v++)
-        FUN_00412C10(*p_v);
+        GLI_fn_vFreeBuffersOfObject(*p_v);
 }
 
 /* 0x0040E540 */
-void FUN_0040E540(char *p_szMode)
+void GLI_fn_vParseDisplayModeIni(char *p_szMode)
 {
     char *p_cParse;
 
-    DAT_0084B690.bFullScreen = DAT_0084B680.bFullScreen = (*p_szMode == '1');
-    GLI_g_xUnknown84B6C0 = 1.0f;
+    GLI_g_stDisplayMode.bFullScreen = GLI_g_stRequestedDisplayMode.bFullScreen = (*p_szMode == '1');
+    GLI_g_xDisplayModeRatio = 1.0f;
     if ((p_cParse = strchr(p_szMode, '-')) != NULL)
     {
-        DAT_0084B690.lWidth = DAT_0084B680.lWidth = atoi(p_cParse + 1);
+        GLI_g_stDisplayMode.lWidth = GLI_g_stRequestedDisplayMode.lWidth = atoi(p_cParse + 1);
         if ((p_cParse = strchr(p_cParse + 1, 'x')) != NULL)
         {
-            DAT_0084B690.lHeight = DAT_0084B680.lHeight = atoi(p_cParse + 1);
+            GLI_g_stDisplayMode.lHeight = GLI_g_stRequestedDisplayMode.lHeight = atoi(p_cParse + 1);
             if ((p_cParse = strchr(p_cParse + 1, 'x')) != NULL)
-                DAT_0084B690.lBitsPerPixel = DAT_0084B680.lBitsPerPixel = atoi(p_cParse + 1);
+                GLI_g_stDisplayMode.lBitsPerPixel = GLI_g_stRequestedDisplayMode.lBitsPerPixel = atoi(p_cParse + 1);
         }
     }
 }
 
 /* 0x0040E6A0 */
-void FUN_0040E6A0(unsigned char ucValue)
+void GLI_fn_vSetTrilinear(unsigned char ucValue)
 {
-    DAT_0084B6A6 = ucValue;
+    GLI_g_ucTrilinear = ucValue;
 }
 
 /* 0x0040E6E0 */
 void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport, float c[3][3], float uvs[3][2], void *pVisualMaterial)
 {
-    FUN_00418240(_p_stViewport, c, uvs, pVisualMaterial);
+    GLI_fn_vDrawWorldTriangle(_p_stViewport, c, uvs, pVisualMaterial);
 }
 
 /* 0x0040E6F0 */
-int FUN_0040E6F0(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+int GLI_fn_bGetPictureOfScreen(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     SDL_Surface *p_stPicture, *p_stDest;
 
@@ -142,13 +142,13 @@ int FUN_0040E6F0(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p
 }
 
 /* 0x0040E890 */
-void FUN_0040E890(void)
+void GLI_fn_vDisableMipMapping(void)
 {
-    DAT_008473A0.lMipFilter = GLI_C_lMipNone;
+    GLI_g_stRenderStates.lMipFilter = GLI_C_lMipNone;
 }
 
 /* 0x0040E8B0 */
-void FUN_0040E8B0(void)
+void GLI_fn_vEnableMipMapping(void)
 {
-    DAT_008473A0.lMipFilter = DAT_0084B6A6 ? GLI_C_lMipLinear : GLI_C_lMipPoint;
+    GLI_g_stRenderStates.lMipFilter = GLI_g_ucTrilinear ? GLI_C_lMipLinear : GLI_C_lMipPoint;
 }

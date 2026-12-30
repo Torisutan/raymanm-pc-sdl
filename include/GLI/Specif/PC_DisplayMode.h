@@ -9,8 +9,8 @@ typedef struct GLI_tdstDisplayMode_
     long          lBitsPerPixel;
 } GLI_tdstDisplayMode;
 
-extern GLI_tdstDisplayMode DAT_0084B680;
-extern GLI_tdstDisplayMode DAT_0084B690;
+extern GLI_tdstDisplayMode GLI_g_stRequestedDisplayMode;
+extern GLI_tdstDisplayMode GLI_g_stDisplayMode;
 
 extern unsigned long GLI_gs_lNumberOfDisplayModes;
 
@@ -35,9 +35,9 @@ long GLI_fn_lDisplayModeWidth(void);
 long GLI_fn_lIsFullScreenMode(void);
 
 void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame);
-void FUN_0040FAA0(void);
+void GLI_fn_vDoInstantFadeIn(void);
 void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame);
-void FUN_0040F930(unsigned long ulNumberOfFrame);
+void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame);
 long GLI_fn_lChooseDisplayMode(void);
 
 #endif

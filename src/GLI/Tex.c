@@ -152,11 +152,11 @@ void GLI_xCreateTexture(GLI_tdstTexture **h_stTexture)
 {
     *h_stTexture = (GLI_tdstTexture *)HMU_fn_p_vMalloc(sizeof(GLI_tdstTexture), 0);
     memset(*h_stTexture, 0, sizeof(GLI_tdstTexture));
-    FUN_00424CC0(*h_stTexture, 20);
+    TEX_vSetTextureLoadPriority(*h_stTexture, 20);
 }
 
 /* 0x0040EBE0 */
-GLI_tdstTexture *FUN_0040EBE0(unsigned short uwHeight, unsigned short uwWidth)
+GLI_tdstTexture *GLI_fn_p_stCreateRenderingTexture(unsigned short uwHeight, unsigned short uwWidth)
 {
     GLI_tdstTexture *p_stTexture;
 
@@ -164,18 +164,18 @@ GLI_tdstTexture *FUN_0040EBE0(unsigned short uwHeight, unsigned short uwWidth)
     memset(p_stTexture, 0, sizeof(GLI_tdstTexture));
     p_stTexture->uwHeight = p_stTexture->uwRealHeight = uwHeight;
     p_stTexture->uwWidth = p_stTexture->uwRealWidth = uwWidth;
-    FUN_00424CC0(p_stTexture, 20);
+    TEX_vSetTextureLoadPriority(p_stTexture, 20);
     return p_stTexture;
 }
 
 /* 0x0040EC30 */
-void FUN_0040EC30(GLI_tdstTexture *p_stTexture)
+void GLI_fn_vFreeRenderingTexture(GLI_tdstTexture *p_stTexture)
 {
     HMU_fn_vFree((void **)&p_stTexture, 1);
 }
 
 /* 0x0040EC40 */
-long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
+long GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
 {
     FIL_tdstGF stGF, stSmall;
     char szPath[260];
@@ -191,16 +191,16 @@ long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
     }
     strcpy(szPath, szFileName);
     strcpy(strrchr(szPath, '.'), ".gf");
-    FUN_0044CFD0(GLI_g_hConcatTexturesFile, FUN_00424CE0(), szPath, &stGF);
+    FIL_fn_vLoadGFFromConcatFile(GLI_g_hConcatTexturesFile, GLI_fn_szGetTexturesPath(), szPath, &stGF);
     if (stGF.ucBytesPerPixel == 0)
         return 0;
     p_stTexture->uwRealWidth = p_stTexture->uwWidth = (unsigned short)stGF.lWidth;
     p_stTexture->uwRealHeight = p_stTexture->uwHeight = (unsigned short)stGF.lHeight;
-    ulSize = FUN_0044AD20(&stGF);
+    ulSize = FIL_fn_ulGetNumberOfPixels(&stGF);
     memcpy(p_ucBuffer, stGF.p_ucBitMap, stGF.ucBytesPerPixel * ulSize);
     if (!(p_stTexture->ulTextureCaps & 0x20000) && p_stTexture->lNumberOfLod)
     {
-        if (stGF.ucUnknown4 == 0)
+        if (stGF.ucNbLevels == 0)
         {
             lWidth = stGF.lWidth;
             lHeight = stGF.lHeight;
@@ -212,23 +212,23 @@ long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
                 if (lHeight != 1)
                     lHeight = (unsigned long)lHeight >> 1;
                 if (p_stTexture->ulTextureCaps & 0x100)
-                    FUN_0044B720(&stSmall, &stGF, 0x613);
+                    FIL_fn_vHalvePicture(&stSmall, &stGF, 0x613);
                 else
-                    FUN_0044B720(&stSmall, &stGF, 0);
+                    FIL_fn_vHalvePicture(&stSmall, &stGF, 0);
                 memcpy(p_ucBuffer, stSmall.p_ucBitMap, stSmall.ucBytesPerPixel * stSmall.lHeight * stSmall.lWidth);
                 p_ucBuffer += stSmall.ucBytesPerPixel * lHeight * lWidth;
-                FUN_0044AD70(&stGF);
+                FIL_fn_vFreePicture(&stGF);
                 stGF = stSmall;
             }
         }
         else
-            p_stTexture->lNumberOfLod = stGF.ucUnknown4;
+            p_stTexture->lNumberOfLod = stGF.ucNbLevels;
     }
     if (p_stTexture->ulTextureCaps & 0x20000)
     {
         p_stTexture->uwRealHeight = p_stTexture->uwRealWidth;
         p_stTexture->uwHeight = p_stTexture->uwWidth;
-        if (stGF.lUnknown10 == 0x378 || stGF.lUnknown10 == 0x22B8)
+        if (stGF.lFormat == 0x378 || stGF.lFormat == 0x22B8)
         {
             unsigned long *p_ulFirst = (unsigned long *)pBuffer;
             unsigned long *p_ulDst = p_ulFirst + p_stTexture->uwRealWidth;
@@ -246,7 +246,7 @@ long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
             }
         }
     }
-    switch (stGF.lUnknown10)
+    switch (stGF.lFormat)
     {
     case 0x22B8:
     case 0x115C:
@@ -260,13 +260,13 @@ long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
         p_stTexture->ulTextureCaps = (p_stTexture->ulTextureCaps & ~8UL) | 0x100;
         break;
     }
-    lFormat = stGF.lUnknown10;
-    FUN_0044AD70(&stGF);
+    lFormat = stGF.lFormat;
+    FIL_fn_vFreePicture(&stGF);
     return lFormat;
 }
 
 /* 0x0040EF40 */
-long FUN_0040EF40(GLI_tdstTexture *p_stTexture, void *pBuffer, unsigned long ulUnused)
+long GLI_fn_lLoadTextureInBuffer(GLI_tdstTexture *p_stTexture, void *pBuffer, unsigned long ulUnused)
 {
     long lSize;
 
@@ -275,7 +275,7 @@ long FUN_0040EF40(GLI_tdstTexture *p_stTexture, void *pBuffer, unsigned long ulU
         GLI_g_ulNumberOfLoadedTexture++;
         if (p_stTexture->ulTextureCaps & 0x8000)
         {
-            lSize = FUN_0040EC40(p_stTexture, p_stTexture->szFileName, pBuffer);
+            lSize = GLI_fn_lReadTextureFile(p_stTexture, p_stTexture->szFileName, pBuffer);
             p_stTexture->p_vBitMap = pBuffer;
             return lSize;
         }
@@ -313,7 +313,7 @@ void TEX_fn_vComputeLODForAllTextures(void)
     } while (lIdx < 1024);
 }
 
-extern void FUN_0040F250(long lNumber, long lTextureMode, int bReload);
+extern void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload);
 
 /* 0x0040F010 */
 void GLI_vComputeTextures(void)
@@ -326,7 +326,7 @@ void GLI_vComputeTextures(void)
 /* 0x0040F030 */
 void GLI_vUnloadTexture(void)
 {
-    FUN_0040F560();
+    GLI_DRV_vUnLoadTextures();
 }
 
 /* 0x0040F040 */
@@ -349,7 +349,7 @@ void GLI_vDownLoadTexture(int bReload)
 {
     GLI_vAllocLoadingBloc();
     GLI_g_ulNumberOfLoadedTexture = 0;
-    FUN_0040F250(0, GLI_lGetTextureMode(), bReload);
+    GLI_DRV_vDownLoadTextures(0, GLI_lGetTextureMode(), bReload);
     GLI_vUnAllocLoadingBloc();
 }
 
@@ -360,7 +360,7 @@ void GLI_vReloadTextures(void)
 }
 
 /* 0x0040F1F0 */
-void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
+void GLI_fn_vTextureError(GLI_tdstTexture *p_stTexture, long lError, char *szText)
 {
     char szMessage[128];
 
@@ -393,7 +393,7 @@ static void GLI_fn_vSetAlphaTestOfMaterials(void)
 
 /* loads all textures of the table and gives them to the card */
 /* 0x0040F250 */
-void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
+void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload)
 {
     GLI_tdstTexture *p_stTexture;
     SDL_PixelFormat eFormat;
@@ -408,7 +408,7 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
                 p_stTexture->lNumberOfLod = 1;
             p_stTexture->uwWidth = p_stTexture->uwRealWidth;
             p_stTexture->uwHeight = p_stTexture->uwRealHeight;
-            p_stTexture->bIsAvailable = FUN_0040EF40(p_stTexture, GLI_gs_p_ConvertBufferMipMapping, bReload);
+            p_stTexture->bIsAvailable = GLI_fn_lLoadTextureInBuffer(p_stTexture, GLI_gs_p_ConvertBufferMipMapping, bReload);
             switch (p_stTexture->bIsAvailable)
             {
             case 0x378:  eFormat = SDL_PIXELFORMAT_BGR24;    break;
@@ -418,7 +418,7 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
             case 0x613:  eFormat = SDL_PIXELFORMAT_ARGB1555; break;
             case 0x115C: eFormat = SDL_PIXELFORMAT_ARGB4444; break;
             default:
-                FUN_0040F1F0(p_stTexture, 0, "GLI_fn_vGetPixelFormat : Invalid format");
+                GLI_fn_vTextureError(p_stTexture, 0, "GLI_fn_vGetPixelFormat : Invalid format");
                 continue;
             }
             p_stTexture->p_stSpecParam = GLI_fn_p_stCreateTexture(p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod);
@@ -432,7 +432,7 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
 }
 
 /* 0x0040F560 */
-void FUN_0040F560(void)
+void GLI_DRV_vUnLoadTextures(void)
 {
     GLI_tdstTexture *p_stTexture;
     long i;

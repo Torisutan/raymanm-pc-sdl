@@ -3,6 +3,6 @@
 #define GLI_DEVVPT_H
 #include "GLD/GLD_Pub.h"
 
-void FUN_0040D980(GLD_tdpstViewportAttributes pstViewAttrib);
+void GLD_fn_vSetViewport(GLD_tdpstViewportAttributes pstViewAttrib);
 
 #endif

@@ -19,4 +19,4 @@ long GLI_fn_lGetBrightness(void);
 extern float GLI_g_xBrightness;
 
 struct GLI_tdstTexture_;
-void FUN_0040DB90(struct GLI_tdstTexture_ *p_stTexture);
+void GLI_fn_vInitLightMapTable(struct GLI_tdstTexture_ *p_stTexture);

@@ -370,7 +370,7 @@ void MOR_fn_vMorphTo(MOR_tdstMorphStruct *mp)
             }
         }
     }
-    FUN_00413000(geo3, 0);
+    GLI_fn_vUpdateBuffersOfObject(geo3, 0);
 }
 
 /* 0x0053A740 */
@@ -406,7 +406,7 @@ void MOR_fn_vMorphTo2(MOR_tdstMorphStruct *mp)
             }
         }
     }
-    FUN_00413000(geo3, 0);
+    GLI_fn_vUpdateBuffersOfObject(geo3, 0);
 }
 
 /* 0x0053A8F0 */
@@ -579,7 +579,7 @@ void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
 }
 
 /* 0x0053AD50 */
-void FUN_0053AD50(ACP_tdxIndex _xIndex)
+void MOR_fn_vMorphTask(ACP_tdxIndex _xIndex)
 {
     MOR_fn_vMorphTo2(&g_MorphTasksList[_xIndex]);
 }
@@ -662,11 +662,11 @@ ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(GEO_tdstGeometricObjec
         }
         if (_pGeometricObjectToCopy->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles)
         {
-            ((GEO_tdstElementIndexedTriangles *)pNew->d_stListOfElements[i])->ulUnknown2C = 0;
+            ((GEO_tdstElementIndexedTriangles *)pNew->d_stListOfElements[i])->p_vBuffers = 0;
             ((GEO_tdstElementIndexedTriangles *)pNew->d_stListOfElements[i])->d_stListOfFacesEdges = ((GEO_tdstElementIndexedTriangles *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesEdges;
         }
     }
-    FUN_00412AC0(pNew, NULL);
+    GLI_fn_lCreateBuffersOfObject(pNew, NULL);
 
     return pNew;
 }
@@ -681,7 +681,7 @@ void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
 
     pGeo->d_stListOfEdgesDI = NULL;
     pGeo->xNbEdgesDI = 0;
-    FUN_00412C10(pGeo);
+    GLI_fn_vFreeBuffersOfObject(pGeo);
 
     for (i = 0; i < pGeo->xNbElements; i++)
     {

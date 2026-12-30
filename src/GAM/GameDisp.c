@@ -55,7 +55,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
         }
     }
     if (g_ucDebugCamera)
-        FUN_0040E390(0, 0, 0, 0);
+        GLI_DRV_vClearZBufferRegion(0, 0, 0, 0);
     GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice);
 }
 
@@ -68,7 +68,7 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
     HIE_tdstSuperObject *hCamCurrentSector;
 
     GLD_bBeginWriteToDevice(g_stEngineStructure.hGLDDevice);
-    FUN_004141A0();
+    GLI_xClearViewingList();
     if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], &bWriteEnabled))
     {
         M_GameFatalError(E_uwGameCantWriteToViewPort);

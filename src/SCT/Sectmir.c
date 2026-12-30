@@ -225,7 +225,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                         bRejected[i] = 1;
                     GLI_xAdjustCameraToViewport2(&stDevAttrib, _p_stVpt, &stSymCam);
                     GEO_fn_vComputeCameraParametersForCulling(_p_stVpt, fn_xGetSectorZFar(_hSprObjSector));
-                    FUN_0040D980(_p_stVpt);
+                    GLD_fn_vSetViewport(_p_stVpt);
                     if (!bRejected[i])
                     {
                         SECT_tdstSector* hSectorObject;
@@ -278,7 +278,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                         MAT_tdstTransformation stTmpMatrix;
                         float fDot;
 
-                        xNbFaces = FUN_0050CD80(p_hHandleOfGeometricMirror[i], 0);
+                        xNbFaces = GEO_lGetIndexedTrianglesNbFaces(p_hHandleOfGeometricMirror[i], 0);
                         for (k = 0; k < 12; k++)
                             idxPt[k] = 0;
                         for (k = 0; k < xNbFaces; k++)
@@ -326,7 +326,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                     }
                     else
                     {
-                        FUN_00424670();
+                        GLI_fn_vBeginRenderingToTexture();
                         POS_fn_vGetTranslationVector(hPortalCamera->hGlobalMatrix, &stGlobalPositionOfSymCamera);
                         hMatrix = hPortalCamera->hGlobalMatrix;
                         MTH3D_M_vCopyVector(&stICam, (MTH3D_tdstVector*)&hMatrix->stTransformMatrix.stCol_0);
@@ -336,7 +336,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                     FUN_0053ceb0(hMainCamera, stGlobalPositionOfSymCamera.xX, stGlobalPositionOfSymCamera.xY, stGlobalPositionOfSymCamera.xZ);
                     fn_v_SetRotationOneCharacterImmediateTeleportation(hMainCamera, &stICam, &stJCam, &stKCam);
                     CAM_fn_vActualizeAViewport(0);
-                    FUN_0040D980(_p_stVpt);
+                    GLD_fn_vSetViewport(_p_stVpt);
                     hSprObjPortalSector = GAM_fn_hGetCurrentSector(hPortalCamera);
                     {
                         SECT_tdstSector* hSectorObject;
@@ -348,7 +348,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                             SCT_fn_vSendSectorWhereIAmToViewport(&stGlobalPositionOfSymCamera, _p_stVpt, hSprObjPortalSector, _lDrawMask + 0xFF000000);
                     }
                     if (bTVMode)
-                        FUN_00424860();
+                        GLI_fn_vEndRenderingToTexture();
                     SCT_g_ulDisplayingAgos = 1;
                     AGO_vProcessAllParts(_p_stVpt);
                     SCT_g_ulDisplayingAgos = 0;
@@ -363,22 +363,22 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                     if (p_hHandleOfGeometricMirror[i]->xNbElements != 1)
                         GLI_vSetWaterplaneOn();
                     GLI_xSendListToViewport(_p_stVpt);
-                    FUN_004141A0();
-                    FUN_0040E390(0, 0, 0, 0);
+                    GLI_xClearViewingList();
+                    GLI_DRV_vClearZBufferRegion(0, 0, 0, 0);
                 }
                 if (!hPortalCamera)
                 {
                     GLI_vCopyCamera(p_stCpyCam, &stCopyCam);
                     GLI_xSetViewportCamera(_hDevice, _hViewport, p_stCpyCam);
                     GEO_fn_vComputeCameraParametersForCulling(_p_stVpt, fn_xGetSectorZFar(_hSprObjSector));
-                    FUN_0040D980(_p_stVpt);
+                    GLD_fn_vSetViewport(_p_stVpt);
                 }
                 else
                 {
                     FUN_0053ceb0(hMainCamera, stPreviousPos.xX, stPreviousPos.xY, stPreviousPos.xZ);
                     fn_v_SetRotationOneCharacterImmediateTeleportation(hMainCamera, &stPreviousICam, &stPreviousJCam, &stPreviousKCam);
                     CAM_fn_vActualizeAViewport(0);
-                    FUN_0040D980(_p_stVpt);
+                    GLD_fn_vSetViewport(_p_stVpt);
                 }
             }
         }
@@ -405,10 +405,10 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
 
                     hVisualSet = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(hMirrorIPO));
                     GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
-                    hMaterial = (ACP_tdxHandleOfMaterial)FUN_0050F180(hObject, 0, 0);
-                    p_stTexture = FUN_00415490(hMaterial, 0);
-                    ulTextureOp = FUN_00415550(hMaterial, 0);
-                    GLI_xSetMaterialTexture(hMaterial, FUN_004248A0());
+                    hMaterial = (ACP_tdxHandleOfMaterial)GEO_hGetGameMaterialOfIndexedElement(hObject, 0, 0);
+                    p_stTexture = GLI_Material_fn_p_stGetTexture(hMaterial, 0);
+                    ulTextureOp = GLI_Material_fn_ulGetTextureOp(hMaterial, 0);
+                    GLI_xSetMaterialTexture(hMaterial, GLI_fn_p_stGetRenderingTexture());
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, 2);
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
                     GLI_xSendListToViewport(_p_stVpt);
@@ -418,7 +418,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                 else
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
                 GLI_xSendListToViewport(_p_stVpt);
-                FUN_004141A0();
+                GLI_xClearViewingList();
                 GLI_vClearListOfLightInViewport(_p_stVpt);
                 HIE_fn_bPopMatrix();
                 HIE_fn_bPopOnCameraMatrixStack();

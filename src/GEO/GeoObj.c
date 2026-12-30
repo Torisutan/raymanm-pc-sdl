@@ -256,7 +256,7 @@ void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject)
     GEO_xComputeObjectNormals(hObject);
     GEO_xComputeIndexUsedByElements(hObject);
     GEO_vComputeObjectListOfParallelBox(hObject);
-    FUN_004158A0(hObject);
+    GLI_fn_vFindOpaqueElements(hObject);
 
     hObject->xBoudingSphereCenter = hObject->d_stListOfPoints[0];
     hObject->xBoudingSphereRadius = 0.0f;
@@ -478,7 +478,7 @@ ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(
 }
 
 /* 0x0050F0D0 */
-ACP_tdxHandleOfObject FUN_0050F0D0(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
+ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObjectWithEdges(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
     ACP_tdxHandleOfObject hObject = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements);
 
@@ -497,13 +497,13 @@ void GEO_vCreateTMPGeometricObject(ACP_tdxHandleOfObject *p_hObject, ACP_tdxInde
 /* 0x0050F140 */
 void GEO_vCreateTMPGeometricObjectWithEdges(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
-    *p_hObject = FUN_0050F0D0(xNbPoints, xNbElements, xNbEdges);
+    *p_hObject = GEO_hAllocTMPGeometricObjectWithEdges(xNbPoints, xNbElements, xNbEdges);
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = xNbEdges;
 }
 
 /* 0x0050F180 */
-GMT_tdxHandleToGameMaterial FUN_0050F180(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex)
+GMT_tdxHandleToGameMaterial GEO_hGetGameMaterialOfIndexedElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex)
 {
     GMT_tdxHandleToGameMaterial hMaterial;
 

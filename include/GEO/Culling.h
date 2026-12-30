@@ -68,7 +68,7 @@ extern long GEO_lCullingSphereNoMMM
 
 void GEO_xReinitZFarTransparencyLevel(void);
 
-void FUN_0050ED10(void);
+void GEO_fn_vInitBoundingVolumeMaterial(void);
 
 #ifdef __cplusplus
 }

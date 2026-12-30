@@ -3,6 +3,6 @@
 #define HIE_HIEMTSTK_H
 #include "POS/PosPubSt.h"
 
-POS_tdstCompletePosition *FUN_00409000(void);
+POS_tdstCompletePosition *HIE_fn_p_stGetInCamCoordsMatrix(void);
 
 #endif

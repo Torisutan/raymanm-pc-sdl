@@ -28,7 +28,7 @@ extern MTH3D_tdstVector	stSinEffectAmp;
 HIE_tdstSuperObject *p_hHandleOfShadowedSuperObject[10];  /* 0x007D10A0 */
 
 /* 0x004083F0 */
-void FUN_004083F0(short hDevice)
+void SHW_fn_vFreeShadowBuffers(short hDevice)
 {
     long i;
     void **pp_vBuffer = (void **)g_p_hHandleOfGeometricShadowObject;
@@ -36,7 +36,7 @@ void FUN_004083F0(short hDevice)
     for (i = 10; i != 0; i--, pp_vBuffer++)
     {
         if (*pp_vBuffer)
-            FUN_00414C60(*pp_vBuffer);
+            GLI_fn_lFreeShadowBuffers(*pp_vBuffer);
     }
 }
 
@@ -76,8 +76,8 @@ void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *_p_stVpt,
         lAdditionnalDrawMask = - GLI_C_lNotForceZSorting - GLI_C_lIsWriteZBuffer;   
     }
 
-    FUN_00412FD0(_hHandleOfGeometricShadowObject);
-    FUN_00414C70();
+    GLI_fn_vFillShadowBuffersOfObject(_hHandleOfGeometricShadowObject);
+    GLI_fn_vResetCurrentElement();
     GLI_xSendObjectToViewportWithLights(_p_stVpt, _hHandleOfGeometricShadowObject, lAdditionnalDrawMask | _lSectorDrawmask);
 	GLI_vSetGlobalAlpha(fGlobalAlphaTemp);
     HIE_fn_bPopMatrix();

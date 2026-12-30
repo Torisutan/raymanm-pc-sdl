@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 /* 0x0044DAD0 */
-void FUN_0044DAD0(FIL_tdstMemFile *p_stFile, char *p_cNameOrData, char *szMode, char bInMemory)
+void FIL_fn_vOpenMemFile(FIL_tdstMemFile *p_stFile, char *p_cNameOrData, char *szMode, char bInMemory)
 {
     if (!bInMemory)
     {
@@ -21,14 +21,14 @@ void FUN_0044DAD0(FIL_tdstMemFile *p_stFile, char *p_cNameOrData, char *szMode, 
 }
 
 /* 0x0044DB10 */
-void FUN_0044DB10(FIL_tdstMemFile *p_stFile)
+void FIL_fn_vCloseMemFile(FIL_tdstMemFile *p_stFile)
 {
     if (!p_stFile->bInMemory)
         fclose((FILE *)p_stFile->p_vCurrent);
 }
 
 /* 0x0044DB30 */
-size_t FUN_0044DB30(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemFile *p_stFile)
+size_t FIL_fn_ulReadMemFile(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemFile *p_stFile)
 {
     size_t ulLength;
 
@@ -41,7 +41,7 @@ size_t FUN_0044DB30(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemF
 }
 
 /* 0x0044DB80 */
-size_t FUN_0044DB80(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemFile *p_stFile)
+size_t FIL_fn_ulWriteMemFile(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemFile *p_stFile)
 {
     size_t ulLength;
 
@@ -54,7 +54,7 @@ size_t FUN_0044DB80(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemF
 }
 
 /* 0x0044DBD0 */
-void FUN_0044DBD0(FIL_tdstMemFile *p_stFile, long lOffset)
+void FIL_fn_vSeekMemFile(FIL_tdstMemFile *p_stFile, long lOffset)
 {
     if (!p_stFile->bInMemory)
         fseek((FILE *)p_stFile->p_vCurrent, lOffset, SEEK_SET);

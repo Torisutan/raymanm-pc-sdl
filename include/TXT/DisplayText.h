@@ -73,6 +73,6 @@ void TXT_vDoFadeIn(int StringNumber);
 void TXT_vDoFadeOut(int StringNumber);
 void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff);
 void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLenght);
-void FUN_005410C0(void);
+void TXT_fn_vInitFont(void);
 
 #endif

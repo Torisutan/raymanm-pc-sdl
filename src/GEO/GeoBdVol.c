@@ -56,7 +56,7 @@ void FUN_0050ED20(
 }
 
 /* 0x0050EE20 */
-void FUN_0050EE20(GEO_tdstIndexedSprite *p_stSprite, MTH_tdxReal *p_xOutRadius)
+void GEO_xComputeSpriteRadius(GEO_tdstIndexedSprite *p_stSprite, MTH_tdxReal *p_xOutRadius)
 {
     MTH2D_tdstVector *p_xDimB = p_stSprite->hSprite->d_xDisplacementOfSprite;
     MTH2D_tdstVector *p_xDimA = p_stSprite->hSprite->d_xSizeOfSprite;
@@ -90,7 +90,7 @@ void GEO_fn_vAddObjectToSphere(
                 GEO_tdstElementSprite *p_stEl = (GEO_tdstElementSprite *)p_stObj->d_stListOfElements[lElement];
                 for (i = 0; i < p_stEl->xNbSprites; i++)
                 {
-                    FUN_0050EE20(&p_stEl->d_stListOfSprites[i], &xElRadius);
+                    GEO_xComputeSpriteRadius(&p_stEl->d_stListOfSprites[i], &xElRadius);
                     stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSprites[i].xCenterPoint];
                     FUN_0050A020(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
                 }

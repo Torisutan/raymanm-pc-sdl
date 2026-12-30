@@ -10,16 +10,16 @@
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 
-GLI_tdstSpriteVertex      DAT_006152D4[500];             /* 0x006152D4 */
-struct GLI_tdstMaterial_ *DAT_006152DC = NULL;           /* 0x006152DC */
-long DAT_005AF0EC = 10000;
-unsigned long DAT_006152C8 = 0;
-GLI_tdstSpriteVertex     *DAT_008451F0 = DAT_006152D4;   /* 0x008451F0, the next quad: all but the colours */
-GLI_tdstSpriteVertex     *DAT_008451F4 = DAT_006152D4;   /* 0x008451F4, the same: the colours */
-unsigned long             DAT_008451F8;        /* 0x008451F8 */
-MTH3D_tdstVector          DAT_00845200;             /* 0x00845200 */
-MTH3D_tdstVector          DAT_00845210;             /* 0x00845210 */
-struct GLI_tdstCamera_   *DAT_0084521C;          /* 0x0084521C */
+GLI_tdstSpriteVertex      GLI_g_a500_stQuadVertex[500];             /* 0x006152D4 */
+struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial = NULL;           /* 0x006152DC */
+long GLI_g_lMaxNbParticles = 10000;
+unsigned long GLI_g_ulNbParticlesToDisplay = 0;
+GLI_tdstSpriteVertex     *GLI_g_p_stNextQuad = GLI_g_a500_stQuadVertex;   /* 0x008451F0, the next quad: all but the colours */
+GLI_tdstSpriteVertex     *GLI_g_p_stNextQuadColor = GLI_g_a500_stQuadVertex;   /* 0x008451F4, the same: the colours */
+unsigned long             GLI_g_ulNbQuadVertices;        /* 0x008451F8 */
+MTH3D_tdstVector          GLI_g_stQuadAxisY;             /* 0x00845200 */
+MTH3D_tdstVector          GLI_g_stQuadAxisX;             /* 0x00845210 */
+struct GLI_tdstCamera_   *GLI_g_p_stQuadCamera;          /* 0x0084521C */
 
 typedef struct GLI_tdstQuadGenerator_
 {
@@ -38,14 +38,14 @@ typedef struct GLI_tdstQuadParticle_
     unsigned char    a18_ucUnknown22[18];
 } GLI_tdstQuadParticle;
 
-struct GLD_tdstViewportAttributes_ *DAT_00845220; /* 0x00845220 */
+struct GLD_tdstViewportAttributes_ *GLI_g_p_stCurrentViewport; /* 0x00845220 */
 #define GLI_M_xRand(x, y) MTH_M_xRandom(x, y)
 
-unsigned long DAT_006152B8 = 0;
+unsigned long GLI_g_ulNbParticleTextures = 0;
 extern float g_ffFrameTime;
 
 /* 0x00424DD0 */
-void FUN_00424DD0(struct GLI_tdstCamera_ *p_stCam, long lNbPoints, GLI_tdstAligned3DVector *p_stSource, GLI_tdstAligned3DVector *p_stDest)
+void GLI_fn_vProjectPoints(struct GLI_tdstCamera_ *p_stCam, long lNbPoints, GLI_tdstAligned3DVector *p_stSource, GLI_tdstAligned3DVector *p_stDest)
 {
     GLI_tdstAligned3DVector *p_stEnd;
     double xScale, xX, xY;
@@ -82,7 +82,7 @@ void FUN_00424DD0(struct GLI_tdstCamera_ *p_stCam, long lNbPoints, GLI_tdstAlign
 }
 
 /* 0x00424ED0 */
-void FUN_00424ED0(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3DVector* a_stDest, MAT_tdstTransformation* p_stMatrix)
+void GLI_fn_vTransformPoints(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3DVector* a_stDest, MAT_tdstTransformation* p_stMatrix)
 {
     GLI_tdstAligned3DVector* p_stEnd;
 
@@ -96,23 +96,23 @@ void FUN_00424ED0(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3
 }
 
 /* 0x004254B0, inlined in retail in most places: draws the quads and starts again */
-void FUN_004254B0(void)
+void GLI_fn_vFlushQuads(void)
 {
-    if (DAT_008451F8 > 0)
-        GLI_fn_vDrawSprites(DAT_006152D4, DAT_008451F8, 1);
-    DAT_008451F0 = DAT_008451F4 = DAT_006152D4;
-    DAT_008451F8 = 0;
+    if (GLI_g_ulNbQuadVertices > 0)
+        GLI_fn_vDrawSprites(GLI_g_a500_stQuadVertex, GLI_g_ulNbQuadVertices, 1);
+    GLI_g_p_stNextQuad = GLI_g_p_stNextQuadColor = GLI_g_a500_stQuadVertex;
+    GLI_g_ulNbQuadVertices = 0;
 }
 
 /* 0x00425730 */
-void FUN_00425730(MAT_tdstTransformation *p_stInverse, struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_fn_vSetQuadCamera(MAT_tdstTransformation *p_stInverse, struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    DAT_0084521C = *(struct GLI_tdstCamera_ **)p_stVpt->p_vSpecificToXD;
-    MAT_fn_vInvert(p_stInverse, &DAT_0084521C->stMatrix);
+    GLI_g_p_stQuadCamera = *(struct GLI_tdstCamera_ **)p_stVpt->p_vSpecificToXD;
+    MAT_fn_vInvert(p_stInverse, &GLI_g_p_stQuadCamera->stMatrix);
 }
 
 /* 0x00426620 */
-double FUN_00426620(MTH3D_tdstVector *p_stVertex)
+double GLI_fn_xGetDistanceToCamera(MTH3D_tdstVector *p_stVertex)
 {
     MTH3D_tdstVector stCamera;
     MTH3D_tdstVector stVertex;
@@ -125,8 +125,8 @@ double FUN_00426620(MTH3D_tdstVector *p_stVertex)
     xX = (double)stVertex.xX - stCamera.xX;
     xY = (double)stVertex.xY - stCamera.xY;
     xZ = (double)stVertex.xZ - stCamera.xZ;
-    DAT_005AF0EC = 10000;
-    DAT_006152C8 = 0;
+    GLI_g_lMaxNbParticles = 10000;
+    GLI_g_ulNbParticlesToDisplay = 0;
     return MTH_M_xSqrt(xY * xY + xX * xX + xZ * xZ);
 }
 
@@ -138,9 +138,9 @@ void GLI_v_StartDrawingRain(GLD_tdstViewportAttributes *_p_stViewport)
     stMatrix.a4_a4_f[0][1] = stMatrix.a4_a4_f[0][2] = stMatrix.a4_a4_f[0][3] = stMatrix.a4_a4_f[1][0] = stMatrix.a4_a4_f[1][2] = stMatrix.a4_a4_f[1][3] = 0.0f;
     stMatrix.a4_a4_f[2][0] = stMatrix.a4_a4_f[2][1] = stMatrix.a4_a4_f[2][3] = stMatrix.a4_a4_f[3][0] = stMatrix.a4_a4_f[3][1] = stMatrix.a4_a4_f[3][2] = 0.0f;
     stMatrix.a4_a4_f[0][0] = stMatrix.a4_a4_f[1][1] = stMatrix.a4_a4_f[2][2] = stMatrix.a4_a4_f[3][3] = 1.0f;
-    DAT_008473A0.stWorld = stMatrix;
-    if (DAT_006152DC == NULL)
-        GLI_xCreateMaterial(&DAT_006152DC);
+    GLI_g_stRenderStates.stWorld = stMatrix;
+    if (GLI_g_hQuadMaterial == NULL)
+        GLI_xCreateMaterial(&GLI_g_hQuadMaterial);
 }
 
 /* 0x004276B0 */
@@ -149,36 +149,36 @@ long GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
     if (hMaterial != NULL && hMaterial->uwNumberOfDisplayNode > 1)
     {
         GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-        FUN_00415150(hMaterial);
+        GLI_xRefreshAnimatedTexture(hMaterial);
     }
     return 0;
 }
 
 /* 0x00425010 */
-void FUN_00425010(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lParam)
+void GLI_fn_vBeginParticleQuads(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lParam)
 {
     MAT_tdstTransformation stInverse;
 
-    if (DAT_006152DC == NULL)
-        GLI_xCreateMaterial(&DAT_006152DC);
-    *DAT_006152DC = *GLI_BIG_GLOBALS->hCurrentMaterial;
-    DAT_006152DC->a_stMultiMaterial[0].a2_fDynamicTrans[0] = 0.0f;
-    DAT_006152DC->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
-    GLI_BIG_GLOBALS->hCurrentMaterial = DAT_006152DC;
-    GLI_BIG_GLOBALS->pvUnknown_5A588 = NULL;
-    FUN_0041F900();
-    DAT_0084521C = *(struct GLI_tdstCamera_ **)p_stVpt->p_vSpecificToXD;
-    MAT_fn_vInvert(&stInverse, &DAT_0084521C->stMatrix);
-    DAT_00845210.xX = stInverse.stTransformMatrix.stCol_0.xX * xSizeX;
-    DAT_00845210.xY = stInverse.stTransformMatrix.stCol_0.xY * xSizeX;
-    DAT_00845210.xZ = stInverse.stTransformMatrix.stCol_0.xZ * xSizeX;
-    DAT_00845200.xX = stInverse.stTransformMatrix.stCol_1.xX * xSizeY;
-    DAT_00845200.xY = stInverse.stTransformMatrix.stCol_1.xY * xSizeY;
-    DAT_00845200.xZ = stInverse.stTransformMatrix.stCol_1.xZ * xSizeY;
+    if (GLI_g_hQuadMaterial == NULL)
+        GLI_xCreateMaterial(&GLI_g_hQuadMaterial);
+    *GLI_g_hQuadMaterial = *GLI_BIG_GLOBALS->hCurrentMaterial;
+    GLI_g_hQuadMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[0] = 0.0f;
+    GLI_g_hQuadMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
+    GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_hQuadMaterial;
+    GLI_BIG_GLOBALS->d_xLightMapU = NULL;
+    GLI_fn_vDoSpriteTextureSelection();
+    GLI_g_p_stQuadCamera = *(struct GLI_tdstCamera_ **)p_stVpt->p_vSpecificToXD;
+    MAT_fn_vInvert(&stInverse, &GLI_g_p_stQuadCamera->stMatrix);
+    GLI_g_stQuadAxisX.xX = stInverse.stTransformMatrix.stCol_0.xX * xSizeX;
+    GLI_g_stQuadAxisX.xY = stInverse.stTransformMatrix.stCol_0.xY * xSizeX;
+    GLI_g_stQuadAxisX.xZ = stInverse.stTransformMatrix.stCol_0.xZ * xSizeX;
+    GLI_g_stQuadAxisY.xX = stInverse.stTransformMatrix.stCol_1.xX * xSizeY;
+    GLI_g_stQuadAxisY.xY = stInverse.stTransformMatrix.stCol_1.xY * xSizeY;
+    GLI_g_stQuadAxisY.xZ = stInverse.stTransformMatrix.stCol_1.xZ * xSizeY;
 }
 
 /* 0x00425160 */
-void FUN_00425160(MTH3D_tdstVector *p_stCenter, GEO_tdstColor *p_stColor)
+void GLI_fn_vAddParticleQuad(MTH3D_tdstVector *p_stCenter, GEO_tdstColor *p_stColor)
 {
     MTH3D_tdstVector stCenter, stInCamera;
     double xAlpha;
@@ -186,7 +186,7 @@ void FUN_00425160(MTH3D_tdstVector *p_stCenter, GEO_tdstColor *p_stColor)
     unsigned long ulColor;
 
     MTH3D_M_vCopyVector(&stCenter, p_stCenter);
-    MAT_fn_vApplyOnVertex(&stInCamera, &DAT_0084521C->stMatrix, &stCenter);
+    MAT_fn_vApplyOnVertex(&stInCamera, &GLI_g_p_stQuadCamera->stMatrix, &stCenter);
     xDistance = stInCamera.xZ * stInCamera.xZ;
     xAlpha = p_stColor->xA;
     if (xDistance <= 9.0f)
@@ -194,80 +194,80 @@ void FUN_00425160(MTH3D_tdstVector *p_stCenter, GEO_tdstColor *p_stColor)
     else if (xDistance < 25.0f)
         xAlpha = xAlpha * ((double)xDistance - 9.0f) * 0.0625f;
     ulColor = ((((((long)(xAlpha * 255.0f) << 8) | (long)((double)p_stColor->xR * 255.0f)) << 8) | (long)((double)p_stColor->xG * 255.0f)) << 8) | (long)((double)p_stColor->xB * 255.0f);
-    DAT_008451F0[0].stPosition.xX = (double)p_stCenter->xX - DAT_00845210.xX - DAT_00845200.xX;
-    DAT_008451F0[0].stPosition.xY = (double)p_stCenter->xY - DAT_00845210.xY - DAT_00845200.xY;
-    DAT_008451F0[0].stPosition.xZ = (double)p_stCenter->xZ - DAT_00845210.xZ - DAT_00845200.xZ;
-    DAT_008451F4[0].ulColor = ulColor;
-    DAT_008451F0[0].xU = 0.0f;
-    DAT_008451F0[0].xV = 0.0f;
-    DAT_008451F0[1].stPosition.xX = (double)DAT_00845210.xX + p_stCenter->xX - DAT_00845200.xX;
-    DAT_008451F0[1].stPosition.xY = (double)DAT_00845210.xY + p_stCenter->xY - DAT_00845200.xY;
-    DAT_008451F0[1].stPosition.xZ = (double)DAT_00845210.xZ + p_stCenter->xZ - DAT_00845200.xZ;
-    DAT_008451F4[1].ulColor = ulColor;
-    DAT_008451F0[1].xU = 1.0f;
-    DAT_008451F0[1].xV = 0.0f;
-    DAT_008451F0[2].stPosition.xX = (double)DAT_00845200.xX + p_stCenter->xX + DAT_00845210.xX;
-    DAT_008451F0[2].stPosition.xY = (double)DAT_00845200.xY + p_stCenter->xY + DAT_00845210.xY;
-    DAT_008451F0[2].stPosition.xZ = (double)DAT_00845200.xZ + p_stCenter->xZ + DAT_00845210.xZ;
-    DAT_008451F4[2].ulColor = ulColor;
-    DAT_008451F0[2].xU = 1.0f;
-    DAT_008451F0[2].xV = 1.0f;
-    DAT_008451F0[3].stPosition.xX = (double)p_stCenter->xX - DAT_00845210.xX + DAT_00845200.xX;
-    DAT_008451F0[3].stPosition.xY = (double)p_stCenter->xY - DAT_00845210.xY + DAT_00845200.xY;
-    DAT_008451F0[3].stPosition.xZ = (double)p_stCenter->xZ - DAT_00845210.xZ + DAT_00845200.xZ;
-    DAT_008451F4[3].ulColor = ulColor;
-    DAT_008451F0[3].xU = 0.0f;
-    DAT_008451F0[3].xV = 1.0f;
-    DAT_008451F0 += 4;
-    DAT_008451F4 += 4;
-    DAT_008451F8 += 4;
-    if (DAT_008451F8 >= 496)
-        FUN_004254B0();
+    GLI_g_p_stNextQuad[0].stPosition.xX = (double)p_stCenter->xX - GLI_g_stQuadAxisX.xX - GLI_g_stQuadAxisY.xX;
+    GLI_g_p_stNextQuad[0].stPosition.xY = (double)p_stCenter->xY - GLI_g_stQuadAxisX.xY - GLI_g_stQuadAxisY.xY;
+    GLI_g_p_stNextQuad[0].stPosition.xZ = (double)p_stCenter->xZ - GLI_g_stQuadAxisX.xZ - GLI_g_stQuadAxisY.xZ;
+    GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+    GLI_g_p_stNextQuad[0].xU = 0.0f;
+    GLI_g_p_stNextQuad[0].xV = 0.0f;
+    GLI_g_p_stNextQuad[1].stPosition.xX = (double)GLI_g_stQuadAxisX.xX + p_stCenter->xX - GLI_g_stQuadAxisY.xX;
+    GLI_g_p_stNextQuad[1].stPosition.xY = (double)GLI_g_stQuadAxisX.xY + p_stCenter->xY - GLI_g_stQuadAxisY.xY;
+    GLI_g_p_stNextQuad[1].stPosition.xZ = (double)GLI_g_stQuadAxisX.xZ + p_stCenter->xZ - GLI_g_stQuadAxisY.xZ;
+    GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+    GLI_g_p_stNextQuad[1].xU = 1.0f;
+    GLI_g_p_stNextQuad[1].xV = 0.0f;
+    GLI_g_p_stNextQuad[2].stPosition.xX = (double)GLI_g_stQuadAxisY.xX + p_stCenter->xX + GLI_g_stQuadAxisX.xX;
+    GLI_g_p_stNextQuad[2].stPosition.xY = (double)GLI_g_stQuadAxisY.xY + p_stCenter->xY + GLI_g_stQuadAxisX.xY;
+    GLI_g_p_stNextQuad[2].stPosition.xZ = (double)GLI_g_stQuadAxisY.xZ + p_stCenter->xZ + GLI_g_stQuadAxisX.xZ;
+    GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+    GLI_g_p_stNextQuad[2].xU = 1.0f;
+    GLI_g_p_stNextQuad[2].xV = 1.0f;
+    GLI_g_p_stNextQuad[3].stPosition.xX = (double)p_stCenter->xX - GLI_g_stQuadAxisX.xX + GLI_g_stQuadAxisY.xX;
+    GLI_g_p_stNextQuad[3].stPosition.xY = (double)p_stCenter->xY - GLI_g_stQuadAxisX.xY + GLI_g_stQuadAxisY.xY;
+    GLI_g_p_stNextQuad[3].stPosition.xZ = (double)p_stCenter->xZ - GLI_g_stQuadAxisX.xZ + GLI_g_stQuadAxisY.xZ;
+    GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+    GLI_g_p_stNextQuad[3].xU = 0.0f;
+    GLI_g_p_stNextQuad[3].xV = 1.0f;
+    GLI_g_p_stNextQuad += 4;
+    GLI_g_p_stNextQuadColor += 4;
+    GLI_g_ulNbQuadVertices += 4;
+    if (GLI_g_ulNbQuadVertices >= 496)
+        GLI_fn_vFlushQuads();
 }
 
 /* 0x004255E0 */
-void FUN_004255E0(MAT_tdstTransformation *p_stTransform, MAT_tdstTransformation *p_stObject, float xSizeX, float xSizeY)
+void GLI_fn_vSetQuadAxisAlongMatrix(MAT_tdstTransformation *p_stTransform, MAT_tdstTransformation *p_stObject, float xSizeX, float xSizeY)
 {
     MTH3D_tdstVector stCross, stFront, stDirection;
 
     MTH3D_M_vSetVectorElements(&stFront, 0.0f, 0.0f, -1.0f);
     MAT_fn_vApplyOnVector(&stDirection, p_stTransform, &stFront);
-    DAT_00845200.xX = p_stObject->stTransformMatrix.stCol_2.xX;
-    DAT_00845200.xY = p_stObject->stTransformMatrix.stCol_2.xY;
-    DAT_00845200.xZ = p_stObject->stTransformMatrix.stCol_2.xZ;
-    MTH3D_M_vCrossProductVector(&stCross, &DAT_00845200, &stDirection);
-    MTH3D_M_vNormalizeVector(&DAT_00845210, &stCross);
-    DAT_00845210.xX *= xSizeX;
-    DAT_00845210.xY *= xSizeX;
-    DAT_00845210.xZ *= xSizeX;
-    DAT_00845200.xX *= xSizeY;
-    DAT_00845200.xY *= xSizeY;
-    DAT_00845200.xZ *= xSizeY;
+    GLI_g_stQuadAxisY.xX = p_stObject->stTransformMatrix.stCol_2.xX;
+    GLI_g_stQuadAxisY.xY = p_stObject->stTransformMatrix.stCol_2.xY;
+    GLI_g_stQuadAxisY.xZ = p_stObject->stTransformMatrix.stCol_2.xZ;
+    MTH3D_M_vCrossProductVector(&stCross, &GLI_g_stQuadAxisY, &stDirection);
+    MTH3D_M_vNormalizeVector(&GLI_g_stQuadAxisX, &stCross);
+    GLI_g_stQuadAxisX.xX *= xSizeX;
+    GLI_g_stQuadAxisX.xY *= xSizeX;
+    GLI_g_stQuadAxisX.xZ *= xSizeX;
+    GLI_g_stQuadAxisY.xX *= xSizeY;
+    GLI_g_stQuadAxisY.xY *= xSizeY;
+    GLI_g_stQuadAxisY.xZ *= xSizeY;
 }
 
 /* 0x004276E0 */
-void FUN_004276E0(MAT_tdstTransformation *p_stTransform, MTH3D_tdstVector *p_stAxis, float xSizeX, float xSizeY)
+void GLI_fn_vSetQuadAxisAlongVector(MAT_tdstTransformation *p_stTransform, MTH3D_tdstVector *p_stAxis, float xSizeX, float xSizeY)
 {
     MTH3D_tdstVector stCross, stFront, stDirection;
 
     MTH3D_M_vSetVectorElements(&stFront, 0.0f, 0.0f, -1.0f);
     MAT_fn_vApplyOnVector(&stDirection, p_stTransform, &stFront);
-    DAT_00845200.xX = p_stAxis->xX;
-    DAT_00845200.xY = p_stAxis->xY;
-    DAT_00845200.xZ = p_stAxis->xZ;
-    MTH3D_M_vNormalizeVector(&DAT_00845200, &DAT_00845200);
-    MTH3D_M_vCrossProductVector(&stCross, &DAT_00845200, &stDirection);
-    MTH3D_M_vNormalizeVector(&DAT_00845210, &stCross);
-    DAT_00845210.xX = DAT_00845210.xX * xSizeX;
-    DAT_00845210.xY = DAT_00845210.xY * xSizeX;
-    DAT_00845210.xZ = DAT_00845210.xZ * xSizeX;
-    DAT_00845200.xX = DAT_00845200.xX * xSizeY;
-    DAT_00845200.xY = DAT_00845200.xY * xSizeY;
-    DAT_00845200.xZ = DAT_00845200.xZ * xSizeY;
+    GLI_g_stQuadAxisY.xX = p_stAxis->xX;
+    GLI_g_stQuadAxisY.xY = p_stAxis->xY;
+    GLI_g_stQuadAxisY.xZ = p_stAxis->xZ;
+    MTH3D_M_vNormalizeVector(&GLI_g_stQuadAxisY, &GLI_g_stQuadAxisY);
+    MTH3D_M_vCrossProductVector(&stCross, &GLI_g_stQuadAxisY, &stDirection);
+    MTH3D_M_vNormalizeVector(&GLI_g_stQuadAxisX, &stCross);
+    GLI_g_stQuadAxisX.xX = GLI_g_stQuadAxisX.xX * xSizeX;
+    GLI_g_stQuadAxisX.xY = GLI_g_stQuadAxisX.xY * xSizeX;
+    GLI_g_stQuadAxisX.xZ = GLI_g_stQuadAxisX.xZ * xSizeX;
+    GLI_g_stQuadAxisY.xX = GLI_g_stQuadAxisY.xX * xSizeY;
+    GLI_g_stQuadAxisY.xY = GLI_g_stQuadAxisY.xY * xSizeY;
+    GLI_g_stQuadAxisY.xZ = GLI_g_stQuadAxisY.xZ * xSizeY;
 }
 
 /* 0x00425540 */
-void FUN_00425540(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
 {
     float xSizeX, xSizeY;
     unsigned long i;
@@ -278,14 +278,14 @@ void FUN_00425540(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    FUN_00425010(p_stGenerator, xSizeX, xSizeY, DAT_00845220, 1);
+    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
     for (i = 0; i < ulNbParticles; i++)
-        FUN_00425160(&d_stParticle[i].stPosition, &d_stParticle[i].stColor);
-    FUN_004254B0();
+        GLI_fn_vAddParticleQuad(&d_stParticle[i].stPosition, &d_stParticle[i].stColor);
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x00425750 */
-void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayAnimatedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
 {
     MAT_tdstTransformation stInverse;
     GEO_tdstColor stDiffuse;
@@ -319,17 +319,17 @@ void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    FUN_00425730(&stInverse, DAT_00845220);
-    FUN_00425010(p_stGenerator, xSizeX, xSizeY, DAT_00845220, 1);
+    GLI_fn_vSetQuadCamera(&stInverse, GLI_g_p_stCurrentViewport);
+    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
     xStepU = -xStepU;
     xStepV = -xStepV;
-    ulNbLayers = DAT_006152B8;
-    xSumX = DAT_00845210.xX + DAT_00845200.xX;
-    xSumY = DAT_00845210.xY + DAT_00845200.xY;
-    xSumZ = DAT_00845210.xZ + DAT_00845200.xZ;
-    xDiffX = DAT_00845210.xX - DAT_00845200.xX;
-    xDiffY = DAT_00845210.xY - DAT_00845200.xY;
-    xDiffZ = DAT_00845210.xZ - DAT_00845200.xZ;
+    ulNbLayers = GLI_g_ulNbParticleTextures;
+    xSumX = GLI_g_stQuadAxisX.xX + GLI_g_stQuadAxisY.xX;
+    xSumY = GLI_g_stQuadAxisX.xY + GLI_g_stQuadAxisY.xY;
+    xSumZ = GLI_g_stQuadAxisX.xZ + GLI_g_stQuadAxisY.xZ;
+    xDiffX = GLI_g_stQuadAxisX.xX - GLI_g_stQuadAxisY.xX;
+    xDiffY = GLI_g_stQuadAxisX.xY - GLI_g_stQuadAxisY.xY;
+    xDiffZ = GLI_g_stQuadAxisX.xZ - GLI_g_stQuadAxisY.xZ;
     for (i = 0; i < ulNbParticles; i += ulNbLayers)
     {
         if (d_stParticle[i].ucState != 2)
@@ -344,42 +344,42 @@ void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
             if (ulFrame == ulNbFrames)
                 ulFrame = 0;
             ulColor = ((((((long)((double)d_stParticle[i].stColor.xA * 255.0f) << 8) | (long)((double)d_stParticle[i].stColor.xR * 255.0f)) << 8) | (long)((double)d_stParticle[i].stColor.xG * 255.0f)) << 8) | (long)((double)d_stParticle[i].stColor.xB * 255.0f);
-            DAT_008451F0[0].stPosition.xX = xPositionX - xSumX;
-            DAT_008451F0[0].stPosition.xY = xPositionY - xSumY;
-            DAT_008451F0[0].stPosition.xZ = xPositionZ - xSumZ;
-            DAT_008451F4[0].ulColor = ulColor;
-            DAT_008451F0[0].xU = xU;
-            DAT_008451F0[0].xV = xV + xStepV;
-            DAT_008451F0[1].stPosition.xX = xPositionX + xDiffX;
-            DAT_008451F0[1].stPosition.xY = xPositionY + xDiffY;
-            DAT_008451F0[1].stPosition.xZ = xPositionZ + xDiffZ;
-            DAT_008451F4[1].ulColor = ulColor;
-            DAT_008451F0[1].xU = xU - xStepU;
-            DAT_008451F0[1].xV = xV + xStepV;
-            DAT_008451F0[2].stPosition.xX = xPositionX + xSumX;
-            DAT_008451F0[2].stPosition.xY = xPositionY + xSumY;
-            DAT_008451F0[2].stPosition.xZ = xPositionZ + xSumZ;
-            DAT_008451F4[2].ulColor = ulColor;
-            DAT_008451F0[2].xU = xU - xStepU;
-            DAT_008451F0[2].xV = xV;
-            DAT_008451F0[3].stPosition.xX = xPositionX - xDiffX;
-            DAT_008451F0[3].stPosition.xY = xPositionY - xDiffY;
-            DAT_008451F0[3].stPosition.xZ = xPositionZ - xDiffZ;
-            DAT_008451F4[3].ulColor = ulColor;
-            DAT_008451F0[3].xU = xU;
-            DAT_008451F0[3].xV = xV;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
-            if (DAT_008451F8 >= 496)
-                FUN_004254B0();
+            GLI_g_p_stNextQuad[0].stPosition.xX = xPositionX - xSumX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xPositionY - xSumY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xPositionZ - xSumZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+            GLI_g_p_stNextQuad[0].xU = xU;
+            GLI_g_p_stNextQuad[0].xV = xV + xStepV;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xPositionX + xDiffX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xPositionY + xDiffY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xPositionZ + xDiffZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+            GLI_g_p_stNextQuad[1].xU = xU - xStepU;
+            GLI_g_p_stNextQuad[1].xV = xV + xStepV;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xPositionX + xSumX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xPositionY + xSumY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xPositionZ + xSumZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+            GLI_g_p_stNextQuad[2].xU = xU - xStepU;
+            GLI_g_p_stNextQuad[2].xV = xV;
+            GLI_g_p_stNextQuad[3].stPosition.xX = xPositionX - xDiffX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = xPositionY - xDiffY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = xPositionZ - xDiffZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+            GLI_g_p_stNextQuad[3].xU = xU;
+            GLI_g_p_stNextQuad[3].xV = xV;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
+            if (GLI_g_ulNbQuadVertices >= 496)
+                GLI_fn_vFlushQuads();
         }
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x00425C30 */
-void FUN_00425C30(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayOrientedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
 {
     MAT_tdstTransformation stInverse;
     double xPositionX, xPositionY, xPositionZ;
@@ -397,9 +397,9 @@ void FUN_00425C30(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    FUN_00425730(&stInverse, DAT_00845220);
-    FUN_00425010(p_stGenerator, xSizeX, xSizeY, DAT_00845220, 1);
-    ulNbLayers = DAT_006152B8;
+    GLI_fn_vSetQuadCamera(&stInverse, GLI_g_p_stCurrentViewport);
+    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
+    ulNbLayers = GLI_g_ulNbParticleTextures;
     xSumX = 0.0f;
     xSumY = 0.0f;
     xSumZ = 0.0f;
@@ -412,13 +412,13 @@ for (i = 0; i < ulNbParticles; i += ulNbLayers)
     if (bNewStrip)
     {
         bNewStrip = 0;
-        FUN_004255E0(&stInverse, (MAT_tdstTransformation *)&d_stParticle[i], xSizeX, xSizeY);
-        xSumX = DAT_00845210.xX + DAT_00845200.xX;
-        xSumY = DAT_00845210.xY + DAT_00845200.xY;
-        xSumZ = DAT_00845210.xZ + DAT_00845200.xZ;
-        xDiffX = DAT_00845210.xX - DAT_00845200.xX;
-        xDiffY = DAT_00845210.xY - DAT_00845200.xY;
-        xDiffZ = DAT_00845210.xZ - DAT_00845200.xZ;
+        GLI_fn_vSetQuadAxisAlongMatrix(&stInverse, (MAT_tdstTransformation *)&d_stParticle[i], xSizeX, xSizeY);
+        xSumX = GLI_g_stQuadAxisX.xX + GLI_g_stQuadAxisY.xX;
+        xSumY = GLI_g_stQuadAxisX.xY + GLI_g_stQuadAxisY.xY;
+        xSumZ = GLI_g_stQuadAxisX.xZ + GLI_g_stQuadAxisY.xZ;
+        xDiffX = GLI_g_stQuadAxisX.xX - GLI_g_stQuadAxisY.xX;
+        xDiffY = GLI_g_stQuadAxisX.xY - GLI_g_stQuadAxisY.xY;
+        xDiffZ = GLI_g_stQuadAxisX.xZ - GLI_g_stQuadAxisY.xZ;
     }
     if (d_stParticle[i].ucState != 2)
     {
@@ -426,35 +426,35 @@ for (i = 0; i < ulNbParticles; i += ulNbLayers)
         xPositionY = d_stParticle[i].stPosition.xY;
         xPositionZ = d_stParticle[i].stPosition.xZ;
         ulColor = ((((((long)((double)d_stParticle[i].stColor.xA * 255.0f) << 8) | (long)((double)d_stParticle[i].stColor.xR * 255.0f)) << 8) | (long)((double)d_stParticle[i].stColor.xG * 255.0f)) << 8) | (long)((double)d_stParticle[i].stColor.xB * 255.0f);
-        DAT_008451F0[0].stPosition.xX = xPositionX - xSumX;
-        DAT_008451F0[0].stPosition.xY = xPositionY - xSumY;
-        DAT_008451F0[0].stPosition.xZ = xPositionZ - xSumZ;
-        DAT_008451F4[0].ulColor = ulColor;
-        DAT_008451F0[0].xU = 0.0f;
-        DAT_008451F0[0].xV = 0.0f;
-        DAT_008451F0[1].stPosition.xX = xPositionX + xSumX;
-        DAT_008451F0[1].stPosition.xY = xPositionY + xSumY;
-        DAT_008451F0[1].stPosition.xZ = xPositionZ + xSumZ;
-        DAT_008451F4[1].ulColor = ulColor;
-        DAT_008451F0[1].xU = 1.0f;
-        DAT_008451F0[1].xV = 0.0f;
-        DAT_008451F0[2].stPosition.xX = xPositionX + xDiffX;
-        DAT_008451F0[2].stPosition.xY = xPositionY + xDiffY;
-        DAT_008451F0[2].stPosition.xZ = xPositionZ + xDiffZ;
-        DAT_008451F4[2].ulColor = ulColor;
-        DAT_008451F0[2].xU = 1.0f;
-        DAT_008451F0[2].xV = 1.0f;
-        DAT_008451F0[3].stPosition.xX = xPositionX - xDiffX;
-        DAT_008451F0[3].stPosition.xY = xPositionY - xDiffY;
-        DAT_008451F0[3].stPosition.xZ = xPositionZ - xDiffZ;
-        DAT_008451F4[3].ulColor = ulColor;
-        DAT_008451F0[3].xU = 0.0f;
-        DAT_008451F0[3].xV = 1.0f;
-        DAT_008451F0 += 4;
-        DAT_008451F4 += 4;
-        DAT_008451F8 += 4;
-        if (DAT_008451F8 >= 496)
-            FUN_004254B0();
+        GLI_g_p_stNextQuad[0].stPosition.xX = xPositionX - xSumX;
+        GLI_g_p_stNextQuad[0].stPosition.xY = xPositionY - xSumY;
+        GLI_g_p_stNextQuad[0].stPosition.xZ = xPositionZ - xSumZ;
+        GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+        GLI_g_p_stNextQuad[0].xU = 0.0f;
+        GLI_g_p_stNextQuad[0].xV = 0.0f;
+        GLI_g_p_stNextQuad[1].stPosition.xX = xPositionX + xSumX;
+        GLI_g_p_stNextQuad[1].stPosition.xY = xPositionY + xSumY;
+        GLI_g_p_stNextQuad[1].stPosition.xZ = xPositionZ + xSumZ;
+        GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+        GLI_g_p_stNextQuad[1].xU = 1.0f;
+        GLI_g_p_stNextQuad[1].xV = 0.0f;
+        GLI_g_p_stNextQuad[2].stPosition.xX = xPositionX + xDiffX;
+        GLI_g_p_stNextQuad[2].stPosition.xY = xPositionY + xDiffY;
+        GLI_g_p_stNextQuad[2].stPosition.xZ = xPositionZ + xDiffZ;
+        GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+        GLI_g_p_stNextQuad[2].xU = 1.0f;
+        GLI_g_p_stNextQuad[2].xV = 1.0f;
+        GLI_g_p_stNextQuad[3].stPosition.xX = xPositionX - xDiffX;
+        GLI_g_p_stNextQuad[3].stPosition.xY = xPositionY - xDiffY;
+        GLI_g_p_stNextQuad[3].stPosition.xZ = xPositionZ - xDiffZ;
+        GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+        GLI_g_p_stNextQuad[3].xU = 0.0f;
+        GLI_g_p_stNextQuad[3].xV = 1.0f;
+        GLI_g_p_stNextQuad += 4;
+        GLI_g_p_stNextQuadColor += 4;
+        GLI_g_ulNbQuadVertices += 4;
+        if (GLI_g_ulNbQuadVertices >= 496)
+            GLI_fn_vFlushQuads();
     }
     for (j = i + 1; j <= i + ulNbLayers; j++)
     {
@@ -462,11 +462,11 @@ for (i = 0; i < ulNbParticles; i += ulNbLayers)
             bNewStrip = 1;
     }
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x00426090 */
-void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayAnimatedOrientedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
 {
     MAT_tdstTransformation stInverse;
     GEO_tdstColor stDiffuse;
@@ -502,9 +502,9 @@ void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    FUN_00425730(&stInverse, DAT_00845220);
-    FUN_00425010(p_stGenerator, xSizeX, xSizeY, DAT_00845220, 1);
-    ulNbLayers = DAT_006152B8;
+    GLI_fn_vSetQuadCamera(&stInverse, GLI_g_p_stCurrentViewport);
+    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
+    ulNbLayers = GLI_g_ulNbParticleTextures;
     xStepU = -xStepU;
     xStepV = -xStepV;
     xSumX = 0.0f;
@@ -519,13 +519,13 @@ void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
         if (bNewStrip)
         {
             bNewStrip = 0;
-            FUN_004255E0(&stInverse, (MAT_tdstTransformation *)&d_stParticle[i], xSizeX, xSizeY);
-            xSumX = DAT_00845210.xX + DAT_00845200.xX;
-            xSumY = DAT_00845210.xY + DAT_00845200.xY;
-            xSumZ = DAT_00845210.xZ + DAT_00845200.xZ;
-            xDiffX = DAT_00845210.xX - DAT_00845200.xX;
-            xDiffY = DAT_00845210.xY - DAT_00845200.xY;
-            xDiffZ = DAT_00845210.xZ - DAT_00845200.xZ;
+            GLI_fn_vSetQuadAxisAlongMatrix(&stInverse, (MAT_tdstTransformation *)&d_stParticle[i], xSizeX, xSizeY);
+            xSumX = GLI_g_stQuadAxisX.xX + GLI_g_stQuadAxisY.xX;
+            xSumY = GLI_g_stQuadAxisX.xY + GLI_g_stQuadAxisY.xY;
+            xSumZ = GLI_g_stQuadAxisX.xZ + GLI_g_stQuadAxisY.xZ;
+            xDiffX = GLI_g_stQuadAxisX.xX - GLI_g_stQuadAxisY.xX;
+            xDiffY = GLI_g_stQuadAxisX.xY - GLI_g_stQuadAxisY.xY;
+            xDiffZ = GLI_g_stQuadAxisX.xZ - GLI_g_stQuadAxisY.xZ;
         }
         if (d_stParticle[i].ucState != 2)
         {
@@ -539,35 +539,35 @@ void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
             if (ulFrame == ulNbFrames)
                 ulFrame = 0;
             ulColor = ((((((long)((double)d_stParticle[i].stColor.xA * 255.0f) << 8) | (long)((double)d_stParticle[i].stColor.xR * 255.0f)) << 8) | (long)((double)d_stParticle[i].stColor.xG * 255.0f)) << 8) | (long)((double)d_stParticle[i].stColor.xB * 255.0f);
-            DAT_008451F0[0].stPosition.xX = xPositionX - xSumX;
-            DAT_008451F0[0].stPosition.xY = xPositionY - xSumY;
-            DAT_008451F0[0].stPosition.xZ = xPositionZ - xSumZ;
-            DAT_008451F4[0].ulColor = ulColor;
-            DAT_008451F0[0].xU = xU;
-            DAT_008451F0[0].xV = xV + xStepV;
-            DAT_008451F0[1].stPosition.xX = xPositionX + xDiffX;
-            DAT_008451F0[1].stPosition.xY = xPositionY + xDiffY;
-            DAT_008451F0[1].stPosition.xZ = xPositionZ + xDiffZ;
-            DAT_008451F4[1].ulColor = ulColor;
-            DAT_008451F0[1].xU = xU - xStepU;
-            DAT_008451F0[1].xV = xV + xStepV;
-            DAT_008451F0[2].stPosition.xX = xPositionX + xSumX;
-            DAT_008451F0[2].stPosition.xY = xPositionY + xSumY;
-            DAT_008451F0[2].stPosition.xZ = xPositionZ + xSumZ;
-            DAT_008451F4[2].ulColor = ulColor;
-            DAT_008451F0[2].xU = xU - xStepU;
-            DAT_008451F0[2].xV = xV;
-            DAT_008451F0[3].stPosition.xX = xPositionX - xDiffX;
-            DAT_008451F0[3].stPosition.xY = xPositionY - xDiffY;
-            DAT_008451F0[3].stPosition.xZ = xPositionZ - xDiffZ;
-            DAT_008451F4[3].ulColor = ulColor;
-            DAT_008451F0[3].xU = xU;
-            DAT_008451F0[3].xV = xV;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
-            if (DAT_008451F8 >= 496)
-                FUN_004254B0();
+            GLI_g_p_stNextQuad[0].stPosition.xX = xPositionX - xSumX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xPositionY - xSumY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xPositionZ - xSumZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+            GLI_g_p_stNextQuad[0].xU = xU;
+            GLI_g_p_stNextQuad[0].xV = xV + xStepV;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xPositionX + xDiffX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xPositionY + xDiffY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xPositionZ + xDiffZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+            GLI_g_p_stNextQuad[1].xU = xU - xStepU;
+            GLI_g_p_stNextQuad[1].xV = xV + xStepV;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xPositionX + xSumX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xPositionY + xSumY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xPositionZ + xSumZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+            GLI_g_p_stNextQuad[2].xU = xU - xStepU;
+            GLI_g_p_stNextQuad[2].xV = xV;
+            GLI_g_p_stNextQuad[3].stPosition.xX = xPositionX - xDiffX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = xPositionY - xDiffY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = xPositionZ - xDiffZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+            GLI_g_p_stNextQuad[3].xU = xU;
+            GLI_g_p_stNextQuad[3].xV = xV;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
+            if (GLI_g_ulNbQuadVertices >= 496)
+                GLI_fn_vFlushQuads();
         }
         for (j = i + 1; j <= i + ulNbLayers; j++)
         {
@@ -575,7 +575,7 @@ void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
                 bNewStrip = 1;
         }
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 typedef struct GLI_tdstQuadTriangle_
@@ -592,14 +592,14 @@ typedef struct GLI_tdstQuadBuffer_
     GLI_tdstQuadParticle a_stParticle[0x2000];
 } GLI_tdstQuadBuffer;
 
-extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_007D1168; /* 0x007D1168 */
-extern float GLI_g_a512_fUnknown84B720[];                /* 0x0084B720 */
-extern unsigned char DAT_0084B658;              /* 0x0084B658 */
-long DAT_006152D0 = 0;
-long DAT_006152CC = 0;
-long DAT_005AF0F0 = 1;
-unsigned long DAT_006152E0 = 0;
-unsigned long DAT_006152BC = 0;
+extern struct IPO_tdstInstanciatedPhysicalObject_ *HIE_g_p_stCurrentIPO; /* 0x007D1168 */
+extern float GLI_g_a512_fLightMapTable[];                /* 0x0084B720 */
+extern unsigned char GLI_g_ucColorsOfVertices;              /* 0x0084B658 */
+long GLI_g_lParticlesAreAnimated = 0;
+long GLI_g_lNbParticlesOfElement = 0;
+long GLI_g_lParticlesAreOriented = 1;
+unsigned long GLI_g_ulTotalNbParticles = 0;
+unsigned long GLI_g_ulCurrentParticleTexture = 0;
 
 #define GLI_M_vRLIToColor(p_stDest, p_stSource, p_fTable) \
 { \
@@ -641,7 +641,7 @@ unsigned long DAT_006152BC = 0;
 }
 
 /* 0x004266C0 */
-void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
+void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement)
 {
     GLI_tdstQuadParticle a_stParticle[0x2000];
     GLI_tdstQuadTriangle stTriangle;
@@ -664,22 +664,22 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
     ISI_tdstColor *p_stRLI;
 
     d_stPoint = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
-    p_stBuffer = (GLI_tdstQuadBuffer *)p_stElement->ulUnknown2C;
-    if (DAT_007D1168)
-        hRLI = IPO_fn_hGetRadiosity(DAT_007D1168);
+    p_stBuffer = (GLI_tdstQuadBuffer *)p_stElement->p_vBuffers;
+    if (HIE_g_p_stCurrentIPO)
+        hRLI = IPO_fn_hGetRadiosity(HIE_g_p_stCurrentIPO);
     else
         hRLI = NULL;
-    xDist = FUN_00426620(d_stPoint);
-    DAT_006152CC = 0;
-    DAT_006152B8 = 0;
+    xDist = GLI_fn_xGetDistanceToCamera(d_stPoint);
+    GLI_g_lNbParticlesOfElement = 0;
+    GLI_g_ulNbParticleTextures = 0;
     if (xDist > 5000.0f)
         return;
-    DAT_006152D0 = 0;
-    if (FUN_004154D0(p_stElement->hVisualMaterial))
-        DAT_006152D0 = 1;
-    DAT_005AF0F0 = 0;
-    if (FUN_00415500(p_stElement->hVisualMaterial))
-        DAT_005AF0F0 = 1;
+    GLI_g_lParticlesAreAnimated = 0;
+    if (GLI_fn_lIsAnimatedParticleMaterial(p_stElement->hVisualMaterial))
+        GLI_g_lParticlesAreAnimated = 1;
+    GLI_g_lParticlesAreOriented = 0;
+    if (GLI_fn_lIsOrientedParticleMaterial(p_stElement->hVisualMaterial))
+        GLI_g_lParticlesAreOriented = 1;
     if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] == 0.0f && p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] == 0.0f)
         bStatic = 1;
     if (p_stBuffer != NULL && bStatic)
@@ -694,7 +694,7 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
             p_stBuffer = (GLI_tdstQuadBuffer *)HMU_fn_p_vMalloc(sizeof(GLI_tdstQuadBuffer), 1);
             d_stParticle = p_stBuffer->a_stParticle;
             p_stNewBuffer = p_stBuffer;
-            p_stElement->ulUnknown2C = (unsigned long)p_stBuffer;
+            p_stElement->p_vBuffers = (unsigned long)p_stBuffer;
         }
         else
             d_stParticle = a_stParticle;
@@ -735,9 +735,9 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
             }
             else
             {
-                GLI_M_vRLIToColor(&stTriangle.a3_stColor[0], &ISI_fn_dGetVertexRLI(hRLI)[lA], GLI_g_a512_fUnknown84B720);
-                GLI_M_vRLIToColor(&stTriangle.a3_stColor[1], &ISI_fn_dGetVertexRLI(hRLI)[lB], GLI_g_a512_fUnknown84B720);
-                GLI_M_vRLIToColor(&stTriangle.a3_stColor[2], &ISI_fn_dGetVertexRLI(hRLI)[lC], GLI_g_a512_fUnknown84B720);
+                GLI_M_vRLIToColor(&stTriangle.a3_stColor[0], &ISI_fn_dGetVertexRLI(hRLI)[lA], GLI_g_a512_fLightMapTable);
+                GLI_M_vRLIToColor(&stTriangle.a3_stColor[1], &ISI_fn_dGetVertexRLI(hRLI)[lB], GLI_g_a512_fLightMapTable);
+                GLI_M_vRLIToColor(&stTriangle.a3_stColor[2], &ISI_fn_dGetVertexRLI(hRLI)[lC], GLI_g_a512_fLightMapTable);
             }
             stTriangle.a3_stUV[0].xX = d_stUV[p_stIndexUV->a3_xIndex[0]].xU + xScrollU;
             stTriangle.a3_stUV[0].xY = d_stUV[p_stIndexUV->a3_xIndex[0]].xV + xScrollV;
@@ -745,50 +745,50 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
             stTriangle.a3_stUV[1].xY = d_stUV[p_stIndexUV->a3_xIndex[1]].xV + xScrollV;
             stTriangle.a3_stUV[2].xX = d_stUV[p_stIndexUV->a3_xIndex[2]].xU + xScrollU;
             stTriangle.a3_stUV[2].xY = d_stUV[p_stIndexUV->a3_xIndex[2]].xV + xScrollV;
-            ulNbParticles += FUN_00429D60((GLI_tdstNoiseVertex *)&d_stParticle[ulNbParticles], 0x1FFF - ulNbParticles, (GLI_tdstClipTriangle *)&stTriangle, xStepU, xStepV, xNoise);
+            ulNbParticles += GLI_fn_ulFillTriangleWithParticles((GLI_tdstNoiseVertex *)&d_stParticle[ulNbParticles], 0x1FFF - ulNbParticles, (GLI_tdstClipTriangle *)&stTriangle, xStepU, xStepV, xNoise);
             p_stIndex++;
             p_stIndexUV++;
         }
-        FUN_00429D00((GLI_tdstParticle *)d_stParticle, ulNbParticles);
+        GLI_fn_vMarkDoubleParticles((GLI_tdstParticle *)d_stParticle, ulNbParticles);
         if (bStatic)
         {
             d_stParticle = p_stBuffer->a_stParticle;
             p_stNewBuffer->ulNbParticles = ulNbParticles;
         }
     }
-    DAT_006152E0 += ulNbParticles;
+    GLI_g_ulTotalNbParticles += ulNbParticles;
     if ((float)xDist <= 40.0f)
-        DAT_006152C8 = ulNbParticles;
+        GLI_g_ulNbParticlesToDisplay = ulNbParticles;
     else
-        DAT_006152C8 = (unsigned long)((1.0f - ((double)(float)xDist - 40.0f) * (float)(1.0f / 4960.0f)) * ulNbParticles);
-    DAT_006152B8 = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
-    DAT_0084B658 = 1;
-    for (DAT_006152BC = 0; DAT_006152BC < DAT_006152B8; DAT_006152BC++)
+        GLI_g_ulNbParticlesToDisplay = (unsigned long)((1.0f - ((double)(float)xDist - 40.0f) * (float)(1.0f / 4960.0f)) * ulNbParticles);
+    GLI_g_ulNbParticleTextures = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
+    GLI_g_ucColorsOfVertices = 1;
+    for (GLI_g_ulCurrentParticleTexture = 0; GLI_g_ulCurrentParticleTexture < GLI_g_ulNbParticleTextures; GLI_g_ulCurrentParticleTexture++)
     {
-        if (DAT_005AF0F0)
+        if (GLI_g_lParticlesAreOriented)
         {
-            if (DAT_006152D0)
+            if (GLI_g_lParticlesAreAnimated)
             {
                 GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
-                if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                    FUN_00426090((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+                if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
+                    GLI_fn_vDisplayAnimatedOrientedParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
             }
-            else if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                FUN_00425C30((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+            else if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
+                GLI_fn_vDisplayOrientedParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
         }
         else
         {
-            if (DAT_006152D0)
+            if (GLI_g_lParticlesAreAnimated)
             {
                 GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
-                if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                    FUN_00425750((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+                if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
+                    GLI_fn_vDisplayAnimatedParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
             }
-            else if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                FUN_00425540((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+            else if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
+                GLI_fn_vDisplayParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
         }
     }
-    DAT_0084B658 = 0;
+    GLI_g_ucColorsOfVertices = 0;
 }
 
 /* 0x00427870 */
@@ -800,17 +800,17 @@ void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes *p_stViewportAttr
     int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pMaterial;
-    FUN_0041F900();
-    if (DAT_006152DC == NULL)
-        GLI_xCreateMaterial(&DAT_006152DC);
-    FUN_00425730(&stInverse, p_stViewportAttributes);
-    FUN_004276E0(&stInverse, (MTH3D_tdstVector *)&pParticleArray->Direction, sx, sy);
-    xAxisXX = DAT_00845210.xX;
-    xAxisXY = DAT_00845210.xY;
-    xAxisXZ = DAT_00845210.xZ;
-    xAxisZX = DAT_00845200.xX;
-    xAxisZY = DAT_00845200.xY;
-    xAxisZZ = DAT_00845200.xZ;
+    GLI_fn_vDoSpriteTextureSelection();
+    if (GLI_g_hQuadMaterial == NULL)
+        GLI_xCreateMaterial(&GLI_g_hQuadMaterial);
+    GLI_fn_vSetQuadCamera(&stInverse, p_stViewportAttributes);
+    GLI_fn_vSetQuadAxisAlongVector(&stInverse, (MTH3D_tdstVector *)&pParticleArray->Direction, sx, sy);
+    xAxisXX = GLI_g_stQuadAxisX.xX;
+    xAxisXY = GLI_g_stQuadAxisX.xY;
+    xAxisXZ = GLI_g_stQuadAxisX.xZ;
+    xAxisZX = GLI_g_stQuadAxisY.xX;
+    xAxisZY = GLI_g_stQuadAxisY.xY;
+    xAxisZZ = GLI_g_stQuadAxisY.xZ;
     for (i = NumberOfParticles; i != 0; i--)
     {
         if (pParticleArray->Flags == 0)
@@ -819,39 +819,39 @@ void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes *p_stViewportAttr
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;
-            DAT_008451F0[0].stPosition.xX = xX - xAxisXX - xAxisZX;
-            DAT_008451F0[0].stPosition.xY = xY - xAxisXY - xAxisZY;
-            DAT_008451F0[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
-            DAT_008451F4[0].ulColor = ulColor;
-            DAT_008451F0[0].xU = 1.0f;
-            DAT_008451F0[0].xV = 1.0f;
-            DAT_008451F0[1].stPosition.xX = xX + xAxisXX - xAxisZX;
-            DAT_008451F0[1].stPosition.xY = xY + xAxisXY - xAxisZY;
-            DAT_008451F0[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
-            DAT_008451F4[1].ulColor = ulColor;
-            DAT_008451F0[1].xU = 0.0f;
-            DAT_008451F0[1].xV = 1.0f;
-            DAT_008451F0[2].stPosition.xX = xX + xAxisZX + xAxisXX;
-            DAT_008451F0[2].stPosition.xY = xY + xAxisZY + xAxisXY;
-            DAT_008451F0[2].stPosition.xZ = xZ + xAxisZZ + xAxisXZ;
-            DAT_008451F4[2].ulColor = ulColor;
-            DAT_008451F0[2].xU = 0.0f;
-            DAT_008451F0[2].xV = 0.0f;
-            DAT_008451F0[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
-            DAT_008451F0[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
-            DAT_008451F0[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
-            DAT_008451F4[3].ulColor = ulColor;
-            DAT_008451F0[3].xU = 1.0f;
-            DAT_008451F0[3].xV = 0.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = xX - xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xY - xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+            GLI_g_p_stNextQuad[0].xU = 1.0f;
+            GLI_g_p_stNextQuad[0].xV = 1.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xX + xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xY + xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+            GLI_g_p_stNextQuad[1].xU = 0.0f;
+            GLI_g_p_stNextQuad[1].xV = 1.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xX + xAxisZX + xAxisXX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xY + xAxisZY + xAxisXY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xZ + xAxisZZ + xAxisXZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+            GLI_g_p_stNextQuad[2].xU = 0.0f;
+            GLI_g_p_stNextQuad[2].xV = 0.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+            GLI_g_p_stNextQuad[3].xU = 1.0f;
+            GLI_g_p_stNextQuad[3].xV = 0.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
         }
-        if (DAT_008451F8 >= 496)
-            FUN_004254B0();
+        if (GLI_g_ulNbQuadVertices >= 496)
+            GLI_fn_vFlushQuads();
         pParticleArray++;
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x00427CA0 */
@@ -864,8 +864,8 @@ void GLI_vDisplaySerialFlow(GLD_tdstViewportAttributes *p_stViewportAttributes, 
     int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pMaterial;
-    FUN_0041F900();
-    FUN_00425730(&stInverse, p_stViewportAttributes);
+    GLI_fn_vDoSpriteTextureSelection();
+    GLI_fn_vSetQuadCamera(&stInverse, p_stViewportAttributes);
     xAxisXX = stInverse.stTransformMatrix.stCol_0.xX * sx;
     xAxisXY = stInverse.stTransformMatrix.stCol_0.xY * sx;
     xAxisXZ = stInverse.stTransformMatrix.stCol_0.xZ * sx;
@@ -880,39 +880,39 @@ void GLI_vDisplaySerialFlow(GLD_tdstViewportAttributes *p_stViewportAttributes, 
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;
-            DAT_008451F0[0].stPosition.xX = xX - xAxisXX - xAxisZX;
-            DAT_008451F0[0].stPosition.xY = xY - xAxisXY - xAxisZY;
-            DAT_008451F0[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
-            DAT_008451F4[0].ulColor = ulColor;
-            DAT_008451F0[0].xU = 1.0f;
-            DAT_008451F0[0].xV = 1.0f;
-            DAT_008451F0[1].stPosition.xX = xX + xAxisXX - xAxisZX;
-            DAT_008451F0[1].stPosition.xY = xY + xAxisXY - xAxisZY;
-            DAT_008451F0[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
-            DAT_008451F4[1].ulColor = ulColor;
-            DAT_008451F0[1].xU = 0.0f;
-            DAT_008451F0[1].xV = 1.0f;
-            DAT_008451F0[2].stPosition.xX = xX + xAxisZX + xAxisXX;
-            DAT_008451F0[2].stPosition.xY = xY + xAxisZY + xAxisXY;
-            DAT_008451F0[2].stPosition.xZ = xZ + xAxisZZ + xAxisXZ;
-            DAT_008451F4[2].ulColor = ulColor;
-            DAT_008451F0[2].xU = 0.0f;
-            DAT_008451F0[2].xV = 0.0f;
-            DAT_008451F0[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
-            DAT_008451F0[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
-            DAT_008451F0[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
-            DAT_008451F4[3].ulColor = ulColor;
-            DAT_008451F0[3].xU = 1.0f;
-            DAT_008451F0[3].xV = 0.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = xX - xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xY - xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+            GLI_g_p_stNextQuad[0].xU = 1.0f;
+            GLI_g_p_stNextQuad[0].xV = 1.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xX + xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xY + xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+            GLI_g_p_stNextQuad[1].xU = 0.0f;
+            GLI_g_p_stNextQuad[1].xV = 1.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xX + xAxisZX + xAxisXX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xY + xAxisZY + xAxisXY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xZ + xAxisZZ + xAxisXZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+            GLI_g_p_stNextQuad[2].xU = 0.0f;
+            GLI_g_p_stNextQuad[2].xV = 0.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+            GLI_g_p_stNextQuad[3].xU = 1.0f;
+            GLI_g_p_stNextQuad[3].xV = 0.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
         }
-        if (DAT_008451F8 >= 496)
-            FUN_004254B0();
+        if (GLI_g_ulNbQuadVertices >= 496)
+            GLI_fn_vFlushQuads();
         pParticleArray++;
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x00428090 */
@@ -929,11 +929,11 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes *p_stViewport, MTH3D_tdst
     stMatrix.a4_a4_f[0][1] = stMatrix.a4_a4_f[0][2] = stMatrix.a4_a4_f[0][3] = stMatrix.a4_a4_f[1][0] = stMatrix.a4_a4_f[1][2] = stMatrix.a4_a4_f[1][3] = 0.0f;
     stMatrix.a4_a4_f[2][0] = stMatrix.a4_a4_f[2][1] = stMatrix.a4_a4_f[2][3] = stMatrix.a4_a4_f[3][0] = stMatrix.a4_a4_f[3][1] = stMatrix.a4_a4_f[3][2] = 0.0f;
     stMatrix.a4_a4_f[0][0] = stMatrix.a4_a4_f[1][1] = stMatrix.a4_a4_f[2][2] = stMatrix.a4_a4_f[3][3] = 1.0f;
-    DAT_008473A0.stWorld = stMatrix;
+    GLI_g_stRenderStates.stWorld = stMatrix;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    FUN_0041F900();
-    if (DAT_006152DC == NULL)
-        GLI_xCreateMaterial(&DAT_006152DC);
+    GLI_fn_vDoSpriteTextureSelection();
+    if (GLI_g_hQuadMaterial == NULL)
+        GLI_xCreateMaterial(&GLI_g_hQuadMaterial);
     MTH3D_M_vSubVector(&stDelta, p_stEnd, p_stStart);
     MTH3D_M_vCopyVector(&stStep, &stDelta);
     stStep.xX = stStep.xX * (float)(1.0f / 7.0f);
@@ -946,7 +946,7 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes *p_stViewport, MTH3D_tdst
 
         MTH3D_M_vMulScalarVector(&stDelta, xInverse, &stDelta);
     }
-    FUN_00425730(&stInverse, p_stViewport);
+    GLI_fn_vSetQuadCamera(&stInverse, p_stViewport);
     MTH3D_M_vCopyVector(&stPrevious, p_stStart);
     MTH3D_M_vCopyVector(&stCurrent, &stPrevious);
     xAlpha = GLI_M_xRand(0.0f, 255.0f);
@@ -968,73 +968,73 @@ void GLI_v_DisplayLightning(GLD_tdstViewportAttributes *p_stViewport, MTH3D_tdst
 
             MTH3D_M_vMulScalarVector(&stDirection, xInverse, &stDirection);
         }
-        FUN_004276E0(&stInverse, &stDirection, xSize, 1.0f);
-        DAT_008451F0[0].stPosition.xX = stPrevious.xX - DAT_00845210.xX;
-        DAT_008451F0[0].stPosition.xY = stPrevious.xY - DAT_00845210.xY;
-        DAT_008451F0[0].stPosition.xZ = stPrevious.xZ - DAT_00845210.xZ;
-        DAT_008451F4[0].ulColor = ulColor;
-        DAT_008451F0[0].xU = 0.0f;
-        DAT_008451F0[0].xV = 0.0f;
-        DAT_008451F0[1].stPosition.xX = stPrevious.xX + DAT_00845210.xX;
-        DAT_008451F0[1].stPosition.xY = stPrevious.xY + DAT_00845210.xY;
-        DAT_008451F0[1].stPosition.xZ = stPrevious.xZ + DAT_00845210.xZ;
-        DAT_008451F4[1].ulColor = ulColor;
-        DAT_008451F0[1].xU = 1.0f;
-        DAT_008451F0[1].xV = 0.0f;
-        DAT_008451F0[2].stPosition.xX = stNew.xX + DAT_00845210.xX;
-        DAT_008451F0[2].stPosition.xY = stNew.xY + DAT_00845210.xY;
-        DAT_008451F0[2].stPosition.xZ = stNew.xZ + DAT_00845210.xZ;
-        DAT_008451F4[2].ulColor = ulColor;
-        DAT_008451F0[2].xU = 1.0f;
-        DAT_008451F0[2].xV = 1.0f;
-        DAT_008451F0[3].stPosition.xX = stNew.xX - DAT_00845210.xX;
-        DAT_008451F0[3].stPosition.xY = stNew.xY - DAT_00845210.xY;
-        DAT_008451F0[3].stPosition.xZ = stNew.xZ - DAT_00845210.xZ;
-        DAT_008451F4[3].ulColor = ulColor;
-        DAT_008451F0[3].xU = 0.0f;
-        DAT_008451F0[3].xV = 1.0f;
-        DAT_008451F0 += 4;
-        DAT_008451F4 += 4;
-        DAT_008451F8 += 4;
+        GLI_fn_vSetQuadAxisAlongVector(&stInverse, &stDirection, xSize, 1.0f);
+        GLI_g_p_stNextQuad[0].stPosition.xX = stPrevious.xX - GLI_g_stQuadAxisX.xX;
+        GLI_g_p_stNextQuad[0].stPosition.xY = stPrevious.xY - GLI_g_stQuadAxisX.xY;
+        GLI_g_p_stNextQuad[0].stPosition.xZ = stPrevious.xZ - GLI_g_stQuadAxisX.xZ;
+        GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+        GLI_g_p_stNextQuad[0].xU = 0.0f;
+        GLI_g_p_stNextQuad[0].xV = 0.0f;
+        GLI_g_p_stNextQuad[1].stPosition.xX = stPrevious.xX + GLI_g_stQuadAxisX.xX;
+        GLI_g_p_stNextQuad[1].stPosition.xY = stPrevious.xY + GLI_g_stQuadAxisX.xY;
+        GLI_g_p_stNextQuad[1].stPosition.xZ = stPrevious.xZ + GLI_g_stQuadAxisX.xZ;
+        GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+        GLI_g_p_stNextQuad[1].xU = 1.0f;
+        GLI_g_p_stNextQuad[1].xV = 0.0f;
+        GLI_g_p_stNextQuad[2].stPosition.xX = stNew.xX + GLI_g_stQuadAxisX.xX;
+        GLI_g_p_stNextQuad[2].stPosition.xY = stNew.xY + GLI_g_stQuadAxisX.xY;
+        GLI_g_p_stNextQuad[2].stPosition.xZ = stNew.xZ + GLI_g_stQuadAxisX.xZ;
+        GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+        GLI_g_p_stNextQuad[2].xU = 1.0f;
+        GLI_g_p_stNextQuad[2].xV = 1.0f;
+        GLI_g_p_stNextQuad[3].stPosition.xX = stNew.xX - GLI_g_stQuadAxisX.xX;
+        GLI_g_p_stNextQuad[3].stPosition.xY = stNew.xY - GLI_g_stQuadAxisX.xY;
+        GLI_g_p_stNextQuad[3].stPosition.xZ = stNew.xZ - GLI_g_stQuadAxisX.xZ;
+        GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+        GLI_g_p_stNextQuad[3].xU = 0.0f;
+        GLI_g_p_stNextQuad[3].xV = 1.0f;
+        GLI_g_p_stNextQuad += 4;
+        GLI_g_p_stNextQuadColor += 4;
+        GLI_g_ulNbQuadVertices += 4;
         if (i != 6)
         {
             MTH3D_M_vCopyVector(&stBranch, &stNew);
             stBranch.xX += GLI_M_xRand((double)xAmplitude * -2.0f, (double)xAmplitude * 2.0f);
             stBranch.xY += GLI_M_xRand((double)xAmplitude * -2.0f, (double)xAmplitude * 2.0f);
             stBranch.xZ += GLI_M_xRand((double)xAmplitude * -2.0f, -xAmplitude);
-            DAT_008451F0[0].stPosition.xX = stNew.xX - DAT_00845210.xX;
-            DAT_008451F0[0].stPosition.xY = stNew.xY - DAT_00845210.xY;
-            DAT_008451F0[0].stPosition.xZ = stNew.xZ - DAT_00845210.xZ;
-            DAT_008451F4[0].ulColor = ulColor;
-            DAT_008451F0[0].xU = 0.0f;
-            DAT_008451F0[0].xV = 0.0f;
-            DAT_008451F0[1].stPosition.xX = stNew.xX + DAT_00845210.xX;
-            DAT_008451F0[1].stPosition.xY = stNew.xY + DAT_00845210.xY;
-            DAT_008451F0[1].stPosition.xZ = stNew.xZ + DAT_00845210.xZ;
-            DAT_008451F4[1].ulColor = ulColor;
-            DAT_008451F0[1].xU = 1.0f;
-            DAT_008451F0[1].xV = 0.0f;
-            DAT_008451F0[2].stPosition.xX = stBranch.xX + DAT_00845210.xX;
-            DAT_008451F0[2].stPosition.xY = stBranch.xY + DAT_00845210.xY;
-            DAT_008451F0[2].stPosition.xZ = stBranch.xZ + DAT_00845210.xZ;
-            DAT_008451F4[2].ulColor = ulBranchColor;
-            DAT_008451F0[2].xU = 1.0f;
-            DAT_008451F0[2].xV = 1.0f;
-            DAT_008451F0[3].stPosition.xX = stBranch.xX - DAT_00845210.xX;
-            DAT_008451F0[3].stPosition.xY = stBranch.xY - DAT_00845210.xY;
-            DAT_008451F0[3].stPosition.xZ = stBranch.xZ - DAT_00845210.xZ;
-            DAT_008451F4[3].ulColor = ulBranchColor;
-            DAT_008451F0[3].xU = 0.0f;
-            DAT_008451F0[3].xV = 1.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = stNew.xX - GLI_g_stQuadAxisX.xX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = stNew.xY - GLI_g_stQuadAxisX.xY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = stNew.xZ - GLI_g_stQuadAxisX.xZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+            GLI_g_p_stNextQuad[0].xU = 0.0f;
+            GLI_g_p_stNextQuad[0].xV = 0.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = stNew.xX + GLI_g_stQuadAxisX.xX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = stNew.xY + GLI_g_stQuadAxisX.xY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = stNew.xZ + GLI_g_stQuadAxisX.xZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+            GLI_g_p_stNextQuad[1].xU = 1.0f;
+            GLI_g_p_stNextQuad[1].xV = 0.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = stBranch.xX + GLI_g_stQuadAxisX.xX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = stBranch.xY + GLI_g_stQuadAxisX.xY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = stBranch.xZ + GLI_g_stQuadAxisX.xZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = ulBranchColor;
+            GLI_g_p_stNextQuad[2].xU = 1.0f;
+            GLI_g_p_stNextQuad[2].xV = 1.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = stBranch.xX - GLI_g_stQuadAxisX.xX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = stBranch.xY - GLI_g_stQuadAxisX.xY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = stBranch.xZ - GLI_g_stQuadAxisX.xZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = ulBranchColor;
+            GLI_g_p_stNextQuad[3].xU = 0.0f;
+            GLI_g_p_stNextQuad[3].xV = 1.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
         }
         MTH3D_M_vCopyVector(&stPrevious, &stNew);
-        if (DAT_008451F8 >= 492)
-            FUN_004254B0();
+        if (GLI_g_ulNbQuadVertices >= 492)
+            GLI_fn_vFlushQuads();
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x004289F0 */
@@ -1045,7 +1045,7 @@ void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes *p_stViewportAttributes
     int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pMaterial;
-    FUN_0041F900();
+    GLI_fn_vDoSpriteTextureSelection();
     for (i = NumberOfParticles; i != 0; i--)
     {
         if (pParticleArray->Flags == 0)
@@ -1060,39 +1060,39 @@ void GLI_vDisplaySerialLeaves(GLD_tdstViewportAttributes *p_stViewportAttributes
             xAxisZX = pParticleArray->UsedV2.xX;
             xAxisZY = pParticleArray->UsedV2.xY;
             xAxisZZ = pParticleArray->UsedV2.xZ;
-            DAT_008451F0[0].stPosition.xX = xX - xAxisXX - xAxisZX;
-            DAT_008451F0[0].stPosition.xY = xY - xAxisXY - xAxisZY;
-            DAT_008451F0[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
-            DAT_008451F4[0].ulColor = ulColor;
-            DAT_008451F0[0].xU = 1.0f;
-            DAT_008451F0[0].xV = 1.0f;
-            DAT_008451F0[1].stPosition.xX = xX + xAxisXX - xAxisZX;
-            DAT_008451F0[1].stPosition.xY = xY + xAxisXY - xAxisZY;
-            DAT_008451F0[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
-            DAT_008451F4[1].ulColor = ulColor;
-            DAT_008451F0[1].xU = 0.0f;
-            DAT_008451F0[1].xV = 1.0f;
-            DAT_008451F0[2].stPosition.xX = xAxisZX + xAxisXX + xX;
-            DAT_008451F0[2].stPosition.xY = xAxisZY + xAxisXY + xY;
-            DAT_008451F0[2].stPosition.xZ = xAxisZZ + xAxisXZ + xZ;
-            DAT_008451F4[2].ulColor = ulColor;
-            DAT_008451F0[2].xU = 0.0f;
-            DAT_008451F0[2].xV = 0.0f;
-            DAT_008451F0[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
-            DAT_008451F0[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
-            DAT_008451F0[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
-            DAT_008451F4[3].ulColor = ulColor;
-            DAT_008451F0[3].xU = 1.0f;
-            DAT_008451F0[3].xV = 0.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = xX - xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xY - xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = ulColor;
+            GLI_g_p_stNextQuad[0].xU = 1.0f;
+            GLI_g_p_stNextQuad[0].xV = 1.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xX + xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xY + xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = ulColor;
+            GLI_g_p_stNextQuad[1].xU = 0.0f;
+            GLI_g_p_stNextQuad[1].xV = 1.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xAxisZX + xAxisXX + xX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xAxisZY + xAxisXY + xY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xAxisZZ + xAxisXZ + xZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = ulColor;
+            GLI_g_p_stNextQuad[2].xU = 0.0f;
+            GLI_g_p_stNextQuad[2].xV = 0.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = ulColor;
+            GLI_g_p_stNextQuad[3].xU = 1.0f;
+            GLI_g_p_stNextQuad[3].xV = 0.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
         }
-        if (DAT_008451F8 >= 496)
-            FUN_004254B0();
+        if (GLI_g_ulNbQuadVertices >= 496)
+            GLI_fn_vFlushQuads();
         pParticleArray++;
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 /* 0x00428D60 */
@@ -1106,9 +1106,9 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes *p_stViewportAttributes, 
     int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pMaterial2;
-    FUN_0041F900();
+    GLI_fn_vDoSpriteTextureSelection();
     GLI_v_StartDrawingRain(p_stViewportAttributes);
-    FUN_00425730(&stInverse, p_stViewportAttributes);
+    GLI_fn_vSetQuadCamera(&stInverse, p_stViewportAttributes);
     xAxisXX = stInverse.stTransformMatrix.stCol_0.xX * sx;
     xAxisXY = stInverse.stTransformMatrix.stCol_0.xY * sx;
     xAxisXZ = stInverse.stTransformMatrix.stCol_0.xZ * sx;
@@ -1123,41 +1123,41 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes *p_stViewportAttributes, 
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;
-            DAT_008451F0[0].stPosition.xX = xX - xAxisXX - xAxisZX;
-            DAT_008451F0[0].stPosition.xY = xY - xAxisXY - xAxisZY;
-            DAT_008451F0[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
-            DAT_008451F4[0].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[0].xU = 1.0f;
-            DAT_008451F0[0].xV = 1.0f;
-            DAT_008451F0[1].stPosition.xX = xX + xAxisXX - xAxisZX;
-            DAT_008451F0[1].stPosition.xY = xY + xAxisXY - xAxisZY;
-            DAT_008451F0[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
-            DAT_008451F4[1].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[1].xU = 0.0f;
-            DAT_008451F0[1].xV = 1.0f;
-            DAT_008451F0[2].stPosition.xX = xX + xAxisZX + xAxisXX;
-            DAT_008451F0[2].stPosition.xY = xY + xAxisZY + xAxisXY;
-            DAT_008451F0[2].stPosition.xZ = xZ + xAxisZZ + xAxisXZ;
-            DAT_008451F4[2].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[2].xU = 0.0f;
-            DAT_008451F0[2].xV = 0.0f;
-            DAT_008451F0[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
-            DAT_008451F0[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
-            DAT_008451F0[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
-            DAT_008451F4[3].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[3].xU = 1.0f;
-            DAT_008451F0[3].xV = 0.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = xX - xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xY - xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xZ - xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[0].xU = 1.0f;
+            GLI_g_p_stNextQuad[0].xV = 1.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xX + xAxisXX - xAxisZX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xY + xAxisXY - xAxisZY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xZ + xAxisXZ - xAxisZZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[1].xU = 0.0f;
+            GLI_g_p_stNextQuad[1].xV = 1.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xX + xAxisZX + xAxisXX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xY + xAxisZY + xAxisXY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xZ + xAxisZZ + xAxisXZ;
+            GLI_g_p_stNextQuadColor[2].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[2].xU = 0.0f;
+            GLI_g_p_stNextQuad[2].xV = 0.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = (float)(xX - xAxisXX) + xAxisZX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = (float)(xY - xAxisXY) + xAxisZY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = (float)(xZ - xAxisXZ) + xAxisZZ;
+            GLI_g_p_stNextQuadColor[3].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[3].xU = 1.0f;
+            GLI_g_p_stNextQuad[3].xV = 0.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
         }
-        if (DAT_008451F8 >= 496)
-            FUN_004254B0();
+        if (GLI_g_ulNbQuadVertices >= 496)
+            GLI_fn_vFlushQuads();
         pParticleArray++;
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
     GLI_BIG_GLOBALS->hCurrentMaterial = (struct GLI_tdstMaterial_ *)pMaterial;
-    FUN_0041F900();
+    GLI_fn_vDoSpriteTextureSelection();
     GLI_v_StartDrawingRain(p_stViewportAttributes);
     stUp.xX = 0.0f;
     stUp.xY = 0.0f;
@@ -1178,66 +1178,66 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes *p_stViewportAttributes, 
             stWing.xX = (double)stWing.xX * sx * 3.0f;
             stWing.xY = (double)stWing.xY * sx * 3.0f;
             stWing.xZ = (double)stWing.xZ * sx * 3.0f;
-            DAT_008451F0[0].stPosition.xX = xX - xAxisXX;
-            DAT_008451F0[0].stPosition.xY = xY - xAxisXY;
-            DAT_008451F0[0].stPosition.xZ = xZ - xAxisXZ;
-            DAT_008451F4[0].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[0].xU = 1.0f;
-            DAT_008451F0[0].xV = 1.0f;
-            DAT_008451F0[1].stPosition.xX = xX + xAxisXX;
-            DAT_008451F0[1].stPosition.xY = xY + xAxisXY;
-            DAT_008451F0[1].stPosition.xZ = xZ + xAxisXZ;
-            DAT_008451F4[1].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[1].xU = 0.0f;
-            DAT_008451F0[1].xV = 1.0f;
-            DAT_008451F0[2].stPosition.xX = xX + stWing.xX + xAxisXX;
-            DAT_008451F0[2].stPosition.xY = xY + stWing.xY + xAxisXY;
-            DAT_008451F0[2].stPosition.xZ = xZ + stWing.xZ + xAxisXZ + xHeight;
-            DAT_008451F4[2].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[2].xU = 0.0f;
-            DAT_008451F0[2].xV = 0.0f;
-            DAT_008451F0[3].stPosition.xX = (float)(xX - xAxisXX) + stWing.xX;
-            DAT_008451F0[3].stPosition.xY = (float)(xY - xAxisXY) + stWing.xY;
-            DAT_008451F0[3].stPosition.xZ = (double)(float)(xZ - xAxisXZ) + stWing.xZ + xHeight;
-            DAT_008451F4[3].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[3].xU = 1.0f;
-            DAT_008451F0[3].xV = 0.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
-            DAT_008451F0[0].stPosition.xX = xX - xAxisXX;
-            DAT_008451F0[0].stPosition.xY = xY - xAxisXY;
-            DAT_008451F0[0].stPosition.xZ = xZ - xAxisXZ;
-            DAT_008451F4[0].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[0].xU = 1.0f;
-            DAT_008451F0[0].xV = 1.0f;
-            DAT_008451F0[1].stPosition.xX = xX + xAxisXX;
-            DAT_008451F0[1].stPosition.xY = xY + xAxisXY;
-            DAT_008451F0[1].stPosition.xZ = xZ + xAxisXZ;
-            DAT_008451F4[1].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[1].xU = 0.0f;
-            DAT_008451F0[1].xV = 1.0f;
-            DAT_008451F0[2].stPosition.xX = (float)(xX + xAxisXX) - stWing.xX;
-            DAT_008451F0[2].stPosition.xY = (float)(xY + xAxisXY) - stWing.xY;
-            DAT_008451F0[2].stPosition.xZ = (double)(float)(xZ + xAxisXZ) - stWing.xZ + xHeight;
-            DAT_008451F4[2].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[2].xU = 0.0f;
-            DAT_008451F0[2].xV = 0.0f;
-            DAT_008451F0[3].stPosition.xX = (float)(xX - xAxisXX) - stWing.xX;
-            DAT_008451F0[3].stPosition.xY = (float)(xY - xAxisXY) - stWing.xY;
-            DAT_008451F0[3].stPosition.xZ = (double)(float)(xZ - xAxisXZ) - stWing.xZ + xHeight;
-            DAT_008451F4[3].ulColor = 0xFFFFFFFF;
-            DAT_008451F0[3].xU = 1.0f;
-            DAT_008451F0[3].xV = 0.0f;
-            DAT_008451F0 += 4;
-            DAT_008451F4 += 4;
-            DAT_008451F8 += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = xX - xAxisXX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xY - xAxisXY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xZ - xAxisXZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[0].xU = 1.0f;
+            GLI_g_p_stNextQuad[0].xV = 1.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xX + xAxisXX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xY + xAxisXY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xZ + xAxisXZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[1].xU = 0.0f;
+            GLI_g_p_stNextQuad[1].xV = 1.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = xX + stWing.xX + xAxisXX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = xY + stWing.xY + xAxisXY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = xZ + stWing.xZ + xAxisXZ + xHeight;
+            GLI_g_p_stNextQuadColor[2].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[2].xU = 0.0f;
+            GLI_g_p_stNextQuad[2].xV = 0.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = (float)(xX - xAxisXX) + stWing.xX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = (float)(xY - xAxisXY) + stWing.xY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = (double)(float)(xZ - xAxisXZ) + stWing.xZ + xHeight;
+            GLI_g_p_stNextQuadColor[3].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[3].xU = 1.0f;
+            GLI_g_p_stNextQuad[3].xV = 0.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
+            GLI_g_p_stNextQuad[0].stPosition.xX = xX - xAxisXX;
+            GLI_g_p_stNextQuad[0].stPosition.xY = xY - xAxisXY;
+            GLI_g_p_stNextQuad[0].stPosition.xZ = xZ - xAxisXZ;
+            GLI_g_p_stNextQuadColor[0].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[0].xU = 1.0f;
+            GLI_g_p_stNextQuad[0].xV = 1.0f;
+            GLI_g_p_stNextQuad[1].stPosition.xX = xX + xAxisXX;
+            GLI_g_p_stNextQuad[1].stPosition.xY = xY + xAxisXY;
+            GLI_g_p_stNextQuad[1].stPosition.xZ = xZ + xAxisXZ;
+            GLI_g_p_stNextQuadColor[1].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[1].xU = 0.0f;
+            GLI_g_p_stNextQuad[1].xV = 1.0f;
+            GLI_g_p_stNextQuad[2].stPosition.xX = (float)(xX + xAxisXX) - stWing.xX;
+            GLI_g_p_stNextQuad[2].stPosition.xY = (float)(xY + xAxisXY) - stWing.xY;
+            GLI_g_p_stNextQuad[2].stPosition.xZ = (double)(float)(xZ + xAxisXZ) - stWing.xZ + xHeight;
+            GLI_g_p_stNextQuadColor[2].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[2].xU = 0.0f;
+            GLI_g_p_stNextQuad[2].xV = 0.0f;
+            GLI_g_p_stNextQuad[3].stPosition.xX = (float)(xX - xAxisXX) - stWing.xX;
+            GLI_g_p_stNextQuad[3].stPosition.xY = (float)(xY - xAxisXY) - stWing.xY;
+            GLI_g_p_stNextQuad[3].stPosition.xZ = (double)(float)(xZ - xAxisXZ) - stWing.xZ + xHeight;
+            GLI_g_p_stNextQuadColor[3].ulColor = 0xFFFFFFFF;
+            GLI_g_p_stNextQuad[3].xU = 1.0f;
+            GLI_g_p_stNextQuad[3].xV = 0.0f;
+            GLI_g_p_stNextQuad += 4;
+            GLI_g_p_stNextQuadColor += 4;
+            GLI_g_ulNbQuadVertices += 4;
         }
-        if (DAT_008451F8 >= 492)
-            FUN_004254B0();
+        if (GLI_g_ulNbQuadVertices >= 492)
+            GLI_fn_vFlushQuads();
         pParticleArray++;
     }
-    FUN_004254B0();
+    GLI_fn_vFlushQuads();
 }
 
 void GLI_v_StopDrawingRain(GLD_tdstViewportAttributes *_p_stViewport)

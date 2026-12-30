@@ -6,7 +6,7 @@ MTH_tdxReal gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
 unsigned long  gs_lActualRefreshNumberForScolledTextures = 0;
 #define GLI_g_ulDefaultHandle70     (*(unsigned long *)&gs_fCoefOfMultiplicationForAnimatedTexture)
 
-void FUN_004150F0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
+void GLI_fn_vSetMaterialFlag2(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hMaterial);
 
 /* 0x00414C80 */
@@ -29,7 +29,7 @@ void GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
     (*hMaterial)->xActualDisplayTimeSinceStartOfLastTexture = gs_fCoefOfMultiplicationForAnimatedTexture;
     (*hMaterial)->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
     GLI_vUnLockAnimatedTexture(*hMaterial);
-    FUN_004150F0(*hMaterial, 1);
+    GLI_fn_vSetMaterialFlag2(*hMaterial, 1);
     GLI_Material_fn_vInitMultiTexturePart(*hMaterial);
 }
 
@@ -55,8 +55,8 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
 	}
 }
 
-unsigned long DAT_005C02E4 = 0;                    /* 0x005C02E4 */
-char DAT_008483C0[50][255];                   /* 0x008483C0 */
+unsigned long GLI_g_ulNbTexturesNotToLoad = 0;                    /* 0x005C02E4 */
+char GLI_g_a50_a255_szTextureNotToLoad[50][255];                   /* 0x008483C0 */
 
 /* 0x00415740 */
 void GLI_fn_vDoNotLoadMaterialTextures(struct GLI_tdstMaterial_ *p_stMaterial)
@@ -67,15 +67,15 @@ void GLI_fn_vDoNotLoadMaterialTextures(struct GLI_tdstMaterial_ *p_stMaterial)
 
     for (i = 0; i < 4; i++)
     {
-        if (p_stMaterial->a_stMultiMaterial[i].pst_Texture && p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName[0] && DAT_005C02E4 < 50)
+        if (p_stMaterial->a_stMultiMaterial[i].pst_Texture && p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName[0] && GLI_g_ulNbTexturesNotToLoad < 50)
         {
-            for (j = 0, bFound = 0; j < DAT_005C02E4 && !bFound; j++)
+            for (j = 0, bFound = 0; j < GLI_g_ulNbTexturesNotToLoad && !bFound; j++)
             {
-                if (strcmp(DAT_008483C0[j], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName) == 0)
+                if (strcmp(GLI_g_a50_a255_szTextureNotToLoad[j], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName) == 0)
                     bFound = 1;
             }
             if (!bFound)
-                strcpy(DAT_008483C0[DAT_005C02E4++], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName);
+                strcpy(GLI_g_a50_a255_szTextureNotToLoad[GLI_g_ulNbTexturesNotToLoad++], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName);
         }
     }
 }
@@ -107,7 +107,7 @@ void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
 }
 
 /* 0x004158A0 */
-void FUN_004158A0(ACP_tdxHandleOfObject hObject)
+void GLI_fn_vFindOpaqueElements(ACP_tdxHandleOfObject hObject)
 {
     ACP_tdxIndex xElement;
     ACP_tdxIndex xFace;
@@ -136,17 +136,17 @@ void FUN_004158A0(ACP_tdxHandleOfObject hObject)
                             || p_fAlpha[p_stElement->d_stListOfFacesTripled[xFace].a3_xIndex[1]] != 1.0
                             || p_fAlpha[p_stElement->d_stListOfFacesTripled[xFace].a3_xIndex[2]] != 1.0)
                         {
-                            p_stElement->ucUnknown31 = 0;
+                            p_stElement->ucIsOpaque = 0;
                             return;
                         }
                     }
-                    p_stElement->ucUnknown31 = 1;
+                    p_stElement->ucIsOpaque = 1;
                 }
                 else
-                    p_stElement->ucUnknown31 = 1;
+                    p_stElement->ucIsOpaque = 1;
             }
             else
-                p_stElement->ucUnknown31 = 1;
+                p_stElement->ucIsOpaque = 1;
         }
     }
 }
@@ -362,7 +362,7 @@ void GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
 }
 
 /* 0x004150F0 */
-void FUN_004150F0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
+void GLI_fn_vSetMaterialFlag2(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
 {
 	if (bSwitch)
 		_hMaterial->uwFlags |= 2;
@@ -371,7 +371,7 @@ void FUN_004150F0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
 }
 
 /* 0x00415110 */
-unsigned long FUN_00415110(ACP_tdxHandleOfMaterial _hMaterial)
+unsigned long GLI_fn_ulGetMaterialFlags(ACP_tdxHandleOfMaterial _hMaterial)
 {
 	return _hMaterial->uwFlags;
 }
@@ -409,7 +409,7 @@ void GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
 extern float g_AGO_AnimTimeScale;                        /* 0x0079CCC8 */
 
 /* 0x00415150 */
-void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
+void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
 {
     GLI_tdstMultiMaterial *p_stStage;
     unsigned long ulSavedMaterialType;
@@ -519,7 +519,7 @@ void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
 }
 
 /* 0x00415490 */
-struct GLI_tdstTexture_ *FUN_00415490(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+struct GLI_tdstTexture_ *GLI_Material_fn_p_stGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture;
 }
@@ -536,37 +536,37 @@ long GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, long _lI
 }
 
 /* 0x004154D0 */
-long FUN_004154D0(ACP_tdxHandleOfMaterial _hMaterial)
+long GLI_fn_lIsAnimatedParticleMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (FUN_00415110(_hMaterial) & 0xC) == 0xC)
+	if (_hMaterial && (GLI_fn_ulGetMaterialFlags(_hMaterial) & 0xC) == 0xC)
 		return 1;
 	return 0;
 }
 
 /* 0x00415500 */
-long FUN_00415500(ACP_tdxHandleOfMaterial _hMaterial)
+long GLI_fn_lIsOrientedParticleMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (FUN_00415110(_hMaterial) & 0x14) == 0x14)
+	if (_hMaterial && (GLI_fn_ulGetMaterialFlags(_hMaterial) & 0x14) == 0x14)
 		return 1;
 	return 0;
 }
 
 /* 0x00415530 */
-long FUN_00415530(ACP_tdxHandleOfMaterial _hMaterial)
+long GLI_fn_lIsParticleMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (FUN_00415110(_hMaterial) & 4))
+	if (_hMaterial && (GLI_fn_ulGetMaterialFlags(_hMaterial) & 4))
 		return 1;
 	return 0;
 }
 
 /* 0x00415550 */
-unsigned long FUN_00415550(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+unsigned long GLI_Material_fn_ulGetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
 }
 
 /* 0x00415570 */
-void FUN_00415570(struct GLI_tdstMaterial_ *p_stMaterial)
+void GLI_fn_vInitTextureSpeeds(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     long i;
     GLI_tdstMultiMaterial *p_stStage;
