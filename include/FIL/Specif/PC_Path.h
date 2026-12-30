@@ -16,7 +16,7 @@ unsigned char FIL_fn_bIsPathExist(const char *szPath);
 FILE *FIL_fn_p_stOpenFile(const char *szName, const char *szMode);
 
 /* the folder of Ubi.ini, saves and pictures, with '/' at its end; it exists after FIL_fn_vInitUserFolder */
-void FIL_fn_vInitUserFolder(void);
+void FIL_fn_vInitUserFolder(const char *szGame);
 char *FIL_fn_szGetUserFolder(void);
 
 /* a value of a settings file ("[section]", "key=value"); without the key szValue stays as it is */

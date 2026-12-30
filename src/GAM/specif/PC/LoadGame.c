@@ -1,6 +1,7 @@
 #include "GAM.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Path.h"
+#include "GAM/Edition.h"
 #include "GAM/GameITF.h"
 #include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Device.h"
@@ -41,12 +42,12 @@ void GAM_fn_vTreatExeParameters(void)
 }
 
 /* 0x0042DA30. szValue holds the default */
-void GAM_fn_vReadStringInUbiIniFile(char *szSection, char *szKey, long lSize, char *szValue)
+void GAM_fn_vReadStringInUbiIniFile(char *szKey, long lSize, char *szValue)
 {
     char szIniFile[260];
 
     sprintf(szIniFile, "%sUbi.ini", FIL_fn_szGetUserFolder());
-    FIL_fn_vReadIniString(szIniFile, szSection, szKey, szValue, lSize);
+    FIL_fn_vReadIniString(szIniFile, GAM_fn_szGetGameName(), szKey, szValue, lSize);
 }
 
 long GAM_fn_lReadIntInUbiIniFile(char *szKey, long lDefault)
@@ -54,17 +55,17 @@ long GAM_fn_lReadIntInUbiIniFile(char *szKey, long lDefault)
     char szValue[32];
 
     sprintf(szValue, "%ld", lDefault);
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", szKey, sizeof(szValue), szValue);
+    GAM_fn_vReadStringInUbiIniFile(szKey, sizeof(szValue), szValue);
     return atol(szValue);
 }
 
 /* 0x0042DAC0 */
-void GAM_fn_vWriteStringInUbiIniFile(char *szSection, char *szKey, char *szValue)
+void GAM_fn_vWriteStringInUbiIniFile(char *szKey, char *szValue)
 {
     char szIniFile[260];
 
     sprintf(szIniFile, "%sUbi.ini", FIL_fn_szGetUserFolder());
-    FIL_fn_vWriteIniString(szIniFile, szSection, szKey, szValue);
+    FIL_fn_vWriteIniString(szIniFile, GAM_fn_szGetGameName(), szKey, szValue);
 }
 
 /* the defaults stand for what the setup program of the game wrote */
@@ -75,7 +76,7 @@ char g_szTexturesFileName[256];
 char *GAM_fn_szGetTexturesFileName(void)
 {
     strcpy(g_szTexturesFileName, "tex32.cnt");
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "TexturesFile", 255, g_szTexturesFileName);
+    GAM_fn_vReadStringInUbiIniFile("TexturesFile", 255, g_szTexturesFileName);
     return g_szTexturesFileName;
 }
 
@@ -85,7 +86,7 @@ char g_szVignettesFileName[256];
 char *GAM_fn_szGetVignettesFileName(void)
 {
     strcpy(g_szVignettesFileName, "vignette.cnt");
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "VignettesFile", 255, g_szVignettesFileName);
+    GAM_fn_vReadStringInUbiIniFile("VignettesFile", 255, g_szVignettesFileName);
     return g_szVignettesFileName;
 }
 
@@ -95,15 +96,15 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     char szValue[260];
 
     strcpy(szValue, "0 - 640 x 480 x 32");
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "GLI_Mode", 255, szValue);
+    GAM_fn_vReadStringInUbiIniFile("GLI_Mode", 255, szValue);
     GLI_fn_vParseDisplayModeIni(szValue);
     GLI_fn_vSetTrilinear(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
     strcpy(szValue, "Agp");
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "TexturesMem", 255, szValue);
+    GAM_fn_vReadStringInUbiIniFile("TexturesMem", 255, szValue);
     GLI_PC_fn_vParseTexturesMemIni(szValue);
     g_iSoundOnHD = GAM_fn_lReadIntInUbiIniFile("SoundOnHD", 0);
     g_iComplete = GAM_fn_lReadIntInUbiIniFile("Complete", 1);
     strcpy(szValue, "Gamedata");
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "StartDirectory", 260, szValue);
+    GAM_fn_vReadStringInUbiIniFile("StartDirectory", 260, szValue);
     fn_vSetGameDataPath(szValue);
 }

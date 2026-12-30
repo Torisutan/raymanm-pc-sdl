@@ -221,7 +221,7 @@ tdstNodeInterpret *fn_p_stStringProc(HIE_tdstSuperObject *p_SuperObjPerso, tdstN
 	{
 	case eProc_ChangeLanguage:
 		g_stEngineStructure.ucCurrentLanguage = (unsigned char)wAffectedPos;
-		GAM_fn_vWriteStringInUbiIniFile("RaymanM", "Language", g_stEngineStructure.p_stLanguageTable[g_stEngineStructure.ucCurrentLanguage].szLanguageCode);
+		GAM_fn_vWriteStringInUbiIniFile("Language", g_stEngineStructure.p_stLanguageTable[g_stEngineStructure.ucCurrentLanguage].szLanguageCode);
 		break;
 	case eProc_StringAddChar:
 	case eProc_StringReplaceChar:

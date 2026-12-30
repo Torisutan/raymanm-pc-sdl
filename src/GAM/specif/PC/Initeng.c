@@ -110,7 +110,7 @@ void fn_vInitSound(void)
 
     fn_vInitSoundStruct(&stSndInit);
     SND_fn_iInitSound(&stSndInit);
-    SND_fn_bInitDataLoadSnd("RaymanM");
+    SND_fn_bInitDataLoadSnd(GAM_fn_szGetGameName());
 }
 
 /* 0x0042C1C0 */
@@ -164,11 +164,11 @@ void fn_vPlayIntroVideos(void)
 {
     char szLanguage[256] = "English";
 
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "Language", 255, szLanguage);
+    GAM_fn_vReadStringInUbiIniFile("Language", 255, szLanguage);
     if (GAM_fn_lReadIntInUbiIniFile("YamakasiVideo", 1) && !SDL_strcasecmp(szLanguage, "French"))
     {
         VID_fn_vPlayVideoFile("Videos\\Yamakasi.bik", 0, 0, 0, 0x4000);
-        GAM_fn_vWriteStringInUbiIniFile("RaymanM", "YamakasiVideo", "0");
+        GAM_fn_vWriteStringInUbiIniFile("YamakasiVideo", "0");
     }
     VID_fn_vPlayVideoFile("Videos\\Ubi.bik", 0, 0, 0, 0x4000);
     VID_fn_vPlayVideoFile("Videos\\Intro.bik", 1, 0, 0, 0x4000);
@@ -359,7 +359,7 @@ void fn_vInitLevelLoop(void)
     memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
     AGO_vInit();
     szLanguage[0] = 0;
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "Language", 260, szLanguage);
+    GAM_fn_vReadStringInUbiIniFile("Language", 260, szLanguage);
     j = 0;
     g_stEngineStructure.ucCurrentLanguage = (unsigned char)j;
     for (; j < g_stEngineStructure.ucNbLanguages; j++)

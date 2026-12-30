@@ -104,7 +104,7 @@ static SDL_GPUCopyPass *gs_p_stCopyPass;
 static void fn_vFatal(void)
 {
     SDL_LogError(SDL_LOG_CATEGORY_GPU, "%s", SDL_GetError());
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Rayman M", SDL_GetError(), REGRESS_fn_bActive() ? NULL : gs_p_stWindow);
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, SDL_GetWindowTitle(gs_p_stWindow), SDL_GetError(), REGRESS_fn_bActive() ? NULL : gs_p_stWindow);
     exit(1);
 }
 

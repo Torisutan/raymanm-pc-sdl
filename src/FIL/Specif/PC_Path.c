@@ -133,8 +133,8 @@ static void fn_vTakeOverRetailFiles(const char *szIniFile)
     SDL_free(szGame);
 }
 
-/* RAYMANM_USER_DIR names another folder. Without any (no home folder) it is the game's own. */
-void FIL_fn_vInitUserFolder(void)
+/* The folder has the name of the game, so that each edition has its own; RAYMANM_USER_DIR names another folder. Without any (no home folder) it is the game's own. */
+void FIL_fn_vInitUserFolder(const char *szGame)
 {
     const char *szWanted = getenv("RAYMANM_USER_DIR");
     char  szFile[C_lPathSize];
@@ -142,7 +142,7 @@ void FIL_fn_vInitUserFolder(void)
 
     if (szWanted && *szWanted)
         SDL_snprintf(gs_szUserFolder, sizeof(gs_szUserFolder), "%s/", szWanted);
-    else if ((szPref = SDL_GetPrefPath(NULL, "RaymanM")) != NULL)
+    else if ((szPref = SDL_GetPrefPath(NULL, szGame)) != NULL)
     {
         SDL_strlcpy(gs_szUserFolder, szPref, sizeof(gs_szUserFolder));
         SDL_free(szPref);
@@ -154,7 +154,11 @@ void FIL_fn_vInitUserFolder(void)
     {
         fn_vTakeOverRetailFiles(szFile);
         if (!SDL_GetPathInfo(szFile, NULL))
-            SDL_SaveFile(szFile, "[RaymanM]\r\n", 11);
+        {
+            char szSection[64];
+
+            SDL_SaveFile(szFile, szSection, SDL_snprintf(szSection, sizeof(szSection), "[%s]\r\n", szGame));
+        }
     }
 }
 

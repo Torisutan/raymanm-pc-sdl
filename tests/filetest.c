@@ -163,7 +163,7 @@ static void fn_vUserFolder(void)
     strcat(szPath, "/one.sav");
     fn_vWrite(szPath, "store");
 
-    FIL_fn_vInitUserFolder();
+    FIL_fn_vInitUserFolder("RaymanM");
     CHECK_SZ(fn_szRead("User/Ubi.ini"), "[RaymanM]\r\nLanguage=Italian\r\n");
     CHECK_SZ(fn_szRead("User/SaveGame/one.sav"), "store");
     CHECK_SZ(fn_szRead("User/SaveGame/two.sav"), "game");
@@ -174,7 +174,7 @@ static void fn_vUserFolder(void)
     /* later starts leave everything as it is */
     SDL_RemovePath("User/SaveGame/two.sav");
     fn_vWrite("User/SaveGame/one.sav", "mine");
-    FIL_fn_vInitUserFolder();
+    FIL_fn_vInitUserFolder("RaymanM");
     CHECK(!SDL_GetPathInfo("User/SaveGame/two.sav", NULL));
     CHECK_SZ(fn_szRead("User/SaveGame/one.sav"), "mine");
 
@@ -182,8 +182,8 @@ static void fn_vUserFolder(void)
     SDL_snprintf(szUser, sizeof(szUser), "%sUser2", szCwd);
     setenv("RAYMANM_USER_DIR", szUser, 1);
     setenv("SystemRoot", "C:\\None", 1);
-    FIL_fn_vInitUserFolder();
-    CHECK_SZ(fn_szRead("User2/Ubi.ini"), "[RaymanM]\r\n");
+    FIL_fn_vInitUserFolder("Rayman Arena");
+    CHECK_SZ(fn_szRead("User2/Ubi.ini"), "[Rayman Arena]\r\n");
     SDL_free(szCwd);
 }
 

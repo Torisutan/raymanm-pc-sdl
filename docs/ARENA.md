@@ -123,6 +123,12 @@ from number 10000 on a system of its own with up to 2048 objects (0x00543B40). T
 The port takes the last row of the table for both editions (`BUGS.md`). The texts of Arena's program know three more codes, `\h`, `\w` and `\s`
 (height, width, spacing); no text of either edition has one, so the port does not.
 
+**Settings and saves:** the section of `Ubi.ini` is "Rayman Arena", in Rayman M "RaymanM"; the same keys, and `UDPPort` and `ModemQuality` for the
+network. The files of the saves have the same form (0x00443B40, 0x00443FC0). The port keeps those of each edition in a folder of its own.
+
+**Recorded demos:** Arena reads one more record (0x0043C4C8), a sub-animation that starts at a later frame. Neither edition has a demo file, and no
+level uses such sub-animations: the port does not read it.
+
 **Camera** (`AI/CAM_Shooter.c`): Arena's new command, procedure 640, sets a kind of its own (`gs_lFastCamera`). With it the camera goes behind
 the actor after 0.5 s in place of 2 s, no longer turns with the actor's side steps, is faster when it follows a target (60), and aims with
 lines of kind 1. For all of Arena:

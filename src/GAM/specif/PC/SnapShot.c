@@ -49,7 +49,7 @@ void fn_vGetAndSaveSnapShotOfScreen(void)
     }
     gs_ulSnapShotNumber--;
     strcpy(szFormat, "Bmp");
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "SnapShotFormat", 4, szFormat);
+    GAM_fn_vReadStringInUbiIniFile("SnapShotFormat", 4, szFormat);
     sprintf(szFileName, "%sSnapShot/Snap%04lu.%s", FIL_fn_szGetUserFolder(), gs_ulSnapShotNumber, szFormat);
     if (!SDL_strcasecmp(szFormat, "Bmp"))
         FIL_fn_vSaveBMP(szFileName, &stGF);

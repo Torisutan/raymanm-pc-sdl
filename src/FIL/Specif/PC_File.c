@@ -107,7 +107,7 @@ char *fn_szGetSaveDataPath(void)
     static char szFolder[260];
 
     SDL_snprintf(szFolder, sizeof(szFolder), "%sSaveGame", FIL_fn_szGetUserFolder());
-    GAM_fn_vReadStringInUbiIniFile("RaymanM", "SaveDir", sizeof(szFolder), szFolder);
+    GAM_fn_vReadStringInUbiIniFile("SaveDir", sizeof(szFolder), szFolder);
     return szFolder;
 }
 

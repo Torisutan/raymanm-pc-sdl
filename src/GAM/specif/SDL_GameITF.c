@@ -30,7 +30,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define GAM_C_szTitle       "Rayman M"
 #define GAM_C_ulNoPause     2000        /* ms after the focus came back in which its loss does not pause */
 
 GLI_tdstSpecificAttributesFor3D g_Attributes3D;
@@ -88,7 +87,7 @@ void fn_vFileNotFound(char *_szFileName)
     char szText[512];
 
     sprintf(szText, "File not found: %s", _szFileName);
-    Erm_fn_iMessageBox(szText, GAM_C_szTitle, ERM_C_uiWarning);
+    Erm_fn_iMessageBox(szText, GAM_fn_szGetTitle(), ERM_C_uiWarning);
     GLI_FatalExitOrSleep();
 }
 
@@ -163,6 +162,14 @@ void fn_vInitSoundStruct(SND_tdstInitStruct *p_stInit)
     p_stInit->hMutexDX = NULL;
 }
 
+static void GAM_PC_fn_vSetWindowTitle(const char *szState)
+{
+    char szTitle[64];
+
+    SDL_snprintf(szTitle, sizeof(szTitle), "%s%s", GAM_fn_szGetTitle(), szState);
+    SDL_SetWindowTitle(gs_p_stWindow, szTitle);
+}
+
 /* 0x004017F0 */
 static void GAM_PC_fn_vEnterPauseOnDeactivate(void)
 {
@@ -170,7 +177,7 @@ static void GAM_PC_fn_vEnterPauseOnDeactivate(void)
         return;
     gs_bPaused = 1;
     g_stEngineStructure.eInputMode = 1;
-    SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle " - pause");
+    GAM_PC_fn_vSetWindowTitle(" - pause");
     VIDSPE_fn_vPause(TRUE);
     if (GLI_fn_lIsFullScreenMode())
         VIDSPE_fn_vLoseTexture();
@@ -184,7 +191,7 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
         return;
     if (GLI_fn_lIsFullScreenMode())
     {
-        SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle " - restoring data... please wait");
+        GAM_PC_fn_vSetWindowTitle(" - restoring data... please wait");
         GLI_fn_vFreeBuffersOfGeometricObjects();
         SHW_fn_vFreeShadowBuffers(g_stEngineStructure.hGLDDevice);
         VIG_fn_vFreeVignette();
@@ -207,7 +214,7 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
         }
     }
     g_stEngineStructure.eInputMode = 0;
-    SDL_SetWindowTitle(gs_p_stWindow, GAM_C_szTitle);
+    GAM_PC_fn_vSetWindowTitle("");
     GAM_fn_vCaptureMouse();
     gs_bPaused = 0;
     VIDSPE_fn_vPause(FALSE);
@@ -296,10 +303,10 @@ static int GAM_fn_bCreateMainWindow(void)
         ulFlags |= SDL_WINDOW_BORDERLESS;
     if (REGRESS_fn_bActive())   /* behind the other windows, never with the focus: tools/ref/hook.c */
         ulFlags |= SDL_WINDOW_NOT_FOCUSABLE | SDL_WINDOW_UTILITY;
-    gs_p_stWindow = SDL_CreateWindow(GAM_C_szTitle, GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), ulFlags);
+    gs_p_stWindow = SDL_CreateWindow(GAM_fn_szGetTitle(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), ulFlags);
     if (gs_p_stWindow == NULL)
     {
-        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, ERM_C_uiWarning);
+        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_fn_szGetTitle(), ERM_C_uiWarning);
         return 0;
     }
     return fn_bCreateMainDisplayScreen();
@@ -327,10 +334,10 @@ int GAM_fn_iMain(int argc, char **argv)
     }
     fn_vGoToGameDirectory();
     GAM_fn_vInitEdition();
-    FIL_fn_vInitUserFolder();
+    FIL_fn_vInitUserFolder(GAM_fn_szGetGameName());
     if (!SDL_Init(SDL_INIT_VIDEO))
     {
-        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_C_szTitle, ERM_C_uiWarning);
+        Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_fn_szGetTitle(), ERM_C_uiWarning);
         return -1;
     }
     GAM_PC_fn_vInitModulesWhenInitApplication();
