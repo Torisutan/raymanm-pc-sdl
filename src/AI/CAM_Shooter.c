@@ -26,6 +26,7 @@ struct CAM_Shooter_ a_stCamShooter[4];
 /* Rayman Arena, set by its command 640 */
 static long  gs_lFastCamera = 0;
 static float gs_xAlignDelay = 2000.0f;
+static MTH3D_tdstVector gs_stNoSpeed = { 0.0f, 0.0f, 0.0f };   /* of a target without dynamics */
 
 struct tdstCineinfo_ *hCineInfo;
 
@@ -135,11 +136,7 @@ tdstNodeInterpret* fn_p_InitCamShooter(HIE_tdstSuperObject* p_SuperObjPerso, tds
         && (p_stDynamic = fn_p_stDynamGetDynamics(pcs->pTargetActor->hLinkedObject.p_stCharacter->h_Dynam)) != NULL)
         pcs->pTargetActor_speed = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed;
     else
-    {
-        pcs->pTargetActor_speed->xX = 0.0f;
-        pcs->pTargetActor_speed->xY = 0.0f;
-        pcs->pTargetActor_speed->xZ = 0.0f;
-    }
+        pcs->pTargetActor_speed = &gs_stNoSpeed;
     pcs->vStartProjectilePosition.xX = -0.5f;
     pcs->vStartProjectilePosition.xY = 0.0f;
     pcs->vStartProjectilePosition.xZ = 1.4f;
