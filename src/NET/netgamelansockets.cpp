@@ -17,26 +17,10 @@ clLobbyLanSockets::clLobbyLanSockets(void)
 /* 0x004B0C90 */
 clLobbyLanSockets::~clLobbyLanSockets()
 {
-    if (m_poReceive != NULL)
-    {
-        delete m_poReceive;
-        m_poReceive = NULL;
-    }
-    if (m_poReceiveBroadcast != NULL)
-    {
-        delete m_poReceiveBroadcast;
-        m_poReceiveBroadcast = NULL;
-    }
-    if (m_poBroadcast != NULL)
-    {
-        delete m_poBroadcast;
-        m_poBroadcast = NULL;
-    }
-    if (m_poSend != NULL)
-    {
-        delete m_poSend;
-        m_poSend = NULL;
-    }
+    delete m_poReceive;
+    delete m_poReceiveBroadcast;
+    delete m_poBroadcast;
+    delete m_poSend;
 }
 
 /* 0x004B0D00 */
@@ -67,26 +51,17 @@ int clLobbyLanSockets::fn_iOpenPort(unsigned short uwPort)
 /* 0x004B0DC0 */
 char *clLobbyLanSockets::fn_p_cReceive(void)
 {
-    if (m_poReceive->m_iState != 0)
-    {
-        int            iSize = 0;
-        unsigned short uwPort = 0;
-        unsigned long  ulAddress = 0;
-        char          *p_cReceived;
-        char          *p_cData;
+    int            iSize = 0;
+    unsigned short uwPort = 0;
+    unsigned long  ulAddress = 0;
+    char          *p_cReceived;
 
-        p_cReceived = m_poReceive->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
-        if (p_cReceived == NULL)
-            p_cReceived = m_poReceiveBroadcast->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
-        if (p_cReceived != NULL)
-        {
-            p_cData = (char *)NET_fn_p_vMalloc(iSize);
-            memcpy(p_cData, p_cReceived, iSize);
-            NET_fn_vFree(p_cReceived);
-            return p_cData;
-        }
-    }
-    return NULL;
+    if (m_poReceive->m_iState == 0)
+        return NULL;
+    p_cReceived = m_poReceive->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
+    if (p_cReceived == NULL)
+        p_cReceived = m_poReceiveBroadcast->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
+    return p_cReceived;
 }
 
 /* 0x004B0E40 */

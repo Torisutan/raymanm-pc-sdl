@@ -4,27 +4,13 @@
 #include "NET/netgamesocket.hpp"
 #include "NET/netgameplayersapi.hpp"
 
-class CData : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    CData(unsigned short uwUnknown4, unsigned char ucUnknown6, const char *p_cData, int iSize);
-    ~CData();
-    unsigned short m_uwUnknown4;
-    unsigned char  m_ucUnknown6;
-    char          *m_p_cData;
-    int            m_iSize;
-};
-
-class CPlayer : public clPointerList<CData *>
+class CPlayer : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     CPlayer(const char *szName, unsigned short uwId);
-    virtual ~CPlayer();
+    ~CPlayer();
     char          *m_szName;
     unsigned short m_uwId;
-    int            m_iUnknown14;
-    int            m_iUnknown18;
-    int            m_iUnknown1C;
 };
 
 class CPlayerList : public clPointerList<CPlayer *>
@@ -34,18 +20,6 @@ public:
     bool     fn_bAdd(const char *szName, unsigned short uwId);
     bool     fn_bRemove(unsigned short uwId);
     CPlayer *fn_poFind(const char *szName);
-};
-
-class CGroup : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    virtual ~CGroup() {}
-};
-
-class CGroupList : public clPointerList<CGroup *>
-{
-public:
-    CGroupList(void) {}
 };
 
 class CCallback : public virtual ExtAlloc::OverrideAllocOperators
@@ -100,7 +74,6 @@ public:
     int fn_iRemoveData(unsigned char ucType);
     clConnectElem          *m_poConnection;
     CPlayerList             m_oPlayers;
-    CGroupList              m_oGroups;
     CCallbackList           m_oCallbacks;
     unsigned short          m_uwId;
     bool                    m_bConnected;
@@ -116,7 +89,6 @@ public:
     int                     m_iNbDelays;
     tdstServerTime          m_stLastTime;
     int                     m_iTimePeriod;
-    clPointerList<tdfnData *> m_oUnknown6C;
     tdfnConnected           m_pfnConnected;
     tdfnPlayer              m_pfnNewPlayer;
     tdfnPlayerId            m_pfnPlayerLeft;

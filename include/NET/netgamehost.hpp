@@ -85,13 +85,11 @@ public:
     clPointerList<clAsyncDBQuery *>    m_oQueries;
     clPointerList<clAsyncDBQuery *>    m_oProcQueries;
     clPointerList<clSimpleResultSet *> m_oResults;
-    int            m_iUnknown130;
     int            m_iFlags;
     unsigned short m_uwNbMax;
     unsigned short m_uwNb;
     int            m_iArenaEnd;
     int            m_iPlayersEnd;
-    int            m_iUnknown144;
     int            m_iIdOffset;
     int            m_iArenaId;
 };

@@ -34,9 +34,7 @@ void NET_fn_vModuleSetMaster(const char *szMaster)
 /* 0x0055B9D0 */
 bool NET_fn_bModuleStartForArena(const char *szGame, const char *szName, int iId, const char *szArenaAddress, int iArenaPort, bool bMessages, const char *szConfig, int iIdOffset)
 {
-    clGameModule *po_New = new clGameModule(szGame, szName, iId, szArenaAddress, iArenaPort, bMessages, szConfig, iIdOffset);
-
-    NET_g_poGameModule = po_New;
+    NET_g_poGameModule = new clGameModule(szGame, szName, iId, szArenaAddress, iArenaPort, bMessages, szConfig, iIdOffset);
     return true;
 }
 
@@ -52,7 +50,7 @@ bool NET_fn_bModuleUpdate(void)
 {
     if (NET_g_poGameModule == NULL)
         return false;
-    return NET_g_poGameModule->fn_bUpdate() ? true : false;
+    return NET_g_poGameModule->fn_bUpdate();
 }
 
 /* 0x0055BAC0 */

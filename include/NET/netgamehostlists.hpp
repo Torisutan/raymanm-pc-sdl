@@ -12,7 +12,6 @@ public:
     unsigned short fn_uwGetId(unsigned short uwIndex);
     bool fn_bHas(unsigned short uwId);
     void fn_vPrint(void);
-    bool fn_bEmpty(void);
     unsigned char m_ucId;
 };
 
@@ -20,7 +19,6 @@ class clPlayer : public clPointerList<clGroup *>
 {
 public:
     clPlayer(const char *szName, unsigned short uwId, bool bInvisible);
-    ~clPlayer();
     bool fn_bCreateGroup(unsigned char ucGroup);
     bool fn_bAddToGroup(unsigned char ucGroup, unsigned short uwId);
     bool fn_bRemoveFromGroup(unsigned char ucGroup, unsigned short uwId);
@@ -30,10 +28,6 @@ public:
     void fn_vPrintGroups(void);
     char           m_a16_cName[16];
     unsigned short m_uwId;
-    char          *m_p_cUnknown20;
-    int            m_iUnknown24;
-    char          *m_p_cUnknown28;
-    int            m_iUnknown2C;
     bool           m_bInvisible;
 };
 
@@ -89,11 +83,7 @@ class clStoredProc : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clStoredProc(const char *szName);
-    ~clStoredProc()
-    {
-        if (m_poArgs)
-            delete m_poArgs;
-    }
+    ~clStoredProc() { delete m_poArgs; }
     void fn_vAddArg(int iType, int iSize);
     void fn_vPrint(void);
     char           m_a32_cName[32];
@@ -132,13 +122,6 @@ public:
     int            m_iTime;
 };
 
-class CUnknown00561340
-{
-public:
-    CUnknown00561340(void) {}
-    ~CUnknown00561340() {}
-};
-
 class clScoreList : public clPointerList<clPlayerInfo *>
 {
 public:
@@ -146,12 +129,9 @@ public:
     bool  fn_bAddPlayer(unsigned short uwId, const char *szName);
     bool  fn_bPlayerLeft(unsigned short uwId);
     bool  fn_bSetScore(unsigned short uwPlayer, unsigned short uwId, const char *p_cData, int iSize);
-    bool  fn_bEmpty(void);
     char *fn_p_cGetFinishedPlayer(char *szName, int *p_iSize);
     char *fn_p_cGetScore(unsigned short uwId, int *p_iSize);
     clPlayerInfo *fn_poFindPlayer(unsigned short uwId);
-    void  FUN_00402EA0(void);
-    CUnknown00561340 m_oUnknownC;
     int m_iNb;
 };
 

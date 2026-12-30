@@ -439,6 +439,35 @@ public:
     clDataList   *m_poData;
 };
 
+/* game messages: whom they are for */
+enum
+{
+    NET_eSendTo_OtherPlayers = 1,
+    NET_eSendTo_PlayerGroup = 2,
+    NET_eSendTo_Player = 3,
+    NET_eSendTo_Server = 4,
+    NET_eSendTo_AllPlayers = 5
+};
+
+/* first byte of a game message of the library itself; those of the game go up to 200 */
+enum
+{
+    NET_eEvent_Hello = 237,
+    NET_eEvent_EmptyInfos = 238,
+    NET_eEvent_PlayerInfos = 239,
+    NET_eEvent_ServerTime = 240,
+    NET_eEvent_NewMaster = 241,
+    NET_eEvent_PlayerLeft = 242,
+    NET_eEvent_NewPlayer = 243,
+    NET_eEvent_RemoveFromGroup = 244,
+    NET_eEvent_AddToGroup = 245,
+    NET_eEvent_EmptyGroup = 246,
+    NET_eEvent_CreateGroup2 = 247,      /* as CreateGroup */
+    NET_eEvent_CreateGroup = 248,
+    NET_eEvent_OwnId = 249,
+    NET_eEvent_Register = 250
+};
+
 class clGameMessage : public clMessage
 {
 public:

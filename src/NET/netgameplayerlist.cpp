@@ -8,9 +8,6 @@ CPlayer::CPlayer(const char *szName, unsigned short uwId)
     m_szName = (char *)NET_fn_p_vMalloc(strlen(szName) + 1);
     strcpy(m_szName, szName);
     m_uwId = uwId;
-    m_iUnknown14 = 1;
-    m_iUnknown18 = 0;
-    m_iUnknown1C = 0;
 }
 
 /* 0x0055B5E0 */
@@ -98,10 +95,4 @@ tdfnData CCallbackList::fn_pfnFind(unsigned char ucType)
             return (*oIt)->m_pfnData;
     }
     return NULL;
-}
-
-CData::~CData()
-{
-    if (m_p_cData)
-        NET_fn_vFree(m_p_cData);
 }

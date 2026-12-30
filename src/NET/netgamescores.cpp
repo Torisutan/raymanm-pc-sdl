@@ -143,7 +143,6 @@ bool clScoreList::fn_bAddPlayer(unsigned short uwId, const char *szName)
         po_Info = new clPlayerInfo(uwId, szName);
         push_back(po_Info);
         m_iNb++;
-        FUN_00402EA0();
         return true;
     }
     return false;
@@ -166,7 +165,6 @@ bool clScoreList::fn_bPlayerLeft(unsigned short uwId)
             if ((*oIt)->m_uwId != uwId)
                 (*oIt)->fn_bRemoveScore(uwId);
         }
-        FUN_00402EA0();
         return true;
     }
     return false;
@@ -180,16 +178,6 @@ bool clScoreList::fn_bSetScore(unsigned short uwPlayer, unsigned short uwId, con
     if (po_Info)
         return po_Info->fn_bSetScore(uwId, p_cData, iSize);
     return false;
-}
-
-/* 0x005615E0 */
-bool clScoreList::fn_bEmpty(void)
-{
-    iterator oIt = begin();
-
-    while (oIt != end())
-        oIt = erase(oIt);
-    return true;
 }
 
 /* 0x00561610 */
@@ -232,8 +220,4 @@ clPlayerInfo *clScoreList::fn_poFindPlayer(unsigned short uwId)
             return *oIt;
     }
     return NULL;
-}
-
-void clScoreList::FUN_00402EA0(void)
-{
 }

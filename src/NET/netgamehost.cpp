@@ -39,7 +39,7 @@ bool clGameModule::fn_bUpdatePlayers(void)
         {
             unsigned short uwId = iId;
 
-            if (m_poPlayers->fn_bGetPlayerName(uwId, szName) || (po_Message->m_ucType == 4 && (po_Message->m_p_ucData[0] == 0xFA || po_Message->m_p_ucData[0] == 0xED)))
+            if (m_poPlayers->fn_bGetPlayerName(uwId, szName) || (po_Message->m_ucType == NET_eSendTo_Server && (po_Message->m_p_ucData[0] == NET_eEvent_Register || po_Message->m_p_ucData[0] == NET_eEvent_Hello)))
             {
                 if (ucWay == 2)
                     NET_g_poTraces->fn_bTraceText(5, szName, "PLAYER", "COMMENTS", "RCV: TCP");
@@ -48,23 +48,23 @@ bool clGameModule::fn_bUpdatePlayers(void)
                 NET_g_poTraces->fn_bTraceMessage(5, szName, "PLAYER", "RCV", po_Message);
                 switch (po_Message->m_ucType)
                 {
-                case 4:
+                case NET_eSendTo_Server:
                     NET_fn_vPrintDebug("******* SENT TO SERVER ***********\n");
                     fn_bReadMessage(uwId, po_Message);
                     break;
-                case 1:
+                case NET_eSendTo_OtherPlayers:
                     NET_fn_vPrintDebug("****** SEND TO ALL OTHER PLAYERS *******\n");
                     m_poPlayers->fn_bForwardToOthers(uwId, po_Message);
                     break;
-                case 5:
+                case NET_eSendTo_AllPlayers:
                     NET_fn_vPrintDebug("****** SEND TO ALL PLAYERS *******\n");
                     m_poPlayers->fn_bForwardToOthers(0, po_Message);
                     break;
-                case 3:
+                case NET_eSendTo_Player:
                     NET_fn_vPrintDebug("***** SEND TO ONE PLAYER **********\n");
                     fn_bForwardToPlayer(uwId, po_Message);
                     break;
-                case 2:
+                case NET_eSendTo_PlayerGroup:
                     NET_fn_vPrintDebug("***** SEND TO PLAYER GROUP ********\n");
                     fn_bForwardToGroup(uwId, po_Message);
                     break;
@@ -87,55 +87,41 @@ bool clGameModule::fn_bReadMessage(unsigned short uwPlayer, clGameMessage *po_Me
 
     switch (ucType)
     {
-    case 0xED:
+    case NET_eEvent_Hello:
         fn_bAnswerHello(uwPlayer);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xFA:
+    case NET_eEvent_Register:
         fn_bRegisterPlayer(uwPlayer, (const char *)(p_ucData + 1), po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xF0:
+    case NET_eEvent_ServerTime:
         fn_bSendServerTime(uwPlayer);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xF8:
+    case NET_eEvent_CreateGroup:
+    case NET_eEvent_CreateGroup2:
         fn_bReadCreateGroup(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xF7:
-        fn_bReadCreateGroup(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
-        break;
-    case 0xF6:
+    case NET_eEvent_EmptyGroup:
         fn_bReadEmptyGroup(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xF5:
+    case NET_eEvent_AddToGroup:
         fn_bReadAddToGroup(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xF4:
+    case NET_eEvent_RemoveFromGroup:
         fn_bReadRemoveFromGroup(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xEF:
+    case NET_eEvent_PlayerInfos:
         fn_bReadPlayerInfos(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
-    case 0xEE:
+    case NET_eEvent_EmptyInfos:
         fn_bReadEmptyInfos(uwPlayer, p_ucData + 1, po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
     default:
         fn_vAddMessage(uwPlayer, ucType, (const char *)(p_ucData + 1), po_Message->m_iSize - 1);
-        m_poPlayers->fn_vPrintGroups(uwPlayer);
         break;
     }
+    m_poPlayers->fn_vPrintGroups(uwPlayer);
     return true;
 }
-
-/* 0x0055E7F0 */
 
 /* 0x0055E9F0 */
 char *clGameModule::fn_p_cGetMessage(unsigned short *p_uwPlayer, unsigned char *p_ucType, int *p_iSize)
@@ -225,8 +211,7 @@ bool clGameModule::fn_bSendToPlayer(unsigned char ucType, unsigned short uwPlaye
     char         *p_cData = (char *)NET_fn_p_vMalloc(iSize + 1);
 
     p_cData[0] = ucType;
-    if (p_cData)
-        memcpy(p_cData + 1, p_vData, iSize);
+    memcpy(p_cData + 1, p_vData, iSize);
     ucPriority |= ucFlags;
     m_poPlayers->fn_bSendToPlayer(uwPlayer, 3, 0, ucPriority, p_cData, iSize + 1);
     NET_fn_vFree(p_cData);
@@ -240,8 +225,7 @@ bool clGameModule::fn_bSendToAll(unsigned char ucType, unsigned short uwSender, 
     char         *p_cData = (char *)NET_fn_p_vMalloc(iSize + 1);
 
     p_cData[0] = ucType;
-    if (p_cData)
-        memcpy(p_cData + 1, p_vData, iSize);
+    memcpy(p_cData + 1, p_vData, iSize);
     ucPriority |= ucFlags;
     m_poPlayers->fn_bSendToAll(uwSender, 3, ucPriority, p_cData, iSize + 1);
     NET_fn_vFree(p_cData);
@@ -268,7 +252,7 @@ bool clGameModule::fn_bRemovePlayer(int iPlayer)
             NET_g_poTraces->fn_bTraceText(0, "DEBUG", "DEBUG", "LOBBY", "Could not send PlayerLeave");
         if (!m_poPlayers->fn_bIsInvisible(uwId))
             fn_bSendPlayerLeft(uwId);
-        fn_vAddMessage(0, 0xF2, (char *)&uwId, sizeof(uwId));
+        fn_vAddMessage(0, NET_eEvent_PlayerLeft, (char *)&uwId, sizeof(uwId));
         m_poPlayers->fn_bRemovePlayer(uwId);
         if (m_poScores)
             m_poScores->fn_bPlayerLeft(uwId);
@@ -319,7 +303,7 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
     {
         if (FUN_00567AC0() && !FUN_00567B90(szName))
             NET_g_poTraces->fn_bTraceText(0, "DEBUG", "DEBUG", "LOBBY", "Could not send PlayerJoin");
-        fn_vAddMessage(0, 0xF3, (char *)&uwPlayer, sizeof(uwPlayer));
+        fn_vAddMessage(0, NET_eEvent_NewPlayer, (char *)&uwPlayer, sizeof(uwPlayer));
         if (!ucInvisible)
         {
             fn_bSendNewPlayer(uwPlayer, szName);
@@ -437,7 +421,7 @@ bool clGameModule::fn_bReadPlayerInfos(unsigned short uwPlayer, const unsigned c
 bool clGameModule::fn_bReadEmptyInfos(unsigned short uwPlayer, const unsigned char *p_ucData, int iSize)
 {
     if (m_poScores)
-        m_poScores->fn_bEmpty();
+        m_poScores->clear();
     return true;
 }
 
@@ -446,34 +430,29 @@ bool clGameModule::fn_bAnswerHello(unsigned short uwPlayer)
 {
     char cData = 0;
 
-    fn_bSendToPlayer(0xED, uwPlayer, 0, true, &cData, 1);
-    return true;
+    return fn_bSendToPlayer(NET_eEvent_Hello, uwPlayer, 0, true, &cData, sizeof(cData));
 }
 
 /* 0x0055F340 */
 bool clGameModule::fn_bSendOwnId(unsigned short uwPlayer)
 {
-    unsigned short *p_uwData = (unsigned short *)NET_fn_p_vMalloc(3 * sizeof(unsigned short));
+    unsigned short a3_uwData[3];
 
-    p_uwData[0] = uwPlayer;
-    p_uwData[1] = m_uwNb;
-    p_uwData[2] = m_uwNbMax;
-    fn_bSendToPlayer(0xF9, uwPlayer, 0, false, p_uwData, 3 * sizeof(unsigned short));
-    NET_fn_vFree(p_uwData);
-    return true;
+    a3_uwData[0] = uwPlayer;
+    a3_uwData[1] = m_uwNb;
+    a3_uwData[2] = m_uwNbMax;
+    return fn_bSendToPlayer(NET_eEvent_OwnId, uwPlayer, 0, false, a3_uwData, sizeof(a3_uwData));
 }
 
 /* 0x0055F390 */
 bool clGameModule::fn_bSendPlayer(unsigned short uwPlayer, unsigned short uwId, const char *szName)
 {
-    char *p_cData = (char *)NET_fn_p_vMalloc(18);
+    char a18_cData[18];
 
-    memset(p_cData, 0, 18);
-    *(unsigned short *)p_cData = uwId;
-    memcpy(p_cData + 2, szName, strlen(szName));
-    fn_bSendToPlayer(0xF3, uwPlayer, 0, false, p_cData, 18);
-    NET_fn_vFree(p_cData);
-    return true;
+    memset(a18_cData, 0, sizeof(a18_cData));
+    memcpy(a18_cData, &uwId, sizeof(uwId));
+    memcpy(a18_cData + sizeof(uwId), szName, strlen(szName));
+    return fn_bSendToPlayer(NET_eEvent_NewPlayer, uwPlayer, 0, false, a18_cData, sizeof(a18_cData));
 }
 
 /* 0x0055F400 */
@@ -483,26 +462,13 @@ bool clGameModule::fn_bSendServerTime(unsigned short uwPlayer)
 
     NET_fn_vGetTimeOfDay(&stTime);
     stTime.tv_usec /= 1000;
-
-    int   iSize = sizeof(stTime);
-    char *p_cData = (char *)NET_fn_p_vMalloc(iSize);
-
-    memcpy(p_cData, &stTime, iSize);
-    fn_bSendToPlayer(0xF0, uwPlayer, 0, false, p_cData, sizeof(stTime));
-    NET_fn_vFree(p_cData);
-    return true;
+    return fn_bSendToPlayer(NET_eEvent_ServerTime, uwPlayer, 0, false, &stTime, sizeof(stTime));
 }
 
 /* 0x0055F470 */
 bool clGameModule::fn_bSendMaster(unsigned short uwPlayer, unsigned short uwMaster)
 {
-    char *p_cData = (char *)NET_fn_p_vMalloc(sizeof(uwMaster));
-
-    memset(p_cData, 0, sizeof(uwMaster));
-    *(unsigned short *)p_cData = uwMaster;
-    fn_bSendToPlayer(0xF1, uwPlayer, 0, false, p_cData, sizeof(uwMaster));
-    NET_fn_vFree(p_cData);
-    return true;
+    return fn_bSendToPlayer(NET_eEvent_NewMaster, uwPlayer, 0, false, &uwMaster, sizeof(uwMaster));
 }
 
 /* 0x0055F4B0 */
@@ -519,7 +485,7 @@ bool clGameModule::fn_bSendPlayerInfos(unsigned short uwPlayer, unsigned short u
 
             *(unsigned short *)p_cData = uwId;
             memcpy(p_cData + 2, p_cScore, iSize);
-            fn_bSendToPlayer(0xEF, uwPlayer, 0, false, p_cData, iSize + 2);
+            fn_bSendToPlayer(NET_eEvent_PlayerInfos, uwPlayer, 0, false, p_cData, iSize + 2);
             NET_fn_vFree(p_cScore);
             NET_fn_vFree(p_cData);
             return true;
@@ -531,40 +497,24 @@ bool clGameModule::fn_bSendPlayerInfos(unsigned short uwPlayer, unsigned short u
 /* 0x0055F540 */
 bool clGameModule::fn_bSendNewPlayer(unsigned short uwId, const char *szName)
 {
-    char *p_cData = (char *)NET_fn_p_vMalloc(18);
+    char a18_cData[18];
 
-    memset(p_cData, 0, 18);
-    *(unsigned short *)p_cData = uwId;
-    memcpy(p_cData + 2, szName, strlen(szName));
-    fn_bSendToAll(0xF3, 0, 0, false, p_cData, 18);
-    NET_fn_vFree(p_cData);
-    return true;
+    memset(a18_cData, 0, sizeof(a18_cData));
+    memcpy(a18_cData, &uwId, sizeof(uwId));
+    memcpy(a18_cData + sizeof(uwId), szName, strlen(szName));
+    return fn_bSendToAll(NET_eEvent_NewPlayer, 0, 0, false, a18_cData, sizeof(a18_cData));
 }
 
 /* 0x0055F5B0 */
 bool clGameModule::fn_bSendPlayerLeft(unsigned short uwId)
 {
-    if (m_poPlayers->fn_bHasPlayer(uwId))
-    {
-        char *p_cData = (char *)NET_fn_p_vMalloc(sizeof(uwId));
-
-        memset(p_cData, 0, sizeof(uwId));
-        *(unsigned short *)p_cData = uwId;
-        fn_bSendToAll(0xF2, 0, 0, false, p_cData, sizeof(uwId));
-        NET_fn_vFree(p_cData);
-        return true;
-    }
-    return false;
+    if (!m_poPlayers->fn_bHasPlayer(uwId))
+        return false;
+    return fn_bSendToAll(NET_eEvent_PlayerLeft, 0, 0, false, &uwId, sizeof(uwId));
 }
 
 /* 0x0055F610 */
 bool clGameModule::fn_bSendNewMaster(unsigned short uwId)
 {
-    char *p_cData = (char *)NET_fn_p_vMalloc(sizeof(uwId));
-
-    memset(p_cData, 0, sizeof(uwId));
-    *(unsigned short *)p_cData = uwId;
-    fn_bSendToAll(0xF1, 0, 0, false, p_cData, sizeof(uwId));
-    NET_fn_vFree(p_cData);
-    return true;
+    return fn_bSendToAll(NET_eEvent_NewMaster, 0, 0, false, &uwId, sizeof(uwId));
 }

@@ -1,9 +1,7 @@
 #include "NET/netgameplayers.hpp"
 #include <string.h>
-#include "NET/netgamehost.hpp"
 #include "NET/netsession.h"
 
-extern clTraces *NET_g_poTraces;
 CGameClient *NET_g_poGameClient;
 
 /* 0x0055A020 */
@@ -184,7 +182,7 @@ int CGameClient::fn_iSendToServer(unsigned char ucType, unsigned char ucFlags, b
     if (p_vData)
         memcpy(p_cData + 1, p_vData, iSize);
     ucPriority |= ucFlags;
-    m_poConnection->fn_bSendGameData(4, m_uwId, ucPriority, p_cData, iSize + 1);
+    m_poConnection->fn_bSendGameData(NET_eSendTo_Server, m_uwId, ucPriority, p_cData, iSize + 1);
     NET_fn_vFree(p_cData);
     return 1;
 }
@@ -206,35 +204,33 @@ int CGameClient::fn_iReceive(void)
 
             switch (ucType)
             {
-            case 0xED:
+            case NET_eEvent_Hello:
                 m_iHelloTime = -1;
                 break;
-            case 0xF9:
+            case NET_eEvent_OwnId:
                 fn_iOwnIdEvent(po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
-            case 0xF3:
+            case NET_eEvent_NewPlayer:
                 fn_iNewPlayerEvent(po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
-            case 0xF2:
+            case NET_eEvent_PlayerLeft:
                 fn_iPlayerLeftEvent(po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
-            case 0xF1:
+            case NET_eEvent_NewMaster:
                 fn_iNewMasterEvent(po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
-            case 0xF0:
+            case NET_eEvent_ServerTime:
                 fn_iServerTimeEvent(po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
-            case 0xEF:
+            case NET_eEvent_PlayerInfos:
                 fn_iPlayerInfosEvent(po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
             default:
                 fn_iDataEvent(po_Message->m_wSender, ucType, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
                 break;
             }
-            delete po_Message;
         }
-        else
-            delete po_Message;
+        delete po_Message;
     }
     return 1;
 }
@@ -411,35 +407,23 @@ int CGameClient::fn_iSendHello(void)
 
     if (!m_bConnected)
         return -6;
-    return fn_iSendToServer(0xED, 3, true, &cData, 1);
+    return fn_iSendToServer(NET_eEvent_Hello, 3, true, &cData, 1);
 }
 
 /* 0x0055AEC0 */
 int CGameClient::fn_iRegister(const char *szName, unsigned char ucInvisible)
 {
-    if (m_bConnected && m_iHelloTime == -1)
-    {
-        if (szName == NULL)
-            return -2;
-        if (strlen(szName) > 16)
-            return -2;
+    char a17_cData[17];
 
-        bool bInvisible = ucInvisible ? true : false;
-
-        strcpy(m_a17_cName, szName);
-
-        char *p_cData = (char *)NET_fn_p_vMalloc(17);
-
-        memset(p_cData, 0, 17);
-        memcpy(p_cData, szName, strlen(szName));
-        p_cData[16] = bInvisible;
-
-        int iResult = fn_iSendToServer(0xFA, 0, false, p_cData, 17);
-
-        NET_fn_vFree(p_cData);
-        return iResult;
-    }
-    return -6;
+    if (!m_bConnected || m_iHelloTime != -1)
+        return -6;
+    if (szName == NULL || strlen(szName) > 16)
+        return -2;
+    strcpy(m_a17_cName, szName);
+    memset(a17_cData, 0, sizeof(a17_cData));
+    memcpy(a17_cData, szName, strlen(szName));
+    a17_cData[16] = ucInvisible ? 1 : 0;
+    return fn_iSendToServer(NET_eEvent_Register, 0, false, a17_cData, sizeof(a17_cData));
 }
 
 /* 0x0055AFA0 */
@@ -447,7 +431,7 @@ int CGameClient::fn_iAskServerTime(void)
 {
     if (!m_bConnected)
         return -6;
-    return fn_iSendToServer(0xF0, 0, false, NULL, 0);
+    return fn_iSendToServer(NET_eEvent_ServerTime, 0, false, NULL, 0);
 }
 
 /* 0x0055AFC0 */

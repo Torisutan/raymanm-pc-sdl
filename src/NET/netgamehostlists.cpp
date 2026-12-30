@@ -79,20 +79,7 @@ clPlayer::clPlayer(const char *szName, unsigned short uwId, bool bInvisible)
 {
     strcpy(m_a16_cName, szName);
     m_uwId = uwId;
-    m_p_cUnknown20 = NULL;
-    m_p_cUnknown28 = NULL;
-    m_iUnknown2C = 0;
-    m_iUnknown24 = 0;
     m_bInvisible = bInvisible;
-}
-
-/* 0x0055FE30 */
-clPlayer::~clPlayer()
-{
-    if (m_p_cUnknown20)
-        NET_fn_vFree(m_p_cUnknown20);
-    if (m_p_cUnknown28)
-        NET_fn_vFree(m_p_cUnknown28);
 }
 
 /* 0x0055FF00 */
@@ -130,7 +117,10 @@ bool clPlayer::fn_bEmptyGroup(unsigned char ucGroup)
     clGroup *po_Group = fn_poFindGroup(ucGroup);
 
     if (po_Group)
-        return po_Group->fn_bEmpty();
+    {
+        po_Group->clear();
+        return true;
+    }
     return false;
 }
 
@@ -303,7 +293,7 @@ bool clPlayerList::fn_bGetPlayerId(const char *szName, unsigned short *p_uwId)
 /* 0x00560460 */
 bool clPlayerList::fn_bHasPlayer(unsigned short uwId)
 {
-    return fn_poFindPlayer(uwId) ? true : false;
+    return fn_poFindPlayer(uwId) != NULL;
 }
 
 /* 0x00560480 */
@@ -399,11 +389,3 @@ void clPlayerList::fn_vPrintGroups(unsigned short uwId)
 }
 
 /* 0x005615E0 */
-bool clGroup::fn_bEmpty(void)
-{
-    iterator oIt = begin();
-
-    while (oIt != end())
-        oIt = erase(oIt);
-    return true;
-}

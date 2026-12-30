@@ -186,14 +186,12 @@ clGameModule::clGameModule(const char *szGame, const char *szName, int iId, cons
     m_uwNb = 0;
     m_iPlayersEnd = 0;
     m_iArenaEnd = 0;
-    m_iUnknown130 = 0;
 }
 
 /* 0x0055CAF0 */
 clGameModule::clGameModule(const char *szGame, const char *szName, const char *szAddress, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iIdOffset)
 {
     char           szText[4096];
-    unsigned short uwPort;
 
     strcpy(m_a33_cName, szName);
     strcpy(m_a33_cGame, szGame);
@@ -207,8 +205,7 @@ clGameModule::clGameModule(const char *szGame, const char *szName, const char *s
         iTimeout = 90;
     m_iFlags = 4;
     m_poPlayers = new clPlayerList(0x1A, 0, 0, 4, iTimeout);
-    uwPort = iPort;
-    m_uwPort = m_poPlayers->fn_uwListen(uwPort);
+    m_uwPort = m_poPlayers->fn_uwListen(iPort);
     sprintf(szText, "Port %d reserved for players connections", m_uwPort);
     NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
     m_poValues = NULL;
@@ -221,42 +218,18 @@ clGameModule::clGameModule(const char *szGame, const char *szName, const char *s
     m_uwNb = 0;
     m_iPlayersEnd = 0;
     m_iArenaEnd = 0;
-    m_iUnknown130 = 0;
 }
 
 /* 0x0055CE10 */
 clGameModule::~clGameModule()
 {
-    if (m_poPlayers)
-    {
-        delete m_poPlayers;
-        m_poPlayers = NULL;
-    }
-    if (m_poScores)
-    {
-        delete m_poScores;
-        m_poScores = NULL;
-    }
-    if (m_poValues)
-    {
-        delete m_poValues;
-        m_poValues = NULL;
-    }
-    if (m_poBases)
-    {
-        delete m_poBases;
-        m_poBases = NULL;
-    }
-    if (m_poProcs)
-    {
-        delete m_poProcs;
-        m_poProcs = NULL;
-    }
-    if (NET_g_poTraces)
-    {
-        delete NET_g_poTraces;
-        NET_g_poTraces = NULL;
-    }
+    delete m_poPlayers;
+    delete m_poScores;
+    delete m_poValues;
+    delete m_poBases;
+    delete m_poProcs;
+    delete NET_g_poTraces;
+    NET_g_poTraces = NULL;
     FUN_00567A70();
 }
 

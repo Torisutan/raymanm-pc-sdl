@@ -10,7 +10,7 @@ bool clGameModule::fn_bUpdateBases(void)
     m_poBases->FUN_00562440();
     if (!fn_bUpdateScoreQueries())
         return false;
-    return fn_bUpdateProcQueries() ? true : false;
+    return fn_bUpdateProcQueries();
 }
 
 /* 0x0055F710 */
@@ -56,7 +56,6 @@ bool clGameModule::fn_bUpdateScoreQueries(void)
 
     if (m_poScores == NULL)
         return false;
-    m_poScores->FUN_00402EA0();
     while ((p_cData = m_poScores->fn_p_cGetFinishedPlayer(szName, &iSize)) != NULL)
     {
         fn_bAddQuery(m_poValues->FUN_00560E70(m_poBases, 0, szName, p_cData));
@@ -112,7 +111,7 @@ bool clGameModule::fn_bUpdateScoreQueries(void)
                 printf("Player:ID: %d SIZE=%d\n", iPlayer, iSize);
                 m_poScores->fn_bSetScore(iPlayer, iPlayer, p_cData, iSize);
                 fn_bSendPlayerInfos(iPlayer, iPlayer);
-                fn_vAddMessage(0, 0xEF, (char *)&iPlayer, sizeof(unsigned short));
+                fn_vAddMessage(0, NET_eEvent_PlayerInfos, (char *)&iPlayer, sizeof(unsigned short));
                 NET_fn_vFree(p_cData);
                 p_cData = NULL;
             }

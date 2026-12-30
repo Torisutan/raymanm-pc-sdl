@@ -7,16 +7,11 @@ clLobbyLan *NET_g_poLobbyLan;
 /* 0x004AEF20 */
 int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddress, const char *szMask)
 {
-    clLobbyLan *po_New;
-
     FUN_004A3E60(NULL);
     if (uwPort > 0x401)
     {
         if (NET_g_poLobbyLan == NULL)
-        {
-            po_New = new clLobbyLan;
-            NET_g_poLobbyLan = po_New;
-        }
+            NET_g_poLobbyLan = new clLobbyLan;
         NET_g_poLobbyLan->fn_vSetBroadcastPort(uwPort);
         if (NET_g_poLobbyLan->fn_bSetNetwork(szAddress, szMask) && NET_g_poLobbyLan->fn_iOpenSockets())
         {
@@ -26,11 +21,8 @@ int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddre
             return 1;
         }
         NET_fn_vPrintDebug("\nLobbyLan library initialisation failure.\n");
-        if (NET_g_poLobbyLan != NULL)
-        {
-            delete NET_g_poLobbyLan;
-            NET_g_poLobbyLan = NULL;
-        }
+        delete NET_g_poLobbyLan;
+        NET_g_poLobbyLan = NULL;
     }
     return 0;
 }
@@ -39,11 +31,8 @@ int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddre
 int NET_fn_iLanClose(void)
 {
     NET_fn_vPrintDebug("\nLobbyLan library uninitialized.\n");
-    if (NET_g_poLobbyLan != NULL)
-    {
-        delete NET_g_poLobbyLan;
-        NET_g_poLobbyLan = NULL;
-    }
+    delete NET_g_poLobbyLan;
+    NET_g_poLobbyLan = NULL;
     return 1;
 }
 
