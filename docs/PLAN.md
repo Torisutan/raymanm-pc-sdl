@@ -206,8 +206,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       the system chooses the way, so the player has nothing to choose; addresses come from `LanAddresses` in `Ubi.ini`
 - [ ] LAN entry in the main menu, in the front end's own style (see State); a place there for the address of a game to ask
   - [x] a button "LAN GAME" on the disc of the main menu, made with the calls the page's script uses (`docs/NETWORK.md`)
-  - [ ] the pages behind it, drawn with the front end's frame, texts and sounds, after those of Rayman Arena: name, list with create, join,
-        refresh and an address, settings of the race, waiting for the players
+  - [x] a window behind it, with the front end's frame and texts: player name, IP address, create a game, the games found, waiting for the players
+  - [ ] in it the character, the level and the sounds of the front end
   - [ ] the race starts from there with `itribe_gamemode` 6 and comes back to the front end; LAN scenarios go through the menu
 - [ ] ping without `ICMP.dll`
 - [ ] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
@@ -244,7 +244,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, the pages behind "LAN GAME" in the main menu of Rayman M (`GAM/MenuLan.c`); the button is there and does nothing yet. LAN packets have the same bytes on every
+- **Next:** Phase 5, character, level and sounds in the LAN window of Rayman M (`GAM/MenuLan.c`), then the race from there: games are created and joined, but do not start yet. LAN packets have the same bytes on every
   system: the network test has no error on emulated 32-bit big-endian PowerPC either (the network code alone). Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu
   plays a race, a second one and a battle and comes back to its list; "Restart the level" after a battle does not work yet. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,

@@ -3,5 +3,6 @@
 #define GAM_MENULAN_H
 
 void GAM_fn_vAddLanButton(void);
+void GAM_fn_vUpdateLanMenu(void);
 
 #endif

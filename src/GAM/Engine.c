@@ -20,6 +20,7 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "NET/netsession.h"
 #include "SND/snddirectory.h"
+#include "GAM/MenuLan.h"
 #include <stdio.h>
 
 int g_bMinimalLoading = 0;
@@ -160,6 +161,7 @@ void fn_vOneTrame(void)
 
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     NET_fn_vUpdate();
+    GAM_fn_vUpdateLanMenu();
     if (!fn_bEndOfGame())
     {
         fn_vEngine();

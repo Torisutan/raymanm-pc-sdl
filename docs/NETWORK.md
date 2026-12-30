@@ -68,16 +68,18 @@ A session opened from a level does not survive the change of level (`docs/BUGS.m
 
 Read in the scripts of `MenuBin/menu/menu.lvl`; the numbers are places in that file.
 
-- A page is an actor. It enters itself in a table of the menu's manager (actor 0xA3AD0, variable 56) and sleeps while its custom bit 17
+- A page is an actor. It enters itself in a table of the menu's manager (`FRA_Menu_Target_I1`, variable 56) and sleeps while its custom bit 17
   is set; the page before wakes it by clearing the bit. The main menu is page 2.
 - A page's script makes its disc with the `ORB_*` commands: button sets, in each a button with number, texts and icon, then
   `ORB_Disc_GenerateSeparators` and `ORB_Page_Update`. The main menu's (0x18C994) has the buttons 5 "NEW GAME", 6 "LOAD GAME", 3 "OPTIONS" and
   1001 (text 441, icon `icona_quit`). A button of type 1 leads to the page its last number names ("OPTIONS": 7), one of type 0 is left to the script.
-- The page then waits (0x18D220) for the manager's sign that a button was confirmed (actor 0xA4D44, variable 18). The button's number
+- The page then waits (0x18D220) for the manager's sign that a button was confirmed (`PAO_MultiControl_I1`, variable 18). The button's number
   is in the manager's variable 30. It plays sound event 53, sets status 2 of the button, wakes the next page's actor and sets the
   manager's variables 42 and 43 to 1; the sign is set back to 0.
-- A window has its corners from `ORB_Window_SetData`, in hundredths of the screen. Nothing draws windows in common: each page's script places the
-  icons of its own (`MP_SetIcon` -> `AGO_vSetIcon`) and its texts (procedure 653 -> `JFFTXT_vAddText`, in thousandths).
+- A window needs only `ORB_Menu_AddWindow` and `ORB_Window_SetData` (title, corners in hundredths of the screen): one script (0x18F29C) draws
+  frame and title of all of them. The page writes its texts (procedure 653 -> `JFFTXT_vAddText`, in thousandths) and pictures
+  (`MP_SetIcon` -> `AGO_vSetIcon`, in hundredths) itself; both stay until the same number is used again.
+- The pointer is in the variables 0 and 1 of `FRA_MouseController_I1`, in hundredths.
 - The materials are in the level: `windows\angolo` (corner), `tubo_orizontale`, `tubo_verticale` (frame), `sfondo` (ground),
   `illumina_testo` (line chosen), `mouse_pc`; the icons of the discs are `icons\icona_*`. There is none for a network.
 
