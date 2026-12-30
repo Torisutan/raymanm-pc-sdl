@@ -4,17 +4,17 @@ using namespace usnd;
 
 
 /* 0x0048E5A0 */
-usnd::CUnknown0048E5A0::CUnknown0048E5A0(void) : m_pcBuffer(NULL), m_pcRead(NULL), m_pcWrite(NULL), m_bEmpty(true), m_pcEnd(NULL)
+usnd::CRingBuffer::CRingBuffer(void) : m_pcBuffer(NULL), m_pcRead(NULL), m_pcWrite(NULL), m_bEmpty(true), m_pcEnd(NULL)
 {
 }
 
 /* 0x0048E5C0 */
-usnd::CUnknown0048E5A0::~CUnknown0048E5A0()
+usnd::CRingBuffer::~CRingBuffer()
 {
 }
 
 /* 0x0048E630 */
-unsigned int usnd::CUnknown0048E5A0::FUN_0048E630(void **p_pvData)
+unsigned int usnd::CRingBuffer::f_uiGetWritePlace(void **p_pvData)
 {
     CCritSectUser o_User(m_oCritSect);
     unsigned int uiSize;
@@ -28,7 +28,7 @@ unsigned int usnd::CUnknown0048E5A0::FUN_0048E630(void **p_pvData)
 }
 
 /* 0x0048E680 */
-void usnd::CUnknown0048E5A0::FUN_0048E680(unsigned int uiSize)
+void usnd::CRingBuffer::f_vDataWritten(unsigned int uiSize)
 {
     CCritSectUser o_User(m_oCritSect);
 
@@ -40,7 +40,7 @@ void usnd::CUnknown0048E5A0::FUN_0048E680(unsigned int uiSize)
 }
 
 /* 0x0048E6D0 */
-unsigned int usnd::CUnknown0048E5A0::FUN_0048E6D0(void **p_pvData)
+unsigned int usnd::CRingBuffer::f_uiGetReadPlace(void **p_pvData)
 {
     CCritSectUser o_User(m_oCritSect);
     unsigned int uiSize;
@@ -58,7 +58,7 @@ unsigned int usnd::CUnknown0048E5A0::FUN_0048E6D0(void **p_pvData)
 }
 
 /* 0x0048E740 */
-void usnd::CUnknown0048E5A0::FUN_0048E740(unsigned int uiSize)
+void usnd::CRingBuffer::f_vDataRead(unsigned int uiSize)
 {
     CCritSectUser o_User(m_oCritSect);
 
@@ -70,7 +70,7 @@ void usnd::CUnknown0048E5A0::FUN_0048E740(unsigned int uiSize)
 }
 
 /* 0x0048E790 */
-bool usnd::CUnknown0048E5A0::FUN_0048E790(void)
+bool usnd::CRingBuffer::f_bIsBufferFull(void)
 {
     return !m_bEmpty && m_pcWrite == m_pcRead;
 }

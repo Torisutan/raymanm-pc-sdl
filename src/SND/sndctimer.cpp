@@ -20,7 +20,7 @@ void usnd::CTimer::fs_vLowLevelCallBack(unsigned int uiId, void *pv_Param)
 
     if (!po_Timer->m_bRepeat)
     {
-        FUN_0047B570(po_Timer->m_p_stTimer);
+        fn_vDeleteTimer(po_Timer->m_p_stTimer);
         po_Timer->m_p_stTimer = 0;
     }
     po_Timer->m_poTarget->fv_vNotify(po_Timer, po_Timer->m_pvParam);
@@ -31,7 +31,7 @@ bool usnd::CTimer::f_bSet(unsigned int uiDelay, unsigned int uiResolution, CNoti
 {
     if (!m_p_stTimer)
     {
-        tdstTimer *p_stTimer = FUN_0047B520(uiDelay, uiResolution, fs_vLowLevelCallBack, this);
+        tdstTimer *p_stTimer = fn_uiCreateTimer(uiDelay, uiResolution, fs_vLowLevelCallBack, this);
 
         m_pvParam = pv_Param;
         m_poTarget = po_Target;
@@ -47,7 +47,7 @@ void usnd::CTimer::f_vKill(void)
 {
     if (m_p_stTimer)
     {
-        FUN_0047B570(m_p_stTimer);
+        fn_vDeleteTimer(m_p_stTimer);
         m_p_stTimer = 0;
     }
 }

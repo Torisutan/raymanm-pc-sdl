@@ -12,9 +12,9 @@ class CMicrophone;
 class CMicrophoneNotifTarget
 {
 public:
-    virtual void fv_vUnknown0(CMicrophone &ro_Microphone) = 0;
-    virtual void fv_vUnknown4(CMicrophone &ro_Microphone) = 0;
-    virtual void fv_vUnknown8(CMicrophone &ro_Microphone) = 0;
+    virtual void fv_vPosChanged(CMicrophone &ro_Microphone) = 0;
+    virtual void fv_vSpeedChanged(CMicrophone &ro_Microphone) = 0;
+    virtual void fv_vOrientationChanged(CMicrophone &ro_Microphone) = 0;
 };
 
 typedef sset_class<CMicrophoneNotifTarget *, less<CMicrophoneNotifTarget *> > CMicrophoneNotifTargets;
@@ -34,8 +34,8 @@ public:
 class CMicroFactoryNotifTarget
 {
 public:
-    virtual void fv_vUnknown0(CMicrophone *po_Microphone) = 0;
-    virtual void fv_vUnknown4(CMicrophone *po_Microphone) = 0;
+    virtual void fv_vMicrophoneCreated(CMicrophone *po_Microphone) = 0;
+    virtual void fv_vMicrophoneDestroyed(CMicrophone *po_Microphone) = 0;
 };
 
 typedef sset_class<CMicroFactoryNotifTarget *, less<CMicroFactoryNotifTarget *> > CMicroFactoryNotifTargets;
@@ -62,7 +62,7 @@ public:
     virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
     virtual unsigned int fv_uiGetNbMicrophones(void);
     void f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff, CMicrophone *po_Microphone);
-    float FUN_00470950(const C3DParam *po_Microphone, const C3DParam &ro_3D);
+    float f_fGetDopplerPitch(const C3DParam *po_Microphone, const C3DParam &ro_3D);
     CMicroFactory m_oMicrophones;
 };
 }

@@ -67,7 +67,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 
         ri_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandProgGlobal:
     case 8:
@@ -78,7 +78,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 
         ri_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandParam:
     {
@@ -88,7 +88,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 
         ri_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandOutParam:
     case 18:
@@ -126,7 +126,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
             fs_vWarning(ro_Context, oText);
             ri_Value = 0;
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case 9:
@@ -136,7 +136,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         poAccess = ro_Context.m_poVarAccess4C;
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         if (poAccess)
         {
             czName = ro_Context.m_czStrings + iOffset;
@@ -165,7 +165,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         poAccess = ro_Context.m_poVarAccess50;
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         if (poAccess)
         {
             czName = ro_Context.m_czStrings + iOffset;
@@ -232,7 +232,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
 
         rf_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandProgGlobal:
     case 8:
@@ -243,7 +243,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
 
         rf_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandParam:
     {
@@ -253,7 +253,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
 
         rf_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandOutParam:
     case 18:
@@ -291,7 +291,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
             fs_vWarning(ro_Context, oText);
             rf_Value = 0.0f;
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case 9:
@@ -301,7 +301,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         poAccess = ro_Context.m_poVarAccess4C;
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         if (poAccess)
         {
             czName = ro_Context.m_czStrings + iOffset;
@@ -330,7 +330,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         poAccess = ro_Context.m_poVarAccess50;
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         if (poAccess)
         {
             czName = ro_Context.m_czStrings + iOffset;
@@ -378,7 +378,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring
 
         ro_Value = sstring(czValue);
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandLocal:
     case 14:
@@ -395,7 +395,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring
         }
         else
             ro_Value = *poValue;
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case eOperandProgGlobal:
@@ -413,7 +413,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring
         }
         else
             (sstring::Base &)ro_Value = *poValue;
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case eOperandParam:
@@ -423,7 +423,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring
 
         (sstring::Base &)ro_Value = sstring(czValue);
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandOutParam:
     case 18:
@@ -456,7 +456,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring
             fs_vWarning(ro_Context, oText);
             (sstring::Base &)ro_Value = sstring("");
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case 9:
@@ -686,7 +686,7 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
 
         ruc_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandProgGlobal:
     case 8:
@@ -697,7 +697,7 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
 
         ruc_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandParam:
     {
@@ -707,7 +707,7 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
 
         ruc_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandOutParam:
     case 18:
@@ -744,7 +744,7 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
             fs_vWarning(ro_Context, oText);
             ruc_Value = ' ';
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case 9:
@@ -754,7 +754,7 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         poAccess = ro_Context.m_poVarAccess4C;
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         if (poAccess)
         {
             czName = ro_Context.m_czStrings + iOffset;
@@ -783,7 +783,7 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         poAccess = ro_Context.m_poVarAccess50;
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         if (poAccess)
         {
             czName = ro_Context.m_czStrings + iOffset;
@@ -850,7 +850,7 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
 
         rb_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandProgGlobal:
     case 8:
@@ -861,7 +861,7 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
 
         rb_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandParam:
     {
@@ -871,7 +871,7 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
 
         rb_Value = oValue;
     }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandOutParam:
     case 18:
@@ -908,7 +908,7 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
             fs_vWarning(ro_Context, oText);
             rb_Value = false;
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case 9:
@@ -997,7 +997,7 @@ void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstr
 
             fs_vWarning(ro_Context, oText);
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandProgGlobal:
     case 8:
@@ -1008,7 +1008,7 @@ void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstr
 
             fs_vWarning(ro_Context, oText);
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     case eOperandParam:
     {
@@ -1054,7 +1054,7 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         p_uwValue = (unsigned short *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - iOffset];
         ruw_Value = *p_uwValue;
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case eOperandProgGlobal:
@@ -1063,7 +1063,7 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         p_uwValue = (unsigned short *)&ro_Context.m_p_ucGlobals[iOffset];
         ruw_Value = *p_uwValue;
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case eOperandParam:
@@ -1071,7 +1071,7 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         p_uwValue = (unsigned short *)&ro_Context.m_p_ucParams[iOffset];
         ruw_Value = *p_uwValue;
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     case eOperandOutParam:
@@ -1098,7 +1098,7 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
             fs_vWarning(ro_Context, oText);
             ruw_Value = 0;
         }
-        ro_Context.fn_vUnknownInlinedNextOperand();
+        ro_Context.f_vNextOperand();
         return;
     }
     default:

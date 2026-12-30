@@ -38,7 +38,7 @@ tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO);
 #include "GLI/watrplan.h"
 #include "SND/SND.h"
 #include "SCT/SectExt.h"
-#include "SND/sndunknown00460430.h"
+#include "SND/sndbank.h"
 #include <stdio.h>
 #include <string.h>
 static __inline float fn_fUncompressNumber(short sValue);

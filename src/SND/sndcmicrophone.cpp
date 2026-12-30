@@ -22,7 +22,7 @@ void usnd::CMicrophone::fv_vSetPos(float f_X, float f_Y, float f_Z)
     ro_V.fY = f_Y;
     ro_V.fZ = f_Z;
     for (o_It = m_oNotifTargets.begin(); o_It != m_oNotifTargets.end(); ++o_It)
-        (*o_It)->fv_vUnknown0(*this);
+        (*o_It)->fv_vPosChanged(*this);
 }
 
 /* 0x00485690 */
@@ -35,7 +35,7 @@ void usnd::CMicrophone::fv_vSetSpeed(float f_X, float f_Y, float f_Z)
     ro_V.fY = f_Y;
     ro_V.fZ = f_Z;
     for (o_It = m_oNotifTargets.begin(); o_It != m_oNotifTargets.end(); ++o_It)
-        (*o_It)->fv_vUnknown4(*this);
+        (*o_It)->fv_vSpeedChanged(*this);
 }
 
 /* 0x00485700 */
@@ -46,5 +46,5 @@ void usnd::CMicrophone::fv_vSetOrientation(float f_FrontX, float f_FrontY, float
     CMicrophoneNotifTargets::iterator o_It;
 
     for (o_It = m_oNotifTargets.begin(); o_It != m_oNotifTargets.end(); ++o_It)
-        (*o_It)->fv_vUnknown8(*this);
+        (*o_It)->fv_vOrientationChanged(*this);
 }

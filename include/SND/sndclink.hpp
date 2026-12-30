@@ -42,17 +42,17 @@ public:
     virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
     virtual void fv_vCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
     virtual void f_vInternalCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
-    void FUN_004648C0(unsigned int uiCmd, void *pv_Param);
+    void f_vExecCmdOnAll(unsigned int uiCmd, void *pv_Param);
     C3DParam &f_roGet3DParams(void);
-    void FUN_00464970(float fVolume);
-    float FUN_004649B0(void);
+    void f_vSetActorVolume(float fVolume);
+    float f_fGetActorVolume(void);
     void f_vRefresh(void);
-    C2DParams &FUN_00464A50(void);
+    C2DParams &f_roGet2DParams(void);
     void f_vRefreshObjState(CResObjState &ro_State, bool bForce);
     unsigned char f_bExecCmd(int s32_CmdId, void *pv_Param) { fv_vExecCmd(s32_CmdId, pv_Param); return 1; }
-    CActorProgramContext &FUN_004649C0(void);
-    void FUN_00464D80(const usnd::sstring &ro_Info);
-    void FUN_00464E60(void);
+    CActorProgramContext &f_roGetProgramContext(void);
+    void f_vSetInfo(const usnd::sstring &ro_Info);
+    void f_vKillRunningObjs(void);
     C3DParam             m_o3DParams;
     CPitchActorModifier  m_oPitchModifier;
     CRolloffParam        m_oRolloff;
@@ -116,7 +116,7 @@ public:
     CExtraEventActor *mfn_poGetExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData);
     CExtraEventActor *mfn_poAddExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData);
     unsigned char mfn_bExecuteActorInstance(int s32_CmdId, int s32_ChannelId);
-    unsigned char FUN_0046CC30(int s32_CmdId, usnd::slist<int> &ro_Channels);
+    unsigned char mfn_bExecuteListOfChannels(int s32_CmdId, usnd::slist<int> &ro_Channels);
     unsigned char mfn_bSynchroniseActorInstance(void);
     int             ms32ACPObjectId;
     CLinkTypeActor *mpoType;
@@ -130,11 +130,11 @@ public:
     virtual ~CLinkTypeActor();
     CLinkActor *mfn_poGetActorFromIdInTypeActorInstance(int s32_ObjectId);
     CLinkActor *mfn_poAddActorInTypeActorInstance(int s32_ObjectId, int s32_ChannelId);
-    unsigned char FUN_00465F70(int s32_ObjectId);
-    unsigned char FUN_00466480(usnd::slist<int> &ro_Objects);
-    unsigned char FUN_004664D0(void);
+    unsigned char mfn_bDeleteActorInstance(int s32_ObjectId);
+    unsigned char mfn_bDeleteListOfActorInstances(usnd::slist<int> &ro_Objects);
+    unsigned char mfn_bSynchroniseTypeActorInstances(void);
     unsigned char mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, int s32_ObjectId);
-    unsigned char FUN_00466730(int s32_CmdId, usnd::slist<int> &ro_Objects);
+    unsigned char mfn_bExecuteListOfActors(int s32_CmdId, usnd::slist<int> &ro_Objects);
     TTypedVar<float>      &mroVolumeModifier;
     int                    ms32TypeId;
     int                    ms32LineId;
@@ -158,8 +158,8 @@ public:
     int mfn_s32AddActorType(int s32_VolId, const tdstAllRetObjectSound *pst_IActor);
     unsigned char mfn_bExecuteActorType(int s32_Cmd, int s32_TypeId);
     void mfn_vSetDefaultRolloff(const RollOffParam *pst_RollOff);
-    unsigned char FUN_00464070(int s32_Cmd, usnd::slist<int> &ro_Types);
-    unsigned char FUN_004640C0(void);
+    unsigned char mfn_bExecuteListOfActorTypes(int s32_Cmd, usnd::slist<int> &ro_Types);
+    unsigned char mfn_bSynchroniseTypes(void);
     static RollOffParam moACPRolloff;
     static CRolloffParam moRolloff;
 };
@@ -182,7 +182,7 @@ public:
     CSoundSemaphore(unsigned int u32_ChannelId, unsigned int u32_ChannelSize);
     ~CSoundSemaphore();
     unsigned char mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId);
-    unsigned char FUN_0046C6F0(int s32_HandleId);
+    unsigned char mfn_bRemoveHandle(int s32_HandleId);
     unsigned int mu32ChannelId;
     unsigned int mu32ChannelSize;
 };
@@ -226,7 +226,7 @@ public:
         static CLinkCallbackResObjCont o_LinkCallbackResObjCont;
         return o_LinkCallbackResObjCont;
     }
-    CLinkCallbackResObj *FUN_0046D910(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (*pfn_Proc)(int));
+    CLinkCallbackResObj *mfn_poAddCallback(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (*pfn_Proc)(int));
     unsigned char mfn_bSynchroCallbackInstance(void);
 };
 
@@ -263,8 +263,8 @@ unsigned char fn_bGetVolumeLineModifierString(int s32_LineId, char *sz_Buffer, i
 unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value);
 unsigned char fn_bCreateVolumeModifier(const char *sz_Name, float f32x_Volume);
 int fn_s32GetVolumeModifier(const char *sz_Name);
-unsigned char FUN_0046CF80(const char *sz_Name);
-unsigned char FUN_0046D310(int s32_Value, usnd::sstring &ro_Name);
+unsigned char fn_bDeleteGlobalVar(const char *sz_Name);
+unsigned char fn_bMakeVolumeVarName(int s32_Value, usnd::sstring &ro_Name);
 double int2dB(int s32_volume);
 
 #endif

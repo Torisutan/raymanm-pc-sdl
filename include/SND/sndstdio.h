@@ -24,13 +24,13 @@ void SND_fn_vOpenConcatFile(char *czName);
 void SND_fn_vCloseConcatFile(void);
 SndBool SND_fn_bIsFileExist(const char *czName);
 
-SndBool FUN_00485450(tdstStdFile *p_stFile, const char *czName, const char *czMode);
-int FUN_00485460(tdstStdFile *p_stFile);
-int FUN_00485470(tdstStdFile *p_stFile, long lOffset, int iFrom);
-int FUN_00485490(tdstStdFile *p_stFile);
-unsigned int FUN_004854A0(void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile);
-unsigned int FUN_004854B0(const void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile);
-int FUN_004854C0(tdstStdFile *p_stFile);
+SndBool SND_fn_bOpenStdFile(tdstStdFile *p_stFile, const char *czName, const char *czMode);
+int SND_fn_iCloseStdFile(tdstStdFile *p_stFile);
+int SND_fn_iSeekStdFile(tdstStdFile *p_stFile, long lOffset, int iFrom);
+int SND_fn_iTellStdFile(tdstStdFile *p_stFile);
+unsigned int SND_fn_uiReadStdFile(void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile);
+unsigned int SND_fn_uiWriteStdFile(const void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile);
+int SND_fn_iIsEndOfStdFile(tdstStdFile *p_stFile);
 
 #ifdef __cplusplus
 }

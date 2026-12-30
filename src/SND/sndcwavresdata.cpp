@@ -8,14 +8,14 @@ const CClassInfo &usnd::CWavResData::ms_oClassInfo = fs_roGetPrivateClassInfo();
 /* 0x0047B5B0 */
 const CClassInfo &usnd::CWavResData::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CWavResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CWavResData), 2, 0, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CWavResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CWavResData), 2, 0, 0);
 
     return *po_Info;
 }
 
 /* 0x0047B6B0 */
 usnd::CWavResData::CWavResData(void)
-    : m_fUnknown20(0.0f), m_fUnknown24(1.0f), m_fUnknown28(0.5f), m_bUnknown2C(false), m_bUnknown38(false), m_bUnknown48(true), m_bUnknown49(true)
+    : m_fVolume(0.0f), m_fPitch(1.0f), m_fPan(0.5f), m_bLoop(false), m_bMultiLanguage(false), m_bStopWhenAsked(true), m_bPositionable(true)
 {
 }
 
@@ -42,33 +42,33 @@ void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     CResData::fv_vReadFromFlow(ro_Flow);
     if (m_uiVersion > 1)
     {
-        sstring o_Unknown;
+        sstring o_Comment;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown;
+        ReadFromFlow(ro_Flow, o_Comment);
+        m_oComment = o_Comment;
     }
-    ReadFromFlow(ro_Flow, m_fUnknown20);
-    ReadFromFlow(ro_Flow, m_fUnknown28);
-    ReadFromFlow(ro_Flow, m_fUnknown24);
-    ReadFromFlow(ro_Flow, m_bUnknown2C);
+    ReadFromFlow(ro_Flow, m_fVolume);
+    ReadFromFlow(ro_Flow, m_fPan);
+    ReadFromFlow(ro_Flow, m_fPitch);
+    ReadFromFlow(ro_Flow, m_bLoop);
     if (m_uiVersion > 1)
     {
-        ReadFromFlow(ro_Flow, m_bUnknown49);
-        ReadFromFlow(ro_Flow, m_bUnknown48);
+        ReadFromFlow(ro_Flow, m_bPositionable);
+        ReadFromFlow(ro_Flow, m_bStopWhenAsked);
     }
     else
     {
-        unsigned int uiUnknown;
+        unsigned int uiNotUsed;
 
-        ReadFromFlow(ro_Flow, uiUnknown);
-        ReadFromFlow(ro_Flow, uiUnknown);
-        ReadFromFlow(ro_Flow, uiUnknown);
-        ReadFromFlow(ro_Flow, uiUnknown);
-        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiNotUsed);
+        ReadFromFlow(ro_Flow, uiNotUsed);
+        ReadFromFlow(ro_Flow, uiNotUsed);
+        ReadFromFlow(ro_Flow, uiNotUsed);
+        ReadFromFlow(ro_Flow, uiNotUsed);
     }
     m_oWaveFileId.f_vReadFromFlow(ro_Flow);
-    ReadFromFlow(ro_Flow, m_bUnknown38);
-    if (m_bUnknown38)
+    ReadFromFlow(ro_Flow, m_bMultiLanguage);
+    if (m_bMultiLanguage)
     {
         unsigned int uiNb;
 
@@ -109,15 +109,15 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14);
-    WriteToFlow(ro_Flow, m_fUnknown20);
-    WriteToFlow(ro_Flow, m_fUnknown28);
-    WriteToFlow(ro_Flow, m_fUnknown24);
-    WriteToFlow(ro_Flow, m_bUnknown2C);
+        WriteToFlow(ro_Flow, m_oComment);
+    WriteToFlow(ro_Flow, m_fVolume);
+    WriteToFlow(ro_Flow, m_fPan);
+    WriteToFlow(ro_Flow, m_fPitch);
+    WriteToFlow(ro_Flow, m_bLoop);
     if (fv_roGetClassInfo().m_uiVersion > 1)
     {
-        WriteToFlow(ro_Flow, m_bUnknown49);
-        WriteToFlow(ro_Flow, m_bUnknown48);
+        WriteToFlow(ro_Flow, m_bPositionable);
+        WriteToFlow(ro_Flow, m_bStopWhenAsked);
     }
     else
     {
@@ -127,8 +127,8 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
         WriteToFlow(ro_Flow, true);
     }
     m_oWaveFileId.f_vWriteToFlow(ro_Flow);
-    WriteToFlow(ro_Flow, m_bUnknown38);
-    if (m_bUnknown38)
+    WriteToFlow(ro_Flow, m_bMultiLanguage);
+    if (m_bMultiLanguage)
     {
         WriteToFlow(ro_Flow, m_oWaveFileIds.size());
         smap<unsigned int, CUUID, less<unsigned int> >::iterator it;

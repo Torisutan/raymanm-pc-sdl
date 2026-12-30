@@ -100,13 +100,13 @@ unsigned char CLinkActor::mfn_bExecuteActorInstance(int s32_CmdId, int s32_Chann
 
         for (it = begin(); it != end(); it++)
             o_Channels.push_back((*it)->ms32ACPChannelId);
-        b_Answer = FUN_0046CC30(s32_CmdId, o_Channels);
+        b_Answer = mfn_bExecuteListOfChannels(s32_CmdId, o_Channels);
     }
     return b_Answer;
 }
 
 /* 0x0046CC30 */
-unsigned char CLinkActor::FUN_0046CC30(int s32_CmdId, usnd::slist<int> &ro_Channels)
+unsigned char CLinkActor::mfn_bExecuteListOfChannels(int s32_CmdId, usnd::slist<int> &ro_Channels)
 {
     unsigned char b_Answer = 0;
     usnd::slist<int>::iterator it = ro_Channels.begin();

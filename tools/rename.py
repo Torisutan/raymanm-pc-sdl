@@ -240,7 +240,7 @@ def replace_members(new):
     """all places are asked for before the first change, so that they fit the files clangd has read"""
     text = "".join(read(os.path.relpath(f, ROOT)) for d in ("include", "src") for f in glob.glob(ROOT + "/" + d + "/**/*.*p*", recursive=True))
     used = set(re.findall(r"\w+", text))
-    new = {k: v for k, v in new.items() if k.rsplit("::", 1)[1] in used and k.split("::")[0] in used}
+    new = {k: v for k, v in new.items() if k.rsplit("::", 1)[1] in used and k.rsplit("::", 2)[-2] in used}
     if not new:
         return 0
     clangd, edits, done = Clangd(), {}, 0

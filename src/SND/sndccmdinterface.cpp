@@ -3,14 +3,14 @@
 using namespace usnd;
 
 /* 0x0048E170 */
-usnd::CCmdDescr::CCmdDescr(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown)
-    : m_uiId(uiId), m_oDeclaration(ro_Declaration), m_bUnknown10(bUnknown)
+usnd::CCmdDescr::CCmdDescr(unsigned int uiId, const sstring &ro_Declaration, bool bPrivate)
+    : m_uiId(uiId), m_oDeclaration(ro_Declaration), m_bPrivate(bPrivate)
 {
 }
 
 /* 0x0048E2B0 */
 usnd::CCmdDescr::CCmdDescr(const CCmdDescr &ro_Command)
-    : m_uiId(ro_Command.m_uiId), m_oDeclaration(ro_Command.m_oDeclaration), m_bUnknown10(ro_Command.m_bUnknown10)
+    : m_uiId(ro_Command.m_uiId), m_oDeclaration(ro_Command.m_oDeclaration), m_bPrivate(ro_Command.m_bPrivate)
 {
 }
 
@@ -20,11 +20,11 @@ usnd::CCmdInterface::CCmdInterface(const sstring &ro_Name) : m_oName(ro_Name)
 }
 
 /* 0x00482660 */
-void usnd::CCmdInterface::f_vAddCommand(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown)
+void usnd::CCmdInterface::f_vAddCommand(unsigned int uiId, const sstring &ro_Declaration, bool bPrivate)
 {
-    CCmdDescr o_Command(uiId, ro_Declaration, bUnknown);
+    CCmdDescr o_Command(uiId, ro_Declaration, bPrivate);
 
-    FUN_004828E0(o_Command);
+    f_vInsertCommand(o_Command);
 }
 
 /* 0x004826E0 */
@@ -32,13 +32,13 @@ void usnd::CCmdInterface::f_vInsertInterface(const CCmdInterface &ro_Interface)
 {
     CCmdDescrList o_Commands;
 
-    ro_Interface.FUN_00482A00(o_Commands);
-    ro_Interface.FUN_00482A80(o_Commands);
+    ro_Interface.f_vGetPublicCommands(o_Commands);
+    ro_Interface.f_vGetPrivateCommands(o_Commands);
     for (CCmdDescrList::iterator it = o_Commands.begin(); it != o_Commands.end(); it++)
     {
         const CCmdDescr *po_Command = *it;
 
-        FUN_004828E0(*po_Command);
+        f_vInsertCommand(*po_Command);
     }
     m_oInterfaces[ro_Interface.m_oName] = &ro_Interface;
     CCmdInterfacePtrMap::iterator itSub = ro_Interface.m_oInterfaces.begin();
@@ -53,37 +53,37 @@ void usnd::CCmdInterface::f_vInsertInterface(const CCmdInterface &ro_Interface)
 }
 
 /* 0x004828E0 */
-void usnd::CCmdInterface::FUN_004828E0(const CCmdDescr &ro_Command)
+void usnd::CCmdInterface::f_vInsertCommand(const CCmdDescr &ro_Command)
 {
     m_oCommands.insert(spair<const unsigned int, CCmdDescr>(ro_Command.f_uiGetId(), ro_Command));
 }
 
 /* 0x00482A00 */
-void usnd::CCmdInterface::FUN_00482A00(CCmdDescrList &ro_List) const
+void usnd::CCmdInterface::f_vGetPublicCommands(CCmdDescrList &ro_List) const
 {
     for (CCmdDescrMap::iterator it = m_oCommands.begin(); it != m_oCommands.end(); it++)
     {
         const CCmdDescr &ro_Command = (*it).second;
 
-        if (!ro_Command.f_bGetUnknown10())
+        if (!ro_Command.f_bIsPrivate())
             ro_List.push_back(&ro_Command);
     }
 }
 
 /* 0x00482A80 */
-void usnd::CCmdInterface::FUN_00482A80(CCmdDescrList &ro_List) const
+void usnd::CCmdInterface::f_vGetPrivateCommands(CCmdDescrList &ro_List) const
 {
     for (CCmdDescrMap::iterator it = m_oCommands.begin(); it != m_oCommands.end(); it++)
     {
         const CCmdDescr &ro_Command = (*it).second;
 
-        if (ro_Command.f_bGetUnknown10())
+        if (ro_Command.f_bIsPrivate())
             ro_List.push_back(&ro_Command);
     }
 }
 
 /* 0x00482B00 */
-const CCmdInterface *usnd::CCmdInterface::FUN_00482B00(const sstring &ro_Name) const
+const CCmdInterface *usnd::CCmdInterface::f_poFindInterface(const sstring &ro_Name) const
 {
     if (m_oName == ro_Name)
         return this;

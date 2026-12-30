@@ -35,7 +35,7 @@ usnd::CVar::~CVar()
 }
 
 /* 0x00476870 */
-void usnd::CVar::FUN_00476870(CVarNotifTarget &ro_Target)
+void usnd::CVar::f_vRemoveNotifTarget(CVarNotifTarget &ro_Target)
 {
     m_oTargets.erase(&ro_Target);
 }

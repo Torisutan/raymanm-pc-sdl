@@ -3,8 +3,8 @@
 using namespace usnd;
 
 /* 0x00478AF0 */
-usnd::CFlowContext::CFlowContext(bool bUnknown, const sstring &ro_Name, CFlow &ro_Flow, unsigned int uiUnknown)
-    : m_oName(ro_Name), m_bUnknownC(bUnknown), m_roFlow(ro_Flow), m_uiUnknown14(uiUnknown)
+usnd::CFlowContext::CFlowContext(bool bInEditor, const sstring &ro_Name, CFlow &ro_Flow, unsigned int uiPosInFile)
+    : m_oName(ro_Name), m_bInEditor(bInEditor), m_roFlow(ro_Flow), m_uiPosInFile(uiPosInFile)
 {
     CFlowContextManager::fs_roGetInst().fv_vRegisterFlowContext(*this);
 }

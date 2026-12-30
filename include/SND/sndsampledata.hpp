@@ -7,69 +7,69 @@
 
 namespace usnd
 {
-struct sUnknown0047DA30
+struct tdstSampleFormat
 {
-    sUnknown0047DA30(void) : m_iUnknown0(0), m_uiNbChannels(0), m_uiFrequency(0), m_ucNbBits(0), m_uwNbBlockBytes(0) {}
-    sUnknown0047DA30(int iFormat, unsigned char ucNbChannels, unsigned int uiFrequency, unsigned char ucNbBits, unsigned short uwNbBlockBytes)
-        : m_iUnknown0(iFormat), m_uiNbChannels(ucNbChannels), m_uiFrequency(uiFrequency), m_ucNbBits(ucNbBits), m_uwNbBlockBytes(uwNbBlockBytes) {}
-    static const int ms_iUnknown00583F74;
-    int            m_iUnknown0;
+    tdstSampleFormat(void) : m_iFormat(0), m_uiNbChannels(0), m_uiFrequency(0), m_ucNbBits(0), m_uwNbBlockBytes(0) {}
+    tdstSampleFormat(int iFormat, unsigned char ucNbChannels, unsigned int uiFrequency, unsigned char ucNbBits, unsigned short uwNbBlockBytes)
+        : m_iFormat(iFormat), m_uiNbChannels(ucNbChannels), m_uiFrequency(uiFrequency), m_ucNbBits(ucNbBits), m_uwNbBlockBytes(uwNbBlockBytes) {}
+    static const int ms_c_iPCM;
+    int            m_iFormat;
     unsigned int   m_uiNbChannels;
     unsigned int   m_uiFrequency;
     unsigned char  m_ucNbBits;
     unsigned short m_uwNbBlockBytes;
 };
 
-struct sUnknown0047D810
+struct tdstSampleBlock
 {
     void *f_pvGetData(void) const { return m_pvData; }
     void *f_pvGetSample(unsigned int uiSample) const { return (unsigned char *)m_pvData + m_p_stFormat->m_uwNbBlockBytes * uiSample; }
-    const sUnknown0047DA30 &f_roGetFormat(void) const { return *m_p_stFormat; }
-    unsigned int f_uiUnknownGetNbSamples(void) const { return m_uiNbSamples; }
+    const tdstSampleFormat &f_roGetFormat(void) const { return *m_p_stFormat; }
+    unsigned int f_uiGetNbSamples(void) const { return m_uiNbSamples; }
     void                   *m_pvData;
     unsigned int            m_uiNbSamples;
-    const sUnknown0047DA30 *m_p_stFormat;
+    const tdstSampleFormat *m_p_stFormat;
 };
 
-class CUnknown0058476C
+class CSampleSource
 {
 public:
-    virtual void fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End) = 0;
+    virtual void fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End) = 0;
 };
 
-class CUnknown00584760
+class CSampleDest
 {
 public:
-    void f_vConnect(CUnknown0058476C *po_Source) { fv_vUnknown0(po_Source, 0, 0); }
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown) = 0;
+    void f_vConnect(CSampleSource *po_Source) { fv_vSetSource(po_Source, 0, 0); }
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput) = 0;
 };
 
-class CUnknown00584770 : public CUnknown0058476C
+class CDeletableSampleSource : public CSampleSource
 {
 public:
     SND_M_UsndNewDelete
-    virtual ~CUnknown00584770() {}
+    virtual ~CDeletableSampleSource() {}
 };
 
-class CUnknown0047D990 : public CUnknown00584770
+class CFlowSampleSource : public CDeletableSampleSource
 {
 public:
-    CUnknown0047D990(CSrcFlow *po_Flow);
-    virtual ~CUnknown0047D990();
-    virtual void fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End);
+    CFlowSampleSource(CSrcFlow *po_Flow);
+    virtual ~CFlowSampleSource();
+    virtual void fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End);
     CSrcFlow *m_poFlow;
 };
 
-class CUnknown0048E5A0
+class CRingBuffer
 {
 public:
-    CUnknown0048E5A0(void);
-    ~CUnknown0048E5A0();
-    unsigned int FUN_0048E630(void **p_pvData);
-    void FUN_0048E680(unsigned int uiSize);
-    unsigned int FUN_0048E6D0(void **p_pvData);
-    void FUN_0048E740(unsigned int uiSize);
-    bool FUN_0048E790(void);
+    CRingBuffer(void);
+    ~CRingBuffer();
+    unsigned int f_uiGetWritePlace(void **p_pvData);
+    void f_vDataWritten(unsigned int uiSize);
+    unsigned int f_uiGetReadPlace(void **p_pvData);
+    void f_vDataRead(unsigned int uiSize);
+    bool f_bIsBufferFull(void);
     CCritSect    m_oCritSect;
     char        *m_pcBuffer;
     char        *m_pcRead;
@@ -79,39 +79,39 @@ public:
     char        *m_pcEnd;
 };
 
-class CUnknown0048E7B0 : public CUnknown00584760, public CUnknown0058476C, public CNotifTarget
+class CSampleAhead : public CSampleDest, public CSampleSource, public CNotifTarget
 {
 public:
-    CUnknown0048E7B0(void);
-    ~CUnknown0048E7B0();
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
-    virtual void fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End);
+    CSampleAhead(void);
+    ~CSampleAhead();
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput);
+    virtual void fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    void FUN_0048EA10(void);
-    void FUN_0048EA50(void);
-    bool FUN_0048EAD0(void);
-    void FUN_0048EAF0(void);
-    CUnknown0048E5A0  m_oRing;
+    void f_vStartAhead(void);
+    void f_vFillAhead(void);
+    bool f_bIsReady(void);
+    void f_vStopAhead(void);
+    CRingBuffer  m_oRing;
     CTimer            m_oTimer;
-    sUnknown0047DA30  m_oFormat;
+    tdstSampleFormat  m_oFormat;
     CNotifTarget     *m_poTarget;
-    CUnknown0058476C *m_poSource;
-    unsigned int      m_uiUnknown50;
+    CSampleSource *m_poSource;
+    unsigned int      m_uiSourceOutput;
     bool              m_bEnd;
-    bool              m_bUnknown55;
+    bool              m_bDataRead;
 };
 
-class CUnknown0048E4E0 : public CUnknown0058476C, public CUnknown00584760
+class CSampleDump : public CSampleSource, public CSampleDest
 {
 public:
-    CUnknown0048E4E0(void);
-    ~CUnknown0048E4E0();
-    virtual void fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End);
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
+    CSampleDump(void);
+    ~CSampleDump();
+    virtual void fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End);
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput);
     CStdFileDestFlow  m_oFile;
-    unsigned int      m_uiUnknown24;
+    unsigned int      m_uiSourceOutput;
     bool              m_bWrite;
-    CUnknown0058476C *m_poSource;
+    CSampleSource *m_poSource;
 };
 
 struct CMarkerNotifInfo
@@ -122,27 +122,27 @@ struct CMarkerNotifInfo
 };
 typedef smultimap_class<unsigned int, CMarkerNotifInfo, less<unsigned int> > tdoMarkers;
 
-class CUnknown00486080 : public CUnknown00584760, public CUnknown0058476C
+class CSampleMarkers : public CSampleDest, public CSampleSource
 {
 public:
-    CUnknown00486080(void);
-    ~CUnknown00486080();
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
-    virtual void fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End);
-    sUnknown0047D810 FUN_004864D0(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End, unsigned int uiNbSamples, void *pv_Data);
-    void FUN_00486590(unsigned int uiPos, CNotifTarget *po_Target, void *pv_Param);
-    void FUN_00486720(CNotifTarget *po_Target, void *pv_Param);
-    void FUN_00486740(tdoMarkers o_Markers);
-    void FUN_00486880(void);
-    void FUN_004A6360(unsigned int uiPos);
+    CSampleMarkers(void);
+    ~CSampleMarkers();
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput);
+    virtual void fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End);
+    tdstSampleBlock f_stGetPart(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End, unsigned int uiNbSamples, void *pv_Data);
+    void f_vAddMarker(unsigned int uiPos, CNotifTarget *po_Target, void *pv_Param);
+    void f_vSetEndTarget(CNotifTarget *po_Target, void *pv_Param);
+    void f_vSetMarkers(tdoMarkers o_Markers);
+    void f_vClearMarkers(void);
+    void f_vSetMarkerPos(unsigned int uiPos);
     unsigned int f_uiGetPos(void);
     unsigned int      m_uiPos;
-    unsigned int      m_uiUnknownC;
+    unsigned int      m_uiSourceOutput;
     tdoMarkers        m_oMarkers;
     tdoMarkers        m_oReached;
     spair<CNotifTarget *, void *> m_oEnd;
     bool              m_bBegin;
-    CUnknown0058476C *m_poSource;
+    CSampleSource *m_poSource;
 };
 }
 

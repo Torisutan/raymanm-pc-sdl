@@ -1,17 +1,17 @@
-#include "SND/sndcunknown00464330.hpp"
+#include "SND/sndcclassregistration.hpp"
 #include "SND/sndclink.hpp"
 
 /* 0x00464340 */
-CUnknown00464330 &CUnknown00464330::FUN_00464340(void)
+CClassRegistration &CClassRegistration::fs_roGetInst(void)
 {
-    static CUnknown00464330 o_Inst;
+    static CClassRegistration o_Inst;
     return o_Inst;
 }
 
 /* 0x00464390 */
-bool CUnknown00464330::FUN_00464390(void)
+bool CClassRegistration::f_bRegisterClasses(void)
 {
-    if (m_bUnknown00)
+    if (m_bRegistered)
     {
         new CProgramResData;
         new CActorResData;

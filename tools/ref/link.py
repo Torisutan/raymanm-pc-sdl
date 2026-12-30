@@ -30,7 +30,7 @@ DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DD_USE_LIPS
 NO_EH = {"netgame.cpp", "netgamehostapi.cpp", "netgameshareapi.cpp", "netgamelanapi.cpp"}
 VC6_STL = {"netgameshare.cpp", "netgameshareapi.cpp"}
 # What the original leaves undefined and a LAN run would depend on: whatever was in memory (docs/BUGS.md)
-DEFINED = [("src/NET/netsharedvar.cpp", "m_iUnknown1C(0), m_bUnknown21(true)", "m_iUnknown1C(0), m_bUnknown20(false), m_bUnknown21(true)"),
+DEFINED = [("src/NET/netsharedvar.cpp", "m_iUnknown1C(0), m_bUnknown21(true)", "m_iUnknown1C(0), m_bToDelete(false), m_bUnknown21(true)"),
            ("src/AI/DsgMem.c", "ret=p_fn_ucGetDsgVar((void *) M_ARRAY_ELEMENT(p_stArray,ucIndex),0,p_stGetSetParam);",
             "{ static C_TypeOfVector stNoElement; ret=p_fn_ucGetDsgVar(ucIndex < M_ARRAY_SIZE(p_stArray) ? "
             "(void *) M_ARRAY_ELEMENT(p_stArray,ucIndex) : (void *) &stNoElement,0,p_stGetSetParam); }")]

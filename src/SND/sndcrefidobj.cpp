@@ -7,7 +7,7 @@ const CClassInfo &usnd::CRefIdObj::ms_oClassInfo = fs_roGetPrivateClassInfo();
 /* 0x0047BFE0 */
 const CClassInfo &usnd::CRefIdObj::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CRefIdObj", &CIdObj::fs_roGetPrivateClassInfo(), sizeof(CRefIdObj), 1, 0, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CRefIdObj", &CIdObj::fs_roGetPrivateClassInfo(), sizeof(CRefIdObj), 1, 0, 0);
 
     return *po_Info;
 }

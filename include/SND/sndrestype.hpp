@@ -13,13 +13,13 @@ namespace usnd
 class CCmdDescr
 {
 public:
-    CCmdDescr(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
+    CCmdDescr(unsigned int uiId, const sstring &ro_Declaration, bool bPrivate);
     CCmdDescr(const CCmdDescr &ro_Command);
     unsigned int f_uiGetId(void) const { return m_uiId; }
-    bool f_bGetUnknown10(void) const { return m_bUnknown10; }
+    bool f_bIsPrivate(void) const { return m_bPrivate; }
     unsigned int m_uiId;
     sstring      m_oDeclaration;
-    bool         m_bUnknown10;
+    bool         m_bPrivate;
 };
 
 typedef slist<const CCmdDescr *> CCmdDescrList;
@@ -37,12 +37,12 @@ class CCmdInterface
 {
 public:
     CCmdInterface(const sstring &ro_Name);
-    void f_vAddCommand(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
-    void FUN_004828E0(const CCmdDescr &ro_Command);
+    void f_vAddCommand(unsigned int uiId, const sstring &ro_Declaration, bool bPrivate);
+    void f_vInsertCommand(const CCmdDescr &ro_Command);
     void f_vInsertInterface(const CCmdInterface &ro_Interface);
-    void FUN_00482A00(CCmdDescrList &ro_List) const;
-    void FUN_00482A80(CCmdDescrList &ro_List) const;
-    const CCmdInterface *FUN_00482B00(const sstring &ro_Name) const;
+    void f_vGetPublicCommands(CCmdDescrList &ro_List) const;
+    void f_vGetPrivateCommands(CCmdDescrList &ro_List) const;
+    const CCmdInterface *f_poFindInterface(const sstring &ro_Name) const;
 
     mutable CCmdDescrMap     m_oCommands;
     mutable CInterfaceMap    m_oInterfaces;
@@ -59,7 +59,7 @@ public:
     ~CStdCmdInterfaces();
     static CStdCmdInterfaces &fs_roGetInst(void);
     CCmdInterface *f_poGetInterface(const sstring &ro_Name);
-    void FUN_00484280(const CCmdInterface &ro_Interface);
+    void f_vAddInterface(const CCmdInterface &ro_Interface);
     CStdInterfaceMap m_oInterfaces;
 };
 
@@ -128,10 +128,10 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    void FUN_00472110(const CUUID &ro_Id);
-    void FUN_00472250(CVarData *po_Data, const sstring &ro_Name);
-    void FUN_004723D0(void);
-    void FUN_004A5F20(CVarAccess *po_VarAccess);
+    void f_vAddProgram(const CUUID &ro_Id);
+    void f_vAddVar(CVarData *po_Data, const sstring &ro_Name);
+    void f_vClearVars(void);
+    void f_vDeclareVars(CVarAccess *po_VarAccess);
     bool          m_b3D;
     CProgramSet   m_oPrograms;
     CVarDataMap   m_oVars;
@@ -154,22 +154,22 @@ public:
     static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
-    unsigned int FUN_00473D30(void) const;
-    bool FUN_00473D50(void);
-    void FUN_00473DB0(const CUUID &ro_Id);
+    unsigned int f_uiGetDataSize(void) const;
+    bool f_bAllocData(void);
+    void f_vAddReferencedRes(const CUUID &ro_Id);
     CProgramHdr             m_oHdr;
-    slist< CIdObjPtr<CResData> > m_oUnknownEC;
-    bool                    m_bUnknownF0;
+    slist< CIdObjPtr<CResData> > m_oReferencedRes;
+    bool                    m_bDataAllocated;
     unsigned char          *m_p_ucData;
 };
 
-class CUnknown006271E4
+class CResDataNotifTarget
 {
 public:
-    virtual void fv_vUnknown0(CResData &ro_ResData, CResObj *po_ResObj) = 0;
+    virtual void fv_vResObjCreated(CResData &ro_ResData, CResObj *po_ResObj) = 0;
 };
 }
 
-extern usnd::CUnknown006271E4 *DAT_006271E4;
+extern usnd::CResDataNotifTarget *g_poResDataNotifTarget;
 
 #endif

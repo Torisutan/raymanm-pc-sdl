@@ -7,7 +7,7 @@ const CClassInfo &usnd::CPCWaveFileIdObj::ms_oClassInfo = fs_roGetPrivateClassIn
 /* 0x00470080 */
 const CClassInfo &usnd::CPCWaveFileIdObj::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CPCWaveFileIdObj", &CWaveFileIdObj::fs_roGetPrivateClassInfo(), sizeof(CPCWaveFileIdObj), 1, fs_poCreateObj, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CPCWaveFileIdObj", &CWaveFileIdObj::fs_roGetPrivateClassInfo(), sizeof(CPCWaveFileIdObj), 1, fs_poCreateObj, 0);
 
     return *po_Info;
 }
@@ -19,7 +19,7 @@ CRTTIClass *usnd::CPCWaveFileIdObj::fs_poCreateObj(void)
 }
 
 /* 0x004701E0 */
-usnd::CPCWaveFileIdObj::CPCWaveFileIdObj(void) : m_poUnknown40(NULL)
+usnd::CPCWaveFileIdObj::CPCWaveFileIdObj(void) : m_poPCSample(NULL)
 {
     m_poEdiWaveFile = new CWaveFile;
 }
@@ -33,10 +33,10 @@ const CClassInfo &usnd::CPCWaveFileIdObj::fv_roGetClassInfo(void) const
 /* 0x00470280 */
 usnd::CPCWaveFileIdObj::~CPCWaveFileIdObj()
 {
-    if (m_poUnknown40)
+    if (m_poPCSample)
     {
-        delete m_poUnknown40;
-        m_poUnknown40 = NULL;
+        delete m_poPCSample;
+        m_poPCSample = NULL;
     }
 }
 
@@ -44,25 +44,25 @@ usnd::CPCWaveFileIdObj::~CPCWaveFileIdObj()
 void usnd::CPCWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CWaveFileIdObj::fv_vReadFromFlow(ro_Flow);
-    if (!m_bUnknown15 && !CFlowContext::fs_poGetFlowContext(ro_Flow)->f_bInEditor())
+    if (!m_bStreamed && !CFlowContext::fs_poGetFlowContext(ro_Flow)->f_bInEditor())
     {
         CEdiWaveFile *po_Edi = f_poGetEdiWaveFile();
         const tdstWaveFormat *p_stFormat = po_Edi->m_p_stFormat;
-        CUnknown0047E660 o_Flow(po_Edi->m_pvData, po_Edi->m_uiSize);
-        sUnknown0047DA30 st_Format(sUnknown0047DA30::ms_iUnknown00583F74, (unsigned char)p_stFormat->m_uwNbChannels, p_stFormat->m_uiFrequency, (unsigned char)p_stFormat->m_uwNbBits, p_stFormat->m_uwNbBlockBytes);
-        CUnknown00584770 *po_Source = NULL;
-        CUnknown0047DA30 *po_Sample = NULL;
+        CMemSrcFlow o_Flow(po_Edi->m_pvData, po_Edi->m_uiSize);
+        tdstSampleFormat st_Format(tdstSampleFormat::ms_c_iPCM, (unsigned char)p_stFormat->m_uwNbChannels, p_stFormat->m_uiFrequency, (unsigned char)p_stFormat->m_uwNbBits, p_stFormat->m_uwNbBlockBytes);
+        CDeletableSampleSource *po_Source = NULL;
+        CPCStaticSample *po_Sample = NULL;
 
-        if (p_stFormat->m_uwFormat == sUnknown0047DA30::ms_iUnknown00583F74)
+        if (p_stFormat->m_uwFormat == tdstSampleFormat::ms_c_iPCM)
         {
             unsigned int uiNbSamples = po_Edi->m_uiSize / st_Format.m_uwNbBlockBytes;
 
-            po_Source = new CUnknown0047D990(&o_Flow);
-            po_Sample = new CUnknown0047DA30(uiNbSamples, st_Format);
+            po_Source = new CFlowSampleSource(&o_Flow);
+            po_Sample = new CPCStaticSample(uiNbSamples, st_Format);
         }
-        po_Sample->fv_vUnknown0(po_Source, 0, 0);
-        po_Sample->fv_bUnknown48();
-        m_poUnknown40 = po_Sample;
+        po_Sample->fv_vSetSource(po_Source, 0, 0);
+        po_Sample->fv_bLoadSamples();
+        m_poPCSample = po_Sample;
         delete po_Source;
     }
 }

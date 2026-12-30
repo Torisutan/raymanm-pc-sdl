@@ -23,7 +23,7 @@ double dB[128] =
 };
 
 /* 0x0046CD60 */
-void FUN_0046CD60(char *sz_Buffer, int s32_Value)
+void fn_vIntToText(char *sz_Buffer, int s32_Value)
 {
     if (s32_Value == 0)
     {
@@ -120,7 +120,7 @@ unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value)
 }
 
 /* 0x0046CF80 */
-unsigned char FUN_0046CF80(const char *sz_Name)
+unsigned char fn_bDeleteGlobalVar(const char *sz_Name)
 {
     CGlobalVarAccess &ro_GlobVar = CGlobalVarAccess::fs_roGetInst();
     unsigned char b_Answer = ro_GlobVar.fv_poGetVar(sz_Name) != NULL;
@@ -129,7 +129,7 @@ unsigned char FUN_0046CF80(const char *sz_Name)
     {
         usnd::sstring o_Name(sz_Name);
 
-        ro_GlobVar.FUN_0046F430(o_Name);
+        ro_GlobVar.f_bDeleteVar(o_Name);
     }
     return b_Answer;
 }
@@ -147,19 +147,19 @@ unsigned char fn_bGetVolumeLineModifierString(int s32_LineId, char *sz_Buffer, i
 }
 
 /* 0x0046D0B0 */
-unsigned char FUN_0046D0B0(int s32_Value, usnd::sstring &ro_Name, const usnd::sstring &ro_Prefix)
+unsigned char fn_bMakeVarName(int s32_Value, usnd::sstring &ro_Name, const usnd::sstring &ro_Prefix)
 {
     char ch_Buffer[256];
 
-    FUN_0046CD60(ch_Buffer, s32_Value);
+    fn_vIntToText(ch_Buffer, s32_Value);
     ro_Name = ro_Prefix + usnd::sstring(ch_Buffer);
     return 1;
 }
 
 /* 0x0046D310 */
-unsigned char FUN_0046D310(int s32_Value, usnd::sstring &ro_Name)
+unsigned char fn_bMakeVolumeVarName(int s32_Value, usnd::sstring &ro_Name)
 {
     static usnd::sstring o_Prefix("sound  modifier = ");
 
-    return FUN_0046D0B0(s32_Value, ro_Name, o_Prefix);
+    return fn_bMakeVarName(s32_Value, ro_Name, o_Prefix);
 }

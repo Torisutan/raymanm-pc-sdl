@@ -3,18 +3,18 @@
 using namespace usnd;
 
 /* 0x0047E660 */
-usnd::CUnknown0047E660::CUnknown0047E660(const void *pv_Data, unsigned int uiSize) : m_uiPos(0), m_uiSize(uiSize), m_pcData((const char *)pv_Data)
+usnd::CMemSrcFlow::CMemSrcFlow(const void *pv_Data, unsigned int uiSize) : m_uiPos(0), m_uiSize(uiSize), m_pcData((const char *)pv_Data)
 {
 }
 
 /* 0x0047E6D0 */
-unsigned int usnd::CUnknown0047E660::fv_uiGetPos(void)
+unsigned int usnd::CMemSrcFlow::fv_uiGetPos(void)
 {
     return m_uiPos;
 }
 
 /* 0x0047E6E0 */
-unsigned int usnd::CUnknown0047E660::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
+unsigned int usnd::CMemSrcFlow::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
 {
     int iPos;
 
@@ -38,7 +38,7 @@ unsigned int usnd::CUnknown0047E660::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
 }
 
 /* 0x0047E740 */
-unsigned int usnd::CUnknown0047E660::fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount)
+unsigned int usnd::CMemSrcFlow::fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount)
 {
     unsigned int uiTotal = uiSize * uiCount;
 
@@ -55,7 +55,7 @@ unsigned int usnd::CUnknown0047E660::fv_uiRead(void *pv_Data, unsigned int uiSiz
 }
 
 /* 0x0047E7A0 */
-bool usnd::CUnknown0047E660::fv_bIsEnd(void)
+bool usnd::CMemSrcFlow::fv_bIsEnd(void)
 {
     return m_uiPos >= m_uiSize;
 }

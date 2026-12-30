@@ -1,6 +1,6 @@
 #include "SND/sndceventactormap.hpp"
 
-extern unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context);
+extern unsigned char fn_bCanBePlayed(const CResData &ro_ResData, CActorProgramContext &ro_Context);
 
 #include "SND/sndcobjectvartypes.hpp"
 #include <math.h>
@@ -20,7 +20,7 @@ CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_Ac
     mpoVolumeModifier = (TTypedVar<float> *)ro_FloatType.fv_poCreateVar(sstring("Vol"), NULL);
     mpoPitchModifier = (TTypedVar<float> *)ro_FloatType.fv_poCreateVar(sstring("Pitch"), NULL);
 
-    CVarAccess &ro_Vars = *mpoActorObj->FUN_004649C0().f_poGetVarAccess08();
+    CVarAccess &ro_Vars = *mpoActorObj->f_roGetProgramContext().f_poGetVarAccess08();
     static const sstring o_CurrentPart("oCurrentPart");
     static const sstring o_Wave("Wave");
     static const sstring o_TransitionMode("iTransitionMode");
@@ -36,9 +36,9 @@ CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_Ac
 
     po_ThemeCount->f_vSetValue(0);
     po_SwitchMaterial->f_vSetValue(0);
-    po_SwitchMaterial->f_vAddNotifTarget(FUN_00476130());
+    po_SwitchMaterial->f_vAddNotifTarget(fn_roGetEventVarNotifTarget());
     po_ThemePlaying->f_vSetValue(false);
-    FUN_00476180().FUN_00476260(po_SwitchMaterial, this);
+    fn_roGetEventActorMap().f_ucAddEvent(po_SwitchMaterial, this);
 
     mpoActorObj->m_oVolModifier.fv_vAddModifier(mpoActorType->mroVolumeModifier, 1.0f);
     if (meExtraCoeff)
@@ -51,7 +51,7 @@ CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_Ac
 
     if (!mpoActorType->mstIActor.pfnInfo(ms32ACPObjectId, ms32ACPChannelId, ch_Info, 1023))
         strcpy(ch_Info, "No Info");
-    po_ActorObj->FUN_00464D80(sstring(ch_Info));
+    po_ActorObj->f_vSetInfo(sstring(ch_Info));
     if (ms32ACPObjectId != -1)
     {
         mpoActorType->mstIActor.pfnRollOff(ms32ACPObjectId, ms32ACPChannelId, &mstRollOff);
@@ -66,7 +66,7 @@ CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_Ac
 /* 0x00467560 */
 CExtraEventActor::~CExtraEventActor()
 {
-    CEventActorMap &ro_Actors = FUN_00476180();
+    CEventActorMap &ro_Actors = fn_roGetEventActorMap();
     CEventActorMap::iterator it;
 
     for (it = ro_Actors.begin(); it != ro_Actors.end(); it++)
@@ -83,7 +83,7 @@ CExtraEventActor::~CExtraEventActor()
 }
 
 /* 0x004675F0 */
-CRolloffParam FUN_004675F0(const RollOffParam &ro_RollOff)
+CRolloffParam fn_oConvertRollOff(const RollOffParam &ro_RollOff)
 {
     float f_Saturation = (double)ro_RollOff.rDistSatur / 65536.0f;
     float f_Stabilisation = (double)ro_RollOff.rDistBackGround / 65536.0f;
@@ -109,7 +109,7 @@ unsigned char CExtraEventActor::mfn_bApplyRollOff(void)
     {
         if (stRollOff.rDistBackGround != mstRollOff.rDistBackGround || stRollOff.rDistSatur != mstRollOff.rDistSatur)
         {
-            CRolloffParam o_RollOff = FUN_004675F0(stRollOff);
+            CRolloffParam o_RollOff = fn_oConvertRollOff(stRollOff);
 
             mpoActorObj->fv_vExecCmd(0x44C, &o_RollOff);
             mstRollOff.rDistBackGround = stRollOff.rDistBackGround;
@@ -154,7 +154,7 @@ unsigned char CExtraEventActor::mfn_bApplySectorActivation(void)
 unsigned char CExtraEventActor::mfn_bApplyAllParams(unsigned char bForce)
 {
     unsigned char b_Answer = 1;
-    CActorProgramContext &ro_Context = mpoActorObj->FUN_004649C0();
+    CActorProgramContext &ro_Context = mpoActorObj->f_roGetProgramContext();
 
     if (ms32RefreshChannel == 0)
     {
@@ -233,21 +233,21 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
     po_ResData = ro_EventResData.m_oTargetRes;
     if (po_ResData)
     {
-        CActorProgramContext &ro_Context = mpoActorObj->FUN_004649C0();
+        CActorProgramContext &ro_Context = mpoActorObj->f_roGetProgramContext();
 
-        if (FUN_00467CB0(*po_ResData, ro_Context))
+        if (fn_bCanBePlayed(*po_ResData, ro_Context))
         {
             usnd::sstring o_Name;
             CResObj *po_ResObj = po_ResData->fv_poCreateResObj();
 
-            if (po_ResObj && FUN_0046D310(s32_EventId, o_Name))
+            if (po_ResObj && fn_bMakeVolumeVarName(s32_EventId, o_Name))
             {
                 ro_Context.fv_vAddRunningObj(*po_ResObj, o_Name, 0, NULL);
                 if (ro_EventResData.m_eEventType != 6)
                 {
                     po_ResObj->fv_vExecCmd(0, NULL);
                     if (pfn_Proc)
-                        CLinkCallbackResObjCont::mfn_roGetInstance().FUN_0046D910(*mpoActorObj, *po_ResObj, s32_EventId, pfn_Proc);
+                        CLinkCallbackResObjCont::mfn_roGetInstance().mfn_poAddCallback(*mpoActorObj, *po_ResObj, s32_EventId, pfn_Proc);
                 }
                 else
                 {
@@ -282,7 +282,7 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
 }
 
 /* 0x00467CB0 */
-unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context)
+unsigned char fn_bCanBePlayed(const CResData &ro_ResData, CActorProgramContext &ro_Context)
 {
     const CClassInfo &ro_ClassInfo = ro_ResData.fv_roGetClassInfo();
     unsigned char b_Answer = 1;
@@ -321,7 +321,7 @@ unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID &ro_Id)
     usnd::slist<CResObj *>::iterator it;
     unsigned char b_Answer = 0;
 
-    mpoActorObj->FUN_004649C0().fv_uiGetAllRunningObjs(o_ResObjs);
+    mpoActorObj->f_roGetProgramContext().fv_uiGetAllRunningObjs(o_ResObjs);
     for (it = o_ResObjs.begin(); it != o_ResObjs.end(); it++)
     {
         CResObj *po_ResObj = *it;

@@ -3,7 +3,7 @@
 
 using namespace usnd;
 
-static float gs_a_fUnknown005B1E00[128] =
+static float gs_a_fdBOfInt[128] =
 {
     -1e+02f, -42.16f, -36.32f, -32.84f, -30.35f, -28.41f, -26.82f, -25.47f,
     -24.31f, -23.27f, -22.35f, -21.52f, -20.75f, -20.05f, -19.4f, -18.8f,
@@ -24,19 +24,19 @@ static float gs_a_fUnknown005B1E00[128] =
 };
 
 /* 0x0046ED90 */
-float FUN_0046ED90(int iValue)
+float fn_fIntTodB(int iValue)
 {
-    return gs_a_fUnknown005B1E00[iValue];
+    return gs_a_fdBOfInt[iValue];
 }
 
 /* 0x0046EDA0 */
-int FUN_0046EDA0(float fVolume)
+int fn_idBToInt(float fVolume)
 {
     int iResult = 127;
 
     for (int i = 0; i < 127; i++)
     {
-        if (fVolume < gs_a_fUnknown005B1E00[i + 1])
+        if (fVolume < gs_a_fdBOfInt[i + 1])
         {
             iResult = i;
             break;
@@ -58,9 +58,9 @@ float usnd::CRolloffParam::f_fGetVolumeFromDistance(float fDistance)
         return m_fStabilisationVolume;
     fVolume = m_fStabilisationVolume;
 
-    int iMin = FUN_0046EDA0(fVolume);
+    int iMin = fn_idBToInt(fVolume);
 
-    return FUN_0046ED90(((double)m_fStabilisationDistance - fDistance) / ((double)m_fStabilisationDistance - m_fSaturationDistance) * (127 - iMin) + iMin);
+    return fn_fIntTodB(((double)m_fStabilisationDistance - fDistance) / ((double)m_fStabilisationDistance - m_fSaturationDistance) * (127 - iMin) + iMin);
 }
 
 /* 0x0046EE90 */

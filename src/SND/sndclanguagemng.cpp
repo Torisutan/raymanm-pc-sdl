@@ -4,7 +4,7 @@
 using namespace usnd;
 
 /* 0x0047A890 */
-CLanguageMng &DAT_006271AC = SND_M_LookupSingleInst(CLanguageMng);
+CLanguageMng &gs_roLanguageMngInst = SND_M_LookupSingleInst(CLanguageMng);
 
 /* 0x0047A900 */
 usnd::CLanguageMng::CLanguageMng(void) : m_uiCurrentLanguage('en  ')

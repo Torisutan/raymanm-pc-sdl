@@ -11,7 +11,7 @@ usnd::CActorModifiers::CActorModifiers(CActorObj *po_Actor, float fValue) : m_po
 usnd::CActorModifiers::~CActorModifiers()
 {
     for (CModifierMap::iterator it = m_oModifiers.begin(); it != m_oModifiers.end(); ++it)
-        (*it).second.m_poVar->FUN_00476870(*this);
+        (*it).second.m_poVar->f_vRemoveNotifTarget(*this);
 }
 
 /* 0x004759D0 */
@@ -25,7 +25,7 @@ void usnd::CActorModifiers::fv_vAddModifier(TTypedVar<float> &ro_Var, float fCoe
 /* 0x00475B10 */
 void usnd::CActorModifiers::fv_vRemoveModifier(TTypedVar<float> &ro_Var)
 {
-    ro_Var.FUN_00476870(*this);
+    ro_Var.f_vRemoveNotifTarget(*this);
     m_oModifiers.erase(&ro_Var);
     fv_vRecomputeResult();
 }

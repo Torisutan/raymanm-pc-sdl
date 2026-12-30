@@ -7,7 +7,7 @@ const CClassInfo &usnd::CPCWavResData::ms_oClassInfo = fs_roGetPrivateClassInfo(
 /* 0x0046F9C0 */
 const CClassInfo &usnd::CPCWavResData::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CPCWavResData", &CWavResData::fs_roGetPrivateClassInfo(), sizeof(CPCWavResData), 2, fs_poCreateObj, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CPCWavResData", &CWavResData::fs_roGetPrivateClassInfo(), sizeof(CPCWavResData), 2, fs_poCreateObj, 0);
 
     return *po_Info;
 }
@@ -19,7 +19,7 @@ CRTTIClass *usnd::CPCWavResData::fs_poCreateObj(void)
 }
 
 /* 0x0046FB20 */
-usnd::CPCWavResData::CPCWavResData(void) : m_iUnknown50(0), m_poUnknown54(NULL)
+usnd::CPCWavResData::CPCWavResData(void) : m_iNbResObjs(0), m_poSample(NULL)
 {
 }
 
@@ -32,7 +32,7 @@ const CClassInfo &usnd::CPCWavResData::fv_roGetClassInfo(void) const
 /* 0x0046FB70 */
 usnd::CPCWavResData::~CPCWavResData()
 {
-    FUN_0046FF90();
+    f_vFreeSample();
     if (!(CUUID::ms_NULL == m_oWaveFile.f_roGetId()))
     {
         delete (CWaveFileIdObj *)m_oWaveFile;
@@ -47,69 +47,69 @@ CResObj *usnd::CPCWavResData::fv_poCreateResObj(void)
     CWaveFileIdObj *po_File = m_oWaveFile;
 
     if (!po_File)
-        po_Obj = new CUnknown0047D610(*this);
-    else if (!po_File->m_bUnknown15)
+        po_Obj = new CPCEmptyWavResObj(*this);
+    else if (!po_File->m_bStreamed)
     {
-        if (!m_poUnknown54)
-            FUN_0046FD30();
-        m_iUnknown50++;
-        po_Obj = new CUnknown0047D480(*this);
+        if (!m_poSample)
+            f_vLoadSample();
+        m_iNbResObjs++;
+        po_Obj = new CPCStaticWavResObj(*this);
     }
     else
         po_Obj = new CPCStreamWavResObj(*this);
-    if (DAT_006271E4)
-        DAT_006271E4->fv_vUnknown0(*this, po_Obj);
+    if (g_poResDataNotifTarget)
+        g_poResDataNotifTarget->fv_vResObjCreated(*this, po_Obj);
     return po_Obj;
 }
 
 /* 0x0046FD20 */
-void usnd::CPCWavResData::FUN_0046FD20(CResObj *po_Obj)
+void usnd::CPCWavResData::f_vResObjDestroyed(CResObj *po_Obj)
 {
-    m_iUnknown50--;
+    m_iNbResObjs--;
 }
 
 /* 0x0046FD30 */
-void usnd::CPCWavResData::FUN_0046FD30(void)
+void usnd::CPCWavResData::f_vLoadSample(void)
 {
     CPCWaveFileIdObj *po_File = (CPCWaveFileIdObj *)(CWaveFileIdObj *)m_oWaveFile;
 
-    CUnknown0047DA30 *po_Shared = po_File->m_poUnknown40;
+    CPCStaticSample *po_Shared = po_File->m_poPCSample;
 
     if (po_Shared)
     {
-        m_poUnknown54 = po_Shared;
-        if (m_bUnknown2C)
-            po_Shared->FUN_0047E610();
-        po_File->m_poUnknown40 = NULL;
+        m_poSample = po_Shared;
+        if (m_bLoop)
+            po_Shared->f_vSetLoop();
+        po_File->m_poPCSample = NULL;
         return;
     }
 
     CEdiWaveFile *po_Edi = ((CWaveFileIdObj *)m_oWaveFile)->f_poGetEdiWaveFile();
     const tdstWaveFormat *p_stFormat = po_Edi->m_p_stFormat;
-    CUnknown0047E660 o_Flow(po_Edi->m_pvData, po_Edi->m_uiSize);
-    sUnknown0047DA30 st_Format(sUnknown0047DA30::ms_iUnknown00583F74, (unsigned char)p_stFormat->m_uwNbChannels, p_stFormat->m_uiFrequency, (unsigned char)p_stFormat->m_uwNbBits, p_stFormat->m_uwNbBlockBytes);
+    CMemSrcFlow o_Flow(po_Edi->m_pvData, po_Edi->m_uiSize);
+    tdstSampleFormat st_Format(tdstSampleFormat::ms_c_iPCM, (unsigned char)p_stFormat->m_uwNbChannels, p_stFormat->m_uiFrequency, (unsigned char)p_stFormat->m_uwNbBits, p_stFormat->m_uwNbBlockBytes);
 
-    if (p_stFormat->m_uwFormat == sUnknown0047DA30::ms_iUnknown00583F74)
+    if (p_stFormat->m_uwFormat == tdstSampleFormat::ms_c_iPCM)
     {
         unsigned int uiNbSamples = po_Edi->m_uiSize / st_Format.m_uwNbBlockBytes;
-        CUnknown0047D990 o_Source(&o_Flow);
-        CUnknown0047DA30 *po_Sample = new CUnknown0047DA30(uiNbSamples, st_Format);
+        CFlowSampleSource o_Source(&o_Flow);
+        CPCStaticSample *po_Sample = new CPCStaticSample(uiNbSamples, st_Format);
 
-        if (m_bUnknown2C)
-            po_Sample->FUN_0047E610();
-        po_Sample->fv_vUnknown0(&o_Source, 0, 0);
-        po_Sample->fv_bUnknown48();
-        m_poUnknown54 = po_Sample;
+        if (m_bLoop)
+            po_Sample->f_vSetLoop();
+        po_Sample->fv_vSetSource(&o_Source, 0, 0);
+        po_Sample->fv_bLoadSamples();
+        m_poSample = po_Sample;
     }
 }
 
 /* 0x0046FF90 */
-void usnd::CPCWavResData::FUN_0046FF90(void)
+void usnd::CPCWavResData::f_vFreeSample(void)
 {
-    if (m_poUnknown54)
+    if (m_poSample)
     {
-        delete m_poUnknown54;
-        m_poUnknown54 = NULL;
+        delete m_poSample;
+        m_poSample = NULL;
     }
 }
 

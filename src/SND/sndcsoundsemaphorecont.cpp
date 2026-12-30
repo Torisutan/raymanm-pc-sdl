@@ -80,7 +80,7 @@ unsigned char CSoundSemaphoreCont::mfn_bSynchroSoundSemaphore(void)
             }
         }
         for (itHandle = o_Handles.begin(); itHandle != o_Handles.end(); itHandle++)
-            po_Channel->FUN_0046C6F0(*itHandle);
+            po_Channel->mfn_bRemoveHandle(*itHandle);
     }
     return 1;
 }

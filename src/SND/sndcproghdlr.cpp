@@ -30,7 +30,7 @@ void usnd::CProgHdlr::fv_vNotify(void *pv_Sender, void *pv_Param)
 }
 
 /* 0x0049A5A0 */
-void usnd::CProgHdlr::fv_vUnknown1(void *pv_Sender, void *pv_Param)
+void usnd::CProgHdlr::fv_vNotCalled(void *pv_Sender, void *pv_Param)
 {
     CResObj *po_ResObj = f_poGetResObj();
 

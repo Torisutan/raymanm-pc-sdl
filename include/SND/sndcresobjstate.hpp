@@ -25,7 +25,7 @@ public:
     CResObjState(void);
     ~CResObjState();
     void f_vScanAvailableCommands(void);
-    char FUN_00482290(void);
+    char f_bIsPlaying(void);
     void f_vInvalidate(void);
     void f_vSetValue(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent);
     void f_vIsolate(void);
@@ -36,9 +36,9 @@ public:
     unsigned int  m_uiInstanceId;
     bool          m_bPlayable;
     bool          m_bRes2D;
-    char          m_bUnknown16;
+    char          m_b3D;
     bool          m_bRes3D;
-    bool          m_bUnknown18;
+    bool          m_bSet2DTogether;
     bool          m_bParentCmds;
     CResObjState *m_poNext;
     CResObjState *m_poPrev;

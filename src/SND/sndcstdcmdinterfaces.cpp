@@ -13,13 +13,13 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
         o_Interface.f_vAddCommand(2, "void Pause()", false);
         o_Interface.f_vAddCommand(3, "void Resume()", false);
         o_Interface.f_vAddCommand(4, "bool bIsPlaying()", false);
-        FUN_00484280(o_Interface);
+        f_vAddInterface(o_Interface);
     }
     {
         CCmdInterface o_Interface("EventTarget");
 
         o_Interface.f_vAddCommand(5, "void SendEvent(string)", false);
-        FUN_00484280(o_Interface);
+        f_vAddInterface(o_Interface);
     }
     {
         CCmdInterface o_Interface("Res2D");
@@ -34,7 +34,7 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
         o_Interface.f_vAddCommand(13, "float fGetPan()", false);
         o_Interface.f_vAddCommand(14, "void vSet2DParams(float,float,float,float)", false);
         o_Interface.f_vAddCommand(15, "void vCommitDeferredSettings()", false);
-        FUN_00484280(o_Interface);
+        f_vAddInterface(o_Interface);
     }
     {
         CCmdInterface o_Interface("Res3D");
@@ -45,7 +45,7 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
         o_Interface.f_vAddCommand(19, "void GetSpeed(out float, out float, out float)", false);
         o_Interface.f_vAddCommand(20, "void SetOrientation(float,float,float,float,float,float)", false);
         o_Interface.f_vAddCommand(21, "void GetOrientation(out float,out float,out float,out float,out float,out float)", false);
-        FUN_00484280(o_Interface);
+        f_vAddInterface(o_Interface);
     }
 }
 
@@ -71,7 +71,7 @@ CCmdInterface *usnd::CStdCmdInterfaces::f_poGetInterface(const sstring &ro_Name)
 }
 
 /* 0x00484280 */
-void usnd::CStdCmdInterfaces::FUN_00484280(const CCmdInterface &ro_Interface)
+void usnd::CStdCmdInterfaces::f_vAddInterface(const CCmdInterface &ro_Interface)
 {
     m_oInterfaces.insert(CStdInterfaceMap::V(ro_Interface.m_oName, ro_Interface));
 }

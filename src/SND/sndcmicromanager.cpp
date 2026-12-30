@@ -5,7 +5,7 @@
 using namespace usnd;
 
 /* 0x004704E0 */
-CMicroManager &DAT_00626CFC = SND_M_LookupSingleInst(CMicroManager);
+CMicroManager &gs_roMicroManagerInst = SND_M_LookupSingleInst(CMicroManager);
 
 /* 0x00470550 */
 usnd::CMicroManager::CMicroManager(void)
@@ -33,7 +33,7 @@ void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DPar
         ro_2D.m_fPan = 0.5f;
         ro_2D.m_fVol = 0.0f;
         ro_2D.m_fPitch = 1.0f;
-        ro_2D.m_fUnknownC = 0.5f;
+        ro_2D.m_fSpace = 0.5f;
         return;
     }
     if (m_oMicrophones.m_oMicrophones.size() == 1)
@@ -45,7 +45,7 @@ void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DPar
     double fVol = -100.0f;
     float fSum = 0.0f;
     float fPan = 0.0f;
-    float fUnknownC = 0.0f;
+    float fSpace = 0.0f;
     float fPitch = 0.0f;
 
     for (CMicrophones::iterator o_It = m_oMicrophones.m_oMicrophones.begin(); o_It != m_oMicrophones.m_oMicrophones.end(); ++o_It)
@@ -58,7 +58,7 @@ void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DPar
 
         fSum += fWeight;
         fPan += ro_2D.m_fPan * fWeight;
-        fUnknownC += ro_2D.m_fUnknownC * fWeight;
+        fSpace += ro_2D.m_fSpace * fWeight;
         fPitch += ro_2D.m_fPitch * fWeight;
     }
     if (fSum != 0.0f)
@@ -66,7 +66,7 @@ void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DPar
         double fInverse = 1.0 / fSum;
 
         ro_2D.m_fPan = fPan * fInverse;
-        ro_2D.m_fUnknownC = fUnknownC * fInverse;
+        ro_2D.m_fSpace = fSpace * fInverse;
         ro_2D.m_fPitch = fPitch * fInverse;
     }
     else
@@ -74,7 +74,7 @@ void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DPar
         ro_2D.m_fVol = -100.0f;
         ro_2D.m_fPan = 0.5f;
         ro_2D.m_fPitch = 1.0f;
-        ro_2D.m_fUnknownC = 0.5f;
+        ro_2D.m_fSpace = 0.5f;
     }
     ro_2D.m_fVol = fVol;
 }
@@ -94,16 +94,16 @@ void usnd::CMicroManager::f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, cons
     float fVol = ro_Rolloff.f_fGetVolumeFromDistance(sqrt((double)fX * fX + dY * dY + dZ * dZ));
     float fPan = po_Microphone->f_fGetObjectPan(ro_3D.m_oPos);
     float fSpace = po_Microphone->f_fGetObjectSpace(ro_3D.m_oPos);
-    double fPitch = FUN_00470950(po_Microphone, ro_3D);
+    double fPitch = f_fGetDopplerPitch(po_Microphone, ro_3D);
 
     ro_2D.m_fPan = fPan;
     ro_2D.m_fPitch = fPitch;
-    ro_2D.m_fUnknownC = fSpace;
+    ro_2D.m_fSpace = fSpace;
     ro_2D.m_fVol = fVol;
 }
 
 /* 0x00470950 */
-float usnd::CMicroManager::FUN_00470950(const C3DParam *po_Microphone, const C3DParam &ro_3D)
+float usnd::CMicroManager::f_fGetDopplerPitch(const C3DParam *po_Microphone, const C3DParam &ro_3D)
 {
     return 1.0f;
 }

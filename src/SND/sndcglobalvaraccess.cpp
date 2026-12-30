@@ -29,7 +29,7 @@ CVar *usnd::CGlobalVarAccess::fv_poCreateVar(const sstring &ro_Name, const CSndV
 {
     CVar *po_Var = ro_Type.fv_poCreateVar(ro_Name, po_Data);
 
-    m_oVars.insert(CGlobalVarMap::V(po_Var->f_roUnknownGetName().c_str(), po_Var));
+    m_oVars.insert(CGlobalVarMap::V(po_Var->f_roGetVarName().c_str(), po_Var));
     return po_Var;
 }
 
@@ -41,7 +41,7 @@ CGlobalVarAccess &usnd::CGlobalVarAccess::fs_roGetInst(void)
 }
 
 /* 0x0046F430 */
-unsigned char usnd::CGlobalVarAccess::FUN_0046F430(const sstring &ro_Name)
+unsigned char usnd::CGlobalVarAccess::f_bDeleteVar(const sstring &ro_Name)
 {
     CVar *po_Var = fv_poGetVar(ro_Name.c_str());
 

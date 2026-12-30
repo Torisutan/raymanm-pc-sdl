@@ -7,7 +7,7 @@ const CClassInfo &usnd::CProgramResData::ms_oClassInfo = fs_roGetPrivateClassInf
 /* 0x00472F70 */
 const CClassInfo &usnd::CProgramResData::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CProgramResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CProgramResData), 6, fs_poCreateObj, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CProgramResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CProgramResData), 6, fs_poCreateObj, 0);
 
     return *po_Info;
 }
@@ -43,13 +43,13 @@ CResObj *usnd::CProgramResData::fv_poCreateResObj(void)
 {
     CResObj *po_Obj = new CProgramResObj(*this);
 
-    if (DAT_006271E4)
-        DAT_006271E4->fv_vUnknown0(*this, po_Obj);
+    if (g_poResDataNotifTarget)
+        g_poResDataNotifTarget->fv_vResObjCreated(*this, po_Obj);
     return po_Obj;
 }
 
 /* 0x004730E0 */
-usnd::CProgramResData::CProgramResData(void) : m_oUnknownEC(0), m_bUnknownF0(false), m_p_ucData(0)
+usnd::CProgramResData::CProgramResData(void) : m_oReferencedRes(0), m_bDataAllocated(false), m_p_ucData(0)
 {
 }
 
@@ -62,7 +62,7 @@ unsigned char *usnd::CProgramResData::f_pcGetDataPtr(void)
 /* 0x00473E80 */
 void usnd::CProgramResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs)
 {
-    for (slist< CIdObjPtr<CResData> >::iterator it = m_oUnknownEC.begin(); it != m_oUnknownEC.end(); ++it)
+    for (slist< CIdObjPtr<CResData> >::iterator it = m_oReferencedRes.begin(); it != m_oReferencedRes.end(); ++it)
     {
         CResData *po_Obj = *it;
 
@@ -80,22 +80,22 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     uiVersion = m_uiVersion;
     if (uiVersion == 4)
     {
-        sstring o_Unknown;
+        sstring o_Comment;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown;
+        ReadFromFlow(ro_Flow, o_Comment);
+        m_oComment = o_Comment;
     }
     else
-        m_oUnknown14 = sstring("");
-    m_bUnknownF0 = false;
+        m_oComment = sstring("");
+    m_bDataAllocated = false;
     if (uiVersion < 3)
         return;
 
     unsigned int uiHdrSize;
 
     ReadFromFlow(ro_Flow, uiHdrSize);
-    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown00);
-    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown04);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiHdrSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiHandlerHdrSize);
     ReadFromFlow(ro_Flow, m_oHdr.m_uiMainStackSize);
     ReadFromFlow(ro_Flow, m_oHdr.m_uiConstrStackSize);
     ReadFromFlow(ro_Flow, m_oHdr.m_uiDestrStackSize);
@@ -112,34 +112,34 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     ReadFromFlow(ro_Flow, m_oHdr.m_uiMainSize);
     ReadFromFlow(ro_Flow, m_oHdr.m_uiHandlersPos);
     ReadFromFlow(ro_Flow, m_oHdr.m_uiHandlersSize);
-    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown48);
-    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown4C);
-    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown50);
-    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown54);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnusedPos1);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnusedSize1);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnusedPos2);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnusedSize2);
     if (uiVersion < 6)
     {
-        unsigned int uiUnknown;
+        unsigned int uiNotUsed;
 
-        ReadFromFlow(ro_Flow, uiUnknown);
-        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiNotUsed);
+        ReadFromFlow(ro_Flow, uiNotUsed);
     }
     else
     {
-        ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown58);
-        ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown5C);
+        ReadFromFlow(ro_Flow, m_oHdr.m_uiWithoutStackPos);
+        ReadFromFlow(ro_Flow, m_oHdr.m_uiWithoutStackSize);
     }
 
-    unsigned int uiSize = FUN_00473D30();
-    bool bAllocated = FUN_00473D50();
+    unsigned int uiSize = f_uiGetDataSize();
+    bool bAllocated = f_bAllocData();
 
     if (uiSize == 0)
     {
-        m_bUnknownF0 = false;
+        m_bDataAllocated = false;
         return;
     }
     for (unsigned int ui = 0; ui < uiSize; ui++)
         ReadFromFlow(ro_Flow, m_p_ucData[ui]);
-    m_bUnknownF0 = bAllocated;
+    m_bDataAllocated = bAllocated;
 
     unsigned int uiNb;
 
@@ -149,7 +149,7 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         CUUID o_Id;
 
         o_Id.f_vReadFromFlow(ro_Flow);
-        FUN_00473DB0(o_Id);
+        f_vAddReferencedRes(o_Id);
     }
     m_oHdr.f_vInitHandlers(m_p_ucData);
 }
@@ -157,14 +157,14 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 /* 0x00473700 */
 void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
-    unsigned int uiHdrSize = m_oHdr.m_uiUnknown00 + m_oHdr.m_uiUnknown04 * 8;
+    unsigned int uiHdrSize = m_oHdr.m_uiHdrSize + m_oHdr.m_uiHandlerHdrSize * 8;
 
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion == 4)
-        WriteToFlow(ro_Flow, m_oUnknown14);
+        WriteToFlow(ro_Flow, m_oComment);
     WriteToFlow(ro_Flow, uiHdrSize);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown00);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown04);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiHdrSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiHandlerHdrSize);
     WriteToFlow(ro_Flow, m_oHdr.m_uiMainStackSize);
     WriteToFlow(ro_Flow, m_oHdr.m_uiConstrStackSize);
     WriteToFlow(ro_Flow, m_oHdr.m_uiDestrStackSize);
@@ -181,14 +181,14 @@ void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     WriteToFlow(ro_Flow, m_oHdr.m_uiMainSize);
     WriteToFlow(ro_Flow, m_oHdr.m_uiHandlersPos);
     WriteToFlow(ro_Flow, m_oHdr.m_uiHandlersSize);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown48);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown4C);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown50);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown54);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown58);
-    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown5C);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnusedPos1);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnusedSize1);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnusedPos2);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnusedSize2);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiWithoutStackPos);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiWithoutStackSize);
 
-    unsigned int uiSize = FUN_00473D30();
+    unsigned int uiSize = f_uiGetDataSize();
 
     if (uiSize)
     {
@@ -198,19 +198,19 @@ void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 
             WriteToFlow(ro_Flow, cByte);
         }
-        unsigned int uiNb = m_oUnknownEC.size();
+        unsigned int uiNb = m_oReferencedRes.size();
 
         WriteToFlow(ro_Flow, uiNb);
 
         slist< CIdObjPtr<CResData> >::iterator it;
 
-        for (it = m_oUnknownEC.begin(); it != m_oUnknownEC.end(); ++it)
+        for (it = m_oReferencedRes.begin(); it != m_oReferencedRes.end(); ++it)
             (*it).f_vWriteToFlow(ro_Flow);
     }
 }
 
 /* 0x00473D30 */
-unsigned int usnd::CProgramResData::FUN_00473D30(void) const
+unsigned int usnd::CProgramResData::f_uiGetDataSize(void) const
 {
     if (m_oHdr.m_uiHandlersPos == -1)
         return 0;
@@ -218,9 +218,9 @@ unsigned int usnd::CProgramResData::FUN_00473D30(void) const
 }
 
 /* 0x00473D50 */
-bool usnd::CProgramResData::FUN_00473D50(void)
+bool usnd::CProgramResData::f_bAllocData(void)
 {
-    unsigned int uiSize = FUN_00473D30();
+    unsigned int uiSize = f_uiGetDataSize();
 
     if (m_p_ucData)
         usnd_free(m_p_ucData);
@@ -232,7 +232,7 @@ bool usnd::CProgramResData::FUN_00473D50(void)
 }
 
 /* 0x00473DB0 */
-void usnd::CProgramResData::FUN_00473DB0(const CUUID &ro_Id)
+void usnd::CProgramResData::f_vAddReferencedRes(const CUUID &ro_Id)
 {
-    m_oUnknownEC.push_back(CIdObjPtr<CResData>(ro_Id));
+    m_oReferencedRes.push_back(CIdObjPtr<CResData>(ro_Id));
 }

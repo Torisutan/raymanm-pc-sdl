@@ -14,14 +14,14 @@ class CFlow;
 class CFlowContext
 {
 public:
-    CFlowContext(bool bUnknown, const sstring &ro_Name, CFlow &ro_Flow, unsigned int uiUnknown);
+    CFlowContext(bool bInEditor, const sstring &ro_Name, CFlow &ro_Flow, unsigned int uiPosInFile);
     ~CFlowContext();
     static CFlowContext *fs_poGetFlowContext(CFlow &ro_Flow);
     bool f_bInEditor(void);
     sstring      m_oName;
-    bool         m_bUnknownC;
+    bool         m_bInEditor;
     CFlow       &m_roFlow;
-    unsigned int m_uiUnknown14;
+    unsigned int m_uiPosInFile;
 };
 
 class CFlowContextManager

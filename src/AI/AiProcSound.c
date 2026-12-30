@@ -6,7 +6,7 @@
 #include "FON/fontext.h"
 #include "SND/snd3d.h"
 #include "SND/sndslider.h"
-#include "SND/sndunknown00460430.h"
+#include "SND/sndbank.h"
 
 extern int g_lSoundVolumeLineAmbiance;
 extern int g_lSoundVolumeLineMenu;

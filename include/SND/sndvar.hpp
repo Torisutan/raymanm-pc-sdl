@@ -136,11 +136,11 @@ public:
     CVar(const sstring &ro_Name);
     virtual ~CVar();
     const CSndVarType *f_poGetType(void) const { return m_poType; }
-    const sstring &f_roUnknownGetName(void) const { return m_oName; }
+    const sstring &f_roGetVarName(void) const { return m_oName; }
     void f_vValueChanged(void);
     void f_vValueAccessed(void);
     void f_vAddNotifTarget(CVarNotifTarget &ro_Target);
-    void FUN_00476870(CVarNotifTarget &ro_Target);
+    void f_vRemoveNotifTarget(CVarNotifTarget &ro_Target);
     const CSndVarType *m_poType;
     CVarNotifTargets   m_oTargets;
     sstring            m_oName;
@@ -306,7 +306,7 @@ public:
     virtual CVar *fv_poGetVar(const char *sz_Name);
     virtual CVar *fv_poCreateVar(const sstring &ro_Name, const CSndVarType &ro_Type, const CVarData *po_Data);
     static CGlobalVarAccess &fs_roGetInst(void);
-    unsigned char FUN_0046F430(const sstring &ro_Name);
+    unsigned char f_bDeleteVar(const sstring &ro_Name);
     CGlobalVarMap m_oVars;
 };
 

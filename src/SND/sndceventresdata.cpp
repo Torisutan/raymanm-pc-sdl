@@ -7,7 +7,7 @@ const CClassInfo &usnd::CEventResData::ms_oClassInfo = fs_roGetPrivateClassInfo(
 /* 0x00471300 */
 const CClassInfo &usnd::CEventResData::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CEventResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CEventResData), 2, fs_poCreateObj, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CEventResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CEventResData), 2, fs_poCreateObj, 0);
 
     return *po_Info;
 }
@@ -34,8 +34,8 @@ CResObj *usnd::CEventResData::fv_poCreateResObj(void)
 {
     CResObj *po_Obj = new CEventResObj(*this);
 
-    if (DAT_006271E4)
-        DAT_006271E4->fv_vUnknown0(*this, po_Obj);
+    if (g_poResDataNotifTarget)
+        g_poResDataNotifTarget->fv_vResObjCreated(*this, po_Obj);
     return po_Obj;
 }
 
@@ -55,10 +55,10 @@ void usnd::CEventResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     uiVersion = m_uiVersion;
     if (uiVersion > 1)
     {
-        sstring o_Unknown;
+        sstring o_Comment;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown;
+        ReadFromFlow(ro_Flow, o_Comment);
+        m_oComment = o_Comment;
     }
     ReadFromFlow(ro_Flow, e_Type);
     m_eEventType = e_Type;
@@ -77,7 +77,7 @@ void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     const CClassInfo &ro_Info = fv_roGetClassInfo();
 
     if (ro_Info.m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14);
+        WriteToFlow(ro_Flow, m_oComment);
     WriteToFlow(ro_Flow, m_eEventType);
     m_oTargetRes.f_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, m_fCoeffA);

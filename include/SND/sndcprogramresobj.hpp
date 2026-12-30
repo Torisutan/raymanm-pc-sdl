@@ -32,7 +32,7 @@ class CNotifTarget
 {
 public:
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param) = 0;
-    virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param) {}
+    virtual void fv_vNotCalled(void *pv_Sender, void *pv_Param) {}
 };
 
 class CHandler : public CNotifTarget
@@ -50,7 +50,7 @@ class CProgHdlr : public CHandler
 public:
     CProgHdlr(tdstNamedHandlerHdr &ro_Hdr, CResObj *po_ResObj, const char *sz_Name);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param);
+    virtual void fv_vNotCalled(void *pv_Sender, void *pv_Param);
     virtual ~CProgHdlr();
     tdstNamedHandlerHdr *m_p_stHdr;
     const char     *m_szName;
@@ -108,8 +108,8 @@ class CTimers
 public:
     CTimers(void);
     ~CTimers();
-    void FUN_00480F60(unsigned int uiId);
-    unsigned int FUN_004810E0(unsigned int uiDelay, CNotifTarget *po_Target);
+    void f_vRemoveTimers(unsigned int uiId);
+    unsigned int f_vAddTimer(unsigned int uiDelay, CNotifTarget *po_Target);
     unsigned int m_uiNextId;
     CTimerMap    m_oTimers;
 };
@@ -128,15 +128,15 @@ public:
     CProgramResObj(CProgramResData &ro_ResData);
     virtual ~CProgramResObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
-    void FUN_00481370(CProgramContext *po_Context);
-    bool FUN_004813A0(const sstring &ro_Name, void *pv_Params);
+    void f_vStartConstr(CProgramContext *po_Context);
+    bool f_vCallHandler(const sstring &ro_Name, void *pv_Params);
     void f_vInterpretHdlr(CProgHdlr &ro_Handler, void *pv_Params, const sstring &ro_Name);
-    bool FUN_00481890(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
+    bool f_vRunMain(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool f_bInterpretConstr(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool f_bInterpretDestr(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
-    bool FUN_00481B70(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
-    bool FUN_00481C70(CProgExecContext &ro_Context);
-    CProgGlobals &FUN_00481CA0(void);
+    bool f_bInterpretWithoutStack(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
+    bool f_vInterpret(CProgExecContext &ro_Context);
+    CProgGlobals &f_roGetGlobals(void);
     CTimers          m_oTimers;
     CProgGlobals     m_oGlobals;
     tdpfn_poGetFn    m_pfnGetFn;
@@ -173,7 +173,7 @@ public:
     static CPrgDbgCtrl &fs_roGetInst(void);
     CPrgDbgInterf &f_roGetInterf(void) { return *ms_poInterf; }
     static CPrgDbgInterf *ms_poInterf;
-    static CDefPrgDbgInterf ms_oUnknown00627450;
+    static CDefPrgDbgInterf ms_oDefInterf;
 };
 }
 

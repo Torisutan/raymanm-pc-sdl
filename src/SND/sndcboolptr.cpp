@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CBoolPtr::CBoolPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_bValue(0)
+usnd::CBoolPtr::CBoolPtr(CProgExecContext &ro_Context) : CValuePtr(ro_Context), m_p_bValue(0)
 {
 }
 

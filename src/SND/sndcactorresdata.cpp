@@ -7,7 +7,7 @@ const CClassInfo &usnd::CActorResData::ms_oClassInfo = fs_roGetPrivateClassInfo(
 /* 0x00471A90 */
 const CClassInfo &usnd::CActorResData::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CActorResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CActorResData), 2, fs_poCreateObj, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CActorResData", &CResData::fs_roGetPrivateClassInfo(), sizeof(CActorResData), 2, fs_poCreateObj, 0);
 
     return *po_Info;
 }
@@ -33,13 +33,13 @@ CResType &usnd::CActorResData::fv_roGetResType(void)
 /* 0x00471BF0 */
 usnd::CActorResData::CActorResData(void) : m_b3D(true), m_oRolloff(CRolloffParam::ms_DefaultParams), m_poVarAccess(NULL)
 {
-    FUN_004A5F20(&CGlobalVarAccess::fs_roGetInst());
+    f_vDeclareVars(&CGlobalVarAccess::fs_roGetInst());
 }
 
 /* 0x00471E40 */
 usnd::CActorResData::~CActorResData()
 {
-    FUN_004723D0();
+    f_vClearVars();
 }
 
 /* 0x00471F80 */
@@ -48,12 +48,12 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
     CActorObj            *po_Obj = new CActorObj(*this);
     CProgramSet::iterator it;
 
-    if (DAT_006271E4)
-        DAT_006271E4->fv_vUnknown0(*this, po_Obj);
+    if (g_poResDataNotifTarget)
+        g_poResDataNotifTarget->fv_vResObjCreated(*this, po_Obj);
     for (it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
     {
         CResObj *po_Program = (*it)->fv_poCreateResObj();
-        CActorProgramContext &ro_Context = po_Obj->FUN_004649C0();
+        CActorProgramContext &ro_Context = po_Obj->f_roGetProgramContext();
 
         ro_Context.fv_vAddRunningObj(*po_Program, "Program", true, po_Obj);
     }
@@ -61,19 +61,19 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
 }
 
 /* 0x00472110 */
-void usnd::CActorResData::FUN_00472110(const CUUID &ro_Id)
+void usnd::CActorResData::f_vAddProgram(const CUUID &ro_Id)
 {
     m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));
 }
 
 /* 0x00472250 */
-void usnd::CActorResData::FUN_00472250(CVarData *po_Data, const sstring &ro_Name)
+void usnd::CActorResData::f_vAddVar(CVarData *po_Data, const sstring &ro_Name)
 {
     m_oVars.insert(CVarDataMap::V(ro_Name, po_Data));
 }
 
 /* 0x004723D0 */
-void usnd::CActorResData::FUN_004723D0(void)
+void usnd::CActorResData::f_vClearVars(void)
 {
     for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); ++it)
         delete (*it).second;
@@ -90,10 +90,10 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     uiVersion = m_uiVersion;
     if (uiVersion > 1)
     {
-        sstring o_Unknown;
+        sstring o_Comment;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown;
+        ReadFromFlow(ro_Flow, o_Comment);
+        m_oComment = o_Comment;
     }
     ReadFromFlow(ro_Flow, uiNb);
     for (unsigned int ui = 0; ui < uiNb; ui++)
@@ -101,7 +101,7 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         CUUID o_Id;
 
         o_Id.f_vReadFromFlow(ro_Flow);
-        FUN_00472110(o_Id);
+        f_vAddProgram(o_Id);
     }
     ReadFromFlow(ro_Flow, uiNb);
     for (unsigned int uiVar = 0; uiVar < uiNb; uiVar++)
@@ -112,7 +112,7 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 
         CVarData *po_Data = CVarFactory::fs_roGetInst().f_poReadVarDataFromFlow(ro_Flow);
 
-        FUN_00472250(po_Data, o_Name);
+        f_vAddVar(po_Data, o_Name);
     }
     m_oRolloff.f_vReadFromFlow(ro_Flow);
 
@@ -127,7 +127,7 @@ void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14);
+        WriteToFlow(ro_Flow, m_oComment);
     WriteToFlow(ro_Flow, m_oPrograms.size());
     for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
         (*it).f_vWriteToFlow(ro_Flow);
@@ -155,7 +155,8 @@ void usnd::CActorResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs)
     }
 }
 
-void usnd::CActorResData::FUN_004A5F20(CVarAccess *po_VarAccess)
+/* 0x004A5F20 */
+void usnd::CActorResData::f_vDeclareVars(CVarAccess *po_VarAccess)
 {
     m_poVarAccess = po_VarAccess;
 }

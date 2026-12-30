@@ -1,6 +1,6 @@
 /* SND/Specif/LoadSnd.c -- sound events in the image of an area */
 #include "SND/Specif/LoadSnd.h"
-#include "SND/sndunknown00460430.h"
+#include "SND/sndbank.h"
 
 static MNC_tdfnLoad fn_vLoadBlockEvent;
 

@@ -1,6 +1,6 @@
-/* SND/sndunknown004621d0.h -- C functions of SND/sndunknown004621d0.cpp for other files. */
-#ifndef SND_SNDUNKNOWN004621D0_H
-#define SND_SNDUNKNOWN004621D0_H
+/* SND/snddirectory.h -- C functions of SND/snddirectory.cpp for other files. */
+#ifndef SND_SNDDIRECTORY_H
+#define SND_SNDDIRECTORY_H
 
 #include "SND/snddef.h"
 #include "SND/sndtype.h"

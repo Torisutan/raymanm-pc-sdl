@@ -3,7 +3,7 @@
 
 using namespace usnd;
 
-static float gs_a12_fUnknown005B2EEC[12] =
+static float gs_a12_fNotes[12] =
 {
     1.0f, 1.0594631433486938f, 1.1224620342254639f, 1.1892070770263672f, 1.2599210739135742f, 1.3348398208618164f,
     1.4142135381698608f, 1.4983071088790894f, 1.587401032447815f, 1.6817928552627563f, 1.7817974090576172f, 1.8877485990524292f
@@ -79,8 +79,8 @@ void usnd::CProgExecLib::fs_vCreateRes(CProgExecContext &ro_Context, unsigned ch
             unsigned int uiHighWord;
             unsigned int uiLowWord;
 
-            fn_vUnknownInlinedRead(p_ucParams, 0, uiHighWord);
-            fn_vUnknownInlinedRead(p_ucParams, 4, uiLowWord);
+            fn_vReadValue(p_ucParams, 0, uiHighWord);
+            fn_vReadValue(p_ucParams, 4, uiLowWord);
 
             CUUID     o_Id(uiHighWord, uiLowWord);
             CResData *po_Data = (CResData *)CIdObjPtrMgr::fs_roGetInst().f_poGetIdObj(o_Id);
@@ -188,7 +188,7 @@ void usnd::CProgExecLib::fs_vfPitchFromHalfTone(CProgExecContext &ro_Context, un
             double       dMod = fmod(fValue, 12.0);
             double       dFloor = floor(dMod);
             unsigned int uiOctave = (unsigned int)floor(fValue * (1.0 / 12.0));
-            float        fNote = gs_a12_fUnknown005B2EEC[(int)dFloor];
+            float        fNote = gs_a12_fNotes[(int)dFloor];
             double       fDelta = (double)((dMod - dFloor) * 0.05776226504666211);
 
             fDelta *= fNote;
@@ -204,7 +204,7 @@ void usnd::CProgExecLib::fs_vfPitchFromHalfTone(CProgExecContext &ro_Context, un
             double       dMod = fmod(fValue, 12.0);
             double       dFloor = floor(dMod);
             unsigned int uiOctave = (unsigned int)floor(fValue * (1.0 / 12.0));
-            float        fNote = gs_a12_fUnknown005B2EEC[(int)dFloor];
+            float        fNote = gs_a12_fNotes[(int)dFloor];
             double       fDelta = (double)((dMod - dFloor) * 0.05776226504666211);
 
             fDelta *= fNote;

@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-static const long DAT_00583F90[128] =
+static const long gs_a_fAttenuationOfVolume[128] =
 {
     -10000, -4216, -3632, -3284, -3035, -2841, -2682, -2547, -2431, -2327, -2235, -2152,
     -2075, -2005, -1940, -1880, -1823, -1770, -1720, -1672, -1627, -1584, -1543, -1504,
@@ -16,7 +16,7 @@ static const long DAT_00583F90[128] =
     -143, -135, -127, -119, -111, -103, -95, -87, -80, -72, -65, -57,
     -50, -43, -35, -28, -21, -14, -7, 0
 };
-static const long DAT_00584190[129] =
+static const long gs_a_fAttenuationOfPan[129] =
 {
     -9999, -8801, -7414, -6603, -6027, -5580, -5214, -4904, -4636, -4398, -4186, -3993,
     -3817, -3654, -3503, -3362, -3230, -3105, -2987, -2875, -2769, -2667, -2569, -2476,
@@ -35,7 +35,7 @@ static const long DAT_00584190[129] =
 struct usnd::tdstSoundBuffer
 {
     SND_M_UsndNewDelete
-    sUnknown0047DA30 m_stFormat;
+    tdstSampleFormat m_stFormat;
     unsigned char   *m_p_ucData;
     unsigned int     m_uiSize;
     unsigned int     m_uiPos;
@@ -118,19 +118,19 @@ static void SDLCALL fn_vGiveSamples(void *pv_User, SDL_AudioStream *p_stStream, 
 }
 
 /* 0x0046E4A0 */
-static long FUN_0046E4A0(float f_Volume)
+static long fn_fGetVolumeFactor(float f_Volume)
 {
-    return DAT_00583F90[SDL_clamp(-(int)((double)f_Volume * -127.0f), 0, 127)];
+    return gs_a_fAttenuationOfVolume[SDL_clamp(-(int)((double)f_Volume * -127.0f), 0, 127)];
 }
 
 /* 0x0046E4C0 */
-static long FUN_0046E4C0(float f_Pan)
+static long fn_fGetPanFactor(float f_Pan)
 {
-    return DAT_00584190[SDL_clamp(-(int)((double)f_Pan * -128.0f), 0, 128)];
+    return gs_a_fAttenuationOfPan[SDL_clamp(-(int)((double)f_Pan * -128.0f), 0, 128)];
 }
 
 /* 0x0046E4E0. Without a sound card SDL's dummy device plays: the sounds take their time all the same */
-bool usnd::FUN_0046E4E0(const sUnknown0047DA30 &ro_Format)
+bool usnd::fn_bOpenDevice(const tdstSampleFormat &ro_Format)
 {
     SDL_AudioSpec stSpec = { SDL_AUDIO_F32, (int)ro_Format.m_uiNbChannels, (int)ro_Format.m_uiFrequency };
 
@@ -148,7 +148,7 @@ bool usnd::FUN_0046E4E0(const sUnknown0047DA30 &ro_Format)
 }
 
 /* 0x0046E590 */
-void usnd::FUN_0046E590(void)
+void usnd::fn_vCloseDevice(void)
 {
     if (gs_uiDevice)
     {
@@ -159,7 +159,7 @@ void usnd::FUN_0046E590(void)
 }
 
 /* 0x0046E630 */
-tdstSoundBuffer *usnd::FUN_0046E630(const sUnknown0047DA30 &ro_Format, unsigned int uiSize)
+tdstSoundBuffer *usnd::fn_p_stCreateBuffer(const tdstSampleFormat &ro_Format, unsigned int uiSize)
 {
     tdstSoundBuffer *p_stBuffer;
 
@@ -189,7 +189,7 @@ void usnd::fn_vDeleteBuffer(tdstSoundBuffer *p_stBuffer)
 }
 
 /* 0x0046E720 */
-bool usnd::FUN_0046E720(tdstSoundBuffer *p_stBuffer, unsigned int uiPos, const void *pv_Data, unsigned int uiSize)
+bool usnd::fn_bWriteBuffer(tdstSoundBuffer *p_stBuffer, unsigned int uiPos, const void *pv_Data, unsigned int uiSize)
 {
     unsigned int uiPart;
 
@@ -240,14 +240,14 @@ bool usnd::fn_bIsPlaying(tdstSoundBuffer *p_stBuffer)
 void usnd::fn_vSetVolume(tdstSoundBuffer *p_stBuffer, float f_Volume)
 {
     SDL_LockAudioStream(p_stBuffer->m_p_stStream);
-    p_stBuffer->m_lVolume = FUN_0046E4A0(f_Volume);
+    p_stBuffer->m_lVolume = fn_fGetVolumeFactor(f_Volume);
     SDL_UnlockAudioStream(p_stBuffer->m_p_stStream);
 }
 
 void usnd::fn_vSetPan(tdstSoundBuffer *p_stBuffer, float f_Pan)
 {
     SDL_LockAudioStream(p_stBuffer->m_p_stStream);
-    p_stBuffer->m_lPan = FUN_0046E4C0(f_Pan);
+    p_stBuffer->m_lPan = fn_fGetPanFactor(f_Pan);
     SDL_UnlockAudioStream(p_stBuffer->m_p_stStream);
 }
 
@@ -275,108 +275,108 @@ unsigned int usnd::fn_uiGetPos(tdstSoundBuffer *p_stBuffer)
     return p_stBuffer->m_uiPos;
 }
 
-slist_class<CUnknown0047DFF0 *> usnd::CUnknown0047DFF0::ms_oUnknown00626CA0;
-CCritSect usnd::CUnknown0047DFF0::ms_oUnknown00626CA8;
+slist_class<CPCSound *> usnd::CPCSound::ms_oSounds;
+CCritSect usnd::CPCSound::ms_oSoundsCritSect;
 
-const int usnd::CUnknown0047DFF0::ms_iUnknown0058439C = 1;
-const int usnd::CUnknown0047DFF0::ms_iUnknown005843A0 = 2;
-const int usnd::CUnknown0047DFF0::ms_iUnknown005843A4 = 3;
-const int usnd::CUnknown0047DFF0::ms_iUnknown005843A8 = 4;
-const int usnd::CUnknown0047DFF0::ms_iUnknown005843AC = 5;
-const int usnd::CUnknown0047DFF0::ms_iUnknown005843B0 = 6;
+const int usnd::CPCSound::ms_c_iStartAsked = 1;
+const int usnd::CPCSound::ms_c_iPlaying = 2;
+const int usnd::CPCSound::ms_c_iPauseAsked = 3;
+const int usnd::CPCSound::ms_c_iPaused = 4;
+const int usnd::CPCSound::ms_c_iStopAsked = 5;
+const int usnd::CPCSound::ms_c_iStopped = 6;
 
-static SDL_AtomicInt     DAT_00626CB0;
-static CUnknown0047DFF0 *DAT_00626CB4 = NULL;
-static CUnknown0047DFF0 *DAT_00626CB8 = NULL;
-static CUnknown0047DFF0 *DAT_00626CBC = NULL;
-static CUnknown0047DFF0 *DAT_00626CC0 = NULL;
+static SDL_AtomicInt     gs_stStopOutput;
+static CPCSound *gs_poSoundsToStart = NULL;
+static CPCSound *gs_poSoundsToStop = NULL;
+static CPCSound *gs_poSoundsToPause = NULL;
+static CPCSound *gs_poSoundsToUpdate = NULL;
 
 /* 0x0046E950 */
-void FUN_0046E950(unsigned int uiPeriod)
+void fn_vOutputLoop(unsigned int uiPeriod)
 {
     while (true)
     {
-        if (!SDL_GetAtomicInt(&DAT_00626CB0))
+        if (!SDL_GetAtomicInt(&gs_stStopOutput))
         {
-            CUnknown0047DFF0::ms_oUnknown00626CA8.f_vEnter();
+            CPCSound::ms_oSoundsCritSect.f_vEnter();
 
-            slist<CUnknown0047DFF0 *>::iterator o_It = CUnknown0047DFF0::ms_oUnknown00626CA0.begin();
+            slist<CPCSound *>::iterator o_It = CPCSound::ms_oSounds.begin();
 
-            while (!CUnknown0047DFF0::ms_oUnknown00626CA0.empty())
+            while (!CPCSound::ms_oSounds.empty())
             {
-                if (o_It == CUnknown0047DFF0::ms_oUnknown00626CA0.end())
+                if (o_It == CPCSound::ms_oSounds.end())
                     break;
 
-                CUnknown0047DFF0 *po_Sound = *o_It;
+                CPCSound *po_Sound = *o_It;
 
-                if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843B0, CUnknown0047DFF0::ms_iUnknown005843B0))
+                if (po_Sound->f_bChangeState(CPCSound::ms_c_iStopped, CPCSound::ms_c_iStopped))
                 {
-                    if (po_Sound->m_bUnknown20)
+                    if (po_Sound->m_bToDelete)
                     {
                         delete po_Sound;
-                        o_It = CUnknown0047DFF0::ms_oUnknown00626CA0.erase(o_It);
+                        o_It = CPCSound::ms_oSounds.erase(o_It);
                     }
                     else
                         ++o_It;
                 }
                 else
                 {
-                    if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843A0, CUnknown0047DFF0::ms_iUnknown005843A0))
+                    if (po_Sound->f_bChangeState(CPCSound::ms_c_iPlaying, CPCSound::ms_c_iPlaying))
                     {
-                        po_Sound->m_poNext = DAT_00626CC0;
-                        DAT_00626CC0 = po_Sound;
+                        po_Sound->m_poNext = gs_poSoundsToUpdate;
+                        gs_poSoundsToUpdate = po_Sound;
                     }
-                    else if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown0058439C, CUnknown0047DFF0::ms_iUnknown005843A0))
+                    else if (po_Sound->f_bChangeState(CPCSound::ms_c_iStartAsked, CPCSound::ms_c_iPlaying))
                     {
-                        po_Sound->m_poNext = DAT_00626CB4;
-                        DAT_00626CB4 = po_Sound;
+                        po_Sound->m_poNext = gs_poSoundsToStart;
+                        gs_poSoundsToStart = po_Sound;
                     }
-                    else if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843AC, CUnknown0047DFF0::ms_iUnknown005843B0))
+                    else if (po_Sound->f_bChangeState(CPCSound::ms_c_iStopAsked, CPCSound::ms_c_iStopped))
                     {
-                        po_Sound->m_poNext = DAT_00626CB8;
-                        DAT_00626CB8 = po_Sound;
+                        po_Sound->m_poNext = gs_poSoundsToStop;
+                        gs_poSoundsToStop = po_Sound;
                     }
-                    else if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843A4, CUnknown0047DFF0::ms_iUnknown005843A8))
+                    else if (po_Sound->f_bChangeState(CPCSound::ms_c_iPauseAsked, CPCSound::ms_c_iPaused))
                     {
-                        po_Sound->m_poNext = DAT_00626CBC;
-                        DAT_00626CBC = po_Sound;
+                        po_Sound->m_poNext = gs_poSoundsToPause;
+                        gs_poSoundsToPause = po_Sound;
                     }
                     ++o_It;
                 }
             }
-            CUnknown0047DFF0::ms_oUnknown00626CA8.f_vLeave();
-            while (DAT_00626CB8)
+            CPCSound::ms_oSoundsCritSect.f_vLeave();
+            while (gs_poSoundsToStop)
             {
-                DAT_00626CB8->f_vReleaseBuffer();
-                DAT_00626CB8->m_uiPos = 0;
-                DAT_00626CB8->f_vCallProc();
-                DAT_00626CB8 = DAT_00626CB8->m_poNext;
+                gs_poSoundsToStop->f_vReleaseBuffer();
+                gs_poSoundsToStop->m_uiPos = 0;
+                gs_poSoundsToStop->f_vCallProc();
+                gs_poSoundsToStop = gs_poSoundsToStop->m_poNext;
             }
-            while (DAT_00626CBC)
+            while (gs_poSoundsToPause)
             {
-                DAT_00626CBC->f_vReleaseBuffer();
-                DAT_00626CBC = DAT_00626CBC->m_poNext;
+                gs_poSoundsToPause->f_vReleaseBuffer();
+                gs_poSoundsToPause = gs_poSoundsToPause->m_poNext;
             }
-            while (DAT_00626CB4)
+            while (gs_poSoundsToStart)
             {
-                if (!DAT_00626CB4->fv_bUnknown4())
+                if (!gs_poSoundsToStart->fv_bStart())
                 {
-                    SDL_SetAtomicInt(&DAT_00626CB4->m_stState, CUnknown0047DFF0::ms_iUnknown005843B0);
-                    if (DAT_00626CB4->m_p_stBuffer)
-                        DAT_00626CB4->f_vReleaseBuffer();
-                    DAT_00626CB4->f_vCallProc();
+                    SDL_SetAtomicInt(&gs_poSoundsToStart->m_stState, CPCSound::ms_c_iStopped);
+                    if (gs_poSoundsToStart->m_p_stBuffer)
+                        gs_poSoundsToStart->f_vReleaseBuffer();
+                    gs_poSoundsToStart->f_vCallProc();
                 }
-                DAT_00626CB4 = DAT_00626CB4->m_poNext;
+                gs_poSoundsToStart = gs_poSoundsToStart->m_poNext;
             }
-            while (DAT_00626CC0)
+            while (gs_poSoundsToUpdate)
             {
-                if (!DAT_00626CC0->fv_bUnknown8(false))
+                if (!gs_poSoundsToUpdate->fv_bUpdate(false))
                 {
-                    SDL_SetAtomicInt(&DAT_00626CC0->m_stState, CUnknown0047DFF0::ms_iUnknown005843B0);
-                    DAT_00626CC0->f_vReleaseBuffer();
-                    DAT_00626CC0->f_vCallProc();
+                    SDL_SetAtomicInt(&gs_poSoundsToUpdate->m_stState, CPCSound::ms_c_iStopped);
+                    gs_poSoundsToUpdate->f_vReleaseBuffer();
+                    gs_poSoundsToUpdate->f_vCallProc();
                 }
-                DAT_00626CC0 = DAT_00626CC0->m_poNext;
+                gs_poSoundsToUpdate = gs_poSoundsToUpdate->m_poNext;
             }
             SDL_Delay(uiPeriod);
             continue;
@@ -386,23 +386,23 @@ void FUN_0046E950(unsigned int uiPeriod)
 }
 
 /* 0x0046E7E0 */
-static int SDLCALL FUN_0046E7E0(void *pv_Param)
+static int SDLCALL fn_iOutputThread(void *pv_Param)
 {
     SDL_SetCurrentThreadPriority(SDL_THREAD_PRIORITY_HIGH);
-    FUN_0046E950(4);
+    fn_vOutputLoop(4);
     return 0;
 }
 
 /* 0x0046E8D0 */
-void usnd::FUN_0046E8D0(int iPeriod)
+void usnd::fn_vStartOutputThread(int iPeriod)
 {
-    gs_p_stThread = SDL_CreateThread(FUN_0046E7E0, "sound", NULL);
+    gs_p_stThread = SDL_CreateThread(fn_iOutputThread, "sound", NULL);
 }
 
 /* 0x0046E920 */
-void usnd::FUN_0046E920(void)
+void usnd::fn_vStopOutputThread(void)
 {
-    SDL_SetAtomicInt(&DAT_00626CB0, 1);
+    SDL_SetAtomicInt(&gs_stStopOutput, 1);
     SDL_WaitThread(gs_p_stThread, NULL);
     gs_p_stThread = NULL;
 }

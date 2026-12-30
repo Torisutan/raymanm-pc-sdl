@@ -3,34 +3,34 @@
 using namespace usnd;
 
 /* 0x0048EB10 */
-usnd::CUnknown0048EB10::CUnknown0048EB10(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format)
-    : m_oFormat(ro_Format), m_uiUnknown14(0xFFFFFFFF), m_uiNbSamples(uiNbSamples), m_poSound(NULL), m_poSamples(NULL)
+usnd::CPCStreamSample::CPCStreamSample(unsigned int uiNbSamples, const tdstSampleFormat &ro_Format)
+    : m_oFormat(ro_Format), m_uiSourceOutput(0xFFFFFFFF), m_uiNbSamples(uiNbSamples), m_poSound(NULL), m_poSamples(NULL)
 {
 }
 
 /* 0x0048EB80 */
-usnd::CUnknown0048EB10::~CUnknown0048EB10()
+usnd::CPCStreamSample::~CPCStreamSample()
 {
     if (m_poSound)
-        fv_vUnknownC(m_poSound);
+        fv_vDeleteHandle(m_poSound);
 }
 
 /* 0x0048EBD0 */
-unsigned int usnd::CUnknown0048EB10::FUN_0048EBD0(void *pv_Data)
+unsigned int usnd::CPCStreamSample::f_uiReadSamples(void *pv_Data)
 {
     int iEnd = 0;
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
-    sUnknown0047D810 st_Data;
+    tdstSampleBlock st_Data;
     st_Data.m_pvData = p_ucData;
     st_Data.m_uiNbSamples = m_uiNbSamples;
     st_Data.m_p_stFormat = &m_oFormat;
-    m_poSource->fv_vGetData(st_Data, m_uiUnknown14, &iEnd);
-    unsigned int uiNb = st_Data.f_uiUnknownGetNbSamples();
+    m_poSource->fv_vGetData(st_Data, m_uiSourceOutput, &iEnd);
+    unsigned int uiNb = st_Data.f_uiGetNbSamples();
     unsigned int uiBlock = m_oFormat.m_uwNbBlockBytes;
     unsigned int uiRest = m_uiNbSamples - uiNb;
     if (uiRest)
     {
- sUnknown0047D810 st_Rest;
+ tdstSampleBlock st_Rest;
  st_Rest.m_pvData = p_ucData + uiNb * uiBlock;
  st_Rest.m_uiNbSamples = m_uiNbSamples - uiNb;
  usnd_memset(st_Rest.m_pvData, 0, st_Rest.m_uiNbSamples * uiBlock);
@@ -39,22 +39,22 @@ unsigned int usnd::CUnknown0048EB10::FUN_0048EBD0(void *pv_Data)
 }
 
 /* 0x0048EC80 */
-void usnd::CUnknown0048EB10::fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CPCStreamSample::fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput)
 {
     m_poSource = po_Source;
-    m_uiUnknown14 = uiUnknown;
+    m_uiSourceOutput = uiOutput;
 }
 
 /* 0x0048ECA0 */
-void *usnd::CUnknown0048EB10::fv_pvUnknown8(void)
+void *usnd::CPCStreamSample::fv_pvCreateHandle(void)
 {
-    m_poSamples = new CUnknown0047DC80(m_uiNbSamples, m_oFormat);
-    m_poSound = new CUnknown0048EE80(m_poSamples);
+    m_poSamples = new CSampleBuffers(m_uiNbSamples, m_oFormat);
+    m_poSound = new CPCStreamSound(m_poSamples);
     return m_poSound;
 }
 
 /* 0x0048F2E0 */
-bool usnd::CUnknown0048EE80::FUN_0048F2E0(unsigned int uiSize)
+bool usnd::CPCStreamSound::f_bFillHalf(unsigned int uiSize)
 {
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
 
@@ -66,100 +66,100 @@ bool usnd::CUnknown0048EE80::FUN_0048F2E0(unsigned int uiSize)
         usnd_memset(p_ucData, 0, uiSize);
     }
     else if (m_poStream)
-        m_iNbBytes += m_poStream->FUN_0048EBD0(p_ucData);
+        m_iNbBytes += m_poStream->f_uiReadSamples(p_ucData);
     else
         usnd_memset(p_ucData, 0, uiSize);
     g_oPlayCritSect.f_vLeave();
-    return FUN_0046E720(m_p_stBuffer, m_bSecondHalf ? uiSize : 0, p_ucData, uiSize);
+    return fn_bWriteBuffer(m_p_stBuffer, m_bSecondHalf ? uiSize : 0, p_ucData, uiSize);
 }
 
 /* 0x0048F380 */
-void usnd::CUnknown0048EB10::fv_vUnknownC(void *pv_Handle)
+void usnd::CPCStreamSample::fv_vDeleteHandle(void *pv_Handle)
 {
-    fv_vUnknown18(pv_Handle);
-    m_poSound->m_bUnknown20 = true;
+    fv_vStop(pv_Handle);
+    m_poSound->m_bToDelete = true;
     m_poSamples->f_vRemoveUser();
     m_poSound = NULL;
 }
 
 /* 0x0048F3D0 */
-bool usnd::CUnknown0048EB10::fv_bUnknown14(void *pv_Handle)
+bool usnd::CPCStreamSample::fv_bPlay(void *pv_Handle)
 {
     return m_poSound->f_bStart(this);
 }
 
 /* 0x0048F430 */
-bool usnd::CUnknown0048EB10::fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User)
+bool usnd::CPCStreamSample::fv_bSetEndProc(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User)
 {
     m_poSound->f_vSetProc(pfn_vProc, pv_User);
     return true;
 }
 
 /* 0x0048F450 */
-void usnd::CUnknown0048EB10::fv_vUnknown18(void *pv_Handle)
+void usnd::CPCStreamSample::fv_vStop(void *pv_Handle)
 {
-    CUnknown0048EE80 *po_Sound = m_poSound;
+    CPCStreamSound *po_Sound = m_poSound;
 
     po_Sound->f_vSetStream(NULL);
     po_Sound->f_vStop();
 }
 
 /* 0x0048F510 */
-void usnd::CUnknown0048EB10::fv_vUnknown1C(void *pv_Handle)
+void usnd::CPCStreamSample::fv_vPause(void *pv_Handle)
 {
     m_poSound->f_vSetSilent(true);
 }
 
 /* 0x0048F540 */
-void usnd::CUnknown0048EB10::fv_vUnknown20(void *pv_Handle)
+void usnd::CPCStreamSample::fv_vResume(void *pv_Handle)
 {
     m_poSound->f_vSetSilent(false);
 }
 
 /* 0x0048F570 */
-bool usnd::CUnknown0048EB10::fv_bUnknown24(void *pv_Handle)
+bool usnd::CPCStreamSample::fv_bIsHandlePlaying(void *pv_Handle)
 {
     return m_poSound->f_bIsRunning();
 }
 
 /* 0x0048F590 */
-void usnd::CUnknown0048EB10::fv_vUnknown28(float f_Volume, void *pv_Handle)
+void usnd::CPCStreamSample::fv_vSetVolume(float f_Volume, void *pv_Handle)
 {
     m_poSound->m_fVolume = f_Volume;
 }
 
 /* 0x0048F5A0 */
-float usnd::CUnknown0048EB10::fv_fUnknown2C(void *pv_Handle)
+float usnd::CPCStreamSample::fv_fGetVolume(void *pv_Handle)
 {
     return m_poSound->m_fVolume;
 }
 
 /* 0x0048F5B0 */
-void usnd::CUnknown0048EB10::fv_vUnknown30(float f_Pitch, void *pv_Handle)
+void usnd::CPCStreamSample::fv_vSetPitch(float f_Pitch, void *pv_Handle)
 {
     m_poSound->m_fPitch = f_Pitch;
 }
 
 /* 0x0048F5C0 */
-float usnd::CUnknown0048EB10::fv_fUnknown34(void *pv_Handle)
+float usnd::CPCStreamSample::fv_fGetPitch(void *pv_Handle)
 {
     return m_poSound->m_fPitch;
 }
 
 /* 0x0048F5D0 */
-void usnd::CUnknown0048EB10::fv_vUnknown38(float f_Pan, void *pv_Handle)
+void usnd::CPCStreamSample::fv_vSetPan(float f_Pan, void *pv_Handle)
 {
     m_poSound->m_fPan = f_Pan;
 }
 
 /* 0x0048F5E0 */
-float usnd::CUnknown0048EB10::fv_fUnknown3C(void *pv_Handle)
+float usnd::CPCStreamSample::fv_fGetPan(void *pv_Handle)
 {
     return m_poSound->m_fPan;
 }
 
 /* 0x0048EF70 */
-bool usnd::CUnknown0048EE80::fv_bUnknown4(void)
+bool usnd::CPCStreamSound::fv_bStart(void)
 {
     unsigned int uiSize = m_poSamples->m_uiSize;
 
@@ -167,19 +167,19 @@ bool usnd::CUnknown0048EE80::fv_bUnknown4(void)
     if (m_p_stBuffer)
         fn_vSetPos(m_p_stBuffer, 0);
     else
-        m_p_stBuffer = FUN_0046E630(m_poSamples->m_stFormat, 2 * uiSize);
-    if (m_p_stBuffer && fv_bUnknown8(true) && fn_bPlay(m_p_stBuffer, true, &m_stNbHalves))
+        m_p_stBuffer = fn_p_stCreateBuffer(m_poSamples->m_stFormat, 2 * uiSize);
+    if (m_p_stBuffer && fv_bUpdate(true) && fn_bPlay(m_p_stBuffer, true, &m_stNbHalves))
         return true;
     return false;
 }
 
 /* 0x0048F080 */
-bool usnd::CUnknown0048EE80::fv_bUnknown8(bool bUnknown)
+bool usnd::CPCStreamSound::fv_bUpdate(bool bStart)
 {
     bool bResult = false;
     unsigned int uiSize = m_poSamples->m_uiSize;
 
-    if (bUnknown || fn_bIsPlaying(m_p_stBuffer))
+    if (bStart || fn_bIsPlaying(m_p_stBuffer))
     {
         fn_vSetPan(m_p_stBuffer, m_fPan);
         f_vUpdate();
@@ -187,15 +187,15 @@ bool usnd::CUnknown0048EE80::fv_bUnknown8(bool bUnknown)
         {
             SDL_AddAtomicInt(&m_stNbHalves, -1);
             m_iNbBytes -= uiSize;
-            bResult = FUN_0048F2E0(uiSize);
+            bResult = f_bFillHalf(uiSize);
         }
-        else if (!bUnknown)
+        else if (!bStart)
             bResult = true;
         else
         {
-            bResult = FUN_0048F2E0(uiSize);
+            bResult = f_bFillHalf(uiSize);
             if (bResult && m_iNbBytes == uiSize)
-                bResult &= FUN_0048F2E0(uiSize);
+                bResult &= f_bFillHalf(uiSize);
         }
     }
     return bResult && m_iNbBytes > 0;

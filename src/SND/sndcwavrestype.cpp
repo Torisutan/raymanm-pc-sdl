@@ -4,7 +4,7 @@
 using namespace usnd;
 
 /* 0x00485800 */
-CWavResType &DAT_006272F8 = SND_M_LookupSingleInst(CWavResType);
+CWavResType &gs_roWavResTypeInst = SND_M_LookupSingleInst(CWavResType);
 
 /* 0x00485870 */
 usnd::CWavResType::CWavResType(void) : CResType("CPCWavResData", "Wave")

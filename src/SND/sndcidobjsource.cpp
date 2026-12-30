@@ -1,38 +1,38 @@
-#include "SND/sndcunknown00479b70.hpp"
+#include "SND/sndcidobjsource.hpp"
 
 using namespace usnd;
 
-extern const long DAT_00583B40 = 0;
+extern const long g_c_lNbSynchroDelays = 0;
 
 /* 0x00468100 */
-usnd::CUnknown00468100::CUnknown00468100(void)
+usnd::CIdObjSource::CIdObjSource(void)
 {
 }
 
 /* 0x004681A0 */
-usnd::CUnknown00468100::~CUnknown00468100()
+usnd::CIdObjSource::~CIdObjSource()
 {
 }
 
 /* 0x00468350 */
-CIdObj *usnd::CUnknown00468100::fv_poUnknown0(const CUUID &ro_Id)
+CIdObj *usnd::CIdObjSource::fv_poLoadIdObj(const CUUID &ro_Id)
 {
-    smap<CUUID, CIdObj *, less<CUUID> >::iterator o_Obj = m_oUnknown10.find(ro_Id);
+    smap<CUUID, CIdObj *, less<CUUID> >::iterator o_Obj = m_oObjs.find(ro_Id);
 
-    if (o_Obj != m_oUnknown10.end())
+    if (o_Obj != m_oObjs.end())
     {
         CIdObj *po_Obj = (*o_Obj).second;
 
-        m_oUnknown10.erase(o_Obj);
+        m_oObjs.erase(o_Obj);
         return po_Obj;
     }
 
-    smap<CUUID, CUnknown00479B70, less<CUUID> >::iterator o_It = m_oUnknown4.find(ro_Id);
+    smap<CUUID, CIdObjInfo, less<CUUID> >::iterator o_It = m_oInfos.find(ro_Id);
 
-    if (o_It == m_oUnknown4.end())
+    if (o_It == m_oInfos.end())
         return NULL;
 
-    CUnknown00479B70 &ro_Info = (*o_It).second;
+    CIdObjInfo &ro_Info = (*o_It).second;
     CStdFileSrcFlow   o_File;
 
     if (!o_File.f_bOpen(ro_Info.m_oFileName.c_str()))
@@ -52,7 +52,7 @@ CIdObj *usnd::CUnknown00468100::fv_poUnknown0(const CUUID &ro_Id)
 }
 
 /* 0x004685F0 */
-bool usnd::CUnknown00468100::fv_bUnknown4(const sstring &ro_FileName)
+bool usnd::CIdObjSource::fv_bOpenBankFile(const sstring &ro_FileName)
 {
     CStdFileSrcFlow o_File;
 
@@ -60,28 +60,28 @@ bool usnd::CUnknown00468100::fv_bUnknown4(const sstring &ro_FileName)
         return false;
 
     unsigned int ui_Size;
-    unsigned int ui_Unknown;
+    unsigned int ui_NotUsed;
     unsigned int ui_Nb;
 
     ReadFromFlow(o_File, ui_Size);
     o_File.fv_uiSetPos(ui_Size - 4, CFlow::E_Current);
-    ReadFromFlow(o_File, ui_Unknown);
-    ReadFromFlow(o_File, CUnknown00479B70::ms_uiLoadedVersion);
+    ReadFromFlow(o_File, ui_NotUsed);
+    ReadFromFlow(o_File, CIdObjInfo::ms_uiLoadedVersion);
     ReadFromFlow(o_File, ui_Nb);
 
-    slist<CUnknown00479B70> o_ToLoad(0);
+    slist<CIdObjInfo> o_ToLoad(0);
 
     for (unsigned int ui = 0; ui < ui_Nb; ui++)
     {
-        CUnknown00479B70 o_Info(CUUID::ms_NULL, "", 0);
+        CIdObjInfo o_Info(CUUID::ms_NULL, "", 0);
 
-        o_Info.FUN_00479E60(o_File);
+        o_Info.f_vReadInfoFromFlow(o_File);
         o_Info.m_oFileName = ro_FileName;
-        m_oUnknown4.insert(tdoInfos::V(o_Info.m_oId, o_Info));
-        if (o_Info.m_bUnknown24)
+        m_oInfos.insert(tdoInfos::V(o_Info.m_oId, o_Info));
+        if (o_Info.m_bLoadWithFile)
             o_ToLoad.push_front(o_Info);
     }
-    for (slist<CUnknown00479B70>::iterator o_It = o_ToLoad.begin(); o_It != o_ToLoad.end(); ++o_It)
+    for (slist<CIdObjInfo>::iterator o_It = o_ToLoad.begin(); o_It != o_ToLoad.end(); ++o_It)
     {
         o_File.fv_uiSetPos((*o_It).m_uiPos, CFlow::E_Begin);
 
@@ -94,13 +94,13 @@ bool usnd::CUnknown00468100::fv_bUnknown4(const sstring &ro_FileName)
         CIdObj *po_New = (CIdObj *)CClassFactory::fs_roGetInst().f_poCreateObj(sstring((*o_It).m_oClassName.c_str()));
 
         po_New->fv_vReadFromFlow(o_Flow);
-        m_oUnknown10.insert(tdoObjs::V(po_New->m_oId, po_New));
+        m_oObjs.insert(tdoObjs::V(po_New->m_oId, po_New));
     }
     return true;
 }
 
 /* 0x00468EA0 */
-void usnd::CUnknown00468100::fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids)
+void usnd::CIdObjSource::fv_vLoadIdObjs(sset<CUUID, less<CUUID> > &ro_Ids)
 {
     tdoSorted o_Infos;
     sset<CUUID, less<CUUID> >::iterator o_Id;
@@ -109,15 +109,15 @@ void usnd::CUnknown00468100::fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids)
     {
         tdoObjs::iterator o_Obj;
 
-        o_Obj = m_oUnknown10.find(*o_Id);
-        if (o_Obj == m_oUnknown10.end())
+        o_Obj = m_oObjs.find(*o_Id);
+        if (o_Obj == m_oObjs.end())
         {
             tdoInfos::iterator o_It;
 
-            o_It = m_oUnknown4.find(*o_Id);
+            o_It = m_oInfos.find(*o_Id);
 
-            if (o_It != m_oUnknown4.end())
-                o_Infos.insert(tdoSorted::V((*o_It).second.m_oFileName.c_str(), CUnknown00479B70((*o_It).second)));
+            if (o_It != m_oInfos.end())
+                o_Infos.insert(tdoSorted::V((*o_It).second.m_oFileName.c_str(), CIdObjInfo((*o_It).second)));
         }
     }
 
@@ -126,7 +126,7 @@ void usnd::CUnknown00468100::fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids)
 
     for (tdoSorted::iterator o_It = o_Infos.begin(); o_It != o_Infos.end(); o_It++)
     {
-        CUnknown00479B70 &ro_Info = (*o_It).second;
+        CIdObjInfo &ro_Info = (*o_It).second;
 
         if (o_FileName != ro_Info.m_oFileName)
         {
@@ -146,18 +146,18 @@ void usnd::CUnknown00468100::fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids)
         CIdObj *po_New = (CIdObj *)CClassFactory::fs_roGetInst().f_poCreateObj(ro_Info.m_oClassName.c_str());
 
         po_New->fv_vReadFromFlow(o_Flow);
-        m_oUnknown10.insert(tdoObjs::V(po_New->m_oId, po_New));
+        m_oObjs.insert(tdoObjs::V(po_New->m_oId, po_New));
     }
 }
 
 /* 0x004694A0 */
-void usnd::CUnknown00468100::FUN_004694A0(void)
+void usnd::CIdObjSource::f_vClearObjs(void)
 {
-    m_oUnknown10.clear();
+    m_oObjs.clear();
 }
 
 /* 0x004695B0 */
-void usnd::CUnknown00468100::FUN_004695B0(void)
+void usnd::CIdObjSource::f_vClearInfos(void)
 {
-    m_oUnknown4.clear();
+    m_oInfos.clear();
 }

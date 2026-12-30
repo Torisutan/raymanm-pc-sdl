@@ -52,7 +52,7 @@ void usnd_vLeaveCritSect(unsigned int uiCS)
 }
 
 /* 0x0047B500 */
-static Uint32 SDLCALL FUN_0047B500(void *p_vUser, SDL_TimerID uiId, Uint32 uiInterval)
+static Uint32 SDLCALL fn_uiTimerCallback(void *p_vUser, SDL_TimerID uiId, Uint32 uiInterval)
 {
     tdstTimer *p_stTimer = (tdstTimer *)p_vUser;
 
@@ -61,13 +61,13 @@ static Uint32 SDLCALL FUN_0047B500(void *p_vUser, SDL_TimerID uiId, Uint32 uiInt
 }
 
 /* 0x0047B520 */
-tdstTimer *FUN_0047B520(unsigned int uiDelay, unsigned int uiResolution, tdpfn_vTimer pfn_vTimer, void *pv_Param)
+tdstTimer *fn_uiCreateTimer(unsigned int uiDelay, unsigned int uiResolution, tdpfn_vTimer pfn_vTimer, void *pv_Param)
 {
     tdstTimer *p_stTimer = (tdstTimer *)SDL_malloc(sizeof(tdstTimer));
 
     p_stTimer->m_pfnTimer = pfn_vTimer;
     p_stTimer->m_pvParam = pv_Param;
-    p_stTimer->m_uiId = SDL_AddTimer(uiDelay, FUN_0047B500, p_stTimer);
+    p_stTimer->m_uiId = SDL_AddTimer(uiDelay, fn_uiTimerCallback, p_stTimer);
     if (!p_stTimer->m_uiId)
     {
         SDL_free(p_stTimer);
@@ -77,7 +77,7 @@ tdstTimer *FUN_0047B520(unsigned int uiDelay, unsigned int uiResolution, tdpfn_v
 }
 
 /* 0x0047B570 */
-void FUN_0047B570(tdstTimer *p_stTimer)
+void fn_vDeleteTimer(tdstTimer *p_stTimer)
 {
     SDL_RemoveTimer(p_stTimer->m_uiId);
     SDL_free(p_stTimer);

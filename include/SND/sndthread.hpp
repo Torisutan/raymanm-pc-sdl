@@ -10,8 +10,8 @@ void usnd_vLeaveCritSect(unsigned int uiCS);
 
 typedef void (*tdpfn_vTimer)(unsigned int uiId, void *pv_Param);
 struct tdstTimer;
-tdstTimer *FUN_0047B520(unsigned int uiDelay, unsigned int uiResolution, tdpfn_vTimer pfn_vTimer, void *pv_Param);
-void FUN_0047B570(tdstTimer *p_stTimer);
+tdstTimer *fn_uiCreateTimer(unsigned int uiDelay, unsigned int uiResolution, tdpfn_vTimer pfn_vTimer, void *pv_Param);
+void fn_vDeleteTimer(tdstTimer *p_stTimer);
 }
 
 namespace usnd

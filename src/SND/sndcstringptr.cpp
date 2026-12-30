@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CStringPtr::CStringPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_ppoValue(0)
+usnd::CStringPtr::CStringPtr(CProgExecContext &ro_Context) : CValuePtr(ro_Context), m_ppoValue(0)
 {
 }
 
@@ -132,7 +132,7 @@ bool usnd::CStringPtr::f_bReadWriteAccess(sstring &ro_Value)
         else
             ro_Value = "";
         m_bIsVar = false;
-        m_roContext.fn_vUnknownInlinedNextOperand();
+        m_roContext.f_vNextOperand();
         return true;
     }
     case eOperandProgGlobal:
@@ -150,7 +150,7 @@ bool usnd::CStringPtr::f_bReadWriteAccess(sstring &ro_Value)
         else
             ro_Value = "";
         m_bIsVar = false;
-        m_roContext.fn_vUnknownInlinedNextOperand();
+        m_roContext.f_vNextOperand();
         return true;
     }
     case eOperandOutParam:
@@ -170,7 +170,7 @@ bool usnd::CStringPtr::f_bReadWriteAccess(sstring &ro_Value)
             return *m_ppoValue != 0;
         case 2:
             m_poVar = (TTypedVar<sstring> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
-            m_roContext.fn_vUnknownInlinedNextOperand();
+            m_roContext.f_vNextOperand();
             m_bIsVar = false;
             m_ppoValue = 0;
             if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eString)

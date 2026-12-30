@@ -34,8 +34,8 @@ public:
     ~CClassFactory();
     static CClassFactory &fs_roGetInst(void);
     CRTTIClass *f_poCreateObj(const sstring &ro_Name);
-    CClassInfo *FUN_00478FD0(const sstring &ro_Name);
-    CClassInfo *FUN_00479050(const sstring &ro_Name, const CClassInfo *po_Base, unsigned int uiObjectSize, unsigned int uiVersion, CClassInfo::tdfnCreate fn_poCreate, CClassInfo::tdfnRead fn_poRead);
+    CClassInfo *f_poFindClass(const sstring &ro_Name);
+    CClassInfo *f_poDeclareClass(const sstring &ro_Name, const CClassInfo *po_Base, unsigned int uiObjectSize, unsigned int uiVersion, CClassInfo::tdfnCreate fn_poCreate, CClassInfo::tdfnRead fn_poRead);
     sstring m_oUnknown0;
     typedef smap_class<sstring, CClassInfo *, less<sstring> > tdoClasses;
     tdoClasses m_oClasses;

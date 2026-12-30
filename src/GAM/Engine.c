@@ -18,7 +18,7 @@
 #include "SHW/ShwFunct.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "NET/netsession.h"
-#include "SND/sndunknown004621d0.h"
+#include "SND/snddirectory.h"
 #include <stdio.h>
 
 int g_bMinimalLoading = 0;

@@ -9,8 +9,8 @@ usnd::CProgramHdr::CProgramHdr(void)
 /* 0x00480040 */
 void usnd::CProgramHdr::f_vSetDefaultValues(void)
 {
-    m_uiUnknown00 = 24;
-    m_uiUnknown04 = 8;
+    m_uiHdrSize = 24;
+    m_uiHandlerHdrSize = 8;
     m_uiMainStackSize = 0;
     m_uiConstrStackSize = 0;
     m_uiDestrStackSize = 0;
@@ -27,12 +27,12 @@ void usnd::CProgramHdr::f_vSetDefaultValues(void)
     m_uiMainSize = 0;
     m_uiHandlersPos = -1;
     m_uiHandlersSize = 0;
-    m_uiUnknown48 = -1;
-    m_uiUnknown4C = 0;
-    m_uiUnknown50 = -1;
-    m_uiUnknown54 = 0;
-    m_uiUnknown58 = -1;
-    m_uiUnknown5C = 0;
+    m_uiUnusedPos1 = -1;
+    m_uiUnusedSize1 = 0;
+    m_uiUnusedPos2 = -1;
+    m_uiUnusedSize2 = 0;
+    m_uiWithoutStackPos = -1;
+    m_uiWithoutStackSize = 0;
 }
 
 /* 0x004800A0 */
@@ -65,28 +65,28 @@ void usnd::CProgramHdr::f_vInitHandlers(unsigned char *p_ucData)
         switch (uiCmd)
         {
         case 0:
-            uiHandler = FUN_004804C0(so_Play);
+            uiHandler = f_uiGetHandlerId(so_Play);
             break;
         case 1:
-            uiHandler = FUN_004804C0(so_Stop);
+            uiHandler = f_uiGetHandlerId(so_Stop);
             break;
         case 14:
-            uiHandler = FUN_004804C0(so_Set2DParams);
+            uiHandler = f_uiGetHandlerId(so_Set2DParams);
             break;
         case 6:
-            uiHandler = FUN_004804C0(so_SetVol);
+            uiHandler = f_uiGetHandlerId(so_SetVol);
             break;
         case 9:
-            uiHandler = FUN_004804C0(so_SetPitch);
+            uiHandler = f_uiGetHandlerId(so_SetPitch);
             break;
         case 2:
-            uiHandler = FUN_004804C0(so_Pause);
+            uiHandler = f_uiGetHandlerId(so_Pause);
             break;
         case 3:
-            uiHandler = FUN_004804C0(so_Resume);
+            uiHandler = f_uiGetHandlerId(so_Resume);
             break;
         case 4:
-            uiHandler = FUN_004804C0(so_IsPlaying);
+            uiHandler = f_uiGetHandlerId(so_IsPlaying);
             break;
         default:
             uiHandler = -1;
@@ -99,7 +99,7 @@ void usnd::CProgramHdr::f_vInitHandlers(unsigned char *p_ucData)
 }
 
 /* 0x004804C0 */
-unsigned int usnd::CProgramHdr::FUN_004804C0(const sstring &ro_Name)
+unsigned int usnd::CProgramHdr::f_uiGetHandlerId(const sstring &ro_Name)
 {
     CHandlerMap::iterator it;
 

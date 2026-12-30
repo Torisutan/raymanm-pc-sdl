@@ -4,7 +4,7 @@
 using namespace usnd;
 
 /* 0x00474E90 */
-CActorResType &DAT_00626EF8 = SND_M_LookupSingleInst(CActorResType);
+CActorResType &gs_roActorResTypeInst = SND_M_LookupSingleInst(CActorResType);
 
 /* 0x00474F00 */
 usnd::CActorResType::CActorResType(void) : CResType("CActorResData", "Actor")

@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CObjPtr::CObjPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_ppoValue(0)
+usnd::CObjPtr::CObjPtr(CProgExecContext &ro_Context) : CValuePtr(ro_Context), m_ppoValue(0)
 {
 }
 

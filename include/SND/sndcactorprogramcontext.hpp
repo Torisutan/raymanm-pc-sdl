@@ -9,16 +9,16 @@ class CActorObj;
 
 namespace usnd
 {
-class CUnknown00626EE0
+class CActorNotifTarget
 {
 public:
-    virtual void fv_vUnknown0(CActorObj *po_Actor, CResObj *po_Obj) = 0;
-    virtual void fv_vUnknown1(CActorObj *po_Actor, CResObj *po_Obj) = 0;
-    virtual void fv_vUnknown2(CActorObj *po_Actor, CVar *po_Var) = 0;
+    virtual void fv_vRunningObjAdded(CActorObj *po_Actor, CResObj *po_Obj) = 0;
+    virtual void fv_vRunningObjRemoved(CActorObj *po_Actor, CResObj *po_Obj) = 0;
+    virtual void fv_vVarCreated(CActorObj *po_Actor, CVar *po_Var) = 0;
     virtual void fv_vUnknown3(void) = 0;
-    virtual void fv_vUnknown4(CActorObj *po_Actor) = 0;
-    virtual void fv_vUnknown5(CActorObj *po_Actor) = 0;
-    virtual void fv_vUnknown6(CActorObj *po_Actor) = 0;
+    virtual void fv_vActorCreated(CActorObj *po_Actor) = 0;
+    virtual void fv_vActorDestroyed(CActorObj *po_Actor) = 0;
+    virtual void fv_vActorInfoChanged(CActorObj *po_Actor) = 0;
 };
 
 struct CUnknownStringIsLess
@@ -35,7 +35,7 @@ public:
     ~CActorProgramContext();
     virtual void fv_vAddRunningObj(CResObj &ro_Obj, const sstring &ro_Name, bool bResident, CResObj *po_Parent);
     virtual void fv_vRemoveRunningObj(CResObj &ro_Obj);
-    virtual void fv_vUnknown2(const sstring &ro_Name, slist<CResObj *> &ro_Objs);
+    virtual void fv_vGetRunningObjsByName(const sstring &ro_Name, slist<CResObj *> &ro_Objs);
     virtual void fv_uiGetAllRunningObjs(slist<CResObj *> &ro_Objs);
     virtual void fv_vCallHandler(const sstring &ro_Name, void *pv_Params);
     virtual bool fv_bGetRunningObjUserData(CResObj &ro_Obj, sstring &ro_Name, unsigned int &rui_Id);
@@ -47,9 +47,9 @@ public:
     void f_vUpdateRunningObjs(void);
     void f_vRefresh(void);
     void f_vKill(void);
-    CResObjState *FUN_00474B40(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent);
-    CResObjState *FUN_00474BF0(CResObj &ro_Obj);
-    static CUnknown00626EE0 *ms_poNotifTarget;
+    CResObjState *f_poAddState(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent);
+    CResObjState *f_poFindState(CResObj &ro_Obj);
+    static CActorNotifTarget *ms_poNotifTarget;
     CResObjState m_oHead;
     CActorObj   *m_poActor;
     typedef CActorVarPtrMap tdoVars;

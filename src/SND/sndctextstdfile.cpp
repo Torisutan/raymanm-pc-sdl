@@ -1,10 +1,10 @@
-#include "SND/sndcunknown0046bc90.hpp"
+#include "SND/sndctextstdfile.hpp"
 #include <string.h>
 
 using namespace usnd;
 
 /* 0x0046BC90 */
-usnd::CUnknown0046BC90::CUnknown0046BC90(const char *szFileName) : CUnknown00460530(szFileName)
+usnd::CTextStdFile::CTextStdFile(const char *szFileName) : CNamedStdFile(szFileName)
 {
     m_p_cBlock1 = m_a_cBlocks;
     m_p_cBlock2 = m_a_cBlocks + E_BlockSize;
@@ -16,17 +16,17 @@ usnd::CUnknown0046BC90::CUnknown0046BC90(const char *szFileName) : CUnknown00460
 }
 
 /* 0x0046BD50 */
-bool usnd::CUnknown0046BC90::FUN_0046BD50(char *p_cBlock)
+bool usnd::CTextStdFile::f_bFillBlock(char *p_cBlock)
 {
     bool bFull = false;
 
     if (m_stFile.p_stFile)
-        bFull = FUN_004854A0(p_cBlock, 1, E_BlockSize, &m_stFile) == E_BlockSize;
+        bFull = SND_fn_uiReadStdFile(p_cBlock, 1, E_BlockSize, &m_stFile) == E_BlockSize;
     return bFull;
 }
 
 /* 0x0046BD80 */
-char *usnd::CUnknown0046BC90::FUN_0046BD80(void)
+char *usnd::CTextStdFile::f_p_cFindLineEnd(void)
 {
     char *p_cLf = strchr(m_p_cPos, '\n');
     char *p_cCr = strchr(m_p_cPos, '\r');
@@ -47,7 +47,7 @@ char *usnd::CUnknown0046BC90::FUN_0046BD80(void)
 }
 
 /* 0x0046BDE0 */
-bool usnd::CUnknown0046BC90::FUN_0046BDE0(sstring &ro_Line)
+bool usnd::CTextStdFile::f_bReadLine(sstring &ro_Line)
 {
     bool bAnswer = false;
 
@@ -56,7 +56,7 @@ bool usnd::CUnknown0046BC90::FUN_0046BDE0(sstring &ro_Line)
         ro_Line = "";
         while (!bAnswer && m_uiPos < f_uiGetSize())
         {
-            char        *p_cEnd = FUN_0046BD80();
+            char        *p_cEnd = f_p_cFindLineEnd();
             unsigned int uiNb;
 
             if (p_cEnd)

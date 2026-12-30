@@ -1,10 +1,10 @@
 #include "SND/sndclink.hpp"
 #include "SND/snd3d.h"
-#include "SND/sndunknown00467fa0.h"
+#include "SND/sndlog.h"
 #include <string.h>
 
 /* 0x00461690 */
-long FUN_00461690(long bSet, long lHandle)
+long fn_lSetGetLastHandle(long bSet, long lHandle)
 {
     static long s32_SoundHandle = -2;
 
@@ -16,7 +16,7 @@ long FUN_00461690(long bSet, long lHandle)
 /* 0x004616B0 */
 extern "C" long SND_fn_hGetCurrentSoundHandle(void)
 {
-    return FUN_00461690(0, 0);
+    return fn_lSetGetLastHandle(0, 0);
 }
 
 /* 0x004616C0 */
@@ -102,7 +102,7 @@ extern "C" long SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId
             break;
         }
     }
-    FUN_00461690(1, s32_Answer);
+    fn_lSetGetLastHandle(1, s32_Answer);
     return s32_Answer;
 }
 
@@ -150,12 +150,12 @@ extern "C" long SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId
                 usnd::sstring o_Name;
                 CExtraEventActor *po_EventActor = po_LinkActor->mfn_poGetExtraEventActorInstance(-1, NULL);
 
-                if (po_EventActor && FUN_0046D310(s32_HandleId, o_Name))
+                if (po_EventActor && fn_bMakeVolumeVarName(s32_HandleId, o_Name))
                 {
-                    CActorProgramContext &ro_Context = po_EventActor->mpoActorObj->FUN_004649C0();
+                    CActorProgramContext &ro_Context = po_EventActor->mpoActorObj->f_roGetProgramContext();
                     usnd::slist_class<CResObj *> o_ResObjs;
 
-                    ro_Context.fv_vUnknown2(o_Name, o_ResObjs);
+                    ro_Context.fv_vGetRunningObjsByName(o_Name, o_ResObjs);
                     if (!o_ResObjs.empty())
                     {
                         int s32_Playing;
@@ -201,7 +201,7 @@ extern "C" long SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
                         usnd::slist_class<CResObj *> o_ResObjs;
                         usnd::slist<CResObj *>::iterator it_Obj;
 
-                        (*it)->mpoActorObj->FUN_004649C0().fv_uiGetAllRunningObjs(o_ResObjs);
+                        (*it)->mpoActorObj->f_roGetProgramContext().fv_uiGetAllRunningObjs(o_ResObjs);
                         for (it_Obj = o_ResObjs.begin(); it_Obj != o_ResObjs.end(); it_Obj++)
                         {
                             CResObj *po_ResObj = *it_Obj;
@@ -228,7 +228,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
 {
     usnd::sstring o_Name;
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
-    unsigned char bSearch = FUN_0046D310(s32_HandleId, o_Name);
+    unsigned char bSearch = fn_bMakeVolumeVarName(s32_HandleId, o_Name);
     CLinkTypeActorCont::iterator it_Type;
 
     for (it_Type = ro_TypeActorCont.begin(); bSearch && it_Type != ro_TypeActorCont.end(); it_Type++)
@@ -245,7 +245,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
             {
                 usnd::slist_class<CResObj *> o_ResObjs;
 
-                (*it)->mpoActorObj->FUN_004649C0().fv_vUnknown2(o_Name, o_ResObjs);
+                (*it)->mpoActorObj->f_roGetProgramContext().fv_vGetRunningObjsByName(o_Name, o_ResObjs);
                 if (o_ResObjs.size())
                 {
                     o_ResObjs.front()->fv_vExecCmd(1, NULL);
@@ -261,7 +261,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
 {
     usnd::sstring o_Name;
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
-    unsigned char bSearch = FUN_0046D310(s32_HandleId, o_Name);
+    unsigned char bSearch = fn_bMakeVolumeVarName(s32_HandleId, o_Name);
     CLinkTypeActorCont::iterator it_Type;
 
     for (it_Type = ro_TypeActorCont.begin(); bSearch && it_Type != ro_TypeActorCont.end(); it_Type++)
@@ -278,7 +278,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
             {
                 usnd::slist_class<CResObj *> o_ResObjs;
 
-                (*it)->mpoActorObj->FUN_004649C0().fv_vUnknown2(o_Name, o_ResObjs);
+                (*it)->mpoActorObj->f_roGetProgramContext().fv_vGetRunningObjsByName(o_Name, o_ResObjs);
                 if (o_ResObjs.size())
                 {
                     o_ResObjs.front()->fv_vExecCmd(2, NULL);
@@ -294,7 +294,7 @@ extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
 {
     usnd::sstring o_Name;
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
-    unsigned char bSearch = FUN_0046D310(s32_HandleId, o_Name);
+    unsigned char bSearch = fn_bMakeVolumeVarName(s32_HandleId, o_Name);
     CLinkTypeActorCont::iterator it_Type;
 
     for (it_Type = ro_TypeActorCont.begin(); bSearch && it_Type != ro_TypeActorCont.end(); it_Type++)
@@ -311,7 +311,7 @@ extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
             {
                 usnd::slist_class<CResObj *> o_ResObjs;
 
-                (*it)->mpoActorObj->FUN_004649C0().fv_vUnknown2(o_Name, o_ResObjs);
+                (*it)->mpoActorObj->f_roGetProgramContext().fv_vGetRunningObjsByName(o_Name, o_ResObjs);
                 if (o_ResObjs.size())
                 {
                     o_ResObjs.front()->fv_vExecCmd(3, NULL);
@@ -327,7 +327,7 @@ extern "C" void SND_fn_vSynchroSound(void)
 {
     CLinkCallbackResObjCont::mfn_roGetInstance().mfn_bSynchroCallbackInstance();
     CLinkMicroCont::mfn_roGetInstance().mfn_bSynchroMicroInstance();
-    CLinkTypeActorCont::mfn_roGetInstance().FUN_004640C0();
+    CLinkTypeActorCont::mfn_roGetInstance().mfn_bSynchroniseTypes();
     CSoundSemaphoreCont::mfn_roGetInstance().mfn_bSynchroSoundSemaphore();
 }
 
@@ -337,18 +337,18 @@ extern "C" SndReal SND_fn_rGetPosSound(long handle)
     return -1;
 }
 
-static long gs_lUnknown005B1860 = 1;
+static long gs_lNearestMicro = 1;
 
 /* 0x00461FF0 */
 extern "C" void SND_fn_vSetNearestMicro(long lValue)
 {
-    gs_lUnknown005B1860 = lValue;
+    gs_lNearestMicro = lValue;
 }
 
 /* 0x00462000 */
 extern "C" long SND_fn_bGetNearestMicro(void)
 {
-    return gs_lUnknown005B1860;
+    return gs_lNearestMicro;
 }
 
 /* 0x00462010 */
@@ -360,7 +360,7 @@ extern "C" void SND_fn_vGetTargetLabelSound(char *name, int nb_char)
 /* 0x00462030 */
 extern "C" void SND_fn_vDisplayError(unsigned short uwErrNum, char *message)
 {
-    FUN_00467FA0(message, __FILE__, __LINE__);
+    SND_fn_vWriteErrorInLog(message, __FILE__, __LINE__);
 }
 
 extern "C" void SND_fn_vSetDopplerFactorSound(SndReal factor)

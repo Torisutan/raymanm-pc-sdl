@@ -10,7 +10,7 @@ int usnd::CFlowContextManager::f_eGetWritingMode(void)
 }
 
 /* 0x00470AF0 */
-CFlowContextManager &DAT_00626D08 = SND_M_LookupSingleInst(CFlowContextManager);
+CFlowContextManager &gs_roFlowContextManagerInst = SND_M_LookupSingleInst(CFlowContextManager);
 
 /* 0x00470B60 */
 usnd::CFlowContextManager::CFlowContextManager(void)

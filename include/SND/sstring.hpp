@@ -82,7 +82,7 @@ template <class I1, class I2, class P> I1 ssearch(I1 o_First1, I1 o_Last1, I2 o_
 
 template <class T> inline const T &smax(const T &ro_A, const T &ro_B) { return ro_A < ro_B ? ro_B : ro_A; }
 template <class T> inline const T &smin(const T &ro_A, const T &ro_B) { return ro_B < ro_A ? ro_B : ro_A; }
-const size_t &FUN_0046E190(const size_t &ro_A, const size_t &ro_B);
+const size_t &fn_ro_uiMin(const size_t &ro_A, const size_t &ro_B);
 
 template <class T, class A> struct ssimple_alloc
 {
@@ -219,7 +219,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     {
         if (uiPos > size())
             _M_throw_out_of_range();
-        erase(_M_start + uiPos, _M_start + (uiPos + FUN_0046E190(uiCount, size() - uiPos)));
+        erase(_M_start + uiPos, _M_start + (uiPos + fn_ro_uiMin(uiCount, size() - uiPos)));
         return *this;
     }
     size_t find(const sbasic_string &ro_String, size_t uiPos = 0) const
@@ -245,7 +245,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     {
         if (uiPos > ro_String.size())
             _M_throw_out_of_range();
-        return append(ro_String.begin() + uiPos, ro_String.begin() + uiPos + FUN_0046E190(uiCount, ro_String.size() - uiPos));
+        return append(ro_String.begin() + uiPos, ro_String.begin() + uiPos + fn_ro_uiMin(uiCount, ro_String.size() - uiPos));
     }
     void push_back(T cChar)
     {
@@ -465,11 +465,11 @@ struct sstring : public sbasic_string<char, sallocator<char> >
     sstring &operator=(const sstring &ro_String) { Base::operator=(ro_String); return *this; }
 };
 
-struct CUnknown0047E990
+struct CStringHolder
 {
-    CUnknown0047E990(void) {}
-    CUnknown0047E990(const char *szName) : m_oText(szName) {}
-    CUnknown0047E990(const sstring &ro_Name) : m_oText(ro_Name) {}
+    CStringHolder(void) {}
+    CStringHolder(const char *szName) : m_oText(szName) {}
+    CStringHolder(const sstring &ro_Name) : m_oText(ro_Name) {}
     sstring m_oText;
 };
 

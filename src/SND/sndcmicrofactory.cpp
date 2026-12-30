@@ -19,7 +19,7 @@ CMicrophone *usnd::CMicroFactory::f_poCreateMicrophone(void)
 
     m_oMicrophones.insert(po_Microphone);
     for (o_It = m_oNotifTargets.begin(); o_It != m_oNotifTargets.end(); ++o_It)
-        (*o_It)->fv_vUnknown0(po_Microphone);
+        (*o_It)->fv_vMicrophoneCreated(po_Microphone);
     return po_Microphone;
 }
 
@@ -33,7 +33,7 @@ bool usnd::CMicroFactory::f_bDeleteMicrophone(CMicrophone *po_Microphone)
     CMicroFactoryNotifTargets::iterator o_It;
 
     for (o_It = m_oNotifTargets.begin(); o_It != m_oNotifTargets.end(); ++o_It)
-        (*o_It)->fv_vUnknown4(po_Microphone);
+        (*o_It)->fv_vMicrophoneDestroyed(po_Microphone);
     delete po_Microphone;
     return true;
 }

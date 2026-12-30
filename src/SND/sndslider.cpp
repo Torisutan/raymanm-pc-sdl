@@ -23,7 +23,7 @@ extern "C" long SND_fn_bRemoveVolumeLineSound(long s32_LineId)
 
     if (fn_bGetVolumeLineModifierString(s32_LineId, ch_Buffer, 256))
     {
-        if (FUN_0046CF80(ch_Buffer))
+        if (fn_bDeleteGlobalVar(ch_Buffer))
             b_Answer = 1;
     }
     return b_Answer;

@@ -90,7 +90,7 @@ static const tdstAllRetObjectSound gst_IGhostActor =
     fn_bGhostObjectInfo
 };
 
-static inline int fn_bUnknownInlinedIsComplete(const tdstAllRetObjectSound *pst_IActor)
+static inline int fn_bIsComplete(const tdstAllRetObjectSound *pst_IActor)
 {
     return pst_IActor
         && pst_IActor->X && pst_IActor->Y && pst_IActor->Z
@@ -132,7 +132,7 @@ int CLinkTypeActorCont::mfn_s32AddActorType(int s32_VolId, const tdstAllRetObjec
     const tdstAllRetObjectSound *pst_Table = &gst_IGhostActor;
     char ch_Buffer[256];
 
-    if (fn_bUnknownInlinedIsComplete(pst_IActor))
+    if (fn_bIsComplete(pst_IActor))
         pst_Table = pst_IActor;
 
     fn_bGetVolumeLineModifierString(s32_VolId, ch_Buffer, 256);
@@ -171,13 +171,13 @@ unsigned char CLinkTypeActorCont::mfn_bExecuteActorType(int s32_Cmd, int s32_Typ
 
         for (it = begin(); it != end(); it++)
             o_Types.push_back((*it).first);
-        b_Answer = FUN_00464070(s32_Cmd, o_Types);
+        b_Answer = mfn_bExecuteListOfActorTypes(s32_Cmd, o_Types);
     }
     return b_Answer;
 }
 
 /* 0x00464070 */
-unsigned char CLinkTypeActorCont::FUN_00464070(int s32_Cmd, usnd::slist<int> &ro_Types)
+unsigned char CLinkTypeActorCont::mfn_bExecuteListOfActorTypes(int s32_Cmd, usnd::slist<int> &ro_Types)
 {
     unsigned char b_Answer = 0;
     usnd::slist<int>::iterator it = ro_Types.begin();
@@ -196,13 +196,13 @@ unsigned char CLinkTypeActorCont::FUN_00464070(int s32_Cmd, usnd::slist<int> &ro
 }
 
 /* 0x004640C0 */
-unsigned char CLinkTypeActorCont::FUN_004640C0(void)
+unsigned char CLinkTypeActorCont::mfn_bSynchroniseTypes(void)
 {
     iterator it;
     unsigned char b_Answer = 1;
 
     for (it = begin(); it != end(); ++it)
-        b_Answer = (*it).second->FUN_004664D0() && b_Answer;
+        b_Answer = (*it).second->mfn_bSynchroniseTypeActorInstances() && b_Answer;
     return b_Answer;
 }
 

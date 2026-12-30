@@ -10,7 +10,7 @@ usnd::CWaveFile::CWaveFile(void)
 /* 0x0047F320 */
 usnd::CWaveFile::~CWaveFile()
 {
-    fv_vUnknown10();
+    fv_vFreeData();
 }
 
 /* 0x0047F370 */
@@ -20,7 +20,7 @@ void usnd::CWaveFile::fv_vWriteToFlow(CDestFlow &ro_Flow)
 }
 
 /* 0x0047F380 */
-void usnd::CWaveFile::fv_vUnknown10(void)
+void usnd::CWaveFile::fv_vFreeData(void)
 {
     if (m_pvData)
     {
@@ -30,7 +30,7 @@ void usnd::CWaveFile::fv_vUnknown10(void)
 }
 
 /* 0x0047F3A0 */
-bool usnd::CWaveFile::fv_bUnknownC(CSrcFlow &ro_Flow)
+bool usnd::CWaveFile::fv_bLoadData(CSrcFlow &ro_Flow)
 {
     bool bOk = false;
 
@@ -51,6 +51,6 @@ bool usnd::CWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
     bool bOk = CEdiWaveFile::fv_bReadFromFlow(ro_Flow, bLoad);
 
     if (bLoad)
-        bOk = bOk && fv_bUnknownC(ro_Flow);
+        bOk = bOk && fv_bLoadData(ro_Flow);
     return bOk;
 }

@@ -1,25 +1,25 @@
-#include "SND/sndcunknown0046bf00.hpp"
+#include "SND/sndcidobjbank.hpp"
 
 using namespace usnd;
 
 /* 0x0046A600 */
-usnd::CUnknown0046A600::~CUnknown0046A600()
+usnd::CIdObjBankMgr::~CIdObjBankMgr()
 {
-    FUN_0046A900();
-    m_oUnknownC.FUN_004694A0();
+    f_bDeleteAllBanks();
+    m_oSource.f_vClearObjs();
 }
 
 /* 0x0046A6C0 */
-CUnknown0046BF00 *usnd::CUnknown0046A600::FUN_0046A6C0(const char *szName)
+CIdObjBank *usnd::CIdObjBankMgr::f_poGetBank(const char *szName)
 {
-    CUnknown0046BF00  *po_Bank;
+    CIdObjBank  *po_Bank;
     tdoBanks::iterator o_It;
     sstring            o_Name(szName);
 
     o_It = m_oBanks.find(o_Name);
     if (o_It == m_oBanks.end())
     {
-        po_Bank = new CUnknown0046BF00(szName, m_oUnknownC);
+        po_Bank = new CIdObjBank(szName, m_oSource);
         m_oBanks.insert(tdoBanks::V(o_Name, po_Bank));
     }
     else
@@ -28,7 +28,7 @@ CUnknown0046BF00 *usnd::CUnknown0046A600::FUN_0046A6C0(const char *szName)
 }
 
 /* 0x0046A800 */
-bool usnd::CUnknown0046A600::FUN_0046A800(const char *szName)
+bool usnd::CIdObjBankMgr::f_bDeleteBank(const char *szName)
 {
     bool               bAnswer = false;
     tdoBanks::iterator o_It;
@@ -37,7 +37,7 @@ bool usnd::CUnknown0046A600::FUN_0046A800(const char *szName)
 
     if (o_It != m_oBanks.end())
     {
-        CUnknown0046BF00 *po_Bank = (*o_It).second;
+        CIdObjBank *po_Bank = (*o_It).second;
 
         if (po_Bank)
         {
@@ -50,7 +50,7 @@ bool usnd::CUnknown0046A600::FUN_0046A800(const char *szName)
 }
 
 /* 0x0046A900 */
-bool usnd::CUnknown0046A600::FUN_0046A900(void)
+bool usnd::CIdObjBankMgr::f_bDeleteAllBanks(void)
 {
     for (tdoBanks::iterator o_It = m_oBanks.begin(); o_It != m_oBanks.end(); o_It++)
         delete (*o_It).second;

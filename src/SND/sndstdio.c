@@ -88,7 +88,7 @@ SndBool SND_fn_bIsFileExist(const char *czName)
 /**** Files ****/
 
 /* 0x00485450 */
-SndBool FUN_00485450(tdstStdFile *p_stFile, const char *czName, const char *czMode)
+SndBool SND_fn_bOpenStdFile(tdstStdFile *p_stFile, const char *czName, const char *czMode)
 {
     FIL_tdstConcatFileElement *p_stElement = fn_p_stFindInConcatFile(czName);
 
@@ -111,7 +111,7 @@ SndBool FUN_00485450(tdstStdFile *p_stFile, const char *czName, const char *czMo
 }
 
 /* 0x00485460 */
-int FUN_00485460(tdstStdFile *p_stFile)
+int SND_fn_iCloseStdFile(tdstStdFile *p_stFile)
 {
     int iResult = fclose(p_stFile->p_stFile);
 
@@ -120,12 +120,12 @@ int FUN_00485460(tdstStdFile *p_stFile)
 }
 
 /* 0x00485470 */
-int FUN_00485470(tdstStdFile *p_stFile, long lOffset, int iFrom)
+int SND_fn_iSeekStdFile(tdstStdFile *p_stFile, long lOffset, int iFrom)
 {
     if (p_stFile->bInConcatFile)
     {
         if (iFrom == SEEK_CUR)
-            lOffset += FUN_00485490(p_stFile);
+            lOffset += SND_fn_iTellStdFile(p_stFile);
         else if (iFrom == SEEK_END)
             lOffset += p_stFile->lLength;
         if (lOffset >= 0)
@@ -136,11 +136,11 @@ int FUN_00485470(tdstStdFile *p_stFile, long lOffset, int iFrom)
     }
     else
         fseek(p_stFile->p_stFile, lOffset, iFrom);
-    return FUN_00485490(p_stFile);
+    return SND_fn_iTellStdFile(p_stFile);
 }
 
 /* 0x00485490 */
-int FUN_00485490(tdstStdFile *p_stFile)
+int SND_fn_iTellStdFile(tdstStdFile *p_stFile)
 {
     int iPos = ftell(p_stFile->p_stFile);
 
@@ -148,7 +148,7 @@ int FUN_00485490(tdstStdFile *p_stFile)
 }
 
 /* 0x004854A0 */
-unsigned int FUN_004854A0(void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile)
+unsigned int SND_fn_uiReadStdFile(void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile)
 {
     unsigned char *p_ucData = (unsigned char *)pv_Data;
     unsigned int   uiWanted = uiSize * uiCount;
@@ -159,7 +159,7 @@ unsigned int FUN_004854A0(void *pv_Data, unsigned int uiSize, unsigned int uiCou
         return fread(pv_Data, uiSize, uiCount, p_stFile->p_stFile);
     if (uiWanted == 0)
         return 0;
-    iPos = FUN_00485490(p_stFile);
+    iPos = SND_fn_iTellStdFile(p_stFile);
     uiLeft = iPos < p_stFile->lLength ? p_stFile->lLength - iPos : 0;
     uiRead = fread(p_ucData, 1, uiWanted < uiLeft ? uiWanted : uiLeft, p_stFile->p_stFile);
     p_stFile->bEnd = uiRead < uiWanted;
@@ -170,13 +170,13 @@ unsigned int FUN_004854A0(void *pv_Data, unsigned int uiSize, unsigned int uiCou
 }
 
 /* 0x004854B0 */
-unsigned int FUN_004854B0(const void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile)
+unsigned int SND_fn_uiWriteStdFile(const void *pv_Data, unsigned int uiSize, unsigned int uiCount, tdstStdFile *p_stFile)
 {
     return fwrite(pv_Data, uiSize, uiCount, p_stFile->p_stFile);
 }
 
 /* 0x004854C0 */
-int FUN_004854C0(tdstStdFile *p_stFile)
+int SND_fn_iIsEndOfStdFile(tdstStdFile *p_stFile)
 {
     return p_stFile->bInConcatFile ? p_stFile->bEnd : feof(p_stFile->p_stFile);
 }

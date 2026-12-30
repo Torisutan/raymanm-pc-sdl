@@ -1,42 +1,42 @@
 #include "FIL/Specif/PC_Path.h"
 #include "SND/sndclink.hpp"
-#include "SND/sndcunknown00463840.hpp"
-#include "SND/sndcunknown00464330.hpp"
+#include "SND/sndoutputinit.hpp"
+#include "SND/sndcclassregistration.hpp"
 #include "SND/sndactor.h"
-#include "SND/sndunknown004621d0.h"
+#include "SND/snddirectory.h"
 #include <stdio.h>
 #include <string.h>
 
-static const char DAT_005B1778[] = "None";
-static bool gs_bUnknown006264F8 = false;
+static const char gs_szNone[] = "None";
+static bool gs_bSoundInitialised = false;
 
 /* 0x0045FD00 */
 extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
 {
-    CUnknown00464330::FUN_00464340().FUN_00464390();
-    if (!gs_bUnknown006264F8)
+    CClassRegistration::fs_roGetInst().f_bRegisterClasses();
+    if (!gs_bSoundInitialised)
     {
-        CUnknown00463840 o_Init;
+        tdstSoundOutputInit o_Init;
         RollOffParam stRollOff;
         char szPath[0x400];
         char szValue[0x400];
         float f_Value;
 
-        FUN_00463870(&o_Init);
+        fn_vInitSoundOutput(&o_Init);
         stRollOff.rDistSatur = 8 * 0x10000;
         stRollOff.rDistBackGround = 64 * 0x10000;
         if (SND_fn_bResolveFileName("dll\\SND_CPA.INI", szPath))
         {
-            strcpy(szValue, DAT_005B1778);
+            strcpy(szValue, gs_szNone);
             FIL_fn_vReadIniString(szPath, "Options", "SXD_DIST_SATUR", szValue, 0x3FF);
-            if (strcmp(szValue, DAT_005B1778))
+            if (strcmp(szValue, gs_szNone))
             {
                 sscanf(szValue, "%f", &f_Value);
                 stRollOff.rDistSatur = (long)((double)f_Value * 65536.0f);
             }
-            strcpy(szValue, DAT_005B1778);
+            strcpy(szValue, gs_szNone);
             FIL_fn_vReadIniString(szPath, "Options", "SXD_DIST_BACK", szValue, 0x3FF);
-            if (strcmp(szValue, DAT_005B1778))
+            if (strcmp(szValue, gs_szNone))
             {
                 sscanf(szValue, "%f", &f_Value);
                 stRollOff.rDistBackGround = (long)((double)f_Value * 65536.0f);
@@ -44,7 +44,7 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
         }
         CLinkTypeActorCont &ro_Cont = CLinkTypeActorCont::mfn_roGetInstance();
         ro_Cont.mfn_vSetDefaultRolloff(&stRollOff);
-        gs_bUnknown006264F8 = true;
+        gs_bSoundInitialised = true;
     }
     return 3;
 }
@@ -52,7 +52,7 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
 /* 0x0045FEC0 */
 extern "C" long SND_fn_iDesInitSound(void)
 {
-    FUN_004638F0();
+    fn_vDesInitSoundOutput();
     return 3;
 }
 
@@ -95,7 +95,7 @@ void SND_fn_vScanActor(void)
             for (it = poActor->begin(); it != poActor->end(); it++)
             {
                 (*it)->mpoActorObj->fv_vExecCmd(0x44D, NULL);
-                (*it)->mpoActorObj->FUN_004649C0();
+                (*it)->mpoActorObj->f_roGetProgramContext();
             }
         }
     }
@@ -141,7 +141,7 @@ extern "C" void SND_fn_vResumeSound(void)
     SND_fn_vResumeAllObjectTypeSound(-2);
 }
 
-extern const long DAT_00583B40;
+extern const long g_c_lNbSynchroDelays;
 
 /* 0x004600D0 */
 extern "C" void SND_fn_vKillAllObjectSound(void)
@@ -151,7 +151,7 @@ extern "C" void SND_fn_vKillAllObjectSound(void)
     SND_fn_vSynchroSound();
     SND_fn_vPauseSound();
     SND_fn_vKillAllObjectTypeSound(-2);
-    for (i = 0; i < 2 * (DAT_00583B40 + 1); i++)
+    for (i = 0; i < 2 * (g_c_lNbSynchroDelays + 1); i++)
         SND_fn_vSynchroSound();
     CSoundSemaphoreCont::mfn_roGetInstance().mfn_vDelete();
     SND_fn_vScanActor();

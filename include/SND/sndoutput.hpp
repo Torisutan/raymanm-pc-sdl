@@ -1,5 +1,5 @@
 /*
- * SND/sndoutput.hpp -- the sound library's side of SDL: buffers of samples that play. The names are not known.
+ * SND/sndoutput.hpp -- the sound library's side of SDL: buffers of samples that play.
  */
 #ifndef SND_SNDOUTPUT_HPP
 #define SND_SNDOUTPUT_HPP
@@ -12,15 +12,15 @@ namespace usnd
 struct tdstSoundBuffer;
 
 /* the device, and the thread that serves the running sounds */
-bool FUN_0046E4E0(const sUnknown0047DA30 &ro_Format);
-void FUN_0046E590(void);
-void FUN_0046E8D0(int iPeriod);
-void FUN_0046E920(void);
+bool fn_bOpenDevice(const tdstSampleFormat &ro_Format);
+void fn_vCloseDevice(void);
+void fn_vStartOutputThread(int iPeriod);
+void fn_vStopOutputThread(void);
 
 /* a buffer, its data (which goes on at the start of the buffer when it passes the end) */
-tdstSoundBuffer *FUN_0046E630(const sUnknown0047DA30 &ro_Format, unsigned int uiSize);
+tdstSoundBuffer *fn_p_stCreateBuffer(const tdstSampleFormat &ro_Format, unsigned int uiSize);
 void fn_vDeleteBuffer(tdstSoundBuffer *p_stBuffer);
-bool FUN_0046E720(tdstSoundBuffer *p_stBuffer, unsigned int uiPos, const void *pv_Data, unsigned int uiSize);
+bool fn_bWriteBuffer(tdstSoundBuffer *p_stBuffer, unsigned int uiPos, const void *pv_Data, unsigned int uiSize);
 
 /* only the thread of the running sounds calls these. *p_stNbHalves counts the halves of the buffer that have been played */
 bool fn_bPlay(tdstSoundBuffer *p_stBuffer, bool bLoop, SDL_AtomicInt *p_stNbHalves);

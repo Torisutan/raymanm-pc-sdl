@@ -1,11 +1,11 @@
-#include "SND/sndcunknown00478390.hpp"
+#include "SND/sndclogfile.hpp"
 #include <stdio.h>
 #include <string.h>
 
 using namespace usnd;
 
 /* 0x00477EA0 */
-bool usnd::CUnknown00477EA0::FUN_00477EA0(CUnknown00477EA0 *poFile, const char *szFormat, ...)
+bool usnd::CLogFile::fs_bPrint(CLogFile *poFile, const char *szFormat, ...)
 {
     bool bResult = false;
 
@@ -55,7 +55,7 @@ bool usnd::CUnknown00477EA0::FUN_00477EA0(CUnknown00477EA0 *poFile, const char *
 }
 
 /* 0x00477FE0 */
-CUnknown0047E990 usnd::CUnknown00478390::FUN_00477FE0(const char *szPath, const char *szName, const char *szExtension)
+CStringHolder usnd::CLogFileMap::fs_oMakeFileName(const char *szPath, const char *szName, const char *szExtension)
 {
     sstring o_Name("");
 
@@ -78,7 +78,7 @@ CUnknown0047E990 usnd::CUnknown00478390::FUN_00477FE0(const char *szPath, const 
 }
 
 /* 0x004781A0 */
-sstring usnd::CUnknown00478390::FUN_004781A0(const char *szPath)
+sstring usnd::CLogFileMap::fs_oMakeDirectoryName(const char *szPath)
 {
     sstring o_Name("");
 
@@ -102,18 +102,18 @@ sstring usnd::CUnknown00478390::FUN_004781A0(const char *szPath)
 }
 
 /* 0x00478390 */
-usnd::CUnknown00478390::~CUnknown00478390()
+usnd::CLogFileMap::~CLogFileMap()
 {
     for (iterator it = begin(); it != end(); it++)
         delete (*it).second;
 }
 
 /* 0x00478530 */
-CUnknown00477EA0 *usnd::CUnknown00478390::FUN_00478530(const char *szPath, const char *szName, const char *szExtension)
+CLogFile *usnd::CLogFileMap::f_poCreateLogFile(const char *szPath, const char *szName, const char *szExtension)
 {
-    CUnknown0047E990  o_Name(FUN_00477FE0(szPath, szName, szExtension));
-    sstring           o_Path(FUN_004781A0(szPath));
-    CUnknown00477EA0 *poFile = NULL;
+    CStringHolder  o_Name(fs_oMakeFileName(szPath, szName, szExtension));
+    sstring           o_Path(fs_oMakeDirectoryName(szPath));
+    CLogFile *poFile = NULL;
     iterator          o_It;
 
     if (!o_Name.m_oText.empty() && !o_Path.empty())
@@ -124,7 +124,7 @@ CUnknown00477EA0 *usnd::CUnknown00478390::FUN_00478530(const char *szPath, const
             poFile = (*o_It).second;
         else
         {
-            poFile = new CUnknown00477EA0((o_Path + o_Name.m_oText).c_str());
+            poFile = new CLogFile((o_Path + o_Name.m_oText).c_str());
             insert(V(o_Name.m_oText, poFile));
         }
     }
@@ -132,11 +132,11 @@ CUnknown00477EA0 *usnd::CUnknown00478390::FUN_00478530(const char *szPath, const
 }
 
 /* 0x004786F0 */
-CUnknown00477EA0 *usnd::CUnknown00478390::FUN_004786F0(const char *szPath, const char *szName, const char *szExtension)
+CLogFile *usnd::CLogFileMap::f_poFindLogFile(const char *szPath, const char *szName, const char *szExtension)
 {
-    CUnknown0047E990  o_Name(FUN_00477FE0(szPath, szName, szExtension));
-    sstring           o_Path(FUN_004781A0(szPath));
-    CUnknown00477EA0 *poFile = NULL;
+    CStringHolder  o_Name(fs_oMakeFileName(szPath, szName, szExtension));
+    sstring           o_Path(fs_oMakeDirectoryName(szPath));
+    CLogFile *poFile = NULL;
 
     if (!o_Name.m_oText.empty() && !o_Path.empty())
     {

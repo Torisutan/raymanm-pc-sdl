@@ -4,7 +4,7 @@
 using namespace usnd;
 
 /* 0x00480940 */
-CProgramResType &DAT_00627290 = SND_M_LookupSingleInst(CProgramResType);
+CProgramResType &gs_roProgramResTypeInst = SND_M_LookupSingleInst(CProgramResType);
 
 /* 0x004809B0 */
 usnd::CProgramResType::CProgramResType(void) : CResType("CProgramResData", "Program")

@@ -3,7 +3,7 @@
 using namespace usnd;
 
 /* 0x00492570 */
-usnd::CCharPtr::CCharPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_ucValue(0)
+usnd::CCharPtr::CCharPtr(CProgExecContext &ro_Context) : CValuePtr(ro_Context), m_p_ucValue(0)
 {
 }
 

@@ -3,33 +3,33 @@
 using namespace usnd;
 
 /* 0x0048E7B0 */
-usnd::CUnknown0048E7B0::CUnknown0048E7B0(void) : m_bEnd(false), m_bUnknown55(false)
+usnd::CSampleAhead::CSampleAhead(void) : m_bEnd(false), m_bDataRead(false)
 {
 }
 
 /* 0x0048E840 */
-usnd::CUnknown0048E7B0::~CUnknown0048E7B0()
+usnd::CSampleAhead::~CSampleAhead()
 {
 }
 
 /* 0x0048E8B0 */
-void usnd::CUnknown0048E7B0::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CSampleAhead::fv_vGetData(tdstSampleBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
-    if (!ro_Data.f_uiUnknownGetNbSamples())
+    if (!ro_Data.f_uiGetNbSamples())
     {
         if (pi_End)
             *pi_End = m_oRing.m_bEmpty && m_bEnd ? 1 : 0;
         return;
     }
 
-    unsigned int uiSize = ro_Data.f_roGetFormat().m_uwNbBlockBytes * ro_Data.f_uiUnknownGetNbSamples();
+    unsigned int uiSize = ro_Data.f_roGetFormat().m_uwNbBlockBytes * ro_Data.f_uiGetNbSamples();
     unsigned char *p_ucData = (unsigned char *)ro_Data.f_pvGetData();
     unsigned int uiDone = 0;
 
     while (uiSize > 0)
     {
         void *pv_Data;
-        unsigned int uiReady = m_oRing.FUN_0048E6D0(&pv_Data);
+        unsigned int uiReady = m_oRing.f_uiGetReadPlace(&pv_Data);
 
         if (uiReady <= 0)
             break;
@@ -40,27 +40,27 @@ void usnd::CUnknown0048E7B0::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int
         p_ucData += uiPart;
         uiDone += uiPart;
         uiSize -= uiPart;
-        m_oRing.FUN_0048E740(uiPart);
+        m_oRing.f_vDataRead(uiPart);
     }
     ro_Data.m_uiNbSamples = uiDone / ro_Data.f_roGetFormat().m_uwNbBlockBytes;
     if (pi_End)
         *pi_End = m_oRing.m_bEmpty && m_bEnd ? 1 : 0;
-    FUN_0048EA10();
-    FUN_0048EA10();
+    f_vStartAhead();
+    f_vStartAhead();
 }
 
 /* 0x0048E9B0 */
-void usnd::CUnknown0048E7B0::fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CSampleAhead::fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput)
 {
     m_poSource = po_Source;
-    m_uiUnknown50 = uiUnknown;
+    m_uiSourceOutput = uiOutput;
 }
 
 /* 0x0048E9D0 */
-void usnd::CUnknown0048E7B0::fv_vNotify(void *pv_Sender, void *pv_Param)
+void usnd::CSampleAhead::fv_vNotify(void *pv_Sender, void *pv_Param)
 {
-    FUN_0048EA50();
-    if (FUN_0048EAD0())
+    f_vFillAhead();
+    if (f_bIsReady())
     {
         m_oTimer.f_vKill();
         if (m_poTarget)
@@ -72,11 +72,11 @@ void usnd::CUnknown0048E7B0::fv_vNotify(void *pv_Sender, void *pv_Param)
 }
 
 /* 0x0048EA10 */
-void usnd::CUnknown0048E7B0::FUN_0048EA10(void)
+void usnd::CSampleAhead::f_vStartAhead(void)
 {
     if (!m_oTimer.m_p_stTimer)
     {
-        if (FUN_0048EAD0())
+        if (f_bIsReady())
         {
             if (m_poTarget)
             {
@@ -90,32 +90,32 @@ void usnd::CUnknown0048E7B0::FUN_0048EA10(void)
 }
 
 /* 0x0048EA50 */
-void usnd::CUnknown0048E7B0::FUN_0048EA50(void)
+void usnd::CSampleAhead::f_vFillAhead(void)
 {
     void *pv_Data;
     int iEnd;
-    unsigned int uiSize = m_oRing.FUN_0048E630(&pv_Data);
-    sUnknown0047D810 st_Data;
+    unsigned int uiSize = m_oRing.f_uiGetWritePlace(&pv_Data);
+    tdstSampleBlock st_Data;
 
     st_Data.m_pvData = pv_Data;
     st_Data.m_uiNbSamples = uiSize / m_oFormat.m_uwNbBlockBytes;
     st_Data.m_p_stFormat = &m_oFormat;
-    m_poSource->fv_vGetData(st_Data, m_uiUnknown50, &iEnd);
+    m_poSource->fv_vGetData(st_Data, m_uiSourceOutput, &iEnd);
     if (iEnd == 1)
         m_bEnd = true;
-    m_oRing.FUN_0048E680(st_Data.f_roGetFormat().m_uwNbBlockBytes * st_Data.f_uiUnknownGetNbSamples());
+    m_oRing.f_vDataWritten(st_Data.f_roGetFormat().m_uwNbBlockBytes * st_Data.f_uiGetNbSamples());
 }
 
 /* 0x0048EAD0 */
-bool usnd::CUnknown0048E7B0::FUN_0048EAD0(void)
+bool usnd::CSampleAhead::f_bIsReady(void)
 {
-    return m_bEnd || m_oRing.FUN_0048E790();
+    return m_bEnd || m_oRing.f_bIsBufferFull();
 }
 
 /* 0x0048EAF0 */
-void usnd::CUnknown0048E7B0::FUN_0048EAF0(void)
+void usnd::CSampleAhead::f_vStopAhead(void)
 {
     if (m_oTimer.m_p_stTimer)
         m_oTimer.f_vKill();
-    m_bUnknown55 = true;
+    m_bDataRead = true;
 }

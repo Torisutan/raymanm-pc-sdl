@@ -6,13 +6,13 @@
 class CEventActorMap : public usnd::smap<CVar *, CExtraEventActor *, usnd::less<CVar *> >
 {
 public:
-    unsigned char FUN_00476260(CVar *po_Var, CExtraEventActor *po_Actor);
-    CExtraEventActor *FUN_004763A0(CVar *po_Var);
+    unsigned char f_ucAddEvent(CVar *po_Var, CExtraEventActor *po_Actor);
+    CExtraEventActor *f_poFindEventActor(CVar *po_Var);
 };
 
-extern CEventActorMap &FUN_00476180(void);
+extern CEventActorMap &fn_roGetEventActorMap(void);
 
-class CUnknown00476020 : public CVarNotifTarget
+class CEventVarNotifTarget : public CVarNotifTarget
 {
 public:
     virtual void fv_vVarChanged(CVar &ro_Var) {}
@@ -20,6 +20,6 @@ public:
     virtual void fv_vVarAccessed(CVar &ro_Var);
 };
 
-extern CUnknown00476020 &FUN_00476130(void);
+extern CEventVarNotifTarget &fn_roGetEventVarNotifTarget(void);
 
 #endif

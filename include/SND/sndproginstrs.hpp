@@ -20,9 +20,9 @@ enum tdeOperand
     eOperandEnum = 5,
     eOperandString = 6,
     eOperandProgGlobal = 7,
-    eOperandUnknown8 = 8,
+    eOperandProgGlobalHdlr = 8,
     eOperandLocal = 13,
-    eOperandUnknown14 = 14,
+    eOperandLocalHdlr = 14,
     eOperandOutParam = 15,
     eOperandParam = 16,
     eOperandHdlr = 17
@@ -57,12 +57,12 @@ public:
     bool f_bSetForConstr(CProgramHdr &ro_Hdr);
     bool f_bSetForDestr(CProgramHdr &ro_Hdr);
     void f_vRelease(void);
-    void FUN_0048E060(CProgramContext &ro_Context);
-    void FUN_0048E090(CProgExecContext &ro_Context);
-    bool FUN_0048E0B0(CProgramHdr &ro_Hdr);
+    void f_vSetProgramContext(CProgramContext &ro_Context);
+    void f_vCopyProgram(CProgExecContext &ro_Context);
+    bool f_bSetWithoutStack(CProgramHdr &ro_Hdr);
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn);
     int f_iGetOperand(void) { return *(int *)&m_p_ucCode[m_uiCodePos + 2]; }
-    void fn_vUnknownInlinedNextOperand(void) { m_uiCodePos += 6; }
+    void f_vNextOperand(void) { m_uiCodePos += 6; }
     unsigned char *f_p_ucGetParams(void) { if (m_uiBasePos < m_uiStackSize) return &m_p_ucStack[m_uiBasePos]; return 0; }
     const tdpfn_poGetFn &m_ro_pfnGetFn;
     CHdlrMgr            *m_poHdlrMgr;
@@ -81,21 +81,21 @@ public:
     CResObj             *m_poResObj;
     unsigned char       *m_p_ucParams;
     unsigned int         m_uiBasePos;
-    unsigned char       *m_p_ucUnknown44;
+    unsigned char       *m_p_ucStackBase;
     CProgExecContext    *m_poCaller;
     CVarAccess          *m_poVarAccess4C;
     CVarAccess          *m_poVarAccess50;
 };
 
-class CUnknownPtr
+class CValuePtr
 {
 public:
-    CUnknownPtr(CProgExecContext &ro_Context);
+    CValuePtr(CProgExecContext &ro_Context);
     bool              m_bIsVar;
     CProgExecContext &m_roContext;
 };
 
-class CIntPtr : public CUnknownPtr
+class CIntPtr : public CValuePtr
 {
 public:
     CIntPtr(CProgExecContext &ro_Context);
@@ -106,7 +106,7 @@ public:
     int            *m_p_iValue;
 };
 
-class CFloatPtr : public CUnknownPtr
+class CFloatPtr : public CValuePtr
 {
 public:
     CFloatPtr(CProgExecContext &ro_Context);
@@ -117,7 +117,7 @@ public:
     float            *m_p_fValue;
 };
 
-class CCharPtr : public CUnknownPtr
+class CCharPtr : public CValuePtr
 {
 public:
     CCharPtr(CProgExecContext &ro_Context);
@@ -128,7 +128,7 @@ public:
     unsigned char   *m_p_ucValue;
 };
 
-class CBoolPtr : public CUnknownPtr
+class CBoolPtr : public CValuePtr
 {
 public:
     CBoolPtr(CProgExecContext &ro_Context);
@@ -138,7 +138,7 @@ public:
     bool            *m_p_bValue;
 };
 
-class CEnumPtr : public CUnknownPtr
+class CEnumPtr : public CValuePtr
 {
 public:
     CEnumPtr(CProgExecContext &ro_Context);
@@ -148,7 +148,7 @@ public:
     unsigned short *m_p_uwValue;
 };
 
-class CObjPtr : public CUnknownPtr
+class CObjPtr : public CValuePtr
 {
 public:
     CObjPtr(CProgExecContext &ro_Context);
@@ -160,7 +160,7 @@ public:
     unsigned int m_a2_uiUnknown14[2];
 };
 
-class CStringPtr : public CUnknownPtr
+class CStringPtr : public CValuePtr
 {
 public:
     CStringPtr(CProgExecContext &ro_Context);
@@ -324,11 +324,11 @@ public:
     static void fs_vPushChar(CProgExecContext &ro_Context);
     static void fs_vPushEnum(CProgExecContext &ro_Context);
     static void fs_vPushFloat(CProgExecContext &ro_Context);
-    static void FUN_0048D510(CProgExecContext &ro_Context);
+    static void fs_vPushHdlrPtr(CProgExecContext &ro_Context);
     static void fs_vPushInt(CProgExecContext &ro_Context);
     static void fs_vPushObj(CProgExecContext &ro_Context);
-    static void FUN_0048D6F0(CProgExecContext &ro_Context);
-    static void FUN_0048DA10(CProgExecContext &ro_Context);
+    static void fs_vPushReference(CProgExecContext &ro_Context);
+    static void fs_vPushTwoValues(CProgExecContext &ro_Context);
     static void fs_vPushString(CProgExecContext &ro_Context);
     static void fs_vRetHdlr(CProgExecContext &ro_Context);
     static void fs_vStoreBP(CProgExecContext &ro_Context);
@@ -340,7 +340,7 @@ public:
     static void fs_vXorInt(CProgExecContext &ro_Context);
 };
 
-template <class T> inline void fn_vUnknownInlinedRead(unsigned char *p_ucBase, unsigned int uiOffset, T &ro_Value)
+template <class T> inline void fn_vReadValue(unsigned char *p_ucBase, unsigned int uiOffset, T &ro_Value)
 {
     ro_Value = *(T *)&p_ucBase[uiOffset];
 }

@@ -4,13 +4,13 @@
 CLinkCallbackResObj::CLinkCallbackResObj(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (*pfn_Proc)(int))
     : mroActorObj(ro_ActorObj), mroResObj(ro_ResObj), mpfnProc(pfn_Proc), ms32Param(s32_Param)
 {
-    mroActorObj.FUN_004649C0().fv_vAddRunningObjRef(mroResObj);
+    mroActorObj.f_roGetProgramContext().fv_vAddRunningObjRef(mroResObj);
 }
 
 /* 0x0047B370 */
 CLinkCallbackResObj::~CLinkCallbackResObj()
 {
-    mroActorObj.FUN_004649C0().fv_vReleaseRunningObjRef(mroResObj);
+    mroActorObj.f_roGetProgramContext().fv_vReleaseRunningObjRef(mroResObj);
 }
 
 /* 0x0047B390 */
@@ -20,7 +20,7 @@ unsigned char CLinkCallbackResObj::mfn_bSynchroCallbackResObj(void)
     usnd::slist<CResObj *>::iterator it;
     unsigned char b_Answer = 0;
 
-    mroActorObj.FUN_004649C0().fv_uiGetAllRunningObjs(o_ResObjs);
+    mroActorObj.f_roGetProgramContext().fv_uiGetAllRunningObjs(o_ResObjs);
     for (it = o_ResObjs.begin(); it != o_ResObjs.end(); it++)
     {
         if (*it == &mroResObj)

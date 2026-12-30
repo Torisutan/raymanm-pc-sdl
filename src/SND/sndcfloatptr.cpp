@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CFloatPtr::CFloatPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_fValue(0)
+usnd::CFloatPtr::CFloatPtr(CProgExecContext &ro_Context) : CValuePtr(ro_Context), m_p_fValue(0)
 {
 }
 

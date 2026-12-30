@@ -21,7 +21,7 @@
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "SND/sndunknown00460430.h"
+#include "SND/sndbank.h"
 #include "COL/Specif/LoadCol.h"
 #include "FON/Specif/LoadFon.h"
 #include "GAM/Specif/LoadAnim.h"

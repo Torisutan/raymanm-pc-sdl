@@ -3,12 +3,12 @@
 using namespace usnd;
 
 const CClassInfo &usnd::CResData::ms_oClassInfo = fs_roGetPrivateClassInfo();
-usnd::CUnknown006271E4 *DAT_006271E4 = NULL;
+usnd::CResDataNotifTarget *g_poResDataNotifTarget = NULL;
 
 /* 0x0047C220 */
 const CClassInfo &usnd::CResData::fs_roGetPrivateClassInfo(void)
 {
-    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().FUN_00479050("CResData", &CRefIdObj::fs_roGetPrivateClassInfo(), sizeof(CResData), 2, 0, 0);
+    static const CClassInfo *po_Info = CClassFactory::fs_roGetInst().f_poDeclareClass("CResData", &CRefIdObj::fs_roGetPrivateClassInfo(), sizeof(CResData), 2, 0, 0);
 
     return *po_Info;
 }
@@ -43,6 +43,6 @@ void usnd::CResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     WriteToFlow(ro_Flow, fv_roGetClassInfo().m_uiVersion);
 }
 
-void usnd::CResData::fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow)
+void usnd::CResData::fv_vUpdateData(unsigned int uiVersion, CSrcFlow &ro_Flow)
 {
 }

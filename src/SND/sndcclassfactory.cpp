@@ -6,7 +6,7 @@ using namespace usnd;
 typedef smap<sstring, CClassInfo *, less<sstring> > CClassInfoMap;
 
 /* 0x00478CE0 */
-CClassFactory &DAT_00626F98 = SND_M_LookupSingleInst(CClassFactory);
+CClassFactory &gs_roClassFactoryInst = SND_M_LookupSingleInst(CClassFactory);
 
 /* 0x00478D50 */
 usnd::CClassFactory::CClassFactory(void)
@@ -24,7 +24,7 @@ CClassFactory &usnd::CClassFactory::fs_roGetInst(void)
 /* 0x00478FB0 */
 CRTTIClass *usnd::CClassFactory::f_poCreateObj(const sstring &ro_Name)
 {
-    CClassInfo *po_Info = FUN_00478FD0(ro_Name);
+    CClassInfo *po_Info = f_poFindClass(ro_Name);
 
     if (!po_Info)
         return 0;
@@ -32,7 +32,7 @@ CRTTIClass *usnd::CClassFactory::f_poCreateObj(const sstring &ro_Name)
 }
 
 /* 0x00478FD0 */
-CClassInfo *usnd::CClassFactory::FUN_00478FD0(const sstring &ro_Name)
+CClassInfo *usnd::CClassFactory::f_poFindClass(const sstring &ro_Name)
 {
     CClassInfoMap::iterator it = m_oClasses.find(ro_Name);
 
@@ -49,14 +49,14 @@ usnd::CClassFactory::~CClassFactory()
 }
 
 /* 0x00479050 */
-CClassInfo *usnd::CClassFactory::FUN_00479050(const sstring &ro_Name, const CClassInfo *po_Base, unsigned int uiUnknownC, unsigned int uiUnknown10, CClassInfo::tdfnCreate fn_poCreate, CClassInfo::tdfnRead fn_poRead)
+CClassInfo *usnd::CClassFactory::f_poDeclareClass(const sstring &ro_Name, const CClassInfo *po_Base, unsigned int uiObjectSize, unsigned int uiVersion, CClassInfo::tdfnCreate fn_poCreate, CClassInfo::tdfnRead fn_poRead)
 {
-    CClassInfo *po_Info = FUN_00478FD0(ro_Name);
+    CClassInfo *po_Info = f_poFindClass(ro_Name);
 
     if (po_Info)
         return po_Info;
 
-    CClassInfo *po_New = new CClassInfo(ro_Name, uiUnknownC, uiUnknown10, po_Base, fn_poCreate, fn_poRead);
+    CClassInfo *po_New = new CClassInfo(ro_Name, uiObjectSize, uiVersion, po_Base, fn_poCreate, fn_poRead);
 
     m_oClasses.insert(spair<const sstring, CClassInfo *>(ro_Name, po_New));
     return po_New;

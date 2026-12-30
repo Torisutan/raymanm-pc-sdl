@@ -2,8 +2,8 @@
 
 using namespace usnd;
 
-CDefPrgDbgInterf usnd::CPrgDbgCtrl::ms_oUnknown00627450;
-CPrgDbgInterf *usnd::CPrgDbgCtrl::ms_poInterf = &CPrgDbgCtrl::ms_oUnknown00627450;
+CDefPrgDbgInterf usnd::CPrgDbgCtrl::ms_oDefInterf;
+CPrgDbgInterf *usnd::CPrgDbgCtrl::ms_poInterf = &CPrgDbgCtrl::ms_oDefInterf;
 
 /* 0x004896C0 */
 usnd::CDefPrgDbgInterf::CDefPrgDbgInterf(void)

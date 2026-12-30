@@ -37,7 +37,7 @@ unsigned char CSoundSemaphore::mfn_bAddSoundRequest(int s32_ObjectId, int s32_Ty
 }
 
 /* 0x0046C6F0 */
-unsigned char CSoundSemaphore::FUN_0046C6F0(int s32_HandleId)
+unsigned char CSoundSemaphore::mfn_bRemoveHandle(int s32_HandleId)
 {
     unsigned char b_Answer = 0;
     iterator it;

@@ -73,8 +73,8 @@ public:
     virtual ~CEdiWaveFile();
     virtual bool fv_bRead(const sstring &ro_Name, bool bLoad);
     virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
-    virtual bool fv_bUnknownC(CSrcFlow &ro_Flow) = 0;
-    virtual void fv_vUnknown10(void) = 0;
+    virtual bool fv_bLoadData(CSrcFlow &ro_Flow) = 0;
+    virtual void fv_vFreeData(void) = 0;
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     void f_vReinit(void);
     unsigned int f_uiReadPaddingBytes(CSrcFlow &ro_Flow);
@@ -97,13 +97,13 @@ public:
     CWaveFile(void);
     virtual ~CWaveFile();
     virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
-    virtual bool fv_bUnknownC(CSrcFlow &ro_Flow);
-    virtual void fv_vUnknown10(void);
+    virtual bool fv_bLoadData(CSrcFlow &ro_Flow);
+    virtual void fv_vFreeData(void);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
 };
 
-int FUN_004620B0(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize);
-int FUN_00462110(const char *czFrom, const char *czRelative, char *czResult, unsigned int uiSize);
+int fn_bMakeRelativePath(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize);
+int fn_bMakeAbsolutePath(const char *czFrom, const char *czRelative, char *czResult, unsigned int uiSize);
 
 class CWaveFileIdObj : public CRefIdObj
 {
@@ -117,15 +117,15 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    float         m_fUnknown10;
-    bool          m_bUnknown14;
-    bool          m_bUnknown15;
-    unsigned int  m_uiUnknown18;
-    unsigned int  m_uiUnknown1C;
-    CUnknown0047E990 m_oUnknown20;
-    CUnknown0047E990 m_oUnknown2C;
+    float         m_fVolume;
+    bool          m_bExternFile;
+    bool          m_bStreamed;
+    unsigned int  m_uiPosInFile;
+    unsigned int  m_uiSizeInFile;
+    CStringHolder m_oPath;
+    CStringHolder m_oRelativePath;
     CEdiWaveFile *m_poEdiWaveFile;
-    unsigned int  m_uiUnknown3C;
+    unsigned int  m_uiFileVersion;
 };
 
 class CWavResData : public CResData
@@ -140,20 +140,20 @@ public:
     virtual CResType &fv_roGetResType(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static const CClassInfo &ms_oClassInfo;
-    float        m_fUnknown20;
-    float        m_fUnknown24;
-    float        m_fUnknown28;
-    bool         m_bUnknown2C;
+    float        m_fVolume;
+    float        m_fPitch;
+    float        m_fPan;
+    bool         m_bLoop;
     CUUID        m_oWaveFileId;
-    bool         m_bUnknown38;
+    bool         m_bMultiLanguage;
     typedef smap_class<unsigned int, CUUID, less<unsigned int> > tdoWaveFileIds;
     tdoWaveFileIds m_oWaveFileIds;
-    bool         m_bUnknown48;
-    bool         m_bUnknown49;
+    bool         m_bStopWhenAsked;
+    bool         m_bPositionable;
     CIdObjPtr<CWaveFileIdObj> m_oWaveFile;
 };
 
-class CUnknown0047DA30;
+class CPCStaticSample;
 
 class CPCWaveFileIdObj : public CWaveFileIdObj
 {
@@ -166,53 +166,53 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    CUnknown0047DA30 *m_poUnknown40;
+    CPCStaticSample *m_poPCSample;
 };
 
-class CUnknown00584818 : public CUnknown00584760
+class CSample : public CSampleDest
 {
 public:
     SND_M_UsndNewDelete
-    virtual ~CUnknown00584818() {}
-    virtual void *fv_pvUnknown8(void) = 0;
-    virtual void fv_vUnknownC(void *pv_Handle) = 0;
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User) { return false; }
-    virtual bool fv_bUnknown14(void *pv_Handle) = 0;
-    virtual void fv_vUnknown18(void *pv_Handle) = 0;
-    virtual void fv_vUnknown1C(void *pv_Handle) = 0;
-    virtual void fv_vUnknown20(void *pv_Handle) = 0;
-    virtual bool fv_bUnknown24(void *pv_Handle) = 0;
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle) = 0;
-    virtual float fv_fUnknown2C(void *pv_Handle) = 0;
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle) = 0;
-    virtual float fv_fUnknown34(void *pv_Handle) = 0;
+    virtual ~CSample() {}
+    virtual void *fv_pvCreateHandle(void) = 0;
+    virtual void fv_vDeleteHandle(void *pv_Handle) = 0;
+    virtual bool fv_bSetEndProc(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User) { return false; }
+    virtual bool fv_bPlay(void *pv_Handle) = 0;
+    virtual void fv_vStop(void *pv_Handle) = 0;
+    virtual void fv_vPause(void *pv_Handle) = 0;
+    virtual void fv_vResume(void *pv_Handle) = 0;
+    virtual bool fv_bIsHandlePlaying(void *pv_Handle) = 0;
+    virtual void fv_vSetVolume(float f_Volume, void *pv_Handle) = 0;
+    virtual float fv_fGetVolume(void *pv_Handle) = 0;
+    virtual void fv_vSetPitch(float f_Pitch, void *pv_Handle) = 0;
+    virtual float fv_fGetPitch(void *pv_Handle) = 0;
 };
 
-class CUnknown0046FD30 : public CUnknown00584818
+class CSample2D : public CSample
 {
 public:
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle) = 0;
-    virtual float fv_fUnknown3C(void *pv_Handle) = 0;
-    virtual void fv_vUnknown40(float f_Unknown, void *pv_Handle) {}
-    virtual float fv_fUnknown44(void *pv_Handle) { return 0.5f; }
+    virtual void fv_vSetPan(float f_Pan, void *pv_Handle) = 0;
+    virtual float fv_fGetPan(void *pv_Handle) = 0;
+    virtual void fv_vSetSpace(float f_Space, void *pv_Handle) {}
+    virtual float fv_fGetSpace(void *pv_Handle) { return 0.5f; }
 };
 
 /* the data of samples and the buffers that have it, counted by its users */
-class CUnknown0047DC80
+class CSampleBuffers
 {
 public:
     SND_M_UsndNewDelete
-    CUnknown0047DC80(void *pv_Data, unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format)
+    CSampleBuffers(void *pv_Data, unsigned int uiNbSamples, const tdstSampleFormat &ro_Format)
         : m_p_ucData((unsigned char *)pv_Data), m_uiSize(ro_Format.m_uwNbBlockBytes * uiNbSamples), m_stFormat(ro_Format), m_oBuffers(0)
     {
         SDL_SetAtomicInt(&m_stNbUsers, 0);
     }
-    CUnknown0047DC80(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format)
+    CSampleBuffers(unsigned int uiNbSamples, const tdstSampleFormat &ro_Format)
         : m_p_ucData(NULL), m_uiSize(ro_Format.m_uwNbBlockBytes * uiNbSamples), m_stFormat(ro_Format)
     {
         SDL_SetAtomicInt(&m_stNbUsers, 0);
     }
-    ~CUnknown0047DC80()
+    ~CSampleBuffers()
     {
         if (m_p_ucData)
             usnd_free(m_p_ucData);
@@ -222,13 +222,13 @@ public:
             m_oBuffers.pop_front();
         }
     }
-    CUnknown0047DC80 *f_poAddUser(void)
+    CSampleBuffers *f_poAddUser(void)
     {
         SDL_AddAtomicInt(&m_stNbUsers, 1);
         return this;
     }
-    void f_vRemoveUser(void) { if (SDL_AddAtomicInt(&m_stNbUsers, -1) <= 0) fn_vUnknownInlinedDelete(); }
-    void fn_vUnknownInlinedDelete(void) { delete this; }
+    void f_vRemoveUser(void) { if (SDL_AddAtomicInt(&m_stNbUsers, -1) <= 0) f_vDelete(); }
+    void f_vDelete(void) { delete this; }
     unsigned char *f_p_ucGetData(void)
     {
         if (!m_p_ucData)
@@ -250,7 +250,7 @@ public:
     SDL_AtomicInt  m_stNbUsers;
     unsigned char *m_p_ucData;
     unsigned int   m_uiSize;
-    sUnknown0047DA30 m_stFormat;
+    tdstSampleFormat m_stFormat;
     struct tdoBuffers : public slist<tdstSoundBuffer *>
     {
         tdoBuffers(void) {}
@@ -259,42 +259,42 @@ public:
     tdoBuffers m_oBuffers;
 };
 
-class CUnknown0047DFF0
+class CPCSound
 {
 public:
-    static const int ms_iUnknown0058439C;
-    static const int ms_iUnknown005843A0;
-    static const int ms_iUnknown005843A4;
-    static const int ms_iUnknown005843A8;
-    static const int ms_iUnknown005843AC;
-    static const int ms_iUnknown005843B0;
+    static const int ms_c_iStartAsked;
+    static const int ms_c_iPlaying;
+    static const int ms_c_iPauseAsked;
+    static const int ms_c_iPaused;
+    static const int ms_c_iStopAsked;
+    static const int ms_c_iStopped;
     SND_M_UsndNewDelete
-    CUnknown0047DFF0(CUnknown0047DC80 *po_Samples)
+    CPCSound(CSampleBuffers *po_Samples)
         : m_p_stBuffer(NULL), m_uiPos(0), m_pfn_vProc(NULL), m_pvUser(NULL), m_poSamples(po_Samples->f_poAddUser()),
-          m_poNext(NULL), m_bUnknown20(false), m_fVolume(1.0f), m_fPitch(1.0f), m_bUnknown2C(false)
+          m_poNext(NULL), m_bToDelete(false), m_fVolume(1.0f), m_fPitch(1.0f), m_bLoop(false)
     {
-        SDL_SetAtomicInt(&m_stState, ms_iUnknown005843B0);
-        ms_oUnknown00626CA8.f_vEnter();
-        ms_oUnknown00626CA0.push_front(this);
-        ms_oUnknown00626CA8.f_vLeave();
+        SDL_SetAtomicInt(&m_stState, ms_c_iStopped);
+        ms_oSoundsCritSect.f_vEnter();
+        ms_oSounds.push_front(this);
+        ms_oSoundsCritSect.f_vLeave();
     }
-    virtual ~CUnknown0047DFF0() { m_poSamples->f_vRemoveUser(); }
-    virtual bool fv_bUnknown4(void);
-    virtual bool fv_bUnknown8(bool bUnknown);
-    bool FUN_0047DD40(int iFrom, int iTo)
+    virtual ~CPCSound() { m_poSamples->f_vRemoveUser(); }
+    virtual bool fv_bStart(void);
+    virtual bool fv_bUpdate(bool bStart);
+    bool f_bChangeState(int iFrom, int iTo)
     {
         return SDL_CompareAndSwapAtomicInt(&m_stState, iFrom, iTo);
     }
     void f_vStop(void)
     {
-        if (FUN_0047DD40(ms_iUnknown005843A0, ms_iUnknown005843AC) || FUN_0047DD40(ms_iUnknown005843A4, ms_iUnknown005843AC))
+        if (f_bChangeState(ms_c_iPlaying, ms_c_iStopAsked) || f_bChangeState(ms_c_iPauseAsked, ms_c_iStopAsked))
             return;
-        if (FUN_0047DD40(ms_iUnknown0058439C, ms_iUnknown005843B0))
+        if (f_bChangeState(ms_c_iStartAsked, ms_c_iStopped))
         {
             if (m_pfn_vProc)
                 m_pfn_vProc(m_pvUser);
         }
-        else if (FUN_0047DD40(ms_iUnknown005843A8, ms_iUnknown005843B0))
+        else if (f_bChangeState(ms_c_iPaused, ms_c_iStopped))
         {
             if (m_pfn_vProc)
                 m_pfn_vProc(m_pvUser);
@@ -305,7 +305,7 @@ public:
         m_pvUser = pv_User;
         m_pfn_vProc = pfn_vProc;
     }
-    bool f_bIsRunning(void) { return SDL_GetAtomicInt(&m_stState) != ms_iUnknown005843B0; }
+    bool f_bIsRunning(void) { return SDL_GetAtomicInt(&m_stState) != ms_c_iStopped; }
     void f_vReleaseBuffer(void)
     {
         fn_vStop(m_p_stBuffer);
@@ -328,86 +328,86 @@ public:
     SDL_AtomicInt       m_stState;
     void              (*m_pfn_vProc)(void *);
     void               *m_pvUser;
-    CUnknown0047DC80   *m_poSamples;
-    CUnknown0047DFF0   *m_poNext;
-    bool                m_bUnknown20;
+    CSampleBuffers   *m_poSamples;
+    CPCSound   *m_poNext;
+    bool                m_bToDelete;
     float               m_fVolume;
     float               m_fPitch;
-    bool                m_bUnknown2C;
-    static slist_class<CUnknown0047DFF0 *> ms_oUnknown00626CA0;
-    static CCritSect                 ms_oUnknown00626CA8;
+    bool                m_bLoop;
+    static slist_class<CPCSound *> ms_oSounds;
+    static CCritSect                 ms_oSoundsCritSect;
 };
 
-class CUnknown0047DEA0 : public CUnknown0047DFF0
+class CPCStaticSound : public CPCSound
 {
 public:
-    CUnknown0047DEA0(CUnknown0047DC80 *po_Samples) : CUnknown0047DFF0(po_Samples), m_fPan(0.5f) {}
-    virtual bool fv_bUnknown8(bool bUnknown);
+    CPCStaticSound(CSampleBuffers *po_Samples) : CPCSound(po_Samples), m_fPan(0.5f) {}
+    virtual bool fv_bUpdate(bool bStart);
     float m_fPan;
 };
 
-class CUnknown0047DA30 : public CUnknown0046FD30
+class CPCStaticSample : public CSample2D
 {
 public:
-    CUnknown0047DA30(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format);
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
-    virtual ~CUnknown0047DA30();
-    virtual void *fv_pvUnknown8(void);
-    virtual void fv_vUnknownC(void *pv_Handle);
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bUnknown14(void *pv_Handle);
-    virtual void fv_vUnknown18(void *pv_Handle);
-    virtual void fv_vUnknown1C(void *pv_Handle);
-    virtual void fv_vUnknown20(void *pv_Handle);
-    virtual bool fv_bUnknown24(void *pv_Handle);
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
-    virtual float fv_fUnknown2C(void *pv_Handle);
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
-    virtual float fv_fUnknown34(void *pv_Handle);
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
-    virtual float fv_fUnknown3C(void *pv_Handle);
-    virtual bool fv_bUnknown48(void);
-    void FUN_0047E610(void);
-    CUnknown0047DEA0 *f_poGetSound(void)
+    CPCStaticSample(unsigned int uiNbSamples, const tdstSampleFormat &ro_Format);
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput);
+    virtual ~CPCStaticSample();
+    virtual void *fv_pvCreateHandle(void);
+    virtual void fv_vDeleteHandle(void *pv_Handle);
+    virtual bool fv_bSetEndProc(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(void *pv_Handle);
+    virtual void fv_vStop(void *pv_Handle);
+    virtual void fv_vPause(void *pv_Handle);
+    virtual void fv_vResume(void *pv_Handle);
+    virtual bool fv_bIsHandlePlaying(void *pv_Handle);
+    virtual void fv_vSetVolume(float f_Volume, void *pv_Handle);
+    virtual float fv_fGetVolume(void *pv_Handle);
+    virtual void fv_vSetPitch(float f_Pitch, void *pv_Handle);
+    virtual float fv_fGetPitch(void *pv_Handle);
+    virtual void fv_vSetPan(float f_Pan, void *pv_Handle);
+    virtual float fv_fGetPan(void *pv_Handle);
+    virtual bool fv_bLoadSamples(void);
+    void f_vSetLoop(void);
+    CPCStaticSound *f_poGetSound(void)
     {
-        CUnknown0047DEA0 *po_Sound = m_oSounds.front();
+        CPCStaticSound *po_Sound = m_oSounds.front();
 
         m_oSounds.pop_front();
         return po_Sound;
     }
-    sUnknown0047DA30 m_oFormat;
-    unsigned int     m_uiUnknown14;
+    tdstSampleFormat m_oFormat;
+    unsigned int     m_uiSourceOutput;
     unsigned int              m_uiNbSamples;
-    bool                      m_bUnknown1C;
-    slist<CUnknown0047DEA0 *> m_oSounds;
-    CUnknown0058476C         *m_poSource;
-    CUnknown0047DC80         *m_poSamples;
+    bool                      m_bLoop;
+    slist<CPCStaticSound *> m_oSounds;
+    CSampleSource         *m_poSource;
+    CSampleBuffers         *m_poSamples;
 };
 
-class CUnknown0048EB10;
+class CPCStreamSample;
 
-class CUnknown0048EE80 : public CUnknown0047DFF0
+class CPCStreamSound : public CPCSound
 {
 public:
-    CUnknown0048EE80(CUnknown0047DC80 *po_Samples)
-        : CUnknown0047DFF0(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_iNbBytes(0), m_bSecondHalf(true),
+    CPCStreamSound(CSampleBuffers *po_Samples)
+        : CPCSound(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_iNbBytes(0), m_bSecondHalf(true),
           m_bSilent(false)
     {
         SDL_SetAtomicInt(&m_stNbHalves, 0);
     }
-    virtual bool fv_bUnknown4(void);
-    virtual bool fv_bUnknown8(bool bUnknown);
-    bool FUN_0048F2E0(unsigned int uiSize);
-    bool f_bStart(CUnknown0048EB10 *po_Stream)
+    virtual bool fv_bStart(void);
+    virtual bool fv_bUpdate(bool bStart);
+    bool f_bFillHalf(unsigned int uiSize);
+    bool f_bStart(CPCStreamSample *po_Stream)
     {
         g_oPlayCritSect.f_vEnter();
         m_poStream = po_Stream;
         m_bSecondHalf = true;
         g_oPlayCritSect.f_vLeave();
-        m_bUnknown2C = true;
-        return FUN_0047DD40(ms_iUnknown005843B0, ms_iUnknown0058439C);
+        m_bLoop = true;
+        return f_bChangeState(ms_c_iStopped, ms_c_iStartAsked);
     }
-    void f_vSetStream(CUnknown0048EB10 *po_Stream)
+    void f_vSetStream(CPCStreamSample *po_Stream)
     {
         g_oPlayCritSect.f_vEnter();
         m_poStream = po_Stream;
@@ -420,40 +420,40 @@ public:
         g_oPlayCritSect.f_vLeave();
     }
     float             m_fPan;
-    CUnknown0048EB10 *m_poStream;
+    CPCStreamSample *m_poStream;
     SDL_AtomicInt     m_stNbHalves;     /* +0x38: played and not yet filled again */
     int               m_iNbBytes;       /* given to the buffer and not yet played */
     bool              m_bSecondHalf;
     bool              m_bSilent;
 };
 
-class CUnknown0048EB10 : public CUnknown0046FD30
+class CPCStreamSample : public CSample2D
 {
 public:
-    CUnknown0048EB10(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format);
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
-    virtual ~CUnknown0048EB10();
-    virtual void *fv_pvUnknown8(void);
-    virtual void fv_vUnknownC(void *pv_Handle);
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bUnknown14(void *pv_Handle);
-    virtual void fv_vUnknown18(void *pv_Handle);
-    virtual void fv_vUnknown1C(void *pv_Handle);
-    virtual void fv_vUnknown20(void *pv_Handle);
-    virtual bool fv_bUnknown24(void *pv_Handle);
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
-    virtual float fv_fUnknown2C(void *pv_Handle);
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
-    virtual float fv_fUnknown34(void *pv_Handle);
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
-    virtual float fv_fUnknown3C(void *pv_Handle);
-    unsigned int FUN_0048EBD0(void *pv_Data);
-    sUnknown0047DA30 m_oFormat;
-    unsigned int     m_uiUnknown14;
+    CPCStreamSample(unsigned int uiNbSamples, const tdstSampleFormat &ro_Format);
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput);
+    virtual ~CPCStreamSample();
+    virtual void *fv_pvCreateHandle(void);
+    virtual void fv_vDeleteHandle(void *pv_Handle);
+    virtual bool fv_bSetEndProc(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(void *pv_Handle);
+    virtual void fv_vStop(void *pv_Handle);
+    virtual void fv_vPause(void *pv_Handle);
+    virtual void fv_vResume(void *pv_Handle);
+    virtual bool fv_bIsHandlePlaying(void *pv_Handle);
+    virtual void fv_vSetVolume(float f_Volume, void *pv_Handle);
+    virtual float fv_fGetVolume(void *pv_Handle);
+    virtual void fv_vSetPitch(float f_Pitch, void *pv_Handle);
+    virtual float fv_fGetPitch(void *pv_Handle);
+    virtual void fv_vSetPan(float f_Pan, void *pv_Handle);
+    virtual float fv_fGetPan(void *pv_Handle);
+    unsigned int f_uiReadSamples(void *pv_Data);
+    tdstSampleFormat m_oFormat;
+    unsigned int     m_uiSourceOutput;
     unsigned int      m_uiNbSamples;
-    CUnknown0048EE80 *m_poSound;
-    CUnknown0058476C *m_poSource;
-    CUnknown0047DC80 *m_poSamples;
+    CPCStreamSound *m_poSound;
+    CSampleSource *m_poSource;
+    CSampleBuffers *m_poSamples;
 };
 
 class CPCWavResData : public CWavResData
@@ -465,14 +465,14 @@ public:
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     virtual CResObj *fv_poCreateResObj(void);
-    void FUN_0046FD20(CResObj *po_Obj);
-    void FUN_0046FD30(void);
-    void FUN_0046FF90(void);
+    void f_vResObjDestroyed(CResObj *po_Obj);
+    void f_vLoadSample(void);
+    void f_vFreeSample(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    int               m_iUnknown50;
-    CUnknown0046FD30 *m_poUnknown54;
+    int               m_iNbResObjs;
+    CSample2D *m_poSample;
 };
 
 class C2DParams
@@ -482,7 +482,7 @@ public:
     float m_fPan;
     float m_fPitch;
     float m_fVol;
-    float m_fUnknownC;
+    float m_fSpace;
 };
 
 class CWavResObj : public CResObj
@@ -493,77 +493,77 @@ public:
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vPlay(void);
     virtual bool fv_bIsPlaying(void);
-    void FUN_00486DB0(float f_Volume);
-    float FUN_00486E10(void);
+    void f_vSetVolume(float f_Volume);
+    float f_fGetVolume(void);
     void f_vSet2DParams(const C2DParams &ro_Params);
     C2DParams         m_o2DParams;
     void             *m_pvHandle;
-    CUnknown0046FD30 *m_poSample;
+    CSample2D *m_poSample;
 };
 
-class CUnknown00486020 : public CWavResObj
+class CPCWavResObj : public CWavResObj
 {
 public:
-    CUnknown00486020(CPCWavResData &ro_ResData);
-    virtual ~CUnknown00486020();
+    CPCWavResObj(CPCWavResData &ro_ResData);
+    virtual ~CPCWavResObj();
 };
 
-class CUnknown00487240 : public CNotifTarget
+class CEndNotifier : public CNotifTarget
 {
 public:
     typedef void (*tdfnProc)(void *);
-    static void *FUN_00509FC0(CNotifTarget *po_This);
-    static tdfnProc FUN_00487230(void);
-    static void FUN_00487240(void *pv_This);
+    static void *fs_pvGetUser(CNotifTarget *po_This);
+    static tdfnProc fs_pfn_vGetProc(void);
+    static void fs_vNotifyEnd(void *pv_This);
 };
 
-class CUnknown0047D610 : public CUnknown00486020
+class CPCEmptyWavResObj : public CPCWavResObj
 {
 public:
-    CUnknown0047D610(CPCWavResData &ro_ResData);
-    virtual ~CUnknown0047D610() {}
+    CPCEmptyWavResObj(CPCWavResData &ro_ResData);
+    virtual ~CPCEmptyWavResObj() {}
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param) {}
 };
 
-class CUnknown0047D480 : public CUnknown00486020, public CNotifTarget
+class CPCStaticWavResObj : public CPCWavResObj, public CNotifTarget
 {
 public:
-    CUnknown0047D480(CPCWavResData &ro_ResData);
-    virtual ~CUnknown0047D480();
+    CPCStaticWavResObj(CPCWavResData &ro_ResData);
+    virtual ~CPCStaticWavResObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    CNotifTarget *m_poUnknown28;
+    CNotifTarget *m_poEndTarget;
 };
 
-class CUnknown00486E80 : public CNotifTarget, public CUnknown0046FD30
+class CPCStreamAheadSample : public CNotifTarget, public CSample2D
 {
 public:
-    CUnknown00486E80(const sUnknown0047DA30 &ro_Format);
-    virtual ~CUnknown00486E80();
+    CPCStreamAheadSample(const tdstSampleFormat &ro_Format);
+    virtual ~CPCStreamAheadSample();
     SND_M_UsndNewDelete
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
-    virtual void *fv_pvUnknown8(void);
-    virtual void fv_vUnknownC(void *pv_Handle);
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bUnknown14(void *pv_Handle);
-    virtual void fv_vUnknown18(void *pv_Handle);
-    virtual void fv_vUnknown1C(void *pv_Handle);
-    virtual void fv_vUnknown20(void *pv_Handle);
-    virtual bool fv_bUnknown24(void *pv_Handle);
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
-    virtual float fv_fUnknown2C(void *pv_Handle);
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
-    virtual float fv_fUnknown34(void *pv_Handle);
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
-    virtual float fv_fUnknown3C(void *pv_Handle);
-    CUnknown0048E7B0  m_oAhead;
-    CUnknown00486080  m_oMarkers;
-    CUnknown00486080  m_oMarkers2;
-    CUnknown0048E4E0  m_oDump;
+    virtual void fv_vSetSource(CSampleSource *po_Source, unsigned int uiOutput, int iInput);
+    virtual void *fv_pvCreateHandle(void);
+    virtual void fv_vDeleteHandle(void *pv_Handle);
+    virtual bool fv_bSetEndProc(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(void *pv_Handle);
+    virtual void fv_vStop(void *pv_Handle);
+    virtual void fv_vPause(void *pv_Handle);
+    virtual void fv_vResume(void *pv_Handle);
+    virtual bool fv_bIsHandlePlaying(void *pv_Handle);
+    virtual void fv_vSetVolume(float f_Volume, void *pv_Handle);
+    virtual float fv_fGetVolume(void *pv_Handle);
+    virtual void fv_vSetPitch(float f_Pitch, void *pv_Handle);
+    virtual float fv_fGetPitch(void *pv_Handle);
+    virtual void fv_vSetPan(float f_Pan, void *pv_Handle);
+    virtual float fv_fGetPan(void *pv_Handle);
+    CSampleAhead  m_oAhead;
+    CSampleMarkers  m_oMarkers;
+    CSampleMarkers  m_oMarkers2;
+    CSampleDump  m_oDump;
     void             *m_pvHandle;
     bool              m_bWaiting;
-    CUnknown0048EB10 *m_poStream;
+    CPCStreamSample *m_poStream;
 };
 
 struct tdstMarkerTarget
@@ -572,7 +572,7 @@ struct tdstMarkerTarget
     CNotifTarget  *m_poTarget;
 };
 
-class CPCStreamWavResObj : public CUnknown00486020, public CNotifTarget
+class CPCStreamWavResObj : public CPCWavResObj, public CNotifTarget
 {
 public:
     CPCStreamWavResObj(CPCWavResData &ro_ResData);
@@ -580,11 +580,11 @@ public:
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vPlay(void);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    void FUN_0047C920(CPCStreamWavResObj *po_Other);
-    void FUN_0047D050(const sstring *po_Name, CNotifTarget *po_Target);
+    void f_vTakeOverStream(CPCStreamWavResObj *po_Other);
+    void f_vSetMarkerTarget(const sstring *po_Name, CNotifTarget *po_Target);
     CSrcFlow         *m_poFlow;
     CSrcFlow         *m_poFile;
-    CUnknown00584770 *m_poSource;
+    CDeletableSampleSource *m_poSource;
     CPCStreamWavResObj *m_poNext;
     CNotifTarget     *m_poEndTarget;
     int               a6_iUnknown40[6];

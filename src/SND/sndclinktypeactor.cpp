@@ -60,7 +60,7 @@ CLinkActor *CLinkTypeActor::mfn_poAddActorInTypeActorInstance(int s32_ObjectId, 
 }
 
 /* 0x00465F70 */
-unsigned char CLinkTypeActor::FUN_00465F70(int s32_ObjectId)
+unsigned char CLinkTypeActor::mfn_bDeleteActorInstance(int s32_ObjectId)
 {
     unsigned char b_Answer = 0;
 
@@ -72,7 +72,7 @@ unsigned char CLinkTypeActor::FUN_00465F70(int s32_ObjectId)
 
         for (iterator it = begin(); it != end(); it++)
             o_Objects.push_front((*it).first);
-        b_Answer = FUN_00466480(o_Objects);
+        b_Answer = mfn_bDeleteListOfActorInstances(o_Objects);
         break;
     }
     default:
@@ -99,7 +99,7 @@ unsigned char CLinkTypeActor::FUN_00465F70(int s32_ObjectId)
 }
 
 /* 0x00466480 */
-unsigned char CLinkTypeActor::FUN_00466480(usnd::slist<int> &ro_Objects)
+unsigned char CLinkTypeActor::mfn_bDeleteListOfActorInstances(usnd::slist<int> &ro_Objects)
 {
     unsigned char b_Answer = 1;
     usnd::slist<int>::iterator it;
@@ -108,7 +108,7 @@ unsigned char CLinkTypeActor::FUN_00466480(usnd::slist<int> &ro_Objects)
     {
         int s32_ObjectId = *it;
 
-        b_Answer = FUN_00465F70(s32_ObjectId) && b_Answer;
+        b_Answer = mfn_bDeleteActorInstance(s32_ObjectId) && b_Answer;
         if (s32_ObjectId == -2)
             break;
     }
@@ -116,7 +116,7 @@ unsigned char CLinkTypeActor::FUN_00466480(usnd::slist<int> &ro_Objects)
 }
 
 /* 0x004664D0 */
-unsigned char CLinkTypeActor::FUN_004664D0(void)
+unsigned char CLinkTypeActor::mfn_bSynchroniseTypeActorInstances(void)
 {
     usnd::slist<int> o_Objects;
     unsigned char b_Answer = 1;
@@ -131,7 +131,7 @@ unsigned char CLinkTypeActor::FUN_004664D0(void)
         }
     }
     if (!o_Objects.empty())
-        FUN_00466480(o_Objects);
+        mfn_bDeleteListOfActorInstances(o_Objects);
     return b_Answer;
 }
 
@@ -153,13 +153,13 @@ unsigned char CLinkTypeActor::mfn_bExecuteActorInTypeActorInstance(int s32_CmdId
 
         for (it = begin(); it != end(); it++)
             o_Objects.push_back((*it).first);
-        b_Answer = FUN_00466730(s32_CmdId, o_Objects);
+        b_Answer = mfn_bExecuteListOfActors(s32_CmdId, o_Objects);
     }
     return b_Answer;
 }
 
 /* 0x00466730 */
-unsigned char CLinkTypeActor::FUN_00466730(int s32_CmdId, usnd::slist<int> &ro_Objects)
+unsigned char CLinkTypeActor::mfn_bExecuteListOfActors(int s32_CmdId, usnd::slist<int> &ro_Objects)
 {
     unsigned char b_Answer = 0;
     usnd::slist<int>::iterator it = ro_Objects.begin();

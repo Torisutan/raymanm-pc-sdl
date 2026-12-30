@@ -18,7 +18,7 @@ usnd::CStdFileDestFlow::~CStdFileDestFlow()
 unsigned int usnd::CStdFileDestFlow::fv_uiWrite(const void *pv_Data, unsigned int uiSize, unsigned int uiCount)
 {
     if (m_stFile.p_stFile && pv_Data)
-        return FUN_004854B0(pv_Data, uiSize, uiCount, &m_stFile);
+        return SND_fn_uiWriteStdFile(pv_Data, uiSize, uiCount, &m_stFile);
     return 0;
 }
 
@@ -30,11 +30,11 @@ unsigned int usnd::CStdFileDestFlow::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
     switch (e_Mode)
     {
     case E_Begin:
-        return FUN_00485470(&m_stFile, iOffset, SEEK_SET);
+        return SND_fn_iSeekStdFile(&m_stFile, iOffset, SEEK_SET);
     case E_End:
-        return FUN_00485470(&m_stFile, iOffset, SEEK_END);
+        return SND_fn_iSeekStdFile(&m_stFile, iOffset, SEEK_END);
     case E_Current:
-        return FUN_00485470(&m_stFile, iOffset, SEEK_CUR);
+        return SND_fn_iSeekStdFile(&m_stFile, iOffset, SEEK_CUR);
     }
     return 0;
 }
@@ -45,6 +45,6 @@ unsigned int usnd::CStdFileDestFlow::fv_uiGetPos(void)
 
     if (!m_stFile.p_stFile)
         return 0;
-    iPos = FUN_00485490(&m_stFile);
+    iPos = SND_fn_iTellStdFile(&m_stFile);
     return iPos >= 0 ? iPos : 0;
 }

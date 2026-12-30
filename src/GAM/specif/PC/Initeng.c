@@ -49,8 +49,8 @@
 #include "GAM/Edition.h"
 #include "SND/snd3d.h"
 #include "SND/sndactor.h"
-#include "SND/sndunknown00460430.h"
-#include "SND/sndunknown004621d0.h"
+#include "SND/sndbank.h"
+#include "SND/snddirectory.h"
 #include "SND/sndstdio.h"
 #include <stdio.h>
 #include <string.h>

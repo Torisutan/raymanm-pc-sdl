@@ -1,15 +1,15 @@
 #include "SND/sndclink.hpp"
 
-static CResObjState *DAT_00626D48[100];
+static CResObjState *gs_a_poEndedStates[100];
 
-usnd::CUnknown00626EE0 *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
+usnd::CActorNotifTarget *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
 
 /* 0x00473FC0 */
 usnd::CActorProgramContext::CActorProgramContext(CActorObj *po_Actor) : m_poActor(po_Actor)
 {
     f_vSetVarAccess(&CGlobalVarAccess::fs_roGetInst(), this);
     if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown4(m_poActor);
+        ms_poNotifTarget->fv_vActorCreated(m_poActor);
 }
 
 /* 0x00474130 */
@@ -17,7 +17,7 @@ usnd::CActorProgramContext::~CActorProgramContext()
 {
     f_vKill();
     if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown5(m_poActor);
+        ms_poNotifTarget->fv_vActorDestroyed(m_poActor);
     for (CActorVarPtrMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
         delete (*it).second;
 }
@@ -35,7 +35,7 @@ void usnd::CActorProgramContext::fv_uiGetAllRunningObjs(slist<CResObj *> &ro_Obj
 bool usnd::CActorProgramContext::fv_bGetRunningObjUserData(CResObj &ro_Obj, sstring &ro_Name, unsigned int &rui_Id)
 {
     CCritSectUser oUser(g_oPlayCritSect);
-    CResObjState *po_State = FUN_00474BF0(ro_Obj);
+    CResObjState *po_State = f_poFindState(ro_Obj);
 
     if (!po_State)
         return false;
@@ -56,20 +56,20 @@ void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, const sstrin
     /* in the list and counted in one go: the update removes what has no reference and does not play yet */
     g_oPlayCritSect.f_vEnter();
 
-    CResObjState *po_State = FUN_00474B40(ro_Obj, ro_Name, po_Parent);
+    CResObjState *po_State = f_poAddState(ro_Obj, ro_Name, po_Parent);
 
     if (bResident)
         po_State->m_iNbRefs++;
     g_oPlayCritSect.f_vLeave();
     if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown0(m_poActor, &ro_Obj);
+        ms_poNotifTarget->fv_vRunningObjAdded(m_poActor, &ro_Obj);
     if (bProgram)
         ro_Obj.fv_vExecCmd(0x3E9, this);
     m_poActor->f_vRefreshObjState(*po_State, true);
 }
 
 /* 0x00474530 */
-void usnd::CActorProgramContext::fv_vUnknown2(const sstring &ro_Name, slist<CResObj *> &ro_Objs)
+void usnd::CActorProgramContext::fv_vGetRunningObjsByName(const sstring &ro_Name, slist<CResObj *> &ro_Objs)
 {
     CCritSectUser oUser(g_oPlayCritSect);
 
@@ -90,15 +90,15 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
     g_oPlayCritSect.f_vEnter();
     for (po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
     {
-        if (po_State->m_iNbRefs == 0 && !po_State->FUN_00482290())
-            DAT_00626D48[uiNb++] = po_State;
+        if (po_State->m_iNbRefs == 0 && !po_State->f_bIsPlaying())
+            gs_a_poEndedStates[uiNb++] = po_State;
     }
 
     CResObjState *po_Last = 0;
 
     for (ui = 0; ui < uiNb; ui++)
     {
-        po_State = DAT_00626D48[ui];
+        po_State = gs_a_poEndedStates[ui];
         po_State->f_vIsolate();
         po_State->m_poNext = po_Last;
         po_Last = po_State;
@@ -108,12 +108,12 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
                 po_Child->m_poParent = 0;
         }
         if (ms_poNotifTarget)
-            ms_poNotifTarget->fv_vUnknown1(m_poActor, po_State->m_poObj);
+            ms_poNotifTarget->fv_vRunningObjRemoved(m_poActor, po_State->m_poObj);
     }
     g_oPlayCritSect.f_vLeave();
     for (ui = 0; ui < uiNb; ui++)
     {
-        po_State = DAT_00626D48[ui];
+        po_State = gs_a_poEndedStates[ui];
         po_State->f_vInvalidate();
         CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
     }
@@ -122,13 +122,13 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
 /* 0x004746F0 */
 void usnd::CActorProgramContext::fv_vRemoveRunningObj(CResObj &ro_Obj)
 {
-    CResObjState *po_State = FUN_00474BF0(ro_Obj);
+    CResObjState *po_State = f_poFindState(ro_Obj);
 
     po_State->f_vIsolate();
     po_State->f_vInvalidate();
     CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
     if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown1(m_poActor, po_State->m_poObj);
+        ms_poNotifTarget->fv_vRunningObjRemoved(m_poActor, po_State->m_poObj);
 }
 
 /* 0x00474740 */
@@ -136,9 +136,9 @@ CVar *usnd::CActorProgramContext::fv_poCreateVar(const sstring &ro_Name, const C
 {
     CVar *po_Var = ro_Type.fv_poCreateVar(ro_Name.c_str(), po_Data);
 
-    m_oVars.insert(CActorVarPtrMap::V(po_Var->f_roUnknownGetName().c_str(), po_Var));
+    m_oVars.insert(CActorVarPtrMap::V(po_Var->f_roGetVarName().c_str(), po_Var));
     if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown2(m_poActor, po_Var);
+        ms_poNotifTarget->fv_vVarCreated(m_poActor, po_Var);
     return po_Var;
 }
 
@@ -162,7 +162,7 @@ void usnd::CActorProgramContext::fv_vCallHandler(const sstring &ro_Name, void *p
 void usnd::CActorProgramContext::fv_vAddRunningObjRef(CResObj &ro_Obj)
 {
     CCritSectUser oUser(g_oPlayCritSect);
-    CResObjState *po_State = FUN_00474BF0(ro_Obj);
+    CResObjState *po_State = f_poFindState(ro_Obj);
 
     po_State->m_iNbRefs++;
 }
@@ -171,7 +171,7 @@ void usnd::CActorProgramContext::fv_vAddRunningObjRef(CResObj &ro_Obj)
 void usnd::CActorProgramContext::fv_vReleaseRunningObjRef(CResObj &ro_Obj)
 {
     CCritSectUser oUser(g_oPlayCritSect);
-    CResObjState *po_State = FUN_00474BF0(ro_Obj);
+    CResObjState *po_State = f_poFindState(ro_Obj);
 
     po_State->m_iNbRefs--;
 }
@@ -186,7 +186,7 @@ void usnd::CActorProgramContext::f_vRefresh(void)
 }
 
 /* 0x00474B40 */
-CResObjState *usnd::CActorProgramContext::FUN_00474B40(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent)
+CResObjState *usnd::CActorProgramContext::f_poAddState(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent)
 {
     CCritSectUser oUser(g_oPlayCritSect);
     CResObjState *po_State = CResObjStatePool::fs_roGetInst().f_poGetAState();
@@ -207,7 +207,7 @@ unsigned char usnd::CActorProgramContext::fv_bAreThereRunningObjs(void)
 }
 
 /* 0x00474BF0 */
-CResObjState *usnd::CActorProgramContext::FUN_00474BF0(CResObj &ro_Obj)
+CResObjState *usnd::CActorProgramContext::f_poFindState(CResObj &ro_Obj)
 {
     CResObjState *po_State = m_oHead.m_poNext;
 

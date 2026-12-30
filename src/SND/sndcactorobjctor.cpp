@@ -11,6 +11,6 @@ CActorObj::CActorObj(CActorResData &ro_ResData)
         CVarData *po_Data = (*it).second;
         const CSndVarType &ro_Type = *po_Data->m_poType;
 
-        FUN_004649C0().f_poGetVarAccess08()->fv_poCreateVar(ro_Name, ro_Type, po_Data);
+        f_roGetProgramContext().f_poGetVarAccess08()->fv_poCreateVar(ro_Name, ro_Type, po_Data);
     }
 }

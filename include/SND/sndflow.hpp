@@ -60,7 +60,7 @@ public:
     void f_vClose(void)
     {
         if (m_stFile.p_stFile)
-            FUN_00485460(&m_stFile);
+            SND_fn_iCloseStdFile(&m_stFile);
     }
     virtual unsigned int fv_uiGetPos(void);
     virtual unsigned int fv_uiSetPos(int iOffset, ESEEKMODE e_Mode);
@@ -83,11 +83,11 @@ public:
     unsigned int m_uiBegin;
 };
 
-class CUnknown0047E660 : public CSrcFlow
+class CMemSrcFlow : public CSrcFlow
 {
 public:
     SND_M_UsndNewDelete
-    CUnknown0047E660(const void *pv_Data, unsigned int uiSize);
+    CMemSrcFlow(const void *pv_Data, unsigned int uiSize);
     virtual unsigned int fv_uiGetPos(void);
     virtual unsigned int fv_uiSetPos(int iOffset, ESEEKMODE e_Mode);
     virtual bool fv_bIsEnd(void);
