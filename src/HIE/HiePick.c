@@ -42,7 +42,7 @@ ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(GEO_tdxHandleToMatrix _
 
     MAT_fn_vApplyOnVertex(&stGlobalSphereCenter, _p_stCurrentMatrix, COL_fn_pGetCenterPointOfBoundingSphere((COL_tdstBoundingSphere *)_hBoundingSphere));
     xScaledRadius = COL_fn_xGetRadiusOfBoundingSphere((COL_tdstBoundingSphere *)_hBoundingSphere);
-    xScaledRadius *= FUN_00527EB0(_p_stCurrentMatrix);
+    xScaledRadius *= POS_fn_xGetMaxScale(_p_stCurrentMatrix);
     return INT_fn_bDetectIntersectSegmentWithSphere(_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }
 

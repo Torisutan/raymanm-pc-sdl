@@ -335,7 +335,7 @@ void HIE_fn_vSendCharacterToViewport
         {
         if (hBoundingSphere) {
             hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj);
-            xSphereRadius = MTH_M_xMul(FUN_00527EB0(hMatrix), xSphereRadius);
+            xSphereRadius = MTH_M_xMul(POS_fn_xGetMaxScale(hMatrix), xSphereRadius);
             MAT_fn_vApplyOnVertex(&stTransformedCenter, hMatrix, p_stSphereCenter);
             for (iLight = 0; iLight < gs_CurrentNumberOfLightInViewport; iLight++) {
                 if (GLI_bDoesLightAffectBV(gs_aDEF_p_CurrentListOfLight[iLight], &stTransformedCenter, xSphereRadius))

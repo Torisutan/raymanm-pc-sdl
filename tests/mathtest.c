@@ -35,8 +35,8 @@ B INT_fn_bFastRejectIntersectSemiaxeWithSphere(F *, F *, F *, F);
 B INT_fn_bIntersectSemiAxeWithSphere(F *, F *, F *, F, B *, F *, F *, F *);
 void fn_v_QuatToMatrix(F *, F *);
 void fn_v_InterpolQuatWithOmega(F *, F *, F *, F, short);
-void FUN_0050A020(F *, F *, F *, F, F *, F);
-void FUN_0050ED20(F *, F *, F *, F, F *);
+void GEO_xMergeSpheres(F *, F *, F *, F, F *, F);
+void GEO_xGrowSphereWithPoint(F *, F *, F *, F, F *);
 short INT_fn_xTrinomeResolution(F, F, F, F *, F *);
 B INT_fn_bIntersectSphereWithBox(F *, F, F *, F *);
 B INT_fn_bIntersectSphereWithSphere(F *, F, F *, F);
@@ -64,7 +64,7 @@ void MAT_fn_vInvert(F *, F *);
 void MAT_fn_vFastInvert(F *, F *);
 void MAT_fn_vCompose(F *, F *, F *);
 void MAT_fn_vComposeWithoutTranslation(F *, F *, F *);
-void FUN_00526490(F *);
+void MAT_fn_vComputeType(F *);
 void MAT_fn_vInitTransformationWithNonDiagonalScale(F *, F *, F *);
 void MAT_fn_vNormalize(F *);
 void MAT_fn_vInvertRotation(F *, F *);
@@ -89,7 +89,7 @@ double fn_xRModulus(F, F);
 double INT_fn_xDistancePointToLine(F *, F *, F *, F *, F *);
 double CAM_fn_xComputeVerticalAngle(F *, F *, F *);
 double MEC_fn_vRoundReal(F, F);
-double FUN_00527EB0(F *);
+double POS_fn_xGetMaxScale(F *);
 double SHW_fn_vComputeZofShadowPoint(F *, F *, F, F, F);
 
 /* What the words of a record are: c coordinate, u component of a direction (-1..1), n three words of a vector of length about 1,
@@ -129,8 +129,8 @@ static unsigned int uiSeed;
     X(INT_fn_bDetectIntersectSegmentWithSphere, "uuuuuuuuut", l = INT_fn_bDetectIntersectSegmentWithSphere(v, v + 3, v + 6, v[9])) \
     X(INT_fn_bIntersectSegmentWithCylinder, "uuuuuuuuuuuut.......", l = INT_fn_bIntersectSegmentWithCylinder(v, v + 3, v + 6, v + 9, v[12], v + 13, v + 14, v + 17)) \
     X(INT_fn_xDistancePointToLine, "ccccccccc....", d = INT_fn_xDistancePointToLine(v, v + 3, v + 6, v + 9, v + 10)) \
-    X(FUN_0050A020, "....cccpcccp", FUN_0050A020(v, v + 3, v + 4, v[7], v + 8, v[11])) \
-    X(FUN_0050ED20, "....cccpccc", FUN_0050ED20(v, v + 3, v + 4, v[7], v + 8)) \
+    X(GEO_xMergeSpheres, "....cccpcccp", GEO_xMergeSpheres(v, v + 3, v + 4, v[7], v + 8, v[11])) \
+    X(GEO_xGrowSphereWithPoint, "....cccpccc", GEO_xGrowSphereWithPoint(v, v + 3, v + 4, v[7], v + 8)) \
     X(fn_xRModulus, "cp", d = fn_xRModulus(v[0], v[1])) \
     X(fn_v_QuatToMatrix, ".........uuuu", fn_v_QuatToMatrix(v, v + 9)) \
     X(fn_v_InterpolQuatWithOmega, "....uuuuuuuuto", fn_v_InterpolQuatWithOmega(v, v + 4, v + 8, v[12], (short)*(int *)(v + 13))) \
@@ -148,7 +148,7 @@ static unsigned int uiSeed;
     X(MAT_fn_vFastInvert, "rr", MAT_fn_vFastInvert(v, v + 21)) \
     X(MAT_fn_vCompose, "rrr", MAT_fn_vCompose(v, v + 21, v + 42)) \
     X(MAT_fn_vComposeWithoutTranslation, "rrr", MAT_fn_vComposeWithoutTranslation(v, v + 21, v + 42)) \
-    X(FUN_00526490, "r", FUN_00526490(v)) \
+    X(MAT_fn_vComputeType, "r", MAT_fn_vComputeType(v)) \
     X(MAT_fn_vInitTransformationWithNonDiagonalScale, "mpppuuuu", MAT_fn_vInitTransformationWithNonDiagonalScale(v, v + 21, v + 24)) \
     X(MAT_fn_vNormalize, "m", MAT_fn_vNormalize(v)) \
     X(MAT_fn_vInvertRotation, "rr", MAT_fn_vInvertRotation(v, v + 21)) \
@@ -159,7 +159,7 @@ static unsigned int uiSeed;
     X(MAT_fn_vSetZoom, "rp", MAT_fn_vSetZoom(v, v[21])) \
     X(MAT_fn_vRemoveScale, "rr", MAT_fn_vRemoveScale(v, v + 21)) \
     X(MAT_fn_vSetScale, "rppp", MAT_fn_vSetScale(v, v + 21)) \
-    X(FUN_00527EB0, "r", d = FUN_00527EB0(v)) \
+    X(POS_fn_xGetMaxScale, "r", d = POS_fn_xGetMaxScale(v)) \
     X(MAT_fn_v_MatrixToQuat, "r....", MAT_fn_v_MatrixToQuat(v + 1, v + 21, v + 22, v + 23, v + 24)) \
     X(MAT_fn_vQuatToMatrix, "................uuuu", MAT_fn_vQuatToMatrix(v, v[16], v[17], v[18], v[19])) \
     X(MAT_fn_vNormQuatToMatrix, "................uuuu", MAT_fn_vNormQuatToMatrix(v, v[16], v[17], v[18], v[19])) \

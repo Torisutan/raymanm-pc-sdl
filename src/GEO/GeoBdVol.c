@@ -3,7 +3,7 @@
 GMT_tdxHandleToGameMaterial gs_hMaterial = NULL;
 
 /* 0x0050A020 */
-void FUN_0050A020(
+void GEO_xMergeSpheres(
     MTH3D_tdstVector *p_stOutCenter, MTH_tdxReal *p_xOutRadius,
     MTH3D_tdstVector *p_stCenterA,   MTH_tdxReal  xRadiusA,
     MTH3D_tdstVector *p_stCenterB,   MTH_tdxReal  xRadiusB)
@@ -32,7 +32,7 @@ void FUN_0050A020(
 }
 
 /* 0x0050ED20 */
-void FUN_0050ED20(
+void GEO_xGrowSphereWithPoint(
     MTH3D_tdstVector *p_stOutCenter, MTH_tdxReal *p_xOutRadius,
     MTH3D_tdstVector *p_stInCenter,  MTH_tdxReal  xInRadius,
     MTH3D_tdstVector *p_stPoint)
@@ -79,7 +79,7 @@ void GEO_fn_vAddObjectToSphere(
 
     p_stPoint = p_stObj->d_stListOfPoints;
     for (i = 0; i < p_stObj->xNbPoints; i++, p_stPoint++)
-        FUN_0050ED20(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, p_stPoint);
+        GEO_xGrowSphereWithPoint(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, p_stPoint);
 
     for (lElement = 0; lElement < p_stObj->xNbElements; lElement++)
     {
@@ -92,7 +92,7 @@ void GEO_fn_vAddObjectToSphere(
                 {
                     GEO_xComputeSpriteRadius(&p_stEl->d_stListOfSprites[i], &xElRadius);
                     stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSprites[i].xCenterPoint];
-                    FUN_0050A020(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
                 }
             }
             break;
@@ -103,7 +103,7 @@ void GEO_fn_vAddObjectToSphere(
                 {
                     stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSpheres[i].xCenterPoint];
                     xElRadius  = p_stEl->d_stListOfSpheres[i].xRadius;
-                    FUN_0050A020(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
                 }
             }
             break;

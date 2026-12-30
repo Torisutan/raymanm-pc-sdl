@@ -5,6 +5,7 @@ one with the VC6 objects of the reference is build/ref/mathtest.exe, linked anew
 first record that differs, as words before and after the call. The exit code is 0 if all is equal."""
 import concurrent.futures as cf
 import os
+import re
 import subprocess
 import sys
 
@@ -29,6 +30,9 @@ def reference():
     if os.path.exists(REF) and os.path.getmtime(REF) > os.path.getmtime(SRC):
         return
     objs = [line.strip('"') for line in open(os.path.join(ref.REF, "RaymanM_h.txt")).read().split("\n")]
+    test = open(SRC).read()     # the reference knows its functions by their old names
+    names = re.findall(r"^\| `(FUN_\w+)` \| `(\w+)`", open(os.path.join(ref.ROOT, "docs", "NAMES.md"), encoding="utf-8").read(), re.M)
+    ref.DEFS += ["/D%s=%s" % (n, o) for o, n in names if re.search(r"\bX\(%s," % n, test)]
     p = ref.link("mathtest", objs + [ref.compile_(SRC, os.path.join(ref.REF, "harness"), [])], "console")
     if p.returncode or not os.path.exists(REF):
         sys.exit(p.stdout[-2000:])

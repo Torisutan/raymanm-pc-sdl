@@ -2376,3 +2376,7 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_0050CB60` | `fn_vSetVideosDataPath` | by analogy |
 | `FUN_0050CB80` | `fn_szGetVideosDataPath` | by analogy |
 | `FUN_004014A0` | `fn_vPumpWindowEvents` | inferred |
+| `FUN_0050A020` | `GEO_xMergeSpheres` | Rayman 2 |
+| `FUN_0050ED20` | `GEO_xGrowSphereWithPoint` | Rayman 2 |
+| `FUN_00527EB0` | `POS_fn_xGetMaxScale` | Rayman 2 |
+| `FUN_00526490` | `MAT_fn_vComputeType` | inferred |

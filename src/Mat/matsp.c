@@ -763,7 +763,7 @@ static __inline void MTH4D_vSetZoom(MTH4D_tdstVector* _p_stDest, double _xZoom)
 }
 
 /* 0x00526490 */
-void FUN_00526490(MAT_tdstTransformation* _hTransform)
+void MAT_fn_vComputeType(MAT_tdstTransformation* _hTransform)
 {
     unsigned char bDiagonal;
     unsigned char bIdentity;
@@ -865,7 +865,7 @@ void FUN_00526b10(MAT_tdstTransformation* _hTransform, MTH3D_tdstMatrix* _p_stMa
     MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_2, &_p_stMatrix->stCol_2);
     FUN_005280B0(&_hTransform->stTransformMatrix.stCol_3, 0.0f, 0.0f, 0.0f, 1.0f);
     MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_3, _p_stTranslation);
-    FUN_00526490(_hTransform);
+    MAT_fn_vComputeType(_hTransform);
 }
 
 #define MTH4D_M_vSetVectorXZYW(_p_stDest, _xX, _xY, _xZ, _xW) { \

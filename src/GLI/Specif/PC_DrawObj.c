@@ -1917,7 +1917,7 @@ void GLI_fn_vSelectLightsForObject(struct GLI_tdstLight_ **d_p_stLight, ACP_tdxH
     GEO_tdstColor *p_stColor = &p_stGlobals->GLI_aDEF_stColorsRLIA;
 
     MAT_fn_vApplyOnVertex(&p_stGlobals->stCenterOfCurrentBoundingSphere, (MAT_tdstTransformation *)p_stGlobals->gs_st_CurrentMatrix, &p_stGlobals->p_stObj->xBoudingSphereCenter);
-    p_stGlobals->stRadiusOfCurrentBoundingSphere = FUN_00527EB0((MAT_tdstTransformation *)p_stGlobals->gs_st_CurrentMatrix) * p_stGlobals->p_stObj->xBoudingSphereRadius;
+    p_stGlobals->stRadiusOfCurrentBoundingSphere = POS_fn_xGetMaxScale((MAT_tdstTransformation *)p_stGlobals->gs_st_CurrentMatrix) * p_stGlobals->p_stObj->xBoudingSphereRadius;
     p_stGlobals->lClippingModeMask = 0;
     p_stColor->xR = 0.0f;
     p_stColor->xG = 0.0f;
