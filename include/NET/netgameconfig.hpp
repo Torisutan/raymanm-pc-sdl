@@ -16,7 +16,7 @@ class clSection : public clPointerMap<tString, clElement *>
 {
 public:
     clSection(const char *szName, int iId);
-    void fn_vGetText(const char *szKey, const char *szDefault, char *p_cValue, int iSize);
+    const char *fn_szGetText(const char *szKey, const char *szDefault);
     int  fn_iGetInt(const char *szKey, int iDefault);
     void fn_vSetText(const char *szKey, const char *szValue);
 
@@ -34,11 +34,8 @@ public:
     void fn_vGetText(const char *szSection, const char *szKey, const char *szDefault, char *p_cValue, int iSize);
     int  fn_iGetInt(const char *szSection, const char *szKey, int iDefault);
     void fn_vSetText(const char *szSection, const char *szKey, const char *szValue);
-    bool fn_bReadSection(const char *szLine, char *p_cName);
-    bool fn_bReadElement(const char *szLine, char *p_cKey, char *p_cValue);
 
     int  m_iNbSections;
-    int  m_a2_iUnknown18[2];
 };
 
 #endif
