@@ -47,7 +47,6 @@ typedef struct stAxisCaps
 
 } INO_tdstAxisCaps;
 
-struct SDL_Window;
 struct stDevice;
 typedef struct stDevice INO_tdstDevice, *INO_tdhDevice;
 typedef short (*INO_fn_wMethod)(INO_tdstDevice *);
@@ -85,7 +84,7 @@ extern "C"
 #define INO_EXTERN extern
 #endif
 
-INO_EXTERN short INO_fn_wInit(struct SDL_Window *_p_stWindow);
+INO_EXTERN short INO_fn_wInit(void *_p_vWindow);
 INO_EXTERN void  INO_fn_vRelease();
 INO_EXTERN INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize);
 INO_EXTERN short INO_fn_wReleaseDevice(INO_tdhDevice hDevice);

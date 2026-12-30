@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "NET/netgamelobby.hpp"
 #include <iostream>
 #include <string.h>

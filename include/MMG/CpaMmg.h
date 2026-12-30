@@ -54,10 +54,6 @@
 
 #define Mmg_M_UpdateLastErrorWithCurrentModeInfo(uwMyErr, szPersonalTxt, ucChannel) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 
-#define Mmg_MCreateCriticalSection() (g_p_stMmgMutex = SDL_CreateMutex())
-#define Mmg_MEnterCriticalSection() SDL_LockMutex(g_p_stMmgMutex)
-#define Mmg_MLeaveCriticalSection() SDL_UnlockMutex(g_p_stMmgMutex)
-#define Mmg_MDeleteCriticalSection() SDL_DestroyMutex(g_p_stMmgMutex)
 
 #ifdef ModifMmgV5_1_0
 #define Mmg_M_InitMmg(ModuleName) Mmg_M_InitMmgV5_1_0(ModuleName, C_ulDefaultMaxNbDynamicMalloc)
@@ -104,7 +100,7 @@ typedef struct tdstBlockInfo_{
 }tdstBlockInfo;
 
 #include "ERM/CpaError.h"
-#include "MMG/Specif/PC_CpaMmg.h"
+#include "MMG/Specif/SDL_CpaMmg.h"
 
 #undef __CPAMMG_EXTERN
 #ifdef __DeclareGlobalVariableInCpaMmg_h__

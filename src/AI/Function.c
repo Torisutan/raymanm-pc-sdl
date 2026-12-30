@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM/ZdxStuff.h"
 #include "MEC.h"
 #include "GAM/PlayAnim.h"

@@ -2,7 +2,8 @@
 #include "NET/netsharedserver.hpp"
 #include "NET/netserverway.hpp"
 #include "NET/netlanway.hpp"
-#include <SDL3/SDL.h>
+#include "INO/INO.h"
+#include "INO/Specif/PC_INO.h"
 #include <string.h>
 
 CNetOptions NET_g_oOptions;
@@ -212,7 +213,7 @@ bool CNetOptions::fn_bWaitForSession(void)
             NET_g_poSession = NULL;
             return false;
         }
-        if (SDL_GetKeyboardState(NULL)[SDL_SCANCODE_ESCAPE])
+        if (INO_fn_bIsKeyDown(0x01))
         {
             NET_g_poSession->fv_bDisconnect();
             delete NET_g_poSession;

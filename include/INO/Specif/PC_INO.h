@@ -1,13 +1,19 @@
 #ifndef INO_SPECIF_PC_INO_H
 #define INO_SPECIF_PC_INO_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Gamepads: opens the ones that have no device slot yet; the wheel, in notches. */
 void INO_fn_vOpenPads(void);
 void INO_fn_vAddWheel(float _xWheel);
+int INO_fn_bIsKeyDown(short _wKey);
 
 /* PC-only internal: the reads of the devices themselves. */
 short INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice);
 short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice);
+short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice);
 
 unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum);
 
@@ -16,6 +22,10 @@ unsigned short INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, sho
 INO_tdhDevice INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
 
 short INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev);
+
+#ifdef __cplusplus
+}
+#endif
 
 #define INO_PC_M_pKeyboardState(hDev)  ((INO_tdstKeyboardState *)(hDev)->m_p_stState)
 

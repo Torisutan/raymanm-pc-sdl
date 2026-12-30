@@ -2,7 +2,7 @@
 #define SND_SNDCWAVRESDATA_HPP
 
 #include <string.h>
-#include <SDL3/SDL.h>
+#include <atomic>
 #include "SND/smap.hpp"
 #include "SND/sndthread.hpp"
 #include "SND/sndrestype.hpp"
@@ -205,12 +205,12 @@ public:
     CSampleBuffers(void *pv_Data, unsigned int uiNbSamples, const tdstSampleFormat &ro_Format)
         : m_p_ucData((unsigned char *)pv_Data), m_uiSize(ro_Format.m_uwNbBlockBytes * uiNbSamples), m_stFormat(ro_Format), m_oBuffers(0)
     {
-        SDL_SetAtomicInt(&m_stNbUsers, 0);
+        m_iNbUsers = 0;
     }
     CSampleBuffers(unsigned int uiNbSamples, const tdstSampleFormat &ro_Format)
         : m_p_ucData(NULL), m_uiSize(ro_Format.m_uwNbBlockBytes * uiNbSamples), m_stFormat(ro_Format)
     {
-        SDL_SetAtomicInt(&m_stNbUsers, 0);
+        m_iNbUsers = 0;
     }
     ~CSampleBuffers()
     {
@@ -224,10 +224,10 @@ public:
     }
     CSampleBuffers *f_poAddUser(void)
     {
-        SDL_AddAtomicInt(&m_stNbUsers, 1);
+        ++m_iNbUsers;
         return this;
     }
-    void f_vRemoveUser(void) { if (SDL_AddAtomicInt(&m_stNbUsers, -1) <= 0) delete this; }
+    void f_vRemoveUser(void) { if (m_iNbUsers-- <= 0) delete this; }
     unsigned char *f_p_ucGetData(void)
     {
         if (!m_p_ucData)
@@ -246,7 +246,7 @@ public:
         }
         return p_stBuffer;
     }
-    SDL_AtomicInt  m_stNbUsers;
+    std::atomic<int> m_iNbUsers;
     unsigned char *m_p_ucData;
     unsigned int   m_uiSize;
     tdstSampleFormat m_stFormat;
@@ -272,7 +272,7 @@ public:
         : m_p_stBuffer(NULL), m_uiPos(0), m_pfn_vProc(NULL), m_pvUser(NULL), m_poSamples(po_Samples->f_poAddUser()),
           m_poNext(NULL), m_bToDelete(false), m_fVolume(1.0f), m_fPitch(1.0f), m_bLoop(false)
     {
-        SDL_SetAtomicInt(&m_stState, ms_c_iStopped);
+        m_iState = ms_c_iStopped;
         ms_oSoundsCritSect.f_vEnter();
         ms_oSounds.push_front(this);
         ms_oSoundsCritSect.f_vLeave();
@@ -282,7 +282,7 @@ public:
     virtual bool fv_bUpdate(bool bStart);
     bool f_bChangeState(int iFrom, int iTo)
     {
-        return SDL_CompareAndSwapAtomicInt(&m_stState, iFrom, iTo);
+        return m_iState.compare_exchange_strong(iFrom, iTo);
     }
     void f_vStop(void)
     {
@@ -304,7 +304,7 @@ public:
         m_pvUser = pv_User;
         m_pfn_vProc = pfn_vProc;
     }
-    bool f_bIsRunning(void) { return SDL_GetAtomicInt(&m_stState) != ms_c_iStopped; }
+    bool f_bIsRunning(void) { return m_iState != ms_c_iStopped; }
     void f_vReleaseBuffer(void)
     {
         fn_vStop(m_p_stBuffer);
@@ -324,7 +324,7 @@ public:
     }
     tdstSoundBuffer *m_p_stBuffer;
     unsigned int        m_uiPos;
-    SDL_AtomicInt       m_stState;
+    std::atomic<int>    m_iState;
     void              (*m_pfn_vProc)(void *);
     void               *m_pvUser;
     CSampleBuffers   *m_poSamples;
@@ -392,7 +392,7 @@ public:
         : CPCSound(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_iNbBytes(0), m_bSecondHalf(true),
           m_bSilent(false)
     {
-        SDL_SetAtomicInt(&m_stNbHalves, 0);
+        m_iNbHalves = 0;
     }
     virtual bool fv_bStart(void);
     virtual bool fv_bUpdate(bool bStart);
@@ -420,7 +420,7 @@ public:
     }
     float             m_fPan;
     CPCStreamSample *m_poStream;
-    SDL_AtomicInt     m_stNbHalves;     /* +0x38: played and not yet filled again */
+    std::atomic<int>  m_iNbHalves;     /* +0x38: played and not yet filled again */
     int               m_iNbBytes;       /* given to the buffer and not yet played */
     bool              m_bSecondHalf;
     bool              m_bSilent;

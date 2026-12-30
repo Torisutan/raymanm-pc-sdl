@@ -2,8 +2,9 @@
 #define NET_NETGAME_HPP
 
 #include "NET/netgamestl.hpp"
-#include <SDL3/SDL_mutex.h>
-#include <SDL3/SDL_thread.h>
+#include <string.h>
+#include <mutex>
+#include <thread>
 #include "NET/Specif/Socket.h"
 #include <stdio.h>
 #include "NET/netgameapi.hpp"
@@ -343,7 +344,7 @@ public:
     CCurMessage *fn_poGetMessage(unsigned char ucType);
     unsigned char fn_ucGetFirstType(void);
     ExtAlloc::list<CCurMessage *> m_oMessages;
-    SDL_Mutex                    *m_hMutex;
+    std::mutex                    m_oMutex;
 };
 
 class clMessage : public virtual ExtAlloc::OverrideAllocOperators
@@ -732,7 +733,7 @@ public:
     void fn_vStop(void);
     int          *m_p_iResult;
     unsigned long m_ulAddress;
-    SDL_Thread   *m_hThread;
+    std::thread   m_oThread;
 };
 
 /* the answers of one server: the last NET_C_iNbPings, in milliseconds, or below 0 */

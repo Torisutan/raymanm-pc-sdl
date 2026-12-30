@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #include "GLI/Specif/SDL_Render.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"

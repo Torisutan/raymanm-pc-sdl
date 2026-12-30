@@ -3,13 +3,11 @@
 /* 0x00564C60 */
 CMsgQueue::CMsgQueue(void)
 {
-    m_hMutex = SDL_CreateMutex();
 }
 
 /* 0x00564CE0 */
 CMsgQueue::~CMsgQueue()
 {
-    SDL_DestroyMutex(m_hMutex);
     for (std::list<CCurMessage *, ExtAlloc::Allocator<CCurMessage *> >::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); oIt++)
         delete *oIt;
 }
@@ -17,7 +15,8 @@ CMsgQueue::~CMsgQueue()
 /* 0x00564D90 */
 CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
 {
-    SDL_LockMutex(m_hMutex);
+    std::lock_guard<std::mutex> oLock(m_oMutex);
+
     for (std::list<CCurMessage *, ExtAlloc::Allocator<CCurMessage *> >::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
     {
         CCurMessage *po_Message = *oIt;
@@ -30,7 +29,6 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
             if (wLobby == ucType)
             {
                 m_oMessages.erase(oIt);
-                SDL_UnlockMutex(m_hMutex);
                 return po_Message;
             }
             if (wLobby == NET_eGS_GSSUCCESS || wLobby == NET_eGS_GSFAIL)
@@ -43,7 +41,6 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
                 if (wAnswered == ucType)
                 {
                     m_oMessages.erase(oIt);
-                    SDL_UnlockMutex(m_hMutex);
                     return po_Message;
                 }
             }
@@ -51,7 +48,6 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
         if (po_Message->m_ucType == ucType)
         {
             m_oMessages.erase(oIt);
-            SDL_UnlockMutex(m_hMutex);
             return po_Message;
         }
         if (po_Message->m_ucType == NET_eGS_GSSUCCESS || po_Message->m_ucType == NET_eGS_GSFAIL)
@@ -63,12 +59,10 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
             if (ucSub == ucType)
             {
                 m_oMessages.erase(oIt);
-                SDL_UnlockMutex(m_hMutex);
                 return po_Message;
             }
         }
     }
-    SDL_UnlockMutex(m_hMutex);
     return NULL;
 }
 
@@ -77,7 +71,8 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
 {
     std::list<CCurMessage *, ExtAlloc::Allocator<CCurMessage *> >::iterator oIt;
 
-    SDL_LockMutex(m_hMutex);
+    std::lock_guard<std::mutex> oLock(m_oMutex);
+
     oIt = m_oMessages.begin();
     if (oIt != m_oMessages.end())
     {
@@ -95,10 +90,8 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
 
                 po_Message->m_poData->fn_bGetList(&oList, 1);
                 oList.fn_bGetShort((short *)&wSubType, 0);
-                SDL_UnlockMutex(m_hMutex);
                 return (unsigned char)wSubType;
             }
-            SDL_UnlockMutex(m_hMutex);
             return (unsigned char)wType;
         }
         if (po_Message->m_ucType == NET_eGS_GSSUCCESS || po_Message->m_ucType == NET_eGS_GSFAIL)
@@ -106,20 +99,17 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
             char ucSub = 0;
 
             po_Message->m_poData->fn_bGetBytes(&ucSub, 1, 0);
-            SDL_UnlockMutex(m_hMutex);
             return ucSub;
         }
-        SDL_UnlockMutex(m_hMutex);
         return po_Message->m_ucType;
     }
-    SDL_UnlockMutex(m_hMutex);
     return 0;
 }
 
 /* 0x005651B0 */
 void CMsgQueue::fn_vAddMessage(CCurMessage *po_Message)
 {
-    SDL_LockMutex(m_hMutex);
+    std::lock_guard<std::mutex> oLock(m_oMutex);
+
     m_oMessages.push_back(po_Message);
-    SDL_UnlockMutex(m_hMutex);
 }

@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM.h"
 #include "GLI/Material.h"
 #include "GAM/ErrGame.h"
@@ -225,7 +226,7 @@ void fn_vFirstInitEngine(void)
     GAM_fn_vCreateListOfLevel();
     fn_vFirstInitObjectTypeStructure();
     PLD_fn_vLoadFix();
-    IPT_fn_vInitDevices(GAM_fn_p_stGetWindow(), 0);
+    IPT_fn_vInitDevices(GAM_fn_p_vGetWindow(), 0);
     PLA_fn_vCreateAndInitHeaps();
     fn_vFirstTimeInitCollisionGeometricObject();
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);

@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM.h"
 #include "GAM/CINE.h"
 #include "SPO/HieExt.h"

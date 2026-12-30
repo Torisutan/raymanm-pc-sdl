@@ -1,5 +1,6 @@
 #define __ERROR_STRINGS__
 #define D_IPT_Input_VariableDefine
+#include <SDL3/SDL_stdinc.h>
 #include "IPT/IPT.h"
 #undef D_IPT_Input_VariableDefine
 #include "IPT/Specif/PC_Kwan.h"
@@ -371,12 +372,12 @@ INO_tdhDevice fn_hCreatePad(long i)
 }
 
 /* 0x00403A50 */
-void IPT_fn_vInitDevices(struct SDL_Window *_p_stWindow, long lParam)
+void IPT_fn_vInitDevices(void *_p_vWindow, long lParam)
 {
     INO_tdhDevice hDevice;
     long          i;
 
-    if (INO_fn_wInit(_p_stWindow))
+    if (INO_fn_wInit(_p_vWindow))
     {
         hDevice = INO_fn_hCreateDevice(INO_C_uwKeyboard, 2);
         if (hDevice != NULL)

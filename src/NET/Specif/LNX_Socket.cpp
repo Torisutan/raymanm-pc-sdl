@@ -1,6 +1,7 @@
 /* NET/Specif/LNX_Socket.cpp -- sockets on Linux */
 #ifdef __linux__
 
+#include <SDL3/SDL_timer.h>
 #include "NET/netgamelan.hpp"
 #include "NET/Specif/Socket.h"
 #include <errno.h>

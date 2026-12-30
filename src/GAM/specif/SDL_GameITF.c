@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #ifdef _WIN32
 #include <direct.h>
 #else
@@ -120,7 +121,7 @@ char *GAM_PC_fn_szGetCmdLine(void)
     return gs_szCmdLine;
 }
 
-struct SDL_Window *GAM_fn_p_stGetWindow(void)
+void *GAM_fn_p_vGetWindow(void)
 {
     return gs_p_stWindow;
 }
@@ -348,4 +349,10 @@ int GAM_fn_iMain(int argc, char **argv)
     SDL_DestroyWindow(gs_p_stWindow);
     SDL_Quit();
     return 0;
+}
+
+/* a page of the web, in the browser */
+void GAM_fn_vOpenURL(const char *_szAddress)
+{
+    SDL_OpenURL(_szAddress);
 }

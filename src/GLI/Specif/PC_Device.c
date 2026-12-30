@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #include "TMR/Specif/SDL_Timer.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/SDL_Render.h"

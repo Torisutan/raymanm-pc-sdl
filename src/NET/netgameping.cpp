@@ -1,13 +1,9 @@
 #include "NET/netgame.hpp"
 
 /* 0x00566D20 */
-static int SDLCALL fn_iPingThread(void *p_vPing)
+static void fn_vPingThread(CServerPingEx *po_Ping)
 {
-    CServerPingEx *po_Ping = (CServerPingEx *)p_vPing;
-
-    SDL_SetCurrentThreadPriority(SDL_THREAD_PRIORITY_LOW);
     *po_Ping->m_p_iResult = NET_fn_iPing(po_Ping->m_ulAddress, 2000);
-    return 0;
 }
 
 /* 0x00565D00 */
@@ -15,7 +11,6 @@ CServerPingEx::CServerPingEx(void)
 {
     m_p_iResult = NULL;
     m_ulAddress = INADDR_NONE;
-    m_hThread = NULL;
 }
 
 /* 0x00565D50 */
@@ -42,15 +37,15 @@ void CServerPingEx::fn_vStart(const char *szAddress, int *p_iResult)
         m_ulAddress = ((struct in_addr *)p_stHost->h_addr)->s_addr;
     }
     m_p_iResult = p_iResult;
-    m_hThread = SDL_CreateThread(fn_iPingThread, "Ping", this);
+    m_oThread = std::thread(fn_vPingThread, this);
 }
 
 /* 0x005660D0 */
 /* waits for the answer, 2 seconds at most */
 void CServerPingEx::fn_vStop(void)
 {
-    SDL_WaitThread(m_hThread, NULL);
-    m_hThread = NULL;
+    if (m_oThread.joinable())
+        m_oThread.join();
 }
 
 /* 0x00566130 */

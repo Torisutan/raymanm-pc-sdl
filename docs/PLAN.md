@@ -121,7 +121,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 ### Phase 3: SDL3 platform
 - [x] window, events and main loop; timers and threads; keyboard, mouse, gamepads
 - [x] files, paths, settings and saves in a per-user folder; case-insensitive lookup for Linux
-- [x] sound output through SDL audio streams (`SND/sndoutput.cpp`) in place of `snddsound.cpp`
+- [x] sound output through SDL audio streams (`SND/Specif/SDL_sndoutput.cpp`) in place of `snddsound.cpp`
 - [x] videos: Bink through FFmpeg (LGPL parts only, `ports/ffmpeg`, linked statically); a missing or broken one is skipped
 - [x] proof: scenarios and LAN gate unchanged; sound level per second equal to the recording before the change
 

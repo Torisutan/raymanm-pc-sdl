@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "SND/sndcwavresdata.hpp"
 
 #include <filesystem>

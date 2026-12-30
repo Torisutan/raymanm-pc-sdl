@@ -1,69 +1,24 @@
-/* INO/INO.c: input devices through SDL3 (retail: DirectInput 8).
- *
- * Keyboard  SDL's keyboard state by key code: the PC scan codes that the game data and the options store.
- * Mouse     motion and wheel since the last read, four buttons in the order left, right, middle, X1.
- * Joystick  one device per gamepad or joystick, in the order they come. A device stays when its gamepad is unplugged,
- *           reads as at rest, and takes the next one that is plugged in. A gamepad has one layout, whatever its make:
- *           buttons A, B, X, Y, left and right shoulder, back, start, left and right stick, left and right trigger;
- *           axes 0 and 1 the left stick, 3 and 4 the right one. The directional pad moves the left stick while that is
- *           at rest. A joystick that SDL has no gamepad layout for gives its own axes and buttons in their order.
- *
- * Without the keyboard focus no device gives input. A test run takes its input from app/regress.c. */
+/* INO/INO.c: the input devices, their history and force feedback. What asks the system stands in Specif/SDL_INO.c. */
 
 #define __ERROR_STRINGS__
-#include <SDL3/SDL.h>
 #include <time.h>
 #include "INO/INO.h"
 #include "GEO.h"
 #include "GLI.h"
 #include "INO/Specif/PC_INO.h"
+#include "INO/Specif/SDL_INO.h"
 #include "INO/Keyboard.h"
 #include "INO/Joystick.h"
 #include "MMG/ErrMmg.h"
 #define __DeclareGlobalVariableErrINO_h__
 #include "INO/errino.h"
-#include "app/regress.h"
 #include <stdlib.h>
 #include <string.h>
 
 INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];
 
-#define INO_PC_C_cNbMaxEffect            3
-#define INO_PC_C_cNbMaxPrecreatedEffect  20
-#define INO_PC_C_wNbMaxPad               16      /* pads that IPT has */
-#define INO_PC_C_ucNbPadButton           10
-#define INO_PC_C_ucNbPadTrigger          2
-#define INO_PC_C_lAxisRange              32767
-#define INO_PC_C_lTriggerPressed         0x2000
-#define INO_PC_C_ulRumbleTime            250     /* ms: the motors stop by themselves when the engine does */
-
-typedef struct INO_stForceFeedBack_ {
-    unsigned long m_ulInUseUntil;           /* 0 = free, 0xFFFFFFFF = no end */
-    float         m_xFadeInStartValue;
-    float         m_xFadeInTime;
-    float         m_xConstantValue;
-    float         m_xConstantTime;
-    float         m_xFadeOutStopValue;
-    float         m_xFadeOutTime;
-    int           m_bSmallMotor;
-} INO_stForceFeedBack;
-
-typedef struct INO_PC_tdstDeviceSlot_ {
-    unsigned short       uwType;            /* 0 = none */
-    INO_tdstDevice      *p_stDevice;
-    SDL_Joystick        *p_stJoystick;      /* NULL = unplugged */
-    SDL_Gamepad         *p_stGamepad;       /* NULL = no gamepad layout */
-    INO_stForceFeedBack  m_stForceFeedBack[INO_PC_C_cNbMaxEffect];
-    INO_stForceFeedBack  m_stForceFeedBackPrecreated[INO_PC_C_cNbMaxPrecreatedEffect];
-    INO_stForceFeedBack *p_stRunningFFB;    /* one at a time (DIES_SOLO) */
-    unsigned long        ulStartTime;       /* of the running one */
-    unsigned long        ulElapsedTime;
-} INO_PC_tdstDeviceSlot;
-
-static INO_PC_tdstDeviceSlot gs_a_stSlot[INO_C_wNbMaxDevice];
-static SDL_Window           *gs_p_stWindow;
-static float                 gs_xWheel;
-static int                   gs_bFFBPaused;
+INO_PC_tdstDeviceSlot INO_PC_g_a_stSlot[INO_C_wNbMaxDevice];
+static int            gs_bFFBPaused;
 
 short INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice);
 short INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice);
@@ -78,10 +33,6 @@ float INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice);
 #define INO_PC_C_wMaxActiveKey    0x80
 unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
 
-/* One mouse axis scaled by the device sensitivity, in [-255, 255] */
-#define INO_PC_M_lClampMouseAxis(pDevice, lAxis) \
-    max(-0xff, min(0xff, (long)((double)INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
-
 short INO_PC_g_bInited;
 unsigned short INO_PC_g_uwActiveKeyCount;
 short INO_PC_g_wDeviceCount = 0;
@@ -94,87 +45,15 @@ extern unsigned char g_ucGLDModuleId;
 short gs_bErmInited;
 short gs_bMmgInited;
 
-/* Key code -> SDL scancode; NumLock is 0x45 and Pause 0xC5 */
-static const unsigned short gs_a_uwKeyToScancode[256] =
-{
-    [0x01] = SDL_SCANCODE_ESCAPE,       [0x02] = SDL_SCANCODE_1,
-    [0x03] = SDL_SCANCODE_2,            [0x04] = SDL_SCANCODE_3,
-    [0x05] = SDL_SCANCODE_4,            [0x06] = SDL_SCANCODE_5,
-    [0x07] = SDL_SCANCODE_6,            [0x08] = SDL_SCANCODE_7,
-    [0x09] = SDL_SCANCODE_8,            [0x0A] = SDL_SCANCODE_9,
-    [0x0B] = SDL_SCANCODE_0,            [0x0C] = SDL_SCANCODE_MINUS,
-    [0x0D] = SDL_SCANCODE_EQUALS,       [0x0E] = SDL_SCANCODE_BACKSPACE,
-    [0x0F] = SDL_SCANCODE_TAB,          [0x10] = SDL_SCANCODE_Q,
-    [0x11] = SDL_SCANCODE_W,            [0x12] = SDL_SCANCODE_E,
-    [0x13] = SDL_SCANCODE_R,            [0x14] = SDL_SCANCODE_T,
-    [0x15] = SDL_SCANCODE_Y,            [0x16] = SDL_SCANCODE_U,
-    [0x17] = SDL_SCANCODE_I,            [0x18] = SDL_SCANCODE_O,
-    [0x19] = SDL_SCANCODE_P,            [0x1A] = SDL_SCANCODE_LEFTBRACKET,
-    [0x1B] = SDL_SCANCODE_RIGHTBRACKET, [0x1C] = SDL_SCANCODE_RETURN,
-    [0x1D] = SDL_SCANCODE_LCTRL,        [0x1E] = SDL_SCANCODE_A,
-    [0x1F] = SDL_SCANCODE_S,            [0x20] = SDL_SCANCODE_D,
-    [0x21] = SDL_SCANCODE_F,            [0x22] = SDL_SCANCODE_G,
-    [0x23] = SDL_SCANCODE_H,            [0x24] = SDL_SCANCODE_J,
-    [0x25] = SDL_SCANCODE_K,            [0x26] = SDL_SCANCODE_L,
-    [0x27] = SDL_SCANCODE_SEMICOLON,    [0x28] = SDL_SCANCODE_APOSTROPHE,
-    [0x29] = SDL_SCANCODE_GRAVE,        [0x2A] = SDL_SCANCODE_LSHIFT,
-    [0x2B] = SDL_SCANCODE_BACKSLASH,    [0x2C] = SDL_SCANCODE_Z,
-    [0x2D] = SDL_SCANCODE_X,            [0x2E] = SDL_SCANCODE_C,
-    [0x2F] = SDL_SCANCODE_V,            [0x30] = SDL_SCANCODE_B,
-    [0x31] = SDL_SCANCODE_N,            [0x32] = SDL_SCANCODE_M,
-    [0x33] = SDL_SCANCODE_COMMA,        [0x34] = SDL_SCANCODE_PERIOD,
-    [0x35] = SDL_SCANCODE_SLASH,        [0x36] = SDL_SCANCODE_RSHIFT,
-    [0x37] = SDL_SCANCODE_KP_MULTIPLY,  [0x38] = SDL_SCANCODE_LALT,
-    [0x39] = SDL_SCANCODE_SPACE,        [0x3A] = SDL_SCANCODE_CAPSLOCK,
-    [0x3B] = SDL_SCANCODE_F1,           [0x3C] = SDL_SCANCODE_F2,
-    [0x3D] = SDL_SCANCODE_F3,           [0x3E] = SDL_SCANCODE_F4,
-    [0x3F] = SDL_SCANCODE_F5,           [0x40] = SDL_SCANCODE_F6,
-    [0x41] = SDL_SCANCODE_F7,           [0x42] = SDL_SCANCODE_F8,
-    [0x43] = SDL_SCANCODE_F9,           [0x44] = SDL_SCANCODE_F10,
-    [0x45] = SDL_SCANCODE_NUMLOCKCLEAR, [0x46] = SDL_SCANCODE_SCROLLLOCK,
-    [0x47] = SDL_SCANCODE_KP_7,         [0x48] = SDL_SCANCODE_KP_8,
-    [0x49] = SDL_SCANCODE_KP_9,         [0x4A] = SDL_SCANCODE_KP_MINUS,
-    [0x4B] = SDL_SCANCODE_KP_4,         [0x4C] = SDL_SCANCODE_KP_5,
-    [0x4D] = SDL_SCANCODE_KP_6,         [0x4E] = SDL_SCANCODE_KP_PLUS,
-    [0x4F] = SDL_SCANCODE_KP_1,         [0x50] = SDL_SCANCODE_KP_2,
-    [0x51] = SDL_SCANCODE_KP_3,         [0x52] = SDL_SCANCODE_KP_0,
-    [0x53] = SDL_SCANCODE_KP_PERIOD,    [0x56] = SDL_SCANCODE_NONUSBACKSLASH,
-    [0x57] = SDL_SCANCODE_F11,          [0x58] = SDL_SCANCODE_F12,
-    [0x9C] = SDL_SCANCODE_KP_ENTER,     [0x9D] = SDL_SCANCODE_RCTRL,
-    [0xB5] = SDL_SCANCODE_KP_DIVIDE,    [0xB7] = SDL_SCANCODE_PRINTSCREEN,
-    [0xB8] = SDL_SCANCODE_RALT,         [0xC5] = SDL_SCANCODE_PAUSE,
-    [0xC7] = SDL_SCANCODE_HOME,         [0xC8] = SDL_SCANCODE_UP,
-    [0xC9] = SDL_SCANCODE_PAGEUP,       [0xCB] = SDL_SCANCODE_LEFT,
-    [0xCD] = SDL_SCANCODE_RIGHT,        [0xCF] = SDL_SCANCODE_END,
-    [0xD0] = SDL_SCANCODE_DOWN,         [0xD1] = SDL_SCANCODE_PAGEDOWN,
-    [0xD2] = SDL_SCANCODE_INSERT,       [0xD3] = SDL_SCANCODE_DELETE,
-    [0xDB] = SDL_SCANCODE_LGUI,         [0xDC] = SDL_SCANCODE_RGUI,
-    [0xDD] = SDL_SCANCODE_APPLICATION,
-};
-
-static const SDL_GamepadButton gs_a_ePadButton[INO_PC_C_ucNbPadButton] =
-{
-    SDL_GAMEPAD_BUTTON_SOUTH,         SDL_GAMEPAD_BUTTON_EAST,
-    SDL_GAMEPAD_BUTTON_WEST,          SDL_GAMEPAD_BUTTON_NORTH,
-    SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER,
-    SDL_GAMEPAD_BUTTON_BACK,          SDL_GAMEPAD_BUTTON_START,
-    SDL_GAMEPAD_BUTTON_LEFT_STICK,    SDL_GAMEPAD_BUTTON_RIGHT_STICK,
-};
-
-static int fn_bHasFocus(void)
-{
-    return SDL_GetKeyboardFocus() != NULL;
-}
-
 /* The slot of a device, NULL if it has none */
-static INO_PC_tdstDeviceSlot *fn_p_stFindSlot(INO_tdhDevice hDev)
+INO_PC_tdstDeviceSlot *INO_PC_fn_p_stFindSlot(INO_tdhDevice hDev)
 {
     int i;
 
     if (hDev != NULL)
         for (i = 0; i < INO_C_wNbMaxDevice; i++)
-            if (gs_a_stSlot[i].p_stDevice == hDev)
-                return &gs_a_stSlot[i];
+            if (INO_PC_g_a_stSlot[i].p_stDevice == hDev)
+                return &INO_PC_g_a_stSlot[i];
     return NULL;
 }
 
@@ -236,7 +115,7 @@ short INO_PC_bIsInited(void)
 }
 
 /* 0x004C2F40 */
-short INO_fn_wInit(struct SDL_Window *_p_stWindow)
+short INO_fn_wInit(void *_p_vWindow)
 {
     int i;
 
@@ -254,16 +133,12 @@ short INO_fn_wInit(struct SDL_Window *_p_stWindow)
         }
         for (i = 0; i < INO_C_wNbMaxDevice; i++)
             INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
-        memset(gs_a_stSlot, 0, sizeof(gs_a_stSlot));
-        gs_p_stWindow = _p_stWindow;
-        gs_xWheel = 0.0f;
+        memset(INO_PC_g_a_stSlot, 0, sizeof(INO_PC_g_a_stSlot));
         gs_bFFBPaused = 0;
-        gs_a_stSlot[0].uwType = INO_C_uwKeyboard;
-        gs_a_stSlot[1].uwType = INO_C_uwMouse;
+        INO_PC_g_a_stSlot[0].uwType = INO_C_uwKeyboard;
+        INO_PC_g_a_stSlot[1].uwType = INO_C_uwMouse;
         INO_PC_g_bInited = 1;
-        /* without the gamepads the keyboard and the mouse still work; a test run has none */
-        if (!REGRESS_fn_bActive() && SDL_InitSubSystem(SDL_INIT_GAMEPAD))
-            INO_fn_vOpenPads();
+        INO_SDL_fn_vInit(_p_vWindow);
         RND_fn_vSetRandSeed((unsigned int)time(NULL));
         INO_PC_g_bInputProduced = 0;
     }
@@ -281,8 +156,7 @@ void INO_fn_vRelease(void)
                 INO_fn_wReleaseDevice(INO_PC_g_a_hDevices[i]);
             }
         }
-        if (SDL_WasInit(SDL_INIT_GAMEPAD))
-            SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
+        INO_SDL_fn_vRelease();
     }
     INO_PC_g_bInited = 0;
 }
@@ -421,7 +295,6 @@ short INO_fn_wIsHandleValid(INO_tdhDevice hDev)
     return 0;
 }
 
-void INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice);
 void INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice);
 
 /* 0x004C3310 */
@@ -462,76 +335,14 @@ short INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
     return sResult;
 }
 
-static void fn_vClosePad(INO_PC_tdstDeviceSlot *_p_stSlot)
-{
-    if (_p_stSlot->p_stGamepad != NULL)
-        SDL_CloseGamepad(_p_stSlot->p_stGamepad);
-    else if (_p_stSlot->p_stJoystick != NULL)
-        SDL_CloseJoystick(_p_stSlot->p_stJoystick);
-    _p_stSlot->p_stGamepad = NULL;
-    _p_stSlot->p_stJoystick = NULL;
-}
-
-/* Every gamepad and joystick that has no slot yet, to a slot whose own was unplugged or to a new one */
-void INO_fn_vOpenPads(void)
-{
-    SDL_JoystickID        *a_ulId;
-    INO_PC_tdstDeviceSlot *p_stSlot;
-    INO_PC_tdstDeviceSlot *p_stFree;
-    INO_PC_tdstDeviceSlot *p_stEnd = &gs_a_stSlot[2 + INO_PC_C_wNbMaxPad];
-    int                    lCount;
-    int                    i;
-
-    if (INO_PC_g_bInited == 0)
-        return;
-    a_ulId = SDL_GetJoysticks(&lCount);
-    if (a_ulId == NULL)
-        return;
-    for (p_stSlot = &gs_a_stSlot[2]; p_stSlot < p_stEnd; p_stSlot++)
-        if (p_stSlot->p_stJoystick != NULL && !SDL_JoystickConnected(p_stSlot->p_stJoystick))
-            fn_vClosePad(p_stSlot);
-    for (i = 0; i < lCount; i++)
-    {
-        p_stFree = NULL;
-        for (p_stSlot = &gs_a_stSlot[2]; p_stSlot < p_stEnd; p_stSlot++)
-        {
-            if (p_stSlot->p_stJoystick == NULL)
-            {
-                if (p_stFree == NULL)
-                    p_stFree = p_stSlot;
-            }
-            else if (SDL_GetJoystickID(p_stSlot->p_stJoystick) == a_ulId[i])
-                break;
-        }
-        if (p_stSlot != p_stEnd || p_stFree == NULL)
-            continue;
-        if (SDL_IsGamepad(a_ulId[i]))
-        {
-            p_stFree->p_stGamepad = SDL_OpenGamepad(a_ulId[i]);
-            p_stFree->p_stJoystick = SDL_GetGamepadJoystick(p_stFree->p_stGamepad);
-        }
-        else
-            p_stFree->p_stJoystick = SDL_OpenJoystick(a_ulId[i]);
-        if (p_stFree->p_stJoystick != NULL)
-            p_stFree->uwType = INO_C_uwJoystick;
-    }
-    SDL_free(a_ulId);
-}
-
-/* The wheel comes as events only; added up until the mouse is read */
-void INO_fn_vAddWheel(float _xWheel)
-{
-    gs_xWheel += _xWheel;
-}
-
 /* 0x004C3730 */
 short INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice)
 {
-    INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindSlot(pDevice);
+    INO_PC_tdstDeviceSlot *p_stSlot = INO_PC_fn_p_stFindSlot(pDevice);
 
     if (p_stSlot == NULL)
         return 0;
-    fn_vClosePad(p_stSlot);
+    INO_SDL_fn_vClosePad(p_stSlot);
     memset(p_stSlot, 0, sizeof(*p_stSlot));
     return 1;
 }
@@ -539,7 +350,7 @@ short INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice)
 /* 0x004C3A40 */
 short INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice)
 {
-    if (fn_p_stFindSlot(pDevice) == NULL)
+    if (INO_PC_fn_p_stFindSlot(pDevice) == NULL)
         return 0;
     pDevice->m_p_stState->m_ucStatus |= INO_C_ucConnected;
     return 1;
@@ -551,15 +362,7 @@ static INO_PC_tdstDeviceSlot *fn_p_stFindFFBSlot(INO_tdhDevice hDev)
 {
     if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
         return NULL;
-    return fn_p_stFindSlot(hDev);
-}
-
-static void fn_vRumble(INO_PC_tdstDeviceSlot *_p_stSlot, float _xValue, int _bSmallMotor)
-{
-    Uint16 uwValue = (Uint16)((double)_xValue * 65535.0f);
-
-    if (_p_stSlot->p_stJoystick != NULL)
-        SDL_RumbleJoystick(_p_stSlot->p_stJoystick, _bSmallMotor ? 0 : uwValue, _bSmallMotor ? uwValue : 0, INO_PC_C_ulRumbleTime);
+    return INO_PC_fn_p_stFindSlot(hDev);
 }
 
 static void fn_vStartFFB(INO_PC_tdstDeviceSlot *_p_stSlot, INO_stForceFeedBack *_p_stFFB, unsigned long _ulCurrentTime)
@@ -574,7 +377,7 @@ static void fn_vStopFFB(INO_PC_tdstDeviceSlot *_p_stSlot, INO_stForceFeedBack *_
     if (_p_stSlot->p_stRunningFFB == _p_stFFB)
     {
         _p_stSlot->p_stRunningFFB = NULL;
-        fn_vRumble(_p_stSlot, 0.0f, 0);
+        INO_SDL_fn_vRumble(_p_stSlot, 0.0f, 0);
     }
 }
 
@@ -643,7 +446,7 @@ void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
     int i;
 
     for (i = 0; i < INO_C_wNbMaxDevice; i++)
-        INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(gs_a_stSlot[i].p_stDevice);
+        INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(INO_PC_g_a_stSlot[i].p_stDevice);
 }
 
 /* 0x004C4100. An effect that was deleted does not start (retail: its DirectInput effect is gone) */
@@ -693,7 +496,7 @@ void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
     int i;
 
     for (i = 0; i < INO_C_wNbMaxDevice; i++)
-        INO_fn_vStopAllFFBEffectForDevice(ulCurrentTime, gs_a_stSlot[i].p_stDevice);
+        INO_fn_vStopAllFFBEffectForDevice(ulCurrentTime, INO_PC_g_a_stSlot[i].p_stDevice);
 }
 
 /* 0x004C47E0 */
@@ -741,7 +544,7 @@ void INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDe
     if (gs_bFFBPaused)
     {
         p_stSlot->ulStartTime = ulCurrentTime - p_stSlot->ulElapsedTime;
-        fn_vRumble(p_stSlot, 0.0f, 0);
+        INO_SDL_fn_vRumble(p_stSlot, 0.0f, 0);
         return;
     }
     p_stSlot->ulElapsedTime = ulCurrentTime - p_stSlot->ulStartTime;
@@ -760,7 +563,7 @@ void INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDe
         if (xTime > 0.0f)
             xValue += ((double)p_stFFB->m_xFadeOutStopValue - xValue) * xTime / p_stFFB->m_xFadeOutTime;
     }
-    fn_vRumble(p_stSlot, xValue, p_stFFB->m_bSmallMotor);
+    INO_SDL_fn_vRumble(p_stSlot, xValue, p_stFFB->m_bSmallMotor);
 }
 
 /* 0x004C37E0 */
@@ -770,7 +573,7 @@ short INO_fn_wGetNbDevices(unsigned short uwType)
     int   i;
 
     for (i = 0; i < INO_C_wNbMaxDevice; i++)
-        if (gs_a_stSlot[i].uwType == uwType)
+        if (INO_PC_g_a_stSlot[i].uwType == uwType)
             wCount++;
     return wCount;
 }
@@ -813,11 +616,11 @@ short INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice)
     short                      i;
 
     for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++)
-        if (gs_a_stSlot[wSlot].p_stDevice == NULL && gs_a_stSlot[wSlot].uwType == pDevice->m_uwType)
+        if (INO_PC_g_a_stSlot[wSlot].p_stDevice == NULL && INO_PC_g_a_stSlot[wSlot].uwType == pDevice->m_uwType)
             break;
     if (wSlot == INO_C_wNbMaxDevice)
         return -1;
-    gs_a_stSlot[wSlot].p_stDevice = pDevice;
+    INO_PC_g_a_stSlot[wSlot].p_stDevice = pDevice;
     pDevice->m_p_stState->m_ucStatus |= INO_C_ucConnected;
     switch (pDevice->m_uwType)
     {
@@ -870,8 +673,7 @@ short INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
         pstMouse->fAxis = 1.0f;
         pstMouse->fPosX = 0.0f;
         pstMouse->fPosY = 0.0f;
-        if (fn_bHasFocus())
-            SDL_WarpMouseInWindow(gs_p_stWindow, 0.0f, 0.0f);
+        INO_SDL_fn_vResetMousePosition();
         return 1;
     }
     if (Erm_M_uwCheckError(GLD, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
@@ -930,82 +732,6 @@ short INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
     return 1;
 }
 
-/* 0x004C50D0 */
-void INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice)
-{
-    INO_PC_tdstMouseState *pstMouse;
-    REGRESS_tdstInput      stInput;
-    float                  xX, xY;
-    int                    lWidth, lHeight;
-
-    pstMouse = (INO_PC_tdstMouseState *)pDevice->m_p_stState;
-    if ((pstMouse->m_ucStatus & INO_C_ucGLDLink) == 0 || !SDL_GetWindowSize(gs_p_stWindow, &lWidth, &lHeight))
-        return;
-    SDL_GetMouseState(&xX, &xY);
-    if (REGRESS_fn_bActive())
-    {
-        REGRESS_fn_vGetInput(&stInput);
-        xX = (float)stInput.lMouseX;
-        xY = (float)stInput.lMouseY;
-    }
-    pstMouse->fPosX = (float)((double)xX / (double)(lWidth - 1));
-    pstMouse->fPosX = max(0.0f, min(1.0f, pstMouse->fPosX));
-    pstMouse->fPosY = (float)((double)xY / (double)(lHeight - 1));
-    pstMouse->fPosY = max(0.0f, min(1.0f, pstMouse->fPosY));
-}
-
-/* Whether a device may be read now; its status says so too */
-static int fn_bAcquire(INO_tdstDevice *pDevice)
-{
-    if (!INO_M_bIsConnected(pDevice))
-        return 0;
-    if (!fn_bHasFocus() && !REGRESS_fn_bActive())
-    {
-        pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
-        return 0;
-    }
-    pDevice->m_p_stState->m_ucStatus |= INO_C_ucAcquired;
-    return 1;
-}
-
-/* 0x004C4E10 */
-short INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice)
-{
-    INO_PC_tdstMouseState *pstMouse;
-    REGRESS_tdstInput      stInput;
-    SDL_MouseButtonFlags   ulButtons;
-    float                  xX, xY, xWheel;
-
-    pstMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
-    /* read in any case: what moved without the focus must not come later */
-    ulButtons = SDL_GetRelativeMouseState(&xX, &xY);
-    xWheel = gs_xWheel * 120.0f;        /* a notch, as Windows counts it */
-    gs_xWheel = 0.0f;
-    if (!fn_bAcquire(hDevice))
-        return 0;
-    if (REGRESS_fn_bActive())
-    {
-        REGRESS_fn_vGetInput(&stInput);
-        xX = xY = xWheel = 0.0f;
-        ulButtons = stInput.bClick ? SDL_BUTTON_LMASK : 0;
-    }
-
-    pstMouse->lRawX = INO_PC_M_lClampMouseAxis(hDevice, xX);
-    pstMouse->lRawY = INO_PC_M_lClampMouseAxis(hDevice, xY);
-    pstMouse->lRawZ = INO_PC_M_lClampMouseAxis(hDevice, xWheel);
-
-    pstMouse->ulButtons = 0;
-    if (ulButtons & SDL_BUTTON_LMASK)
-        pstMouse->ulButtons |= 1 << 0;
-    if (ulButtons & SDL_BUTTON_RMASK)
-        pstMouse->ulButtons |= 1 << 1;
-    if (ulButtons & SDL_BUTTON_MMASK)
-        pstMouse->ulButtons |= 1 << 2;
-    if (ulButtons & SDL_BUTTON_X1MASK)
-        pstMouse->ulButtons |= 1 << 3;
-    return 1;
-}
-
 /* 0x004C5220 */
 void INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)
 {
@@ -1050,41 +776,6 @@ unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, shor
 {
     return ((INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
-}
-
-/* 0x004C5300 */
-short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
-{
-    const unsigned char *a_ucKey = INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab];
-    SDL_Scancode         eScancode = (SDL_Scancode)gs_a_uwKeyToScancode[sScan];
-    SDL_Keymod           uwLocks = SDL_GetModState();
-    SDL_Keymod           uwMod = uwLocks & SDL_KMOD_CAPS;
-    SDL_Keycode          ulKey;
-    int                  bCtrl = a_ucKey[0x1D] | a_ucKey[0x9D];
-    int                  bAlt = a_ucKey[0x38] | a_ucKey[0xB8];
-
-    switch (eScancode)
-    {
-    case SDL_SCANCODE_KP_DIVIDE:   return '/';
-    case SDL_SCANCODE_KP_MULTIPLY: return '*';
-    case SDL_SCANCODE_KP_MINUS:    return '-';
-    case SDL_SCANCODE_KP_PLUS:     return '+';
-    case SDL_SCANCODE_KP_PERIOD:   return (uwLocks & SDL_KMOD_NUM) ? '.' : 0;
-    case SDL_SCANCODE_KP_0:        return (uwLocks & SDL_KMOD_NUM) ? '0' : 0;
-    }
-    if (eScancode >= SDL_SCANCODE_KP_1 && eScancode <= SDL_SCANCODE_KP_9)
-        return (uwLocks & SDL_KMOD_NUM) ? (short)('1' + (eScancode - SDL_SCANCODE_KP_1)) : 0;
-
-    if (a_ucKey[0x2A] | a_ucKey[0x36])
-        uwMod |= SDL_KMOD_SHIFT;
-    if (a_ucKey[0xB8] || (bCtrl && bAlt))
-        uwMod |= SDL_KMOD_MODE;             /* AltGr */
-    ulKey = SDL_GetKeyFromScancode(eScancode, uwMod, false);
-    if (ulKey >= 0x100 || ulKey == SDLK_DELETE)
-        return 0;
-    if (bCtrl && !bAlt && ulKey >= '@' && ulKey < 0x7F)
-        ulKey &= 0x1F;                      /* control characters, as Windows gives them */
-    return (short)ulKey;
 }
 
 /* 0x004C5460 */
@@ -1157,35 +848,6 @@ short INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
     pDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAccessError;
     pDevice->m_ulLastTimeCount++;
     pstKbd->wCurrentTab = 1 - pstKbd->wCurrentTab;
-    return 1;
-}
-
-/* 0x004C5740 */
-short INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
-{
-    INO_tdstKeyboardState *pState;
-    REGRESS_tdstInput      stInput;
-    const bool            *a_bKey;
-    unsigned char         *pBuf;
-    int                    i;
-
-    pState = INO_PC_M_pKeyboardState(hDevice);
-    hDevice->m_ulLastTimeCount++;
-    pState->wCurrentTab = 1 - pState->wCurrentTab;
-    pBuf = pState->a_ucTabKey[pState->wCurrentTab];
-    if (!fn_bAcquire(hDevice))
-        return 0;
-
-    if (REGRESS_fn_bActive())
-    {
-        REGRESS_fn_vFrame();                /* a frame of a test run starts with the read of the keyboard */
-        REGRESS_fn_vGetInput(&stInput);
-        memcpy(pBuf, stInput.a_ucKey, sizeof(stInput.a_ucKey));
-        return 1;
-    }
-    a_bKey = SDL_GetKeyboardState(NULL);
-    for (i = 0; i < 256; i++)
-        pBuf[i] = a_bKey[gs_a_uwKeyToScancode[i]] ? INO_C_ucKeyDown : 0;
     return 1;
 }
 
@@ -1286,78 +948,6 @@ short INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
         INO_PC_fn_vPushTripleRecord(pDevice);
     }
     return sRead;
-}
-
-/* The directional pad or the first hat, as the ends of the axes X and Y */
-static void fn_vReadPadDirections(INO_PC_tdstDeviceSlot *_p_stSlot, long *_a_lAxis)
-{
-    Uint8 ucHat = 0;
-
-    if (_p_stSlot->p_stGamepad == NULL)
-        ucHat = SDL_GetJoystickHat(_p_stSlot->p_stJoystick, 0);
-    else
-    {
-        if (SDL_GetGamepadButton(_p_stSlot->p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_LEFT))
-            ucHat |= SDL_HAT_LEFT;
-        if (SDL_GetGamepadButton(_p_stSlot->p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_RIGHT))
-            ucHat |= SDL_HAT_RIGHT;
-        if (SDL_GetGamepadButton(_p_stSlot->p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_UP))
-            ucHat |= SDL_HAT_UP;
-        if (SDL_GetGamepadButton(_p_stSlot->p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_DOWN))
-            ucHat |= SDL_HAT_DOWN;
-    }
-    if (ucHat & (SDL_HAT_LEFT | SDL_HAT_RIGHT))
-        _a_lAxis[0] = (ucHat & SDL_HAT_LEFT) ? -INO_PC_C_lAxisRange : INO_PC_C_lAxisRange;
-    if (ucHat & (SDL_HAT_UP | SDL_HAT_DOWN))
-        _a_lAxis[1] = (ucHat & SDL_HAT_UP) ? -INO_PC_C_lAxisRange : INO_PC_C_lAxisRange;
-}
-
-/* 0x004C5F50 */
-short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice)
-{
-    INO_PC_tdstJoyState   *pstJoy;
-    INO_PC_tdstDeviceSlot *p_stSlot;
-    int                    i;
-
-    pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
-    p_stSlot = fn_p_stFindSlot(pDevice);
-    if (p_stSlot == NULL || !fn_bAcquire(pDevice))
-        return 0;
-
-    memset(pstJoy->a_lAxis, 0, sizeof(pstJoy->a_lAxis));
-    pstJoy->ulButtons = 0;
-    if (p_stSlot->p_stJoystick != NULL && !SDL_JoystickConnected(p_stSlot->p_stJoystick))
-        fn_vClosePad(p_stSlot);
-    if (p_stSlot->p_stJoystick == NULL)
-        return 1;                           /* unplugged: at rest */
-
-    if (p_stSlot->p_stGamepad != NULL)
-    {
-        pDevice->m_p_stCaps->m_ucNbButtons = INO_PC_C_ucNbPadButton + INO_PC_C_ucNbPadTrigger;
-        pstJoy->a_lAxis[0] = SDL_GetGamepadAxis(p_stSlot->p_stGamepad, SDL_GAMEPAD_AXIS_LEFTX);
-        pstJoy->a_lAxis[1] = SDL_GetGamepadAxis(p_stSlot->p_stGamepad, SDL_GAMEPAD_AXIS_LEFTY);
-        pstJoy->a_lAxis[3] = SDL_GetGamepadAxis(p_stSlot->p_stGamepad, SDL_GAMEPAD_AXIS_RIGHTX);
-        pstJoy->a_lAxis[4] = SDL_GetGamepadAxis(p_stSlot->p_stGamepad, SDL_GAMEPAD_AXIS_RIGHTY);
-        for (i = 0; i < INO_PC_C_ucNbPadButton; i++)
-            if (SDL_GetGamepadButton(p_stSlot->p_stGamepad, gs_a_ePadButton[i]))
-                pstJoy->ulButtons |= 1 << i;
-        if (SDL_GetGamepadAxis(p_stSlot->p_stGamepad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) > INO_PC_C_lTriggerPressed)
-            pstJoy->ulButtons |= 1 << INO_PC_C_ucNbPadButton;
-        if (SDL_GetGamepadAxis(p_stSlot->p_stGamepad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > INO_PC_C_lTriggerPressed)
-            pstJoy->ulButtons |= 1 << (INO_PC_C_ucNbPadButton + 1);
-    }
-    else
-    {
-        pDevice->m_p_stCaps->m_ucNbButtons = (unsigned char)max(0, min(32, SDL_GetNumJoystickButtons(p_stSlot->p_stJoystick)));
-        for (i = 0; i < INO_C_wNbMaxAxis && i < SDL_GetNumJoystickAxes(p_stSlot->p_stJoystick); i++)
-            pstJoy->a_lAxis[i] = SDL_GetJoystickAxis(p_stSlot->p_stJoystick, i);
-        for (i = 0; i < pDevice->m_p_stCaps->m_ucNbButtons; i++)
-            if (SDL_GetJoystickButton(p_stSlot->p_stJoystick, i))
-                pstJoy->ulButtons |= 1UL << i;
-    }
-    if (labs(pstJoy->a_lAxis[0]) <= INO_PC_C_lAxisRange >> 1 && labs(pstJoy->a_lAxis[1]) <= INO_PC_C_lAxisRange >> 1)
-        fn_vReadPadDirections(p_stSlot, pstJoy->a_lAxis);
-    return 1;
 }
 
 /* 0x004C5CB0 */

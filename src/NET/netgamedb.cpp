@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "NET/netgamedb.hpp"
 #include "NET/netgamelog.hpp"
 #include "NET/netgamesocket.h"

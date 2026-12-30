@@ -11,6 +11,7 @@ extern "C" {
 
 /* writes the name as the disk has it: '/' between folders, the spelling of what exists */
 void FIL_fn_vFindPath(char *szPath);
+int FIL_fn_bRemoveFile(const char *szPath);
 unsigned char FIL_fn_bIsPathExist(const char *szPath);
 FILE *FIL_fn_p_stOpenFile(const char *szName, const char *szMode);
 

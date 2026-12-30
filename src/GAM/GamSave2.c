@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM/Edition.h"
 #include "TMR/Specif/SDL_Timer.h"
 #include "AI/GSParam.h"
@@ -530,7 +531,7 @@ void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
 unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 {
     char szPath[260];
-    SDL_DateTime stTime;
+    TMR_tdstDateTime stTime;
     SAV2_tdstElement* p_stElement;
     unsigned char ucTempU8;
     unsigned char ucElementNumber;
@@ -545,8 +546,8 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
         if (hFile != NULL)
         {
             strcpy(SAV2_g_stList.stListHeader.szSaveName, p_szSaveName);
-            SAV2_g_stList.stListHeader.ulDate = (stTime.year * 12 + stTime.month) * 31 + stTime.day;
-            SAV2_g_stList.stListHeader.ulTime = ((stTime.hour * 60 + stTime.minute) * 60 + stTime.second) * 1000 + stTime.nanosecond / 1000000;
+            SAV2_g_stList.stListHeader.ulDate = (stTime.lYear * 12 + stTime.lMonth) * 31 + stTime.lDay;
+            SAV2_g_stList.stListHeader.ulTime = ((stTime.lHour * 60 + stTime.lMinute) * 60 + stTime.lSecond) * 1000 + stTime.lMillisecond;
             fwrite(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader), 1, hFile);
             fwrite(&g_stGameOptions, sizeof(tdstGameOptions), 1, hFile);
 
@@ -757,8 +758,7 @@ unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
     char szPath[260];
 
     sprintf(szPath, "%s\\%s.sav", fn_szGetSaveDataPath(), p_szSaveName);
-    FIL_fn_vFindPath(szPath);
-    if (SDL_GetPathInfo(szPath, NULL) && SDL_RemovePath(szPath))
+    if (FIL_fn_bRemoveFile(szPath))
     {
         SAV2_ExitCode = 1;
         return 1;

@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "FON/FonPub.h"
 #include "AI/Intell.h"
 #include "AI/AITools.h"

@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #include "GLI/Cache.h"
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
@@ -171,7 +172,7 @@ void GLI_fn_vInitDevice(unsigned long ulWidth, unsigned long ulHeight)
     GLI_g_stDeviceMaterial.stAmbient = GLI_g_stDeviceMaterial.stDiffuse;
     GLI_g_stDeviceMaterial.stEmissive.xR = GLI_g_stDeviceMaterial.stEmissive.xG = GLI_g_stDeviceMaterial.stEmissive.xB = 0.0f;
     GLI_g_stDeviceMaterial.stEmissive.xA = 1.0f;
-    if (!GLI_fn_bStartRender(GAM_fn_p_stGetWindow(), ulWidth, ulHeight))
+    if (!GLI_fn_bStartRender(GAM_fn_p_vGetWindow(), ulWidth, ulHeight))
     {
         Erm_fn_iMessageBox((char *)SDL_GetError(), "Rayman M", 0x30);
         exit(1);

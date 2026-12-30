@@ -1,5 +1,5 @@
-#include <SDL3/SDL_misc.h>
 #include "GAM/Edition.h"
+#include "GAM/GameITF.h"
 #include "COL/COL.h"
 #include "AI.h"
 #include "AI/Action.h"
@@ -3677,7 +3677,7 @@ tdstNodeInterpret *fn_p_stShellExecuteProcedure(
     }
     M_EvalNextParameter(&stParam);
     szFile = fn_szGetStringFromTextOrStringParam(&stParam);
-    SDL_OpenURL(szFile);
+    GAM_fn_vOpenURL(szFile);
     return(p_stTree);
 }
 

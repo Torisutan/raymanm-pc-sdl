@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #include "GLI.h"
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/SDL_Render.h"

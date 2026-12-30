@@ -1,4 +1,5 @@
 #define D_SectInfo_StructureDefine
+#include <SDL3/SDL.h>
 #include "GAM.h"
 #include "GAM/Specif/PC_Basic.h"
 #include "SPO/HieExt.h"

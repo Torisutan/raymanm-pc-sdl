@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM/GamOpt.h"
 #include "GAM.h"
 #include "GAM/ErrGame.h"
@@ -93,7 +94,7 @@ void fn_vChooseTheGoodInit(void)
                 IPT_fn_vDesinitInput();
                 PLD_fn_vUnLoadFix();
                 PLD_fn_vLoadFix();
-                IPT_fn_vInitDevices(GAM_fn_p_stGetWindow(), 0);
+                IPT_fn_vInitDevices(GAM_fn_p_vGetWindow(), 0);
                 GLI_fn_vCloseBigFileTextures();
                 VIG_fn_vCloseBigFileVignette();
                 sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), GAM_fn_szGetTexturesFileName());

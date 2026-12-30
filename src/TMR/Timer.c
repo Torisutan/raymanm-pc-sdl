@@ -1,4 +1,5 @@
 #define __DeclareGlobalVariableErrTmr_h__
+#include <string.h>
 #include "TMR/errTmr.h"
 #undef __DeclareGlobalVariableErrTmr_h__
 #include "TMR/Specif/SDL_Timer.h"
@@ -384,75 +385,10 @@ short TMR_fn_wWait( unsigned long ulTimeToWait )
     return (0);
 }
 
-/* milliseconds since the start */
-unsigned long TMR_fn_ulGetTicks(void)
-{
-    if (REGRESS_fn_bActive())
-        return REGRESS_fn_ulClock(REGRESS_fn_bEngine());
-    return (unsigned long)SDL_GetTicks();
-}
-
-/* the same for the network, whose calls do not count in a test run: a session keeps its time while a level loads */
-unsigned long TMR_fn_ulGetNetTicks(void)
-{
-    return REGRESS_fn_bActive() ? REGRESS_fn_ulClock(0) : (unsigned long)SDL_GetTicks();
-}
-
-/* date and time of day at this place */
-void TMR_fn_vGetLocalTime(SDL_DateTime *_p_stTime)
-{
-    SDL_Time llTime;
-
-    if (REGRESS_fn_bActive() || !SDL_GetCurrentTime(&llTime) || !SDL_TimeToDateTime(llTime, _p_stTime, true))
-    {
-        memset(_p_stTime, 0, sizeof(*_p_stTime));
-        _p_stTime->year = 2001;
-        _p_stTime->month = 11;
-        _p_stTime->day = 30;
-        _p_stTime->day_of_week = 5;
-        _p_stTime->hour = 12;
-    }
-}
-
-/* 0x0053F0F0 */
-unsigned long fn_ulTimerTickPerSecond(short xType)
-{
-    switch (xType)
-    {
-    case 2:
-    case 1:
-        return REGRESS_fn_bActive() ? 1000000 : (unsigned long)SDL_GetPerformanceFrequency();
-    case 0:
-        return 1000;
-    }
-    return 0;
-}
-
 /* 0x0053F140 */
 unsigned long fn_ulTimerEventTickPerSecond(short channel)
 {
     return channel == 0 ? 1000 : 0;
-}
-
-/* 0x0053F160 */
-void fn_vTimerGetCounter(short i_TypeOfCount, stTimerCount *p_stTarget)
-{
-    Uint64 ullCounter;
-
-    switch (i_TypeOfCount) {
-    case 2:
-    case 1:
-        /* a LAN session keeps its time while a level loads: there these calls must not count */
-        ullCounter = REGRESS_fn_bActive() ? (Uint64)REGRESS_fn_ulClock(REGRESS_fn_bEngine() ? 2 : 0) * 1000 : SDL_GetPerformanceCounter();
-        break;
-    case 0:
-        ullCounter = TMR_fn_ulGetTicks();
-        break;
-    default:
-        return;
-    }
-    p_stTarget->m_ulLowPart = (unsigned long)(ullCounter & 0xFFFFFFFF);
-    p_stTarget->m_ulHighPart = (unsigned long)(ullCounter >> 32);
 }
 
 /* 0x0053F1B0 */

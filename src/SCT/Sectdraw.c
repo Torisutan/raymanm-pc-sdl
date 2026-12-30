@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GLI/light.h"
 #include "GEO/Culling.h"
 #include "GAM.h"

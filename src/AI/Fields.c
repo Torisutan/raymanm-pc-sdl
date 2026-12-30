@@ -300,10 +300,10 @@ unsigned char fn_ucSetFieldPadSector(HIE_tdxHandleToSuperObject hSuperObjPerso, 
 /* 0x005071E0 */
 unsigned char fn_ucGetFieldSystemDate(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam* p_stGetSetParam)
 {
-    SDL_DateTime stTime;
+    TMR_tdstDateTime stTime;
 
     TMR_fn_vGetLocalTime(&stTime);
-    p_stGetSetParam->uParam.lValue = (stTime.year * 12 + stTime.month) * 31 + stTime.day;
+    p_stGetSetParam->uParam.lValue = (stTime.lYear * 12 + stTime.lMonth) * 31 + stTime.lDay;
     p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
@@ -311,10 +311,10 @@ unsigned char fn_ucGetFieldSystemDate(HIE_tdxHandleToSuperObject hSuperObjPerso,
 /* 0x00507230 */
 unsigned char fn_ucGetFieldSystemTime(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam* p_stGetSetParam)
 {
-    SDL_DateTime stTime;
+    TMR_tdstDateTime stTime;
 
     TMR_fn_vGetLocalTime(&stTime);
-    p_stGetSetParam->uParam.lValue = ((stTime.hour * 60 + stTime.minute) * 60 + stTime.second) * 1000 + stTime.nanosecond / 1000000;
+    p_stGetSetParam->uParam.lValue = ((stTime.lHour * 60 + stTime.lMinute) * 60 + stTime.lSecond) * 1000 + stTime.lMillisecond;
     p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }

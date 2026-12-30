@@ -19,10 +19,6 @@ void * fn_p_vStaAlloc			(unsigned long ulSize, unsigned char ucChannel);
 void fn_vStaFree				(void *p_vMemBlock, unsigned char ucChannel);
 
 unsigned char TMP_g_ucMemoryBlock;
-SDL_Mutex *g_p_stMmgMutex;
-
-/* g_p_stMmgMutex: MMG/Specif/PC_CpaMmg.h. */
-
 unsigned char Mmg_g_bAllocationError = 1;
 
 /* 0x00407940 */
@@ -200,7 +196,7 @@ void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
                 return NULL;
         }
 
-		Mmg_MEnterCriticalSection();
+		Mmg_fn_vEnterCriticalSection();
 
         Mmg_M_BigBoundSize (ulSize, C_uwAllocSize);
         ulSize >>= C_uwShiftAllocSize;
@@ -225,13 +221,13 @@ void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
 #ifdef __WARNING3_ERR_MMG__
 			Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbDynAllacateMemory, NULL, ucChannel);
 #endif
-				Mmg_MLeaveCriticalSection();
+				Mmg_fn_vLeaveCriticalSection();
                 return (NULL);
         }
 
         *p_uaMalloc = (unitAlloc)ulSize;
 
-		Mmg_MLeaveCriticalSection();
+		Mmg_fn_vLeaveCriticalSection();
         return ( (void *) (p_uaMalloc + C_ucMallocHeaderSize) );
 #endif
 
@@ -242,7 +238,7 @@ void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel){
 
 #ifdef __DYNAMIC_MALLOC_ALLOWED__
 
-		Mmg_MEnterCriticalSection();
+		Mmg_fn_vEnterCriticalSection();
 
 		{
 
@@ -250,7 +246,7 @@ void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel){
 				CPA_FREE (((unitAlloc *)p_vMemBlock) - C_ucMallocHeaderSize);
 
 		}
-		Mmg_MLeaveCriticalSection();
+		Mmg_fn_vLeaveCriticalSection();
 #endif
 
 }
@@ -270,7 +266,7 @@ void *fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
                 return NULL;
         }
 
-		Mmg_MEnterCriticalSection();
+		Mmg_fn_vEnterCriticalSection();
 
 		M_CheckPointer(p_stMyBlockInfo);
 
@@ -331,7 +327,7 @@ void *fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 
 				}
 
-				Mmg_MLeaveCriticalSection();
+				Mmg_fn_vLeaveCriticalSection();
 				return ( (void *) (p_uaMyFreeSpace + C_ucMallocHeaderSize) );
 			}
 			else{
@@ -346,7 +342,7 @@ void *fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 #endif
 
 #endif
-				Mmg_MLeaveCriticalSection();
+				Mmg_fn_vLeaveCriticalSection();
 				return (NULL);
 			}
 
@@ -370,7 +366,7 @@ void *fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 				if (Mmg_g_bAllocationError) Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbBLockFull, NULL, ucChannel);
 #endif
 #endif
-				Mmg_MLeaveCriticalSection();
+				Mmg_fn_vLeaveCriticalSection();
 				return (NULL);
 			}
 
@@ -421,7 +417,7 @@ void *fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 				Mmg_fn_vWriteOverflowCheckKey(p_stMyBlockInfo->p_cMaxMem+1);
 			}
 #endif
-			Mmg_MLeaveCriticalSection();
+			Mmg_fn_vLeaveCriticalSection();
 			return ((void*) ulI);
 
 		}
@@ -442,7 +438,7 @@ void fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
 		}
 #endif
 
-		Mmg_MEnterCriticalSection();
+		Mmg_fn_vEnterCriticalSection();
 
 				p_uaBeforeFreeSpace = p_uaAfterFreeSpace = (unitAlloc *) p_stMyBlockInfo->p_cFirstFree;
 				while ((p_uaAfterFreeSpace != (unitAlloc *) 0 ) && (p_uaAfterFreeSpace < (unitAlloc *) p_vMemBlock) ){
@@ -485,7 +481,7 @@ void fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
 						}
 				}
 
-		Mmg_MLeaveCriticalSection();
+		Mmg_fn_vLeaveCriticalSection();
 }
 
 /* 0x00407FB0 */
@@ -550,7 +546,7 @@ unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
     unsigned char    bFound = 0;
     tdstChannelInfo *p_stChannelInfo = g_stGeneralChannelInfo.d_stTabChannelInfo + 1;
 
-    Mmg_MEnterCriticalSection();
+    Mmg_fn_vEnterCriticalSection();
 
     while (ucI < g_stGeneralChannelInfo.ucNbchannelUsed &&
            !bFound &&
@@ -573,7 +569,7 @@ unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
         }
     }
 
-    Mmg_MLeaveCriticalSection();
+    Mmg_fn_vLeaveCriticalSection();
     return ucI;
 }
 
@@ -606,7 +602,7 @@ void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
     g_stGeneralChannelInfo.ucMAxNbChannel = ucMaxNbChannel;
     g_stGeneralChannelInfo.ucNbchannelUsed = 1;
 
-    Mmg_MCreateCriticalSection();
+    Mmg_fn_vCreateCriticalSection();
 }
 
 void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc)

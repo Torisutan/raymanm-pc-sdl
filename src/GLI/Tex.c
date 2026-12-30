@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #include "GLI/Cache.h"
 #include "GLI/Specif/PC_Texture.h"
 

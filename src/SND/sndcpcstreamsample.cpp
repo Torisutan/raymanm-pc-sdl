@@ -168,7 +168,7 @@ bool usnd::CPCStreamSound::fv_bStart(void)
         fn_vSetPos(m_p_stBuffer, 0);
     else
         m_p_stBuffer = fn_p_stCreateBuffer(m_poSamples->m_stFormat, 2 * uiSize);
-    if (m_p_stBuffer && fv_bUpdate(true) && fn_bPlay(m_p_stBuffer, true, &m_stNbHalves))
+    if (m_p_stBuffer && fv_bUpdate(true) && fn_bPlay(m_p_stBuffer, true, &m_iNbHalves))
         return true;
     return false;
 }
@@ -183,9 +183,9 @@ bool usnd::CPCStreamSound::fv_bUpdate(bool bStart)
     {
         fn_vSetPan(m_p_stBuffer, m_fPan);
         f_vUpdate();
-        if (SDL_GetAtomicInt(&m_stNbHalves) > 0)
+        if (m_iNbHalves > 0)
         {
-            SDL_AddAtomicInt(&m_stNbHalves, -1);
+            m_iNbHalves--;
             m_iNbBytes -= uiSize;
             bResult = f_bFillHalf(uiSize);
         }

@@ -1,3 +1,4 @@
+#include <SDL3/SDL.h>
 #include "AGO/AGO.h"
 #include "GLI/u_Draw.h"
 #include "GLI/Object.h"

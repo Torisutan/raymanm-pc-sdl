@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM/Edition.h"
 #include "FON/FonPub.h"
 #include "AI/Procedu1.h"

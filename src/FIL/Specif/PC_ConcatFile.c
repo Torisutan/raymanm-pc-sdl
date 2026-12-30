@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "GLI/Memory.h"

@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GAM/Family.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "FON/fonfont.h"

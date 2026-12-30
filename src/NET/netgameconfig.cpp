@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "FIL/Specif/PC_Path.h"
 #include "NET/netgameconfig.hpp"
 #include <stdio.h>

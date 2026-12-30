@@ -247,3 +247,12 @@ void FIL_fn_vWriteIniString(const char *szFile, const char *szSection, const cha
     SDL_free(p_cNew);
     SDL_free(p_cText);
 }
+
+int FIL_fn_bRemoveFile(const char *szPath)
+{
+    char szFound[260];
+
+    SDL_strlcpy(szFound, szPath, sizeof(szFound));
+    FIL_fn_vFindPath(szFound);
+    return SDL_GetPathInfo(szFound, NULL) && SDL_RemovePath(szFound);
+}

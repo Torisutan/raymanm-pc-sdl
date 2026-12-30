@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "HIE/HieSpObj.h"
 #include "IPO/IPOStruc.h"
 #include "ISI/Specif/PC_Func.h"
