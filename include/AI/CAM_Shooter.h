@@ -27,11 +27,12 @@ typedef struct CAM_Shooter_CV_
 
 typedef struct CAM_Shooter_
 {
-	long aiExternDsgVarInt[5];
-	long axExternDsgVarFloat[5];
-	long apExternDsgVarPerso[5];
-	long abExternDsgVarBoolean[5];
-	long avExternDsgVarVector[5];
+	/* variables of the scripts */
+	int * aiExternDsgVarInt[5];
+	float * axExternDsgVarFloat[5];
+	struct HIE_tdstSuperObject_ ** apExternDsgVarPerso[5];
+	char * abExternDsgVarBoolean[5];
+	MTH3D_tdstVector * avExternDsgVarVector[5];
 	struct HIE_tdstSuperObject_ * pCamera;
 	struct HIE_tdstSuperObject_ * pTargetActor;
 	struct HIE_tdstSuperObject_ * pTargetSkin;
@@ -120,7 +121,6 @@ typedef struct CAM_Shooter_
 	MTH3D_tdstVector vCeilingCollisionPoint;
 	long iOldInputAxisZ;
 	unsigned long m_ulOldButtons;
-	long lInputState;
 	unsigned long m_ulJustPressedButtons;
 	struct GMT_tdstGameMaterial_ * hWaterGMT;
 	float xViewFinderWidth_2;
