@@ -9,7 +9,6 @@ clOnlineClient::clOnlineClient(void)
     m_poConnection = NULL;
     m_bSession = false;
     m_poMessage = NULL;
-    m_poQueue = NULL;
     strcpy(m_a16_cName, "");
     m_poLoginQueue = new CMsgQueue;
     m_poLogin = new clOnlineLogin;
@@ -22,7 +21,6 @@ clOnlineClient::~clOnlineClient()
 {
     delete m_poConnection;
     delete m_poMessage;
-    delete m_poQueue;
     delete m_poLoginQueue;
     delete m_poLogin;
     delete m_poFriends;
@@ -40,15 +38,11 @@ int clOnlineClient::fn_iReceive(void)
     {
         if (!po_Connection->fn_bUpdate())
             return -1;
-        if (m_poMessage)
-        {
-            delete m_poMessage;
-            m_poMessage = NULL;
-        }
+        delete m_poMessage;
         m_poMessage = po_Connection->fn_poReceive();
         if (m_poMessage)
         {
-            if (m_poMessage->m_ucType >= 0x26 && m_poMessage->m_ucType <= 0x27)
+            if (m_poMessage->m_ucType == NET_eGS_GSSUCCESS || m_poMessage->m_ucType == NET_eGS_GSFAIL)
             {
                 unsigned char ucType;
 
@@ -67,10 +61,7 @@ int clOnlineClient::fn_iReceive(void)
                 {
                     m_oSessionQueue.fn_vAddMessage(m_poMessage);
                     m_poMessage = NULL;
-                    int           iError;
-                    unsigned char ucResult;
-
-                    m_poSession->fn_bJoinArenaEvent(&ucResult, &iError);
+                    m_poSession->fn_bJoinArenaEvent();
                 }
                 iType = 0;
                 break;
@@ -109,11 +100,7 @@ int clOnlineClient::fn_iReceive(void)
             m_bSession = false;
             return -2;
         }
-        if (m_poMessage)
-        {
-            delete m_poMessage;
-            m_poMessage = NULL;
-        }
+        delete m_poMessage;
         m_poMessage = m_poSession->fn_poReceive();
         if (m_poMessage)
         {
@@ -180,8 +167,8 @@ int clOnlineClient::fn_iSortMessage(void)
     case NET_eGS_PEERPLAYER:
     case NET_eGS_PAGER:
     case NET_eGS_CHANGEFRIEND:
-    case 0x98:
-    case 0xC8:
+    case 152:       /* no name in the program */
+    case 200:
         m_oFriendsQueue.fn_vAddMessage(m_poMessage);
         m_poMessage = NULL;
         break;

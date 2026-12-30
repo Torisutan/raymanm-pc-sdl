@@ -23,8 +23,7 @@ public:
     clLobbyServer(clTraces *po_Log);
     ~clLobbyServer()
     {
-        if (m_poConnect)
-            delete m_poConnect;
+        delete m_poConnect;
     }
     void fn_vInit(const char *szName, int iId);
     bool fn_bConnect(const char *szAddress, int iPort, int iPlayersPort);

@@ -28,7 +28,7 @@ bool NET_fn_bLobbyClose(void)
 /* 0x00567AC0 */
 bool NET_fn_bLobbyIsUsed(void)
 {
-    return NET_g_poLobbyServer ? true : false;
+    return NET_g_poLobbyServer != NULL;
 }
 
 /* 0x00567AD0 */
@@ -104,6 +104,10 @@ clLobbyServer::clLobbyServer(clTraces *po_Log)
 {
     m_iId = 0;
     m_poConnect = new clArenaConnection;
+    m_pfnRefused = NULL;
+    m_pfnLost = NULL;
+    m_pfnPlayerNew = NULL;
+    m_pfnMasterChanged = NULL;
     m_poLog = po_Log;
 }
 

@@ -182,7 +182,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       - [x] names: host, players, LAN list
       - [x] clean-up of these
       - [x] names: online login, session, arena, lobby
-      - [ ] clean-up of these
+      - [x] clean-up of these
       - [ ] names and clean-up: data base, share, ping, settings
   - [ ] then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, the small ones
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart

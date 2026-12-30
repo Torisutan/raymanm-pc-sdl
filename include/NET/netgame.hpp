@@ -424,6 +424,14 @@ public:
     unsigned char m_ucPriority;
 };
 
+/* clArena, m_ucState */
+enum
+{
+    NET_eArena_Closed,
+    NET_eArena_Joining,
+    NET_eArena_Open
+};
+
 /* messages of the online service, named as the program names them; "inferred": without a name there */
 enum
 {
@@ -705,24 +713,20 @@ public:
     clOnlineLogin(void) : m_poMessage(NULL), m_poConnection(NULL), m_poQueue(NULL)
     {
         m_poCallbacks = new clLoginCB;
-        m_bOwnCallbacks = false;
     }
     ~clOnlineLogin()
     {
-        if (m_poMessage)
-            delete m_poMessage;
-        if (!m_bOwnCallbacks)
-            delete m_poCallbacks;
+        delete m_poMessage;
+        delete m_poCallbacks;
     }
-    void fn_vTakeMessage(unsigned char ucType);
-    void fn_vCopyText(char *szDest, const char *szSource);
+    bool fn_bTakeMessage(unsigned char ucType);
     bool fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue);
     bool fn_bConnect(const char *szAddress, int iPort);
     bool fn_bDisconnect(void);
     bool fn_bLogin(char *szName, char *szPassword, char *szVersion);
     bool fn_bLoginWaitModule(char *szName);
     bool fn_bJoinWaitModule(void);
-    bool fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError);
+    bool fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError, clDataList *po_Data);
     bool fn_bPlayerInfoEvent(void);
     bool fn_bJoinWaitModuleEvent(void);
     bool fn_bLoginEvent(void);
@@ -750,7 +754,6 @@ public:
     CConnection *m_poConnection;
     CMsgQueue        *m_poQueue;
     clLoginCB        *m_poCallbacks;
-    bool              m_bOwnCallbacks;
 };
 
 class clOnlineFriends : public virtual ExtAlloc::OverrideAllocOperators
@@ -759,20 +762,16 @@ public:
     clOnlineFriends(void) : m_poMessage(NULL), m_poConnection(NULL)
     {
         m_poCallbacks = new clFriendsCB;
-        m_bOwnCallbacks = false;
     }
     ~clOnlineFriends()
     {
-        if (m_poMessage)
-            delete m_poMessage;
-        if (!m_bOwnCallbacks)
-            delete m_poCallbacks;
+        delete m_poMessage;
+        delete m_poCallbacks;
     }
     CCurMessage *m_poMessage;
     CConnection *m_poConnection;
     CMsgQueue        *m_poQueue;
     clFriendsCB      *m_poCallbacks;
-    bool              m_bOwnCallbacks;
 };
 
 class CConnectionList : public clPointerList<CConnection *>
@@ -790,14 +789,15 @@ public:
     char                         m_a132_cName[132];
 };
 
-struct clArenaMessage
+class clArenaMessage : public virtual ExtAlloc::OverrideAllocOperators
 {
+public:
+    ~clArenaMessage() { delete m_poData; }
     int           m_iId;
     unsigned char m_ucType;
     unsigned char m_ucReceiver;
     clDataList   *m_poData;
     bool          m_bArenaId;
-    int fn_iGetIdInlined(void) { return m_iId; }
 };
 
 class clGroupEnd : public virtual ExtAlloc::OverrideAllocOperators
@@ -818,10 +818,6 @@ struct clArena
     ExtAlloc::list<int>      m_oJoined;
     ExtAlloc::set<int>       m_oGroups;
     long                     m_lEmptyTime;
-    void fn_vSetStateInlined(unsigned char ucState)
-    {
-        m_ucState = ucState;
-    }
 };
 
 class CServerPingEx : public virtual ExtAlloc::OverrideAllocOperators
@@ -895,7 +891,6 @@ class CArenaConnectionList : public CConnectionList
 public:
     CArenaConnectionList(CConnection *po_Connection) { m_poConnection = po_Connection; }
     virtual ~CArenaConnectionList();
-    void fn_vSetNameInlined(const char *szName) { strcpy(m_a36_cName, szName); }
     bool fn_bAddArena(int iId, int iNbIds, char *szName, char *szAddress);
     bool fn_bAddGroup(int iGroup);
     bool fn_bUpdateArenas(void);
@@ -911,6 +906,7 @@ public:
     void fn_vDeleteMessages(void);
     int  fn_iGetArenaOf(int iGroup);
     void fn_vGroupJoined(int iGroup);
+    void fn_vAddEnd(int iGroup, int iError, bool bDeleted);
     void fn_vRemoveEnd(int iGroup);
     void fn_vClearArenas(void);
     bool fn_bSendToArena(int iId, unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data);
@@ -932,19 +928,16 @@ public:
         m_poConnection = NULL;
         m_poArena = NULL;
         m_poCallbacks = new clSessionCB;
-        m_bOwnCallbacks = false;
     }
     ~clOnlineSession()
     {
         delete m_poMessage;
         delete m_poArena;
-        if (!m_bOwnCallbacks)
-            delete m_poCallbacks;
+        delete m_poCallbacks;
     }
-    void fn_vTakeMessage(unsigned char ucType);
-    bool fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError);
+    bool fn_bTakeMessage(unsigned char ucType);
+    bool fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError, clDataList *po_Data);
     bool fn_bReadGroup(clDataList *po_Data, char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame);
-    void fn_vCopyText(char *szDest, const char *szSource);
     bool fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue, char *szName);
     bool fn_bArenaNewEvent(void);
     bool fn_bUpdate(void);
@@ -984,7 +977,7 @@ public:
     bool fn_bReadCreateSession(unsigned char *p_ucResult, int *p_iError, char *szName, int *p_iId);
     bool fn_bReadDeleteBasicGroup(int *p_iId);
     bool fn_bReadGroupInfo(char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame);
-    bool fn_bJoinArenaEvent(unsigned char *p_ucId, int *p_iPort);
+    bool fn_bJoinArenaEvent(void);
     bool fn_bReadJoinFailed(int *p_iId, int *p_iError);
     bool fn_bReadJoinSession(unsigned char *p_ucResult, int *p_iError, int *p_iId);
     bool fn_bLoginArenaEvent(void);
@@ -1038,7 +1031,6 @@ public:
     CConnection     *m_poConnection;
     CArenaConnectionList *m_poArena;
     clSessionCB          *m_poCallbacks;
-    bool                  m_bOwnCallbacks;
     CMsgQueue            *m_poQueue;
     clPointerMap<int, clGameResult *> m_oResults;
 };
@@ -1096,7 +1088,6 @@ public:
     char              m_a16_cName[16];
     bool              m_bSession;
     CCurMessage *m_poMessage;
-    CMsgQueue        *m_poQueue;
     CMsgQueue        *m_poLoginQueue;
     clOnlineLogin *m_poLogin;
     CMsgQueue         m_oFriendsQueue;

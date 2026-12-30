@@ -2,52 +2,39 @@
 #include "NET/netgamelan.hpp"
 #include "NET/netsession.h"
 
-
 /* 0x004A6770 */
-void clOnlineSession::fn_vTakeMessage(unsigned char ucType)
+bool clOnlineSession::fn_bTakeMessage(unsigned char ucType)
 {
-    if (m_poMessage)
-    {
-        delete m_poMessage;
-        m_poMessage = NULL;
-    }
+    delete m_poMessage;
     m_poMessage = m_poQueue->fn_poGetMessage(ucType);
+    return m_poMessage && m_poMessage->m_ucType == ucType;
 }
 
 /* 0x004A67B0 */
-bool clOnlineSession::fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError)
+bool clOnlineSession::fn_bReadAnswer(unsigned char ucType, unsigned char *p_ucResult, int *p_iError, clDataList *po_Data)
 {
     unsigned char ucAnswered;
 
+    fn_bTakeMessage(ucType);
     if (!m_poMessage)
         return false;
     *p_ucResult = m_poMessage->m_ucType;
     if (*p_ucResult != NET_eGS_GSSUCCESS && *p_ucResult != NET_eGS_GSFAIL)
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(&ucAnswered, 1, 0))
+    if (!m_poMessage->m_poData->fn_bGetBytes(&ucAnswered, 1, 0) || ucAnswered != ucType)
         return false;
-    if (ucAnswered != ucType)
-        return false;
+    /* without data the list is empty */
+    m_poMessage->m_poData->fn_bGetList(po_Data, 1);
     if (*p_ucResult == NET_eGS_GSFAIL)
-    {
-        clDataList oList;
-
-        if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
-            return false;
-        if (!oList.fn_bGetBytes(p_iError, 4, 0))
-            return false;
-    }
+        return po_Data->fn_bGetBytes(p_iError, 4, 0);
     return true;
 }
 
 /* 0x004A6970 */
 bool clOnlineSession::fn_bReadGroup(clDataList *po_Data, char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame)
 {
-    clDataStr *po_Text;
-
-    if (!po_Data->fn_bFindDataStr(&po_Text, 0))
+    if (!po_Data->fn_bGetText(szName, 0))
         return false;
-    fn_vCopyText(szName, po_Text->c_str());
     if (!po_Data->fn_bGetBytes(p_iId, 4, 1))
         return false;
     if (!po_Data->fn_bGetBytes(p_iParentId, 4, 2))
@@ -60,18 +47,13 @@ bool clOnlineSession::fn_bReadGroup(clDataList *po_Data, char *szName, int *p_iI
         return false;
     if (!po_Data->fn_bGetBytes(p_iValue6, 4, 6))
         return false;
-    if (!po_Data->fn_bFindDataStr(&po_Text, 7))
+    if (!po_Data->fn_bGetText(szMaster, 7))
         return false;
-    fn_vCopyText(szMaster, po_Text->c_str());
     if (!po_Data->fn_bGetBytes(p_iValue8, 4, 8))
         return false;
-    if (!po_Data->fn_bFindDataStr(&po_Text, 9))
+    if (!po_Data->fn_bGetText(szData, 9))
         return false;
-    fn_vCopyText(szData, po_Text->c_str());
-    if (!po_Data->fn_bFindDataStr(&po_Text, 10))
-        return false;
-    fn_vCopyText(szGame, po_Text->c_str());
-    return true;
+    return po_Data->fn_bGetText(szGame, 10);
 }
 
 /* 0x004A6AE0 */
@@ -81,7 +63,7 @@ bool clOnlineSession::fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue, 
         return false;
     if (!m_poArena)
         m_poArena = new CArenaConnectionList(po_Connection);
-    m_poArena->fn_vSetNameInlined(szName);
+    strcpy(m_poArena->m_a36_cName, szName);
     m_poConnection = po_Connection;
     m_poQueue = po_Queue;
     return true;
@@ -90,36 +72,28 @@ bool clOnlineSession::fn_bInit(CConnection *po_Connection, CMsgQueue *po_Queue, 
 /* 0x004A6C30 */
 bool clOnlineSession::fn_bArenaNewEvent(void)
 {
-    clDataStr *po_Text;
-    int        iId;
-    int        iNbIds;
-    char       szName[33];
-    char       szAddress[129];
+    int  iId;
+    int  iNbIds;
+    char szName[33];
+    char szAddress[129];
 
-    fn_vTakeMessage(NET_eGS_ARENANEW);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_ARENANEW))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&iId, 4, 0))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&iNbIds, 4, 1))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 2))
+    if (!m_poMessage->m_poData->fn_bGetText(szName, 2))
         return false;
-    fn_vCopyText(szName, po_Text->c_str());
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 3))
+    if (!m_poMessage->m_poData->fn_bGetText(szAddress, 3))
         return false;
-    fn_vCopyText(szAddress, po_Text->c_str());
-    if (!m_poArena->fn_bAddArena(iId, iNbIds, szName, szAddress))
-        return false;
-    return true;
+    return m_poArena->fn_bAddArena(iId, iNbIds, szName, szAddress);
 }
 
 /* 0x004A6D20 */
 bool clOnlineSession::fn_bUpdate(void)
 {
-    if (!m_poArena->fn_bUpdateArenas())
-        return false;
-    return true;
+    return m_poArena->fn_bUpdateArenas();
 }
 
 /* 0x004A6D30 */
@@ -133,14 +107,11 @@ bool clOnlineSession::fn_bArenaRemovedEvent(void)
 {
     int iId;
 
-    fn_vTakeMessage(NET_eGS_ARENAREMOVED);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_ARENAREMOVED))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&iId, 4, 0))
         return false;
-    if (!m_poArena->fn_bRemoveArena(iId))
-        return false;
-    return true;
+    return m_poArena->fn_bRemoveArena(iId);
 }
 
 /* 0x004A6D90 */
@@ -148,24 +119,18 @@ bool clOnlineSession::fn_bSendNetwork(int iId)
 {
     unsigned long ulMask = 0;
     unsigned long ulAddress = 0;
+    clDataList    oList;
 
     NET_fn_bGetNetwork(&ulAddress, &ulMask);
-    clDataList oList;
-
     oList.fn_vAddBytes(&ulMask, 4);
     oList.fn_vAddBytes(&ulAddress, 4);
-    if (m_poArena->fn_bSendToArena(iId, NET_eGS_NETWORK, 2, &oList))
-        return true;
-    else
-        return false;
+    return m_poArena->fn_bSendToArena(iId, NET_eGS_NETWORK, 2, &oList);
 }
 
 /* 0x004A6EF0 */
 bool clOnlineSession::fn_bStart(void)
 {
-    if (!m_poConnection)
-        return false;
-    return true;
+    return m_poConnection != NULL;
 }
 
 /* 0x004A6F00 */
@@ -189,27 +154,17 @@ bool clOnlineSession::fn_bLogin(char *szGame)
     clDataList oList;
 
     oList.fn_vAddText(szGame);
-    if (m_poConnection->fn_bSend(NET_eGS_LOGINSESSION, 1, &oList))
-        return true;
-    else
-        return false;
+    return m_poConnection->fn_bSend(NET_eGS_LOGINSESSION, 1, &oList);
 }
 
 /* 0x004A7140 */
 bool clOnlineSession::fn_bReadBeginGame(unsigned char *p_ucResult, int *p_iError, int *p_iId)
 {
     clDataList oList;
-    int        iIndex;
 
-    fn_vTakeMessage(NET_eGS_BEGINGAME);
-    if (!fn_bReadAnswer(NET_eGS_BEGINGAME, p_ucResult, p_iError))
+    if (!fn_bReadAnswer(NET_eGS_BEGINGAME, p_ucResult, p_iError, &oList))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
-        return false;
-    iIndex = (*p_ucResult == NET_eGS_GSSUCCESS) ? 0 : 1;
-    if (!oList.fn_bGetBytes(p_iId, 4, iIndex))
-        return false;
-    return true;
+    return oList.fn_bGetBytes(p_iId, 4, *p_ucResult == NET_eGS_GSSUCCESS ? 0 : 1);
 }
 
 /* 0x004A72D0 */
@@ -217,10 +172,7 @@ bool clOnlineSession::fn_bReadBeginClientHostGame(unsigned char *p_ucResult, int
 {
     clDataList oList;
 
-    fn_vTakeMessage(NET_eGS_BEGINCLIENTHOSTGAME);
-    if (!fn_bReadAnswer(NET_eGS_BEGINCLIENTHOSTGAME, p_ucResult, p_iError))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
+    if (!fn_bReadAnswer(NET_eGS_BEGINCLIENTHOSTGAME, p_ucResult, p_iError, &oList))
         return false;
     if (*p_ucResult == NET_eGS_GSFAIL)
     {
@@ -229,19 +181,14 @@ bool clOnlineSession::fn_bReadBeginClientHostGame(unsigned char *p_ucResult, int
     }
     else
     {
-        clDataStr *po_Text;
-
         if (!oList.fn_bGetBytes(p_iId, 4, 0))
             return false;
-        if (!oList.fn_bFindDataStr(&po_Text, 1))
+        if (!oList.fn_bGetText(szText1, 1))
             return false;
-        fn_vCopyText(szText1, po_Text->c_str());
-        if (!oList.fn_bFindDataStr(&po_Text, 2))
+        if (!oList.fn_bGetText(szText2, 2))
             return false;
-        fn_vCopyText(szText2, po_Text->c_str());
-        if (!oList.fn_bFindDataStr(&po_Text, 3))
+        if (!oList.fn_bGetText(szAddress, 3))
             return false;
-        fn_vCopyText(szAddress, po_Text->c_str());
         if (!oList.fn_bGetBytes(p_iPort, 4, 4))
             return false;
     }
@@ -252,28 +199,20 @@ bool clOnlineSession::fn_bReadBeginClientHostGame(unsigned char *p_ucResult, int
 bool clOnlineSession::fn_bReadCreateSession(unsigned char *p_ucResult, int *p_iError, char *szName, int *p_iId)
 {
     clDataList oList;
-    clDataStr *po_Text;
 
-    fn_vTakeMessage(NET_eGS_CREATESESSION);
-    if (!fn_bReadAnswer(NET_eGS_CREATESESSION, p_ucResult, p_iError))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
+    if (!fn_bReadAnswer(NET_eGS_CREATESESSION, p_ucResult, p_iError, &oList))
         return false;
     if (*p_ucResult == NET_eGS_GSSUCCESS)
     {
-        if (!oList.fn_bFindDataStr(&po_Text, 0))
+        if (!oList.fn_bGetText(szName, 0))
             return false;
-        fn_vCopyText(szName, po_Text->c_str());
         if (!oList.fn_bGetBytes(p_iId, 4, 1))
             return false;
     }
     else
     {
-        if (!oList.fn_bGetBytes(p_iError, 4, 0))
+        if (!oList.fn_bGetText(szName, 1))
             return false;
-        if (!oList.fn_bFindDataStr(&po_Text, 1))
-            return false;
-        fn_vCopyText(szName, po_Text->c_str());
     }
     return true;
 }
@@ -281,10 +220,7 @@ bool clOnlineSession::fn_bReadCreateSession(unsigned char *p_ucResult, int *p_iE
 /* 0x004A7840 */
 bool clOnlineSession::fn_bReadDeleteBasicGroup(int *p_iId)
 {
-    fn_vTakeMessage(NET_eGS_DELETEBASICGROUP);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_DELETEBASICGROUP)
+    if (!fn_bTakeMessage(NET_eGS_DELETEBASICGROUP))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
@@ -293,84 +229,62 @@ bool clOnlineSession::fn_bReadDeleteBasicGroup(int *p_iId)
 }
 
 /* 0x004A78A0 */
+/* without szData only the size; then the same message again, with a place of that size */
 bool clOnlineSession::fn_bReadGroupData(int *p_iId, char *szData, int *p_iSize)
 {
     clDataBin *po_Data;
 
     if (!szData)
-        fn_vTakeMessage(NET_eGS_GROUPDATA);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_GROUPDATA)
-        return false;
-    if (!szData)
     {
-        if (!m_poMessage->m_poData->fn_bFindDataBin(&po_Data, 1))
+        if (!fn_bTakeMessage(NET_eGS_GROUPDATA) || !m_poMessage->m_poData->fn_bFindDataBin(&po_Data, 1))
             return false;
         *p_iSize = po_Data->fv_iGetSize();
         return true;
     }
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(szData, *p_iSize, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(szData, *p_iSize, 1);
 }
 
 /* 0x004A7940 */
 bool clOnlineSession::fn_bReadGroupInfo(char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame)
 {
-    fn_vTakeMessage(NET_eGS_GROUPINFO);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_GROUPINFO))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_GROUPINFO)
-        return false;
-    if (!fn_bReadGroup(m_poMessage->m_poData, szName, p_iId, p_iParentId, p_iValue3, p_iValue4, p_iValue5, p_iValue6, szMaster, p_iValue8, szData, szGame))
-        return false;
-    return true;
+    return fn_bReadGroup(m_poMessage->m_poData, szName, p_iId, p_iParentId, p_iValue3, p_iValue4, p_iValue5, p_iValue6, szMaster, p_iValue8, szData, szGame);
 }
 
 /* 0x004A79B0 */
 bool clOnlineSession::fn_bReadJoinFailed(int *p_iId, int *p_iError)
 {
-    fn_vTakeMessage(NET_eGS_JOINFAILED);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_JOINFAILED)
+    if (!fn_bTakeMessage(NET_eGS_JOINFAILED))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iError, 4, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iError, 4, 1);
 }
 
 /* 0x004A7A10 */
-bool clOnlineSession::fn_bJoinArenaEvent(unsigned char *p_ucId, int *p_iPort)
+bool clOnlineSession::fn_bJoinArenaEvent(void)
 {
-    clDataList oList;
-    int        iId;
-    int        iPort;
+    clDataList    oList;
+    unsigned char ucResult;
+    int           iError;
+    int           iId;
+    int           iPort;
 
-    fn_vTakeMessage(NET_eGS_JOINARENA);
-    if (!fn_bReadAnswer(NET_eGS_JOINARENA, p_ucId, p_iPort))
+    if (!fn_bReadAnswer(NET_eGS_JOINARENA, &ucResult, &iError, &oList))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
-        return false;
-    if (*p_ucId == 0x27)
+    if (ucResult == NET_eGS_GSFAIL)
     {
         if (!oList.fn_bGetBytes(&iId, 4, 1))
             return false;
-        m_poArena->fn_vArenaFailed(iId, *p_iPort);
+        m_poArena->fn_vArenaFailed(iId, iError);
+        return true;
     }
-    else
-    {
-        if (!oList.fn_bGetBytes(&iId, 4, 0))
-            return false;
-        if (!oList.fn_bGetBytes(&iPort, 4, 1))
-            return false;
-        m_poArena->fn_bConnectArena(iId, iPort);
-    }
+    if (!oList.fn_bGetBytes(&iId, 4, 0) || !oList.fn_bGetBytes(&iPort, 4, 1))
+        return false;
+    m_poArena->fn_bConnectArena(iId, iPort);
     return true;
 }
 
@@ -378,15 +292,10 @@ bool clOnlineSession::fn_bJoinArenaEvent(unsigned char *p_ucId, int *p_iPort)
 bool clOnlineSession::fn_bReadJoinSession(unsigned char *p_ucResult, int *p_iError, int *p_iId)
 {
     clDataList oList;
-    int        iIndex;
 
-    fn_vTakeMessage(NET_eGS_JOINSESSION);
-    if (!fn_bReadAnswer(NET_eGS_JOINSESSION, p_ucResult, p_iError))
+    if (!fn_bReadAnswer(NET_eGS_JOINSESSION, p_ucResult, p_iError, &oList))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
-        return false;
-    iIndex = (*p_ucResult == NET_eGS_GSSUCCESS) ? 0 : 1;
-    if (!oList.fn_bGetBytes(p_iId, 4, iIndex))
+    if (!oList.fn_bGetBytes(p_iId, 4, *p_ucResult == NET_eGS_GSSUCCESS ? 0 : 1))
         return false;
     if (*p_ucResult == NET_eGS_GSSUCCESS)
         m_poArena->fn_vGroupJoined(*p_iId);
@@ -396,97 +305,64 @@ bool clOnlineSession::fn_bReadJoinSession(unsigned char *p_ucResult, int *p_iErr
 /* 0x004A7E50 */
 bool clOnlineSession::fn_bLoginArenaEvent(void)
 {
-    int iId;
-    int iError;
+    clDataList    oList;
+    unsigned char ucResult;
+    int           iError;
+    int           iId;
 
-    fn_vTakeMessage(NET_eGS_LOGINARENA);
-    if (!m_poMessage)
+    if (!fn_bReadAnswer(NET_eGS_LOGINARENA, &ucResult, &iError, &oList))
         return false;
-    clDataList oList;
-
-    m_poMessage->m_poData->fn_bGetList(&oList, 1);
-    switch (m_poMessage->m_ucType)
+    if (!oList.fn_bGetBytes(&iId, 4, ucResult == NET_eGS_GSSUCCESS ? 0 : 1))
+        return false;
+    if (ucResult == NET_eGS_GSFAIL)
     {
-    case NET_eGS_GSSUCCESS:
-        if (!oList.fn_bGetBytes(&iId, 4, 0))
-            return false;
-        fn_bSendNetwork(iId);
-        m_poArena->fn_bArenaReady(iId);
-        break;
-    case NET_eGS_GSFAIL:
-        if (!oList.fn_bGetBytes(&iError, 4, 0))
-            return false;
-        if (!oList.fn_bGetBytes(&iId, 4, 1))
-            return false;
         m_poArena->fn_vArenaFailed(iId, iError);
-        break;
+        return true;
     }
+    fn_bSendNetwork(iId);
+    m_poArena->fn_bArenaReady(iId);
     return true;
 }
 
 /* 0x004A8060 */
 bool clOnlineSession::fn_bReadLoginSession(unsigned char *p_ucResult, int *p_iError)
 {
-    fn_vTakeMessage(NET_eGS_LOGINSESSION);
-    if (!fn_bReadAnswer(NET_eGS_LOGINSESSION, p_ucResult, p_iError))
-        return false;
-    return true;
+    clDataList oList;
+
+    return fn_bReadAnswer(NET_eGS_LOGINSESSION, p_ucResult, p_iError, &oList);
 }
 
 /* 0x004A8090 */
 bool clOnlineSession::fn_bReadMasterChanged(int *p_iId, char *szName)
 {
-    clDataStr *po_Text;
-
-    fn_vTakeMessage(NET_eGS_MASTERCHANGED);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_MASTERCHANGED)
+    if (!fn_bTakeMessage(NET_eGS_MASTERCHANGED))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 1))
-        return false;
-    fn_vCopyText(szName, po_Text->c_str());
-    return true;
+    return m_poMessage->m_poData->fn_bGetText(szName, 1);
 }
 
 /* 0x004A8110 */
 bool clOnlineSession::fn_bReadPlayerKick(int *p_iId, char *szText, char *szName)
 {
-    clDataStr *po_Text;
-
-    fn_vTakeMessage(NET_eGS_PLAYERKICK);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_PLAYERKICK)
+    if (!fn_bTakeMessage(NET_eGS_PLAYERKICK))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 1))
+    if (!m_poMessage->m_poData->fn_bGetText(szText, 1))
         return false;
-    fn_vCopyText(szText, po_Text->c_str());
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 2))
-        return false;
-    fn_vCopyText(szName, po_Text->c_str());
-    return true;
+    return m_poMessage->m_poData->fn_bGetText(szName, 2);
 }
 
 /* 0x004A81C0 */
 bool clOnlineSession::fn_bReadNewBasicGroup(char *szName, int *p_iId, int *p_iParentId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame, char *szExtraData)
 {
-    clDataStr *po_Text;
-
-    fn_vTakeMessage(NET_eGS_NEWBASICGROUP);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_NEWBASICGROUP)
+    if (!fn_bTakeMessage(NET_eGS_NEWBASICGROUP))
         return false;
     if (!fn_bReadGroup(m_poMessage->m_poData, szName, p_iId, p_iParentId, p_iValue3, p_iValue4, p_iValue5, p_iValue6, szMaster, p_iValue8, szData, szGame))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 11))
+    if (!m_poMessage->m_poData->fn_bGetText(szExtraData, 11))
         return false;
-    fn_vCopyText(szExtraData, po_Text->c_str());
     m_poArena->fn_bAddGroup(*p_iId);
     return true;
 }
@@ -494,52 +370,35 @@ bool clOnlineSession::fn_bReadNewBasicGroup(char *szName, int *p_iId, int *p_iPa
 /* 0x004A8280 */
 bool clOnlineSession::fn_bReadMessage183(int *p_iId, int *p_iValue)
 {
-    fn_vTakeMessage(NET_eGS_MESSAGE183);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_MESSAGE183)
+    if (!fn_bTakeMessage(NET_eGS_MESSAGE183))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iValue, 4, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iValue, 4, 1);
 }
 
 /* 0x004A82E0 */
 bool clOnlineSession::fn_bAnswerPing(void)
 {
-    int iId;
+    clDataList oList;
+    int        iId;
 
-    fn_vTakeMessage(NET_eGS_PING);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_PING)
+    if (!fn_bTakeMessage(NET_eGS_PING))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&iId, 4, 0))
         return false;
-    clDataList oList;
-
-    if (m_poArena->fn_bSendToArena(iId, NET_eGS_PING, 2, &oList))
-        return true;
-    else
-        return false;
+    return m_poArena->fn_bSendToArena(iId, NET_eGS_PING, 2, &oList);
 }
 
 /* 0x004A8430 */
 bool clOnlineSession::fn_bReadJoinNew(char *szName, int *p_iId, unsigned char *p_ucFlag)
 {
-    clDataStr *po_Text;
     unsigned char ucValue;
 
-    fn_vTakeMessage(NET_eGS_JOINNEW);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_JOINNEW))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_JOINNEW)
+    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 0))
-        return false;
-    fn_vCopyText(szName, po_Text->c_str());
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(&ucValue, 1, 2))
@@ -551,36 +410,20 @@ bool clOnlineSession::fn_bReadJoinNew(char *szName, int *p_iId, unsigned char *p
 /* 0x004A84E0 */
 bool clOnlineSession::fn_bReadJoinLeave(char *szName, int *p_iId)
 {
-    clDataStr *po_Text;
-
-    fn_vTakeMessage(NET_eGS_JOINLEAVE);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_JOINLEAVE))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_JOINLEAVE)
+    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 0))
-        return false;
-    fn_vCopyText(szName, po_Text->c_str());
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1);
 }
 
 /* 0x004A8550 */
 bool clOnlineSession::fn_bReadFindGroup(int *p_iId, char *szName)
 {
-    clDataStr *po_Text;
-    char      *szText;
-
-    fn_vTakeMessage(NET_eGS_FINDGROUP);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_FINDGROUP))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_FINDGROUP)
+    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 0))
-        return false;
-    szText = (char *)po_Text->c_str();
-    fn_vCopyText(szName, szText);
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1))
         return false;
     if (*p_iId == 0)
@@ -614,192 +457,105 @@ bool clOnlineSession::fn_bReadFindGroup(int *p_iId, char *szName)
 /* 0x004A87E0 */
 bool clOnlineSession::fn_bReadSessionNew(char *szName, int *p_iId, int *p_iValue3, int *p_iValue4, int *p_iValue5, int *p_iValue6, char *szMaster, int *p_iValue8, char *szData, char *szGame, int *p_iParentId)
 {
-    clDataStr *po_Text;
-
-    fn_vTakeMessage(NET_eGS_SESSIONNEW);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_SESSIONNEW))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_SESSIONNEW)
-        return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 0))
-        return false;
-    fn_vCopyText(szName, po_Text->c_str());
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 1))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iParentId, 4, 2))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iValue3, 4, 3))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iValue4, 4, 4))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iValue5, 4, 5))
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iValue6, 4, 6))
-        return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 7))
-        return false;
-    fn_vCopyText(szMaster, po_Text->c_str());
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iValue8, 4, 8))
-        return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 9))
-        return false;
-    fn_vCopyText(szData, po_Text->c_str());
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 10))
-        return false;
-    fn_vCopyText(szGame, po_Text->c_str());
-    return true;
+    return fn_bReadGroup(m_poMessage->m_poData, szName, p_iId, p_iParentId, p_iValue3, p_iValue4, p_iValue5, p_iValue6, szMaster, p_iValue8, szData, szGame);
 }
 
 /* 0x004A89A0 */
 bool clOnlineSession::fn_bReadUpdateSessionState(int *p_iId, int *p_iState)
 {
-    fn_vTakeMessage(NET_eGS_UPDATESESSIONSTATE);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_UPDATESESSIONSTATE)
+    if (!fn_bTakeMessage(NET_eGS_UPDATESESSIONSTATE))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iState, 4, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iState, 4, 1);
 }
 
 /* 0x004A8A00 */
 bool clOnlineSession::fn_bReadSessionRemove(int *p_iId)
 {
-    fn_vTakeMessage(NET_eGS_SESSIONREMOVE);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_SESSIONREMOVE))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_SESSIONREMOVE)
-        return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0);
 }
 
 /* 0x004A8A40 */
 bool clOnlineSession::fn_bReadMessage147(unsigned char *p_ucResult, int *p_iError, int *p_iId)
 {
     clDataList oList;
-    int        iIndex;
 
-    fn_vTakeMessage(NET_eGS_MESSAGE147);
-    if (!fn_bReadAnswer(NET_eGS_MESSAGE147, p_ucResult, p_iError))
+    if (!fn_bReadAnswer(NET_eGS_MESSAGE147, p_ucResult, p_iError, &oList))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
-        return false;
-    iIndex = (*p_ucResult == NET_eGS_GSSUCCESS) ? 0 : 1;
-    if (!oList.fn_bGetBytes(p_iId, 4, iIndex))
-        return false;
-    return true;
+    return oList.fn_bGetBytes(p_iId, 4, *p_ucResult == NET_eGS_GSSUCCESS ? 0 : 1);
 }
 
 /* 0x004A8BE0 */
 bool clOnlineSession::fn_bReadStartGame(int *p_iId, char *szAddress, int *p_iPort, char *szOtherAddress)
 {
-    clDataStr *po_Text;
-    clDataStr *po_Text2;
-
-    fn_vTakeMessage(NET_eGS_STARTGAME);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_STARTGAME)
+    if (!fn_bTakeMessage(NET_eGS_STARTGAME))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 1))
+    if (!m_poMessage->m_poData->fn_bGetText(szAddress, 1))
         return false;
-    fn_vCopyText(szAddress, po_Text->c_str());
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iPort, 4, 2))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text2, 3))
-        fn_vCopyText(szOtherAddress, "");
-    else
-        fn_vCopyText(szOtherAddress, po_Text2->c_str());
+    if (!m_poMessage->m_poData->fn_bGetText(szOtherAddress, 3))
+        strcpy(szOtherAddress, "");
     return true;
 }
 
 /* 0x004A8CD0 */
 bool clOnlineSession::fn_bReadUpdatePlayerPing(char *szName, int *p_iId, unsigned char *p_ucPing)
 {
-    clDataStr *po_Text;
-
-    fn_vTakeMessage(NET_eGS_UPDATEPLAYERPING);
-    if (!m_poMessage)
+    if (!fn_bTakeMessage(NET_eGS_UPDATEPLAYERPING))
         return false;
-    if (m_poMessage->m_ucType != NET_eGS_UPDATEPLAYERPING)
+    if (!m_poMessage->m_poData->fn_bGetText(szName, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bFindDataStr(&po_Text, 0))
-        return false;
-    fn_vCopyText(szName, po_Text->c_str());
     if (!m_poMessage->m_poData->fn_bGetBytes(p_ucPing, 1, 1))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 2))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 2);
 }
 
 /* 0x004A8D60 */
 bool clOnlineSession::fn_bReadUpdateGroupPing(int *p_iId, unsigned char *p_ucPing)
 {
-    fn_vTakeMessage(NET_eGS_UPDATEGROUPPING);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_UPDATEGROUPPING)
+    if (!fn_bTakeMessage(NET_eGS_UPDATEGROUPPING))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_ucPing, 1, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_ucPing, 1, 1);
 }
 
 /* 0x004A8DC0 */
 bool clOnlineSession::fn_bReadUpdateGroupSize(int *p_iId, int *p_iSize)
 {
-    fn_vTakeMessage(NET_eGS_UPDATEGROUPSIZE);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_UPDATEGROUPSIZE)
+    if (!fn_bTakeMessage(NET_eGS_UPDATEGROUPSIZE))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetBytes(p_iSize, 4, 1))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetBytes(p_iSize, 4, 1);
 }
 
 /* 0x004A8E20 */
 bool clOnlineSession::fn_bReadSetGroupSzData(unsigned char *p_ucResult, int *p_iError, int *p_iId)
 {
     clDataList oList;
-    int        iIndex;
 
-    fn_vTakeMessage(NET_eGS_SETGROUPSZDATA);
-    if (!fn_bReadAnswer(NET_eGS_SETGROUPSZDATA, p_ucResult, p_iError))
+    if (!fn_bReadAnswer(NET_eGS_SETGROUPSZDATA, p_ucResult, p_iError, &oList))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetList(&oList, 1))
-        return false;
-    iIndex = (*p_ucResult == NET_eGS_GSSUCCESS) ? 0 : 1;
-    if (!oList.fn_bGetBytes(p_iId, 4, iIndex))
-        return false;
-    return true;
+    return oList.fn_bGetBytes(p_iId, 4, *p_ucResult == NET_eGS_GSSUCCESS ? 0 : 1);
 }
 
 /* 0x004A8FC0 */
 bool clOnlineSession::fn_bReadGroupSzData(int *p_iId, char *szData)
 {
-    fn_vTakeMessage(NET_eGS_GROUPSZDATA);
-    if (!m_poMessage)
-        return false;
-    if (m_poMessage->m_ucType != NET_eGS_GROUPSZDATA)
+    if (!fn_bTakeMessage(NET_eGS_GROUPSZDATA))
         return false;
     if (!m_poMessage->m_poData->fn_bGetBytes(p_iId, 4, 0))
         return false;
-    if (!m_poMessage->m_poData->fn_bGetTextCut(szData, 1, 1025))
-        return false;
-    return true;
+    return m_poMessage->m_poData->fn_bGetTextCut(szData, 1, 1025);
 }
 
 /* 0x004A9020 */
@@ -1360,11 +1116,6 @@ bool clOnlineSession::fn_bGroupSzDataEvent(void)
         return true;
     }
     return false;
-}
-
-void clOnlineSession::fn_vCopyText(char *szDest, const char *szSource)
-{
-    strcpy(szDest, szSource);
 }
 
 bool clOnlineSession::fn_bSetJoinFailed(void (*pf_vCallback)(int, int))

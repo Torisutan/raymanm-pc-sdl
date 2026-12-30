@@ -22,7 +22,7 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
     {
         CCurMessage *po_Message = *oIt;
 
-        if (po_Message->m_ucType == 0xD1)
+        if (po_Message->m_ucType == NET_eGS_LOBBY_MSG)
         {
             unsigned short wLobby;
 
@@ -33,7 +33,7 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
                 SDL_UnlockMutex(m_hMutex);
                 return po_Message;
             }
-            if (wLobby == 0x26 || wLobby == 0x27)
+            if (wLobby == NET_eGS_GSSUCCESS || wLobby == NET_eGS_GSFAIL)
             {
                 clDataList oAnswer;
                 unsigned short wAnswered;
@@ -54,7 +54,7 @@ CCurMessage *CMsgQueue::fn_poGetMessage(unsigned char ucType)
             SDL_UnlockMutex(m_hMutex);
             return po_Message;
         }
-        if (po_Message->m_ucType == 0x26 || po_Message->m_ucType == 0x27)
+        if (po_Message->m_ucType == NET_eGS_GSSUCCESS || po_Message->m_ucType == NET_eGS_GSFAIL)
         {
             unsigned char ucSub;
 
@@ -83,12 +83,12 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
     {
         CCurMessage *po_Message = *oIt;
 
-        if (po_Message->m_ucType == 0xD1)
+        if (po_Message->m_ucType == NET_eGS_LOBBY_MSG)
         {
             unsigned short wType;
 
             po_Message->m_poData->fn_bGetShort((short *)&wType, 0);
-            if (wType == 0x26 || wType == 0x27)
+            if (wType == NET_eGS_GSSUCCESS || wType == NET_eGS_GSFAIL)
             {
                 clDataList oList;
                 unsigned short wSubType;
@@ -101,7 +101,7 @@ unsigned char CMsgQueue::fn_ucGetFirstType(void)
             SDL_UnlockMutex(m_hMutex);
             return (unsigned char)wType;
         }
-        if (po_Message->m_ucType == 0x26 || po_Message->m_ucType == 0x27)
+        if (po_Message->m_ucType == NET_eGS_GSSUCCESS || po_Message->m_ucType == NET_eGS_GSFAIL)
         {
             char ucSub;
 
