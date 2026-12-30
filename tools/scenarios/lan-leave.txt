@@ -1,0 +1,33 @@
+# frames 3600 net 2 menu
+# a race from the LAN menu
+0:540 548 ENTER          # title
+0:720 @155_345
+0:780 788 CLICK          # LAN game
+0:860 @420_190
+0:900 908 CLICK        # to create a game
+0:960 @420_190
+0:1000 1008 CLICK      # laps: 5
+0:1030 1038 CLICK      # 1
+0:1110 @420_213
+0:1140 1148 CLICK      # create
+1:540 548 ENTER          # title
+1:720 @155_345
+1:780 788 CLICK          # LAN game
+1:860 @420_142
+1:900 908 CLICK        # character: the next one
+1:940 @420_118
+1:980 988 CLICK        # player name
+1:1010 1016 A
+1:1040 1048 ENTER
+1:1300 @420_237
+1:1340 1348 CLICK      # join
+# the client leaves by the pause menu
+1:2000 2008 ESC
+1:2150 2158 UP
+1:2190 2198 UP
+1:2230 2238 UP
+1:2280 2288 ENTER
+1:2380 2388 UP
+1:2430 2438 ENTER
+# and the host, who is told so
+0:3400 3408 SPACE

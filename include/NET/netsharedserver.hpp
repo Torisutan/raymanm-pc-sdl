@@ -203,6 +203,7 @@ public:
     void fn_vGetClients(CNetSet<unsigned long> &r_oPlayers, tdstServerSlot *p_stObject, unsigned char ucHas);
     void fn_vSendNewSlot(unsigned long ulSlot, tdstServerSlot *p_stObject);
     void fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>::iterator oObject);
+    void fn_vSendChangedSections(unsigned long ulSlot, tdstServerSlot *p_stObject);
     void fn_vSetOwner(unsigned long ulSlot, tdstServerSlot *p_stObject, unsigned long ulOwner, unsigned long ulPlayer);
     void fn_vSendSection(unsigned long ulPlayer, unsigned long ulSlot, CNetNumber oSection, tdstServerSlot *p_stObject);
     void fn_vSendSlotTo(unsigned long ulPlayer, unsigned long ulSlot, tdstServerSlot *p_stObject)

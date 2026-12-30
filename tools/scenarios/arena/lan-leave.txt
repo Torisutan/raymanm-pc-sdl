@@ -1,0 +1,41 @@
+# frames 5700 net 2 menu
+# to the list of the sessions, both
+540 548 ENTER          # title
+700 @95_250
+800 808 CLICK          # LAN game
+1000 1004 A            # player name
+1030 1034 A
+1080 1088 ENTER
+1500 @194_177
+1600 1608 CLICK        # Rayman
+1720 1728 ENTER
+# a battle for five lums
+0:2100 @70_420
+0:2160 2168 CLICK      # create
+0:2260 2264 A          # session name
+0:2300 2304 A
+0:2360 2368 ENTER
+0:2700 @240_195
+0:2800 2808 CLICK      # Shadow Plain
+0:2900 2908 ENTER      # mode
+0:3000 @485_439
+0:3060 3068 CLICK      # confirm
+0:3150 @188_255
+0:3200 3208 CLICK      # create
+1:3300 @540_420
+1:3360 3368 CLICK      # refresh
+1:3500 @90_130
+1:3560 3568 CLICK      # the session
+1:3660 @300_420
+1:3720 3728 CLICK      # join
+0:3950 @200_395
+0:4000 4008 CLICK      # launch
+# the host leaves by the pause menu, the client is told so
+0:5000 5008 ESC
+0:5150 5158 UP
+0:5190 5198 UP
+0:5230 5238 UP
+0:5280 5288 ENTER
+0:5380 5388 UP
+0:5430 5438 ENTER
+1:5550 5558 ENTER

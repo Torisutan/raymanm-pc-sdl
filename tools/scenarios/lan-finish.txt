@@ -1,4 +1,4 @@
-# frames 4700 net 2
+# frames 4250 net 2
 540 548 ENTER          # title
 720 @103_247
 780 788 CLICK          # new game
@@ -45,9 +45,7 @@
 1:3160 =-6_30_6
 1:3170 =-6_5_6
 1:3174 =-6_-5_6
-# the result, then what the game offers after it
+# the result, the podium, what the game offers after it
 3500 3508 SPACE
 3800 3808 SPACE
 4100 4108 SPACE
-0:4300 4308 ENTER        # the same level again, in the same session
-1:4400 4408 ENTER

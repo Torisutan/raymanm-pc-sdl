@@ -211,7 +211,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] the race starts from there with `itribe_gamemode` 6 and comes back to the front end; LAN scenarios go through the menu
 - [x] ping without `ICMP.dll`: the system's own calls, tested on Windows and Linux with and without an answer
 - [x] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
-- [ ] the original's network bugs still open in `docs/BUGS.md` repaired: the host never hears that a player has left, leaving by the pause menu
+- [x] the original's network bugs still open in `docs/BUGS.md` repaired: the host never hears that a player has left, leaving by the pause menu
       ends no session, "Restart the level" waits for ever (Rayman M's race, Rayman Arena's battle)
 - [ ] behaviour under delay, loss and disconnects measured
 - [ ] proof: Windows against Linux LAN game; fuzz run without findings; retail compatibility stated either way
@@ -244,14 +244,14 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, the original's network bugs still open. Everything received is checked, and 60 seconds of damaged packets with each of the 6
+- **Next:** Phase 5, behaviour under delay, loss and disconnects. The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 97): whoever is
+  left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6
   recordings give no finding under the sanitizers (`tests/netfuzz.cpp`). LAN games of Rayman M are played from the main menu (`GAM/MenuLan.c`), tested with two and three instances on one computer. LAN packets have the same bytes on every
   system: the network test has no error on emulated 32-bit big-endian PowerPC either (the network code alone). Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu
-  plays a race, a second one and a battle and comes back to its list; "Restart the level" after a battle does not work yet. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+  plays a race, a second one and a battle and comes back to its list. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
-  `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
-  `docs/BUGS.md`: the host never hears that a player has left, a second race of Rayman M does not start.
+  `lan`, `lan-finish`, `lan-lost` and `lan-nohost` gave the same lines in both builds and between them.
 - **SSE bit-identical:** the precision stands in the source (`double` where the original kept a value on the FPU stack, a rounding where
   it stored one), so no compiler option is needed. MSVC and clang give the reference's line in every frame of the 12 scenario runs
   and the sweep of all 29 levels, and `tools/mathtest.py` compares 68 functions and tables with the original compiler's code, 20000 records

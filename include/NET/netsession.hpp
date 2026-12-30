@@ -318,6 +318,7 @@ public:
     virtual long fv_lGetTime(void);
     virtual CClient *fv_poNewClient(unsigned long ulPlayer, const char *szName);
     virtual void fv_vReceive(unsigned long ulPlayer, class CBitReader *po_Bits);
+    virtual void fv_vConnectionLost(void);
     virtual void fv_vClear(void);
     virtual void fv_vSendPacket(class CBitWriter *po_Bits);
     virtual void fv_vSendGuaranteedPacket(class CBitWriter *po_Bits);
@@ -410,6 +411,7 @@ public:
     void fn_vWrite(class CBitWriter *po_Bits);
     void fn_vRead(class CBitReader *po_Bits);
     void fn_vSendChanged(CSlot *po_Object, unsigned long ulTime);
+    void fn_vSendLastChanges(CSlot *po_Object);
     void fn_vUpdate(void);
     void fn_vAdd(class CSharedVar *po_Var);
     void fn_vSetSectionOf(unsigned long ulVarId, unsigned long ulIndex) { m_oSectionOf[ulVarId] = ulIndex; }
@@ -542,6 +544,7 @@ public:
     virtual void fv_vReceive(class CBitReader *po_Bits);
     void  fn_vCloseLevel(void);
     void  fn_vNextLevel(void);
+    void  fn_vRestartLevel(void);
     CPersoSlot *fn_poGetPersoSlot(unsigned long ulId);
     bool  fn_bStartDescription(HIE_tdstSuperObject *hPerso);
     void  fn_vAddVar(HIE_tdstSuperObject *hPerso, class CSharedVar *po_Var);

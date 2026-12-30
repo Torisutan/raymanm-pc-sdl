@@ -31,12 +31,14 @@ group of them, so runs side by side do not meet: packets from another group's ad
 | LAN scenario | What happens |
 |---|---|
 | `lan` | 28 s of a race with both players moving |
-| `lan-finish` | three laps by both, result, podium, then "Restart the level" on both |
+| `lan-finish` | three laps by both, result, podium |
 | `lan-lost` | the client's program ends without a word at frame 3000 |
 | `lan-nohost` | the same for the host |
+| `lan-again` | `lan-finish`, then "Restart the level" on both and the start of the second race |
+| `lan-leave` | a race from the LAN menu; the client leaves by the pause menu, the host is told so and goes back to the title |
 
-Those of Rayman M record what the original does, its bugs included (`docs/BUGS.md`). Leaving by the pause menu has no scenario: the
-reference crashes there. For the laps the script places the players around the finish line (`FRAME =X_Y_Z`); `I:` before a line
+`lan`, `lan-finish` and `lan-nohost` record what the original does. The lines of the others are the port's own: the original does not notice
+that a player has gone, waits for ever after "Restart the level" and crashes when a player leaves by the pause menu (`docs/BUGS.md`). For the laps the script places the players around the finish line (`FRAME =X_Y_Z`); `I:` before a line
 is for one instance only, and `FRAME END` ends an instance like a crash.
 
 `lan-menu` goes through the LAN menu the port adds to Rayman M ("net 2 menu" in the first line): a race of one lap with two characters,
@@ -51,19 +53,21 @@ their lines are the port's own.
 |---|---|
 | `lan-race` | two races of three laps in First Ruins, one after the other: the host wins the first, the client the second; result, podium, back to the list each time |
 | `lan-battle` | a battle for five lums in Shadow Plain to its result, back to the list |
+| `lan-again` | the same battle, then "Restart the level" by the host and the second battle on both |
+| `lan-leave` | the host leaves a battle by the pause menu, the client is told so |
 
 `--peer EXE` runs another build as the client: the port and the reference play together and give the lines of the baseline,
 whichever of them is the host.
 
-    python -I tools/regress.py build/ref/RaymanM_h.exe --peer build/clang/RaymanM.exe --against tests/baseline/ref
-    python -I tools/regress.py build/clang/RaymanM.exe --peer build/ref/RaymanM_h.exe --against tests/baseline/ref
+    python -I tools/regress.py build/ref/RaymanM_h.exe lan lan-finish lan-nohost --peer build/clang/RaymanM.exe --against tests/baseline/ref
+    python -I tools/regress.py build/clang/RaymanM.exe lan lan-finish lan-lost lan-nohost --peer build/ref/RaymanM_h.exe --against tests/baseline/ref
 
 `tests/packets` holds what the instances of the reference sent and received (`--packets DIR`; format: `RM_REGRESS_PACKETS` in
 `src/app/regress.c`), as data for tests of the decoders. The connections (frame 2291) differ from run to run in time and ports.
 
     python -I tools/nettest.py [msvc|clang]
 
-runs `tests/nettest.cpp`, under a second: numbers, sections and texts of the bit buffers, then every packet of `tests/packets`
+runs `tests/nettest.cpp`, under a second: numbers, sections and texts of the bit buffers, the numbers of 300 connections, then every packet of `tests/packets`
 taken apart by the game's own code and put together again, which must give the same bytes. Packets built by hand add what a race
 does not send: objects made while playing, deletion, chat, dead reckoning, small variables. The order of the bytes in packets is
 checked against fixed bytes, so that a build for a big-endian system shows a mistake: run once so for 32-bit PowerPC (gcc, emulated),
@@ -162,7 +166,7 @@ about two seconds.
 It has no harness, so `python -I tools/ref/link.py` links `build/ref/RaymanM_h.exe`: the import commit compiled with VC6
 (464 objects, kept in `build/ref/obj`; that commit is older than the public history) plus the harness at the game's Win32 imports. Without the harness the same objects
 give an exe of the same size with the same 13503 symbols as the frozen one; only the place of functions differs, because
-two objects hold their sections in another order. `tests/baseline/ref` are its lines.
+two objects hold their sections in another order. `tests/baseline/ref` are its lines, but for the scenarios named above.
 What the original leaves to chance is defined in it (`DEFINED` in `link.py`, `docs/BUGS.md` rows 6 and 41). The harness is the one of commit `9601166`:
 later it uses SDL, which VC6 cannot read.
 `build/ref/lib` (import libraries, object order, export list) was copied from the decompilation's `build/link`.

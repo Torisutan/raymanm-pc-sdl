@@ -33,6 +33,7 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 #include "AI/WPgraphe.h"
 #include "GAM/AlwAct.h"
+#include "NET/netsession.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 
 /* 0x0042BBF0 */
@@ -54,6 +55,7 @@ void fn_vInitDeadLoop(void)
 
     if (g_stEngineStructure.eEngineMode != EM_ModeEnterLevel && g_stEngineStructure.eEngineMode != EM_ModeEnterGame)
     {
+        NET_fn_vRestartLevel();
         hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
         if (M_GetMSHandle(hMaincharacter, StandardGame)->ucHitPoints > 0)
         {

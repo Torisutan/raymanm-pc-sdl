@@ -96,6 +96,13 @@ void CClientSession::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
     fn_vReadPacket(po_Bits);
 }
 
+/* the others were known through the host: nobody is there any more */
+void CClientSession::fv_vConnectionLost(void)
+{
+    fn_vDeleteAll(m_oClients);
+    m_oClients.clear();
+}
+
 /* 0x00547F90 */
 void CClientSession::fv_vClear(void)
 {

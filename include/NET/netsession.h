@@ -26,6 +26,7 @@ void NET_fn_vCloseSession(void);
 long NET_fn_bIsEveryoneReady(void);
 long NET_fn_bIsTimeKnown(void);
 void NET_fn_vAskForChangeOfLevel(void);
+void NET_fn_vRestartLevel(void);
 void NET_fn_vUsePlayerValues(void);
 void NET_fn_vSetPlayerValue(long lValue);
 long NET_fn_lGetPlayerValue(long lPlayer);

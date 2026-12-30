@@ -206,7 +206,10 @@ void CSlotServerPort::fn_vReadSection(unsigned long ulPlayer, CBitReader *po_Bit
     CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.find(oSlot.m_ulNumber);
 
     if (oIt == m_oSlots.end())
-        NET_fn_vThrowError("Update received for non-existent slot");
+    {
+        po_Bits->m_iNbBits = 0;     /* deleted since it was sent; an error would have a guaranteed message sent again for ever */
+        return;
+    }
 
     tdstServerSlot *p_stObject = (*oIt).second;
     tdstServerSlotDescription *p_stType = p_stObject->m_p_stDescription;
@@ -230,6 +233,7 @@ void CSlotServerPort::fn_vReadDelete(unsigned long ulPlayer, CBitReader *po_Bits
     {
         tdstServerSlot *p_stObject = (*oObject).second;
 
+        fn_vSendChangedSections(oSlot.m_ulNumber, p_stObject);     /* the last ones come with the deletion */
         p_stObject->m_oClients.erase(ulPlayer);
 
         CNetSet<unsigned long> oPlayers;
@@ -440,13 +444,14 @@ void CSlotServerPort::fn_vSetOwner(unsigned long ulSlot, tdstServerSlot *p_stObj
 void CSlotServerPort::fv_vUpdate(unsigned long ulTime)
 {
     for (CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end(); ++oIt)
-    {
-        tdstServerSlot *p_stObject = (*oIt).second;
+        fn_vSendChangedSections((*oIt).first, (*oIt).second);
+}
 
-        for (CNetSet<unsigned long>::iterator oSection = p_stObject->m_oChangedSections.begin(); oSection != p_stObject->m_oChangedSections.end(); ++oSection)
-            fn_vSendSection(p_stObject->fn_ulGetOwner(), (*oIt).first, *oSection, p_stObject);
-        p_stObject->m_oChangedSections.clear();
-    }
+void CSlotServerPort::fn_vSendChangedSections(unsigned long ulSlot, tdstServerSlot *p_stObject)
+{
+    for (CNetSet<unsigned long>::iterator oSection = p_stObject->m_oChangedSections.begin(); oSection != p_stObject->m_oChangedSections.end(); ++oSection)
+        fn_vSendSection(p_stObject->fn_ulGetOwner(), ulSlot, *oSection, p_stObject);
+    p_stObject->m_oChangedSections.clear();
 }
 
 /* 0x0054B330 */

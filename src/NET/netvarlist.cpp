@@ -46,6 +46,16 @@ void CSharedVarList::fn_vSendChanged(CSlot *po_Object, unsigned long ulTime)
     }
 }
 
+/* those whose time has not come too: the object is about to be deleted */
+void CSharedVarList::fn_vSendLastChanges(CSlot *po_Object)
+{
+    for (CSharedVar **p_poVar = m_oVars.data(); p_poVar != m_oVars.data() + m_oVars.size(); ++p_poVar)
+    {
+        if ((*p_poVar)->fv_bHasChanged())
+            po_Object->fn_vSendSection((*p_poVar)->fn_ulGetSection());
+    }
+}
+
 /* 0x004A2040 */
 void CSharedVarList::fn_vUpdate(void)
 {

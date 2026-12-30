@@ -32,6 +32,12 @@ void CHostSession::fv_vAddClient(unsigned long ulPlayer, const char *szName)
     m_oSession.fv_vAddClient(ulPlayer, szName);
 }
 
+void CHostSession::fv_vRemoveClient(unsigned long ulPlayer)
+{
+    CServerSession::fv_vRemoveClient(ulPlayer);
+    m_oSession.fv_vRemoveClient(ulPlayer);
+}
+
 /* 0x0054CC60 */
 long CHostSession::fv_lGetRank(unsigned long ulPlayer)
 {

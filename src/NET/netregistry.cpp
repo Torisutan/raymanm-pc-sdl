@@ -214,7 +214,10 @@ void CSlotPort::fn_vReadAllSections(CBitReader *po_Bits)
     CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt == m_oSlots.end())
-        NET_fn_vThrowError("Received update for non-existing slot");
+    {
+        po_Bits->m_iNbBits = 0;     /* as in CSlotServerPort::fn_vReadSection */
+        return;
+    }
 
     unsigned long     ulNbVars = NET_fn_ulReadBits(po_Bits, 5);
     CSlot *po_Object = (*oIt).second;
@@ -233,7 +236,10 @@ void CSlotPort::fn_vReadSection(CBitReader *po_Bits)
     CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt == m_oSlots.end())
-        NET_fn_vThrowError("Received update for non-existing slot");
+    {
+        po_Bits->m_iNbBits = 0;     /* as in CSlotServerPort::fn_vReadSection */
+        return;
+    }
 
     CNetNumber oVar;
 

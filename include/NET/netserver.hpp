@@ -108,6 +108,7 @@ public:
     virtual bool fv_bDisconnect(void);
     virtual void fv_vUpdate(unsigned long ulTime, bool bSend);
     virtual void fv_vAddClient(unsigned long ulPlayer, const char *szName);
+    virtual void fv_vRemoveClient(unsigned long ulPlayer);
     virtual CClient *fv_poNewClient(unsigned long ulPlayer, const char *szName);
     void fn_vAddPorts(unsigned long ulType, CServerPort *po_Handler, CPort *po_Message);
     CClientSession m_oSession;

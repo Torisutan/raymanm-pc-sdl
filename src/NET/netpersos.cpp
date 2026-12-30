@@ -40,6 +40,26 @@ void CPersoPort::fn_vNextLevel(void)
     m_bDeaf = false;
 }
 
+/* the level starts again, and its shared objects with it: they are deleted for everybody, and whoever starts describes them anew. Kept, they would
+ * have no owner any more, because the scripts have given them up since, and nobody would lead the race */
+void CPersoPort::fn_vRestartLevel(void)
+{
+    for (CNetMap<unsigned long, CSlot *>::iterator oIt = m_oSlots.begin(), oNext = oIt; oIt != m_oSlots.end(); oIt = oNext)
+    {
+        CPersoSlot       *po_Shared = (CPersoSlot *)(*oIt).second;
+        tdstEngineObject *p_stObject = po_Shared->fn_p_stGetObject();
+
+        ++oNext;
+        if (p_stObject && !fn_ucIsAnAlwaysObject(p_stObject))
+        {
+            /* the last thing a script sets before it starts the level again is what tells the others to do the same */
+            if (po_Shared->m_iState == 1 && po_Shared->fn_bIsDescribed())
+                po_Shared->m_poVars->fn_vSendLastChanges(po_Shared);
+            po_Shared->fn_vDelete();
+        }
+    }
+}
+
 /* 0x004A16D0 */
 CPersoSlot *CPersoPort::fn_poGetPersoSlot(unsigned long ulId)
 {

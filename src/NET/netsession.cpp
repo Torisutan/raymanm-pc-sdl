@@ -194,6 +194,12 @@ extern "C" void NET_fn_vAskForChangeOfLevel(void)
         NET_g_poMatchPort->fn_vSend(NET_eMatchAskForChange);
 }
 
+extern "C" void NET_fn_vRestartLevel(void)
+{
+    if (NET_g_poPersoPort)
+        NET_g_poPersoPort->fn_vRestartLevel();
+}
+
 /* Rayman Arena, 0x004B4490 */
 extern "C" long NET_fn_bIsTimeKnown(void)
 {
@@ -330,9 +336,15 @@ extern "C" long NET_fn_lGetPersoRole(HIE_tdstSuperObject *hPerso)
 
     CPersoSlot *po_Shared = M_poGetShared(hPerso);
 
-    if (po_Shared)
-        return po_Shared->m_iState;
-    return 0;
+    if (!po_Shared)
+        return 0;
+
+    char cOwner = hPerso->hLinkedObject.p_stCharacter->h_Net->cOwner;
+
+    /* the character of a player who has not started the level yet: it is not there, else the race would begin without its player */
+    if (po_Shared->m_iState == 3 && cOwner >= 1 && cOwner <= 4 && NET_fn_cIsPlayerConnected(cOwner))
+        return 0;
+    return po_Shared->m_iState;
 }
 
 /* 0x0049C820 */
