@@ -899,7 +899,7 @@ public:
 class CArenaConnectionList : public CConnectionList
 {
 public:
-    CArenaConnectionList(CConnection *po_Connection) { m_poConnection = po_Connection; }
+    CArenaConnectionList(CConnection *po_Connection);
     virtual ~CArenaConnectionList();
     bool fn_bAddArena(int iId, int iNbIds, char *szName, char *szAddress);
     bool fn_bAddGroup(int iGroup);

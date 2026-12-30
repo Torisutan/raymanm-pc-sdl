@@ -65,6 +65,7 @@
 | 61 | `NET/netgamelogin.cpp`, `netgamesession.cpp`, `netgamelobby.cpp`, texts in the messages of the online service | Names, addresses and texts are copied into places of 11 to 1024 letters without a look at their length: a long one writes over the stack. | Each is read with the size of its place; a message with a text that is too long is refused like one with a part missing. |
 | 62 | `NET/netgamesession.cpp` `fn_bReadFindGroup`, answer to the search for a group | `size() - 1 > 0` is true for an empty list, whose first element is then removed: the memory is damaged. | The list needs more than one element. |
 | 63 | `NET/netgameclient.cpp`, `netgamequeue.cpp`, `netgamelobby.cpp`, answers of the online service and names given to it | An answer without the number of the message it belongs to is sorted by whatever stands in memory, and a name that fills its place has no end. | Such an answer belongs to nothing and is deleted; names are cut with their end. |
+| 64 | `NET/netgamearena.cpp` `fn_bUpdateArenas`, second session of the online service | The time since when there is no arena is kept when a session is stopped: the next one, begun more than 15 seconds later, is given up at once. | A new list of arenas starts its own time. |
 
 # Original bugs still open
 

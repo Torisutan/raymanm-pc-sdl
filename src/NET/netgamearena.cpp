@@ -11,11 +11,16 @@ typedef std::set<int, std::less<int>, ExtAlloc::Allocator<int> > tIdSet;
 static time_t gs_tNoArenaTime = 0;
 static time_t gs_tPingTime = 0;
 
+CArenaConnectionList::CArenaConnectionList(CConnection *po_Connection)
+{
+    m_poConnection = po_Connection;
+    gs_tNoArenaTime = 0;
+}
+
 /* 0x004AB450 */
 CArenaConnectionList::~CArenaConnectionList()
 {
-    m_oPings.FUN_00566A70();
-    fn_vDeleteMessages();
+    fn_vClearArenas();
     clear();
 }
 
