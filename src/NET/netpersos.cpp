@@ -7,7 +7,7 @@ extern "C"
 CPersoPort *NET_g_poPersoPort = NULL;
 
 /* 0x004A1580 */
-CPersoPort::CPersoPort(void) : m_poVars(NULL), m_hPerso(NULL), m_poNewAlways(NULL)
+CPersoPort::CPersoPort(void) : m_poVars(NULL), m_hPerso(NULL), m_poNewAlways(NULL), m_bLevelClosed(false), m_bDeaf(false)
 {
     NET_g_poPersoPort = this;
     fn_vAddFactory(0, new CAlwaysSlotFactory);
@@ -17,6 +17,27 @@ CPersoPort::CPersoPort(void) : m_poVars(NULL), m_hPerso(NULL), m_poNewAlways(NUL
 CPersoPort::~CPersoPort()
 {
     NET_g_poPersoPort = NULL;
+}
+
+void CPersoPort::fv_vReceive(CBitReader *po_Bits)
+{
+    if (!m_bDeaf)
+        CSlotPort::fv_vReceive(po_Bits);
+}
+
+/* Rayman Arena, 0x005670D0: the shared objects of the level are forgotten before it ends. Arena shares again at once what its scripts still
+ * describe; here nothing is before the actors of the next level start */
+void CPersoPort::fn_vCloseLevel(void)
+{
+    fv_vReset();
+    m_bLevelClosed = true;
+    m_bDeaf = true;
+}
+
+/* everyone has forgotten the old level: what comes from now on belongs to the next one */
+void CPersoPort::fn_vNextLevel(void)
+{
+    m_bDeaf = false;
 }
 
 /* 0x004A16D0 */
@@ -34,7 +55,7 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
 {
     tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
 
-    if (!p_stObject->h_Net)
+    if (!p_stObject->h_Net || m_bLevelClosed)
         return false;
 
     CPersoSlot *po_Shared = (CPersoSlot *)p_stObject->h_Net->p_vSharedSlot;
@@ -151,6 +172,8 @@ void CPersoPort::fn_vNewSlot(HIE_tdstSuperObject *hPerso, CSharedVarList *po_Var
 /* 0x004A1D00 */
 void CPersoPort::fn_vInitPerso(HIE_tdstSuperObject *hPerso, bool bAlways)
 {
+    if (!bAlways && !m_bDeaf)
+        m_bLevelClosed = false;
     if ((hPerso->hLinkedObject.p_stCharacter->h_Net->lFlags & 1) && fn_bStartDescription(hPerso))
         fn_vEndDescription(hPerso);
 }

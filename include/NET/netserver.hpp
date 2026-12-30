@@ -43,6 +43,7 @@ public:
     virtual void fv_vRemoveAdministrator(unsigned long ulPlayer);
     long fn_lGiveNumber(unsigned long ulPlayer);
     void fn_vTakeNumberBack(unsigned long ulPlayer);
+    void fn_vShareNumbers(void);
     void fn_vAddServerPort(unsigned long ulType, CServerPort *po_Handler);
     void fn_vSendUnreliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife);
     void fn_vSendReliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits);

@@ -70,6 +70,7 @@ public:
     tdNetString m_oAddress;
     tdNetString m_oParameters;
     int         m_iPort;
+    unsigned long m_ulTimeHeard;
 };
 
 struct tdstGameParameter
@@ -108,6 +109,8 @@ public:
     virtual void fv_vSessionClosed(void) {}
     virtual bool fv_bGetEvent(int *p_iType, int *p_iValue, tdNetString *p_oText);
     void                 fn_vAddGame(CLanGame *po_Game) { m_oGames.push_back(po_Game); }
+    void                 fn_vRemoveGame(CLanGame *po_Game);
+    void                 fn_vGetOwnGame(CLanGame *po_Game);
     void                 fn_vClear(void);
     int                  fn_iSearchGames(void);
     CLanGame    *fn_poFindGame(const char *szName);
@@ -529,6 +532,9 @@ class CPersoPort : public CSlotPort
 public:
     CPersoPort(void);
     virtual ~CPersoPort();
+    virtual void fv_vReceive(class CBitReader *po_Bits);
+    void  fn_vCloseLevel(void);
+    void  fn_vNextLevel(void);
     CPersoSlot *fn_poGetPersoSlot(unsigned long ulId);
     bool  fn_bStartDescription(HIE_tdstSuperObject *hPerso);
     void  fn_vAddVar(HIE_tdstSuperObject *hPerso, class CSharedVar *po_Var);
@@ -539,6 +545,8 @@ public:
     CSharedVarList    *m_poVars;
     HIE_tdstSuperObject *m_hPerso;
     CPersoSlot    *m_poNewAlways;
+    bool           m_bLevelClosed;  /* nothing is shared before the next level begins */
+    bool           m_bDeaf;         /* what comes still belongs to the old one */
 };
 
 class CTextPort : public CPort

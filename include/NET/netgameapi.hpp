@@ -57,6 +57,7 @@ int NET_fn_iLanUpdate(void);
 int NET_fn_iLanStartAnnouncing(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved, unsigned short uwPort, int iInterval);
 int NET_fn_iLanStopAnnouncing(void);
 int NET_fn_iLanSetGame(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved);
+int NET_fn_iLanSetNbPlayers(int iNbPlayers);
 int NET_fn_iLanAskForGames(void);
 int NET_fn_iLanSetGameFound(tdfnLanGame pfnGameFound);
 int NET_fn_iLanSendGame(void);

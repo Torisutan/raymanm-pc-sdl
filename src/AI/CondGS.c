@@ -28,6 +28,13 @@ tdstNodeInterpret *fn_p_stNetIsEveryoneReady(HIE_tdstSuperObject *p_SuperObjPers
 	return p_stTree;
 }
 
+/* Rayman Arena, 0x005222D0 */
+tdstNodeInterpret *fn_p_stNetIsTimeKnown(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	*p_lValue = NET_fn_bIsTimeKnown();
+	return p_stTree;
+}
+
 /* 0x005020C0 */
 tdstNodeInterpret *fn_p_stNetNeedDataDescriptionCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {

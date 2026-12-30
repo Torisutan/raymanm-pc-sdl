@@ -1,9 +1,12 @@
 #include "NET/netsession.hpp"
-#include "NET/netsharedserver.hpp"
+#include "NET/netmatch.hpp"
+#include "GAM/Edition.h"
 #include "NET/netserverway.hpp"
 #include "NET/netlanway.hpp"
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
+#include "app/regress.h"
+#include <SDL3/SDL.h>
 #include <string.h>
 
 CNetOptions NET_g_oOptions;
@@ -149,11 +152,14 @@ void CNetOptions::fn_vNewSession(void)
     if (m_cHost)
     {
         CHostSession *po_Server = new CHostSession(new CServerWay("RAYMANMP", "Session_RaymanMP", 0, m_szAddress, m_iPort, m_szPlayerName, false, 0));
+        CSlotServerPort *po_Slots = new CSlotServerPort;
 
         m_iPort = ((CServerWay *)po_Server->m_poWay)->m_iPort;
         po_Server->fn_vAddPorts(1, new CControlServerPort, new CControlPort(NULL));
-        po_Server->fn_vAddPorts(2, new CSlotServerPort, new CPersoPort);
+        po_Server->fn_vAddPorts(2, po_Slots, new CPersoPort);
         po_Server->fn_vAddPorts(3, new CTextServerPort, new CChatPort);
+        if (GAM_g_eEdition == GAM_eRaymanArena)
+            po_Server->fn_vAddPorts(NET_C_ulMatchPort, new CMatchServerPort(po_Slots), new CMatchPort);
         NET_g_poSession = po_Server;
     }
     else
@@ -163,6 +169,8 @@ void CNetOptions::fn_vNewSession(void)
         po_Session->fn_vAddPort(1, new CControlPort(NULL));
         po_Session->fn_vAddPort(2, new CPersoPort);
         po_Session->fn_vAddPort(3, new CChatPort);
+        if (GAM_g_eEdition == GAM_eRaymanArena)
+            po_Session->fn_vAddPort(NET_C_ulMatchPort, new CMatchPort);
         NET_g_poSession = po_Session;
     }
 }
@@ -220,6 +228,8 @@ bool CNetOptions::fn_bWaitForSession(void)
             NET_g_poSession = NULL;
             return false;
         }
+        SDL_Delay(1);
+        REGRESS_fn_vWaitForOthers();
     }
 }
 

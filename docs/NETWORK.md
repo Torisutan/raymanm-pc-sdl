@@ -25,7 +25,7 @@ Where the names come from: `docs/NAMES.md`; those of the library (`netgame*`) ar
 3. Host: `NetCreateGame` announces the game, then `fn_bOpenSession(1)` makes the server (way `CServerWay`, "RAYMANMP",
    "Session_RaymanMP"). Client: `NetJoinGame` makes the client session (way `CClientWay`) with the address and port of the
    chosen game.
-4. Both wait in `fn_bWaitForSession`, a loop without a pause that ends when the session runs, fails, or Escape is pressed. States of
+4. Both wait in `fn_bWaitForSession`, a loop (in the original without a pause) that ends when the session runs, fails, or Escape is pressed. States of
    a session: 0 start, 1 connecting, 2 waiting for the player's number, 3 running.
 5. Every frame `NET_fn_vUpdate` (from `fn_vOneTrame`, and from `PC_Vignette.c` while a level loads): LAN list, receive, send.
 6. `NetStopAnnouncingGame` stops the announcement, `NetCloseSession` leaves (`fn_vCloseSession`).
@@ -66,7 +66,7 @@ A session opened from a level does not survive the change of level (`docs/BUGS.m
 
 ### The LAN menu of Rayman Arena (USA)
 
-Read in its data (`MenuBin/fix.lvl` for the texts, `menu.lvl` for the scripts); not yet seen running. The main menu has one more entry:
+Read in its data (`MenuBin/fix.lvl` for the texts, `menu.lvl` for the scripts) and seen running in the port. The main menu has one more entry:
 
 - "NEW GAME", "OPTIONS", "LAN GAME" (icon `icona_lan.tga`). A page with "LAN GAME" and "ONLINE" ("UBI.COM is not installed") exists too.
 - "Player Name :".
@@ -186,6 +186,24 @@ State of an object: 0 not confirmed, 1 own, 2 another player's, 3 nobody's, 4 be
 
 To the server: text with an 8-bit length. To all: name and text, both with an 8-bit length.
 
+### Type 4: between the races, Rayman Arena only (first field 3 bits)
+
+Arena has these messages in the types 1 and 2, so its original program cannot join the port, nor the other way round. In the port they have
+a type of their own (`NET/netmatch.cpp`); the types 1 to 3 are the same for both editions.
+
+| Kind | To the server | To a client |
+|---|---|---|
+| 0 | own value (32): the character chosen | a client's id (32) and value (32); 0x0FFFFFFF: none yet |
+| 1 | ready for the next level | |
+| 2 | shared objects forgotten | forget the shared objects |
+| 3 | | all have: the next level may load |
+| 4 | number the players anew | the clients of the players 1 to 4 (4 x 32), 0 for none |
+
+A player's program answers "forget" at once and takes no message about shared objects until "all have". So nothing of the last race reaches
+the next one, which is why Arena can play one race after the other and Rayman M cannot (`docs/BUGS.md`).
+
+On the LAN Arena's games are announced as "RaymanArena", those of Rayman M as "RaymanM": each edition finds its own only.
+
 ### How variables are packed
 
 | Variable | Form |
@@ -215,5 +233,10 @@ changes, but reliably.
 | `NetNewDeadReckoning`, `NetSetDeadReckoningType` | dead reckoning and its kind |
 | `NetSetMode`, `NetSearchGames`, `NetSetPlayerName`, `NetSetGameParameter`, `NetCloseSession` | kind of game, look for games, player name, setting of the own game, leave |
 | `NetNeedDataDescription`, `NetWas...Updated`, `NetIsPlayerConnected` | conditions, as named |
+| Arena: `NetSetPlayerValue`, `NetGetPlayerValue`, `NetGetNumberOfPlayers`, `NetShareNumbers` | kind 0; number of players in the session; kind 4 |
+| Arena: `NetAskForChangeOfLevel`, `NetIsEveryoneReady` | kinds 1 to 3 |
+| Arena: `NetAgreeOnTime`, `NetIsTimeKnown` | the common time: always there in the port |
+| Arena: `NetReportResults`, `NetGetResultsState` | for Ubi's game service, which is gone: always "not accepted" |
+| Arena: `NetGetGameParameterNumber`, `NetSetGameParameterNumber` | a setting of a game as a number |
 
 `NetConnectOnline`, `NetDisconnectOnline`, `NetGetOnlineSession`, `NetGetNumberOfOnlineSessions` and `NetGetEvent` belong to the online service.

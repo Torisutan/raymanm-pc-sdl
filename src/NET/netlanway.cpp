@@ -1,4 +1,6 @@
 #include "NET/netlanway.hpp"
+#include "app/regress.h"
+#include <SDL3/SDL.h>
 
 static CClientWay *gs_poClientWay;
 
@@ -134,6 +136,8 @@ bool CClientWay::fv_bConnect(void)
         NET_fn_iClientUpdate();
         while (iResult == -6)
         {
+            SDL_Delay(1);
+            REGRESS_fn_vWaitForOthers();
             iResult = NET_fn_iClientRegister(m_oName.c_str(), 0);
             NET_fn_iClientUpdate();
         }

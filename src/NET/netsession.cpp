@@ -1,5 +1,8 @@
 #include "NET/netserverway.hpp"
+#include "NET/netmatch.hpp"
+#include "GAM/Edition.h"
 #include "NET/netsession.h"
+#include <SDL3/SDL_stdinc.h>
 
 extern "C" long NET_fn_lGetClientOfPlayer(long lPlayer);
 extern "C" long NET_fn_lOpenSession(void);
@@ -15,12 +18,20 @@ extern "C" void NET_fn_vSetMode(long lMode)
     NET_fn_poGetOptions()->fn_vSetMode(lMode);
 }
 
+/* Both menus call their game "RaymanM"; the editions cannot play together and must not find each other's games. */
+static char *fn_szGetGameOfEdition(char *szGame)
+{
+    static char s_szArena[] = "RaymanArena";
+
+    return GAM_g_eEdition == GAM_eRaymanArena ? s_szArena : szGame;
+}
+
 /* 0x0049B3A0 */
 extern "C" void NET_fn_vSearchGames(char *szText)
 {
     ((CLanService *)NET_g_poService)->fn_vClear();
     ((CLanService *)NET_g_poService)->fn_iSearchGames();
-    ((CLanService *)NET_g_poService)->m_oSessionName = szText;
+    ((CLanService *)NET_g_poService)->m_oSessionName = fn_szGetGameOfEdition(szText);
 }
 
 /* 0x0049B430 */
@@ -33,7 +44,12 @@ extern "C" long NET_fn_lGetNumberOfGames(void)
 extern "C" void NET_fn_vSetPlayerName(char *szText)
 {
     if (NET_fn_lGetMode() == 3)
+    {
+        /* Rayman Arena, 0x004B13E0 */
+        if (GAM_g_eEdition == GAM_eRaymanArena && strpbrk(szText, "1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") == NULL)
+            szText = "< Unknown >";
         NET_fn_poGetOptions()->fn_vSetPlayerName(szText);
+    }
 }
 
 /* 0x0049B470 */
@@ -69,7 +85,7 @@ extern "C" long NET_fn_lCreateGame(char *szText1, char *szText2, long lNbPlayers
         {
             ((CLanService *)NET_g_poService)->m_iPort = ((CServerWay *)NET_g_poSession->m_poWay)->m_iPort;
             ((CLanService *)NET_g_poService)->m_bAnnounced = true;
-            ((CLanService *)NET_g_poService)->fn_vAnnounce(szText1, szText2, (unsigned char)lNbPlayers);
+            ((CLanService *)NET_g_poService)->fn_vAnnounce(szText1, fn_szGetGameOfEdition(szText2), (unsigned char)lNbPlayers);
             return 1;
         }
     }
@@ -94,17 +110,23 @@ extern "C" void NET_fn_vSetGameParameter(char *szText1, char *szText2)
 /* 0x0049B5D0 */
 extern "C" long NET_fn_lGetGameParameter(long lGame, char *szName, char *szValue)
 {
+    CLanGame oOwnGame;
+
     if (NET_fn_lGetMode() == 3 && lGame < (long)((CLanService *)NET_g_poService)->m_oGames.size())
     {
-        CLanGame *po_Game = ((CLanService *)NET_g_poService)->m_oGames[lGame];
+        CLanGame *po_Game = &oOwnGame;
 
+        if (lGame == -1)    /* Rayman Arena, 0x004B9340 */
+            ((CLanService *)NET_g_poService)->fn_vGetOwnGame(&oOwnGame);
+        else
+            po_Game = ((CLanService *)NET_g_poService)->m_oGames[lGame];
         if (po_Game)
         {
             tdNetString oValue;
 
             if (po_Game->fn_bGetParameter(szName, oValue))
             {
-                strcpy(szValue, oValue.c_str());
+                SDL_strlcpy(szValue, oValue.c_str(), 256); /* the room the scripts' commands have; the value comes from the network */
                 return 1;
             }
         }
@@ -156,10 +178,73 @@ extern "C" void NET_fn_vCloseSession(void)
     NET_fn_poGetOptions()->fn_vCloseSession();
 }
 
-/* Rayman Arena, 0x004B4410: whether all players are ready, without a session always */
+/* Rayman Arena, 0x004B4410: whether all players are ready for the next level, told once; without a session always */
 extern "C" long NET_fn_bIsEveryoneReady(void)
 {
-    return NET_g_poSession == NULL;
+    if (NET_g_poMatchPort == NULL)
+        return 1;
+    return NET_g_poMatchPort->fn_bWasEveryoneReady();
+}
+
+/* Rayman Arena, 0x004B4460 */
+extern "C" void NET_fn_vAskForChangeOfLevel(void)
+{
+    if (!NET_fn_bIsEveryoneReady())
+        NET_g_poMatchPort->fn_vSend(NET_eMatchAskForChange);
+}
+
+/* Rayman Arena, 0x004B4490 */
+extern "C" long NET_fn_bIsTimeKnown(void)
+{
+    return NET_fn_lGetSessionState() == 3;
+}
+
+/* Rayman Arena, 0x004B1430: Arena keeps the speed of the line in the upper four bits, which only its online service needs */
+extern "C" void NET_fn_vSetPlayerValue(long lValue)
+{
+    if (NET_g_poMatchPort)
+        NET_g_poMatchPort->fn_vSetValue(lValue & 0x0FFFFFFF);
+}
+
+/* Rayman Arena, 0x004B4380 */
+extern "C" long NET_fn_lGetPlayerValue(long lPlayer)
+{
+    long lClient = NET_fn_lGetClientOfPlayer((unsigned char)lPlayer);
+
+    if (!NET_g_poMatchPort || !lClient)
+        return 0;
+    return NET_g_poMatchPort->fn_ulGetValueOfClient(lClient);
+}
+
+/* Rayman Arena, 0x005206EC */
+extern "C" long NET_fn_lGetNumberOfPlayers(void)
+{
+    if (!NET_g_poSession)
+        return 0;
+    return NET_g_poClientSession->m_oClients.size() + 1;
+}
+
+/* Rayman Arena, 0x00568010 */
+extern "C" void NET_fn_vShareNumbers(void)
+{
+    if (NET_g_poMatchPort)
+        NET_g_poMatchPort->fn_vSend(NET_eMatchShareNumbers);
+}
+
+/* Rayman Arena, 0x004B4550: the host compares what all players report and hands it to Ubi's game service (0x0056E820, 0x0056FFF0) */
+extern "C" void NET_fn_vReportResults(void)
+{
+    if (NET_g_poMatchPort)
+        NET_g_poMatchPort->m_bResultsReported = true;
+}
+
+/* Rayman Arena, 0x004B4580: 0 no answer yet, 1 not accepted; without the service nothing else is ever answered */
+extern "C" long NET_fn_lGetResultsState(void)
+{
+    if (NET_g_poMatchPort == NULL || !NET_g_poMatchPort->m_bResultsReported)
+        return 0;
+    NET_g_poMatchPort->m_bResultsReported = false;
+    return 1;
 }
 
 /* 0x0049B710 */

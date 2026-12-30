@@ -5,10 +5,12 @@
 
 #define M_poLan ((CLanService *)NET_g_poService)
 
-/* 0x0049F030 */
-void NET_fn_vLanGameFound(char *szSessionName, char *, char *szAddress, unsigned short uwPort, char *szSettings, int iNbPlayers, int, int iNbMaxPlayers, int)
+/* 0x0049F030; the name, the players and the end of a game as in Rayman Arena (0x004B7E70) */
+void NET_fn_vLanGameFound(char *szGame, char *szName, char *szAddress, unsigned short uwPort, char *szSettings, int iNbPlayers, int, int iNbMaxPlayers, int)
 {
-    if (SDL_strcasecmp(szSessionName, M_poLan->m_oSessionName.c_str()) != 0)
+    tdNetString oValue;
+
+    if (SDL_strcasecmp(szGame, M_poLan->m_oSessionName.c_str()) != 0)
         return;
 
     CLanService *po_Lan = M_poLan;
@@ -21,10 +23,13 @@ void NET_fn_vLanGameFound(char *szSessionName, char *, char *szAddress, unsigned
         po_Game->m_oAddress = szAddress;
     }
     po_Game->m_iNbMaxPlayers = iNbMaxPlayers;
-    po_Game->m_iNbPlayers = iNbPlayers;
+    po_Game->m_iNbPlayers = iNbPlayers == 0 ? 1 : iNbPlayers;
     po_Game->m_iPort = uwPort;
-    po_Game->m_oName = szSessionName;
+    po_Game->m_oName = szName;
     po_Game->m_oParameters = szSettings;
+    po_Game->m_ulTimeHeard = NET_fn_ulGetTicks();
+    if (po_Game->fn_bGetParameter("Closing", oValue))
+        po_Lan->fn_vRemoveGame(po_Game);
 }
 
 /* 0x0049F290 */
@@ -59,10 +64,45 @@ void CLanService::fn_vClear(void)
     m_oParameters.clear();
 }
 
-/* 0x0049F730 */
+/* the game this machine has opened, as the others see it */
+void CLanService::fn_vGetOwnGame(CLanGame *po_Game)
+{
+    po_Game->m_oName = m_oGameName;
+    po_Game->m_iNbMaxPlayers = m_iNbMaxPlayers;
+    po_Game->m_iNbPlayers = NET_fn_lGetNumberOfPlayers();
+    po_Game->m_oAddress = m_oOwnAddress;
+    po_Game->m_oParameters = m_oParametersText;
+    po_Game->m_iPort = m_iPort;
+}
+
+/* Rayman Arena, 0x004B8690 */
+void CLanService::fn_vRemoveGame(CLanGame *po_Game)
+{
+    for (CNetVector<CLanGame *>::iterator oIt = m_oGames.begin(); oIt != m_oGames.end(); ++oIt)
+    {
+        if (*oIt == po_Game)
+        {
+            m_oGames.erase(oIt);
+            delete po_Game;
+            return;
+        }
+    }
+}
+
+/* 0x0049F730; the players and the old games as in Rayman Arena (0x004B8A50) */
 void CLanService::fv_vUpdate(void)
 {
     NET_fn_iLanUpdate();
+    if (m_bAnnounced)
+        NET_fn_iLanSetNbPlayers(NET_fn_lGetNumberOfPlayers());
+    for (CNetVector<CLanGame *>::iterator oIt = m_oGames.begin(); oIt != m_oGames.end(); ++oIt)
+    {
+        if (NET_fn_ulGetTicks() - (*oIt)->m_ulTimeHeard > 30000)
+        {
+            fn_vRemoveGame(*oIt);
+            break;
+        }
+    }
 }
 
 /* 0x0049F750 */
@@ -95,6 +135,10 @@ int CLanService::fn_iStopAnnouncing(void)
 
     if (m_bAnnounced)
     {
+        /* the others take it off their lists */
+        NET_fn_iLanSetGame(m_oGameName.c_str(), m_oSessionName.c_str(), (m_oParametersText + "Closing=1|").c_str(), m_iNbMaxPlayers, 0);
+        NET_fn_iLanSendGame();
+        NET_fn_iLanUpdate();
         iResult = NET_fn_iLanStopAnnouncing();
         if (iResult > 0)
             m_bAnnounced = false;
@@ -203,21 +247,15 @@ bool CLanGame::fn_bGetParameter(const char *szName, tdNetString &r_oValue)
         return true;
     }
 
-    int iPos = m_oParameters.find_first_of(szName);
+    /* Name=Value|Name=Value| */
+    int iLength = strlen(szName);
 
-    if (iPos != -1)
+    for (int iPos = 0, iEnd; (iEnd = m_oParameters.find('|', iPos)) != -1; iPos = iEnd + 1)
     {
-        int iStart = m_oParameters.find('=', iPos);
-
-        if (iStart != -1)
+        if (iPos + iLength < iEnd && !m_oParameters.compare(iPos, iLength, szName) && m_oParameters[iPos + iLength] == '=')
         {
-            int iEnd = m_oParameters.find('|', iStart);
-
-            if (iEnd != -1 && iEnd > iStart)
-            {
-                r_oValue = m_oParameters.substr(iStart + 1, iEnd - iStart - 1);
-                return true;
-            }
+            r_oValue = m_oParameters.substr(iPos + iLength + 1, iEnd - iPos - iLength - 1);
+            return true;
         }
     }
     r_oValue = "";

@@ -5,6 +5,7 @@
 #include "NET/netonline.h"
 #include "NET/netsession.h"
 #include "SND/snd3d.h"
+#include <stdlib.h>
 
 extern long fn_lNetGetNothing(HIE_tdstSuperObject *hPerso);
 extern long g_lSoundObjectTypeAnim, g_lSoundObjectTypeVoice, g_lSoundObjectTypeMenu, g_lSoundObjectTypeMusic, g_lSoundObjectTypeAmbiance;
@@ -45,6 +46,23 @@ tdstNodeInterpret *fn_p_stNetSessionFunction(HIE_tdstSuperObject *p_SuperObjPers
 	case eFunc_NetGetPlayerName:
 		M_EvalNextParameter(&stParam);
 		M_Full_GetSetParam_String(p_stValue, NET_fn_szGetPlayerName(M_GetSetParam_lValue(&stParam)));
+		break;
+
+	case eFunc_NetGetPlayerValue: /* Rayman Arena, 0x005206B1 */
+		M_EvalNextParameter(&stParam);
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetPlayerValue(M_GetSetParam_lValue(&stParam)));
+		break;
+
+	case eFunc_NetGetNumberOfPlayers: /* Rayman Arena, 0x005206EC */
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetNumberOfPlayers());
+		break;
+
+	case eFunc_NetGetServiceState: /* Rayman Arena, 0x005207FB: whether Ubi's game service has joined a game; it never answers */
+		M_Full_GetSetParam_Integer(p_stValue, -1);
+		break;
+
+	case eFunc_NetGetResultsState: /* Rayman Arena, 0x00520814 */
+		M_Full_GetSetParam_Integer(p_stValue, NET_fn_lGetResultsState());
 		break;
 
 	case eFunc_NetGetMaxPlayers:
@@ -112,7 +130,7 @@ tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
 	}
 	if (eFuncId == eFunc_NetGetGameParameter)
 	{
-		char szText[256];
+		static char szText[256]; /* read after the return */
 		long l1;
 
 		M_EvalNextParameter(&stParam);
@@ -126,6 +144,19 @@ tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
 		{
 			M_Full_GetSetParam_String(p_stValue, "");
 		}
+		return p_stTree;
+	}
+	if (eFuncId == eFunc_NetGetGameParameterNumber) /* Rayman Arena, 0x00520950 */
+	{
+		char szText[256];
+		long l1;
+
+		M_EvalNextParameter(&stParam);
+		l1 = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		if (!NET_fn_lGetGameParameter(l1, FON_fn_szGetTextPointerForHandle(M_GetSetParam_lValue(&stParam)), szText))
+			szText[0] = 0;
+		M_Full_GetSetParam_Integer(p_stValue, atoi(szText));
 		return p_stTree;
 	}
 	if (eFuncId == eFunc_NetStopAnnouncingGame)

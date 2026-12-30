@@ -22,7 +22,17 @@ long NET_fn_lGetGameParameter(long lGame, char *szName, char *szValue);
 long NET_fn_lGetMode(void);
 void NET_fn_vUpdate(void);
 void NET_fn_vCloseSession(void);
+/* Rayman Arena */
 long NET_fn_bIsEveryoneReady(void);
+long NET_fn_bIsTimeKnown(void);
+void NET_fn_vAskForChangeOfLevel(void);
+void NET_fn_vSetPlayerValue(long lValue);
+long NET_fn_lGetPlayerValue(long lPlayer);
+long NET_fn_lGetNumberOfPlayers(void);
+void NET_fn_vShareNumbers(void);
+void NET_fn_vReportResults(void);
+long NET_fn_lGetResultsState(void);
+
 long NET_fn_lGetClientID(void);
 long NET_fn_lGetPlayerID(void);
 long NET_fn_lNeedDataDescription(struct HIE_tdstSuperObject_ *hPerso);

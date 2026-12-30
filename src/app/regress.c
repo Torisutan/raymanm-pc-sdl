@@ -37,6 +37,7 @@
 #include "HMU/HMU_Priv.h"
 #include "MEC/MecBase.h"
 #include "NET/netsession.h"
+#include "GAM/Actions/MSNet.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -46,6 +47,7 @@
 #define REGRESS_C_ulPolls   64            /* clock reads in one frame that cost no time */
 #define REGRESS_C_ulStart   100000        /* the clock's first value in ms */
 #define REGRESS_C_ulGather  30000         /* ms the start of a LAN game takes at most, and counts as */
+#define REGRESS_C_ulAbsent  100000        /* ms of real time after which an instance is taken for lost */
 #define REGRESS_C_ulFnv     0x811C9DC5UL
 
 typedef struct REGRESS_tdstLine_
@@ -73,6 +75,7 @@ static unsigned long    gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
 
 static int              gs_iNet, gs_iNbNet;                 /* RM_REGRESS_NET; 0 instances: no LAN game */
 static unsigned long    gs_ulGroup;
+static int              gs_bNetMenu;                        /* the menu opens and joins the LAN game: turns from the start */
 static int              gs_bSession;                        /* all instances are there */
 static SDL_AtomicInt   *gs_p_stInTurn;                      /* shared: instances that take turns, a bit each */
 
@@ -151,6 +154,7 @@ int REGRESS_fn_bActive(void)
     if ((sz = getenv("RM_REGRESS_NET")) != NULL
         && (sscanf(sz, "%d/%d", &gs_iNet, &gs_iNbNet) != 2 || gs_iNbNet > REGRESS_C_iMaxNet || gs_iNet >= gs_iNbNet))
         gs_iNbNet = 0;
+    gs_bNetMenu = gs_iNbNet != 0 && strstr(sz, "menu") != NULL;
     if ((sz = getenv("RM_REGRESS_GROUP")) != NULL)
         gs_ulGroup = strtoul(sz, NULL, 10) & 0xFFFF;
     if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
@@ -506,8 +510,24 @@ static void fn_vPassTurn(void)
 
 static void fn_vWaitTurn(void)
 {
-    if (!REGRESS_fn_bWaitTurn(gs_iNet, 20000))
+    if (!REGRESS_fn_bWaitTurn(gs_iNet, REGRESS_C_ulAbsent))
         fn_vNetFail("the turn did not come");
+}
+
+void REGRESS_fn_vWaitForOthers(void)
+{
+    if (!gs_bSession) /* the turns have not begun */
+        return;
+    gs_ulWaited += 1000 / REGRESS_C_ulFps;
+    fn_vPassTurn();
+    fn_vWaitTurn();
+}
+
+int REGRESS_fn_bOtherGroup(unsigned long ulAddress)
+{
+    unsigned long ulOwn = REGRESS_fn_ulNetAddress();
+
+    return ulOwn != 0 && (ulAddress & 0xFFFFFF) != 0x7F && (ulAddress & 0xFFFFFF) != (ulOwn & 0xFFFFFF);
 }
 
 static void fn_vLeaveTurns(void)
@@ -526,6 +546,33 @@ static void fn_vPipelineInteger(char *szName, long lValue)
     stParam.eType = E_vt_Integer;
     stParam.uParam.lValue = lValue;
     SAV2_fn_vSetValueInPipeline(szName, &stParam);
+}
+
+/* the turns begin when everybody is there; until then each one goes on answering the others */
+static void fn_vWaitForAll(int bUpdate)
+{
+    unsigned long ulWait;
+
+    SDL_AddAtomicInt(gs_p_stInTurn, 1 << gs_iNet);
+    for (ulWait = 0; SDL_GetAtomicInt(gs_p_stInTurn) != (1 << gs_iNbNet) - 1; ulWait += 10)
+    {
+        if (ulWait == REGRESS_C_ulAbsent)
+            fn_vNetFail("not everybody came");
+        SDL_Delay(10);
+        if (bUpdate)
+            NET_fn_vUpdate();
+    }
+}
+
+static void fn_vStartNetMenu(void)
+{
+    gs_p_stInTurn = REGRESS_fn_p_stOpenTurns(gs_ulGroup, gs_iNbNet);
+    if (gs_p_stInTurn == NULL)
+        fn_vNetFail("no shared memory");
+    fn_vWaitForAll(0);
+    gs_bSession = 1;
+    if (gs_iNet != 0)
+        fn_vWaitTurn();
 }
 
 /* the steps of the developers' menu in the race levels: NetSetMode, NetSetPlayerName, then NetCreateGame, or NetSearchGames,
@@ -565,15 +612,7 @@ static void fn_vStartNet(void)
         if (!NET_fn_lJoinGame(0))
             fn_vNetFail("not joined");
     }
-    /* the turns begin when everybody is there; until then each one goes on answering the others */
-    SDL_AddAtomicInt(gs_p_stInTurn, 1 << gs_iNet);
-    for (iWait = 0; SDL_GetAtomicInt(gs_p_stInTurn) != (1 << gs_iNbNet) - 1; iWait++)
-    {
-        if (iWait == 2000)
-            fn_vNetFail("not everybody came");
-        SDL_Delay(10);
-        NET_fn_vUpdate();
-    }
+    fn_vWaitForAll(1);
     fprintf(gs_p_stOut, "# net: player %ld at frame %lu, after %lu ms\n", NET_fn_lGetClientID(), gs_ulFrame, gs_ulWaited);
     if (gs_ulWaited > REGRESS_C_ulGather)
         fn_vNetFail("finding each other took too long");
@@ -598,16 +637,33 @@ static void fn_vStartNet(void)
 
 /* ---- per frame ---- */
 
+/* the main actor is the first player's in every instance: the own player is the actor of the same model with the own number */
+static HIE_tdstSuperObject *fn_p_stOwnPlayer(void)
+{
+    HIE_tdstSuperObject *p_stFirst = g_stEngineStructure.a_hSO_CurrentMainPlayers[0], *p_stActor;
+
+    if (!gs_bNetMenu || p_stFirst == NULL)
+        return p_stFirst;
+    for (p_stActor = gp_stDynamicWorld->hFirstElementDyn; p_stActor != NULL; p_stActor = p_stActor->hNextBrotherDyn)
+    {
+        if (p_stActor->ulTypeOfLinkedObject == HIE_C_ulActor && M_GetEngineObject(p_stActor)->h_Net != NULL
+            && (unsigned char)M_GetEngineObject(p_stActor)->h_Net->cOwner == NET_fn_lGetPlayerID()
+            && M_ObjectGetModelType(M_GetEngineObject(p_stActor)) == M_ObjectGetModelType(M_GetEngineObject(p_stFirst)))
+            return p_stActor;
+    }
+    return p_stFirst;
+}
+
 static void fn_vPlaceAndEnd(void)
 {
     REGRESS_tdstLine    *p_stLine;
-    HIE_tdstSuperObject *p_stPlayer = g_stEngineStructure.a_hSO_CurrentMainPlayers[0];
+    HIE_tdstSuperObject *p_stPlayer;
 
     for (p_stLine = gs_a_stLine; p_stLine < gs_a_stLine + gs_iNbLines; p_stLine++)
     {
         if (gs_ulFrame != p_stLine->ulFirst)
             continue;
-        if (p_stLine->bPlace && g_stEngineStructure.eEngineMode == EM_ModePlaying && p_stPlayer != NULL)
+        if (p_stLine->bPlace && g_stEngineStructure.eEngineMode == EM_ModePlaying && (p_stPlayer = fn_p_stOwnPlayer()) != NULL)
             MEC_vInitTranslation(fn_p_stDynamGetDynamics(M_GetMSHandle(p_stPlayer, Dynam)), p_stPlayer, &p_stLine->stPlace);
         if (p_stLine->bEnd)
         {
@@ -631,6 +687,8 @@ void REGRESS_fn_vFrame(void)
         fn_vPassTurn();
         fn_vWaitTurn();
     }
+    else if (gs_bNetMenu)
+        fn_vStartNetMenu();
     else if (gs_iNbNet != 0 && g_stEngineStructure.eEngineMode == EM_ModeChangeLevel)
         fn_vStartNet();
     if (gs_szLevel != NULL)

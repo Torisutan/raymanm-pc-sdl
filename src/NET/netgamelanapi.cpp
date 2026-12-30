@@ -80,6 +80,15 @@ int NET_fn_iLanAskForGames(void)
     return NET_g_poLobbyLan->fn_iAskForGames();
 }
 
+/* Rayman Arena, 0x004C4E20 */
+int NET_fn_iLanSetNbPlayers(int iNbPlayers)
+{
+    if (NET_g_poLobbyLan == NULL)
+        return 0;
+    NET_g_poLobbyLan->m_iNbPlayers = iNbPlayers;
+    return 1;
+}
+
 /* 0x004AF160 */
 int NET_fn_iLanSetGameFound(tdfnLanGame pfnGameFound)
 {

@@ -199,6 +199,7 @@ public:
     void fn_vAddType(const unsigned long &r_ulType, tdstServerSlotDescription *p_stType) { m_oDescriptions[r_ulType] = p_stType; }
     void fn_vReadType(unsigned long ulPlayer, CBitReader *po_Bits);
     void fn_vReadOwner(unsigned long ulPlayer, CBitReader *po_Bits);
+    void fn_vClear(void);
     void fn_vGetClients(CNetSet<unsigned long> &r_oPlayers, tdstServerSlot *p_stObject, unsigned char ucHas);
     void fn_vSendNewSlot(unsigned long ulSlot, tdstServerSlot *p_stObject);
     void fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>::iterator oObject);

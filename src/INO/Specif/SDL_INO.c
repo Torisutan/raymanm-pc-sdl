@@ -291,7 +291,7 @@ short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
 {
     const unsigned char *a_ucKey = INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab];
     SDL_Scancode         eScancode = (SDL_Scancode)gs_a_uwKeyToScancode[sScan];
-    SDL_Keymod           uwLocks = SDL_GetModState();
+    SDL_Keymod           uwLocks = REGRESS_fn_bActive() ? SDL_KMOD_NONE : SDL_GetModState();
     SDL_Keymod           uwMod = uwLocks & SDL_KMOD_CAPS;
     SDL_Keycode          ulKey;
     int                  bCtrl = a_ucKey[0x1D] | a_ucKey[0x9D];

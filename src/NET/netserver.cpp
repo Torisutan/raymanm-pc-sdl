@@ -84,6 +84,21 @@ void CServerSession::fn_vTakeNumberBack(unsigned long ulPlayer)
     }
 }
 
+/* Rayman Arena, 0x0056E71D: the players there are have the first numbers, in their order */
+void CServerSession::fn_vShareNumbers(void)
+{
+    long lNb = 0;
+
+    for (long i = 0; i < 4; i++)
+    {
+        short wClient = m_awClientOfPlayer[i];
+
+        m_awClientOfPlayer[i] = -1;
+        if (wClient != -1)
+            m_awClientOfPlayer[lNb++] = wClient;
+    }
+}
+
 /* 0x0054EB70 */
 CClient *CServerSession::fv_poNewClient(unsigned long ulPlayer, const char *szName)
 {

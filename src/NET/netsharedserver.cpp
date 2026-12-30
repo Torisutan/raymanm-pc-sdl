@@ -254,6 +254,15 @@ void CSlotServerPort::fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>:
         p_stObject->m_bDeleted = true;
 }
 
+void CSlotServerPort::fn_vClear(void)
+{
+    fn_vDeleteAll(m_oSlots);
+    m_oSlots.clear();
+    fn_vDeleteAll(m_oDescriptions);
+    m_oDescriptions.clear();
+    m_oNames.clear();
+}
+
 void CSlotServerPort::fv_vRemoveClient(unsigned long ulPlayer)
 {
     for (CNetMap<unsigned long, tdstServerSlot *>::iterator oIt = m_oSlots.begin(), oNext = oIt; oIt != m_oSlots.end(); oIt = oNext)
@@ -275,11 +284,7 @@ void CSlotServerPort::fv_vRemoveClient(unsigned long ulPlayer)
     CServerPortOfClients<CSlotClientGroups>::fv_vRemoveClient(ulPlayer);
     if (m_oClients.size() == 0)
     {
-        fn_vDeleteAll(m_oSlots);
-        m_oSlots.clear();
-        fn_vDeleteAll(m_oDescriptions);
-        m_oDescriptions.clear();
-        m_oNames.clear();
+        fn_vClear();
         NET_g_poServerSession->fn_vClearNumbers();
     }
 }

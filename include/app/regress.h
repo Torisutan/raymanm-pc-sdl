@@ -26,8 +26,12 @@ unsigned long REGRESS_fn_ulClock(int bPoll);
 int           REGRESS_fn_bEngine(void); /* this is the engine thread, or it does not run yet */
 /* rand() and srand() of the engine thread: the generator of Microsoft's C runtime, seed fixed */
 int           REGRESS_fn_iRand(void);
+/* in a loop that waits for another instance: a frame's time for the others */
+void          REGRESS_fn_vWaitForOthers(void);
 /* own address in a LAN game on this computer (RM_REGRESS_NET), network order; 0: none */
 unsigned long REGRESS_fn_ulNetAddress(void);
+/* a packet from this address (network order) is not for this instance: a broadcast reaches the groups running side by side too */
+int           REGRESS_fn_bOtherGroup(unsigned long ulAddress);
 void REGRESS_fn_vResetSockets(void); /* the platform's side: all connections end with a reset */
 /* the picture of this frame is asked for (RM_REGRESS_SHOTS) */
 int           REGRESS_fn_bShot(void);

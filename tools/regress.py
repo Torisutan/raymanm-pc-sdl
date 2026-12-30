@@ -12,7 +12,7 @@ src/app/regress.c, side by side, each in a folder of its own under build/run. No
   --shots N,N    pictures of these frames: build/run/BUILD.NAME.0/shotNNNNN.png (BUILD: the folder of the exe)
 
 A scenario is a script (see src/app/regress.c) whose first line is "# frames N", or "# frames N net M" for a LAN game of
-M instances, which are compared as NAME-0, NAME-1 ..  "levels" takes the menus of
+M instances, which are compared as NAME-0, NAME-1 .. ("net M menu": the menu opens and joins the game, not the harness).  "levels" takes the menus of
 "race" (levels of TribeBin) and "battle" (FishBin) and visits every level of the game in eight runs; level-NAME is one level alone. Exit code 1: a run
 crashed, hung or differs."""
 import argparse
@@ -147,7 +147,7 @@ def run(exe, scen, k, shots, frames=0):
     e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=script, RM_REGRESS_FRAMES=str(frames),
              RM_REGRESS_SHOTS=shots, RM_REGRESS_LEVEL=",".join(names), RM_REGRESS_STAY=str(STAY))
     if net:
-        e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d" % (net[2], len(lan(net[1]))), RM_REGRESS_GROUP=str(group(net[1], k)))
+        e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d%s" % (net[2], len(lan(net[1])), " menu" if " menu" in head(net[1]) else ""), RM_REGRESS_GROUP=str(group(net[1], k)))
     t = time.time()
     p = subprocess.Popen([os.path.join(d, "RaymanM.exe")], cwd=d, env=e, stdin=subprocess.DEVNULL,
                          stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "err.txt"), "w"))

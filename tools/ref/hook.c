@@ -588,8 +588,11 @@ static int WINAPI fn_SendTo(SOCKET s, const char *p, int n, int f, const struct 
 
 static int WINAPI fn_RecvFrom(SOCKET s, char *p, int n, int f, struct sockaddr *a, int *l)
 {
-    int r = gs_pfnRecvFrom(s, p, n, f, a, l);
+    int r;
 
+    do
+        r = gs_pfnRecvFrom(s, p, n, f, a, l);
+    while (r >= 0 && a != NULL && REGRESS_fn_bOtherGroup(((const struct sockaddr_in *)a)->sin_addr.s_addr));
     if (r >= 0 || WSAGetLastError() != WSAEWOULDBLOCK)
         fn_vPacket("recvfrom", r >= 0 ? a : NULL, p, r);
     return r;

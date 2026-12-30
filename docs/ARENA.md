@@ -71,17 +71,17 @@ The data use only these of the new ones; the menu's all belong to its network pa
 | | used in | what it does |
 |---|---|---|
 | condition 185 | menu | is a game of the Ubi.com game service installed (registry); decides whether the button for it is active. Always "no" here |
-| function 428 | menu | a player's number from the place in the game |
+| function 428 | menu | a player's value (the character chosen), from the place in the game |
 | function 430 | menu | a number of the session, plus 1; 0 without a session |
 | function 436 | menu | an option of a game as a number (435, Rayman M's 420, gives it as text); game -1 is the own one |
 | function 441 | menu | an option by its name (`GameType`, `Map1` to `Map4`, `EndCondition1`, `NbPlayers`, `NbSeries`, `Weapon` ..) |
 | function 442, procedure 784 | menu | result of, and request for, the start by the game service |
-| procedure 779 | menu | takes a player, by the place, to a function of the session |
+| procedure 779 | menu | sets the own value and tells the others |
 | procedure 781 | menu | sets an option of the own game to a number (780, Rayman M's 760, to a text) |
-| procedure 783 | menu | not read yet (0x00568010) |
+| procedure 783 | menu | the host numbers the players anew, 1 to 4 without gaps, and tells everyone (0x00568010) |
 | condition 183, procedure 769 | 29 levels | 769 says "ready" to the session, 183 is true when all are (0x004B4460, 0x004B4410); without a session always |
-| condition 184, procedure 770 | 29 levels | 770 begins to agree on a common time, 184 is true when it is known (0x004B44E0, 0x004B4490); from then on it is what `NetGetCurrentTime` gives |
-| function 443, procedure 771 | 29 levels | a number from the session, 0 without one (0x004B4580), and four numbers for it (0x004B4550); in tournaments |
+| condition 184, procedure 770 | 29 levels | 770 begins to agree on a common time, 184 is true when it is known (0x004B44E0, 0x004B4490); from then on it is what `NetGetCurrentTime` gives. In the port the time of a session is always common |
+| function 443, procedure 771 | 29 levels | 771 reports four results of a match (0x004B4550), 443 is the answer (0x004B4580): 0 none yet, 1 not accepted. The host compares the reports and hands them to Ubi's service (0x0056E820, 0x0056FFF0) |
 | procedure 639 | 13 levels | the skin of a main actor of the camera, by its place in the list: a shot that hits the skin counts for the actor |
 | procedure 751 | 13 levels | a network variable without sign |
 

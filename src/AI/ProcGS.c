@@ -7,6 +7,7 @@
 #include "NET/netonline.h"
 #include "NET/netsession.h"
 #include "NET/netvars.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -113,14 +114,15 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
     return p_stTree;
 }
 
-/* Rayman Arena, 0x00511BE0: four numbers for the session, without one they are only read */
-tdstNodeInterpret *fn_p_stNetFourNumbers(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+/* Rayman Arena, 0x00511BE0: the four results of a match; what they are does not matter, see NET_fn_lGetResultsState */
+tdstNodeInterpret *fn_p_stNetReportResultsProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
     long i;
 
     for (i = 0; i < 4; i++)
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    NET_fn_vReportResults();
     return p_stTree;
 }
 
@@ -280,6 +282,7 @@ tdstNodeInterpret *fn_p_stNetDisconnectOnlineProcedure(HIE_tdstSuperObject *p_Su
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetDisconnectOnline)
     {
         NET_fn_vCloseSession();
+        NET_fn_vSetMode(0);     /* Rayman Arena, 0x00511910: else choosing the LAN again opens no new service */
         NET_fn_vDisconnectOnline();
     }
     else
@@ -405,6 +408,33 @@ tdstNodeInterpret *fn_p_stNetLanProcedure(HIE_tdstSuperObject *p_SuperObjPerso, 
         lText = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         NET_fn_vSetGameParameter(FON_fn_szGetTextPointerForHandle(lText), FON_fn_szGetTextPointerForHandle(stParam.uParam.lValue));
+    }
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetGameParameterNumber) /* the rest Rayman Arena, 0x00511CB0 */
+    {
+        char szNumber[16];
+
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lText = stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        sprintf(szNumber, "%ld", (long)stParam.uParam.lValue);
+        NET_fn_vSetGameParameter(FON_fn_szGetTextPointerForHandle(lText), szNumber);
+    }
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetPlayerValue)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        NET_fn_vSetPlayerValue(stParam.uParam.lValue);
+    }
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetAskForChangeOfLevel)
+    {
+        NET_fn_vAskForChangeOfLevel();
+    }
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetAgreeOnTime)
+    {
+        /* the time of the session is always common: a session in Rayman Arena has one only from here to the end of the level */
+    }
+    else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetShareNumbers)
+    {
+        NET_fn_vShareNumbers();
     }
     else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetCloseSession)
     {

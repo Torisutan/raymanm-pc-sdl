@@ -49,6 +49,17 @@ int __wrap_getifaddrs(struct ifaddrs **d_st)
     return iResult;
 }
 
+ssize_t __real_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struct sockaddr *p_stAddress, socklen_t *p_ulLength);
+ssize_t __wrap_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struct sockaddr *p_stAddress, socklen_t *p_ulLength)
+{
+    ssize_t lRead;
+
+    do
+        lRead = __real_recvfrom(iSocket, p_v, ulSize, iFlags, p_stAddress, p_ulLength);
+    while (lRead >= 0 && p_stAddress != NULL && REGRESS_fn_bOtherGroup(((struct sockaddr_in *)p_stAddress)->sin_addr.s_addr));
+    return lRead;
+}
+
 /* what the end of the process does to its connections: the other side gets a reset */
 void REGRESS_fn_vResetSockets(void)
 {
