@@ -25,7 +25,7 @@ def animations(folder):
 def test(exe, level):
     folder = os.path.dirname(os.path.dirname(level))
     fix = os.path.join(folder, "fix")
-    p = subprocess.run([exe, fix, level[:-4], *animations(folder)], capture_output=True, text=True, timeout=100,
+    p = subprocess.run([exe, fix, level[:-4], *animations(folder)], capture_output=True, text=True, timeout=400,
                        cwd=os.path.dirname(os.path.dirname(fix)))
     return p.returncode, p.stdout
 

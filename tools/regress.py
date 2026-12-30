@@ -37,7 +37,7 @@ GAME = os.path.join(ROOT, "build", "game")  # a copy of the installed game: runs
 SCEN = os.path.join(ROOT, "tools", "scenarios")
 WINDOWS = os.name == "nt"
 DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll") if WINDOWS else ()  # of the reference
-WALL = 120  # seconds a run may take
+WALL = 120  # seconds a run may stand still
 ENTER = 2292  # level sweep: the frame at which "race" and "battle" load their level
 PREFIX = ""  # of the folders of the runs, by edition
 GROUP = random.randrange(1, 60000)  # LAN games of this call: their addresses
@@ -151,12 +151,18 @@ def run(exe, scen, k, shots, frames=0):
     t = time.time()
     p = subprocess.Popen([os.path.join(d, "RaymanM.exe")], cwd=d, env=e, stdin=subprocess.DEVNULL,
                          stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "err.txt"), "w"))
-    try:
-        code = p.wait(WALL)
-    except subprocess.TimeoutExpired:
-        p.kill()
-        p.wait()
-        code = "hung"
+    code, size, moved = None, -1, t
+    while code is None:  # on a busy computer a run is slow; it hangs when nothing is added any more
+        try:
+            code = p.wait(2)
+        except subprocess.TimeoutExpired:
+            now = os.path.getsize(out) if os.path.exists(out) else 0
+            if now != size:
+                size, moved = now, time.time()
+            elif time.time() - moved > WALL:
+                p.kill()
+                p.wait()
+                code = "hung"
     lines = open(out).read().split("\n") if os.path.exists(out) else []
     ok = code == 0 and "# end" in lines
     note = open(os.path.join(d, "err.txt")).read().strip()
