@@ -258,8 +258,6 @@ void CNetOptions::fn_vCloseSession(void)
         NET_g_poSession = NULL;
         if (NET_g_poService)
             NET_g_poService->fv_vSessionClosed();
-        if (m_iMode == 1)
-            NET_fn_iShareGameEnded();
     }
 }
 

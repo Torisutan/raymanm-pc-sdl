@@ -74,7 +74,6 @@
 #include "SHW/ShwFunct.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "ERM/Specif/cpaer.h"
-#include "NET/netmenu.h"
 #include "NET/netsession.h"
 #include "SND/sndunknown004621d0.h"
 
@@ -120,27 +119,12 @@ void fn_vChooseTheGoodInit(void)
 {
     char szFixName[2 * FIL_PATH_BUFFER_SIZE];
     char szPath[2 * FIL_PATH_BUFFER_SIZE];
-    unsigned char bGSClient = 0;
 
     g_stEngineStructure.ucCurrentImportance = 10;
     switch (g_stEngineStructure.eEngineMode)
     {
-    case 10:
-        NET_fn_lInit();
-        FUN_00402EA0();
-        FUN_00402EA0("Game communicating with GS Client !");
-        p_fn_vEngine = (void (*)(int))FUN_00402EA0;
-        p_fn_vDisplayAll = (void (*)(unsigned char))FUN_00402EA0;
-        NET_fn_vWaitForLauncher();
-        bGSClient = 1;
-        g_stEngineStructure.eEngineMode = 1;
     case 1:
         fn_vFirstInitEngine();
-        if (!bGSClient)
-        {
-            FUN_00402EA0();
-            NET_fn_lInit();
-        }
         fn_vFreeNextLevelName();
         fn_vChangeEngineMode(3);
     case 3:

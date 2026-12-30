@@ -11,7 +11,6 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Texture.h"
 #include "ERM/Specif/cpaer.h"
-#include "NET/netmenu.h"
 
 extern long g_iSoundOnHD;
 extern long g_iComplete;
@@ -43,10 +42,6 @@ void GAM_fn_vTreatExeParameters(void)
         fn_vSetFirstLevelName(szLevelName);
         g_cIsLevelOk = 1;
     }
-    if (strstr(GAM_PC_fn_szGetCmdLine(), "-GSLaunch"))
-        NET_fn_vStartLaunchedGame();
-    else
-        NET_fn_vStopLaunchedGame();
     FUN_0042D270();
 }
 

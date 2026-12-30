@@ -59,7 +59,6 @@
 #include "VID/VID_Pub.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "ERM/Specif/cpaer.h"
-#include "NET/netmenu.h"
 #include "GAM/AlwAct.h"
 #include "GAM/Edition.h"
 #include "SND/snd3d.h"
@@ -275,7 +274,7 @@ void fn_vInitEngineWhenInitApplication(void)
     GAM_fn_vReadUbiIniFileForGame();
     FUN_00441BA0();
     GAM_fn_vTreatExeParameters();
-    g_stEngineStructure.eEngineMode = NET_fn_lIsGameLaunched() ? 10 : 1;
+    g_stEngineStructure.eEngineMode = 1;
     GEO_xInitGEOError();
     IPT_fn_vFirstInitInput();
     RND_fn_vFirstInitRandom();

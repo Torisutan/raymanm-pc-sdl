@@ -538,7 +538,7 @@ static void fn_vPipelineInteger(char *szName, long lValue)
 
 /* the steps of the developers' menu in the race levels: NetSetMode, NetSetPlayerName, then NetCreateGame, or NetSearchGames,
  * NetGetNumberOfGames and NetJoinGame.
- * In the memory that stays, as when the game connects before its first level (-GSLaunch) */
+ * In the memory that stays */
 static void fn_vStartNet(void)
 {
     char   szName[40], szGame[40];

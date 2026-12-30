@@ -7,14 +7,14 @@ Where the names come from: `docs/NAMES.md`; those of the library (`netgame*`) ar
 
 | Layer | Files in `src/NET` | Task |
 |---|---|---|
-| Script and engine calls | `netsession`, `netmenu`, `netpersos`, `nettext` | what `AI`, `GAM/Engine.c` and the chat call |
+| Script and engine calls | `netsession`, `netpersos`, `nettext` | what `AI`, `GAM/Engine.c` and the chat call |
 | Options | `netoptions` | kind of game (`m_iMode`), names, address, port; makes and deletes the session (`NET_g_poSession`) |
 | Session | `netserver`, `netclient`, `netlocal`, `netplayers`, `netconnection`, `netflags`, `netserverflags`, `nettextserver` | players, clock, reliable messages |
 | Shared objects | `netregistry`, `netobject`, `netsharedobj`, `netsharedvar`, `netvars`, `netvarlist`, `netsharedserver`, `netreckon` | persos and always objects with their variables |
 | Ways | `netserverway` (host), `netlanway` (client), `netlocalway` (the host's own client, in memory) | carry a session's packets |
 | Ubi library, game | `netgameplayers` (client), `netgamehost*` (host), `netgameconnect*`, `netgametcpudp`, `netgametcp`, `netgameudp`, `netgamesocket`, `netgamemsgqueue`, `netgamefifo`, `netgamegsmessage`, `netgamedata` | connections, login, messages |
 | Ubi library, LAN list | `netgamelanapi`, `netgamelan`, `netgamelansockets`; the engine's side is `netlanlist` | announce and find games |
-| Ubi library, online only | `netonline`, `netgamelogin*`, `netgamesession*`, `netgamelobby*`, `netgamearena`, `netgamedb*`, `netgameshare*`, `netgameping`, ... | Ubi's service; not used on a LAN |
+| Ubi library, online only | `netonline`, `netgamelogin*`, `netgamesession*`, `netgamelobby*`, `netgamearena`, `netgamedb*`, `netgameping`, ... | Ubi's service; not used on a LAN |
 
 ## Life cycle on a LAN
 
@@ -30,8 +30,8 @@ Where the names come from: `docs/NAMES.md`; those of the library (`netgame*`) ar
 5. Every frame `NET_fn_vUpdate` (from `fn_vOneTrame`, and from `PC_Vignette.c` while a level loads): LAN list, receive, send.
 6. `NetStopAnnouncingGame` stops the announcement, `NetCloseSession` leaves (`fn_vCloseSession`).
 
-Mode 1 starts from the command line (`-GSLaunch`): `NET_fn_vWaitForLauncher` waits for Ubi's client, which gives name, address and port through
-shared memory. The script nodes in the level files show the LAN commands (`NetGetNumberOfGames` to `NetStopAnnouncingGame`, `NetSetMode` to `NetSetPlayerName`) in
+Mode 1 was started from the command line (`-GSLaunch`) by Ubi's client, which gave name, address and port through shared memory; the option
+is gone with the client (`docs/DEVIATIONS.md` 23). The script nodes in the level files show the LAN commands (`NetGetNumberOfGames` to `NetStopAnnouncingGame`, `NetSetMode` to `NetSetPlayerName`) in
 all race levels (`TribeBin`) and none in `MenuBin`. The battle levels (`FishBin`) only have the commands for shared objects.
 
 ### The LAN menu cannot be reached in Rayman M

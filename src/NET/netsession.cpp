@@ -2,7 +2,6 @@
 #include "NET/netserverway.hpp"
 #include <malloc.h>
 #include "GAM/GameITF.h"
-#include "NET/netmenu.h"
 #include "NET/netsession.h"
 
 extern "C" long NET_fn_lGetClientOfPlayer(long lPlayer);
@@ -12,13 +11,6 @@ extern "C" long NET_fn_lOpenSession(void);
 
 CSession *NET_g_poSession = NULL;
 unsigned long NET_g_ulFramesToSkip;
-
-/* 0x0049B370 */
-extern "C" long NET_fn_lInit(void)
-{
-    NET_fn_vInitLauncher();
-    return 1;
-}
 
 /* 0x0049B380 */
 extern "C" void NET_fn_vSetMode(long lMode)

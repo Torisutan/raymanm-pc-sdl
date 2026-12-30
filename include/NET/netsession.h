@@ -10,7 +10,6 @@ extern "C" {
 
 struct CAlwaysSlot;
 struct HIE_tdstSuperObject_;
-long NET_fn_lInit(void);
 void NET_fn_vSetMode(long lMode);
 void NET_fn_vSearchGames(char *szText);
 long NET_fn_lGetNumberOfGames(void);

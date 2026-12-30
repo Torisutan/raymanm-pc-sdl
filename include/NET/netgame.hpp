@@ -693,30 +693,6 @@ public:
     int               m_iPort;
 };
 
-class clResult
-{
-public:
-    virtual ~clResult() {}
-};
-
-class clPlayerResult : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    ~clPlayerResult();
-    int                               m_iId;
-    clPointerMap<tString, clResult *> m_oResults;
-    clData                           *m_poData;
-};
-
-class clGameResult : public virtual ExtAlloc::OverrideAllocOperators
-{
-public:
-    ~clGameResult() { delete m_poData; }
-    int                                     m_iId;
-    clPointerMap<tString, clPlayerResult *> m_oPlayers;
-    clData                                 *m_poData;
-};
-
 class clOnlineLogin : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
@@ -932,7 +908,7 @@ public:
 class clOnlineSession : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    clOnlineSession(void) : m_oResults(std::less<int>())
+    clOnlineSession(void)
     {
         m_poMessage = NULL;
         m_poConnection = NULL;
@@ -1042,7 +1018,6 @@ public:
     CArenaConnectionList *m_poArena;
     clSessionCB          *m_poCallbacks;
     CMsgQueue            *m_poQueue;
-    clPointerMap<int, clGameResult *> m_oResults;
 };
 
 class clOnlineClient : public virtual ExtAlloc::OverrideAllocOperators
