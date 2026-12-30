@@ -185,7 +185,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       - [x] clean-up of these
       - [x] names and clean-up: data base, share, ping, settings
   - [x] names: `AI`, `GLI`, `FIL`, the small ones, `GAM`, `SND`; declarations nothing defines
-  - [ ] clean-up of `GAM` and `SND`: values nothing reads, functions without content, members nobody uses
+  - [x] clean-up of `GAM` and `SND`: values nothing reads, functions without content, members nobody uses
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
 - [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
