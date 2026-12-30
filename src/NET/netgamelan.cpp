@@ -172,14 +172,15 @@ int clLobbyLan::fn_iSendWaiting(void)
 /* 0x004AFF40 */
 int clLobbyLan::fn_iReceive(void)
 {
-    char      *p_cData = m_poSockets->fn_p_cReceive();
+    int        iSize = 0;
+    char      *p_cData = m_poSockets->fn_p_cReceive(&iSize);
     clDataList oList;
     char       a161_cId[161];
     bool       bRead;
 
     if (p_cData == NULL)
         return 1;
-    bRead = fn_bReadList(p_cData, &oList);
+    bRead = fn_bReadList(p_cData, iSize, &oList);
     NET_fn_vFree(p_cData);
     if (!bRead)
         return 0;
@@ -417,11 +418,17 @@ char *clLobbyLan::fn_p_cWriteList(clDataList *po_List, int *p_iSize)
 }
 
 /* 0x004B0970 */
-bool clLobbyLan::fn_bReadList(const char *p_cData, clDataList *po_List)
+bool clLobbyLan::fn_bReadList(const char *p_cData, int iSize, clDataList *po_List)
 {
     clDataBin oData;
+    int       iHeadSize;
 
-    oData.fv_vSet(p_cData + 3, NET_fn_iGetHeadSize(p_cData) - 3);
+    if (iSize < 3)
+        return false;
+    iHeadSize = NET_fn_iGetHeadSize(p_cData);
+    if (iHeadSize < 3 || iHeadSize > iSize)
+        return false;
+    oData.fv_vSet(p_cData + 3, iHeadSize - 3);
     return m_poSerialize->fn_bRead(&oData, po_List);
 }
 

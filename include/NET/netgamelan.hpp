@@ -15,7 +15,7 @@ public:
     ~clLobbyLanSockets();
     int   fn_iOpen(const char *szBroadcast, const char *szAddress, unsigned short uwPort);
     int   fn_iOpenPort(unsigned short uwPort);
-    char *fn_p_cReceive(void);
+    char *fn_p_cReceive(int *p_iSize);
     int   fn_iSend(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
     int   fn_iBroadcast(const char *p_cData, int iSize);
 
@@ -62,7 +62,7 @@ public:
     unsigned short fn_uwGetBroadcastPort(void);
     long long      fn_llMakeId(char *p_cId);
     char          *fn_p_cWriteList(clDataList *po_List, int *p_iSize);
-    bool           fn_bReadList(const char *p_cData, clDataList *po_List);
+    bool           fn_bReadList(const char *p_cData, int iSize, clDataList *po_List);
 
     clDataSerialize            *m_poSerialize;
     clLobbyLanSockets          *m_poSockets;

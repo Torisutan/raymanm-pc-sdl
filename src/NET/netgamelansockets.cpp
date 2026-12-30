@@ -49,18 +49,17 @@ int clLobbyLanSockets::fn_iOpenPort(unsigned short uwPort)
 }
 
 /* 0x004B0DC0 */
-char *clLobbyLanSockets::fn_p_cReceive(void)
+char *clLobbyLanSockets::fn_p_cReceive(int *p_iSize)
 {
-    int            iSize = 0;
     unsigned short uwPort = 0;
     unsigned long  ulAddress = 0;
     char          *p_cReceived;
 
     if (m_poReceive->m_iState == 0)
         return NULL;
-    p_cReceived = m_poReceive->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
+    p_cReceived = m_poReceive->fn_p_cReceive(&ulAddress, &uwPort, p_iSize);
     if (p_cReceived == NULL)
-        p_cReceived = m_poReceiveBroadcast->fn_p_cReceive(&ulAddress, &uwPort, &iSize);
+        p_cReceived = m_poReceiveBroadcast->fn_p_cReceive(&ulAddress, &uwPort, p_iSize);
     return p_cReceived;
 }
 
