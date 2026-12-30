@@ -17,6 +17,7 @@ M instances, which are compared as NAME-0, NAME-1 .. ("net M menu": the menu ope
 crashed, hung or differs."""
 import argparse
 import concurrent.futures as cf
+import ctypes
 import glob
 import gzip
 import json
@@ -37,7 +38,8 @@ GAME = os.path.join(ROOT, "build", "game")  # a copy of the installed game: runs
 SCEN = os.path.join(ROOT, "tools", "scenarios")
 WINDOWS = os.name == "nt"
 DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll") if WINDOWS else ()  # of the reference
-WALL = 120  # seconds a run may stand still
+STILL = 60  # seconds of processor time a run may use without a new line; a level loads in five
+WALL = 600  # and seconds that may pass: on a busy computer a level loads for minutes
 ENTER = 2292  # level sweep: the frame at which "race" and "battle" load their level
 PREFIX = ""  # of the folders of the runs, by edition
 GROUP = random.randrange(1, 60000)  # LAN games of this call: their addresses
@@ -136,6 +138,19 @@ def group(scen, k):
     return GROUP + 32 * k + sorted(os.listdir(SCEN)).index(scen + ".txt")
 
 
+def used(p):
+    """seconds of processor time a running process has used"""
+    if os.name != "nt":
+        try:
+            f = open("/proc/%d/stat" % p.pid).read().rsplit(")", 1)[1].split()
+        except OSError:
+            return 0
+        return (int(f[11]) + int(f[12])) / os.sysconf("SC_CLK_TCK")
+    t = [ctypes.c_uint64() for _ in range(4)]  # created, ended, kernel, user: in 100 ns
+    ctypes.windll.kernel32.GetProcessTimes(ctypes.c_void_p(int(p._handle)), *map(ctypes.byref, t))
+    return (t[2].value + t[3].value) / 1e7
+
+
 def run(exe, scen, k, shots, frames=0):
     net = re.fullmatch(r"(.+)-(\d)", scen)
     net = net if net and scen in lan(net[1]) else None
@@ -151,15 +166,15 @@ def run(exe, scen, k, shots, frames=0):
     t = time.time()
     p = subprocess.Popen([os.path.join(d, "RaymanM.exe")], cwd=d, env=e, stdin=subprocess.DEVNULL,
                          stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "err.txt"), "w"))
-    code, size, moved = None, -1, t
-    while code is None:  # on a busy computer a run is slow; it hangs when nothing is added any more
+    code, size, moved, cpu = None, -1, t, 0
+    while code is None:
         try:
             code = p.wait(2)
         except subprocess.TimeoutExpired:
             now = os.path.getsize(out) if os.path.exists(out) else 0
             if now != size:
-                size, moved = now, time.time()
-            elif time.time() - moved > WALL:
+                size, moved, cpu = now, time.time(), used(p)
+            elif used(p) - cpu > STILL or time.time() - moved > WALL:
                 p.kill()
                 p.wait()
                 code = "hung"
