@@ -286,6 +286,26 @@ short INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice)
     return 1;
 }
 
+/* a key in a test run: from its name on an English keyboard. SDL's table depends on the layout of this computer, and an accent
+   that is pressed in another program while the table is made leaves a wrong entry in it. */
+static SDL_Keycode fn_ulTestKey(SDL_Scancode eScancode, SDL_Keymod uwMod)
+{
+    const char *szName = SDL_GetScancodeName(eScancode);
+
+    switch (eScancode)
+    {
+    case SDL_SCANCODE_RETURN:
+    case SDL_SCANCODE_KP_ENTER:  return SDLK_RETURN;
+    case SDL_SCANCODE_ESCAPE:    return SDLK_ESCAPE;
+    case SDL_SCANCODE_BACKSPACE: return SDLK_BACKSPACE;
+    case SDL_SCANCODE_TAB:       return SDLK_TAB;
+    case SDL_SCANCODE_SPACE:     return SDLK_SPACE;
+    }
+    if (szName[0] == 0 || szName[1] != 0)
+        return SDLK_UNKNOWN;
+    return (uwMod & SDL_KMOD_SHIFT) ? szName[0] : SDL_tolower(szName[0]);
+}
+
 /* 0x004C5300 */
 short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
 {
@@ -313,7 +333,7 @@ short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
         uwMod |= SDL_KMOD_SHIFT;
     if (a_ucKey[0xB8] || (bCtrl && bAlt))
         uwMod |= SDL_KMOD_MODE;             /* AltGr */
-    ulKey = SDL_GetKeyFromScancode(eScancode, uwMod, false);
+    ulKey = REGRESS_fn_bActive() ? fn_ulTestKey(eScancode, uwMod) : SDL_GetKeyFromScancode(eScancode, uwMod, false);
     if (ulKey >= 0x100 || ulKey == SDLK_DELETE)
         return 0;
     if (bCtrl && !bAlt && ulKey >= '@' && ulKey < 0x7F)
