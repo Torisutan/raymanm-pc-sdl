@@ -100,16 +100,7 @@ unsigned long POS_fn_ulGetType(POS_tdxHandleToPosition _hMatrix)
 #define POS_fn_ulIsIdentityMatrix(_hMatrix)		((_hMatrix)->eType == MAT_eTransform_Identity)
 
 static __inline
-void POS_fn_vSetTranslationVectorInlined( POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs )
-{
-	if (_hMatrix->eType == MAT_eTransform_Identity)
-		_hMatrix->eType = MAT_eTransform_Translation;
-	MTH3D_M_vCopyVector((MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
-	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
-static __inline
-void POS_fn_vSetXTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xX )
+void POS_fn_vSetXTranslation( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xX )
 {
 	if (_hMatrix->eType == MAT_eTransform_Identity)
 		_hMatrix->eType = MAT_eTransform_Translation;
@@ -117,7 +108,7 @@ void POS_fn_vSetXTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxRe
 }
 
 static __inline
-void POS_fn_vSetYTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xY )
+void POS_fn_vSetYTranslation( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xY )
 {
 	if (_hMatrix->eType == MAT_eTransform_Identity)
 		_hMatrix->eType = MAT_eTransform_Translation;
@@ -125,7 +116,7 @@ void POS_fn_vSetYTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxRe
 }
 
 static __inline
-void POS_fn_vSetZTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xZ )
+void POS_fn_vSetZTranslation( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xZ )
 {
 	if (_hMatrix->eType == MAT_eTransform_Identity)
 		_hMatrix->eType = MAT_eTransform_Translation;

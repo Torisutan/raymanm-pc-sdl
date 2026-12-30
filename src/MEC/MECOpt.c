@@ -93,7 +93,7 @@ void MEC_fn_vGravitySpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
 
 	xZ = MTH_M_xAdd (MTH3D_M_xGetZofVector(p_stPreviousTranslation), xGravity);
 
-	POS_fn_vSetZTranslationInlined ( hCurrentMatrix, xZ );
+	POS_fn_vSetZTranslation ( hCurrentMatrix, xZ );
 }
 
 /* 0x00536930 */
@@ -398,7 +398,7 @@ void MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_
 
 		if ( MTH_M_bLessEqual(xXMin,xX)  && MTH_M_bLess(xX,xXMax) )
 		{
-			POS_fn_vSetXTranslationInlined (hCurrentMatrix,MTH3D_M_xGetXofVector(p_stSafePreviousPosition));
+			POS_fn_vSetXTranslation (hCurrentMatrix,MTH3D_M_xGetXofVector(p_stSafePreviousPosition));
 		}
 	}
 
@@ -412,7 +412,7 @@ void MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_
 
 		if ( MTH_M_bLessEqual (xYMin,xY)  && MTH_M_bLess (xY,xYMax) )
 		{
-			POS_fn_vSetYTranslationInlined (hCurrentMatrix,MTH3D_M_xGetYofVector(p_stSafePreviousPosition));
+			POS_fn_vSetYTranslation (hCurrentMatrix,MTH3D_M_xGetYofVector(p_stSafePreviousPosition));
 		}
 	}
 
@@ -426,7 +426,7 @@ void MEC_fn_vPositionLimit ( DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_
 
 		if ( MTH_M_bLessEqual(xZMin,xZ)  && MTH_M_bLess(xZ,xZMax) )
 		{
-			POS_fn_vSetZTranslationInlined (hCurrentMatrix,MTH3D_M_xGetZofVector(p_stSafePreviousPosition));
+			POS_fn_vSetZTranslation (hCurrentMatrix,MTH3D_M_xGetZofVector(p_stSafePreviousPosition));
 		}
 	}
 }

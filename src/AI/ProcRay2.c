@@ -363,7 +363,7 @@ tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, t
 			xY = (double)lY * (float)(1.0f / 1000.0f);
 			xZ = (double)lZ * (float)(1.0f / 1000.0f);
 			GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY, xZ);
-			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
+			POS_fn_vSetTranslationVector(hPersoGlobalMatrix, &stVertex);
 			if (h_Dynam)
 			{
 				struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
@@ -389,7 +389,7 @@ tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, t
 			stVertex.xY = M_GetSetParam_xValue(&stParam);
 			M_EvalNextParameter(&stParam);
 			stVertex.xZ = M_GetSetParam_xValue(&stParam);
-			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
+			POS_fn_vSetTranslationVector(hPersoGlobalMatrix, &stVertex);
 			if (h_Dynam)
 			{
 				struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
@@ -590,7 +590,7 @@ tdstNodeInterpret *fn_p_stFixePositionFade(HIE_tdstSuperObject *p_SuperObjPerso,
 	lY = M_GetSetParam_lValue(&stParam);
 	M_EvalNextParameter(&stParam);
 	GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[0], &stVertex, (double)lX * (float)(1.0f / 100.0f), (double)lY * (float)(1.0f / 100.0f), (double)M_GetSetParam_lValue(&stParam) * (float)(1.0f / 1000.0f));
-	POS_fn_vSetTranslationVectorInlined(hMatrix, &stVertex);
+	POS_fn_vSetTranslationVector(hMatrix, &stVertex);
 	stScale.xZ = stScale.xX = (double)g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * (float)(1.0f / 640.0f);
 	stScale.xY = 1.0f;
 	MAT_fn_vScale(hMatrix, &stScale);
@@ -957,7 +957,7 @@ tdstNodeInterpret *fn_p_stSetSPOCoordinates(HIE_tdstSuperObject *p_SuperObjPerso
 		MTH3D_M_vCopyVector(&stBefore, p_stVector);
 	}
 	MTH3D_M_vSubVector(&stMove, p_stCoordinates, &stBefore);
-	POS_fn_vSetTranslationVectorInlined(hSpo->hGlobalMatrix, &M_GetSetParam_stVertexValue(&stParam));
+	POS_fn_vSetTranslationVector(hSpo->hGlobalMatrix, &M_GetSetParam_stVertexValue(&stParam));
 	hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
 	HIE_fn_vComputeNewRelativeMatrix(hSpo);
 	GAM_fn_vAddMovedOneToTable(hSpo, &stMove);
@@ -1449,7 +1449,7 @@ tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNode
 			hWP = (WP_tdhWayPoint)M_GetSetParam_lValue(&stParam);
 			MTH3D_M_vCopyVector(&stVertex, &hWP->m_stVertex);
 			MAT_fn_vSetIdentity(&stMatrixInit);
-			POS_fn_vSetTranslationVectorInlined(&stMatrixInit, &stVertex);
+			POS_fn_vSetTranslationVector(&stMatrixInit, &stVertex);
 			GAM_fn_vAddObjetToSOLinks(hSOL, hWP, eSOL_Waypoint, &stMatrixInit, eSOL_NonPersistent);
 		}
 		break;

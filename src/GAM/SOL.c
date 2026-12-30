@@ -160,7 +160,7 @@ int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_Treat
 /* 0x00449290 */
 void fn_v_SetOneSpoImmediateTeleportation(HIE_tdstSuperObject* _hLinkedSpo, MTH3D_tdstVector* _p_stTranslation)
 {
-    POS_fn_vSetTranslationVectorInlined(_hLinkedSpo->hGlobalMatrix, _p_stTranslation);
+    POS_fn_vSetTranslationVector(_hLinkedSpo->hGlobalMatrix, _p_stTranslation);
     _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
 }
@@ -195,7 +195,7 @@ void fn_vReinitSOLTranslationOfCharacter(HIE_tdstSuperObject* _hPerso, MTH3D_tds
 /* 0x00449420 */
 void fn_vReinitSOLTranslationWithoutDynamics(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVector* _p_stTranslation)
 {
-    POS_fn_vSetTranslationVectorInlined(_hPerso->hGlobalMatrix, _p_stTranslation);
+    POS_fn_vSetTranslationVector(_hPerso->hGlobalMatrix, _p_stTranslation);
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
 }
 
@@ -206,7 +206,7 @@ void fn_vReinitSOLTranslationWithDynamics(HIE_tdstSuperObject* _hPerso, MTH3D_td
     DNM_tdstDynamics* p_stDynamics;
 
     p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle(_hPerso, Dynam));
-    POS_fn_vSetTranslationVectorInlined(_hPerso->hGlobalMatrix, _p_stTranslation);
+    POS_fn_vSetTranslationVector(_hPerso->hGlobalMatrix, _p_stTranslation);
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
     fn_vTranslateDynamicsTo(p_stDynamics, _hPerso, _p_stTranslation);
 }
@@ -283,21 +283,21 @@ void fn_v_TranslateMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynami
         hCurrentMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
         MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hCurrentMatrix->stTransformMatrix.stCol_3);
         MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
-        POS_fn_vSetTranslationVectorInlined(hCurrentMatrix, &tmpVector);
+        POS_fn_vSetTranslationVector(hCurrentMatrix, &tmpVector);
         hPreviousMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
         MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hPreviousMatrix->stTransformMatrix.stCol_3);
         MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
-        POS_fn_vSetTranslationVectorInlined(hPreviousMatrix, &tmpVector);
+        POS_fn_vSetTranslationVector(hPreviousMatrix, &tmpVector);
         if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)
         {
             hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
             MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hAbsolutePreviousMatrix->stTransformMatrix.stCol_3);
             MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
-            POS_fn_vSetTranslationVectorInlined(hAbsolutePreviousMatrix, &tmpVector);
+            POS_fn_vSetTranslationVector(hAbsolutePreviousMatrix, &tmpVector);
             hPrevPreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix;
             MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hPrevPreviousMatrix->stTransformMatrix.stCol_3);
             MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
-            POS_fn_vSetTranslationVectorInlined(hPrevPreviousMatrix, &tmpVector);
+            POS_fn_vSetTranslationVector(hPrevPreviousMatrix, &tmpVector);
         }
     }
 }
@@ -336,7 +336,7 @@ void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdstWayPoint* _hWP, MAT_tdstTransfo
 
     WP_fnv_WayPoint_ComputeLocation(_hWP, &stV1);
     MAT_fn_vSetIdentity(&stTemp);
-    POS_fn_vSetTranslationVectorInlined(&stTemp, &stV1);
+    POS_fn_vSetTranslationVector(&stTemp, &stV1);
     MAT_fn_vCompose(&stTemp, p_Transformation, &stTemp);
     stV1 = *(MTH3D_tdstVector *)&stTemp.stTransformMatrix.stCol_3;
     if (_hWP->m_hSuperObject)
@@ -436,7 +436,7 @@ void fn_vTranslateSOLWithoutDynamics(HIE_tdstSuperObject* _hPerso, MTH3D_tdstVec
     pGlobal = _hPerso->hGlobalMatrix;
     MTH3D_M_vCopyVector(&stCoordinatesBefore, (MTH3D_tdstVector *)&pGlobal->stTransformMatrix.stCol_3);
     MTH3D_M_vAddVector(&stCoordinatesAfter, &stCoordinatesBefore, _p_stTranslation);
-    POS_fn_vSetTranslationVectorInlined(pGlobal, &stCoordinatesAfter);
+    POS_fn_vSetTranslationVector(pGlobal, &stCoordinatesAfter);
     _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
 }
@@ -453,7 +453,7 @@ void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(HIE_tdstSuper
     pGlobal = _hPerso->hGlobalMatrix;
     MTH3D_M_vCopyVector(&stCoordinatesBefore, (MTH3D_tdstVector *)&pGlobal->stTransformMatrix.stCol_3);
     MTH3D_M_vAddVector(&stCoordinatesAfter, &stCoordinatesBefore, _p_stTranslation);
-    POS_fn_vSetTranslationVectorInlined(pGlobal, &stCoordinatesAfter);
+    POS_fn_vSetTranslationVector(pGlobal, &stCoordinatesAfter);
     _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
     fn_v_TranslateMechanicsImmediateTeleportation(p_stDynamics, _p_stTranslation);

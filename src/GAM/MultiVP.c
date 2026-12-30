@@ -332,7 +332,7 @@ void fn_vInitCameraMatrix(GLI_tdstCamera* _p_tdstCamera)
     GLI_xGetCameraMatrix(_p_tdstCamera, &stCameraMatrix);
     p_stTrs = &stTranslationVector; p_stTrs->xX = 0.0f; p_stTrs->xY = 0.0f; p_stTrs->xZ = 5.0f;
     MAT_fn_vSetIdentity(&stCameraMatrix);
-    POS_fn_vSetTranslationVectorInlined(&stCameraMatrix, &stTranslationVector);
+    POS_fn_vSetTranslationVector(&stCameraMatrix, &stTranslationVector);
     MAT_fn_vSetXRotation(&stCameraMatrix, 1.5707964f);
     MAT_fn_vSetIdentity(&stTransformMatrix);
     MAT_fn_vSetZRotation(&stTransformMatrix, 3.1415927f);

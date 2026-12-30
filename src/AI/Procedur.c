@@ -2100,7 +2100,7 @@ tdstNodeInterpret *fn_p_stFixePositionPerso(HIE_tdstSuperObject *p_SuperObjPerso
 		}
 		else
 		{
-			POS_fn_vSetTranslationVectorInlined(hPerso->hGlobalMatrix, &M_GetSetParam_stVertexValue(&stParam));
+			POS_fn_vSetTranslationVector(hPerso->hGlobalMatrix, &M_GetSetParam_stVertexValue(&stParam));
 			HIE_fn_vComputeNewRelativeMatrix(hPerso);
 		}
 		return p_stTree;

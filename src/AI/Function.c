@@ -40,12 +40,6 @@ char                 AI_PC_szSlotNameBuf[8];
 #include "Mat/matspscl.h"
 
 unsigned long g_ulTypeMode = 0;
-static __inline void POS_fn_vGetTranslationVectorInlined(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs)
-{
-	MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3;
-	MTH3D_M_vCopyVector(_p_stTrs, p_stTrans);
-}
-
 HIE_tdstSuperObject *g_hCharacterMaskedForResearch;
 
 HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
@@ -1905,7 +1899,7 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
     if (MTH_M_bEqualZero(xDist))
         xDist = WP_fnx_WayPoint_GetRadius(hWayPoint);
 
-    POS_fn_vGetTranslationVectorInlined(HIE_fn_hGetSuperObjectMatrix(hNewPerso), &stPersoPosition);
+    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectMatrix(hNewPerso), &stPersoPosition);
 
     WP_fnv_WayPoint_GetVertex(hWayPoint, &stWpPosition);
 
@@ -4072,7 +4066,7 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
         {
             MTH3D_tdstVector stVector;
 
-            POS_fn_vGetTranslationVectorInlined(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stVector);
+            POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stVector);
             M_Full_GetSetParam_p_stVertex(p_stValue,&stVector);
             return (p_stTree);
             break;

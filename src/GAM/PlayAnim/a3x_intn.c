@@ -69,7 +69,7 @@ static void fn_v_InterpolBetweenFileKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *
     MTH3D_M_vAddVector(&stPosition, &stPosition, p_stLocalPivot);
     MAT_fn_vApplyOnVector(&stPivot, _p_stCompletePosition, &gp_a3_xVectors[_p_stMainChannel->uwNumOfLocalPivotPos]);
     MTH3D_M_vSubVector(&stPosition, &stPosition, &stPivot);
-    POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stPosition);
+    POS_fn_vSetTranslationVector(_p_stCompletePosition, &stPosition);
 }
 
 /* 0x00445A70 */
@@ -154,7 +154,7 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, 
 
         p_Vect1 = &gp_a3_xVectors[_p_stKey1->uwNumOfPosition];
         MTH3D_M_vMulScalarVector(&stPosition, _p_stKey1->xDistMaster, p_Vect1);
-        POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stPosition);
+        POS_fn_vSetTranslationVector(_p_stCompletePosition, &stPosition);
     }
     else if (_uwInterpolated == 0x0000)
     {
@@ -163,7 +163,7 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, 
         MAT_fn_vApplyOnVector(&stScale, _p_stCompletePosition, &gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos]);
         MTH3D_M_vLinearInterpolVector(&stPosition, (MTH3D_tdstVector *)_p_stKey1->a3_xWorldPivotPosition, (MTH3D_tdstVector *)_p_stKey2->a3_xWorldPivotPosition, _xT);
         MTH3D_M_vSubVector(&stTrans, &stPosition, &stScale);
-        POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stTrans);
+        POS_fn_vSetTranslationVector(_p_stCompletePosition, &stTrans);
     }
     else if (MTH_M_bGreater(_p_stKey1->xDistMaster, xEps) || MTH_M_bGreater(_p_stKey2->xDistMaster, xEps))
     {
@@ -174,7 +174,7 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, 
             stPosition.xX = MTH_M_xMul(xCoef1, p_Vect1->xX);
             stPosition.xY = MTH_M_xMul(xCoef1, p_Vect1->xY);
             stPosition.xZ = MTH_M_xMul(xCoef1, p_Vect1->xZ);
-            POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stPosition);
+            POS_fn_vSetTranslationVector(_p_stCompletePosition, &stPosition);
         }
         else
         {
@@ -197,7 +197,7 @@ void fn_v_InterpolBetweenKeys(tdstKeyFrame *_p_stKey1, tdstKeyFrame *_p_stKey2, 
             xCoef1 = xCoef1 * xSinOmega;
             xCoef2 = xCoef2 * xSinOmega;
             MTH3D_M_vMul2AddVector(&stPosition, xCoef1, p_Vect1, xCoef2, p_Vect2);
-            POS_fn_vSetTranslationVectorInlined(_p_stCompletePosition, &stPosition);
+            POS_fn_vSetTranslationVector(_p_stCompletePosition, &stPosition);
         }
     }
 }

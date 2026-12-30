@@ -614,8 +614,8 @@ DNM_tdstMecObstacle * DNM_p_stObstacleCameraObstacle (
 		{
 			do
 			{
-				POS_fn_vSetTranslationVectorInlined(&stBeginMatrix, p_stComputedCurrentPosition);
-				POS_fn_vSetTranslationVectorInlined(&stEndMatrix, p_stComputedWantedPosition);
+				POS_fn_vSetTranslationVector(&stBeginMatrix, p_stComputedCurrentPosition);
+				POS_fn_vSetTranslationVector(&stEndMatrix, p_stComputedWantedPosition);
 
 				lNbCollisions = CAM_lHaveITakeSThgIntoTheMug(_p_stObstacle, _hSupObj, &stBeginMatrix, &stEndMatrix);
 

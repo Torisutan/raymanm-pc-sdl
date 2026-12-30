@@ -71,8 +71,8 @@ void CAM_fn_vForceCameraPos(HIE_tdstSuperObject *_hSuperObjCamera, MTH3D_tdstVec
 
 	p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
 
-	POS_fn_vSetTranslationVectorInlined(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera), _p_stPosition);
-	POS_fn_vSetTranslationVectorInlined(HIE_fn_hGetSuperObjectMatrix(_hSuperObjCamera), _p_stPosition);
+	POS_fn_vSetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera), _p_stPosition);
+	POS_fn_vSetTranslationVector(HIE_fn_hGetSuperObjectMatrix(_hSuperObjCamera), _p_stPosition);
 
 	MTH3D_M_vNullVector(DNM_M_p_stReportGetLastMove(p_stReport));
 

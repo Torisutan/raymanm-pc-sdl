@@ -222,14 +222,14 @@ void MEC_vTurnAroundZAxis(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xAngle
 
         MAT_fn_vSetRotationVectors(&stMatrix, &stI, &stJ, &stK);
         MAT_fn_vCompose(hCurrentMatrix, &stMatrix, hCurrentMatrix);
-        POS_fn_vSetTranslationVectorInlined(hCurrentMatrix, &stMove);
+        POS_fn_vSetTranslationVector(hCurrentMatrix, &stMove);
         return;
     }
     
     POS_fn_vGetTranslationVector(hCurrentMatrix, &stMove);
     MTH3D_M_vSetVectorElements(&stVectorZ, MTH_C_ZERO, MTH_C_ZERO, MTH_C_MinusONE);
     MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stVectorZ, xAngle);
-    POS_fn_vSetTranslationVectorInlined(hCurrentMatrix, &stMove);
+    POS_fn_vSetTranslationVector(hCurrentMatrix, &stMove);
 }
 
 /* 0x00529DF0 */
@@ -360,7 +360,7 @@ void MEC_fn_vWalkManager(DNM_tdstDynamics *p_stDynamic, HIE_tdxHandleToSuperObje
 void fn_vApplyPreviousFallSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
     if (!DNM_M_bDynamicsIsNoGravity(p_stDynamic))
-        POS_fn_vSetZTranslationInlined(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic),
+        POS_fn_vSetZTranslation(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic),
             MTH_M_xAdd(MTH_M_xMul(MTH3D_M_xGetZofVector(DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic)), xDT), POS_fn_p_stGetTranslationVector(DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic))->xZ));
 }
 

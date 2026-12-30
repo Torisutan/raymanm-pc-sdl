@@ -732,7 +732,7 @@ MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom)
         MTH_M_xMul(xCurCharWidth, MTH_M_xConstFloatToReal(0.5f))),
         MTH_C_ZERO,
         MTH_M_xAdd(xBaseCharZ, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)));
-        POS_fn_vSetTranslationVectorInlined(hChannelLocalMatrix, &stTransformation);
+        POS_fn_vSetTranslationVector(hChannelLocalMatrix, &stTransformation);
 
         if (MTH_M_xAbs(xCurCharZoom - MTH_C_ONE) > 0.0001f)
         {
