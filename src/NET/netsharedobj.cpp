@@ -77,6 +77,8 @@ CBitReader *NET_fn_poReadMatrix(CBitReader *po_Bits, MAT_tdstTransformation &r_s
     };
     MAT_tdeTranformationType eType = (MAT_tdeTranformationType)NET_fn_ulReadBits(po_Bits, 4);
 
+    if (eType > MAT_eTransform_Undefined)
+        NET_fn_vThrowError("Unknown type of matrix received");
     r_stMatrix = s_stIdentity;
     r_stMatrix.eType = eType;
     switch (eType)
@@ -138,23 +140,18 @@ CBitReader *NET_fn_poReadPerso(CBitReader *po_Bits, HIE_tdxHandleToSuperObject *
     bool          bPersonalType = NET_fn_ulReadBits(po_Bits, 1) != 0;
     unsigned long ulId = NET_fn_ulReadBits(po_Bits, 16);
 
+    tdstEngineObject *p_stObject = NULL;
+
     if (bPersonalType)
-        *p_hSuperObject = fn_h_StandardGameGetSuperObject(fn_p_stFindObjectByItsPersonalType(ulId, gp_stDynamicWorld)->h_StandardGame);
-    else if (ulId == 0)
-        *p_hSuperObject = NULL;
-    else
+        p_stObject = fn_p_stFindObjectByItsPersonalType(ulId, gp_stDynamicWorld);
+    else if (ulId != 0)
     {
         CPersoSlot *po_Shared = NET_g_poPersoPort->fn_poGetPersoSlot(ulId);
 
-        if (po_Shared == NULL)
-            *p_hSuperObject = NULL;
-        else
-        {
-            tdstEngineObject *p_stObject = po_Shared->m_p_stObject;
-
-            *p_hSuperObject = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
-        }
+        if (po_Shared != NULL)
+            p_stObject = po_Shared->m_p_stObject;
     }
+    *p_hSuperObject = p_stObject != NULL ? fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame) : NULL;
     return po_Bits;
 }
 
@@ -185,9 +182,12 @@ void CPersoSlot::fv_vAttach(CSharedVarList *po_Vars, struct tdstEngineObject_ *p
 }
 
 /* 0x004A2DE0 */
+/* a variable that is not known here has no known size: nothing behind it can be read */
 void CPersoSlot::fv_vReadSection(CNetNumber oVar, CBitReader *po_Bits)
 {
-    if (m_poVars)
+    if (!m_poVars || oVar.m_ulNumber >= m_poVars->m_oVars.size())
+        po_Bits->m_iNbBits = 0;
+    else
     {
         CSharedVar *po_Var = m_poVars->m_oVars[oVar.m_ulNumber];
 
@@ -289,6 +289,7 @@ CAlwaysSlot::CAlwaysSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPe
 }
 
 /* 0x004A30F0 */
+/* without a generator, a model or a free place there is no object, and the slot only takes what comes for it */
 CAlwaysSlot::CAlwaysSlot(unsigned long ulType, unsigned long ulId, CBitReader *po_Bits)
     : CPersoSlot(ulType, ulId, po_Bits), m_p_ucData(NULL), m_uiNbBytes(0)
 {
@@ -296,6 +297,11 @@ CAlwaysSlot::CAlwaysSlot(unsigned long ulType, unsigned long ulId, CBitReader *p
     HIE_tdxHandleToSuperObject hGenerator;
     unsigned long              ulNbBits = NET_fn_ulReadPieces(NET_fn_poReadPerso(NET_fn_poReadMatrix(po_Bits, stMatrix), &hGenerator), 6);
 
+    if (ulNbBits > (unsigned long)po_Bits->m_iNbBits)
+        NET_fn_vThrowError("Variables longer than their message");
+    m_lAlways = -1;
+    if (hGenerator == NULL)
+        return;
     m_uiNbBytes = (ulNbBits + 7) >> 3;
     m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(m_uiNbBytes);
     po_Bits->fn_vReadAt(m_p_ucData, 0, ulNbBits);
@@ -303,11 +309,12 @@ CAlwaysSlot::CAlwaysSlot(unsigned long ulType, unsigned long ulId, CBitReader *p
 
     HIE_tdxHandleToSuperObject hObject = fn_p_stAllocateAlways(ulType, gp_stDynamicWorld, hGenerator, 0, &stMatrix);
 
-    hObject->hLinkedObject.p_stCharacter->h_Net->p_vSharedSlot = this;
-    CPersoSlot::fv_vAttach(NULL, hObject->hLinkedObject.p_stCharacter);
-
+    if (hObject != NULL && hObject->hLinkedObject.p_stCharacter->h_Net != NULL)
+    {
+        hObject->hLinkedObject.p_stCharacter->h_Net->p_vSharedSlot = this;
+        CPersoSlot::fv_vAttach(NULL, hObject->hLinkedObject.p_stCharacter);
+    }
     NET_g_poPersoPort->m_poNewAlways = NULL;
-    m_lAlways = -1;
 }
 
 /* 0x004A3210 */

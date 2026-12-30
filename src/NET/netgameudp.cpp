@@ -197,17 +197,17 @@ char *clUDPSocket::fn_p_cReceive(unsigned long *p_ulAddress, unsigned short *p_u
 {
     int                iAddressSize;
     struct sockaddr_in stAddress;
-    char               a1024_cData[1024];
+    char               a2048_cData[2048];      /* a session packet has up to 1024 bytes of messages, and its heads */
     char              *p_cData;
 
     if (m_iState != 0)
     {
         iAddressSize = sizeof(stAddress);
-        *p_iSize = m_oSocket.fv_iReceiveFromAddress(a1024_cData, sizeof(a1024_cData), (struct sockaddr *)&stAddress, &iAddressSize, 0);
+        *p_iSize = m_oSocket.fv_iReceiveFromAddress(a2048_cData, sizeof(a2048_cData), (struct sockaddr *)&stAddress, &iAddressSize, 0);
         if (*p_iSize > 0)
         {
             p_cData = (char *)NET_fn_p_vMalloc(*p_iSize);
-            memcpy(p_cData, a1024_cData, *p_iSize);
+            memcpy(p_cData, a2048_cData, *p_iSize);
             *p_ulAddress = ntohl(stAddress.sin_addr.s_addr);
             *p_uwPort = ntohs(stAddress.sin_port);
             return p_cData;

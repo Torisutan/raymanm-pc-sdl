@@ -174,6 +174,9 @@ struct tdstUnreliableMessage
 
 typedef CBitNumber<24> CMessageNumber;
 
+/* messages of one packet; a longer message is never sent */
+enum { NET_C_ulMaxPacketBits = 0x2000 };
+
 class CReliableLink
 {
 public:

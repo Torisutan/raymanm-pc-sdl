@@ -206,7 +206,7 @@ HIE_tdxHandleToSuperObject fn_p_stAllocateAlways(
 
             p_stTempVector = POS_fn_p_stGetTranslationVector (HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject));
             h_SOSector = GAM_fn_hGetCurrentSector( _hGenerator );
-            if( ! SECT_fn_bIsInBorderBox( p_stTempVector, (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(h_SOSector) ) )
+            if( h_SOSector == NULL || ! SECT_fn_bIsInBorderBox( p_stTempVector, (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(h_SOSector) ) )
             {
                 h_SOSector = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, p_stTempVector);
             }

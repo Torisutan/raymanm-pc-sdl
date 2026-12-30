@@ -63,7 +63,7 @@ unsigned long NET_fn_ulReadBits(CBitReader *po_Bits, int iNbBits)
 /* 0x00544920 */
 void NET_fn_vReadBytes(CBitReader *po_Bits, unsigned char *p_ucData, unsigned int uiNbBytes)
 {
-    if (po_Bits->m_iNbBits < (int)(uiNbBytes * 8))
+    if (uiNbBytes > (unsigned int)po_Bits->m_iNbBits / 8)
     {
         po_Bits->m_iNbBits = 0;
         return;
@@ -77,7 +77,7 @@ void NET_fn_vReadBytes(CBitReader *po_Bits, unsigned char *p_ucData, unsigned in
 /* 0x00544970 */
 void NET_fn_vReadData(CBitReader *po_Bits, unsigned char *p_ucData, unsigned int uiNbBits)
 {
-    if (po_Bits->m_iNbBits < (int)uiNbBits)
+    if (uiNbBits > (unsigned int)po_Bits->m_iNbBits)
     {
         po_Bits->m_iNbBits = 0;
         return;
@@ -116,7 +116,7 @@ void NET_fn_vReadLongText(CBitReader *po_Bits, char *szText, unsigned int uiSize
     unsigned int  uiNb = ulLength < uiSize ? ulLength : uiSize - 1;
 
     szText[0] = 0;
-    if (po_Bits->m_iNbBits < 0 || ulLength > (unsigned int)po_Bits->m_iNbBits / 64)
+    if (ulLength > (unsigned int)po_Bits->m_iNbBits / 64)
     {
         po_Bits->m_iNbBits = 0;
         return;
@@ -129,7 +129,7 @@ void NET_fn_vReadLongText(CBitReader *po_Bits, char *szText, unsigned int uiSize
 /* 0x005449F0 */
 void NET_fn_vSkipBits(CBitReader *po_Bits, unsigned int uiNbBits)
 {
-    if (po_Bits->m_iNbBits < (int)uiNbBits)
+    if (uiNbBits > (unsigned int)po_Bits->m_iNbBits)
     {
         po_Bits->m_iNbBits = 0;
         return;
@@ -288,6 +288,11 @@ void CBitReader::fn_vReadAt(unsigned char *p_ucData, unsigned int uiFirstBit, un
     unsigned char *p_ucByte = p_ucData + (uiFirstBit >> 3);
     unsigned int   uiBit = uiFirstBit & 7;
 
+    if (uiNbBits > (unsigned int)m_iNbBits)
+    {
+        m_iNbBits = 0;
+        return;
+    }
     if (uiBit)
     {
         unsigned int uiRest = 8 - uiBit;

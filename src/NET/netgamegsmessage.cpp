@@ -1050,6 +1050,7 @@ char *clGameMessage::fv_p_cWrite(int *p_iSize)
 }
 
 /* 0x00572360 */
+/* the data begins with the event: a message without it is none */
 clGameMessage *NET_fn_poReadGameMessage(char *p_cData)
 {
     int           iSize;
@@ -1058,12 +1059,29 @@ clGameMessage *NET_fn_poReadGameMessage(char *p_cData)
     short         wSender;
 
     iSize = NET_fn_iGetHeadSize(p_cData);
+    if (iSize < 7 + 1)
+        return NULL;
     ucPriority = NET_fn_ucGetHeadPriority(p_cData);
     ucType = NET_fn_ucGetHeadType(p_cData);
     wSender = NET_fn_wGetHeadPlayer(p_cData);
     p_cData += 7;
     NET_fn_vDecryptData(p_cData, iSize - 7);
     return new clGameMessage(wSender, ucType, ucPriority, p_cData, iSize - 7);
+}
+
+/* a packet of clConnectSocket::fn_bSendByUDP: a game message with the two times before its data */
+clGameMessage *NET_fn_poReadUDPMessage(char *p_cData, int iSize, int *p_iPeerTime, int *p_iOwnTime)
+{
+    clGameMessage *po_Message;
+
+    if (iSize < 7 + 8 + 1 || NET_fn_ucGetHeadKind(p_cData) != 1 || NET_fn_iGetHeadSize(p_cData) != iSize)
+        return NULL;
+    po_Message = NET_fn_poReadGameMessage(p_cData);
+    *p_iPeerTime = NET_fn_iGetInt(po_Message->m_p_ucData);
+    *p_iOwnTime = NET_fn_iGetInt(po_Message->m_p_ucData + 4);
+    po_Message->m_iSize -= 8;
+    memmove(po_Message->m_p_ucData, po_Message->m_p_ucData + 8, po_Message->m_iSize);
+    return po_Message;
 }
 
 /* 0x005723D0 */

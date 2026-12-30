@@ -295,13 +295,15 @@ public:
     bool fn_bFindDataBin(clDataBin **p_po_Data, int iIndex);
 };
 
+enum { NET_C_iMaxListDepth = 16 };       /* lists in lists; the messages have three */
+
 class clDataSerialize : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clDataSerialize(void) : m_cOpen('['), m_cClose(']'), m_cText('s'), m_cLong('L'), m_cBytes('b') {}
     virtual ~clDataSerialize() {}
     bool fn_bRead(const clDataBin *po_Source, clDataList *po_List);
-    bool fn_bReadList(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
+    bool fn_bReadList(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List, int iDepth);
     bool fn_bReadText(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
     bool fn_bReadLong(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
     bool fn_bReadBytes(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);

@@ -82,6 +82,7 @@ int clConnectSocket::fn_iListen(unsigned short uwPort, int iMode)
 {
     unsigned short uwTCPPort;
     unsigned short uwUDPPort;
+    int            iNbTries = 0;
 
     if ((m_iFlags & 0x10) && (m_iFlags & 2))
     {
@@ -94,6 +95,8 @@ int clConnectSocket::fn_iListen(unsigned short uwPort, int iMode)
             case 1:
                 while (!((clTCPServer *)m_poProtocol)->fn_bListen(uwTCPPort))
                 {
+                    if (++iNbTries > 0xFFFF)        /* no port can be opened at all */
+                        return -1;
                     if (uwTCPPort >= 0xFFFF)
                         uwTCPPort = 0x401;
                     else
@@ -225,36 +228,18 @@ clMessage *clConnectSocket::fn_poReceiveByTCP(unsigned char *p_ucKind)
 /* 0x0056E5C0 */
 clMessage *clConnectSocket::fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime, unsigned long *p_ulAddress, unsigned short *p_uwPort)
 {
-    clGameMessage *po_Game;
-    clMessage     *po_Message;
-    unsigned char *p_ucData;
-    char          *p_cData;
-    int            iSize;
+    clMessage *po_Message;
+    char      *p_cData;
+    int        iSize;
 
     if (m_poUDP)
     {
         p_cData = m_poUDP->fn_p_cReceive(p_ulAddress, p_uwPort, &iSize);
         if (p_cData)
         {
-            switch (NET_fn_ucGetHeadKind(p_cData))
-            {
-            case 0:
-                po_Message = NET_fn_poReadGSMessage(p_cData);
-                NET_fn_vFree(p_cData);
-                return po_Message;
-            case 1:
-                po_Game = NET_fn_poReadGameMessage(p_cData);
-                *p_iPeerTime = NET_fn_iGetInt(po_Game->m_p_ucData);
-                *p_iOwnTime = NET_fn_iGetInt(po_Game->m_p_ucData + 4);
-                p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize - 8);
-                po_Game->m_iSize -= 8;
-                memcpy(p_ucData, po_Game->m_p_ucData + 8, po_Game->m_iSize);
-                NET_fn_vFree(po_Game->m_p_ucData);
-                po_Game->m_p_ucData = p_ucData;
-                NET_fn_vFree(p_cData);
-                return po_Game;
-            }
+            po_Message = NET_fn_poReadUDPMessage(p_cData, iSize, p_iPeerTime, p_iOwnTime);
             NET_fn_vFree(p_cData);
+            return po_Message;
         }
     }
     return NULL;

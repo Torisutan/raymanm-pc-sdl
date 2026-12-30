@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include "NET/netgamesocket.hpp"
 #include "TMR/Specif/SDL_Timer.h"
 
@@ -161,6 +162,7 @@ bool clConnectElem::fn_bSendGameMessage(clGameMessage *po_Message)
     clPointerList<clGameMessage *>::iterator oIt;
     clGameMessage *po_New;
     bool           bSame;
+    int            iNb;
 
     if (po_Message->m_ucPriority & 0x20)
     {
@@ -168,9 +170,9 @@ bool clConnectElem::fn_bSendGameMessage(clGameMessage *po_Message)
         {
             bSame = (*oIt)->m_ucType == po_Message->m_ucType;
             bSame &= (*oIt)->m_wSender == po_Message->m_wSender;
-            bSame &= (*oIt)->m_p_ucData[0] == po_Message->m_p_ucData[0];
-            if (bSame && (po_Message->m_ucType == 3 || po_Message->m_ucType == 2))
-                bSame &= (*oIt)->m_p_ucData[1] == po_Message->m_p_ucData[1] && (*oIt)->m_p_ucData[2] == po_Message->m_p_ucData[2];
+            iNb = po_Message->m_ucType == 3 || po_Message->m_ucType == 2 ? 3 : 1;
+            iNb = SDL_min(iNb, SDL_min((*oIt)->m_iSize, po_Message->m_iSize));
+            bSame &= memcmp((*oIt)->m_p_ucData, po_Message->m_p_ucData, iNb) == 0;
             if (bSame)
             {
                 m_oMessages.erase(oIt);

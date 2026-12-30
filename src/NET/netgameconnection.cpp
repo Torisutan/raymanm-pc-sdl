@@ -91,14 +91,17 @@ CCurMessage *CConnection::fn_poReceive(void)
 {
     if (m_poElem)
     {
-        clGSMessage *po_Message = (clGSMessage *)m_poElem->fn_poReceiveByTCP();
+        clGSMessage *po_Message;
 
-        if (po_Message)
+        while ((po_Message = (clGSMessage *)m_poElem->fn_poReceiveByTCP()) != NULL)
         {
-            CCurMessage *po_CurMessage = new CCurMessage(po_Message->m_ucType, po_Message->m_poData);
+            CCurMessage *po_CurMessage = NULL;
 
+            if (po_Message->m_ucKind == 0)
+                po_CurMessage = new CCurMessage(po_Message->m_ucType, po_Message->m_poData);
             delete po_Message;
-            return po_CurMessage;
+            if (po_CurMessage)
+                return po_CurMessage;
         }
     }
     return NULL;

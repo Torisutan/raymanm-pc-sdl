@@ -98,6 +98,11 @@ void CSlotServerPort::fn_vReadNewSlot(unsigned long ulPlayer, CBitReader *po_Bit
     if (oIt == m_oDescriptions.end())
         return;
     oObject->m_p_stDescription = (*oIt).second;
+
+    unsigned long ulNbBitsLeft = po_Bits->m_iNbBits;
+
+    if (oObject->m_ulNbBits > ulNbBitsLeft || oObject->m_p_stDescription->m_ulNbBits > ulNbBitsLeft - oObject->m_ulNbBits)
+        NET_fn_vThrowError("Slot longer than its message");
     oObject->m_p_ucData = (unsigned char *)NET_fn_p_vMalloc(oObject->m_ulNbBits);
     NET_fn_vReadData(po_Bits, oObject->m_p_ucData, oObject->m_ulNbBits);
     oObject->m_p_ucVars = (unsigned char *)NET_fn_p_vMalloc(oObject->m_p_stDescription->fn_ulGetNbBytes());
@@ -140,6 +145,8 @@ void CSlotServerPort::fn_vReadNamedSlot(unsigned long ulPlayer, CBitReader *po_B
 
     if (oIt == m_oDescriptions.end())
         return;
+    if ((*oIt).second->m_ulNbBits > (unsigned long)po_Bits->m_iNbBits)
+        NET_fn_vThrowError("Slot longer than its message");
 
     std::pair<CNetMap<tdNetString, unsigned long>::iterator, bool> oName = m_oNames.insert(std::pair<const tdNetString, unsigned long>(a256_cName, ulSlot));
 
@@ -152,6 +159,7 @@ void CSlotServerPort::fn_vReadNamedSlot(unsigned long ulPlayer, CBitReader *po_B
         if (!oResult.second)
         {
             delete p_stObject;
+            m_oNames.erase(oName.first);
             return;
         }
         p_stObject->m_oTime.m_ulNumber = oId;
@@ -249,7 +257,11 @@ void CSlotServerPort::fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>:
         p_stObject->m_oClients.clear();
     }
     if (p_stObject->m_oClients.size() == 0)
+    {
+        m_oNames.erase(p_stObject->m_oName);
         m_oSlots.erase(oObject);
+        delete p_stObject;
+    }
     else
         p_stObject->m_bDeleted = true;
 }
@@ -338,7 +350,7 @@ void CSlotServerPort::fn_vReadType(unsigned long ulPlayer, CBitReader *po_Bits)
 
     if (fn_bIsNewType(oType.m_ulNumber))
     {
-        tdstServerSlotDescription *p_stType = new tdstServerSlotDescription(oType.m_ulNumber);
+        std::unique_ptr<tdstServerSlotDescription> p_stType(new tdstServerSlotDescription(oType.m_ulNumber));
         unsigned long        ulBit = 0;
 
         p_stType->m_ulKind = NET_fn_ulReadBits(po_Bits, 8);
@@ -348,17 +360,20 @@ void CSlotServerPort::fn_vReadType(unsigned long ulPlayer, CBitReader *po_Bits)
             unsigned long ulFlags = NET_fn_ulReadBits(po_Bits, 8);
             unsigned long ulPriority = NET_fn_ulReadBits(po_Bits, 2);
 
+            /* all sections come in one message when a slot is created */
+            if (po_Bits->m_iNbBits == 0 || ulNbBits > NET_C_ulMaxPacketBits - ulBit)
+                NET_fn_vThrowError("Invalid slot description received");
             p_stType->fn_vAddSection(ulBit, ulFlags, ulPriority);
             ulBit += ulNbBits;
         }
         p_stType->m_ulNbBits = ulBit;
         p_stType->fn_vAddSection(ulBit, 0, 0);
-        fn_vAddType(oType.m_ulNumber, p_stType);
+        fn_vAddType(oType.m_ulNumber, p_stType.release());
     }
     else
     {
         NET_fn_vSkipBits(po_Bits, 8);
-        for (unsigned long ulElement = 0; ulElement < ulNbElements; ulElement++)
+        for (unsigned long ulElement = 0; ulElement < ulNbElements && po_Bits->m_iNbBits; ulElement++)
         {
             NET_fn_ulReadLongPieces(po_Bits, 6);
             NET_fn_ulReadBits(po_Bits, 8);

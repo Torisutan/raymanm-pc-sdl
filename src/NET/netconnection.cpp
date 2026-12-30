@@ -113,13 +113,13 @@ void CReliableLink::fn_vSendMessages(void)
 
         if (!m_oReliable.empty())
         {
-            oBits.reset(new CBitWriter(0x2000));
+            oBits.reset(new CBitWriter(NET_C_ulMaxPacketBits));
             for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != m_oReliable.end(); ++oIt)
             {
                 unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
                 unsigned long ulNew = ulNbBits + ulSize;
 
-                if (ulNew > 0x2000)
+                if (ulNew > NET_C_ulMaxPacketBits)
                     break;
                 ulNbBits = ulNew;
                 NET_fn_vWriteLongPieces(oBits.get(), ulSize, 8);
@@ -131,7 +131,7 @@ void CReliableLink::fn_vSendMessages(void)
         if (!m_oUnreliable.empty())
         {
             if (!oBits.get())
-                oBits.reset(new CBitWriter(0x2000));
+                oBits.reset(new CBitWriter(NET_C_ulMaxPacketBits));
             std::stable_sort(m_oUnreliable.begin(), m_oUnreliable.end(), tdstComparePriority());
 
             CNetVector<tdstUnreliableMessage>::iterator oIt = m_oUnreliable.begin();
@@ -141,7 +141,7 @@ void CReliableLink::fn_vSendMessages(void)
                 unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
                 unsigned long ulNew = ulNbBits + ulSize;
 
-                if (ulNew > 0x2000)
+                if (ulNew > NET_C_ulMaxPacketBits)
                     break;
                 ulNbBits = ulNew;
                 NET_fn_vWriteBits(oBits.get(), (*oIt).m_oType, 4);
@@ -225,16 +225,24 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
     {
         unsigned long ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
 
+        if (ulNbBits > (unsigned long)po_Bits->m_iNbBits || ulNbBits < 4)
+            NET_fn_vThrowError("Message longer than its packet");
         NET_fn_vSkipBits(po_Bits, ulNbBits);
         m_ulNbBitsRepeated += ulNbBits;
     }
     for (; ulNbMessages; ulNbMessages--)
     {
-        NET_fn_ulReadPieces(po_Bits, 8);
+        unsigned long ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
+        CBitReader    oNext = *po_Bits;
+
+        if (ulNbBits > (unsigned long)po_Bits->m_iNbBits || ulNbBits < 4)
+            NET_fn_vThrowError("Message longer than its packet");
+        NET_fn_vSkipBits(&oNext, ulNbBits);
 
         unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
 
         fv_vReceiveMessage(ulType, po_Bits);
+        *po_Bits = oNext;       /* also if the message was not read to its end */
         ++m_oNbReceived;
     }
     while (true)

@@ -289,6 +289,8 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
         return false;
     memcpy(szName, p_cData, sizeof(szName));
     szName[sizeof(szName) - 1] = 0;
+    if (m_poPlayers->fn_bHasPlayer(uwPlayer) || m_poPlayers->fn_bHasPlayer(-uwPlayer))
+        return false;
     bExpected = fn_bIsExpected(szName);
     if (!NET_fn_bLobbyIsUsed())
         bExpected = true;

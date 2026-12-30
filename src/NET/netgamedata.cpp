@@ -490,7 +490,7 @@ bool clDataSerialize::fn_bRead(const clDataBin *po_Source, clDataList *po_List)
         if (*p_cPos == m_cOpen)
         {
             ++p_cPos;
-            bError = !fn_bReadList(po_Source, p_cPos, po_List);
+            bError = !fn_bReadList(po_Source, p_cPos, po_List, 1);
         }
         else if (*p_cPos == m_cText)
         {
@@ -514,7 +514,7 @@ bool clDataSerialize::fn_bRead(const clDataBin *po_Source, clDataList *po_List)
 }
 
 /* 0x00558AD0 */
-bool clDataSerialize::fn_bReadList(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
+bool clDataSerialize::fn_bReadList(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List, int iDepth)
 {
     bool        bError = false;
     const char *p_cPos = r_p_cPos;
@@ -526,7 +526,7 @@ bool clDataSerialize::fn_bReadList(const clDataBin *po_Source, const char *&r_p_
         if (*p_cPos == m_cOpen)
         {
             ++p_cPos;
-            bError = !fn_bReadList(po_Source, p_cPos, po_New);
+            bError = iDepth == NET_C_iMaxListDepth || !fn_bReadList(po_Source, p_cPos, po_New, iDepth + 1);
         }
         else if (*p_cPos == m_cText)
         {

@@ -59,6 +59,16 @@ void CControlPort::fv_vUpdate(unsigned long ulTime)
     }
 }
 
+/* 1 to 4, or 0 for who came when all were given */
+static long fn_lReadPlayerNumber(CBitReader *po_Bits)
+{
+    unsigned long ulNumber = NET_fn_lReadLong(po_Bits);
+
+    if (ulNumber > 4)
+        NET_fn_vThrowError("Invalid player number received");
+    return ulNumber;
+}
+
 /* 0x0054D0A0 */
 void CControlPort::fv_vReceive(CBitReader *po_Bits)
 {
@@ -77,7 +87,7 @@ void CControlPort::fv_vReceive(CBitReader *po_Bits)
         {
             long lPlayer = NET_g_poClientSession->fv_lGetClientID();
             long lOther = NET_fn_lReadLong(po_Bits);
-            long lNumber = NET_fn_lReadLong(po_Bits);
+            long lNumber = fn_lReadPlayerNumber(po_Bits);
 
             if (lPlayer != lOther)
             {
@@ -110,7 +120,7 @@ void CControlPort::fv_vReceive(CBitReader *po_Bits)
         {
             char a256_cName[256];
             long lPlayer = NET_fn_lReadLong(po_Bits);
-            long lNumber = NET_fn_lReadLong(po_Bits);
+            long lNumber = fn_lReadPlayerNumber(po_Bits);
 
             NET_fn_vReadLongText(po_Bits, a256_cName, sizeof(a256_cName));
             if (lPlayer != 0xFF)

@@ -250,5 +250,6 @@ bool NET_fn_bIsHeadValid(const char *p_cHead, int iSize);
 int  NET_fn_iGetHeadSize(const char *p_cHead);
 clGSMessage   *NET_fn_poReadGSMessage(char *p_cData);
 clGameMessage *NET_fn_poReadGameMessage(char *p_cData);
+clGameMessage *NET_fn_poReadUDPMessage(char *p_cData, int iSize, int *p_iPeerTime, int *p_iOwnTime);
 
 #endif

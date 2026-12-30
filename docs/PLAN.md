@@ -210,7 +210,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] in it the character, the level and the sounds of the front end
   - [x] the race starts from there with `itribe_gamemode` 6 and comes back to the front end; LAN scenarios go through the menu
 - [x] ping without `ICMP.dll`: the system's own calls, tested on Windows and Linux with and without an answer
-- [ ] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
+- [x] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
 - [ ] the original's network bugs still open in `docs/BUGS.md` repaired: the host never hears that a player has left, leaving by the pause menu
       ends no session, "Restart the level" waits for ever (Rayman M's race, Rayman Arena's battle)
 - [ ] behaviour under delay, loss and disconnects measured
@@ -244,7 +244,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, every length, count, index and string from the network checked, then fuzzing. LAN games of Rayman M are played from the main menu (`GAM/MenuLan.c`), tested with two and three instances on one computer. LAN packets have the same bytes on every
+- **Next:** Phase 5, the original's network bugs still open. Everything received is checked, and 60 seconds of damaged packets with each of the 6
+  recordings give no finding under the sanitizers (`tests/netfuzz.cpp`). LAN games of Rayman M are played from the main menu (`GAM/MenuLan.c`), tested with two and three instances on one computer. LAN packets have the same bytes on every
   system: the network test has no error on emulated 32-bit big-endian PowerPC either (the network code alone). Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu
   plays a race, a second one and a battle and comes back to its list; "Restart the level" after a battle does not work yet. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,

@@ -69,6 +69,15 @@ does not send: objects made while playing, deletion, chat, dead reckoning, small
 checked against fixed bytes, so that a build for a big-endian system shows a mistake: run once so for 32-bit PowerPC (gcc, emulated),
 with the network code alone and stand-ins for the rest of the game.
 
+    python -I tools/nettest.py linux-asan --fuzz 60 [--seed N]
+
+runs `tests/netfuzz.cpp` for 60 seconds with each recording: damaged packets of the recording, and made ones, go to the host's and to the
+players' side of a session, to the library, the list of games and the readers of the online service, and by TCP and UDP to a whole host and
+a whole client on 127.0.0.1. The same seed gives the same messages. Without a crash there is nothing to see: what is read or written in a
+wrong place shows only in a build with the sanitizers (gcc on Linux, `-fsanitize=address,undefined -fno-sanitize=alignment`,
+`ASAN_OPTIONS=detect_leaks=0`). Run over the network code as it was before the checks, it stops within seconds in all parts but
+the online service. Objects made while playing are not made there: that needs a level.
+
     tools/lantest.sh build/linux-gcc/nettest
 
 (Linux, half a minute, without root) hosts, finds and joins LAN games between made computers with several networks: two networks in

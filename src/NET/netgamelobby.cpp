@@ -182,6 +182,11 @@ bool clLobbyServer::fn_bReceive(void)
     }
     while ((po_Message = (clGSMessage *)m_poConnect->fn_poReceive(&ucWay)) != NULL)
     {
+        if (po_Message->m_ucKind != 0)
+        {
+            delete po_Message;
+            continue;
+        }
         if (m_poLog)
             m_poLog->fn_bTraceMessage(5, "ARENA", "ARENA", "RCV", po_Message);
         ucType = 0;

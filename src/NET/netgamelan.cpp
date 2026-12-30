@@ -242,6 +242,7 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost)
     char       a32_cPort[32];
 
     memset(a129_cAddress, 0, sizeof(a129_cAddress));
+    a32_cPort[0] = 0;
 
     clDataList oValues;
     iType = 0;
@@ -259,7 +260,8 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost)
                 oValues.fn_bGetTextCut(a129_cAddress, 0, 128);
                 oValues.fn_bGetTextCut(a32_cPort, 1, 31);
                 uwPort = atoi(a32_cPort);
-                fn_iSendGame(a129_cAddress, uwPort);
+                if (uwPort == 0 || inet_addr(a129_cAddress) != INADDR_NONE)       /* a name would be looked up for seconds */
+                    fn_iSendGame(a129_cAddress, uwPort);
             }
             break;
         case eLan_Game:

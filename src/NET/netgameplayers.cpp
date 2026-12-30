@@ -197,7 +197,7 @@ int CGameClient::fn_iReceive(void)
 
     while ((po_Message = (clGameMessage *)m_poConnection->fn_poReceive(&ucWay)) != NULL)
     {
-        if (po_Message->m_ucType != 0x3A && po_Message->m_ucType != 0x3B)
+        if (po_Message->m_ucKind == 1)      /* the others only keep the connection open */
         {
             unsigned char ucType = po_Message->m_p_ucData[0];
 

@@ -112,7 +112,10 @@ inline unsigned long NET_fn_ulReadPieces(CBitReader *po_Bits, unsigned int uiNbB
 
     do
     {
-        ulValue |= NET_fn_ulReadBits(po_Bits, uiNbBits) << iShift;
+        unsigned long ulPiece = NET_fn_ulReadBits(po_Bits, uiNbBits);
+
+        if (iShift < 32)
+            ulValue |= ulPiece << iShift;
         iShift += uiNbBits;
     } while (NET_fn_ulReadBits(po_Bits, 1));
     return ulValue;
@@ -125,7 +128,10 @@ inline unsigned long NET_fn_ulReadLongPieces(CBitReader *po_Bits, unsigned int u
 
     do
     {
-        ulValue |= po_Bits->fn_ulRead(uiNbBits) << iShift;
+        unsigned long ulPiece = po_Bits->fn_ulRead(uiNbBits);
+
+        if (iShift < 32)
+            ulValue |= ulPiece << iShift;
         iShift += uiNbBits;
     } while (NET_fn_ulReadBits(po_Bits, 1));
     return ulValue;

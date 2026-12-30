@@ -28,11 +28,12 @@ find_library(AVUTIL avutil REQUIRED)
 # the tests of the network code and of the arithmetic, on Windows also of the input devices (they reach into a static SDL) and of the
 # renderer (against Direct3D 8): all objects of the game with another main; those of the files and of the loaders need few
 add_executable(nettest tests/nettest.cpp $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)
+add_executable(netfuzz tests/netfuzz.cpp $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)
 add_executable(mathtest tests/mathtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)
 add_executable(filetest tests/filetest.c src/FIL/Specif/PC_Path.c src/FIL/Specif/PC_Directory.c)
 file(GLOB RM_LOADERS CONFIGURE_DEPENDS src/*/[Ss]pecif/Load*.c)
 add_executable(loadtest tests/loadtest.c ${RM_LOADERS} src/AI/Specif/ConvEdit.c src/GAM/Edition.c src/FIL/Specif/PC_Path.c)
-set(RM_TARGETS RaymanM nettest mathtest filetest loadtest)
+set(RM_TARGETS RaymanM nettest netfuzz mathtest filetest loadtest)
 if(WIN32)
   add_executable(inputtest tests/inputtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)
   add_executable(rendertest tests/rendertest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)

@@ -39,7 +39,10 @@ void CControlServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits
             po_New->fn_vWrite(ulClient, 32);
             po_New->fn_vWrite(ulNumber, 32);
             NET_fn_vWriteLongText(po_New, a256_cText);
-            fn_vSendReliableTo(ulTarget, po_New);
+            if (m_oClients.find(ulTarget) != m_oClients.end())      /* it may have left */
+                fn_vSendReliableTo(ulTarget, po_New);
+            else
+                delete po_New;
             break;
         }
     }

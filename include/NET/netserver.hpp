@@ -153,11 +153,21 @@ public:
     {
         typename CNetMap<unsigned long, T *>::iterator oIt = m_oClients.find(ulPlayer);
 
-        delete (*oIt).second;
-        m_oClients.erase(oIt);
+        if (oIt != m_oClients.end())
+        {
+            delete (*oIt).second;
+            m_oClients.erase(oIt);
+        }
     }
     virtual void fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New) { fn_poGetClient(ulPlayer)->fn_vSetGroups(po_Old, po_New); }
-    T *fn_poGetClient(unsigned long ulPlayer) { return (*m_oClients.find(ulPlayer)).second; }
+    T *fn_poGetClient(unsigned long ulPlayer)
+    {
+        typename CNetMap<unsigned long, T *>::iterator oIt = m_oClients.find(ulPlayer);
+
+        if (oIt == m_oClients.end())
+            NET_fn_vThrowError("Client invalid or disconnected");
+        return (*oIt).second;
+    }
     CNetMap<unsigned long, T *> m_oClients;
 };
 
