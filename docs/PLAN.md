@@ -160,15 +160,15 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] its key frames calculated its own way, its pictures with a one-bit alpha; the menu is drawn completely
   - [x] its sounds, which stand in `Sound.cnt` instead of loose files
   - [x] the menu appears and leads through its pages (new game, network, characters); the new commands it uses are all of its network pages: step 3
-- [ ] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
+- [x] Rayman Arena, step 2: the new and changed commands and engine parts; races and battles run, compared with the original program
   - [x] a race starts from the menu: the animation files of the families, whose areas have other numbers; the loader test reads them too
   - [x] every level loads and runs for a while, without a crash and under the sanitizers; scenarios for Arena in `tools/scenarios/arena`
   - [x] the new commands the levels use, without a session: conditions 183, 184, function 443, procedures 639, 751, 769-771
   - [x] the original program under the test harness as the reference, the same frames compared: ten runs of races, battles and levels, all equal
-  - [ ] the commands both have, but which do something else in Arena; differences found by comparing the programs
-    (all read but the network's, which are step 3, the counterpart of `fn_p_SetMechanicOption` and a new record in demo files)
+  - [x] the commands both have, but which do something else in Arena; differences found by comparing the programs
+    (the network's are step 3; `fn_p_SetMechanicOption` is the same; a new record in demo files is not read, there are none: `docs/ARENA.md`)
   - [x] passing from one animation to the next with up to four poses; the new byte of the geometric object; the forced frame (four poses and the byte: asked for by no level, `docs/ARENA.md`)
-  - [ ] settings and saves of each edition apart
+  - [x] settings and saves of each edition apart
 - [x] names and traces of byte matching (decision 10), module by module. At the start: 1754 `FUN_`, 180 `DAT_`, 218 other globals named by address,
       503 `Unknown_xx`, 138 `CUnknown`, 26 files named by address, 30 `..Inlined` copies, 26 `goto`
   - [x] a tool that renames from a list and compares the compiled code before and after (`tools/rename.py`, `docs/NAMES.md`)
@@ -232,7 +232,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, Rayman Arena step 2, the rest: commands that differ, settings and saves of each edition apart. All 29 levels run; ten runs equal the original program's in every frame. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
+- **Next:** Phase 5, Rayman Arena step 3: its network code and LAN menu. Step 2 is done: all 29 levels run; ten runs equal the original program's in every frame. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
   `lan`, `lan-finish`, `lan-lost` and `lan-nohost` give the same lines in both builds and between them. For Phase 5, with causes in
