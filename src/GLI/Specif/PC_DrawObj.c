@@ -168,7 +168,7 @@ extern unsigned char GLI_g_ucBuffersOfFamilies;                       /* 0x00879
 /* 0x004109A0 */
 void GLI_fn_vChooseLayerMode(GEO_tdstElementIndexedTriangles *p_stElement, float **d_dfVertexTransparency);
 
-long GLI_fn_lCreateSharedBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass)
+long GLI_fn_lCreateSharedBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, long lNbObjects)
 {
     long lNbBuffers = 1;
     long lNbUV = 1;
@@ -196,49 +196,46 @@ long GLI_fn_lCreateSharedBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_hRa
         hRLI = d_hRadiosities[i];
         if (hRLI && !bColors)
             bColors = 1;
-        if ((long)d_pvUnknown[i] == lPass)
+        hObject = d_hObjects[i];
+        if (GLI_fn_lObjectHasOnlyTriangles(hObject))
         {
-            hObject = d_hObjects[i];
-            if (GLI_fn_lObjectHasOnlyTriangles(hObject))
+            for (j = 0; j < hObject->xNbElements; j++)
             {
-                for (j = 0; j < hObject->xNbElements; j++)
+                switch (hObject->d_xListOfElementsTypes[j])
                 {
-                    switch (hObject->d_xListOfElementsTypes[j])
+                case GEO_C_xElementIndexedTriangles:
+                    p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j];
+                    if (!GLI_fn_lIsParticleMaterial(p_stElement->hVisualMaterial))
                     {
-                    case GEO_C_xElementIndexedTriangles:
-                        p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j];
-                        if (!GLI_fn_lIsParticleMaterial(p_stElement->hVisualMaterial))
+                        if (hRLI)
+                            GLI_fn_vChooseLayerMode(p_stElement, hObject->d_dfVertexTransparency);
+                        else
+                            p_stElement->ulLayerMode = 0;
+                        l = -1;
+                        bUVSource = 0;
+                        do
                         {
-                            if (hRLI)
-                                GLI_fn_vChooseLayerMode(p_stElement, hObject->d_dfVertexTransparency);
-                            else
-                                p_stElement->ulLayerMode = 0;
-                            l = -1;
-                            bUVSource = 0;
-                            do
-                            {
-                                l++;
-                                if (p_stElement->hVisualMaterial->a_stMultiMaterial[l].c_UVSource == 4)
-                                    bUVSource = 1;
-                            } while (p_stElement->hVisualMaterial->a_stMultiMaterial[l].c_Flags & 0x40);
-                            if (bUVSource)
-                                p_stElement->xNbUVStages++;
-                            if (hRLI && p_stElement->ulLayerMode != 6)
-                                p_stElement->xNbUVStages++;
-                            if (lNbUV < p_stElement->xNbUVStages)
-                                lNbUV = p_stElement->xNbUVStages;
-                            if (bUVSource)
-                                p_stElement->xNbUVStages--;
-                            if (hRLI && p_stElement->ulLayerMode != 6)
-                                p_stElement->xNbUVStages--;
-                            lStages = p_stElement->hVisualMaterial->ulNbTextureStages ? p_stElement->hVisualMaterial->ulNbTextureStages : 1;
-                            if (bUVSource)
-                                lStages++;
-                            if (hRLI && p_stElement->ulLayerMode != 6)
-                                lStages++;
-                            if (lNbStages < lStages)
-                                lNbStages = lStages;
-                        }
+                            l++;
+                            if (p_stElement->hVisualMaterial->a_stMultiMaterial[l].c_UVSource == 4)
+                                bUVSource = 1;
+                        } while (p_stElement->hVisualMaterial->a_stMultiMaterial[l].c_Flags & 0x40);
+                        if (bUVSource)
+                            p_stElement->xNbUVStages++;
+                        if (hRLI && p_stElement->ulLayerMode != 6)
+                            p_stElement->xNbUVStages++;
+                        if (lNbUV < p_stElement->xNbUVStages)
+                            lNbUV = p_stElement->xNbUVStages;
+                        if (bUVSource)
+                            p_stElement->xNbUVStages--;
+                        if (hRLI && p_stElement->ulLayerMode != 6)
+                            p_stElement->xNbUVStages--;
+                        lStages = p_stElement->hVisualMaterial->ulNbTextureStages ? p_stElement->hVisualMaterial->ulNbTextureStages : 1;
+                        if (bUVSource)
+                            lStages++;
+                        if (hRLI && p_stElement->ulLayerMode != 6)
+                            lStages++;
+                        if (lNbStages < lStages)
+                            lNbStages = lStages;
                     }
                 }
             }
@@ -313,7 +310,7 @@ long GLI_fn_lCreateSharedBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_hRa
 }
 
 /* 0x00410F50 */
-long GLI_fn_lFillSharedBuffersOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, short xElement, void *p_vUnknown)
+long GLI_fn_lFillSharedBuffersOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, short xElement)
 {
     GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
     unsigned long *d_ulColor = NULL;
@@ -668,7 +665,7 @@ long GLI_fn_lFillSharedBuffersOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxHa
 }
 
 /* 0x00411FD0 */
-long GLI_fn_lFillSharedBuffersOfObject(ACP_tdxHandleOfObject hObject, void *p_vUnknown1, void *p_vUnknown2)
+long GLI_fn_lFillSharedBuffersOfObject(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI)
 {
     ACP_tdxIndex xElement;
 
@@ -677,7 +674,7 @@ long GLI_fn_lFillSharedBuffersOfObject(ACP_tdxHandleOfObject hObject, void *p_vU
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            GLI_fn_lFillSharedBuffersOfElement(hObject, p_vUnknown1, xElement, p_vUnknown2);
+            GLI_fn_lFillSharedBuffersOfElement(hObject, hRLI, xElement);
             break;
         }
     }
@@ -3747,11 +3744,10 @@ void GLI_fn_vDoSpriteTextureSelection(void)
 unsigned char GLI_g_ucBuffersOfFamilies;
 ACP_tdxHandleOfObject GLI_g_a_hObjectsInList[GLI_C_lMaxObjectsInList];
 void *GLI_g_a_hRadiositiesInList[GLI_C_lMaxObjectsInList];
-void *DAT_00879C00[GLI_C_lMaxObjectsInList];
 extern void **GLI_g_d_hGeometricObjects;                     /* 0x0061529C */
 extern unsigned long GLI_g_ulNbGeometricObjects;              /* 0x006152A0 */
 extern void **GLI_g_d_hRadiositiesOfGeometricObjects;                     /* 0x006152A4 */
-extern void GLI_fn_vAddObject(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects);
+extern void GLI_fn_vAddObject(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfObject *d_hObjects, long *p_lNbObjects, long lMaxObjects);
 
 /* 0x004205E0 */
 void GLI_fn_vChooseLayerMode(GEO_tdstElementIndexedTriangles *p_stElement, float **d_dfVertexTransparency)
@@ -4252,7 +4248,7 @@ long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, u
 }
 
 /* 0x0050F7E0 */
-void GLI_fn_vAddObjectsOfSuperObject(HIE_tdstSuperObject *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+void GLI_fn_vAddObjectsOfSuperObject(HIE_tdstSuperObject *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, long *p_lNbObjects, long lMaxObjects)
 {
     HIE_tdstSuperObject *hChild;
 
@@ -4261,14 +4257,14 @@ void GLI_fn_vAddObjectsOfSuperObject(HIE_tdstSuperObject *hSprObj, ACP_tdxHandle
         if (hChild->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
         {
             d_hRadiosities[*p_lNbObjects] = IPO_fn_hGetRadiosity((IPO_tdxHandleToInstanciatedPhysicalObject)HIE_fn_hGetSuperObjectObject(hChild));
-            GLI_fn_vAddObject(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject((IPO_tdxHandleToInstanciatedPhysicalObject)HIE_fn_hGetSuperObjectObject(hChild))), 0), NULL, d_hObjects, d_pvUnknown, p_lNbObjects, lMaxObjects);
+            GLI_fn_vAddObject(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject((IPO_tdxHandleToInstanciatedPhysicalObject)HIE_fn_hGetSuperObjectObject(hChild))), 0), d_hObjects, p_lNbObjects, lMaxObjects);
         }
-        GLI_fn_vAddObjectsOfSuperObject(hChild, d_hObjects, d_hRadiosities, d_pvUnknown, p_lNbObjects, lMaxObjects);
+        GLI_fn_vAddObjectsOfSuperObject(hChild, d_hObjects, d_hRadiosities, p_lNbObjects, lMaxObjects);
     }
 }
 
 /* 0x0042BAC0 */
-void GLI_fn_vCreateBuffersOfSectors(long lPass)
+void GLI_fn_vCreateBuffersOfSectors(void)
 {
     HIE_tdstSuperObject *hChild;
     long lNbObjects;
@@ -4279,34 +4275,14 @@ void GLI_fn_vCreateBuffersOfSectors(long lPass)
         return;
     GLI_g_ucBuffersOfFamilies = 0;
     for (hChild = SECT_hFatherSector->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
-        GLI_fn_vAddObjectsOfSuperObject(hChild, GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, DAT_00879C00, &lNbObjects, GLI_C_lMaxObjectsInList);
-    if (lPass == 0)
-    {
-        GLI_fn_lCreateSharedBuffers(GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, DAT_00879C00, lNbObjects, 0);
-        for (i = 0; i < lNbObjects; i++)
-        {
-            if (DAT_00879C00[i] == NULL)
-                GLI_fn_lFillSharedBuffersOfObject(GLI_g_a_hObjectsInList[i], GLI_g_a_hRadiositiesInList[i], DAT_00879C00[i]);
-        }
-    }
-    else
-    {
-        GLI_fn_lCreateSharedBuffers(GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, DAT_00879C00, lNbObjects, 1);
-        for (i = 0; i < lNbObjects; i++)
-        {
-            if (DAT_00879C00[i] != NULL)
-                GLI_fn_lFillSharedBuffersOfObject(GLI_g_a_hObjectsInList[i], GLI_g_a_hRadiositiesInList[i], DAT_00879C00[i]);
-        }
-    }
-}
-
-static __inline GEO_tdxHandleToVisualSet PO_fn_hGetVisualSetInlined(PO_tdxHandleToPhysicalObject _hPhysicalObject)
-{
-    return PO_fn_hGetVisualSet(_hPhysicalObject);
+        GLI_fn_vAddObjectsOfSuperObject(hChild, GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, &lNbObjects, GLI_C_lMaxObjectsInList);
+    GLI_fn_lCreateSharedBuffers(GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, lNbObjects);
+    for (i = 0; i < lNbObjects; i++)
+        GLI_fn_lFillSharedBuffersOfObject(GLI_g_a_hObjectsInList[i], GLI_g_a_hRadiositiesInList[i]);
 }
 
 /* 0x0050F750 */
-void GLI_fn_vAddObjectsOfFamily(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+void GLI_fn_vAddObjectsOfFamily(struct tdstFamilyList_ *hFamily, ACP_tdxHandleOfObject *d_hObjects, long *p_lNbObjects, long lMaxObjects)
 {
     tdxHandleToObjectsTablesList hList;
     long i;
@@ -4318,13 +4294,13 @@ void GLI_fn_vAddObjectsOfFamily(struct tdstFamilyList_ *hFamily, void *p_vUnknow
         for (i = 0; i < hList->wNumberOfElement; i++)
         {
             if (hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_PhysicalObject || hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_Mirror)
-                GLI_fn_vAddObject(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSetInlined(hList->d_stObjectsTable[i].h_Target), 0), p_vUnknown, d_hObjects, d_pvUnknown, p_lNbObjects, lMaxObjects);
+                GLI_fn_vAddObject(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(hList->d_stObjectsTable[i].h_Target), 0), d_hObjects, p_lNbObjects, lMaxObjects);
         }
     }
 }
 
 /* 0x0042B910 */
-void GLI_fn_vCreateBuffersOfFamilies(void *p_vUnknown)
+void GLI_fn_vCreateBuffersOfFamilies(void)
 {
     struct tdstFamilyList_ *hFamily;
     struct tdstFamilyList_ *hNextFamily;
@@ -4342,38 +4318,32 @@ void GLI_fn_vCreateBuffersOfFamilies(void *p_vUnknown)
     LST2_M_DynamicForEachMovingElementOf(&g_stEngineStructure.hFamilyList, hFamily, hNextFamily, lIndex)
     {
         lNbObjects = 0;
-        GLI_fn_vAddObjectsOfFamily(hFamily, NULL, GLI_g_a_hObjectsInList, DAT_00879C00, &lNbObjects, GLI_C_lMaxObjectsInList);
-        if ((p_vUnknown != NULL && DAT_00879C00[0] != NULL) || (p_vUnknown == NULL && DAT_00879C00[0] == NULL))
+        GLI_fn_vAddObjectsOfFamily(hFamily, GLI_g_a_hObjectsInList, &lNbObjects, GLI_C_lMaxObjectsInList);
+        for (i = 0; i < lNbObjects; i++)
+            GLI_g_a_hRadiositiesInList[i] = NULL;
+        for (hList = hFamily->hForObjectsTablesList.hFirstElementSLk; hList != NULL; hList = hList->hNextBrotherSLk)
         {
-            for (i = 0; i < lNbObjects; i++)
-                GLI_g_a_hRadiositiesInList[i] = NULL;
-            for (hList = hFamily->hForObjectsTablesList.hFirstElementSLk; hList != NULL; hList = hList->hNextBrotherSLk)
+            for (i = 0; i < hList->wNumberOfElement; i++)
             {
-                for (i = 0; i < hList->wNumberOfElement; i++)
+                if (hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_PhysicalObject || hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_Mirror)
                 {
-                    if (hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_PhysicalObject || hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_Mirror)
-                    {
-                        hVisualSet = PO_fn_hGetVisualSetInlined(hList->d_stObjectsTable[i].h_Target);
-                        GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
-                        for (j = 0; hObject != GLI_g_d_hGeometricObjects[j] && j < GLI_g_ulNbGeometricObjects; j++)
-                            ;
-                        if (j != GLI_g_ulNbGeometricObjects)
-                            GLI_g_d_hRadiositiesOfGeometricObjects[j] = GLI_hGetRLI(hVisualSet, 0);
-                    }
+                    hVisualSet = PO_fn_hGetVisualSet(hList->d_stObjectsTable[i].h_Target);
+                    GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
+                    for (j = 0; hObject != GLI_g_d_hGeometricObjects[j] && j < GLI_g_ulNbGeometricObjects; j++)
+                        ;
+                    if (j != GLI_g_ulNbGeometricObjects)
+                        GLI_g_d_hRadiositiesOfGeometricObjects[j] = GLI_hGetRLI(hVisualSet, 0);
                 }
             }
-            GLI_fn_lCreateSharedBuffers(GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, DAT_00879C00, lNbObjects, (long)DAT_00879C00[0]);
-            for (i = 0; i < lNbObjects; i++)
-            {
-                if (p_vUnknown == DAT_00879C00[i])
-                    GLI_fn_lFillSharedBuffersOfObject(GLI_g_a_hObjectsInList[i], GLI_g_a_hRadiositiesInList[i], DAT_00879C00[i]);
-            }
         }
+        GLI_fn_lCreateSharedBuffers(GLI_g_a_hObjectsInList, GLI_g_a_hRadiositiesInList, lNbObjects);
+        for (i = 0; i < lNbObjects; i++)
+            GLI_fn_lFillSharedBuffersOfObject(GLI_g_a_hObjectsInList[i], GLI_g_a_hRadiositiesInList[i]);
     }
 }
 
 /* 0x0050F710 */
-void GLI_fn_vAddObject(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+void GLI_fn_vAddObject(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfObject *d_hObjects, long *p_lNbObjects, long lMaxObjects)
 {
     long i;
 

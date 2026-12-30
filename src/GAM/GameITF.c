@@ -192,10 +192,8 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
         GLI_xInitGli();
         SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);
         VIDSPE_fn_vRestoreTexture();
-        GLI_fn_vCreateBuffersOfFamilies(0);
-        GLI_fn_vCreateBuffersOfSectors(0);
-        GLI_fn_vCreateBuffersOfFamilies((void *)1);
-        GLI_fn_vCreateBuffersOfSectors(1);
+        GLI_fn_vCreateBuffersOfFamilies();
+        GLI_fn_vCreateBuffersOfSectors();
         GLI_fn_vCreateBuffersOfGeometricObjects();
         GLI_vReloadTextures();
         switch (fn_eGetEngineMode())

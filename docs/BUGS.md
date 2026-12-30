@@ -70,6 +70,7 @@
 | 66 | `NET/netgameping.cpp`, ping of the arenas | The servers are looked up by name: of two arenas with one name the second is lost, with its memory. A ping that is given up takes its object away while its thread still uses it. | They are looked up by number; the end of the thread is waited for, 2 seconds at most. |
 | 67 | `NET/netgamedb*.cpp`, `netgamehostdb.cpp`, players' values in the data base | An answer without a row is read all the same; values shorter than their place are read on behind their end, both from the settings and from the answer; names and numbers without an end. | What is missing is 0, what is too long is cut. Without a row the player gets the default values. |
 | 68 | `NET/netgameconfig.cpp`, settings file of the library | Names and values of up to 1023 letters are copied into places of 128; an empty value (`Key=`) is cut from before its start on. | They keep their length; an empty value is empty. |
+| 69 | `GLI/Specif/PC_DrawObj.c`, buffers of the scenery | They are made in two passes, the second for objects with a mark that nothing sets: it only takes the memory of all points once more, unused and never given back. | One pass. |
 
 # Original bugs still open
 

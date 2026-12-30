@@ -45,8 +45,8 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ 
 void GLI_fn_vDrawColoredRectangle(float xLeft, float xRight, float xTop, float xBottom, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor);
 void GLI_fn_vDrawSegment(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct GLI_tdstMaterial_ *hMaterial, float xSize, struct GLD_tdstViewportAttributes_ *p_stVpt, float xAnimTime, long bFading, float xAlphaA, float xAlphaB);
 void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, float xU0, float xU1, float xV0, float xV1, struct GLI_tdstMaterial_ *hMaterial);
-void GLI_fn_vCreateBuffersOfSectors(long lPass);
-void GLI_fn_vCreateBuffersOfFamilies(void *p_vUnknown);
+void GLI_fn_vCreateBuffersOfSectors(void);
+void GLI_fn_vCreateBuffersOfFamilies(void);
 void GLI_vRemoveScissors(void);
 
 #endif

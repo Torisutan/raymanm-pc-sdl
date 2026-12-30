@@ -377,10 +377,8 @@ void fn_vInitLevelLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
     GLD_PC_fn_vRestartFrameTimer();
     AGO_g_iIndexOfClippedSprite = -1;
-    GLI_fn_vCreateBuffersOfFamilies(0);
-    GLI_fn_vCreateBuffersOfSectors(0);
-    GLI_fn_vCreateBuffersOfFamilies((void *)1);
-    GLI_fn_vCreateBuffersOfSectors(1);
+    GLI_fn_vCreateBuffersOfFamilies();
+    GLI_fn_vCreateBuffersOfSectors();
     GLI_fn_vCreateBuffersOfGeometricObjects();
     GLI_fn_vDoCompleteFadeOut(4);
 }
