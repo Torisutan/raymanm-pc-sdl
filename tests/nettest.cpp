@@ -902,6 +902,275 @@ static void fn_vLan(const tdBytes &r_oData)
     fn_vCompare(tdBytes(r_oData.begin() + 3, r_oData.end()), tdBytes(oNew.begin(), oNew.end()), 0, "another list message: first byte, size");
 }
 
+/* ---- the messages of the online service: into the queue, and what the callback gets ---- */
+
+static int         gs_iCallback;                /* message whose callback was called */
+static std::string gs_oArgs;                    /* its arguments, "|" behind each */
+
+static void fn_vArg(unsigned char uc) { gs_oArgs += std::to_string(uc) + "|"; }
+static void fn_vArg(unsigned short uw) { gs_oArgs += std::to_string(uw) + "|"; }
+static void fn_vArg(int i) { gs_oArgs += std::to_string(i) + "|"; }
+static void fn_vArg(char *sz) { gs_oArgs += std::string(sz) + "|"; }
+
+template <int iMessage, class... tdArgs> static void fn_vCallback(tdArgs... Args)
+{
+    int a_i[] = { 0, (fn_vArg(Args), 0)... };
+
+    (void)a_i;
+    gs_iCallback = iMessage;
+}
+
+/* value of a field: "i" number, "c" byte, "b" bytes, "sN" text for a place of N letters. As text; into the list if there is one */
+static std::string fn_oField(const std::string &r_oKind, int iField, clDataList *po_List)
+{
+    int  iValue = 1000 + iField;
+    char cValue = 1;
+
+    if (r_oKind[0] == 'i')
+    {
+        if (po_List)
+            po_List->fn_vAddBytes(&iValue, sizeof(iValue));
+        return std::to_string(iValue);
+    }
+    if (r_oKind[0] == 'c')
+    {
+        if (po_List)
+            po_List->fn_vAddBytes(&cValue, sizeof(cValue));
+        return "1";
+    }
+
+    std::string oText(r_oKind[0] == 'b' ? 40 : atoi(r_oKind.c_str() + 1) - 1, (char)('a' + iField));
+
+    if (po_List && r_oKind[0] == 'b')
+        po_List->fn_vAddBytes(oText.c_str(), (int)oText.size() + 1);
+    else if (po_List)
+        po_List->fn_vAddText(oText.c_str());
+    return oText;
+}
+
+static std::vector<std::string> fn_oWords(const char *sz)
+{
+    std::vector<std::string> oWords;
+
+    while (*sz)
+    {
+        size_t uiNb = strcspn(sz, " ");
+
+        oWords.push_back(std::string(sz, uiNb));
+        sz += uiNb;
+        sz += strspn(sz, " ");
+    }
+    return oWords;
+}
+
+static clOnlineClient *gs_poOnline;
+
+/*
+ * ucAnswer: 0, or NET_eGS_GSSUCCESS or NET_eGS_GSFAIL for the answer to iMessage. szFields: what the message holds. szArgs: what the
+ * callback gets: a field by its number, "R" the answer, "S" the size of the bytes, "-" not given. Fields from iOptional on may be missing.
+ */
+static void fn_vOnlineMessage(bool bLogin, int iMessage, unsigned char ucAnswer, const char *szFields, const char *szArgs, int iOptional = 99)
+{
+    std::vector<std::string> oFields = fn_oWords(szFields);
+    std::vector<std::string> oArgs = fn_oWords(szArgs);
+    int                      iNb = (int)oFields.size();
+    unsigned char            ucMessage = (unsigned char)iMessage;
+
+    /* case 0: whole; then with the end missing from each field on; then with each field of a wrong kind */
+    for (int iCase = 0; iCase <= 2 * iNb; iCase++)
+    {
+        int         iMissing = iCase > 0 && iCase <= iNb ? iCase - 1 : 99;
+        int         iWrong = iCase > iNb ? iCase - iNb - 1 : 99;
+        bool        bGood = iMissing >= iOptional && iWrong >= iOptional;
+        clDataList  oData, oAnswer;
+        std::string oExpected;
+
+        for (int i = 0; i < iNb && i < iMissing; i++)
+        {
+            if (i == iWrong && oFields[i][0] == 's')
+                oData.fn_vAddBytes("wrong", 5);
+            else if (i == iWrong)
+                oData.fn_vAddText("wrong");
+            else
+                fn_oField(oFields[i], i, &oData);
+        }
+        for (std::string &r_oArg : oArgs)
+        {
+            int i = atoi(r_oArg.c_str());
+
+            if (r_oArg == "R")
+                oExpected += std::to_string(ucAnswer) + "|";
+            else if (r_oArg == "S")
+                oExpected += "41|";
+            else if (r_oArg == "-")
+                oExpected += "-|";
+            else if (i == iMissing || i == iWrong)
+                oExpected += "|";
+            else
+                oExpected += fn_oField(oFields[i], i, NULL) + "|";
+        }
+        oAnswer.fn_vAddBytes(&ucMessage, 1);
+        oAnswer.fn_vAddList(&oData);
+
+        CCurMessage *po_Message = ucAnswer ? new CCurMessage(ucAnswer, &oAnswer) : new CCurMessage(ucMessage, &oData);
+        CMsgQueue   *po_Queue = bLogin ? gs_poOnline->m_poLoginQueue : &gs_poOnline->m_oSessionQueue;
+
+        gs_iCallback = 0;
+        gs_oArgs.clear();
+        po_Queue->fn_vAddMessage(po_Message);
+        if (bLogin)
+            gs_poOnline->fn_bUpdateLogin();
+        else
+            gs_poOnline->fn_bUpdateSession();
+        M_CHECK(po_Queue->m_oMessages.empty(), iMessage, iCase);
+        M_CHECK((gs_iCallback == iMessage) == bGood, iMessage, iCase);
+        if (bGood)
+        {
+            /* what is not given has no value: only its place counts */
+            std::string oGot;
+            size_t      uiPos = 0;
+
+            for (std::string &r_oArg : oArgs)
+            {
+                size_t uiEnd = gs_oArgs.find('|', uiPos);
+
+                oGot += (r_oArg == "-" ? "-" : gs_oArgs.substr(uiPos, uiEnd - uiPos)) + "|";
+                uiPos = uiEnd + 1;
+            }
+            if (oGot != oExpected)
+            {
+                fn_vError("another callback of an online message", iMessage, iCase);
+                printf("  %s\n  %s\n", oGot.c_str(), oExpected.c_str());
+            }
+        }
+        fn_vCount(bGood ? "online message" : "online message refused");
+    }
+}
+
+static void fn_vAddNumbers(CMsgQueue *po_Queue, unsigned char ucType, int i1, int i2)
+{
+    clDataList oData;
+
+    oData.fn_vAddBytes(&i1, sizeof(i1));
+    if (i2)
+        oData.fn_vAddBytes(&i2, sizeof(i2));
+    po_Queue->fn_vAddMessage(new CCurMessage(ucType, &oData));
+}
+
+/* an arena with a group in it that was joined and one that was only seen: when it goes, both are reported */
+static void fn_vTestArena(void)
+{
+    clOnlineSession *po_Session = gs_poOnline->m_poSession;
+    clDataList       oArena, oGroup, oAnswer;
+    int              iArena = 5000, iNbIds = 10, iGroup = 5001, iJoined = 5002;
+    unsigned char    ucJoin = NET_eGS_JOINSESSION;
+    CCurMessage     *po_Message;
+
+    oArena.fn_vAddBytes(&iArena, sizeof(iArena));
+    oArena.fn_vAddBytes(&iNbIds, sizeof(iNbIds));
+    oArena.fn_vAddText("arena");
+    oArena.fn_vAddText("no address");
+    gs_poOnline->m_oSessionQueue.fn_vAddMessage(new CCurMessage(NET_eGS_ARENANEW, &oArena));
+    M_CHECK(po_Session->fn_bArenaNewEvent(), 0, 0);
+    gs_poOnline->m_oSessionQueue.fn_vAddMessage(new CCurMessage(NET_eGS_ARENANEW, &oArena));
+    M_CHECK(!po_Session->fn_bArenaNewEvent(), 0, 0);        /* it is known */
+    M_CHECK(po_Session->m_poArena->fn_iGetArenaOf(5009) == iArena && po_Session->m_poArena->fn_iGetArenaOf(5010) == 0, 0, 0);
+    M_CHECK(po_Session->m_poArena->fn_bAddGroup(iGroup), 0, 0);
+    oGroup.fn_vAddBytes(&iJoined, sizeof(iJoined));
+    oAnswer.fn_vAddBytes(&ucJoin, 1);
+    oAnswer.fn_vAddList(&oGroup);
+    gs_poOnline->m_oSessionQueue.fn_vAddMessage(new CCurMessage(NET_eGS_GSSUCCESS, &oAnswer));
+    gs_poOnline->fn_bUpdateSession();
+    fn_vAddNumbers(&gs_poOnline->m_oSessionQueue, NET_eGS_ARENAREMOVED, iArena, 0);
+    M_CHECK(po_Session->fn_bArenaRemovedEvent(), 0, 0);
+
+    /* 44: the arena is gone */
+    po_Message = po_Session->fn_poReceive();
+    M_CHECK(po_Message && po_Message->m_ucType == NET_eGS_JOINFAILED, po_Message ? po_Message->m_ucType : 0, 0);
+    if (po_Message)
+    {
+        int iId = 0, iError = 0;
+
+        M_CHECK(po_Message->m_poData->fn_bGetBytes(&iId, 4, 0) && po_Message->m_poData->fn_bGetBytes(&iError, 4, 1), 0, 0);
+        M_CHECK(iId == iJoined && iError == 44, iId, iError);
+    }
+    delete po_Message;
+    po_Message = po_Session->fn_poReceive();
+    M_CHECK(po_Message && po_Message->m_ucType == NET_eGS_DELETEBASICGROUP, po_Message ? po_Message->m_ucType : 0, 0);
+    delete po_Message;
+    M_CHECK(po_Session->fn_poReceive() == NULL, 0, 0);
+    fn_vCount("arena");
+}
+
+static void fn_vTestOnline(void)
+{
+    static CConnection s_oConnection;
+    char               a16_cName[16] = "player";
+
+    gs_poOnline = new clOnlineClient;
+    gs_poOnline->m_poLogin->fn_bInit(&s_oConnection, gs_poOnline->m_poLoginQueue);
+    gs_poOnline->m_poSession->fn_bInit(&s_oConnection, &gs_poOnline->m_oSessionQueue, a16_cName);
+
+    clLoginCB   *po_Login = gs_poOnline->m_poLogin->m_poCallbacks;
+    clSessionCB *po_Session = gs_poOnline->m_poSession->m_poCallbacks;
+
+#define M_LOGIN(Name, NAME, ucAnswer, ...) po_Login->m_pf_v##Name = fn_vCallback<NET_eGS_##NAME>; fn_vOnlineMessage(true, NET_eGS_##NAME, ucAnswer, __VA_ARGS__)
+#define M_SESSION(Name, NAME, ucAnswer, ...) po_Session->m_pf_v##Name = fn_vCallback<NET_eGS_##NAME>; fn_vOnlineMessage(false, NET_eGS_##NAME, ucAnswer, __VA_ARGS__)
+    const unsigned char ucOk = NET_eGS_GSSUCCESS, ucFail = NET_eGS_GSFAIL;
+
+    M_LOGIN(PlayerInfo, PLAYERINFO, ucOk, "s11 s16 s33 s33 s65 s129 s129", "R 1 2 3 4 5 0 6 -");
+    M_LOGIN(PlayerInfo, PLAYERINFO, ucFail, "i", "R - - - - - - - 0");
+    M_LOGIN(JoinWaitModule, JOINWAITMODULE, ucOk, "s129 i", "R 0 1 -");
+    M_LOGIN(JoinWaitModule, JOINWAITMODULE, ucFail, "i", "R - - 0");
+    M_LOGIN(Login, LOGIN, ucOk, "", "R -");
+    M_LOGIN(Login, LOGIN, ucFail, "i", "R 0");
+    M_LOGIN(LoginWaitModule, LOGINWAITMODULE, ucOk, "", "R -");
+    M_LOGIN(LoginWaitModule, LOGINWAITMODULE, ucFail, "i", "R 0");
+    M_LOGIN(SystemPage, SYSTEMPAGE, 0, "i s1025", "0 1");
+    M_LOGIN(NewUserRequest, NEWUSERREQUEST, ucOk, "", "R -");
+    M_LOGIN(NewUserRequest, NEWUSERREQUEST, ucFail, "i", "R 0");
+    M_LOGIN(ModifyUser, MODIFYUSER, ucOk, "", "R -");
+    M_LOGIN(ModifyUser, MODIFYUSER, ucFail, "i", "R 0");
+
+    M_SESSION(BeginGame, BEGINGAME, ucOk, "i", "R - 0");
+    M_SESSION(BeginGame, BEGINGAME, ucFail, "i i", "R 0 1");
+    M_SESSION(BeginClientHostGame, BEGINCLIENTHOSTGAME, ucOk, "i s33 s33 s129 i", "R - 0 1 2 3 4");
+    M_SESSION(BeginClientHostGame, BEGINCLIENTHOSTGAME, ucFail, "i i", "R 0 1 - - - -");
+    M_SESSION(CreateSession, CREATESESSION, ucOk, "s33 i", "R - 0 1");
+    M_SESSION(CreateSession, CREATESESSION, ucFail, "i s33", "R 0 1 -");
+    M_SESSION(DeleteBasicGroup, DELETEBASICGROUP, 0, "i", "0");
+    M_SESSION(GroupData, GROUPDATA, 0, "i b", "0 1 S");
+    M_SESSION(GroupInfo, GROUPINFO, 0, "s33 i i i i i i s16 i s1024 s33", "0 1 2 3 4 5 6 7 8 9 10");
+    M_SESSION(JoinFailed, JOINFAILED, 0, "i i", "0 1");
+    M_SESSION(JoinSession, JOINSESSION, ucOk, "i", "R - 0");
+    M_SESSION(JoinSession, JOINSESSION, ucFail, "i i", "R 0 1");
+    M_SESSION(LoginSession, LOGINSESSION, ucOk, "", "R -");
+    M_SESSION(LoginSession, LOGINSESSION, ucFail, "i", "R 0");
+    M_SESSION(MasterChanged, MASTERCHANGED, 0, "i s16", "0 1");
+    M_SESSION(PlayerKick, PLAYERKICK, 0, "i s129 s33", "0 1 2");
+    M_SESSION(NewBasicGroup, NEWBASICGROUP, 0, "s33 i i i i i i s16 i s1024 s33 s1024", "0 1 2 3 4 5 6 7 8 9 10 11");
+    M_SESSION(Message183, MESSAGE183, 0, "i i", "0 1");
+    M_SESSION(JoinNew, JOINNEW, 0, "s16 i c", "0 1 2");
+    M_SESSION(JoinLeave, JOINLEAVE, 0, "s16 i", "0 1");
+    M_SESSION(FindGroup, FINDGROUP, 0, "s33 i", "1 0");
+    M_SESSION(SessionNew, SESSIONNEW, 0, "s33 i i i i i i s16 i s1024 s33", "0 1 3 4 5 6 7 8 9 10 2");
+    M_SESSION(UpdateSessionState, UPDATESESSIONSTATE, 0, "i i", "0 1");
+    M_SESSION(SessionRemove, SESSIONREMOVE, 0, "i", "0");
+    M_SESSION(Message147, MESSAGE147, ucOk, "i", "R - 0");
+    M_SESSION(Message147, MESSAGE147, ucFail, "i i", "R 0 1");
+    M_SESSION(StartGame, STARTGAME, 0, "i s129 i s129", "0 1 2 3", 3);
+    M_SESSION(UpdatePlayerPing, UPDATEPLAYERPING, 0, "s16 c i", "0 2 1");
+    M_SESSION(UpdateGroupPing, UPDATEGROUPPING, 0, "i c", "0 1");
+    M_SESSION(UpdateGroupSize, UPDATEGROUPSIZE, 0, "i i", "0 1");
+    M_SESSION(SetGroupSzData, SETGROUPSZDATA, ucOk, "i", "R - 0");
+    M_SESSION(SetGroupSzData, SETGROUPSZDATA, ucFail, "i i", "R 0 1");
+    M_SESSION(GroupSzData, GROUPSZDATA, 0, "i s1025", "0 1");
+#undef M_LOGIN
+#undef M_SESSION
+    fn_vTestArena();
+    delete gs_poOnline;
+}
+
 int main(void)
 {
     static char s_szLine[0x10000];
@@ -921,6 +1190,7 @@ int main(void)
     fn_vTestPing();
     fn_vTestData();
     fn_vTestMessages();
+    fn_vTestOnline();
 
     std::vector<std::string> oLines;
 

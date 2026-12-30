@@ -51,7 +51,8 @@ whichever of them is the host.
 
 runs `tests/nettest.cpp`, under a second: numbers, sections and texts of the bit buffers, then every packet of `tests/packets`
 taken apart by the game's own code and put together again, which must give the same bytes. Packets built by hand add what a race
-does not send: objects made while playing, deletion, chat, dead reckoning, small variables. Not checked there: what the game does
+does not send: objects made while playing, deletion, chat, dead reckoning, small variables. 
+The messages of the online service go through its queues: each whole, cut off and with fields of a wrong kind. Not checked there: what the game does
 with a message, and messages 2, 3 and 4 about players beyond the recordings.
 
     python -I tools/wintest.py build/clang/RaymanM.exe
