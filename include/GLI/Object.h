@@ -49,9 +49,6 @@ void GLI_xSendObjectToViewportWithLights(
     struct GEO_tdstGeometricObject_   *p_stObj,
     long                               lDrawModeMask);
 
-void GLI_vDoMaterialSelection(
-    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);
-
 void
     GLI_vDraw2DSprite ( GLD_tdstViewportAttributes *p_stVpt ,
                        MTH_tdxReal  xXPointA,
@@ -66,5 +63,3 @@ extern void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
 
 extern char g_GLI_bForceAAAColor;
 
-void GLI_xSendObjectElement(
-    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals);

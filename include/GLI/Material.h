@@ -44,8 +44,6 @@ long GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMaterial );
 
 void *GLI_pGetVisualMaterialForLetter(int c);
 
-void GLI_xRefreshAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial );
-
 struct GLI_tdstMaterial_;
 long GLI_Material_fn_lSetTextureOp(struct GLI_tdstMaterial_ *_hVisualMat, long _lIndex, long _lTextureOp);
 
