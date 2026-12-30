@@ -58,13 +58,13 @@ void TEX_vSetTextureTilingMode(GLI_tdstTexture *p_stTexture, int bTilingX, int b
 /* 0x00424CC0 */
 void TEX_vSetTextureLoadPriority(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
 {
-    p_stTexture->ucUnknown5 = ucValue;
+    p_stTexture->ucLoadPriority = ucValue;
 }
 
 /* 0x00424CD0 */
 void TEX_vSetTextureIsLightMap(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
 {
-    p_stTexture->ucUnknown6 = ucValue;
+    p_stTexture->ucIsLightMap = ucValue;
 }
 
 char GLI_g_szTexturesPath[260];   /* 0x00847240 */

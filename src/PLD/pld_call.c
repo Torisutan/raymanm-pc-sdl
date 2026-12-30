@@ -94,8 +94,8 @@ char *PLD_fn_szGetActorBankName(unsigned char ucId)
 typedef struct FIL_tdstFoundFile_
 {
     struct FIL_tdstFoundFile_ *p_stNext;
-    long lUnknown4;
-    long lUnknown8;
+    long lNotUsed4;
+    long lNotUsed8;
     char *szName;
 } FIL_tdstFoundFile;
 

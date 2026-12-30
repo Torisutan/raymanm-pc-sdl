@@ -94,6 +94,5 @@ void GAM_fn_vResetClipFixObject(GLD_tdstViewportAttributes* _p_stFixViewportAttr
     _p_stFixViewportAttr->dwClipLeftInPix = GAM_g_dwOldLeft;
     _p_stFixViewportAttr->dwClipBottomInPix = GAM_g_dwOldBottom;
     _p_stFixViewportAttr->dwClipRightInPix = GAM_g_dwOldRight;
-    GLI_vRemoveScissors();
 }
 

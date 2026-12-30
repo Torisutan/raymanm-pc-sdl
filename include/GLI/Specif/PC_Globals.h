@@ -38,7 +38,6 @@ extern void *GLI_gs_p_ConvertBufferMipMapping;
 
 extern unsigned long GLI_g_ulNumberOfLoadedTexture;
 
-extern long GLI_gs_lNumberOfTextureToCreate;
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 

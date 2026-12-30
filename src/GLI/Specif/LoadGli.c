@@ -29,8 +29,8 @@ static void fn_vLoadTexture(void *_p_vObject, MNC_tdxAddress _xAddress)
 
     p_stTexture->bIsAvailable = (int)MNC_fn_lRead(_xAddress + 0x00);
     p_stTexture->ucIsLoaded = MNC_fn_ucRead(_xAddress + 0x04);
-    p_stTexture->ucUnknown5 = MNC_fn_ucRead(_xAddress + 0x05);
-    p_stTexture->ucUnknown6 = MNC_fn_ucRead(_xAddress + 0x06);
+    p_stTexture->ucLoadPriority = MNC_fn_ucRead(_xAddress + 0x05);
+    p_stTexture->ucIsLightMap = MNC_fn_ucRead(_xAddress + 0x06);
     /* 0x08: p_vBitMap, p_vColorTable and p_stSpecParam, set when the texture is read */
     p_stTexture->ulTextureCaps = MNC_fn_ulRead(_xAddress + 0x14);
     p_stTexture->uwHeight = MNC_fn_uwRead(_xAddress + 0x18);
@@ -78,7 +78,7 @@ static void fn_vLoadMaterial(void *_p_vObject, MNC_tdxAddress _xAddress)
     MNC_fn_vLoad(&p_stMaterial->p_stActualAnimatedTExtureNode, _xAddress + 0x4C, &gs_stLoadAnimatedTextureNode, 1);
     p_stMaterial->uwNumberOfDisplayNode = MNC_fn_uwRead(_xAddress + 0x50);
     p_stMaterial->xActualDisplayTimeSinceStartOfLastTexture = MNC_fn_xRead(_xAddress + 0x54);
-    p_stMaterial->uwUnknown_58 = MNC_fn_uwRead(_xAddress + 0x58);
+    p_stMaterial->uwNotUsed58 = MNC_fn_uwRead(_xAddress + 0x58);
     p_stMaterial->uwFlags = MNC_fn_uwRead(_xAddress + 0x5A);
     p_stMaterial->ulCoefChangeCounter = MNC_fn_ulRead(_xAddress + 0x5C);
     p_stMaterial->ulMultiTextureType = MNC_fn_ulRead(_xAddress + 0x60);
@@ -127,7 +127,7 @@ static void fn_vLoadLight(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stLight->stZBuffer.xCoefY = MNC_fn_xRead(_xAddress + 0x90);
     /* 0x94: the light's own depth buffers are never in the files */
     MNC_fn_vReadFloats(&p_stLight->stColor, _xAddress + 0x9C, 4);
-    p_stLight->lUnknown_AC = MNC_fn_lRead(_xAddress + 0xAC);
+    p_stLight->lNotUsedAC = MNC_fn_lRead(_xAddress + 0xAC);
     p_stLight->bValid = MNC_fn_ucRead(_xAddress + 0xB0);
     p_stLight->ucObjectLighted = MNC_fn_ucRead(_xAddress + 0xB1);
     p_stLight->bIsPainting = MNC_fn_ucRead(_xAddress + 0xB2);

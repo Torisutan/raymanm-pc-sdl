@@ -10,7 +10,6 @@
 GLI_tdstDisplayMode  GLI_g_stRequestedDisplayMode;          /* 0x0084B680 */
 GLI_tdstDisplayMode  GLI_g_stDisplayMode;                /* 0x0084B690 */
 unsigned char        GLI_g_ucTrilinear;                   /* 0x0084B6A6 */
-float                GLI_g_xDisplayModeRatio;               /* 0x0084B6C0 */
 unsigned long        GLI_g_ulTimeOfLastFlip = 0;               /* 0x005C02AC */
 unsigned long        GLI_g_ulTimeOfFlip = 0;            /* 0x005C02B0 */
 unsigned char        GLI_g_ucHasWaitedForFlip = 0;               /* 0x005C02B4 */
@@ -101,7 +100,6 @@ void GLI_fn_vParseDisplayModeIni(char *p_szMode)
     char *p_cParse;
 
     GLI_g_stDisplayMode.bFullScreen = GLI_g_stRequestedDisplayMode.bFullScreen = (*p_szMode == '1');
-    GLI_g_xDisplayModeRatio = 1.0f;
     if ((p_cParse = strchr(p_szMode, '-')) != NULL)
     {
         GLI_g_stDisplayMode.lWidth = GLI_g_stRequestedDisplayMode.lWidth = atoi(p_cParse + 1);

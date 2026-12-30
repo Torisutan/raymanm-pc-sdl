@@ -234,8 +234,6 @@ void GLI_fn_vRefreshFogParams(void)
     }
 }
 
-unsigned char GLI_g_ucUnknown5AE861 = 0xFF;              /* 0x005AE861 */
-
 void GLI_fn_vEnableZWrite(void);
 
 /* 0x0041D3F0 */
@@ -249,9 +247,5 @@ long GLI_fn_lBeginWrite(void)
 void GLI_fn_vEnableZWrite(void)
 {
     GLI_g_stRenderStates.lZWriteEnable = 1;
-    GLI_g_ucUnknown5AE861 = 0xFF;
 }
 
-void GLI_vSetLensFlareRef(void *p_vRef)
-{
-}

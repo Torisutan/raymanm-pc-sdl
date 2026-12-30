@@ -16,7 +16,6 @@ long g_lTextureMode = 6;
 
 void                 *GLI_gs_p_ConvertBufferMipMapping;
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
-long                  GLI_gs_lNumberOfTextureToCreate;
 struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 unsigned long         GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 unsigned long         GLI_gsCurrentMemoryChannel;
@@ -370,8 +369,6 @@ void GLI_fn_vTextureError(GLI_tdstTexture *p_stTexture, long lError, char *szTex
     else
         Erm_fn_v_PrintErrMsg(szMessage, "Unknown texture name");
 }
-
-long gs_lNumberOfTextureToCreate;     /* 0x00845224 */
 
 /* Rayman Arena, end of 0x0040EBF0: a picture with alpha on or off is tested, not blended */
 static void GLI_fn_vSetAlphaTestOfMaterials(void)

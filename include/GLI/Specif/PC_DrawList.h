@@ -99,19 +99,6 @@ typedef struct GLI_tdstDrawList_
 
 #define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->p_TheZListe)
 
-typedef struct GLI_tdstDrawSprite_
-{
-    struct { unsigned long a5_ulUnknown[5]; struct GLI_tdstMaterial_ **p_hMaterial; } *p_stElement;
-    unsigned long a10_ulUnknown[10];
-} GLI_tdstDrawSprite;
-typedef struct GLI_tdstDrawSpriteList_
-{
-    GLI_tdstDrawSprite *d_stSprite;
-    short xNbSprites;
-    unsigned long ulUnknown08;
-    struct GEO_tdstGeometricObject_ *p_stObj;
-} GLI_tdstDrawSpriteList;
-
 typedef struct GLI_tdstDrawQuad_
 {
     char cType;

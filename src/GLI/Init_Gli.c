@@ -1,3 +1,4 @@
+#include "GLI/Cache.h"
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
 #include "GLI/Material.h"
@@ -25,7 +26,6 @@ long GLI_xIsGliInit(void)
 GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial; /* 0x008483A0 */
 #include "GLI/Specif/PC_DevInfo.h"
-long GLI_g_lUnknown84BF20;                        /* 0x0084BF20 */
 long GLI_g_lFirstInit = 1;                               /* 0x005AE62C */
 extern unsigned long GLI_g_ulFrameLength;
 void GLI_fn_vInitDrawing(unsigned long ulWidth, unsigned long ulHeight);
@@ -51,10 +51,9 @@ void GLI_xInitGli(void)
             GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
             GLI_BIG_GLOBALS->p_TheZListe = NULL;
             GLI_BIG_GLOBALS->p_stLightMapTexture = NULL;
-            GLI_g_lUnknown84BF20 = 0;
             GLI_xCreateMaterial(&gs_hDefaultMaterial);
             GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
-            GLI_vIniTextRead();
+            GLI_fn_vUnallocAllTextures();
             GLI_vInitWaterplaneModule();
             GLI_xInitMatrixStack();
         }

@@ -12,7 +12,6 @@ extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 *
 
 GLI_tdstSpriteVertex      GLI_g_a500_stQuadVertex[500];             /* 0x006152D4 */
 struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial = NULL;           /* 0x006152DC */
-long GLI_g_lMaxNbParticles = 10000;
 unsigned long GLI_g_ulNbParticlesToDisplay = 0;
 GLI_tdstSpriteVertex     *GLI_g_p_stNextQuad = GLI_g_a500_stQuadVertex;   /* 0x008451F0, the next quad: all but the colours */
 GLI_tdstSpriteVertex     *GLI_g_p_stNextQuadColor = GLI_g_a500_stQuadVertex;   /* 0x008451F4, the same: the colours */
@@ -20,23 +19,6 @@ unsigned long             GLI_g_ulNbQuadVertices;        /* 0x008451F8 */
 MTH3D_tdstVector          GLI_g_stQuadAxisY;             /* 0x00845200 */
 MTH3D_tdstVector          GLI_g_stQuadAxisX;             /* 0x00845210 */
 struct GLI_tdstCamera_   *GLI_g_p_stQuadCamera;          /* 0x0084521C */
-
-typedef struct GLI_tdstQuadGenerator_
-{
-    long  lUnknown00;
-    float xSizeX;
-    float xSizeY;
-} GLI_tdstQuadGenerator;
-
-typedef struct GLI_tdstQuadParticle_
-{
-    MTH3D_tdstVector stPosition;
-    long             lUnknown0C;
-    GEO_tdstColor    stColor;
-    unsigned char    ucState;
-    unsigned char    bNewStrip;
-    unsigned char    a18_ucUnknown22[18];
-} GLI_tdstQuadParticle;
 
 struct GLD_tdstViewportAttributes_ *GLI_g_p_stCurrentViewport; /* 0x00845220 */
 #define GLI_M_xRand(x, y) MTH_M_xRandom(x, y)
@@ -125,7 +107,6 @@ double GLI_fn_xGetDistanceToCamera(MTH3D_tdstVector *p_stVertex)
     xX = (double)stVertex.xX - stCamera.xX;
     xY = (double)stVertex.xY - stCamera.xY;
     xZ = (double)stVertex.xZ - stCamera.xZ;
-    GLI_g_lMaxNbParticles = 10000;
     GLI_g_ulNbParticlesToDisplay = 0;
     return MTH_M_xSqrt(xY * xY + xX * xX + xZ * xZ);
 }
@@ -155,7 +136,7 @@ long GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
 }
 
 /* 0x00425010 */
-void GLI_fn_vBeginParticleQuads(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lParam)
+void GLI_fn_vBeginParticleQuads(float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     MAT_tdstTransformation stInverse;
 
@@ -267,25 +248,25 @@ void GLI_fn_vSetQuadAxisAlongVector(MAT_tdstTransformation *p_stTransform, MTH3D
 }
 
 /* 0x00425540 */
-void GLI_fn_vDisplayParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayParticles(struct GLI_tdstMaterial_ *hMaterial, GLI_tdstParticle *d_stParticle, unsigned long ulNbParticles)
 {
     float xSizeX, xSizeY;
     unsigned long i;
 
-    xSizeX = p_stGenerator->xSizeX * 10.0f;
-    xSizeY = p_stGenerator->xSizeY * 10.0f;
+    xSizeX = hMaterial->stAmbient.xR * 10.0f;
+    xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
+    GLI_fn_vBeginParticleQuads(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
     for (i = 0; i < ulNbParticles; i++)
         GLI_fn_vAddParticleQuad(&d_stParticle[i].stPosition, &d_stParticle[i].stColor);
     GLI_fn_vFlushQuads();
 }
 
 /* 0x00425750 */
-void GLI_fn_vDisplayAnimatedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayAnimatedParticles(struct GLI_tdstMaterial_ *hMaterial, GLI_tdstParticle *d_stParticle, unsigned long ulNbParticles)
 {
     MAT_tdstTransformation stInverse;
     GEO_tdstColor stDiffuse;
@@ -297,7 +278,7 @@ void GLI_fn_vDisplayAnimatedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_
     long lRow;
     unsigned long ulColor, ulNbLayers, i;
 
-    GLI_xGetMaterialDiffuseCoef((struct GLI_tdstMaterial_ *)p_stGenerator, &stDiffuse);
+    GLI_xGetMaterialDiffuseCoef(hMaterial, &stDiffuse);
     ulPacked = (unsigned long)stDiffuse.xB;
     ulNbColumns = ulPacked & 0xFF;
     ulNbRows = (ulPacked >> 8) & 0xFF;
@@ -313,14 +294,14 @@ void GLI_fn_vDisplayAnimatedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_
     if (ulNbParticles == 0)
         return;
     ulFrame = (unsigned long)((double)g_ffFrameTime * 20.0f) % ulNbFrames;
-    xSizeX = p_stGenerator->xSizeX * 10.0f;
-    xSizeY = p_stGenerator->xSizeY * 10.0f;
+    xSizeX = hMaterial->stAmbient.xR * 10.0f;
+    xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
     GLI_fn_vSetQuadCamera(&stInverse, GLI_g_p_stCurrentViewport);
-    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
+    GLI_fn_vBeginParticleQuads(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
     xStepU = -xStepU;
     xStepV = -xStepV;
     ulNbLayers = GLI_g_ulNbParticleTextures;
@@ -379,7 +360,7 @@ void GLI_fn_vDisplayAnimatedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_
 }
 
 /* 0x00425C30 */
-void GLI_fn_vDisplayOrientedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayOrientedParticles(struct GLI_tdstMaterial_ *hMaterial, GLI_tdstParticle *d_stParticle, unsigned long ulNbParticles)
 {
     MAT_tdstTransformation stInverse;
     double xPositionX, xPositionY, xPositionZ;
@@ -391,14 +372,14 @@ void GLI_fn_vDisplayOrientedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_
 
     if (ulNbParticles == 0)
         return;
-    xSizeX = p_stGenerator->xSizeX * 10.0f;
-    xSizeY = p_stGenerator->xSizeY * 10.0f;
+    xSizeX = hMaterial->stAmbient.xR * 10.0f;
+    xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
     GLI_fn_vSetQuadCamera(&stInverse, GLI_g_p_stCurrentViewport);
-    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
+    GLI_fn_vBeginParticleQuads(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
     ulNbLayers = GLI_g_ulNbParticleTextures;
     xSumX = 0.0f;
     xSumY = 0.0f;
@@ -466,7 +447,7 @@ for (i = 0; i < ulNbParticles; i += ulNbLayers)
 }
 
 /* 0x00426090 */
-void GLI_fn_vDisplayAnimatedOrientedParticles(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vDisplayAnimatedOrientedParticles(struct GLI_tdstMaterial_ *hMaterial, GLI_tdstParticle *d_stParticle, unsigned long ulNbParticles)
 {
     MAT_tdstTransformation stInverse;
     GEO_tdstColor stDiffuse;
@@ -480,7 +461,7 @@ void GLI_fn_vDisplayAnimatedOrientedParticles(GLI_tdstQuadGenerator *p_stGenerat
     unsigned long j;
     long bNewStrip;
 
-    GLI_xGetMaterialDiffuseCoef((struct GLI_tdstMaterial_ *)p_stGenerator, &stDiffuse);
+    GLI_xGetMaterialDiffuseCoef(hMaterial, &stDiffuse);
     ulPacked = (unsigned long)stDiffuse.xB;
     ulNbColumns = ulPacked & 0xFF;
     ulNbRows = (ulPacked >> 8) & 0xFF;
@@ -496,14 +477,14 @@ void GLI_fn_vDisplayAnimatedOrientedParticles(GLI_tdstQuadGenerator *p_stGenerat
     if (ulNbParticles == 0)
         return;
     ulFrame = (unsigned long)((double)g_ffFrameTime * 20.0f) % ulNbFrames;
-    xSizeX = p_stGenerator->xSizeX * 10.0f;
-    xSizeY = p_stGenerator->xSizeY * 10.0f;
+    xSizeX = hMaterial->stAmbient.xR * 10.0f;
+    xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
     GLI_fn_vSetQuadCamera(&stInverse, GLI_g_p_stCurrentViewport);
-    GLI_fn_vBeginParticleQuads(p_stGenerator, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
+    GLI_fn_vBeginParticleQuads(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
     ulNbLayers = GLI_g_ulNbParticleTextures;
     xStepU = -xStepU;
     xStepV = -xStepV;
@@ -588,17 +569,15 @@ typedef struct GLI_tdstQuadTriangle_
 typedef struct GLI_tdstQuadBuffer_
 {
     unsigned long ulNbParticles;
-    unsigned long a3_ulUnknown04[3];
-    GLI_tdstQuadParticle a_stParticle[0x2000];
+    unsigned long a3_ulNotUsed[3];
+    GLI_tdstParticle a_stParticle[0x2000];
 } GLI_tdstQuadBuffer;
 
 extern struct IPO_tdstInstanciatedPhysicalObject_ *HIE_g_p_stCurrentIPO; /* 0x007D1168 */
 extern float GLI_g_a512_fLightMapTable[];                /* 0x0084B720 */
 extern unsigned char GLI_g_ucColorsOfVertices;              /* 0x0084B658 */
 long GLI_g_lParticlesAreAnimated = 0;
-long GLI_g_lNbParticlesOfElement = 0;
 long GLI_g_lParticlesAreOriented = 1;
-unsigned long GLI_g_ulTotalNbParticles = 0;
 unsigned long GLI_g_ulCurrentParticleTexture = 0;
 
 #define GLI_M_vRLIToColor(p_stDest, p_stSource, p_fTable) \
@@ -643,9 +622,9 @@ unsigned long GLI_g_ulCurrentParticleTexture = 0;
 /* 0x004266C0 */
 void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement)
 {
-    GLI_tdstQuadParticle a_stParticle[0x2000];
+    GLI_tdstParticle a_stParticle[0x2000];
     GLI_tdstQuadTriangle stTriangle;
-    GLI_tdstQuadParticle *d_stParticle;
+    GLI_tdstParticle *d_stParticle;
     GLI_tdstQuadBuffer *p_stBuffer;
     GLI_tdstQuadBuffer *p_stNewBuffer = NULL;
     MTH3D_tdstVector *d_stPoint;
@@ -670,7 +649,6 @@ void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement
     else
         hRLI = NULL;
     xDist = GLI_fn_xGetDistanceToCamera(d_stPoint);
-    GLI_g_lNbParticlesOfElement = 0;
     GLI_g_ulNbParticleTextures = 0;
     if (xDist > 5000.0f)
         return;
@@ -749,14 +727,13 @@ void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement
             p_stIndex++;
             p_stIndexUV++;
         }
-        GLI_fn_vMarkDoubleParticles((GLI_tdstParticle *)d_stParticle, ulNbParticles);
+        GLI_fn_vMarkDoubleParticles(d_stParticle, ulNbParticles);
         if (bStatic)
         {
             d_stParticle = p_stBuffer->a_stParticle;
             p_stNewBuffer->ulNbParticles = ulNbParticles;
         }
     }
-    GLI_g_ulTotalNbParticles += ulNbParticles;
     if ((float)xDist <= 40.0f)
         GLI_g_ulNbParticlesToDisplay = ulNbParticles;
     else
@@ -771,10 +748,10 @@ void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement
             {
                 GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
                 if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
-                    GLI_fn_vDisplayAnimatedOrientedParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
+                    GLI_fn_vDisplayAnimatedOrientedParticles(p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
             }
             else if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
-                GLI_fn_vDisplayOrientedParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
+                GLI_fn_vDisplayOrientedParticles(p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
         }
         else
         {
@@ -782,10 +759,10 @@ void GLI_fn_vDrawParticlesOfElement(GEO_tdstElementIndexedTriangles *p_stElement
             {
                 GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
                 if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
-                    GLI_fn_vDisplayAnimatedParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
+                    GLI_fn_vDisplayAnimatedParticles(p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
             }
             else if (GLI_g_ulNbParticlesToDisplay && GLI_g_ulNbParticlesToDisplay > GLI_g_ulCurrentParticleTexture)
-                GLI_fn_vDisplayParticles((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
+                GLI_fn_vDisplayParticles(p_stElement->hVisualMaterial, &d_stParticle[GLI_g_ulCurrentParticleTexture], GLI_g_ulNbParticlesToDisplay - GLI_g_ulCurrentParticleTexture);
         }
     }
     GLI_g_ucColorsOfVertices = 0;

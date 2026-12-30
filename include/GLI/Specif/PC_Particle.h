@@ -8,9 +8,12 @@
 typedef struct GLI_tdstParticle_
 {
     MTH3D_tdstVector stPosition;
-    unsigned char    a20_ucUnknownC[20];
+    long             lNotUsed0C;
+    GEO_tdstColor    stColor;
     unsigned char    ucState;
-    unsigned char    a19_ucUnknown21[19];
+    unsigned char    bNewStrip;
+    MTH3D_tdstVector stNormal;
+    long             lNotUsed30;
 } GLI_tdstParticle;
 
 typedef struct GLI_tdstClipTriangle_
@@ -31,7 +34,7 @@ typedef struct GLI_tdstNoiseVertex_
     unsigned char ucState;
     unsigned char bNewStrip;
     MTH3D_tdstVector stNormal;
-    long lUnknown30;
+    long lNotUsed30;
 } GLI_tdstNoiseVertex;
 
 struct GEO_tdstElementIndexedTriangles_;

@@ -82,7 +82,6 @@ void GLI_vSetTextureMode(char *sMode);
 long GLI_lGetTextureMode();
 void GLI_xCreateTexture ( struct GLI_tdstTexture_ **h_stTexture );
 void GLI_xLoadTextureHeader(struct GLI_tdstTexture_ **h_stTexture, GLD_tdstDeviceAttributes *p_stDev,char *d_ucFileName, long  lTextureCaps, long  lTextureQuality);
-void GLI_vIniTextRead( void );
 void GLI_vComputeTextures( void );
 void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel);

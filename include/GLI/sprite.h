@@ -14,7 +14,6 @@ struct stLensFlareTab_ {
 
 extern tdstLensFlareTab g_stLensFlare;
 
-void GLI_vSetLensFlareRef ( void *p_vRef ) ;
 char GLI_cRegisterLensFlare (void *p_vRef) ;
 void GLI_vUnregisterLensFlare(void *p_vRef) ;
 long GLI_lLensFlareExist(void *p_vRef) ;

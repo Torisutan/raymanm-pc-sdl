@@ -10,8 +10,8 @@ typedef struct GLI_tdstTexture_
 {
     int            bIsAvailable;
     unsigned char  ucIsLoaded;
-    unsigned char  ucUnknown5;
-    unsigned char  ucUnknown6;
+    unsigned char  ucLoadPriority;
+    unsigned char  ucIsLightMap;
 
     void          *p_vBitMap;
     void          *p_vColorTable;

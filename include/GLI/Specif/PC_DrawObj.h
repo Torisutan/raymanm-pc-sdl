@@ -47,6 +47,5 @@ void GLI_fn_vDrawSegment(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVecto
 void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, float xU0, float xU1, float xV0, float xV1, struct GLI_tdstMaterial_ *hMaterial);
 void GLI_fn_vCreateBuffersOfSectors(void);
 void GLI_fn_vCreateBuffersOfFamilies(void);
-void GLI_vRemoveScissors(void);
 
 #endif

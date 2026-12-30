@@ -24,7 +24,6 @@ ACP_tdxHandleOfMaterial  GLI_g_hFadeMaterial;              /* 0x00847AB4 */
 long GLI_fn_lCreateShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short xElement);
 void GLI_fn_vFreeBuffersOfElement(ACP_tdxHandleOfObject hObject, short xElement);
 void GLI_fn_vSendElement(short xElement);
-long              GLI_g_lUnknown5AE7FC = 100;            /* 0x005AE7FC */
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 long GLI_fn_lFreeShadowBuffersOfObject(ACP_tdxHandleOfObject hObject);
 
@@ -142,7 +141,7 @@ extern struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[300];
 extern long gs_CurrentNumberOfLightInViewport;
 
 long GLI_fn_lSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam);
-void GLI_fn_vDrawIndexedSprites(GLI_tdstDrawSpriteList *p_stList);
+void GLI_fn_vDrawIndexedSprites(GEO_tdstElementSprite *p_stList);
 GLI_tdstDrawMatrix GLI_g_stIdentityMatrix =        /* 0x005AE798 */
 {
     {
@@ -161,7 +160,6 @@ unsigned long GLI_g_ulFirstSpriteVertexToDraw = 0;                 /* 0x00611244
 GLI_tdstSpriteVertex GLI_g_a_stSpriteVertex[4000];     /* 0x008475A8 */
 struct GLI_tdstMaterial_ *GLI_g_hMaterialOfSpriteVertices = NULL;         /* 0x0061123C */
 unsigned char GLI_g_ucColorsOfVertices;                     /* 0x0084B658 */
-struct GLI_tdstTexture_ *GLI_g_p_stTextureOfSpriteVertices = NULL;                    /* 0x00611240 */
 
 extern unsigned char GLI_g_ucBuffersOfFamilies;                       /* 0x00879BF4 */
 
@@ -951,7 +949,11 @@ void GLI_fn_vUpdateBuffersOfElement(short xElement, ACP_tdxHandleOfObject hObjec
 }
 
 /* 0x00412F60 */
-void GLI_fn_vResetColorsOfElement(ACP_tdxIndex xElement, ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, long lUnknown) { hObject->xNbElements = hObject->xNbElements; }
+void GLI_fn_vResetColorsOfElement(ACP_tdxIndex xElement, ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI)
+{
+    hObject->xNbElements = hObject->xNbElements;
+}
+
 void GLI_vResetVertexColorsForIPO(IPO_tdxHandleToInstanciatedPhysicalObject hIPO)
 {
     ACP_tdxHandleOfObject hObject;
@@ -968,7 +970,7 @@ void GLI_vResetVertexColorsForIPO(IPO_tdxHandleToInstanciatedPhysicalObject hIPO
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            GLI_fn_vResetColorsOfElement(xElement, hObject, hRLI, 1);
+            GLI_fn_vResetColorsOfElement(xElement, hObject, hRLI);
             break;
         }
     }
@@ -1101,8 +1103,8 @@ void GLI_xSendObjectElement(long lParam2, struct GLD_tdstViewportAttributes_ *p_
         case GEO_C_xElementSprites:
         {
             GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals;
-            GLI_tdstDrawSpriteList *p_stList;
-            GLI_tdstDrawSprite *p_stSprite, *p_stEnd;
+            GEO_tdstElementSprite *p_stList;
+            GEO_tdstIndexedSprite *p_stSprite, *p_stEnd;
             GLI_tdstDrawMatrix stMatrix;
             MAT_tdstTransformation *p_stCamMatrix;
             unsigned char bFirst;
@@ -1113,21 +1115,21 @@ void GLI_xSendObjectElement(long lParam2, struct GLD_tdstViewportAttributes_ *p_
             p_stGlobals = GLI_BIG_GLOBALS;
             bFirst = 1;
             bFirstSend = 1;
-            p_stList = (GLI_tdstDrawSpriteList *)p_stGlobals->p_stObj->d_stListOfElements[i];
+            p_stList = (GEO_tdstElementSprite *)p_stGlobals->p_stObj->d_stListOfElements[i];
             lSavedMask = p_stGlobals->lDrawModeMask;
             p_stGlobals->lDrawModeMask &= ~0x400;
-            p_stSprite = p_stList->d_stSprite;
+            p_stSprite = p_stList->d_stListOfSprites;
             p_stEnd = p_stSprite + p_stList->xNbSprites;
             for (; p_stSprite != p_stEnd; p_stSprite++)
             {
-                p_stGlobals->hCurrentMaterial = *p_stSprite->p_stElement->p_hMaterial;
+                p_stGlobals->hCurrentMaterial = *p_stSprite->hSprite->d_hMaterial;
                 GLI_vDoMaterialSelection();
                 if (p_stGlobals->lClippingModeMask & 0x8000)
                 {
                     if (bFirstSend)
                     {
                         GLI_fn_vAddMatrixToViewingList((GLI_tdstDrawMatrix *)&g_p_stCurrentMatrix->stTransformMatrix);
-                        p_stList->p_stObj = p_stGlobals->p_stObj;
+                        p_stList->p_stOwnerObject = p_stGlobals->p_stObj;
                         GLI_fn_vAddElementToViewingList(p_stList, 3);
                         bFirstSend = 0;
                     }
@@ -1260,7 +1262,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
             break;
         case 3:
             *(GLI_tdstDrawMatrix *)p_stGlobals->a4_a4_fWorldMatrix = *p_stElement->p_stMatrix;
-            GLI_fn_vDrawIndexedSprites((GLI_tdstDrawSpriteList *)p_stElement->p_vElement);
+            GLI_fn_vDrawIndexedSprites((GEO_tdstElementSprite *)p_stElement->p_vElement);
             break;
         case 1:
             GLI_BIG_GLOBALS->hCurrentMaterial = *(struct GLI_tdstMaterial_ **)p_stElement->p_vElement;
@@ -1284,24 +1286,24 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 }
 
 /* 0x00413910 */
-void GLI_fn_vDrawIndexedSprites(GLI_tdstDrawSpriteList *p_stList)
+void GLI_fn_vDrawIndexedSprites(GEO_tdstElementSprite *p_stList)
 {
     GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals = GLI_BIG_GLOBALS;
-    GLI_tdstDrawSprite *p_stSprite, *p_stEnd;
+    GEO_tdstIndexedSprite *p_stSprite, *p_stEnd;
     GLI_tdstDrawMatrix stMatrix;
     MAT_tdstTransformation *p_stCamMatrix;
     unsigned char bFirst = 1;
     long lSavedMask;
     double xScale;
 
-    p_stGlobals->p_stObj = p_stList->p_stObj;
+    p_stGlobals->p_stObj = p_stList->p_stOwnerObject;
     lSavedMask = p_stGlobals->lDrawModeMask;
     p_stGlobals->lDrawModeMask &= ~0x400;
-    p_stSprite = p_stList->d_stSprite;
+    p_stSprite = p_stList->d_stListOfSprites;
     p_stEnd = p_stSprite + p_stList->xNbSprites;
     for (; p_stSprite != p_stEnd; p_stSprite++)
     {
-        p_stGlobals->hCurrentMaterial = *p_stSprite->p_stElement->p_hMaterial;
+        p_stGlobals->hCurrentMaterial = *p_stSprite->hSprite->d_hMaterial;
         GLI_fn_vBeginDrawState();
         GLI_vDoMaterialSelection();
         if (p_stGlobals->lClippingModeMask & 0x8000)
@@ -1743,8 +1745,6 @@ float GLI_fn_xGetGlobalAlpha(void)
     return GLI_BIG_GLOBALS->xGlobalAlpha;
 }
 
-long GLI_g_lSpriteMaterialUnknown68;                     /* 0x00611240 */
-
 /* 0x00415A70 */
 void GLI_fn_vDoMaterialSelectionForSorting(void)
 {
@@ -1957,7 +1957,6 @@ void GLI_vSetModifierIntensity(long lParam1, long lParam2)
     if (GLI_BIG_GLOBALS->lModifierMulIntensity != lParam1 || GLI_BIG_GLOBALS->lModifierAddIntensity != lParam2)
     {
         GLI_BIG_GLOBALS->lModifierMulIntensity = lParam1;
-        GLI_g_lUnknown5AE7FC = lParam1;
         GLI_BIG_GLOBALS->lModifierAddIntensity = lParam2;
     }
 }
@@ -2020,7 +2019,6 @@ void GLI_fn_vReserveSpriteVertices(long lNumberOfVertices)
             return;
         GLI_vEndWorldSprites();
         GLI_g_hMaterialOfSpriteVertices = GLI_BIG_GLOBALS->hCurrentMaterial;
-        GLI_g_p_stTextureOfSpriteVertices = GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture;
     }
     else
     {
@@ -4363,6 +4361,3 @@ void GLI_fn_vAddObject(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfObject *d_h
     }
 }
 
-void GLI_vRemoveScissors(void)
-{
-}

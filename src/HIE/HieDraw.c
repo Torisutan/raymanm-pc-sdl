@@ -178,7 +178,6 @@ extern long gs_CurrentNumberOfLightInViewport;
 
 extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
 extern long GLI_g_CurrentSkinIndex;
-long GLI_g_lUnknown5C0250 = 0;
 
 /* 0x00409DC0 */
 void HIE_fn_vSendCharacterToViewport
@@ -626,7 +625,6 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     struct IPO_tdstInstanciatedPhysicalObject_ *hIPO;
     ACP_tdxHandleToRadiosity hRLI;
 
-    GLI_vSetLensFlareRef(_hSprObj);
     HIE_g_p_stCurrentIPO = NULL;
     HIE_g_lCurrentDisplayPriority = 0;
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
@@ -710,9 +708,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     }
     else if (ulType & 0x80000)
     {
-        GLI_g_lUnknown5C0250 = 1;
         GLI_xSendObjectToViewportWithLights(_hVpt, *(ACP_tdxHandleOfObject *)HIE_fn_hGetSuperObjectObject(_hSprObj), _lDrawMask);
-        GLI_g_lUnknown5C0250 = 0;
     }
 
     GLI_vSetGlobalAlpha( fGlobalAlphaTemp );
