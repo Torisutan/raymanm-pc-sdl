@@ -297,7 +297,10 @@ int CGameClient::fn_iNewPlayerEvent(const unsigned char *p_ucData, int iSize)
         return -8;
 
     unsigned short uwId = *(unsigned short *)p_ucData;
-    const char    *szName = (const char *)p_ucData + 2;
+    char           szName[17];
+
+    memcpy(szName, p_ucData + 2, 16);
+    szName[16] = 0;
 
     m_oPlayers.fn_bAdd(szName, uwId);
     if (m_pfnNewPlayer && uwId)

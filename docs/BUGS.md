@@ -60,6 +60,7 @@
 | 56 | `NET/netsession.cpp` `NET_fn_fGetReceiveRate`, `NET_fn_cGetRepeatedPercent`, `NET_fn_fGetSendRate`, asked by the scripts of 16 levels | The session is taken for a client's. The host's is of another class: numbers are read from, and written to, whatever lies in those places of the server. | The client's session is asked, on the host the one it has for itself, as for the ping; the rates start with 0. |
 | 57 | `NET/netsharedserver.cpp` `fn_vReadSection`, a changed variable that reaches the host | The list of sections has one more entry that marks the end. Its number passes the test, and the size is taken from behind the list. | The end is no section: the message is refused like any other wrong number. |
 | 58 | `NET/netgamelan.cpp` `fn_bReadList`, a packet of the LAN list | The size written in the packet is believed: with a wrong one, whatever lies behind the received bytes is read as well, or a negative number of bytes. Any program on the LAN can send such a packet. | The size is compared with the bytes received; a packet that does not fit is refused. |
+| 59 | `NET/netgamehost.cpp` `fn_bRegisterPlayer`, `netgameplayers.cpp` `fn_iNewPlayerEvent`, name of a player | A name of 16 letters is allowed but fills its place in the message, so it has no end: host and players read on behind it and copy too much. | The host cuts the name to 15 letters, a player ends it after 16. |
 
 # Original bugs still open
 

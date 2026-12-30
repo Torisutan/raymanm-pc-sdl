@@ -290,6 +290,7 @@ bool clGameModule::fn_bRegisterPlayer(unsigned short uwPlayer, const char *p_cDa
     else
         return false;
     memcpy(szName, p_cData, sizeof(szName));
+    szName[sizeof(szName) - 1] = 0;
     bExpected = fn_bIsExpected(szName);
     if (!FUN_00567AC0())
         bExpected = true;
