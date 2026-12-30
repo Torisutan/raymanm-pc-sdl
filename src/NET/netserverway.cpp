@@ -28,18 +28,18 @@ void CServerWay::fv_vOpen(CSession *po_Session)
     CWay::fv_vOpen(po_Session);
     if (m_bOnline)
     {
-        if (!FUN_0055B9D0(m_oGame.c_str(), m_oSessionName.c_str(), m_iSession, m_oAddress.c_str(), m_iPort, true, m_oMaster.c_str(), m_iMasterPort))
+        if (!NET_fn_bModuleStartForArena(m_oGame.c_str(), m_oSessionName.c_str(), m_iSession, m_oAddress.c_str(), m_iPort, true, m_oMaster.c_str(), m_iMasterPort))
             NET_fn_vThrowError("InitializeGame() failed");
     }
     else
-        m_iPort = FUN_0055BA30(m_oGame.c_str(), m_oSessionName.c_str(), m_oAddress.c_str(), 41500, 90, 0, 0, 1, 0);
+        m_iPort = NET_fn_uwModuleStart(m_oGame.c_str(), m_oSessionName.c_str(), m_oAddress.c_str(), 41500, 90, 0, 0, 1, 0);
 }
 
 /* 0x0054D720 */
 void CServerWay::fv_vClose(void)
 {
     std::clog << "Stopping...\n";
-    FUN_0055BAC0();
+    NET_fn_bModuleStop();
     std::clog << "Stopped.\n";
     FUN_004A3EB0();
 }
@@ -60,9 +60,9 @@ void CServerWay::fv_vUpdate(void)
     unsigned long  ulNbBytes;
     unsigned char *p_ucData;
 
-    if (!FUN_0055BAA0())
+    if (!NET_fn_bModuleUpdate())
         NET_fn_vThrowError("GameEngine() failed");
-    while ((p_ucData = FUN_0055BBA0(&uwPlayer, &ucType, &ulNbBytes)) != NULL)
+    while ((p_ucData = NET_fn_p_ucModuleGetMessage(&uwPlayer, &ucType, &ulNbBytes)) != NULL)
     {
         if (uwPlayer == 0)
         {
@@ -82,7 +82,7 @@ void CServerWay::fv_vUpdate(void)
 
             fn_vReceive(uwPlayer, &oBits);
         }
-        FUN_0055BBC0(p_ucData);
+        NET_fn_vModuleFreeMessage(p_ucData);
     }
 }
 
@@ -91,7 +91,7 @@ void CServerWay::fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits)
 {
     unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055BB40(1, ulPlayer, 4, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
+    NET_fn_bModuleSendToPlayer(1, ulPlayer, 4, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }
 
 /* 0x0054D860 */
@@ -99,13 +99,13 @@ void CServerWay::fv_vSendGuaranteedTo(unsigned long ulPlayer, CBitWriter *po_Bit
 {
     unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055BB40(1, ulPlayer, 1, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
+    NET_fn_bModuleSendToPlayer(1, ulPlayer, 1, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }
 
 /* 0x0054D890 */
 void CServerWay::fv_vRemoveClient(unsigned long ulPlayer)
 {
-    FUN_0055BB10(ulPlayer);
+    NET_fn_bModuleRemovePlayer(ulPlayer);
 }
 
 /* 0x0054D8A0 */
@@ -114,7 +114,7 @@ void CServerWay::fn_vClientJoined(unsigned long ulPlayer)
     unsigned long ulId = 0;
     char          szName[64];
 
-    for (int iPlayer = 1; FUN_0055BAF0(iPlayer, szName, (unsigned short *)&ulId); iPlayer++)
+    for (int iPlayer = 1; NET_fn_bModuleGetPlayer(iPlayer, szName, (unsigned short *)&ulId); iPlayer++)
     {
         if ((unsigned short)ulId == (unsigned short)ulPlayer)
             break;

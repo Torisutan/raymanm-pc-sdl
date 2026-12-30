@@ -179,7 +179,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     - [ ] names and clean-up: the library (`netgame*`):
       - [x] names: sockets, connections, messages, data
       - [x] clean-up of these
-      - [ ] host, players, LAN list
+      - [x] names: host, players, LAN list
+      - [ ] clean-up of these
       - [ ] online: login, session, arena, lobby, data base, share, ping
   - [ ] then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, the small ones
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart

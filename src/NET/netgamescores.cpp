@@ -27,7 +27,7 @@ clScore::~clScore()
 }
 
 /* 0x00560FD0 */
-void clScore::FUN_00560FD0(const char *p_cData, int iSize)
+void clScore::fn_vSet(const char *p_cData, int iSize)
 {
     if (iSize == m_iSize)
     {
@@ -63,7 +63,7 @@ clPlayerInfo::clPlayerInfo(unsigned short uwId, const char *szName)
 }
 
 /* 0x005611A0 */
-bool clPlayerInfo::FUN_005611A0(unsigned short uwId, const char *p_cData, int iSize)
+bool clPlayerInfo::fn_bSetScore(unsigned short uwId, const char *p_cData, int iSize)
 {
     bool bFound = false;
 
@@ -71,7 +71,7 @@ bool clPlayerInfo::FUN_005611A0(unsigned short uwId, const char *p_cData, int iS
     {
         if ((*oIt)->m_uwId == uwId || uwId == 0)
         {
-            (*oIt)->FUN_00560FD0(p_cData, iSize);
+            (*oIt)->fn_vSet(p_cData, iSize);
             bFound = true;
         }
     }
@@ -81,7 +81,7 @@ bool clPlayerInfo::FUN_005611A0(unsigned short uwId, const char *p_cData, int iS
 }
 
 /* 0x00561240 */
-bool clPlayerInfo::FUN_00561240(unsigned short uwId)
+bool clPlayerInfo::fn_bRemoveScore(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -95,7 +95,7 @@ bool clPlayerInfo::FUN_00561240(unsigned short uwId)
 }
 
 /* 0x00561280 */
-char *clPlayerInfo::FUN_00561280(int *p_iSize)
+char *clPlayerInfo::fn_p_cGetAgreedScore(int *p_iSize)
 {
     char    *p_cData = NULL;
     iterator oIt;
@@ -134,9 +134,9 @@ clScoreList::clScoreList(void)
 }
 
 /* 0x005614A0 */
-bool clScoreList::FUN_005614A0(unsigned short uwId, const char *szName)
+bool clScoreList::fn_bAddPlayer(unsigned short uwId, const char *szName)
 {
-    clPlayerInfo *po_Info = FUN_005616C0(uwId);
+    clPlayerInfo *po_Info = fn_poFindPlayer(uwId);
 
     if (po_Info == NULL)
     {
@@ -150,9 +150,9 @@ bool clScoreList::FUN_005614A0(unsigned short uwId, const char *szName)
 }
 
 /* 0x00561530 */
-bool clScoreList::FUN_00561530(unsigned short uwId)
+bool clScoreList::fn_bPlayerLeft(unsigned short uwId)
 {
-    clPlayerInfo *po_Info = FUN_005616C0(uwId);
+    clPlayerInfo *po_Info = fn_poFindPlayer(uwId);
 
     if (po_Info)
     {
@@ -164,7 +164,7 @@ bool clScoreList::FUN_00561530(unsigned short uwId)
         for (iterator oIt = begin(); oIt != end(); ++oIt)
         {
             if ((*oIt)->m_uwId != uwId)
-                (*oIt)->FUN_00561240(uwId);
+                (*oIt)->fn_bRemoveScore(uwId);
         }
         FUN_00402EA0();
         return true;
@@ -173,17 +173,17 @@ bool clScoreList::FUN_00561530(unsigned short uwId)
 }
 
 /* 0x005615B0 */
-bool clScoreList::FUN_005615B0(unsigned short uwPlayer, unsigned short uwId, const char *p_cData, int iSize)
+bool clScoreList::fn_bSetScore(unsigned short uwPlayer, unsigned short uwId, const char *p_cData, int iSize)
 {
-    clPlayerInfo *po_Info = FUN_005616C0(uwPlayer);
+    clPlayerInfo *po_Info = fn_poFindPlayer(uwPlayer);
 
     if (po_Info)
-        return po_Info->FUN_005611A0(uwId, p_cData, iSize);
+        return po_Info->fn_bSetScore(uwId, p_cData, iSize);
     return false;
 }
 
 /* 0x005615E0 */
-bool clScoreList::FUN_005615E0(void)
+bool clScoreList::fn_bEmpty(void)
 {
     iterator oIt = begin();
 
@@ -193,7 +193,7 @@ bool clScoreList::FUN_005615E0(void)
 }
 
 /* 0x00561610 */
-char *clScoreList::FUN_00561610(char *szName, int *p_iSize)
+char *clScoreList::fn_p_cGetFinishedPlayer(char *szName, int *p_iSize)
 {
     iterator oIt = begin();
     int      iTime = time(NULL);
@@ -204,7 +204,7 @@ char *clScoreList::FUN_00561610(char *szName, int *p_iSize)
         {
             strcpy(szName, (*oIt)->m_a16_cName);
 
-            char *p_cData = (*oIt)->FUN_00561280(p_iSize);
+            char *p_cData = (*oIt)->fn_p_cGetAgreedScore(p_iSize);
 
             erase(oIt);
             return p_cData;
@@ -214,17 +214,17 @@ char *clScoreList::FUN_00561610(char *szName, int *p_iSize)
 }
 
 /* 0x00561690 */
-char *clScoreList::FUN_00561690(unsigned short uwId, int *p_iSize)
+char *clScoreList::fn_p_cGetScore(unsigned short uwId, int *p_iSize)
 {
-    clPlayerInfo *po_Info = FUN_005616C0(uwId);
+    clPlayerInfo *po_Info = fn_poFindPlayer(uwId);
 
     if (po_Info)
-        return po_Info->FUN_00561280(p_iSize);
+        return po_Info->fn_p_cGetAgreedScore(p_iSize);
     return NULL;
 }
 
 /* 0x005616C0 */
-clPlayerInfo *clScoreList::FUN_005616C0(unsigned short uwId)
+clPlayerInfo *clScoreList::fn_poFindPlayer(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {

@@ -1,107 +1,107 @@
 #include "NET/netgamehost.hpp"
 #include "NET/netgamehostapi.hpp"
 
-CUnknown0055BC50 *g_poUnknown00766214;
+clGameModule *NET_g_poGameModule;
 
 /* 0x0055B960 */
-void FUN_0055B960(unsigned char ucReason, const char *szReason)
+void NET_fn_vModuleArenaRefused(unsigned char ucReason, const char *szReason)
 {
-    if (g_poUnknown00766214)
-        g_poUnknown00766214->FUN_0055D030(ucReason, szReason);
+    if (NET_g_poGameModule)
+        NET_g_poGameModule->fn_vArenaRefused(ucReason, szReason);
 }
 
 /* 0x0055B980 */
-void FUN_0055B980(void)
+void NET_fn_vModuleArenaLost(void)
 {
-    if (g_poUnknown00766214)
-        g_poUnknown00766214->FUN_0055D0A0();
+    if (NET_g_poGameModule)
+        NET_g_poGameModule->fn_vArenaLost();
 }
 
 /* 0x0055B990 */
-void FUN_0055B990(const char *szName)
+void NET_fn_vModuleExpectPlayer(const char *szName)
 {
-    if (g_poUnknown00766214)
-        g_poUnknown00766214->FUN_0055D110(szName);
+    if (NET_g_poGameModule)
+        NET_g_poGameModule->fn_vExpectPlayer(szName);
 }
 
 /* 0x0055B9B0 */
-void FUN_0055B9B0(const char *szMaster)
+void NET_fn_vModuleSetMaster(const char *szMaster)
 {
-    if (g_poUnknown00766214)
-        g_poUnknown00766214->FUN_0055D0C0(szMaster);
+    if (NET_g_poGameModule)
+        NET_g_poGameModule->fn_vSetMaster(szMaster);
 }
 
 /* 0x0055B9D0 */
-bool FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, bool bMessages, const char *szUnknown6, int iUnknown7)
+bool NET_fn_bModuleStartForArena(const char *szGame, const char *szName, int iId, const char *szArenaAddress, int iArenaPort, bool bMessages, const char *szConfig, int iIdOffset)
 {
-    CUnknown0055BC50 *po_New = new CUnknown0055BC50(szUnknown0, szUnknown1, iUnknown2, szUnknown3, iUnknown4, bMessages, szUnknown6, iUnknown7);
+    clGameModule *po_New = new clGameModule(szGame, szName, iId, szArenaAddress, iArenaPort, bMessages, szConfig, iIdOffset);
 
-    g_poUnknown00766214 = po_New;
+    NET_g_poGameModule = po_New;
     return true;
 }
 
 /* 0x0055BA30 */
-unsigned short FUN_0055BA30(const char *szUnknown0, const char *szUnknown1, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8)
+unsigned short NET_fn_uwModuleStart(const char *szGame, const char *szName, const char *szAddress, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iIdOffset)
 {
-    g_poUnknown00766214 = new CUnknown0055BC50(szUnknown0, szUnknown1, szUnknown2, iPort, iTimeout, szLog, iLevel, bMessages, iUnknown8);
-    return g_poUnknown00766214->m_uwPort;
+    NET_g_poGameModule = new clGameModule(szGame, szName, szAddress, iPort, iTimeout, szLog, iLevel, bMessages, iIdOffset);
+    return NET_g_poGameModule->m_uwPort;
 }
 
 /* 0x0055BAA0 */
-bool FUN_0055BAA0(void)
+bool NET_fn_bModuleUpdate(void)
 {
-    if (g_poUnknown00766214 == NULL)
+    if (NET_g_poGameModule == NULL)
         return false;
-    return g_poUnknown00766214->FUN_0055CFE0() ? true : false;
+    return NET_g_poGameModule->fn_bUpdate() ? true : false;
 }
 
 /* 0x0055BAC0 */
-bool FUN_0055BAC0(void)
+bool NET_fn_bModuleStop(void)
 {
-    if (g_poUnknown00766214 == NULL)
+    if (NET_g_poGameModule == NULL)
         return false;
-    delete g_poUnknown00766214;
-    g_poUnknown00766214 = NULL;
+    delete NET_g_poGameModule;
+    NET_g_poGameModule = NULL;
     return true;
 }
 
 /* 0x0055BAF0 */
-bool FUN_0055BAF0(int iPlayer, char *szName, unsigned short *p_uwId)
+bool NET_fn_bModuleGetPlayer(int iPlayer, char *szName, unsigned short *p_uwId)
 {
-    if (g_poUnknown00766214 == NULL)
+    if (NET_g_poGameModule == NULL)
         return false;
-    return g_poUnknown00766214->FUN_0055ED50(iPlayer, szName, p_uwId);
+    return NET_g_poGameModule->fn_bGetPlayer(iPlayer, szName, p_uwId);
 }
 
 /* 0x0055BB10 */
-bool FUN_0055BB10(unsigned long ulPlayer)
+bool NET_fn_bModuleRemovePlayer(unsigned long ulPlayer)
 {
-    if (g_poUnknown00766214 == NULL)
+    if (NET_g_poGameModule == NULL)
         return false;
-    return g_poUnknown00766214->FUN_0055ED60((unsigned short)ulPlayer);
+    return NET_g_poGameModule->fn_bRemovePlayer((unsigned short)ulPlayer);
 }
 
 /* 0x0055BB40 */
-bool FUN_0055BB40(int iChannel, unsigned long ulPlayer, unsigned char ucMode, const unsigned char *p_ucData, unsigned long ulNbBytes)
+bool NET_fn_bModuleSendToPlayer(int iChannel, unsigned long ulPlayer, unsigned char ucMode, const unsigned char *p_ucData, unsigned long ulNbBytes)
 {
-    if (g_poUnknown00766214 == NULL)
+    if (NET_g_poGameModule == NULL)
         return false;
     if (ucMode == 1)
-        return g_poUnknown00766214->FUN_0055EC50(iChannel, ulPlayer, 1, false, p_ucData, ulNbBytes);
-    return g_poUnknown00766214->FUN_0055EC50(iChannel, ulPlayer, ucMode, true, p_ucData, ulNbBytes);
+        return NET_g_poGameModule->fn_bSendToPlayer(iChannel, ulPlayer, 1, false, p_ucData, ulNbBytes);
+    return NET_g_poGameModule->fn_bSendToPlayer(iChannel, ulPlayer, ucMode, true, p_ucData, ulNbBytes);
 }
 
 /* 0x0055BBA0 */
-unsigned char *FUN_0055BBA0(unsigned short *p_uwPlayer, unsigned char *p_ucType, unsigned long *p_ulNbBytes)
+unsigned char *NET_fn_p_ucModuleGetMessage(unsigned short *p_uwPlayer, unsigned char *p_ucType, unsigned long *p_ulNbBytes)
 {
-    if (g_poUnknown00766214 == NULL)
+    if (NET_g_poGameModule == NULL)
         return NULL;
-    return (unsigned char *)g_poUnknown00766214->FUN_0055E9F0(p_uwPlayer, p_ucType, (int *)p_ulNbBytes);
+    return (unsigned char *)NET_g_poGameModule->fn_p_cGetMessage(p_uwPlayer, p_ucType, (int *)p_ulNbBytes);
 }
 
 /* 0x0055BBC0 */
-void FUN_0055BBC0(unsigned char *p_ucData)
+void NET_fn_vModuleFreeMessage(unsigned char *p_ucData)
 {
-    if (g_poUnknown00766214)
-        g_poUnknown00766214->FUN_0055EA60((char *)p_ucData);
+    if (NET_g_poGameModule)
+        NET_g_poGameModule->fn_vFreeMessage((char *)p_ucData);
 }

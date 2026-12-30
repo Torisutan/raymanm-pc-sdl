@@ -5,19 +5,19 @@
 #include <stdio.h>
 #include <sstream>
 
-class CUnknown0056EDA0 : public virtual ExtAlloc::OverrideAllocOperators
+class clTraces : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     enum { C_iMaxTypes = 0x400 };
-    CUnknown0056EDA0(const char *szName, int iLevel, unsigned char ucMode);
-    ~CUnknown0056EDA0();
-    bool FUN_0056EEA0(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, clMessage *po_Message);
-    bool FUN_0056F230(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, unsigned char ucType, unsigned char ucUnknownC, unsigned char ucUnknownD, clDataList *po_Data);
-    bool FUN_0056F8F0(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, const char *szText);
-    void FUN_0056FB60(char *szDate);
-    bool FUN_0056FBB0(int iType);
-    void FUN_0056FBF0(void);
-    void FUN_0056FC90(void);
+    clTraces(const char *szName, int iLevel, unsigned char ucMode);
+    ~clTraces();
+    bool fn_bTraceMessage(int iLevel, const char *szName, const char *szKind, const char *szAction, clMessage *po_Message);
+    bool fn_bTraceGSMessage(int iLevel, const char *szName, const char *szKind, const char *szAction, unsigned char ucType, unsigned char ucSender, unsigned char ucReceiver, clDataList *po_Data);
+    bool fn_bTraceText(int iLevel, const char *szName, const char *szKind, const char *szAction, const char *szText);
+    void fn_vGetDate(char *szDate);
+    bool fn_bIsTypeTraced(int iType);
+    void fn_vOpenFile(void);
+    void fn_vCheckAge(void);
     void FUN_0056FD50(const char *szText);
     char          m_a256_cName[256];
     int           m_iTime;

@@ -32,10 +32,10 @@ CLanService::CLanService(void) : m_iPort(0xA028)
 {
     char szSessionName[129];
 
-    FUN_004AEF20(szSessionName, m_iPort, NULL, NULL);
+    NET_fn_iLanInit(szSessionName, m_iPort, NULL, NULL);
     m_oOwnAddress = szSessionName;
     NET_fn_poGetOptions()->fn_vSetAddress(szSessionName);
-    FUN_004AF160(NET_fn_vLanGameFound);
+    NET_fn_iLanSetGameFound(NET_fn_vLanGameFound);
     m_bAnnounced = false;
 }
 
@@ -43,8 +43,8 @@ CLanService::CLanService(void) : m_iPort(0xA028)
 CLanService::~CLanService()
 {
     fn_iStopAnnouncing();
-    FUN_004AF070();
-    FUN_004AF030();
+    NET_fn_iLanUpdate();
+    NET_fn_iLanClose();
     fn_vClear();
 }
 
@@ -62,7 +62,7 @@ void CLanService::fn_vClear(void)
 /* 0x0049F730 */
 void CLanService::fv_vUpdate(void)
 {
-    FUN_004AF070();
+    NET_fn_iLanUpdate();
 }
 
 /* 0x0049F750 */
@@ -74,7 +74,7 @@ bool CLanService::fv_bGetEvent(int *, int *, tdNetString *)
 /* 0x0049F760 */
 int CLanService::fn_iSearchGames(void)
 {
-    return FUN_004AF140();
+    return NET_fn_iLanAskForGames();
 }
 
 /* 0x0049F770 */
@@ -95,7 +95,7 @@ int CLanService::fn_iStopAnnouncing(void)
 
     if (m_bAnnounced)
     {
-        iResult = FUN_004AF100();
+        iResult = NET_fn_iLanStopAnnouncing();
         if (iResult > 0)
             m_bAnnounced = false;
     }
@@ -108,7 +108,7 @@ void CLanService::fn_vAnnounce(char *szText1, char *szText2, int iNbPlayers)
     m_oSessionName = szText2;
     m_iNbMaxPlayers = iNbPlayers;
     m_oGameName = szText1;
-    FUN_004AF0A0(szText1, szText2, m_oParametersText.c_str(), iNbPlayers, 0, m_iPort, 10);
+    NET_fn_iLanStartAnnouncing(szText1, szText2, m_oParametersText.c_str(), iNbPlayers, 0, m_iPort, 10);
 }
 
 /* 0x0049F930 */
@@ -150,8 +150,8 @@ void CLanService::fn_vSendParameters(void)
     }
     if (m_bAnnounced)
     {
-        FUN_004AF120(m_oGameName.c_str(), m_oSessionName.c_str(), m_oParametersText.c_str(), m_iNbMaxPlayers, 0);
-        FUN_004AF180();
+        NET_fn_iLanSetGame(m_oGameName.c_str(), m_oSessionName.c_str(), m_oParametersText.c_str(), m_iNbMaxPlayers, 0);
+        NET_fn_iLanSendGame();
     }
 }
 

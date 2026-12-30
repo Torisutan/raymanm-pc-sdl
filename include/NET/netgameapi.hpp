@@ -50,16 +50,16 @@ bool FUN_004A4180(void (*pf_vUnknown)(void));
 void FUN_004A4190(void);
 bool FUN_004A41C0(void);
 
-typedef void (*tdfnUnknown004B0680)(char *, char *, char *, unsigned short, char *, int, int, int, int);
-int FUN_004AEF20(char *p_cAddress, unsigned short uwPort, const char *szAddress, const char *szMask);
-int FUN_004AF030(void);
-int FUN_004AF070(void);
-int FUN_004AF0A0(const char *szUnknown61, const char *szUnknown40, const char *szUnknown106, int iUnknown510, int iUnknown514, unsigned short uwPort, int iInterval);
-int FUN_004AF100(void);
-int FUN_004AF120(const char *szUnknown61, const char *szUnknown40, const char *szUnknown106, int iUnknown510, int iUnknown514);
-int FUN_004AF140(void);
-int FUN_004AF160(tdfnUnknown004B0680 pf_vUnknown);
-int FUN_004AF180(void);
+typedef void (*tdfnLanGame)(char *szSessionName, char *szGameName, char *szAddress, unsigned short uwPort, char *szParameters, int iNbPlayers, int iReserved1, int iNbMaxPlayers, int iReserved2);
+int NET_fn_iLanInit(char *p_cAddress, unsigned short uwPort, const char *szAddress, const char *szMask);
+int NET_fn_iLanClose(void);
+int NET_fn_iLanUpdate(void);
+int NET_fn_iLanStartAnnouncing(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved, unsigned short uwPort, int iInterval);
+int NET_fn_iLanStopAnnouncing(void);
+int NET_fn_iLanSetGame(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved);
+int NET_fn_iLanAskForGames(void);
+int NET_fn_iLanSetGameFound(tdfnLanGame pfnGameFound);
+int NET_fn_iLanSendGame(void);
 }
 
 #endif

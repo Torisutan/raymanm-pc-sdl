@@ -9,16 +9,16 @@ bool NET_fn_bGetNetworkText(char *p_cAddress, char *p_cMask);
 bool NET_fn_bMakeBroadcast(unsigned long ulAddress, unsigned long ulMask, char *p_cBroadcast);
 bool NET_fn_bMakeBroadcastText(const char *szAddress, const char *szMask, char *p_cBroadcast);
 
-class CUnknown004B0B90 : public virtual ExtAlloc::OverrideAllocOperators
+class clLobbyLanSockets : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown004B0B90(void);
-    ~CUnknown004B0B90();
-    int   FUN_004B0D00(const char *szBroadcast, const char *szAddress, unsigned short uwPort);
-    int   FUN_004B0D50(unsigned short uwPort);
-    char *FUN_004B0DC0(void);
-    int   FUN_004B0E40(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
-    int   FUN_004B0EA0(const char *p_cData, int iSize);
+    clLobbyLanSockets(void);
+    ~clLobbyLanSockets();
+    int   fn_iOpen(const char *szBroadcast, const char *szAddress, unsigned short uwPort);
+    int   fn_iOpenPort(unsigned short uwPort);
+    char *fn_p_cReceive(void);
+    int   fn_iSend(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
+    int   fn_iBroadcast(const char *p_cData, int iSize);
 
     char              m_a129_cBroadcast[129];
     char              m_a129_cAddress[129];
@@ -30,55 +30,55 @@ public:
     clUDPSocket *m_poSend;
 };
 
-class CUnknown004AF1A0 : public virtual ExtAlloc::OverrideAllocOperators
+class clLobbyLan : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown004AF1A0(void);
-    ~CUnknown004AF1A0();
-    int            FUN_004AF570(void);
-    bool           FUN_004AF5A0(const char *szAddress, const char *szMask);
-    int            FUN_004AF700(void);
-    int            FUN_004AF900(const char *szAddress, unsigned short uwPort);
-    int            FUN_004AFD50(void);
-    int            FUN_004AFF40(void);
-    int            FUN_004B0160(clDataList *po_Message);
-    int            FUN_004B0350(clDataList *po_Message);
-    int            FUN_004B04E0(unsigned short uwPort, int iInterval);
-    int            FUN_004B0550(void);
-    int            FUN_004B05F0(const char *szUnknown61, const char *szUnknown40, const char *szUnknown106, int iUnknown510, int iUnknown514);
-    int            FUN_004B0680(tdfnUnknown004B0680 pf_vUnknown);
-    int            FUN_004B06A0(void);
-    int            FUN_004B06E0(void);
-    void           FUN_004B0750(unsigned short uwPort);
-    void           FUN_004B0760(unsigned short uwPort);
-    char          *FUN_004B0770(void);
-    char          *FUN_004B0780(void);
-    char          *FUN_004B0790(void);
-    unsigned short FUN_004B07A0(void);
-    unsigned short FUN_004B07B0(void);
-    long long        FUN_004B07C0(char *p_cId);
-    char          *FUN_004B0850(clDataList *po_List, int *p_iSize);
-    bool           FUN_004B0970(const char *p_cData, clDataList *po_List);
+    clLobbyLan(void);
+    ~clLobbyLan();
+    int            fn_iOpenSockets(void);
+    bool           fn_bSetNetwork(const char *szAddress, const char *szMask);
+    int            fn_iAskForGames(void);
+    int            fn_iSendGame(const char *szAddress, unsigned short uwPort);
+    int            fn_iSendWaiting(void);
+    int            fn_iReceive(void);
+    int            fn_iReadMessage(clDataList *po_Message);
+    int            fn_iReadGame(clDataList *po_Message);
+    int            fn_iStartAnnouncing(unsigned short uwPort, int iInterval);
+    int            fn_iStopAnnouncing(void);
+    int            fn_iSetGame(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved);
+    int            fn_iSetGameFound(tdfnLanGame pfnGameFound);
+    int            fn_iAnnounce(void);
+    int            fn_iIsTimeToAnnounce(void);
+    void           fn_vSetPort(unsigned short uwPort);
+    void           fn_vSetBroadcastPort(unsigned short uwPort);
+    char          *fn_p_cGetAddress(void);
+    char          *fn_p_cGetMask(void);
+    char          *fn_p_cGetBroadcast(void);
+    unsigned short fn_uwGetPort(void);
+    unsigned short fn_uwGetBroadcastPort(void);
+    long long        fn_llMakeId(char *p_cId);
+    char          *fn_p_cWriteList(clDataList *po_List, int *p_iSize);
+    bool           fn_bReadList(const char *p_cData, clDataList *po_List);
     void           fn_vSetHeadSize(char *p_cHead, int iSize);
     unsigned short fn_uwGetHeadSize(const char *p_cHead);
     void           fn_vSetOnlineInlined(unsigned short uwOnline) { m_uwOnline = uwOnline; }
 
     clDataSerialize            *m_poSerialize;
-    CUnknown004B0B90           *m_poSockets;
+    clLobbyLanSockets           *m_poSockets;
     clDataList                  m_oUnknown10;
     clPointerList<clDataList *> m_oToSend;
     clPointerList<clDataList *> m_oToBroadcast;
-    char                        m_a33_cUnknown40[33];
-    char                        m_a33_cUnknown61[33];
-    char                        m_a129_cUnknown82[129];
-    unsigned short              m_uwUnknown104;
-    char                        m_a1025_cUnknown106[1025];
-    int                         m_iUnknown508;
-    int                         m_iUnknown50C;
-    int                         m_iUnknown510;
-    int                         m_iUnknown514;
+    char                        m_a33_cSessionName[33];
+    char                        m_a33_cGameName[33];
+    char                        m_a129_cGameAddress[129];
+    unsigned short              m_uwGamePort;
+    char                        m_a1025_cParameters[1025];
+    int                         m_iNbPlayers;
+    int                         m_iReserved1;
+    int                         m_iNbMaxPlayers;
+    int                         m_iReserved2;
     long long                     m_llNbIds;
-    tdfnUnknown004B0680         m_pf_vUnknown520;
+    tdfnLanGame         m_pfnGameFound;
     char                        m_a129_cUnknown524[129];
     char                        m_a129_cAddress[129];
     char                        m_a129_cBroadcast[129];

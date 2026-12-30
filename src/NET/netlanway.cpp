@@ -57,31 +57,31 @@ void NET_fn_vDataReceived(unsigned short uwPlayer, void *p_vData, int iSize)
 void CClientWay::fv_vOpen(CSession *po_Session)
 {
     CWay::fv_vOpen(po_Session);
-    if (FUN_0055A020() != 1)
+    if (NET_fn_iClientInit() != 1)
         NET_fn_vThrowErrorNumber(6);
-    if (FUN_0055A200(NET_fn_vClientConnected) != 1 || FUN_0055A210(NET_fn_vClientJoined) != 1 || FUN_0055A220(NET_fn_vClientLeft) != 1 || FUN_0055A230(NET_fn_vConnectionLost) != 1 || FUN_0055A240(NET_fn_vDataReceived, 1) != 1)
+    if (NET_fn_iClientSetConnected(NET_fn_vClientConnected) != 1 || NET_fn_iClientSetNewPlayer(NET_fn_vClientJoined) != 1 || NET_fn_iClientSetPlayerLeft(NET_fn_vClientLeft) != 1 || NET_fn_iClientSetDisconnected(NET_fn_vConnectionLost) != 1 || NET_fn_iClientSetData(NET_fn_vDataReceived, 1) != 1)
         NET_fn_vThrowErrorNumber(6);
 }
 
 /* 0x00548850 */
 void CClientWay::fv_vClose(void)
 {
-    FUN_0055A0C0();
+    NET_fn_iClientClose();
     CWay::fv_vClose();
 }
 
 /* 0x00548870 */
 void CClientWay::fv_vUpdate(void)
 {
-    FUN_0055A110();
+    NET_fn_iClientUpdate();
 }
 
 /* 0x00548880 */
 void CClientWay::fv_vDisconnect(void)
 {
-    FUN_0055A280();
-    FUN_0055A260(1);
-    FUN_0055A100();
+    NET_fn_iClientStopServerTime();
+    NET_fn_iClientRemoveData(1);
+    NET_fn_iClientDisconnect();
 }
 
 /* 0x00548940 */
@@ -125,22 +125,22 @@ void CClientWay::fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucDa
 /* 0x00548A30 */
 bool CClientWay::fv_bConnect(void)
 {
-    int iResult = FUN_0055A0F0(m_oAddress.c_str(), (unsigned short)m_ulPort);
+    int iResult = NET_fn_iClientConnect(m_oAddress.c_str(), (unsigned short)m_ulPort);
 
     if (iResult != -6)
     {
         if (iResult != 1)
             NET_fn_vThrowErrorNumber(7);
-        iResult = FUN_0055A120(m_oName.c_str(), 0);
-        FUN_0055A110();
+        iResult = NET_fn_iClientRegister(m_oName.c_str(), 0);
+        NET_fn_iClientUpdate();
         while (iResult == -6)
         {
-            iResult = FUN_0055A120(m_oName.c_str(), 0);
-            FUN_0055A110();
+            iResult = NET_fn_iClientRegister(m_oName.c_str(), 0);
+            NET_fn_iClientUpdate();
         }
         if (iResult != 1)
         {
-            FUN_0055A100();
+            NET_fn_iClientDisconnect();
             NET_fn_vThrowErrorNumber(7);
         }
         return true;
@@ -153,7 +153,7 @@ void CClientWay::fv_vSend(CBitWriter *po_Bits)
 {
     unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055A140(1, 4, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
+    NET_fn_iClientSend(1, 4, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }
 
 /* 0x00548AE0 */
@@ -161,5 +161,5 @@ void CClientWay::fv_vSendGuaranteed(CBitWriter *po_Bits)
 {
     unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
-    FUN_0055A140(1, 1, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
+    NET_fn_iClientSend(1, 1, p_ucData, NET_fn_uiGetNbBytes(po_Bits));
 }

@@ -7,7 +7,7 @@
 #include "NET/netgamesocket.h"
 #include "NET/netsession.h"
 
-extern CUnknown0056EDA0 *g_poUnknown0076621C;
+extern clTraces *NET_g_poTraces;
 
 /* 0x0055FB20 */
 clGroup::clGroup(unsigned char ucId)
@@ -16,9 +16,9 @@ clGroup::clGroup(unsigned char ucId)
 }
 
 /* 0x0055FC60 */
-bool clGroup::FUN_0055FC60(unsigned short uwId)
+bool clGroup::fn_bAdd(unsigned short uwId)
 {
-    if (FUN_0055FD40(uwId))
+    if (fn_bHas(uwId))
         return false;
 
     unsigned short *p_uwId = (unsigned short *)NET_fn_p_vMalloc(sizeof(unsigned short));
@@ -29,7 +29,7 @@ bool clGroup::FUN_0055FC60(unsigned short uwId)
 }
 
 /* 0x0055FCC0 */
-bool clGroup::FUN_0055FCC0(unsigned short uwId)
+bool clGroup::fn_bRemove(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -43,7 +43,7 @@ bool clGroup::FUN_0055FCC0(unsigned short uwId)
 }
 
 /* 0x0055FD00 */
-unsigned short clGroup::FUN_0055FD00(unsigned short uwIndex)
+unsigned short clGroup::fn_uwGetId(unsigned short uwIndex)
 {
     unsigned short uwPos = 1;
 
@@ -57,7 +57,7 @@ unsigned short clGroup::FUN_0055FD00(unsigned short uwIndex)
 }
 
 /* 0x0055FD40 */
-bool clGroup::FUN_0055FD40(unsigned short uwId)
+bool clGroup::fn_bHas(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -68,7 +68,7 @@ bool clGroup::FUN_0055FD40(unsigned short uwId)
 }
 
 /* 0x0055FD70 */
-void clGroup::FUN_0055FD70(void)
+void clGroup::fn_vPrint(void)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
         NET_fn_vPrintDebug("%d -", **oIt);
@@ -96,56 +96,56 @@ clPlayer::~clPlayer()
 }
 
 /* 0x0055FF00 */
-bool clPlayer::FUN_0055FF00(unsigned char ucGroup)
+bool clPlayer::fn_bCreateGroup(unsigned char ucGroup)
 {
-    if (FUN_00560020(ucGroup))
+    if (fn_poFindGroup(ucGroup))
         return false;
     push_back(new clGroup(ucGroup));
     return true;
 }
 
 /* 0x0055FF70 */
-bool clPlayer::FUN_0055FF70(unsigned char ucGroup, unsigned short uwId)
+bool clPlayer::fn_bAddToGroup(unsigned char ucGroup, unsigned short uwId)
 {
-    clGroup *po_Group = FUN_00560020(ucGroup);
+    clGroup *po_Group = fn_poFindGroup(ucGroup);
 
     if (po_Group)
-        return po_Group->FUN_0055FC60(uwId);
+        return po_Group->fn_bAdd(uwId);
     return false;
 }
 
 /* 0x0055FFA0 */
-bool clPlayer::FUN_0055FFA0(unsigned char ucGroup, unsigned short uwId)
+bool clPlayer::fn_bRemoveFromGroup(unsigned char ucGroup, unsigned short uwId)
 {
-    clGroup *po_Group = FUN_00560020(ucGroup);
+    clGroup *po_Group = fn_poFindGroup(ucGroup);
 
     if (po_Group)
-        return po_Group->FUN_0055FCC0(uwId);
+        return po_Group->fn_bRemove(uwId);
     return false;
 }
 
 /* 0x0055FFD0 */
-bool clPlayer::FUN_0055FFD0(unsigned char ucGroup)
+bool clPlayer::fn_bEmptyGroup(unsigned char ucGroup)
 {
-    clGroup *po_Group = FUN_00560020(ucGroup);
+    clGroup *po_Group = fn_poFindGroup(ucGroup);
 
     if (po_Group)
-        return po_Group->FUN_005615E0();
+        return po_Group->fn_bEmpty();
     return false;
 }
 
 /* 0x0055FFF0 */
-unsigned short clPlayer::FUN_0055FFF0(unsigned char ucGroup, unsigned short uwIndex)
+unsigned short clPlayer::fn_uwGetGroupId(unsigned char ucGroup, unsigned short uwIndex)
 {
-    clGroup *po_Group = FUN_00560020(ucGroup);
+    clGroup *po_Group = fn_poFindGroup(ucGroup);
 
     if (po_Group)
-        return po_Group->FUN_0055FD00(uwIndex);
+        return po_Group->fn_uwGetId(uwIndex);
     return 0;
 }
 
 /* 0x00560020 */
-clGroup *clPlayer::FUN_00560020(unsigned char ucGroup)
+clGroup *clPlayer::fn_poFindGroup(unsigned char ucGroup)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -156,31 +156,31 @@ clGroup *clPlayer::FUN_00560020(unsigned char ucGroup)
 }
 
 /* 0x00560050 */
-void clPlayer::FUN_00560050(void)
+void clPlayer::fn_vPrintGroups(void)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
-        (*oIt)->FUN_0055FD70();
+        (*oIt)->fn_vPrint();
 }
 
 /* 0x00560080 */
-unsigned short clPlayerList::FUN_00560080(unsigned short uwPort)
+unsigned short clPlayerList::fn_uwListen(unsigned short uwPort)
 {
     m_uwPort = fn_iListen(uwPort, 1);
     return m_uwPort;
 }
 
 /* 0x005600A0 */
-bool clPlayerList::FUN_005600A0(unsigned short uwPlayer, unsigned char ucType, unsigned short uwSender, unsigned char ucUnknownA, const char *p_cData, int iSize)
+bool clPlayerList::fn_bSendToPlayer(unsigned short uwPlayer, unsigned char ucType, unsigned short uwSender, unsigned char ucPriority, const char *p_cData, int iSize)
 {
-    clGameMessage *po_Message = new clGameMessage(uwSender, ucType, ucUnknownA, p_cData, iSize);
+    clGameMessage *po_Message = new clGameMessage(uwSender, ucType, ucPriority, p_cData, iSize);
 
-    FUN_00560130(uwPlayer, po_Message);
+    fn_bForwardToPlayer(uwPlayer, po_Message);
     delete po_Message;
     return true;
 }
 
 /* 0x00560130 */
-bool clPlayerList::FUN_00560130(unsigned short uwPlayer, clGameMessage *po_Message)
+bool clPlayerList::fn_bForwardToPlayer(unsigned short uwPlayer, clGameMessage *po_Message)
 {
     if (fn_bSendGameMessage(uwPlayer, po_Message))
     {
@@ -189,51 +189,51 @@ bool clPlayerList::FUN_00560130(unsigned short uwPlayer, clGameMessage *po_Messa
 
         sprintf(szSender, "%d", po_Message->m_wSender);
         sprintf(szPlayer, "SEND:%d", uwPlayer);
-        g_poUnknown0076621C->FUN_0056EEA0(5, szSender, "PLAYER", szPlayer, po_Message);
+        NET_g_poTraces->fn_bTraceMessage(5, szSender, "PLAYER", szPlayer, po_Message);
     }
     return true;
 }
 
 /* 0x005601A0 */
-bool clPlayerList::FUN_005601A0(unsigned short uwSender, unsigned char ucType, unsigned char ucUnknownA, const char *p_cData, int iSize)
+bool clPlayerList::fn_bSendToAll(unsigned short uwSender, unsigned char ucType, unsigned char ucPriority, const char *p_cData, int iSize)
 {
     for (tPlayers::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
         if (!(*oIt)->m_bInvisible)
-            FUN_005600A0((*oIt)->m_uwId, ucType, uwSender, ucUnknownA, p_cData, iSize);
+            fn_bSendToPlayer((*oIt)->m_uwId, ucType, uwSender, ucPriority, p_cData, iSize);
     }
     return true;
 }
 
 /* 0x005601F0 */
-bool clPlayerList::FUN_005601F0(unsigned short uwSender, clGameMessage *po_Message)
+bool clPlayerList::fn_bForwardToOthers(unsigned short uwSender, clGameMessage *po_Message)
 {
     for (tPlayers::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
         if ((*oIt)->m_uwId != uwSender && !(*oIt)->m_bInvisible)
-            FUN_00560130((*oIt)->m_uwId, po_Message);
+            fn_bForwardToPlayer((*oIt)->m_uwId, po_Message);
     }
     return true;
 }
 
 /* 0x00560240 */
-bool clPlayerList::FUN_00560240(unsigned short uwSender, unsigned char ucGroup, unsigned char ucType, unsigned char ucUnknownA, const char *p_cData, int iSize)
+bool clPlayerList::fn_bSendToGroup(unsigned short uwSender, unsigned char ucGroup, unsigned char ucType, unsigned char ucPriority, const char *p_cData, int iSize)
 {
-    clPlayer *po_Player = FUN_00560590(uwSender);
+    clPlayer *po_Player = fn_poFindPlayer(uwSender);
 
     if (po_Player)
     {
         unsigned short uwId;
 
-        for (int iIndex = 1; (uwId = po_Player->FUN_0055FFF0(ucGroup, iIndex)) > 0; iIndex++)
-            FUN_005600A0(uwId, ucType, uwSender, ucUnknownA, p_cData, iSize);
+        for (int iIndex = 1; (uwId = po_Player->fn_uwGetGroupId(ucGroup, iIndex)) > 0; iIndex++)
+            fn_bSendToPlayer(uwId, ucType, uwSender, ucPriority, p_cData, iSize);
         return true;
     }
     return false;
 }
 
 /* 0x005602B0 */
-bool clPlayerList::FUN_005602B0(const char *szName, unsigned short uwId, bool bInvisible)
+bool clPlayerList::fn_bAddPlayer(const char *szName, unsigned short uwId, bool bInvisible)
 {
     m_oPlayers.push_back(new clPlayer(szName, uwId, bInvisible));
     m_uwNb++;
@@ -241,7 +241,7 @@ bool clPlayerList::FUN_005602B0(const char *szName, unsigned short uwId, bool bI
 }
 
 /* 0x00560320 */
-bool clPlayerList::FUN_00560320(unsigned short uwId)
+bool clPlayerList::fn_bRemovePlayer(unsigned short uwId)
 {
     for (tPlayers::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
@@ -256,7 +256,7 @@ bool clPlayerList::FUN_00560320(unsigned short uwId)
 }
 
 /* 0x00560370 */
-bool clPlayerList::FUN_00560370(int iPlayer, char *szName, unsigned short *p_uwId)
+bool clPlayerList::fn_bGetPlayer(int iPlayer, char *szName, unsigned short *p_uwId)
 {
     tPlayers::iterator oIt = m_oPlayers.begin();
 
@@ -273,11 +273,11 @@ bool clPlayerList::FUN_00560370(int iPlayer, char *szName, unsigned short *p_uwI
 }
 
 /* 0x005603E0 */
-bool clPlayerList::FUN_005603E0(unsigned short uwId, char *szName)
+bool clPlayerList::fn_bGetPlayerName(unsigned short uwId, char *szName)
 {
     strcpy(szName, "");
 
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player)
     {
@@ -288,9 +288,9 @@ bool clPlayerList::FUN_005603E0(unsigned short uwId, char *szName)
 }
 
 /* 0x00560430 */
-bool clPlayerList::FUN_00560430(const char *szName, unsigned short *p_uwId)
+bool clPlayerList::fn_bGetPlayerId(const char *szName, unsigned short *p_uwId)
 {
-    clPlayer *po_Player = FUN_005605C0(szName);
+    clPlayer *po_Player = fn_poFindPlayerNamed(szName);
 
     if (po_Player)
     {
@@ -301,15 +301,15 @@ bool clPlayerList::FUN_00560430(const char *szName, unsigned short *p_uwId)
 }
 
 /* 0x00560460 */
-bool clPlayerList::FUN_00560460(unsigned short uwId)
+bool clPlayerList::fn_bHasPlayer(unsigned short uwId)
 {
-    return FUN_00560590(uwId) ? true : false;
+    return fn_poFindPlayer(uwId) ? true : false;
 }
 
 /* 0x00560480 */
-bool clPlayerList::FUN_00560480(unsigned short uwId)
+bool clPlayerList::fn_bIsInvisible(unsigned short uwId)
 {
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player)
         return po_Player->m_bInvisible;
@@ -317,7 +317,7 @@ bool clPlayerList::FUN_00560480(unsigned short uwId)
 }
 
 /* 0x005604A0 */
-unsigned short clPlayerList::FUN_005604A0(void)
+unsigned short clPlayerList::fn_uwGetFirstPlayer(void)
 {
     for (tPlayers::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
@@ -328,47 +328,47 @@ unsigned short clPlayerList::FUN_005604A0(void)
 }
 
 /* 0x005604D0 */
-bool clPlayerList::FUN_005604D0(unsigned short uwId, unsigned char ucGroup)
+bool clPlayerList::fn_bCreateGroup(unsigned short uwId, unsigned char ucGroup)
 {
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player)
-        return po_Player->FUN_0055FF00(ucGroup);
+        return po_Player->fn_bCreateGroup(ucGroup);
     return false;
 }
 
 /* 0x00560500 */
-bool clPlayerList::FUN_00560500(unsigned short uwId, unsigned char ucGroup, unsigned short uwOther)
+bool clPlayerList::fn_bAddToGroup(unsigned short uwId, unsigned char ucGroup, unsigned short uwOther)
 {
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player && !po_Player->m_bInvisible)
-        return po_Player->FUN_0055FF70(ucGroup, uwOther);
+        return po_Player->fn_bAddToGroup(ucGroup, uwOther);
     return false;
 }
 
 /* 0x00560530 */
-bool clPlayerList::FUN_00560530(unsigned short uwId, unsigned char ucGroup, unsigned short uwOther)
+bool clPlayerList::fn_bRemoveFromGroup(unsigned short uwId, unsigned char ucGroup, unsigned short uwOther)
 {
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player)
-        return po_Player->FUN_0055FFA0(ucGroup, uwOther);
+        return po_Player->fn_bRemoveFromGroup(ucGroup, uwOther);
     return false;
 }
 
 /* 0x00560560 */
-bool clPlayerList::FUN_00560560(unsigned short uwId, unsigned char ucGroup)
+bool clPlayerList::fn_bEmptyGroup(unsigned short uwId, unsigned char ucGroup)
 {
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player)
-        return po_Player->FUN_0055FFD0(ucGroup);
+        return po_Player->fn_bEmptyGroup(ucGroup);
     return false;
 }
 
 /* 0x00560590 */
-clPlayer *clPlayerList::FUN_00560590(unsigned short uwId)
+clPlayer *clPlayerList::fn_poFindPlayer(unsigned short uwId)
 {
     for (tPlayers::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
@@ -379,7 +379,7 @@ clPlayer *clPlayerList::FUN_00560590(unsigned short uwId)
 }
 
 /* 0x005605C0 */
-clPlayer *clPlayerList::FUN_005605C0(const char *szName)
+clPlayer *clPlayerList::fn_poFindPlayerNamed(const char *szName)
 {
     for (tPlayers::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
@@ -390,15 +390,16 @@ clPlayer *clPlayerList::FUN_005605C0(const char *szName)
 }
 
 /* 0x00560620 */
-void clPlayerList::FUN_00560620(unsigned short uwId)
+void clPlayerList::fn_vPrintGroups(unsigned short uwId)
 {
-    clPlayer *po_Player = FUN_00560590(uwId);
+    clPlayer *po_Player = fn_poFindPlayer(uwId);
 
     if (po_Player)
-        po_Player->FUN_00560050();
+        po_Player->fn_vPrintGroups();
 }
 
-bool clGroup::FUN_005615E0(void)
+/* 0x005615E0 */
+bool clGroup::fn_bEmpty(void)
 {
     iterator oIt = begin();
 

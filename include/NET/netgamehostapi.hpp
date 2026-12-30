@@ -2,9 +2,9 @@
 #ifndef NET_NETGAMEHOSTAPI_HPP
 #define NET_NETGAMEHOSTAPI_HPP
 
-void FUN_0055B960(unsigned char ucReason, const char *szReason);
-void FUN_0055B980(void);
-void FUN_0055B990(const char *szName);
-void FUN_0055B9B0(const char *szMaster);
+void NET_fn_vModuleArenaRefused(unsigned char ucReason, const char *szReason);
+void NET_fn_vModuleArenaLost(void);
+void NET_fn_vModuleExpectPlayer(const char *szName);
+void NET_fn_vModuleSetMaster(const char *szMaster);
 
 #endif

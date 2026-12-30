@@ -7,7 +7,7 @@
 #include <iostream>
 #include "NET/netsession.h"
 
-extern CUnknown0056EDA0 *g_poUnknown0076621C;
+extern clTraces *NET_g_poTraces;
 
 /* 0x00562BA0 */
 clExpectedPlayer::clExpectedPlayer(const char *szName)
@@ -17,7 +17,7 @@ clExpectedPlayer::clExpectedPlayer(const char *szName)
 }
 
 /* 0x00562BE0 */
-bool clExpectedPlayers::FUN_00562BE0(const char *szName)
+bool clExpectedPlayers::fn_bIsExpected(const char *szName)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -237,5 +237,5 @@ void CUnknown00562F80::FUN_00563270(int iId)
             NET_fn_vFree(p_ucData);
         }
     }
-    g_poUnknown0076621C->FUN_0056F8F0(0, "printQuery()", "PLAYER", "DEBUG", oText.c_str());
+    NET_g_poTraces->fn_bTraceText(0, "printQuery()", "PLAYER", "DEBUG", oText.c_str());
 }

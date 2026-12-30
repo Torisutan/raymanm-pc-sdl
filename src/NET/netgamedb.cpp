@@ -8,7 +8,7 @@
 #include <iostream>
 #include "NET/netgamesocket.h"
 
-extern CUnknown0056EDA0 *g_poUnknown0076621C;
+extern clTraces *NET_g_poTraces;
 
 static bool DAT_005BE62C = true;
 
@@ -52,8 +52,8 @@ bool CUnknown005619D0::FUN_00561B10(void)
         oList.fn_vAddText(m_a32_cName);
         FUN_00561CD0(2, 2, &oList);
         sprintf(szText, "Connection with database (address=%s port=%d name=%s)", m_a129_cAddress, m_iDBPort, m_a32_cName);
-        g_poUnknown0076621C->FUN_0056F8F0(0, m_a32_cName, "DATABASE", "COMMENTS", szText);
-        g_poUnknown0076621C->FUN_0056FD50(szText);
+        NET_g_poTraces->fn_bTraceText(0, m_a32_cName, "DATABASE", "COMMENTS", szText);
+        NET_g_poTraces->FUN_0056FD50(szText);
         m_bConnected = true;
     }
     return bOk;
@@ -67,7 +67,7 @@ int CUnknown005619D0::FUN_00561CD0(unsigned char ucMode, unsigned char ucType, c
 
     oList.fn_vAddBytes(&iId, sizeof(iId));
     oList.fn_vAddList(po_Data);
-    g_poUnknown0076621C->FUN_0056F230(5, m_a32_cName, "DATABASE", "SEND", ucType, 1, 6, &oList);
+    NET_g_poTraces->fn_bTraceGSMessage(5, m_a32_cName, "DATABASE", "SEND", ucType, 1, 6, &oList);
     fn_bSendGSMessage(ucType, 1, 6, &oList);
     return iId;
 }
@@ -97,7 +97,7 @@ bool CUnknown005619D0::FUN_00561E80(void)
     {
         if (po_Message->m_ucKind == 0)
         {
-            g_poUnknown0076621C->FUN_0056EEA0(5, m_a32_cName, "DATABASE", "RCV", po_Message);
+            NET_g_poTraces->fn_bTraceMessage(5, m_a32_cName, "DATABASE", "RCV", po_Message);
             if (po_Message->m_ucType != 0x3A)
             {
                 clDataList oList;
@@ -162,7 +162,7 @@ bool clBaseList::FUN_005622C0(void)
     switch (m_ucMode)
     {
     case 4:
-        g_poUnknown0076621C->FUN_0056FD50("DBMODE: PROBLEM");
+        NET_g_poTraces->FUN_0056FD50("DBMODE: PROBLEM");
         m_ucMode = 1;
         break;
     case 3:
@@ -183,7 +183,7 @@ bool clBaseList::FUN_005622C0(void)
         }
         break;
     case 2:
-        g_poUnknown0076621C->FUN_0056FD50("DBMODE: BACKUP");
+        NET_g_poTraces->FUN_0056FD50("DBMODE: BACKUP");
         if (!FUN_005625B0(m_poMain))
             m_ucMode = 4;
         if (time(NULL) - s_iTime > m_iDelay)
@@ -292,8 +292,8 @@ bool clBaseList::FUN_005625B0(CUnknown005619D0 *po_Base)
     {
         if (po_Base->m_bConnected)
         {
-            g_poUnknown0076621C->FUN_0056F8F0(0, po_Base->m_a32_cName, "DATABASE", "ERROR", "Disconnection with database");
-            g_poUnknown0076621C->FUN_0056FD50("Disconnection with databases");
+            NET_g_poTraces->fn_bTraceText(0, po_Base->m_a32_cName, "DATABASE", "ERROR", "Disconnection with database");
+            NET_g_poTraces->FUN_0056FD50("Disconnection with databases");
             po_Base->m_bConnected = false;
         }
         return false;

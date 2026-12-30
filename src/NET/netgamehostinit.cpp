@@ -8,10 +8,10 @@
 #include "NET/netgamehostapi.hpp"
 #include "NET/netgamesocket.h"
 
-CUnknown0056EDA0 *g_poUnknown0076621C = NULL;
+clTraces *NET_g_poTraces = NULL;
 
 /* 0x0055BC50 */
-CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int iId, const char *szArenaAddress, int iArenaPort, bool bMessages, const char *szConfig, int iUnknown7)
+clGameModule::clGameModule(const char *szGame, const char *szName, int iId, const char *szArenaAddress, int iArenaPort, bool bMessages, const char *szConfig, int iIdOffset)
 {
     char          szText[4096];
     char          szDBText[1024];
@@ -33,9 +33,9 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
 
     strcpy(m_a33_cName, szName);
     strcpy(m_a33_cGame, szGame);
-    m_bUnknownFC = bMessages;
-    m_iUnknown148 = iUnknown7;
-    m_iUnknown14C = iId;
+    m_bKeepMessages = bMessages;
+    m_iIdOffset = iIdOffset;
+    m_iArenaId = iId;
 
     clConfigFile oConfig(szConfig);
 
@@ -62,12 +62,12 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
             iLevel = -iLevel;
         NET_fn_vPrintDebug("Traces file=%s\n", m_a128_cDirectory);
         sprintf(szFile, "%s/%s.log", m_a128_cDirectory, szName);
-        g_poUnknown0076621C = new CUnknown0056EDA0(szFile, iLevel, 0);
+        NET_g_poTraces = new clTraces(szFile, iLevel, 0);
     }
     else
-        g_poUnknown0076621C = new CUnknown0056EDA0(NULL, 0, 0);
+        NET_g_poTraces = new clTraces(NULL, 0, 0);
     sprintf(szText, "Name=%s  Game=%s", szName, szGame);
-    g_poUnknown0076621C->FUN_0056F8F0(0, szName, "", "START_PROCESS", szText);
+    NET_g_poTraces->fn_bTraceText(0, szName, "", "START_PROCESS", szText);
     iTimeout = oConfig.FUN_005736E0("SYSTEM", "ClientTimeout", 90);
     NET_fn_vPrintDebug("Read timeout %d Default %d\n", iTimeout, 90);
     oConfig.FUN_005735E0("SYSTEM", "ArenaConnected", "yes", szText, 32);
@@ -82,7 +82,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
     {
         NET_fn_vPrintDebug("DB Address: %s\tDB Port:  %d\nDB Update Proc: %s\nDB Get Info Proc: %s\n", szAddress, iDBPort, szUpdate, szGetInfo);
         sprintf(szDBText, "creating DB object name= %s address=%s port=%d", szDBName, szAddress, iDBPort);
-        g_poUnknown0076621C->FUN_0056F8F0(0, "", "DATABASE", "COMMENTS", szDBText);
+        NET_g_poTraces->fn_bTraceText(0, "", "DATABASE", "COMMENTS", szDBText);
         m_poBases = new clBaseList;
         m_poBases->FUN_00562450(szDBName, szAddress, iDBPort, true);
         m_poValues = new CUnknown00560D60(szUpdate, szGetInfo);
@@ -117,7 +117,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
             oConfig.FUN_005735E0(szSection, "Name", "", szField, 33);
             if (strcmp(szField, "") != 0)
             {
-                po_Proc = m_poProcs->FUN_00560A80(szField);
+                po_Proc = m_poProcs->fn_poAdd(szField);
                 NET_fn_vPrintDebug("Stored proc: %d) %s\tArguments: ", iIndex, szField);
 
                 int iArg = 1;
@@ -142,7 +142,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
                     iSize = oConfig.FUN_005736E0(szSection, szArg, 0);
                     if (iType && iSize)
                     {
-                        po_Proc->FUN_00560A50(iType, iSize);
+                        po_Proc->fn_vAddArg(iType, iSize);
                         NET_fn_vPrintDebug("%s (%d)\t", szType, iSize);
                     }
                     iArg++;
@@ -150,7 +150,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
             }
             iIndex++;
         } while (strcmp(szField, "") != 0);
-        m_poProcs->FUN_00560AE0();
+        m_poProcs->fn_vPrint();
     }
     else
     {
@@ -161,20 +161,20 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
         m_poProcs = NULL;
     }
     m_poPlayers = new clPlayerList(0x1A, 0, 0, 4, iTimeout);
-    m_uwPort = m_poPlayers->FUN_00560080(m_uwPort);
+    m_uwPort = m_poPlayers->fn_uwListen(m_uwPort);
     sprintf(szText, "Port %d reserved for players connections", m_uwPort);
-    g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", szText);
+    NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
     if (bArena)
     {
-        FUN_005679E0(m_a33_cName, m_iUnknown14C, g_poUnknown0076621C);
-        FUN_00567B10(FUN_0055B960);
-        FUN_00567B30(FUN_0055B980);
-        FUN_00567B50(FUN_0055B990);
-        FUN_00567B70(FUN_0055B9B0);
+        FUN_005679E0(m_a33_cName, m_iArenaId, NET_g_poTraces);
+        FUN_00567B10(NET_fn_vModuleArenaRefused);
+        FUN_00567B30(NET_fn_vModuleArenaLost);
+        FUN_00567B50(NET_fn_vModuleExpectPlayer);
+        FUN_00567B70(NET_fn_vModuleSetMaster);
         if (!FUN_00567AD0(szArenaAddress, iArenaPort, m_uwPort))
         {
             sprintf(szText, "Connection with arena impossible   Address=%s  Port=%d\n", szArenaAddress, iArenaPort);
-            g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", szText);
+            NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
             FUN_00567A70();
         }
     }
@@ -190,27 +190,27 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
 }
 
 /* 0x0055CAF0 */
-CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8)
+clGameModule::clGameModule(const char *szGame, const char *szName, const char *szAddress, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iIdOffset)
 {
     char           szText[4096];
     unsigned short uwPort;
 
     strcpy(m_a33_cName, szName);
     strcpy(m_a33_cGame, szGame);
-    m_bUnknownFC = bMessages;
-    m_iUnknown148 = iUnknown8;
-    m_iUnknown14C = 0;
-    g_poUnknown0076621C = new CUnknown0056EDA0(szLog, iLevel, 0);
+    m_bKeepMessages = bMessages;
+    m_iIdOffset = iIdOffset;
+    m_iArenaId = 0;
+    NET_g_poTraces = new clTraces(szLog, iLevel, 0);
     sprintf(szText, "Name=%s  Game=%s", szName, szGame);
-    g_poUnknown0076621C->FUN_0056F8F0(0, szName, "", "START_PROCESS", szText);
+    NET_g_poTraces->fn_bTraceText(0, szName, "", "START_PROCESS", szText);
     if (iTimeout < 0)
         iTimeout = 90;
     m_iFlags = 4;
     m_poPlayers = new clPlayerList(0x1A, 0, 0, 4, iTimeout);
     uwPort = iPort;
-    m_uwPort = m_poPlayers->FUN_00560080(uwPort);
+    m_uwPort = m_poPlayers->fn_uwListen(uwPort);
     sprintf(szText, "Port %d reserved for players connections", m_uwPort);
-    g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", szText);
+    NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
     m_poValues = NULL;
     m_poBases = NULL;
     m_poScores = NULL;
@@ -225,7 +225,7 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, const
 }
 
 /* 0x0055CE10 */
-CUnknown0055BC50::~CUnknown0055BC50()
+clGameModule::~clGameModule()
 {
     if (m_poPlayers)
     {
@@ -252,90 +252,90 @@ CUnknown0055BC50::~CUnknown0055BC50()
         delete m_poProcs;
         m_poProcs = NULL;
     }
-    if (g_poUnknown0076621C)
+    if (NET_g_poTraces)
     {
-        delete g_poUnknown0076621C;
-        g_poUnknown0076621C = NULL;
+        delete NET_g_poTraces;
+        NET_g_poTraces = NULL;
     }
     FUN_00567A70();
 }
 
 /* 0x0055CFE0 */
-bool CUnknown0055BC50::FUN_0055CFE0(void)
+bool clGameModule::fn_bUpdate(void)
 {
     if (FUN_00567AC0() && m_iArenaEnd == 0 && !FUN_00567AF0())
         m_iArenaEnd = time(NULL) + 5;
-    FUN_0055E520();
-    FUN_0055F6D0();
-    return FUN_0055D1C0() >= 0;
+    fn_bUpdatePlayers();
+    fn_bUpdateBases();
+    return fn_iCheckEnd() >= 0;
 }
 
 /* 0x0055D030 */
-void CUnknown0055BC50::FUN_0055D030(unsigned char ucReason, const char *szReason)
+void clGameModule::fn_vArenaRefused(unsigned char ucReason, const char *szReason)
 {
     char szText[256];
 
     if (ucReason == 39)
     {
         sprintf(szText, "Connection to arena refused: %s", szReason);
-        g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", szText);
+        NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", szText);
         m_iArenaEnd = time(NULL) + 5;
     }
 }
 
 /* 0x0055D0A0 */
-void CUnknown0055BC50::FUN_0055D0A0(void)
+void clGameModule::fn_vArenaLost(void)
 {
     m_iArenaEnd = time(NULL) + 5;
 }
 
 /* 0x0055D0C0 */
-void CUnknown0055BC50::FUN_0055D0C0(const char *szMaster)
+void clGameModule::fn_vSetMaster(const char *szMaster)
 {
     m_uwMaster = 0;
     strcpy(m_a18_cMaster, szMaster);
-    if (m_poPlayers->FUN_00560430(szMaster, &m_uwMaster))
-        FUN_0055F610(m_uwMaster);
+    if (m_poPlayers->fn_bGetPlayerId(szMaster, &m_uwMaster))
+        fn_bSendNewMaster(m_uwMaster);
 }
 
 /* 0x0055D110 */
-void CUnknown0055BC50::FUN_0055D110(const char *szName)
+void clGameModule::fn_vExpectPlayer(const char *szName)
 {
     m_oExpected.push_back(new clExpectedPlayer(szName));
     m_uwNbMax++;
 }
 
 /* 0x0055D1B0 */
-bool CUnknown0055BC50::FUN_0055D1B0(const char *szName)
+bool clGameModule::fn_bIsExpected(const char *szName)
 {
-    return m_oExpected.FUN_00562BE0(szName);
+    return m_oExpected.fn_bIsExpected(szName);
 }
 
 /* 0x0055D1C0 */
-int CUnknown0055BC50::FUN_0055D1C0(void)
+int clGameModule::fn_iCheckEnd(void)
 {
     if (m_iPlayersEnd > 0 && m_iPlayersEnd < time(NULL))
     {
-        g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", "No more players connected");
+        NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", "No more players connected");
         return -1;
     }
     if (m_iArenaEnd > 0 && m_iArenaEnd < time(NULL))
     {
-        g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", "No more arena connected");
+        NET_g_poTraces->fn_bTraceText(0, m_a33_cName, "", "COMMENTS", "No more arena connected");
         return -1;
     }
     return 0;
 }
 
 /* 0x0055D240 */
-bool CUnknown0055BC50::FUN_0055D240(clAsyncDBQuery *po_Query)
+bool clGameModule::fn_bAddQuery(clAsyncDBQuery *po_Query)
 {
     m_oQueries.push_back(po_Query);
     return true;
 }
 
 /* 0x0055D280 */
-bool CUnknown0055BC50::FUN_0055D280(clSimpleResultSet *po_Result)
+bool clGameModule::fn_bAddResult(clSimpleResultSet *po_Result)
 {
     m_oResults.push_back(po_Result);
     return true;

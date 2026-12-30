@@ -4,22 +4,22 @@
 #include "NET/netgamesocket.h"
 
 /* 0x00560910 */
-void clProcArg::FUN_00560910(void)
+void clProcArg::fn_vPrint(void)
 {
     NET_fn_vPrintDebug("Arg : Type=%d COLZ=%d\n", m_iType, m_iSize);
 }
 
 /* 0x00560930 */
-void clProcArgList::FUN_00560930(int iType, int iSize)
+void clProcArgList::fn_vAdd(int iType, int iSize)
 {
     push_back(new clProcArg(iType, iSize));
 }
 
 /* 0x005609A0 */
-void clProcArgList::FUN_005609A0(void)
+void clProcArgList::fn_vPrint(void)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
-        (*oIt)->FUN_00560910();
+        (*oIt)->fn_vPrint();
 }
 
 /* 0x005609D0 */
@@ -31,20 +31,20 @@ clStoredProc::clStoredProc(const char *szName)
 }
 
 /* 0x00560A50 */
-void clStoredProc::FUN_00560A50(int iType, int iSize)
+void clStoredProc::fn_vAddArg(int iType, int iSize)
 {
-    m_poArgs->FUN_00560930(iType, iSize);
+    m_poArgs->fn_vAdd(iType, iSize);
     m_iNbArgs++;
 }
 
 /* 0x00560A70 */
-void clStoredProc::FUN_00560A70(void)
+void clStoredProc::fn_vPrint(void)
 {
-    m_poArgs->FUN_005609A0();
+    m_poArgs->fn_vPrint();
 }
 
 /* 0x00560A80 */
-clStoredProc *clStoredProcList::FUN_00560A80(const char *szName)
+clStoredProc *clStoredProcList::fn_poAdd(const char *szName)
 {
     clStoredProc *po_Proc = new clStoredProc(szName);
 
@@ -53,8 +53,8 @@ clStoredProc *clStoredProcList::FUN_00560A80(const char *szName)
 }
 
 /* 0x00560AE0 */
-void clStoredProcList::FUN_00560AE0(void)
+void clStoredProcList::fn_vPrint(void)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
-        (*oIt)->FUN_00560A70();
+        (*oIt)->fn_vPrint();
 }

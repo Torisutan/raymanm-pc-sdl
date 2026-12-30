@@ -31,9 +31,9 @@ class CPlayerList : public clPointerList<CPlayer *>
 {
 public:
     CPlayerList(void) {}
-    bool     FUN_0055B6A0(const char *szName, unsigned short uwId);
-    bool     FUN_0055B720(unsigned short uwId);
-    CPlayer *FUN_0055B760(const char *szName);
+    bool     fn_bAdd(const char *szName, unsigned short uwId);
+    bool     fn_bRemove(unsigned short uwId);
+    CPlayer *fn_poFind(const char *szName);
 };
 
 class CGroup : public virtual ExtAlloc::OverrideAllocOperators
@@ -60,9 +60,9 @@ class CCallbackList : public clPointerList<CCallback *>
 {
 public:
     CCallbackList(void) {}
-    bool     FUN_0055B880(unsigned char ucType, tdfnData pfnData);
-    bool     FUN_0055B8F0(unsigned char ucType);
-    tdfnData FUN_0055B930(unsigned char ucType);
+    bool     fn_bAdd(unsigned char ucType, tdfnData pfnData);
+    bool     fn_bRemove(unsigned char ucType);
+    tdfnData fn_pfnFind(unsigned char ucType);
 };
 
 struct tdstServerTime
@@ -71,33 +71,33 @@ struct tdstServerTime
     int m_iMilliseconds;
 };
 
-class CUnknown0055A290 : public virtual ExtAlloc::OverrideAllocOperators
+class CGameClient : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown0055A290(void);
-    ~CUnknown0055A290();
-    int FUN_0055A860(const char *szAddress, unsigned int uiPort);
-    int FUN_0055A8F0(void);
-    int FUN_0055A930(unsigned char ucType, unsigned char ucFlags, bool bUnknown, const void *p_vData, int iSize);
-    int FUN_0055A9C0(void);
-    int FUN_0055AB60(void);
-    int FUN_0055AC00(const unsigned char *p_ucData, int iSize);
-    int FUN_0055AC60(const unsigned char *p_ucData, int iSize);
-    int FUN_0055ACC0(const unsigned char *p_ucData, int iSize);
-    int FUN_0055AD10(const unsigned char *p_ucData, int iSize);
-    int FUN_0055AD50(const unsigned char *p_ucData, int iSize);
-    int FUN_0055ADF0(const unsigned char *p_ucData, int iSize);
-    int FUN_0055AE50(unsigned short uwPlayer, unsigned char ucType, unsigned char *p_ucData, int iSize);
-    int FUN_0055AE90(void);
-    int FUN_0055AEC0(const char *szName, unsigned char ucUnknown);
-    int FUN_0055AFA0(void);
-    int FUN_0055AFC0(void);
-    int FUN_0055B020(tdfnConnected pfnConnected);
-    int FUN_0055B040(tdfnPlayer pfnPlayer);
-    int FUN_0055B060(tdfnPlayerId pfnPlayer);
-    int FUN_0055B080(tdfnData pfnData, unsigned char ucType);
-    int FUN_0055B0C0(tdfnVoid pfnDisconnected);
-    int FUN_0055B0E0(unsigned char ucType);
+    CGameClient(void);
+    ~CGameClient();
+    int fn_iConnect(const char *szAddress, unsigned int uiPort);
+    int fn_iDisconnect(void);
+    int fn_iSendToServer(unsigned char ucType, unsigned char ucFlags, bool bLastOnly, const void *p_vData, int iSize);
+    int fn_iReceive(void);
+    int fn_iUpdate(void);
+    int fn_iOwnIdEvent(const unsigned char *p_ucData, int iSize);
+    int fn_iNewPlayerEvent(const unsigned char *p_ucData, int iSize);
+    int fn_iPlayerLeftEvent(const unsigned char *p_ucData, int iSize);
+    int fn_iNewMasterEvent(const unsigned char *p_ucData, int iSize);
+    int fn_iServerTimeEvent(const unsigned char *p_ucData, int iSize);
+    int fn_iPlayerInfosEvent(const unsigned char *p_ucData, int iSize);
+    int fn_iDataEvent(unsigned short uwPlayer, unsigned char ucType, unsigned char *p_ucData, int iSize);
+    int fn_iSendHello(void);
+    int fn_iRegister(const char *szName, unsigned char ucInvisible);
+    int fn_iAskServerTime(void);
+    int fn_iStopServerTime(void);
+    int fn_iSetConnected(tdfnConnected pfnConnected);
+    int fn_iSetNewPlayer(tdfnPlayer pfnPlayer);
+    int fn_iSetPlayerLeft(tdfnPlayerId pfnPlayer);
+    int fn_iSetData(tdfnData pfnData, unsigned char ucType);
+    int fn_iSetDisconnected(tdfnVoid pfnDisconnected);
+    int fn_iRemoveData(unsigned char ucType);
     clConnectElem          *m_poConnection;
     CPlayerList             m_oPlayers;
     CGroupList              m_oGroups;
@@ -106,23 +106,23 @@ public:
     bool                    m_bConnected;
     char                    m_a17_cName[17];
     tdstServerTime          m_stTime;
-    int                     m_iUnknown48;
-    int                     m_iUnknown4C;
-    bool                    m_bUnknown50;
-    bool                    m_bUnknown51;
-    bool                    m_bUnknown52;
-    int                     m_iUnknown54;
-    int                     m_iUnknown58;
-    int                     m_iUnknown5C;
-    tdstServerTime          m_stUnknown60;
-    int                     m_iUnknown68;
+    int                     m_iTimeReceived;
+    int                     m_iTimeAsked;
+    bool                    m_bTimeWanted;
+    bool                    m_bTimeAsked;
+    bool                    m_bTimeKnown;
+    int                     m_iHelloTime;
+    int                     m_iDelays;
+    int                     m_iNbDelays;
+    tdstServerTime          m_stLastTime;
+    int                     m_iTimePeriod;
     clPointerList<tdfnData *> m_oUnknown6C;
-    tdfnConnected           m_pfnUnknown78;
-    tdfnPlayer              m_pfnUnknown7C;
-    tdfnPlayerId            m_pfnUnknown80;
-    tdfnVoid                m_pfnUnknown84;
-    tdfnPlayerId            m_pfnUnknown88;
-    tdfnData                m_pfnUnknown8C;
+    tdfnConnected           m_pfnConnected;
+    tdfnPlayer              m_pfnNewPlayer;
+    tdfnPlayerId            m_pfnPlayerLeft;
+    tdfnVoid                m_pfnDisconnected;
+    tdfnPlayerId            m_pfnNewMaster;
+    tdfnData                m_pfnPlayerInfos;
 };
 
 #endif

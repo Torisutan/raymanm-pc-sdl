@@ -20,9 +20,9 @@ CPlayer::~CPlayer()
 }
 
 /* 0x0055B6A0 */
-bool CPlayerList::FUN_0055B6A0(const char *szName, unsigned short uwId)
+bool CPlayerList::fn_bAdd(const char *szName, unsigned short uwId)
 {
-    CPlayer *po_Player = FUN_0055B760(szName);
+    CPlayer *po_Player = fn_poFind(szName);
 
     if (po_Player)
     {
@@ -35,7 +35,7 @@ bool CPlayerList::FUN_0055B6A0(const char *szName, unsigned short uwId)
 }
 
 /* 0x0055B720 */
-bool CPlayerList::FUN_0055B720(unsigned short uwId)
+bool CPlayerList::fn_bRemove(unsigned short uwId)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -49,7 +49,7 @@ bool CPlayerList::FUN_0055B720(unsigned short uwId)
 }
 
 /* 0x0055B760 */
-CPlayer *CPlayerList::FUN_0055B760(const char *szName)
+CPlayer *CPlayerList::fn_poFind(const char *szName)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -67,16 +67,16 @@ CCallback::CCallback(unsigned char ucType, tdfnData pfnData)
 }
 
 /* 0x0055B880 */
-bool CCallbackList::FUN_0055B880(unsigned char ucType, tdfnData pfnData)
+bool CCallbackList::fn_bAdd(unsigned char ucType, tdfnData pfnData)
 {
-    if (FUN_0055B930(ucType))
+    if (fn_pfnFind(ucType))
         return false;
     push_back(new CCallback(ucType, pfnData));
     return true;
 }
 
 /* 0x0055B8F0 */
-bool CCallbackList::FUN_0055B8F0(unsigned char ucType)
+bool CCallbackList::fn_bRemove(unsigned char ucType)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
@@ -90,7 +90,7 @@ bool CCallbackList::FUN_0055B8F0(unsigned char ucType)
 }
 
 /* 0x0055B930 */
-tdfnData CCallbackList::FUN_0055B930(unsigned char ucType)
+tdfnData CCallbackList::fn_pfnFind(unsigned char ucType)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {

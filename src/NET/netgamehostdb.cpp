@@ -2,38 +2,38 @@
 #include "NET/netsession.h"
 
 /* 0x0055F6D0 */
-bool CUnknown0055BC50::FUN_0055F6D0(void)
+bool clGameModule::fn_bUpdateBases(void)
 {
     if (m_poBases == NULL)
         return false;
     m_poBases->FUN_005622C0();
     m_poBases->FUN_00562440();
-    if (!FUN_0055F870())
+    if (!fn_bUpdateScoreQueries())
         return false;
-    return FUN_0055F710() ? true : false;
+    return fn_bUpdateProcQueries() ? true : false;
 }
 
 /* 0x0055F710 */
-bool CUnknown0055BC50::FUN_0055F710(void)
+bool clGameModule::fn_bUpdateProcQueries(void)
 {
-    clPointerList<clAsyncDBQuery *>::iterator oIt = m_oUnknown118.begin();
+    clPointerList<clAsyncDBQuery *>::iterator oIt = m_oProcQueries.begin();
 
-    while (oIt != m_oUnknown118.end())
+    while (oIt != m_oProcQueries.end())
     {
         CUnknown00562C40 oResult;
 
         switch ((*oIt)->FUN_00563F80(m_poBases, &oResult))
         {
         case -1:
-            oIt = m_oUnknown118.erase(oIt);
+            oIt = m_oProcQueries.erase(oIt);
             break;
         case -2:
             m_poBases->FUN_00562430(4);
-            oIt = m_oUnknown118.erase(oIt);
+            oIt = m_oProcQueries.erase(oIt);
             break;
         case 1:
-            FUN_0055D280(new clSimpleResultSet((*oIt)->fn_iUnknownInlinedId(), &oResult));
-            oIt = m_oUnknown118.erase(oIt);
+            fn_bAddResult(new clSimpleResultSet((*oIt)->fn_iUnknownInlinedId(), &oResult));
+            oIt = m_oProcQueries.erase(oIt);
             break;
         case 0:
             ++oIt;
@@ -47,7 +47,7 @@ bool CUnknown0055BC50::FUN_0055F710(void)
 }
 
 /* 0x0055F870 */
-bool CUnknown0055BC50::FUN_0055F870(void)
+bool clGameModule::fn_bUpdateScoreQueries(void)
 {
     char  szName[16];
     int   iSize;
@@ -57,9 +57,9 @@ bool CUnknown0055BC50::FUN_0055F870(void)
     if (m_poScores == NULL)
         return false;
     m_poScores->FUN_00402EA0();
-    while ((p_cData = m_poScores->FUN_00561610(szName, &iSize)) != NULL)
+    while ((p_cData = m_poScores->fn_p_cGetFinishedPlayer(szName, &iSize)) != NULL)
     {
-        FUN_0055D240(m_poValues->FUN_00560E70(m_poBases, 0, szName, p_cData));
+        fn_bAddQuery(m_poValues->FUN_00560E70(m_poBases, 0, szName, p_cData));
         NET_fn_vFree(p_cData);
     }
 
@@ -110,9 +110,9 @@ bool CUnknown0055BC50::FUN_0055F870(void)
             if (p_cData)
             {
                 printf("Player:ID: %d SIZE=%d\n", iPlayer, iSize);
-                m_poScores->FUN_005615B0(iPlayer, iPlayer, p_cData, iSize);
-                FUN_0055F4B0(iPlayer, iPlayer);
-                FUN_0055EA70(0, 0xEF, (char *)&iPlayer, sizeof(unsigned short));
+                m_poScores->fn_bSetScore(iPlayer, iPlayer, p_cData, iSize);
+                fn_bSendPlayerInfos(iPlayer, iPlayer);
+                fn_vAddMessage(0, 0xEF, (char *)&iPlayer, sizeof(unsigned short));
                 NET_fn_vFree(p_cData);
                 p_cData = NULL;
             }

@@ -20,7 +20,7 @@ typedef void (*tdfnUnknown38)(const char *szName);
 class CUnknown00567BE0 : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown00567BE0(CUnknown0056EDA0 *po_Log);
+    CUnknown00567BE0(clTraces *po_Log);
     ~CUnknown00567BE0()
     {
         if (m_poConnect)
@@ -46,10 +46,10 @@ public:
     tdfnUnknown34     m_pfnUnknown34;
     tdfnUnknown38     m_pfnUnknown38;
     tdfnUnknown38     m_pfnUnknown3C;
-    CUnknown0056EDA0 *m_poLog;
+    clTraces *m_poLog;
 };
 
-bool FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log);
+bool FUN_005679E0(const char *szName, int iId, clTraces *po_Log);
 bool FUN_00567AD0(const char *szAddress, int iPort, int iUnknown);
 bool FUN_00567B10(tdfnUnknown30 pfnUnknown);
 bool FUN_00567B30(tdfnUnknown34 pfnUnknown);

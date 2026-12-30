@@ -3,7 +3,7 @@
 #include "NET/netsession.h"
 
 /* 0x004B0B90 */
-CUnknown004B0B90::CUnknown004B0B90(void)
+clLobbyLanSockets::clLobbyLanSockets(void)
 {
     memset(m_a129_cBroadcast, 0, sizeof(m_a129_cBroadcast));
     memset(m_a129_cAddress, 0, sizeof(m_a129_cAddress));
@@ -15,7 +15,7 @@ CUnknown004B0B90::CUnknown004B0B90(void)
 }
 
 /* 0x004B0C90 */
-CUnknown004B0B90::~CUnknown004B0B90()
+clLobbyLanSockets::~clLobbyLanSockets()
 {
     if (m_poReceive != NULL)
     {
@@ -40,16 +40,16 @@ CUnknown004B0B90::~CUnknown004B0B90()
 }
 
 /* 0x004B0D00 */
-int CUnknown004B0B90::FUN_004B0D00(const char *szBroadcast, const char *szAddress, unsigned short uwPort)
+int clLobbyLanSockets::fn_iOpen(const char *szBroadcast, const char *szAddress, unsigned short uwPort)
 {
     strncpy(m_a129_cBroadcast, szBroadcast, 128);
     strncpy(m_a129_cAddress, szAddress, 128);
     m_uwPort = uwPort;
-    return FUN_004B0D50(uwPort) != 0;
+    return fn_iOpenPort(uwPort) != 0;
 }
 
 /* 0x004B0D50 */
-int CUnknown004B0B90::FUN_004B0D50(unsigned short uwPort)
+int clLobbyLanSockets::fn_iOpenPort(unsigned short uwPort)
 {
     if (m_poReceive->m_iState != 0)
         m_poReceive->fn_bClose();
@@ -65,7 +65,7 @@ int CUnknown004B0B90::FUN_004B0D50(unsigned short uwPort)
 }
 
 /* 0x004B0DC0 */
-char *CUnknown004B0B90::FUN_004B0DC0(void)
+char *clLobbyLanSockets::fn_p_cReceive(void)
 {
     if (m_poReceive->m_iState != 0)
     {
@@ -90,7 +90,7 @@ char *CUnknown004B0B90::FUN_004B0DC0(void)
 }
 
 /* 0x004B0E40 */
-int CUnknown004B0B90::FUN_004B0E40(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort)
+int clLobbyLanSockets::fn_iSend(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort)
 {
     if (m_poSend->fn_bConnect(szAddress, uwPort) && m_poSend->fn_bSend(p_cData, iSize, 0, 0))
     {
@@ -101,7 +101,7 @@ int CUnknown004B0B90::FUN_004B0E40(const char *p_cData, int iSize, const char *s
 }
 
 /* 0x004B0EA0 */
-int CUnknown004B0B90::FUN_004B0EA0(const char *p_cData, int iSize)
+int clLobbyLanSockets::fn_iBroadcast(const char *p_cData, int iSize)
 {
     if (m_poBroadcast->m_iState == 0)
         return 0;

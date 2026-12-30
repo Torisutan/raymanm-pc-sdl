@@ -3,14 +3,14 @@
 #include "NET/netsession.h"
 
 /* 0x0056EDA0 */
-CUnknown0056EDA0::CUnknown0056EDA0(const char *szName, int iLevel, unsigned char ucMode)
+clTraces::clTraces(const char *szName, int iLevel, unsigned char ucMode)
 {
     m_iTime = time(NULL);
     strcpy(m_a256_cName, szName ? szName : "");
     m_ucMode = ucMode;
     m_p_stFile = NULL;
     if (szName)
-        FUN_0056FBF0();
+        fn_vOpenFile();
     m_p_iTypes = NULL;
     if (iLevel < 0)
     {
@@ -25,7 +25,7 @@ CUnknown0056EDA0::CUnknown0056EDA0(const char *szName, int iLevel, unsigned char
 }
 
 /* 0x0056EE70 */
-CUnknown0056EDA0::~CUnknown0056EDA0()
+clTraces::~clTraces()
 {
     if (m_p_stFile)
         fclose(m_p_stFile);
@@ -34,17 +34,17 @@ CUnknown0056EDA0::~CUnknown0056EDA0()
 }
 
 /* 0x0056EEA0 */
-bool CUnknown0056EDA0::FUN_0056EEA0(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, clMessage *po_Message)
+bool clTraces::fn_bTraceMessage(int iLevel, const char *szName, const char *szKind, const char *szAction, clMessage *po_Message)
 {
     short wType;
     std::stringstream oStream;
     char  a128_cDate[128];
     char  a128_cName[128];
 
-    FUN_0056FC90();
+    fn_vCheckAge();
     if (iLevel <= m_iLevel)
     {
-        if (!FUN_0056FBB0(po_Message->m_ucType))
+        if (!fn_bIsTypeTraced(po_Message->m_ucType))
             return true;
         if (po_Message->m_ucType == 0xD1 && po_Message->m_ucKind == 0)
         {
@@ -55,21 +55,21 @@ bool CUnknown0056EDA0::FUN_0056EEA0(int iLevel, const char *szUnknown1, const ch
                 ((clGSMessage *)po_Message)->m_poData->fn_bGetList(&oList, 1);
                 oList.fn_bGetShort(&wType, 0);
             }
-            if (!FUN_0056FBB0((unsigned short)wType))
+            if (!fn_bIsTypeTraced((unsigned short)wType))
                 return true;
         }
-        FUN_0056FB60(a128_cDate);
-        if (strcmp(szUnknown1, ""))
-            sprintf(a128_cName, "[%s]", szUnknown1);
+        fn_vGetDate(a128_cDate);
+        if (strcmp(szName, ""))
+            sprintf(a128_cName, "[%s]", szName);
         else
-            sprintf(a128_cName, "[%s]", szUnknown2);
-        oStream << a128_cDate << " [" << szUnknown3 << "] " << a128_cName << " ";
+            sprintf(a128_cName, "[%s]", szKind);
+        oStream << a128_cDate << " [" << szAction << "] " << a128_cName << " ";
         po_Message->fv_vPrintTo(oStream);
         oStream << std::ends;
         if (m_p_stFile)
         {
             if (fprintf(m_p_stFile, "%s", oStream.str().c_str()) == 0)
-                FUN_0056FBF0();
+                fn_vOpenFile();
             else
                 fflush(m_p_stFile);
         }
@@ -81,7 +81,7 @@ bool CUnknown0056EDA0::FUN_0056EEA0(int iLevel, const char *szUnknown1, const ch
 }
 
 /* 0x0056F230 */
-bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, unsigned char ucType, unsigned char ucUnknownC, unsigned char ucUnknownD, clDataList *po_Data)
+bool clTraces::fn_bTraceGSMessage(int iLevel, const char *szName, const char *szKind, const char *szAction, unsigned char ucType, unsigned char ucSender, unsigned char ucReceiver, clDataList *po_Data)
 {
     std::stringstream oStream;
     char  a128_cDate[128];
@@ -89,10 +89,10 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
     char  a128_cOther[128];
     clGSMessage *po_Message;
 
-    FUN_0056FC90();
+    fn_vCheckAge();
     if (iLevel <= m_iLevel)
     {
-        if (!FUN_0056FBB0(ucType))
+        if (!fn_bIsTypeTraced(ucType))
             return true;
         if (ucType == 0xD1)
         {
@@ -105,17 +105,17 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
                 po_Data->fn_bGetList(&oList, 1);
                 oList.fn_bGetShort(&wType, 0);
             }
-            if (!FUN_0056FBB0((unsigned short)wType))
+            if (!fn_bIsTypeTraced((unsigned short)wType))
                 return true;
         }
-        FUN_0056FB60(a128_cDate);
-        if (strcmp(szUnknown1, ""))
-            sprintf(a128_cName, "[%s]", szUnknown1);
+        fn_vGetDate(a128_cDate);
+        if (strcmp(szName, ""))
+            sprintf(a128_cName, "[%s]", szName);
         else
-            sprintf(a128_cName, "[%s]", szUnknown2);
-        if (strcmp(szUnknown3, "SEND"))
+            sprintf(a128_cName, "[%s]", szKind);
+        if (strcmp(szAction, "SEND"))
         {
-            switch (ucUnknownC)
+            switch (ucSender)
             {
             case 1: strcpy(a128_cOther, "ROUTER"); break;
             case 2: strcpy(a128_cOther, "ARENA"); break;
@@ -128,9 +128,9 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
             case 10: strcpy(a128_cOther, "ADMIN"); break;
             }
         }
-        else if (strcmp(szUnknown3, "RCV"))
+        else if (strcmp(szAction, "RCV"))
         {
-            switch (ucUnknownD)
+            switch (ucReceiver)
             {
             case 1: strcpy(a128_cOther, "ROUTER"); break;
             case 2: strcpy(a128_cOther, "ARENA"); break;
@@ -145,15 +145,15 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
             case 10: strcpy(a128_cOther, "ADMIN"); break;
             }
         }
-        oStream << a128_cDate << " " << "[" << szUnknown3 << "] [" << a128_cOther << "] " << a128_cName << " ";
-        po_Message = new clGSMessage(ucType, 0, ucUnknownC, ucUnknownD, po_Data);
+        oStream << a128_cDate << " " << "[" << szAction << "] [" << a128_cOther << "] " << a128_cName << " ";
+        po_Message = new clGSMessage(ucType, 0, ucSender, ucReceiver, po_Data);
         po_Message->fv_vPrintTo(oStream);
         delete po_Message;
         oStream << std::ends;
         if (m_p_stFile)
         {
             if (fprintf(m_p_stFile, "%s", oStream.str().c_str()) == 0)
-                FUN_0056FBF0();
+                fn_vOpenFile();
             else
                 fflush(m_p_stFile);
         }
@@ -166,22 +166,22 @@ bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const ch
 }
 
 /* 0x0056F8F0 */
-bool CUnknown0056EDA0::FUN_0056F8F0(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, const char *szText)
+bool clTraces::fn_bTraceText(int iLevel, const char *szName, const char *szKind, const char *szAction, const char *szText)
 {
     std::stringstream oStream;
     char        a128_cDate[128];
-    const char *szName;
+    const char *szWho;
 
-    FUN_0056FC90();
+    fn_vCheckAge();
     if (iLevel <= m_iLevel)
     {
-        FUN_0056FB60(a128_cDate);
-        szName = strcmp(szUnknown1, "") ? szUnknown1 : szUnknown2;
-        oStream << a128_cDate << " " << "[" << szUnknown3 << "] [" << szName << "] [" << szText << "]\n" << std::ends;
+        fn_vGetDate(a128_cDate);
+        szWho = strcmp(szName, "") ? szName : szKind;
+        oStream << a128_cDate << " " << "[" << szAction << "] [" << szWho << "] [" << szText << "]\n" << std::ends;
         if (m_p_stFile)
         {
             if (fprintf(m_p_stFile, "%s", oStream.str().c_str()) == 0)
-                FUN_0056FBF0();
+                fn_vOpenFile();
             else
                 fflush(m_p_stFile);
         }
@@ -194,7 +194,7 @@ bool CUnknown0056EDA0::FUN_0056F8F0(int iLevel, const char *szUnknown1, const ch
 }
 
 /* 0x0056FB60 */
-void CUnknown0056EDA0::FUN_0056FB60(char *szDate)
+void clTraces::fn_vGetDate(char *szDate)
 {
     time_t     tTime;
     struct tm *p_stTime;
@@ -205,7 +205,7 @@ void CUnknown0056EDA0::FUN_0056FB60(char *szDate)
 }
 
 /* 0x0056FBB0 */
-bool CUnknown0056EDA0::FUN_0056FBB0(int iType)
+bool clTraces::fn_bIsTypeTraced(int iType)
 {
     int i;
 
@@ -222,7 +222,7 @@ bool CUnknown0056EDA0::FUN_0056FBB0(int iType)
 }
 
 /* 0x0056FBF0 */
-void CUnknown0056EDA0::FUN_0056FBF0(void)
+void clTraces::fn_vOpenFile(void)
 {
     if (m_p_stFile)
         fclose(m_p_stFile);
@@ -241,7 +241,7 @@ void CUnknown0056EDA0::FUN_0056FBF0(void)
 }
 
 /* 0x0056FC90 */
-void CUnknown0056EDA0::FUN_0056FC90(void)
+void clTraces::fn_vCheckAge(void)
 {
     char a256_cOldName[256 + 4];
 
@@ -254,12 +254,12 @@ void CUnknown0056EDA0::FUN_0056FC90(void)
             m_p_stFile = NULL;
             sprintf(a256_cOldName, "%s.old", m_a256_cName);
             rename(m_a256_cName, a256_cOldName);
-            FUN_0056FBF0();
+            fn_vOpenFile();
         }
         m_iTime = time(NULL);
     }
 }
 
-void CUnknown0056EDA0::FUN_0056FD50(const char *szText)
+void clTraces::FUN_0056FD50(const char *szText)
 {
 }

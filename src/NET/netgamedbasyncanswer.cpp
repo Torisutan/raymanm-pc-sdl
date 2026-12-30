@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <iostream>
 
-extern CUnknown0056EDA0 *g_poUnknown0076621C;
+extern clTraces *NET_g_poTraces;
 
 /* 0x00563E50 */
 clSimpleResultSet::clSimpleResultSet(int iId, const CUnknown00562C40 *po_Result)
@@ -79,7 +79,7 @@ int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Resu
         }
         if (fn_iGetIdleTimeInlined() > 120)
         {
-            g_poUnknown0076621C->FUN_0056F8F0(5, "DATABASE", "DATABASE", "COMMENTS", "Query timed out");
+            NET_g_poTraces->fn_bTraceText(5, "DATABASE", "DATABASE", "COMMENTS", "Query timed out");
             m_iState = -1;
             return -2;
         }

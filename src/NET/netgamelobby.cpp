@@ -5,7 +5,7 @@
 CUnknown00567BE0 *g_poUnknown00766240;
 
 /* 0x005679E0 */
-bool FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log)
+bool FUN_005679E0(const char *szName, int iId, clTraces *po_Log)
 {
     if (g_poUnknown00766240)
         return false;
@@ -100,7 +100,7 @@ bool FUN_00567BB0(char *szName)
 }
 
 /* 0x00567BE0 */
-CUnknown00567BE0::CUnknown00567BE0(CUnknown0056EDA0 *po_Log)
+CUnknown00567BE0::CUnknown00567BE0(clTraces *po_Log)
 {
     m_iId = 0;
     m_poConnect = new CUnknown005684D0;
@@ -113,7 +113,7 @@ void CUnknown00567BE0::FUN_00567C90(const char *szName, int iId)
     strncpy(m_a33_cName, szName, sizeof(m_a33_cName));
     m_iId = iId;
     if (m_poLog)
-        m_poLog->FUN_0056F8F0(0, szName, "", "LOBBY SERVER", "Initialized");
+        m_poLog->fn_bTraceText(0, szName, "", "LOBBY SERVER", "Initialized");
 }
 
 /* 0x00567CE0 */
@@ -178,7 +178,7 @@ bool CUnknown00567BE0::FUN_00567D80(void)
     while ((po_Message = (clGSMessage *)m_poConnect->fn_poReceive(&ucWay)) != NULL)
     {
         if (m_poLog)
-            m_poLog->FUN_0056EEA0(5, "ARENA", "ARENA", "RCV", po_Message);
+            m_poLog->fn_bTraceMessage(5, "ARENA", "ARENA", "RCV", po_Message);
         switch (po_Message->m_ucType)
         {
         case 0x27:
