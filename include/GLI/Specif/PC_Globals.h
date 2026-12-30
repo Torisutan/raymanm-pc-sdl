@@ -16,7 +16,7 @@ typedef struct GLI_PC_stProgressUi
 {
     char                szName[0x208];
     unsigned char       ucBitsPerPixel;
-    struct SDL_Surface *p_stSurface;              /* +0x20c RM: a picture in place of the buffer */
+    struct GLI_tdstSurface_ *p_stSurface;            /* +0x20c RM: a picture in place of the buffer */
     unsigned char      *p_ucBuffer;
     long                lBufferDimC;
     long                lBufferDim8;

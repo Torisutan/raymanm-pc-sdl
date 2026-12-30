@@ -1,6 +1,6 @@
 # The renderer
 
-`src/GLI/Specif/SDL_Render.c` is the renderer, on SDL_GPU; `SDL_Render.hlsl` holds its two programs, compiled by `tools/shaders.py` into
+`include/GLI/Specif/Render.h` is what the engine calls, without a type of SDL. `src/GLI/Specif/SDL_Render.c` is the renderer behind it, on SDL_GPU; `SDL_Render.hlsl` holds its two programs, compiled by `tools/shaders.py` into
 `include/GLI/Specif/SDL_Shaders.h` (needs `dxc` of the Vulkan SDK, only after a change). The engine sets its state in the structures of
 `PC_DeviceState.h`; every draw takes it as it is then. A frame is collected and goes to the card as a whole at the present, because
 copies to the card cannot be made while something is drawn.

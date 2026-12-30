@@ -1,13 +1,14 @@
-#include <SDL3/SDL.h>
 #include "GLI.h"
 #include "GLI/PixFmt.h"
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
 #include "GLI/Material.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Tex.h"
+#include "VIG/Specif/PC_Vignette.h"
+#include <stdlib.h>
 #include <string.h>
 
 GLI_tdstTexture          *GLI_g_p_stBlitTexture = NULL;         /* 0x00611268 */
@@ -15,46 +16,44 @@ ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial = 0;           /* 0x0061126C */
 GLI_tdstTexture          *GLI_g_p_stRenderingTexture = NULL;       /* 0x00611270 */
 
 /* 0x00424080 */
-unsigned char *GLI_fn_p_ucLockSurfaceForBlit(SDL_Surface *p_stSurface)
+unsigned char *GLI_fn_p_ucLockSurfaceForBlit(GLI_tdstSurface *p_stSurface)
 {
-    return (unsigned char *)p_stSurface->pixels;
+    return p_stSurface->p_ucPixels;
 }
 
 /* 0x004240B0 */
-void GLI_fn_vUnlockSurfaceForBlit(SDL_Surface *p_stSurface, unsigned char **pp_ucBuffer)
+void GLI_fn_vUnlockSurfaceForBlit(GLI_tdstSurface *p_stSurface, unsigned char **pp_ucBuffer)
 {
     *pp_ucBuffer = NULL;
 }
 
 /* 0x004240D0 */
-void GLI_fn_vGetPixelFormatOfSurface(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat)
+void GLI_fn_vGetPixelFormatOfSurface(GLI_tdstSurface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat)
 {
-    const SDL_PixelFormatDetails *p_stDetails = SDL_GetPixelFormatDetails(p_stSurface->format);
+    unsigned char b16Bits = p_stSurface->ePixel == GLI_ePixelR5G6B5;
 
-    p_stPixelFormat->bAlpha = p_stDetails->Abits != 0;
-    p_stPixelFormat->lPixelNbBits = p_stDetails->bits_per_pixel;
-    p_stPixelFormat->ulPixelMask = p_stDetails->Rmask | p_stDetails->Gmask | p_stDetails->Bmask | p_stDetails->Amask;
-    p_stPixelFormat->lPixelNbBytes = p_stDetails->bytes_per_pixel;
-    p_stPixelFormat->lRedNbBits = p_stDetails->Rbits;
-    p_stPixelFormat->lRedShift = p_stDetails->Rshift;
-    p_stPixelFormat->ulRedMask = p_stDetails->Rmask;
-    p_stPixelFormat->lGreenNbBits = p_stDetails->Gbits;
-    p_stPixelFormat->lGreenShift = p_stDetails->Gshift;
-    p_stPixelFormat->ulGreenMask = p_stDetails->Gmask;
-    p_stPixelFormat->lBlueNbBits = p_stDetails->Bbits;
-    p_stPixelFormat->lBlueShift = p_stDetails->Bshift;
-    p_stPixelFormat->ulBlueMask = p_stDetails->Bmask;
-    p_stPixelFormat->lAlphaNbBits = p_stDetails->Abits;
-    p_stPixelFormat->lAlphaShift = p_stDetails->Ashift;
-    p_stPixelFormat->ulAlphaMask = p_stDetails->Amask;
+    p_stPixelFormat->bAlpha = FALSE;
+    p_stPixelFormat->lPixelNbBits = b16Bits ? 16 : 32;
+    p_stPixelFormat->ulPixelMask = b16Bits ? 0xFFFF : 0xFFFFFF;
+    p_stPixelFormat->lPixelNbBytes = b16Bits ? 2 : 4;
+    p_stPixelFormat->lRedNbBits = b16Bits ? 5 : 8;
+    p_stPixelFormat->lRedShift = b16Bits ? 11 : 16;
+    p_stPixelFormat->ulRedMask = b16Bits ? 0xF800 : 0xFF0000;
+    p_stPixelFormat->lGreenNbBits = b16Bits ? 6 : 8;
+    p_stPixelFormat->lGreenShift = b16Bits ? 5 : 8;
+    p_stPixelFormat->ulGreenMask = b16Bits ? 0x7E0 : 0xFF00;
+    p_stPixelFormat->lBlueNbBits = b16Bits ? 5 : 8;
+    p_stPixelFormat->lBlueShift = 0;
+    p_stPixelFormat->ulBlueMask = b16Bits ? 0x1F : 0xFF;
+    p_stPixelFormat->lAlphaNbBits = 0;
+    p_stPixelFormat->lAlphaShift = 0;
+    p_stPixelFormat->ulAlphaMask = 0;
 }
 
 /* 0x004241C0 */
-void GLI_fn_vBlitSurfaceForBlitInBackBuffer(SDL_Surface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
+void GLI_fn_vBlitSurfaceForBlitInBackBuffer(GLI_tdstSurface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
 {
-    SDL_Rect stDest = { lLeft, lTop, lRight - lLeft, lBottom - lTop };
-
-    GLI_fn_vBlitToTarget(p_stSurface, &stDest);
+    GLI_fn_vBlitToTarget(p_stSurface, lLeft, lTop, lRight - lLeft, lBottom - lTop);
 }
 
 /* 0x00424230 */
@@ -82,17 +81,17 @@ void GLI_fn_vCreateBlitTexture(void)
             GLI_Material_fn_lSetTextureOp(GLI_g_hBlitMaterial, 0, 2);
             GLI_xSetMaterialAmbientCoef(GLI_g_hBlitMaterial, &stColor);
         }
-        GLI_g_p_stBlitTexture->p_stSpecParam = GLI_fn_p_stCreateTexture(512, 512, 0);
+        GLI_g_p_stBlitTexture->p_stSpecParam = GLI_fn_p_vCreateTexture(512, 512, 0);
         GLI_g_p_stBlitTexture->ucIsLoaded = 1;
     }
 }
 
 /* the texture for a video; NULL when it is too large */
 /* 0x004243D0 */
-void GLI_fn_vGetBlitTexture(SDL_GPUTexture **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight)
+void GLI_fn_vGetBlitTexture(void **_pp_vTexture, unsigned long ulWidth, unsigned long ulHeight)
 {
     if (ulWidth <= 512 && ulHeight <= 512)
-        *pp_stTexture = (SDL_GPUTexture *)GLI_g_p_stBlitTexture->p_stSpecParam;
+        *_pp_vTexture = GLI_g_p_stBlitTexture->p_stSpecParam;
 }
 
 /* 0x004245A0 */
@@ -115,10 +114,10 @@ void GLI_fn_vBeginRenderingToTexture(void)
         TEX_vSetTextureTilingMode(GLI_g_p_stRenderingTexture, FALSE, FALSE);
         strcpy(GLI_g_p_stRenderingTexture->szFileName, "RenderingTexture");
         GLI_g_p_stRenderingTexture->lNumberOfLod = 1;
-        GLI_g_p_stRenderingTexture->p_stSpecParam = GLI_fn_p_stCreateTexture(512, 512, 0);
+        GLI_g_p_stRenderingTexture->p_stSpecParam = GLI_fn_p_vCreateTexture(512, 512, 0);
         GLI_g_p_stRenderingTexture->ucIsLoaded = 1;
     }
-    GLI_fn_vSetTarget((SDL_GPUTexture *)GLI_g_p_stRenderingTexture->p_stSpecParam, 512, 512);
+    GLI_fn_vSetTarget(GLI_g_p_stRenderingTexture->p_stSpecParam, 512, 512);
     GLI_DRV_vClearZBufferRegion(0, 0, 0, 0);
 }
 
@@ -155,16 +154,16 @@ int GLI_fn_bSnapShotOfViewport(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport,
 }
 
 /* 0x00424050 */
-void GLI_fn_vFreeSurfaceForBlit(SDL_Surface **pp_stSurface)
+void GLI_fn_vFreeSurfaceForBlit(GLI_tdstSurface **pp_stSurface)
 {
-    SDL_DestroySurface(*pp_stSurface);
+    free(*pp_stSurface);
     *pp_stSurface = NULL;
 }
 
 /* 0x004243A0 */
 void GLI_fn_vReleaseBlitTexture(void)
 {
-    GLI_fn_vReleaseTexture((SDL_GPUTexture *)GLI_g_p_stBlitTexture->p_stSpecParam);
+    GLI_fn_vReleaseTexture(GLI_g_p_stBlitTexture->p_stSpecParam);
     GLI_g_p_stBlitTexture->p_stSpecParam = NULL;
     GLI_g_p_stBlitTexture->ucIsLoaded = 0;
 }
@@ -174,15 +173,21 @@ void GLI_fn_vReleaseRenderingTexture(void)
 {
     if (GLI_g_p_stRenderingTexture != NULL)
     {
-        GLI_fn_vReleaseTexture((SDL_GPUTexture *)GLI_g_p_stRenderingTexture->p_stSpecParam);
+        GLI_fn_vReleaseTexture(GLI_g_p_stRenderingTexture->p_stSpecParam);
         GLI_fn_vFreeRenderingTexture(GLI_g_p_stRenderingTexture);
         GLI_g_p_stRenderingTexture = NULL;
     }
 }
 
 /* 0x00423F90 */
-unsigned char GLI_fn_ucCreateSurfaceForBlit(SDL_Surface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted)
+unsigned char GLI_fn_ucCreateSurfaceForBlit(GLI_tdstSurface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted)
 {
-    *pp_stSurface = SDL_CreateSurface(lWidth, lHeight, ucBitsPerPixelWanted == 16 ? SDL_PIXELFORMAT_RGB565 : SDL_PIXELFORMAT_XRGB8888);
-    return ucBitsPerPixelWanted == 16 ? 16 : 32;
+    unsigned char ucBitsPerPixel = ucBitsPerPixelWanted == 16 ? 16 : 32;
+
+    *pp_stSurface = calloc(1, sizeof(GLI_tdstSurface) + lWidth * lHeight * (ucBitsPerPixel >> 3));
+    (*pp_stSurface)->lWidth = lWidth;
+    (*pp_stSurface)->lHeight = lHeight;
+    (*pp_stSurface)->ePixel = ucBitsPerPixel == 16 ? GLI_ePixelR5G6B5 : GLI_ePixelX8R8G8B8;
+    (*pp_stSurface)->p_ucPixels = (unsigned char *)(*pp_stSurface + 1);
+    return ucBitsPerPixel;
 }

@@ -4,14 +4,15 @@
  * and go to the card in one command buffer: first the copies, then the draws. docs/RENDERER.md has what the game uses. */
 
 #include <SDL3/SDL.h>
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
 #include "GLI/Specif/SDL_Shaders.h"
+#include "VIG/Specif/PC_Vignette.h"
 #include "app/regress.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* the two constant blocks of GLI/Specif/SDL_Render.hlsl */
+/* the two constant blocks of GLI/Specif/Render.hlsl */
 typedef struct tdstVertexConstants_
 {
     GLI_tdstDrawMatrix stWorld, stView, stProjection, stNormal;
@@ -85,7 +86,7 @@ static SDL_GPUTextureFormat gs_eDepthFormat;
 static SDL_GPUTexture *gs_p_stScreen, *gs_p_stScreenDepth, *gs_p_stPresented;
 static SDL_GPUTexture *gs_p_stTargetDepth, *gs_p_stWhite, *gs_p_stBlit;
 static long gs_lScreenWidth, gs_lScreenHeight, gs_lTargetWidth, gs_lTargetHeight, gs_lTargetDepthWidth, gs_lTargetDepthHeight;
-static int gs_iBlitWidth, gs_iBlitHeight;
+static long gs_lBlitWidth, gs_lBlitHeight;
 static SDL_Rect gs_stViewport;
 
 static SDL_GPUSampler *gs_a_p_stSampler[2][2][3];
@@ -158,14 +159,15 @@ static SDL_GPUTexture *fn_p_stCreate(SDL_GPUTextureFormat eFormat, SDL_GPUTextur
     return fn_p_vCheck(SDL_CreateGPUTexture(gs_p_stDevice, &stInfo));
 }
 
-unsigned char GLI_fn_bStartRender(SDL_Window *p_stWindow, long lWidth, long lHeight)
+void GLI_fn_vStartRender(void *_p_vWindow, long lWidth, long lHeight)
 {
     static const Uint32 c_ulWhite = 0xFFFFFFFF;
+    SDL_Window *p_stWindow = _p_vWindow;
 
     gs_p_stWindow = p_stWindow;
     gs_p_stDevice = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_SPIRV, false, NULL);
     if (gs_p_stDevice == NULL || !SDL_ClaimWindowForGPUDevice(gs_p_stDevice, p_stWindow))
-        return 0;
+        fn_vFatal();
     if (REGRESS_fn_bActive() && SDL_WindowSupportsGPUPresentMode(gs_p_stDevice, p_stWindow, SDL_GPU_PRESENTMODE_IMMEDIATE))
         SDL_SetGPUSwapchainParameters(gs_p_stDevice, p_stWindow, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, SDL_GPU_PRESENTMODE_IMMEDIATE);
 
@@ -176,14 +178,13 @@ unsigned char GLI_fn_bStartRender(SDL_Window *p_stWindow, long lWidth, long lHei
 
     gs_lScreenWidth = lWidth;
     gs_lScreenHeight = lHeight;
-    gs_p_stScreen = GLI_fn_p_stCreateTexture(lWidth, lHeight, 0);
-    gs_p_stPresented = GLI_fn_p_stCreateTexture(lWidth, lHeight, 0);
+    gs_p_stScreen = GLI_fn_p_vCreateTexture(lWidth, lHeight, 0);
+    gs_p_stPresented = GLI_fn_p_vCreateTexture(lWidth, lHeight, 0);
     gs_p_stScreenDepth = fn_p_stCreate(gs_eDepthFormat, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, lWidth, lHeight, 1);
-    gs_p_stWhite = GLI_fn_p_stCreateTexture(1, 1, 1);
-    GLI_fn_vLoadTexture(gs_p_stWhite, 1, 1, 1, SDL_PIXELFORMAT_ARGB8888, &c_ulWhite);
+    gs_p_stWhite = GLI_fn_p_vCreateTexture(1, 1, 1);
+    GLI_fn_vLoadTexture(gs_p_stWhite, 1, 1, 1, GLI_ePixelA8R8G8B8, &c_ulWhite);
     GLI_fn_vSetTarget(NULL, 0, 0);
     GLI_fn_vClearTarget(1, 1, 0);
-    return 1;
 }
 
 double GLI_fn_xGetRefreshRate(void)
@@ -227,7 +228,7 @@ void GLI_fn_vStopRender(void)
     SDL_DestroyGPUDevice(gs_p_stDevice);
     gs_p_stDevice = NULL;
     gs_p_stTargetDepth = gs_p_stBlit = NULL;
-    gs_lTargetDepthWidth = gs_lTargetDepthHeight = gs_iBlitWidth = gs_iBlitHeight = 0;
+    gs_lTargetDepthWidth = gs_lTargetDepthHeight = gs_lBlitWidth = gs_lBlitHeight = 0;
     gs_p_stVertexBuffer = gs_p_stIndexBuffer = NULL;
     gs_p_stTransfer = NULL;
     gs_ulVertexSize = gs_ulIndexSize = gs_ulTransferSize = 0;
@@ -546,7 +547,7 @@ static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, u
         const GLI_tdstTextureStage *p_stStage = &GLI_g_a2_stTextureStage[i];
         unsigned char bOn = GLI_g_a2_stTextureStage[0].lColorOp != GLI_C_lOpOff && p_stStage->lColorOp != GLI_C_lOpOff;
 
-        stState.a2_stTexture[i].texture = bOn && p_stStage->p_stTexture != NULL ? p_stStage->p_stTexture : gs_p_stWhite;
+        stState.a2_stTexture[i].texture = bOn && p_stStage->p_vTexture != NULL ? p_stStage->p_vTexture : gs_p_stWhite;
         stState.a2_stTexture[i].sampler = fn_p_stGetSampler(p_stStage, i == 0 ? p_stRS->lMipFilter : GLI_C_lMipNone);
         stState.stPixel.a2_a4_lColor[i][0] = stState.stPixel.a2_a4_lAlpha[i][0] = GLI_C_lOpOff;
         if (!bOn)
@@ -733,7 +734,7 @@ static void fn_vFill(const SDL_Rect *p_stRect, SDL_GPUTexture *p_stTexture, unsi
     GLI_g_stRenderStates.lMipFilter = GLI_C_lMipNone;
     GLI_M_vSetTextureStage(0, GLI_C_lOpArg1, p_stTexture ? GLI_C_lArgTexture : GLI_C_lArgDiffuse, 0, GLI_C_lOpArg1, GLI_C_lArgDiffuse, 0);
     GLI_g_a2_stTextureStage[0].lAddressU = GLI_g_a2_stTextureStage[0].lAddressV = GLI_C_lAddressClamp;
-    GLI_g_a2_stTextureStage[0].p_stTexture = p_stTexture;
+    GLI_g_a2_stTextureStage[0].p_vTexture = p_stTexture;
     GLI_g_a2_stTextureStage[1].lColorOp = GLI_C_lOpOff;
     for (i = 0; i < 4; i++)
     {
@@ -779,7 +780,7 @@ void GLI_fn_vSetViewport(long lLeft, long lTop, long lWidth, long lHeight)
 /*------------------------------------------------ textures ------------------------------------------------*/
 
 /* without levels: one that can be drawn to, black */
-SDL_GPUTexture *GLI_fn_p_stCreateTexture(long lWidth, long lHeight, long lNbLevels)
+void *GLI_fn_p_vCreateTexture(long lWidth, long lHeight, long lNbLevels)
 {
     SDL_GPUTexture *p_stTexture;
     SDL_GPUCommandBuffer *p_stBuffer;
@@ -797,8 +798,13 @@ SDL_GPUTexture *GLI_fn_p_stCreateTexture(long lWidth, long lHeight, long lNbLeve
     return p_stTexture;
 }
 
-void GLI_fn_vLoadTexture(SDL_GPUTexture *p_stTexture, long lWidth, long lHeight, long lNbLevels, SDL_PixelFormat eFormat, const void *p_vPixels)
+void GLI_fn_vLoadTexture(void *_p_vTexture, long lWidth, long lHeight, long lNbLevels, GLI_tdePixel ePixel, const void *p_vPixels)
 {
+    static const SDL_PixelFormat c_a_eFormat[] =    /* by GLI_tdePixel */
+    {
+        SDL_PIXELFORMAT_XRGB8888, SDL_PIXELFORMAT_ARGB8888, SDL_PIXELFORMAT_BGR24, SDL_PIXELFORMAT_RGB565, SDL_PIXELFORMAT_ARGB1555, SDL_PIXELFORMAT_ARGB4444
+    };
+    SDL_PixelFormat eFormat = c_a_eFormat[ePixel];
     const Uint8 *p_ucPixels = p_vPixels;
     SDL_GPUTransferBufferCreateInfo stInfo = { 0 };
     SDL_GPUTextureTransferInfo stFrom = { 0 };
@@ -813,7 +819,7 @@ void GLI_fn_vLoadTexture(SDL_GPUTexture *p_stTexture, long lWidth, long lHeight,
     stInfo.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD;
     stFrom.transfer_buffer = fn_p_vCheck(SDL_CreateGPUTransferBuffer(gs_p_stDevice, &stInfo));
     p_ucMapped = fn_p_vCheck(SDL_MapGPUTransferBuffer(gs_p_stDevice, stFrom.transfer_buffer, false));
-    stTo.texture = p_stTexture;
+    stTo.texture = _p_vTexture;
     stTo.d = 1;
     for (i = 0, w = lWidth, h = lHeight; i < lNbLevels; i++, w = SDL_max(w / 2, 1), h = SDL_max(h / 2, 1))
     {
@@ -829,25 +835,25 @@ void GLI_fn_vLoadTexture(SDL_GPUTexture *p_stTexture, long lWidth, long lHeight,
     SDL_ReleaseGPUTransferBuffer(gs_p_stDevice, stFrom.transfer_buffer);
 }
 
-void GLI_fn_vReleaseTexture(SDL_GPUTexture *p_stTexture)
+void GLI_fn_vReleaseTexture(void *_p_vTexture)
 {
     int i;
 
-    if (p_stTexture == NULL || gs_p_stDevice == NULL)
+    if (_p_vTexture == NULL || gs_p_stDevice == NULL)
         return;
     if (gs_stCommands.ulNumber)
         fn_vSubmit();
     for (i = 0; i < 2; i++)
-        if (GLI_g_a2_stTextureStage[i].p_stTexture == p_stTexture)
-            GLI_g_a2_stTextureStage[i].p_stTexture = NULL;
-    SDL_ReleaseGPUTexture(gs_p_stDevice, p_stTexture);
+        if (GLI_g_a2_stTextureStage[i].p_vTexture == _p_vTexture)
+            GLI_g_a2_stTextureStage[i].p_vTexture = NULL;
+    SDL_ReleaseGPUTexture(gs_p_stDevice, _p_vTexture);
 }
 
-void GLI_fn_vSetTarget(SDL_GPUTexture *p_stTexture, long lWidth, long lHeight)
+void GLI_fn_vSetTarget(void *_p_vTexture, long lWidth, long lHeight)
 {
     tdstCommand *p_stCommand;
 
-    if (p_stTexture != NULL && (gs_lTargetDepthWidth != lWidth || gs_lTargetDepthHeight != lHeight))
+    if (_p_vTexture != NULL && (gs_lTargetDepthWidth != lWidth || gs_lTargetDepthHeight != lHeight))
     {
         fn_vSubmit();
         SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stTargetDepth);
@@ -858,45 +864,44 @@ void GLI_fn_vSetTarget(SDL_GPUTexture *p_stTexture, long lWidth, long lHeight)
     p_stCommand = fn_p_vAdd(&gs_stCommands, 1, sizeof(tdstCommand));
     memset(p_stCommand, 0, sizeof(*p_stCommand));
     p_stCommand->eType = E_Target;
-    p_stCommand->p_stColor = p_stTexture ? p_stTexture : gs_p_stScreen;
-    p_stCommand->p_stDepth = p_stTexture ? gs_p_stTargetDepth : gs_p_stScreenDepth;
-    gs_lTargetWidth = p_stTexture ? lWidth : gs_lScreenWidth;
-    gs_lTargetHeight = p_stTexture ? lHeight : gs_lScreenHeight;
+    p_stCommand->p_stColor = _p_vTexture ? _p_vTexture : gs_p_stScreen;
+    p_stCommand->p_stDepth = _p_vTexture ? gs_p_stTargetDepth : gs_p_stScreenDepth;
+    gs_lTargetWidth = _p_vTexture ? lWidth : gs_lScreenWidth;
+    gs_lTargetHeight = _p_vTexture ? lHeight : gs_lScreenHeight;
     GLI_fn_vSetViewport(0, 0, gs_lTargetWidth, gs_lTargetHeight);
 }
 
 /*------------------------------------------------ pictures ------------------------------------------------*/
 
 /* stretched over the rectangle, whatever the viewport is */
-void GLI_fn_vBlitToTarget(SDL_Surface *p_stSurface, const SDL_Rect *p_stDest)
+void GLI_fn_vBlitToTarget(const GLI_tdstSurface *p_stSurface, long lLeft, long lTop, long lWidth, long lHeight)
 {
     SDL_Rect stViewport = gs_stViewport;
+    SDL_Rect stDest = { lLeft, lTop, lWidth, lHeight };
 
-    if (gs_iBlitWidth != p_stSurface->w || gs_iBlitHeight != p_stSurface->h)
+    if (gs_lBlitWidth != p_stSurface->lWidth || gs_lBlitHeight != p_stSurface->lHeight)
     {
         GLI_fn_vReleaseTexture(gs_p_stBlit);
-        gs_p_stBlit = GLI_fn_p_stCreateTexture(p_stSurface->w, p_stSurface->h, 1);
-        gs_iBlitWidth = p_stSurface->w;
-        gs_iBlitHeight = p_stSurface->h;
+        gs_p_stBlit = GLI_fn_p_vCreateTexture(p_stSurface->lWidth, p_stSurface->lHeight, 1);
+        gs_lBlitWidth = p_stSurface->lWidth;
+        gs_lBlitHeight = p_stSurface->lHeight;
     }
-    SDL_assert(p_stSurface->pitch == p_stSurface->w * SDL_BYTESPERPIXEL(p_stSurface->format));
-    GLI_fn_vLoadTexture(gs_p_stBlit, p_stSurface->w, p_stSurface->h, 1, p_stSurface->format, p_stSurface->pixels);
+    GLI_fn_vLoadTexture(gs_p_stBlit, p_stSurface->lWidth, p_stSurface->lHeight, 1, p_stSurface->ePixel, p_stSurface->p_ucPixels);
     GLI_fn_vSetViewport(0, 0, gs_lTargetWidth, gs_lTargetHeight);
-    fn_vFill(p_stDest, gs_p_stBlit, 0xFFFFFFFF, 0, 1);
+    fn_vFill(&stDest, gs_p_stBlit, 0xFFFFFFFF, 0, 1);
     gs_stViewport = stViewport;
 }
 
 /* what the screen shows, or what is drawn so far */
-SDL_Surface *GLI_fn_p_stGetPicture(unsigned char bPresented)
+GLI_tdstSurface *GLI_fn_p_stGetPicture(unsigned char bPresented)
 {
-    SDL_Surface *p_stSurface = fn_p_vCheck(SDL_CreateSurface(gs_lScreenWidth, gs_lScreenHeight, SDL_PIXELFORMAT_XRGB8888));
+    GLI_tdstSurface *p_stSurface;
     SDL_GPUTransferBufferCreateInfo stInfo = { 0 };
     SDL_GPUTextureTransferInfo stTo = { 0 };
     SDL_GPUTextureRegion stFrom = { 0 };
     SDL_GPUFence *p_stFence;
-    const char *p_c;
-    long i;
 
+    GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, gs_lScreenWidth, gs_lScreenHeight, 32);
     fn_vSubmit();
     stInfo.usage = SDL_GPU_TRANSFERBUFFERUSAGE_DOWNLOAD;
     stInfo.size = gs_lScreenWidth * gs_lScreenHeight * 4;
@@ -912,9 +917,7 @@ SDL_Surface *GLI_fn_p_stGetPicture(unsigned char bPresented)
     gs_p_stCommandBuffer = NULL;
     SDL_WaitForGPUFences(gs_p_stDevice, true, &p_stFence, 1);
     SDL_ReleaseGPUFence(gs_p_stDevice, p_stFence);
-    p_c = fn_p_vCheck(SDL_MapGPUTransferBuffer(gs_p_stDevice, stTo.transfer_buffer, false));
-    for (i = 0; i < gs_lScreenHeight; i++)
-        memcpy((char *)p_stSurface->pixels + i * p_stSurface->pitch, p_c + i * gs_lScreenWidth * 4, gs_lScreenWidth * 4);
+    memcpy(p_stSurface->p_ucPixels, fn_p_vCheck(SDL_MapGPUTransferBuffer(gs_p_stDevice, stTo.transfer_buffer, false)), stInfo.size);
     SDL_UnmapGPUTransferBuffer(gs_p_stDevice, stTo.transfer_buffer);
     SDL_ReleaseGPUTransferBuffer(gs_p_stDevice, stTo.transfer_buffer);
     return p_stSurface;
@@ -926,7 +929,8 @@ void GLI_fn_vPresent(void)
     static unsigned long s_ulLastShot = 0xFFFFFFFF;
     SDL_GPUBlitInfo stBlit = { 0 };
     SDL_GPUTexture *p_stSwapchain = NULL;
-    SDL_Surface *p_stSurface;
+    GLI_tdstSurface *p_stSurface;
+    SDL_Surface *p_stShot;
     char szName[32];
 
     if (REGRESS_fn_bShot() && s_ulLastShot != REGRESS_fn_ulFrame())
@@ -934,8 +938,10 @@ void GLI_fn_vPresent(void)
         s_ulLastShot = REGRESS_fn_ulFrame();
         p_stSurface = GLI_fn_p_stGetPicture(0);
         SDL_snprintf(szName, sizeof(szName), "shot%05lu.bmp", s_ulLastShot);
-        SDL_SaveBMP(p_stSurface, szName);
-        SDL_DestroySurface(p_stSurface);
+        p_stShot = SDL_CreateSurfaceFrom(p_stSurface->lWidth, p_stSurface->lHeight, SDL_PIXELFORMAT_XRGB8888, p_stSurface->p_ucPixels, p_stSurface->lWidth * 4);
+        SDL_SaveBMP(p_stShot, szName);
+        SDL_DestroySurface(p_stShot);
+        GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
     }
     fn_vReplay();
     stBlit.source.texture = gs_p_stScreen;

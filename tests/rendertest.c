@@ -8,7 +8,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "d3d8.h"
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
+#include "VIG/Specif/PC_Vignette.h"
 
 #define C_lWidth  320
 #define C_lHeight 240
@@ -256,7 +257,7 @@ static void fn_vViewport(long lLeft, long lTop, long lWidth, long lHeight)
 
 static void fn_vTexture(int iStage, const tdstTexture *p_st)
 {
-    GLI_g_a2_stTextureStage[iStage].p_stTexture = p_st ? p_st->p_stSdl : NULL;
+    GLI_g_a2_stTextureStage[iStage].p_vTexture = p_st ? p_st->p_stSdl : NULL;
     gs_a2_p_stBound[iStage] = p_st ? p_st->p_stD3d : NULL;
 }
 
@@ -293,8 +294,8 @@ static void fn_vLoad(tdstTexture *p_st, long lSize, long lNbLevels, const Uint32
     D3DLOCKED_RECT stLock;
     const Uint32 *p_ul = d_ulPixels;
 
-    p_st->p_stSdl = GLI_fn_p_stCreateTexture(lSize, lSize, lNbLevels);
-    GLI_fn_vLoadTexture(p_st->p_stSdl, lSize, lSize, lNbLevels, SDL_PIXELFORMAT_ARGB8888, d_ulPixels);
+    p_st->p_stSdl = GLI_fn_p_vCreateTexture(lSize, lSize, lNbLevels);
+    GLI_fn_vLoadTexture(p_st->p_stSdl, lSize, lSize, lNbLevels, GLI_ePixelA8R8G8B8, d_ulPixels);
     CHECK(D3D(CreateTexture)(gs_p_stDevice, lSize, lSize, lNbLevels, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &p_st->p_stD3d));
     for (i = 0; i < lNbLevels; i++, lLevel /= 2)
     {
@@ -324,7 +325,7 @@ static void fn_vMakeThings(void)
             }
     fn_vLoad(&gs_stPicture, 64, 7, s_a_ul[0]);
     fn_vLoad(&gs_stHoles, 64, 7, s_a_ul[1]);
-    gs_stTarget.p_stSdl = GLI_fn_p_stCreateTexture(128, 128, 0);
+    gs_stTarget.p_stSdl = GLI_fn_p_vCreateTexture(128, 128, 0);
     CHECK(D3D(CreateTexture)(gs_p_stDevice, 128, 128, 1, D3DUSAGE_RENDERTARGET, D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT, &gs_stTarget.p_stD3d));
 
     /* a wavy surface */
@@ -411,7 +412,7 @@ static void fn_vEnd(const char *szName, double xLimit)
     static IDirect3DSurface8 *s_p_stImage;
     IDirect3DSurface8 *p_stBack;
     D3DLOCKED_RECT stLock;
-    SDL_Surface *p_stMine = GLI_fn_p_stGetPicture(0);
+    GLI_tdstSurface *p_stMine = GLI_fn_p_stGetPicture(0);
     long x, y, c, lSum = 0, lBad = 0, lMax = 0;
     double xBad;
 
@@ -423,7 +424,7 @@ static void fn_vEnd(const char *szName, double xLimit)
     CHECK(s_p_stImage->lpVtbl->LockRect(s_p_stImage, &stLock, NULL, D3DLOCK_READONLY));
     for (y = 0; y < C_lHeight; y++)
     {
-        const Uint8 *a = (Uint8 *)p_stMine->pixels + y * p_stMine->pitch, *b = (Uint8 *)stLock.pBits + y * stLock.Pitch;
+        const Uint8 *a = p_stMine->p_ucPixels + y * C_lWidth * 4, *b = (Uint8 *)stLock.pBits + y * stLock.Pitch;
 
         for (x = 0; x < C_lWidth; x++)
         {
@@ -447,7 +448,7 @@ static void fn_vEnd(const char *szName, double xLimit)
 
         for (y = 0; y < C_lHeight; y++)
         {
-            memcpy((char *)p_stBoth->pixels + y * p_stBoth->pitch, (char *)p_stMine->pixels + y * p_stMine->pitch, C_lWidth * 4);
+            memcpy((char *)p_stBoth->pixels + y * p_stBoth->pitch, p_stMine->p_ucPixels + y * C_lWidth * 4, C_lWidth * 4);
             memcpy((char *)p_stBoth->pixels + y * p_stBoth->pitch + C_lWidth * 4, (char *)stLock.pBits + y * stLock.Pitch, C_lWidth * 4);
         }
         SDL_snprintf(szFile, sizeof(szFile), "%s/%s.bmp", gs_szFolder, szName);
@@ -455,7 +456,7 @@ static void fn_vEnd(const char *szName, double xLimit)
         SDL_DestroySurface(p_stBoth);
     }
     s_p_stImage->lpVtbl->UnlockRect(s_p_stImage);
-    SDL_DestroySurface(p_stMine);
+    GLI_fn_vFreeSurfaceForBlit(&p_stMine);
 }
 
 #define C_xLimit 0.6    /* percent: single pixels at edges fall to one side or the other */
@@ -802,12 +803,12 @@ int main(int argc, char **argv)
 
     gs_szFolder = argc > 1 ? argv[1] : NULL;
     SDL_SetMainReady();
-    if (!SDL_Init(SDL_INIT_VIDEO) || (p_stWindow = SDL_CreateWindow("rendertest", C_lWidth, C_lHeight, SDL_WINDOW_HIDDEN)) == NULL
-        || !GLI_fn_bStartRender(p_stWindow, C_lWidth, C_lHeight))
+    if (!SDL_Init(SDL_INIT_VIDEO) || (p_stWindow = SDL_CreateWindow("rendertest", C_lWidth, C_lHeight, SDL_WINDOW_HIDDEN)) == NULL)
     {
         printf("%s\n", SDL_GetError());
         return 2;
     }
+    GLI_fn_vStartRender(p_stWindow, C_lWidth, C_lHeight);
     fn_vStartD3d();
     fn_vMakeThings();
     fn_vBlendScenes();

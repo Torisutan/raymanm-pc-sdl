@@ -1,6 +1,5 @@
 #ifndef __VIG_PC_VIGNETTE_H__
 #define __VIG_PC_VIGNETTE_H__
-#include <SDL3/SDL_surface.h>
 #include "GLI/PixFmt.h"
 
 #define VIG_PC_C_lVignetteWidth     0x280
@@ -50,11 +49,12 @@ void VIG_fn_vOpenBigFileVignette(char *path);
 void VIG_fn_vCloseBigFileVignette(void);
 
 /* Rayman M: pictures, GLI/Specif/PC_Surface.c (names not known) */
-unsigned char GLI_fn_ucCreateSurfaceForBlit(SDL_Surface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
-void GLI_fn_vFreeSurfaceForBlit(SDL_Surface **pp_stSurface);
-unsigned char *GLI_fn_p_ucLockSurfaceForBlit(SDL_Surface *p_stSurface);
-void GLI_fn_vUnlockSurfaceForBlit(SDL_Surface *p_stSurface, unsigned char **pp_ucBuffer);
-void GLI_fn_vGetPixelFormatOfSurface(SDL_Surface *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat);
-void GLI_fn_vBlitSurfaceForBlitInBackBuffer(SDL_Surface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
+struct GLI_tdstSurface_;
+unsigned char GLI_fn_ucCreateSurfaceForBlit(struct GLI_tdstSurface_ **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
+void GLI_fn_vFreeSurfaceForBlit(struct GLI_tdstSurface_ **pp_stSurface);
+unsigned char *GLI_fn_p_ucLockSurfaceForBlit(struct GLI_tdstSurface_ *p_stSurface);
+void GLI_fn_vUnlockSurfaceForBlit(struct GLI_tdstSurface_ *p_stSurface, unsigned char **pp_ucBuffer);
+void GLI_fn_vGetPixelFormatOfSurface(struct GLI_tdstSurface_ *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat);
+void GLI_fn_vBlitSurfaceForBlitInBackBuffer(struct GLI_tdstSurface_ *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
 
 #endif

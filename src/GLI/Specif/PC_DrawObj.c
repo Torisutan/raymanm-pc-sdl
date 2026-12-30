@@ -1,5 +1,5 @@
-#include <SDL3/SDL.h>
-#include "GLI/Specif/SDL_Render.h"
+#include <SDL3/SDL_stdinc.h>
+#include "GLI/Specif/Render.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"
 #include "IPO/IPOFunct.h"
@@ -3288,7 +3288,7 @@ static __inline void GLI_vSetTextureTransform(long _lStage, GLI_tdstMultiMateria
 
 static __inline void GLI_vSetTextureMatrix(long _lStage)
 {
-    GLI_g_a2_stTextureStage[_lStage].p_stTexture = (SDL_GPUTexture *)GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
+    GLI_g_a2_stTextureStage[_lStage].p_vTexture = GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
     GLI_vSetTextureTransform(_lStage, GLI_g_p_stCurrentLayer);
 }
 
@@ -3472,7 +3472,7 @@ void GLI_vDoOpaqueTextureSelection(void)
             GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendInvSrcAlpha;
         }
         GLI_M_vSetTextureAddress(0);
-        GLI_g_a2_stTextureStage[0].p_stTexture = (SDL_GPUTexture *)GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
+        GLI_g_a2_stTextureStage[0].p_vTexture = GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
         GLI_vSetTextureTransform(0, GLI_g_p_stCurrentLayer);
     }
     else
@@ -3495,7 +3495,7 @@ void GLI_vDoOpaqueTextureSelection(void)
         {
             GLI_g_stRenderStates.lFog = 0;
         }
-        GLI_g_a2_stTextureStage[0].p_stTexture = NULL;
+        GLI_g_a2_stTextureStage[0].p_vTexture = NULL;
     }
 }
 
@@ -3725,7 +3725,7 @@ void GLI_fn_vDoSpriteTextureSelection(void)
             break;
         }
         GLI_vSetTextureTransform(0, GLI_g_p_stCurrentLayer);
-        GLI_g_a2_stTextureStage[0].p_stTexture = (SDL_GPUTexture *)GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
+        GLI_g_a2_stTextureStage[0].p_vTexture = GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
     }
     else
     {
@@ -3735,7 +3735,7 @@ void GLI_fn_vDoSpriteTextureSelection(void)
         GLI_M_vSetTextureStage(0, GLI_C_lOpArg2, GLI_C_lArgTexture, GLI_C_lArgDiffuse, GLI_C_lOpArg2, GLI_C_lArgTexture, GLI_C_lArgDiffuse);
         GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendSrcAlpha;
         GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendInvSrcAlpha;
-        GLI_g_a2_stTextureStage[0].p_stTexture = NULL;
+        GLI_g_a2_stTextureStage[0].p_vTexture = NULL;
     }
 }
 
@@ -4190,7 +4190,7 @@ long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, u
             GLI_g_a2_stTextureStage[0].lTransform = 1;
             GLI_g_a2_stTextureStage[0].stMatrix = GLI_g_stTextureMatrix;
         }
-        GLI_g_a2_stTextureStage[0].p_stTexture = (SDL_GPUTexture *)GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
+        GLI_g_a2_stTextureStage[0].p_vTexture = GLI_g_p_stCurrentLayer->pst_Texture->p_stSpecParam;
         return 1;
     }
     if (GLI_BIG_GLOBALS->d_xLightMapU && !GLI_BIG_GLOBALS->lLightMapPassIsDone && GLI_g_p_stCurrentLayer->pst_Texture && GLI_BIG_GLOBALS->p_stLightMapTexture && p_stBuffers->ulLightMapUVSet != -1 && ulParam != 6)
@@ -4209,7 +4209,7 @@ long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, u
             GLI_M_vSetTextureStage(0, GLI_C_lOpArg2, GLI_C_lArgTexture, GLI_C_lArgDiffuse, GLI_C_lOpArg2, GLI_C_lArgTexture, GLI_C_lArgDiffuse);
             GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendDstColor;
             GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendSrcColor;
-            GLI_g_a2_stTextureStage[0].p_stTexture = NULL;
+            GLI_g_a2_stTextureStage[0].p_vTexture = NULL;
         }
         else
         {
@@ -4218,7 +4218,7 @@ long GLI_fn_lBeginNextPass(long *p_lPass, GLI_tdstElementBuffers *p_stBuffers, u
             GLI_M_vSetTextureStage(0, GLI_C_lOpModulate, GLI_C_lArgTexture, GLI_C_lArgDiffuse, GLI_C_lOpModulate, GLI_C_lArgTexture, GLI_C_lArgDiffuse);
             GLI_g_stRenderStates.lSrcBlend = GLI_C_lBlendDstColor;
             GLI_g_stRenderStates.lDstBlend = GLI_C_lBlendSrcColor;
-            GLI_g_a2_stTextureStage[0].p_stTexture = (SDL_GPUTexture *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam;
+            GLI_g_a2_stTextureStage[0].p_vTexture = GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam;
             GLI_g_a2_stTextureStage[0].lCoordinate = p_stBuffers->ulLightMapUVSet;
             GLI_g_stTextureMatrix.a4_a4_f[0][0] = 1.0f;
             GLI_g_stTextureMatrix.a4_a4_f[1][1] = 1.0f;

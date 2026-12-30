@@ -1,5 +1,5 @@
 #define D_SectInfo_StructureDefine
-#include <SDL3/SDL.h>
+#include <SDL3/SDL_stdinc.h>
 #include "GAM.h"
 #include "GAM/Specif/PC_Basic.h"
 #include "SPO/HieExt.h"
@@ -416,7 +416,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
     GLD_tdstPixelFormat stSrcFormat;
     GLD_tdstPixelFormat stDstFormat;
     FIL_tdstGF stGF;
-    SDL_Surface *p_stSurface;
+    struct GLI_tdstSurface_ *p_stSurface;
     unsigned char *p_ucBuffer;
     unsigned char *p_ucBitMap = NULL;
     unsigned char ucBitsPerPixel;

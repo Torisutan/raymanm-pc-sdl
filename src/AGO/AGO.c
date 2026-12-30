@@ -1,4 +1,3 @@
-#include <SDL3/SDL.h>
 #include "AGO/AGO.h"
 #include "GLI/u_Draw.h"
 #include "GLI/Object.h"
@@ -524,7 +523,7 @@ void AGO_fn_vFreeBitmaps(void)
     for (k = 0; k < 20; k++)
     {
         if (!bFirstTime && g_stTheBitmaps[k].p_vBitmapSurface)
-            GLI_fn_vFreeSurfaceForBlit((SDL_Surface **)&g_stTheBitmaps[k].p_vBitmapSurface);
+            GLI_fn_vFreeSurfaceForBlit((struct GLI_tdstSurface_ **)&g_stTheBitmaps[k].p_vBitmapSurface);
         g_stTheBitmaps[k].p_vBitmapSurface = NULL;
     }
     bFirstTime = 0;
@@ -666,7 +665,7 @@ void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Ma
 void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, void *p_vSurface, unsigned long ulWidth, unsigned long ulHeight)
 {
     if (g_stTheBitmaps[Num].p_vBitmapSurface)
-        GLI_fn_vFreeSurfaceForBlit((SDL_Surface **)&g_stTheBitmaps[Num].p_vBitmapSurface);
+        GLI_fn_vFreeSurfaceForBlit((struct GLI_tdstSurface_ **)&g_stTheBitmaps[Num].p_vBitmapSurface);
 
     g_stTheBitmaps[Num].a_fCoords[0] = V1[0];
     g_stTheBitmaps[Num].a_fCoords[1] = V1[1];

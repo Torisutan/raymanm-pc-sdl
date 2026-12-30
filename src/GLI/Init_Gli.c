@@ -1,11 +1,10 @@
-#include <SDL3/SDL.h>
 #include "GLI/Cache.h"
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
 #include "GLI/Material.h"
 #include "GLI/watrplan.h"
 #include "GLI/matstack.h"
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GAM/Clock.h"
 #include "GAM/GameITF.h"
@@ -172,10 +171,6 @@ void GLI_fn_vInitDevice(unsigned long ulWidth, unsigned long ulHeight)
     GLI_g_stDeviceMaterial.stAmbient = GLI_g_stDeviceMaterial.stDiffuse;
     GLI_g_stDeviceMaterial.stEmissive.xR = GLI_g_stDeviceMaterial.stEmissive.xG = GLI_g_stDeviceMaterial.stEmissive.xB = 0.0f;
     GLI_g_stDeviceMaterial.stEmissive.xA = 1.0f;
-    if (!GLI_fn_bStartRender(GAM_fn_p_vGetWindow(), ulWidth, ulHeight))
-    {
-        Erm_fn_iMessageBox((char *)SDL_GetError(), "Rayman M", 0x30);
-        exit(1);
-    }
+    GLI_fn_vStartRender(GAM_fn_p_vGetWindow(), ulWidth, ulHeight);
     GLI_g_stCaps.xRefreshRate = GLI_fn_xGetRefreshRate();
 }

@@ -1,7 +1,7 @@
-#include <SDL3/SDL.h>
 #include "TMR/Specif/SDL_Timer.h"
 #include "GLI/Specif/PC_DisplayMode.h"
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
+#include "VIG/Specif/PC_Vignette.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
@@ -128,15 +128,16 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport
 /* 0x0040E6F0 */
 int GLI_fn_bGetPictureOfScreen(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
-    SDL_Surface *p_stPicture, *p_stDest;
+    GLI_tdstSurface *p_stPicture;
+    unsigned long ulX, ulY;
 
     if (!p_ucBuffer)
         return FALSE;
     p_stPicture = GLI_fn_p_stGetPicture(1);
-    p_stDest = SDL_CreateSurfaceFrom(ulWidth, ulHeight, SDL_PIXELFORMAT_BGR24, p_ucBuffer, ulWidth * 3);
-    SDL_BlitSurface(p_stPicture, NULL, p_stDest, NULL);
-    SDL_DestroySurface(p_stDest);
-    SDL_DestroySurface(p_stPicture);
+    for (ulY = 0; ulY < ulHeight && ulY < (unsigned long)p_stPicture->lHeight; ulY++)
+        for (ulX = 0; ulX < ulWidth && ulX < (unsigned long)p_stPicture->lWidth; ulX++)
+            memcpy(p_ucBuffer + (ulY * ulWidth + ulX) * 3, p_stPicture->p_ucPixels + (ulY * p_stPicture->lWidth + ulX) * 4, 3);
+    GLI_fn_vFreeSurfaceForBlit(&p_stPicture);
     return TRUE;
 }
 

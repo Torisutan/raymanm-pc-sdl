@@ -1,4 +1,4 @@
-#include <SDL3/SDL.h>
+#include <SDL3/SDL_stdinc.h>
 #include "GLI/Cache.h"
 #include "GLI/Specif/PC_Texture.h"
 
@@ -10,7 +10,7 @@
 
 long g_lTextureMode = 6;
 
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
 #include "GAM/Edition.h"
 
 #define GLI_HALF_SUM_MASK_32 0x7f7f7f7fu
@@ -394,7 +394,7 @@ static void GLI_fn_vSetAlphaTestOfMaterials(void)
 void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload)
 {
     GLI_tdstTexture *p_stTexture;
-    SDL_PixelFormat eFormat;
+    GLI_tdePixel ePixel;
     long i;
 
     for (i = 0; i < 1024; i++)
@@ -409,19 +409,19 @@ void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload)
             p_stTexture->bIsAvailable = GLI_fn_lLoadTextureInBuffer(p_stTexture, GLI_gs_p_ConvertBufferMipMapping, bReload);
             switch (p_stTexture->bIsAvailable)
             {
-            case 0x378:  eFormat = SDL_PIXELFORMAT_BGR24;    break;
+            case 0x378:  ePixel = GLI_ePixelR8G8B8;   break;
             case 0x22B8:
-            case 0x760:  eFormat = SDL_PIXELFORMAT_ARGB8888; break;
-            case 0x235:  eFormat = SDL_PIXELFORMAT_RGB565;   break;
-            case 0x613:  eFormat = SDL_PIXELFORMAT_ARGB1555; break;
-            case 0x115C: eFormat = SDL_PIXELFORMAT_ARGB4444; break;
+            case 0x760:  ePixel = GLI_ePixelA8R8G8B8; break;
+            case 0x235:  ePixel = GLI_ePixelR5G6B5;   break;
+            case 0x613:  ePixel = GLI_ePixelA1R5G5B5; break;
+            case 0x115C: ePixel = GLI_ePixelA4R4G4B4; break;
             default:
                 GLI_fn_vTextureError(p_stTexture, 0, "GLI_fn_vGetPixelFormat : Invalid format");
                 continue;
             }
-            p_stTexture->p_stSpecParam = GLI_fn_p_stCreateTexture(p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod);
+            p_stTexture->p_stSpecParam = GLI_fn_p_vCreateTexture(p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod);
             if (p_stTexture->p_vBitMap)
-                GLI_fn_vLoadTexture((SDL_GPUTexture *)p_stTexture->p_stSpecParam, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, eFormat, p_stTexture->p_vBitMap);
+                GLI_fn_vLoadTexture(p_stTexture->p_stSpecParam, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, ePixel, p_stTexture->p_vBitMap);
             p_stTexture->ucIsLoaded = 1;
         }
     }
@@ -442,7 +442,7 @@ void GLI_DRV_vUnLoadTextures(void)
             p_stTexture = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
             if (p_stTexture && p_stTexture->ucIsLoaded)
             {
-                GLI_fn_vReleaseTexture((SDL_GPUTexture *)p_stTexture->p_stSpecParam);
+                GLI_fn_vReleaseTexture(p_stTexture->p_stSpecParam);
                 p_stTexture->p_stSpecParam = NULL;
                 p_stTexture->ucIsLoaded = 0;
             }

@@ -1,11 +1,10 @@
 /*
  * GLI/Specif/PC_DeviceState.h - Rayman M: how the next draw is done. The two blocks were retail's memory of what it had told the
- * Direct3D device; here they are the state itself, which GLI/Specif/SDL_Render.c reads at each draw. The numbers are Direct3D 8's.
+ * Direct3D device; here they are the state itself, which the renderer reads at each draw. The numbers are Direct3D 8's.
  */
 #ifndef __PC_DEVICESTATE_H__
 #define __PC_DEVICESTATE_H__
 
-#include <SDL3/SDL.h>
 #include "GEO/color.h"
 #include "GLI/Specif/PC_DrawList.h"
 
@@ -75,7 +74,7 @@ typedef struct GLI_tdstTextureStage_
     long            lTransform;         /* the coordinates go through stMatrix */
     long            lCoordinate;        /* number of the set in the vertex, or GLI_C_lCameraNormal */
     GLI_tdstDrawMatrix stMatrix;
-    SDL_GPUTexture *p_stTexture;
+    void           *p_vTexture;
 } GLI_tdstTextureStage;
 
 /* buffers of one element, at GEO_tdstElementIndexedTriangles +0x2C (names not known). The elements of a level share their

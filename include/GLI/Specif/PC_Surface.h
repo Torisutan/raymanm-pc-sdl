@@ -2,11 +2,10 @@
 #ifndef GLI_SPECIF_PC_SURFACE_H
 #define GLI_SPECIF_PC_SURFACE_H
 #include "GLD/GLD_Pub.h"
-#include <SDL3/SDL_gpu.h>
 
 struct GLI_tdstTexture_;
 void GLI_fn_vCreateBlitTexture(void);
-void GLI_fn_vGetBlitTexture(SDL_GPUTexture **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight);
+void GLI_fn_vGetBlitTexture(void **_pp_vTexture, unsigned long ulWidth, unsigned long ulHeight);
 void GLI_fn_vDrawBlitTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom);
 void GLI_fn_vBeginRenderingToTexture(void);
 void GLI_fn_vEndRenderingToTexture(void);

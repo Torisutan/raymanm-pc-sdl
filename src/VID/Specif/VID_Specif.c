@@ -12,7 +12,7 @@
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/GameITF.h"
 #include "GLI/Specif/PC_Surface.h"
-#include "GLI/Specif/SDL_Render.h"
+#include "GLI/Specif/Render.h"
 #include "SND/sndactor.h"
 #include <string.h>
 
@@ -38,7 +38,7 @@ typedef struct VID_tdstPlayer_
 
 static VID_tdstPlayer gs_stPlayer;                       /* in the place of the Bink handle at 0x0080EFC0 */
 static IPT_tdxHandleToEntryElement gs_hStopVideo;         /* 0x0080F024 */
-SDL_GPUTexture *gs_p_stVideoTexture;                         /* 0x0080F028 */
+void *gs_p_vVideoTexture;                                   /* 0x0080F028 */
 long gs_lVideoSoundVolume;                                    /* 0x0080F030 */
 unsigned long gs_ulVideoWidth;                           /* 0x0080F034 */
 unsigned long gs_ulVideoHeight;                          /* 0x0080F038 */
@@ -193,16 +193,16 @@ void VIDSPE_fn_vFlip(void)
 /* 0x0040BFA0 */
 void VIDSPE_fn_vLoseTexture(void)
 {
-    if (gs_stPlayer.p_stFile && gs_p_stVideoTexture)
-        gs_p_stVideoTexture = NULL;
+    if (gs_stPlayer.p_stFile && gs_p_vVideoTexture)
+        gs_p_vVideoTexture = NULL;
 }
 
 /* 0x0040BFD0 */
 void VIDSPE_fn_vRestoreTexture(void)
 {
-    if (gs_stPlayer.p_stFile && !gs_p_stVideoTexture)
+    if (gs_stPlayer.p_stFile && !gs_p_vVideoTexture)
     {
-        GLI_fn_vGetBlitTexture(&gs_p_stVideoTexture, gs_ulVideoWidth, gs_ulVideoHeight);
+        GLI_fn_vGetBlitTexture(&gs_p_vVideoTexture, gs_ulVideoWidth, gs_ulVideoHeight);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
         GLD_bClearViewportWithChoice(0, 0, 3);
         GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
@@ -215,14 +215,14 @@ static void VIDSPE_fn_vShowFrame(void)
 {
     AVFrame *p_stFrame = gs_stPlayer.p_stFrame;
 
-    if (gs_p_stVideoTexture == NULL || p_stFrame->format != AV_PIX_FMT_YUV420P || p_stFrame->width != gs_ulVideoWidth || p_stFrame->height != gs_ulVideoHeight
+    if (gs_p_vVideoTexture == NULL || p_stFrame->format != AV_PIX_FMT_YUV420P || p_stFrame->width != gs_ulVideoWidth || p_stFrame->height != gs_ulVideoHeight
         || av_image_copy_to_buffer(gs_stPlayer.p_ucPlanes, gs_stPlayer.iPlanesSize, (const uint8_t * const *)p_stFrame->data,
                                    p_stFrame->linesize, p_stFrame->format, p_stFrame->width, p_stFrame->height, 1) < 0)
         return;
     SDL_ConvertPixelsAndColorspace(p_stFrame->width, p_stFrame->height, SDL_PIXELFORMAT_IYUV, SDL_COLORSPACE_BT601_LIMITED, 0,
                                    gs_stPlayer.p_ucPlanes, p_stFrame->width, SDL_PIXELFORMAT_XRGB8888, SDL_COLORSPACE_SRGB, 0,
                                    gs_stPlayer.p_ucPixels, p_stFrame->width * 4);
-    GLI_fn_vLoadTexture(gs_p_stVideoTexture, p_stFrame->width, p_stFrame->height, 1, SDL_PIXELFORMAT_XRGB8888, gs_stPlayer.p_ucPixels);
+    GLI_fn_vLoadTexture(gs_p_vVideoTexture, p_stFrame->width, p_stFrame->height, 1, GLI_ePixelX8R8G8B8, gs_stPlayer.p_ucPixels);
     VIDSPE_fn_vFlip();
 }
 
@@ -308,10 +308,10 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     gs_stPlayer.iPlanesSize = av_image_get_buffer_size(AV_PIX_FMT_YUV420P, gs_ulVideoWidth, gs_ulVideoHeight, 1);
     gs_stPlayer.p_ucPlanes = gs_stPlayer.iPlanesSize > 0 ? SDL_malloc(gs_stPlayer.iPlanesSize) : NULL;
     gs_stPlayer.p_ucPixels = SDL_malloc(gs_ulVideoWidth * gs_ulVideoHeight * 4);
-    GLI_fn_vGetBlitTexture(&gs_p_stVideoTexture, gs_ulVideoWidth, gs_ulVideoHeight);
-    if (gs_p_stVideoTexture == NULL || gs_stPlayer.p_ucPlanes == NULL || gs_stPlayer.p_ucPixels == NULL)
+    GLI_fn_vGetBlitTexture(&gs_p_vVideoTexture, gs_ulVideoWidth, gs_ulVideoHeight);
+    if (gs_p_vVideoTexture == NULL || gs_stPlayer.p_ucPlanes == NULL || gs_stPlayer.p_ucPixels == NULL)
     {
-        gs_p_stVideoTexture = NULL;
+        gs_p_vVideoTexture = NULL;
         VIDSPE_fn_vClose();
         return;
     }
@@ -329,7 +329,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     gs_stVideoPlace.lRight = gs_stVideoPlace.lLeft + ulWidth;
     GLI_fn_vInitInstantFadeIn(4);
     VIDSPE_fn_vPlayLoop();
-    gs_p_stVideoTexture = NULL;
+    gs_p_vVideoTexture = NULL;
     VIDSPE_fn_vClose();
     GLI_fn_vDoCompleteFadeOut(4);
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
