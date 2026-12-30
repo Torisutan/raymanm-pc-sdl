@@ -186,7 +186,7 @@ bool clTCPServer::fn_bListen(unsigned short uwPort)
     if (bOk)
         bOk &= m_oSocket.fv_bSetOption(IPPROTO_TCP, TCP_NODELAY, (const char *)&iValue, sizeof(iValue));
     iValue = 1;
-    if (bOk)
+    if (bOk && NET_C_bReusePort)
         m_oSocket.fv_bSetOption(SOL_SOCKET, SO_REUSEADDR, (const char *)&iValue, sizeof(iValue));
     NET_fn_vInitLocalAddress();
     oAddress = NET_g_szLocalAddress;

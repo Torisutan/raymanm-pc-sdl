@@ -7,6 +7,7 @@
 #include <ws2tcpip.h>
 typedef SOCKET NET_tdhSocket;
 #define NET_C_bBroadcastSocket  false   /* a socket with an address of the computer gets broadcasts too */
+#define NET_C_bReusePort        false   /* SO_REUSEADDR would let another program open the same port */
 #else
 #include <arpa/inet.h>
 #include <netdb.h>
@@ -19,6 +20,7 @@ typedef SOCKET NET_tdhSocket;
 #include <unistd.h>
 typedef int NET_tdhSocket;
 #define NET_C_bBroadcastSocket  true    /* only a socket with the address of the broadcast gets them */
+#define NET_C_bReusePort        true    /* it only frees the port of a program that has ended */
 #endif
 
 #define NET_C_hNoSocket     ((NET_tdhSocket)-1)
