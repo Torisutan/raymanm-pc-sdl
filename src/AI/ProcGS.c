@@ -4,7 +4,6 @@
 #include "GAM/Family.h"
 #include "FON/fontext.h"
 #include "GAM/PlayAnim.h"
-#include "ERM/Specif/cpaer.h"
 #include "NET/netonline.h"
 #include "NET/netsession.h"
 #include "NET/netvars.h"
@@ -336,11 +335,7 @@ tdstNodeInterpret *fn_p_stNetNothingWithNumberProcedure(HIE_tdstSuperObject *p_S
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (eProcedureId == eProc_NetNothingWithNumber)
-    {
-        FUN_00402EA0(stParam.uParam.lValue);
-    }
-    else
+    if (eProcedureId != eProc_NetNothingWithNumber)
         fn_vOnAIErm_M_UpdateLastError(40, 0);
     return p_stTree;
 }
@@ -348,11 +343,7 @@ tdstNodeInterpret *fn_p_stNetNothingWithNumberProcedure(HIE_tdstSuperObject *p_S
 /* 0x004F45E0 */
 tdstNodeInterpret *fn_p_stNetNothingProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetNothing)
-    {
-        FUN_00402EA0();
-    }
-    else
+    if (M_eProcedureIdInterpret(p_stTree - 1) != eProc_NetNothing)
         fn_vOnAIErm_M_UpdateLastError(40, 0);
     return p_stTree;
 }

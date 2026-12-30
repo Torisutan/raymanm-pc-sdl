@@ -19,7 +19,6 @@ extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
 
 #include "SHW/ShwFunct.h"
 
-#include "ERM/Specif/cpaer.h"
 
 extern ACP_tdxBool g_bInGameMenu;
 
@@ -51,14 +50,6 @@ void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
     }
 }
 
-long SCT_g_lShowLights = 1;
-
-/* 0x0053DE90 */
-void SCT_fn_vShowLights(void)
-{
-    SCT_g_lShowLights = 1;
-}
-
 /* 0x0053DEA0 */
 void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)
 {
@@ -71,8 +62,6 @@ void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_
         ucLighted = GLI_ucGetObjectLighted(hElement->hDNMLights);
         if (ucLighted & 2)
             GLI_vAddLightToViewport(_p_stVpt, hElement->hDNMLights);
-        if (ucLighted & 4)
-            FUN_00402EA0(hElement->hDNMLights);
     }
 }
 
@@ -116,8 +105,6 @@ short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttribut
             GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
             xNotAdd++;
         }
-        if (ucLighted & 4)
-            FUN_00402EA0(hStaticLight);
     }
     return xNotAdd;
 }

@@ -6,7 +6,6 @@
 struct CUnknown00463840
 {
     CUnknown00463840(void);
-    void FUN_00402EA0(void);
     usnd::sUnknown0047DA30 m_stFormat;
     int                    m_iPeriod;
 };

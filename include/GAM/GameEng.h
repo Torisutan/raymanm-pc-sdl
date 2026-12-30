@@ -30,7 +30,7 @@ EXTERN HIE_tdxHandleToSuperObject g_hSOPreviousMainSector;
 
 void fn_vDisplayAll(unsigned char _ucViewPortIndex);
 void fn_vBuildWorldTree();
-void fn_vEngine();
+void fn_vEngine(void);
 
 extern void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObject);
 extern void fn_vDestructAllFatherSonLinks(void);

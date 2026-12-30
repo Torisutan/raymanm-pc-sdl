@@ -21,7 +21,6 @@
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "ERM/Specif/cpaer.h"
 #include "SND/sndunknown00460430.h"
 #include "COL/Specif/LoadCol.h"
 #include "FON/Specif/LoadFon.h"
@@ -237,7 +236,6 @@ void PLD_fn_vLoadFix(void)
     xAddress += 30;
     PLD_M_vReadText(g_stEngineStructure.szNextLevelName, 30);
     PLD_M_vReadText(g_stEngineStructure.szFirstLevelName, 30);
-    FUN_00402EA0();
     xAddress += 4 - (xAddress & 3);
     g_stEngineStructure.ucNbLanguages = MNC_fn_ucRead(xAddress);
     xAddress += 4;

@@ -45,7 +45,6 @@
 #include "TXT/DisplayText.h"
 #include "VID/VID_Pub.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "ERM/Specif/cpaer.h"
 #include "GAM/AlwAct.h"
 #include "GAM/Edition.h"
 #include "SND/snd3d.h"
@@ -113,7 +112,6 @@ void FUN_0042C180(void)
     FUN_0056FD50(fn_szGetEngineDLLPath());
     fn_vInitSoundStruct(&stSndInit);
     SND_fn_iInitSound(&stSndInit);
-    FUN_00402EA0(0);
     SND_fn_bInitDataLoadSnd("RaymanM");
 }
 
@@ -201,7 +199,6 @@ void FUN_0042C580(void)
 void fn_vFirstInitEngine(void)
 {
     GAM_g_lNbLoadedLevels = 0;
-    FUN_00402EA0();
     fn_vInitDefaultValuesForSoundVolumes();
     GLI_fn_vCreateFadeMaterial();
     FUN_00440210();
@@ -238,7 +235,6 @@ void fn_vFirstInitEngine(void)
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
     g_stEngineStructure.bResurection = 0;
-    FUN_00402EA0();
     HIE_fn_vCreateMatrixStack();
     GEO_fn_vInitBoundingVolumeMaterial();
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);
@@ -327,7 +323,6 @@ void fn_vInitLevelLoop(void)
     char *sz;
     int j;
 
-    SCT_fn_vShowLights();
     SECT_fnvInitGlobalsForActivity();
     FUN_0042C860();
     if (GAM_g_eEdition == GAM_eRaymanArena)
@@ -398,7 +393,6 @@ void fn_vDesInitLevelLoop(void)
     GLI_g_d_xNoise = NULL;
     GLI_g_hQuadMaterial = NULL;
     SND_fn_vKillAllObjectSound();
-    FUN_00402EA0(0);
     fn_vDesInitDeadLoop();
     fn_vStopEngineClock();
     SPO_ReinitSuperimposedArray();

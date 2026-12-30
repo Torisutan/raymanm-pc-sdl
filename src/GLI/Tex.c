@@ -129,7 +129,7 @@ long GLI_lGetLog2n(long lSize)
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 
 #include "GLI/mater_st.h"
-#include "ERM/Specif/cpaer.h"
+#include "ERM/CpaError.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -366,9 +366,9 @@ void GLI_fn_vTextureError(GLI_tdstTexture *p_stTexture, long lError, char *szTex
 
     sprintf(szMessage, "texture.c :%s : %lX -> ", szText, lError);
     if (p_stTexture)
-        FUN_00402EA0(szMessage, p_stTexture->szFileName);
+        Erm_fn_v_PrintErrMsg(szMessage, p_stTexture->szFileName);
     else
-        FUN_00402EA0(szMessage, "Unknown texture name");
+        Erm_fn_v_PrintErrMsg(szMessage, "Unknown texture name");
 }
 
 long gs_lNumberOfTextureToCreate;     /* 0x00845224 */

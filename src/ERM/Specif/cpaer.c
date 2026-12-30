@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include "app/regress.h"
 #include "ERM/CpaError.h"
-#include "ERM/Specif/cpaer.h"
 
 /* 0x00402E70. In a test run nobody closes the box: the text goes into the output, and the run ends. */
 int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
@@ -22,9 +21,5 @@ void Erm_fn_v_PrintErrMsg(char *p_cTxt1, char *p_cTxt2)
 }
 
 void Erm_fn_v_PrintErrMsgWithPersonalMsg(char *p_cTxt1, char *p_cTxt2, char *p_cTxt3)
-{
-}
-
-void FUN_00402EA0(void)
 {
 }

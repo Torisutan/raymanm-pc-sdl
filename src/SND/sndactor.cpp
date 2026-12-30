@@ -45,7 +45,6 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
         CLinkTypeActorCont &ro_Cont = CLinkTypeActorCont::mfn_roGetInstance();
         ro_Cont.mfn_vSetDefaultRolloff(&stRollOff);
         gs_bUnknown006264F8 = true;
-        o_Init.FUN_00402EA0();
     }
     return 3;
 }

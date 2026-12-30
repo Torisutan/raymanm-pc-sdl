@@ -13,7 +13,6 @@
 #include "MOR/u_morph.h"
 #include "SCT/SectExt.h"
 #include "SHW/ShwFunct.h"
-#include "ERM/Specif/cpaer.h"
 
 extern unsigned long SCT_g_ulDisplayingAgos;   /* 0x0076619C */
 
@@ -82,15 +81,12 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
         hCamCurrentSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSprObjCamera, SectInfo));
         CAM_fn_vApplyTransparencyOnSuperObject(M_GetMSHandle(hSprObjCamera, Cineinfo));
         fn_vSendBackGroundColor(hCamCurrentSector);
-        FUN_00402EA0(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
         IPO_fn_vFrameInitForRLITables();
         SHW_fn_vInitShadowCounter();
         SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
         IPO_fn_vFrameEndForRLITables();
         CAM_fn_vRestoreTransparencyOnSuperObject(M_GetMSHandle(hSprObjCamera, Cineinfo));
-        if (g_bInGameMenu)
-            FUN_00402EA0(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
-        else
+        if (!g_bInGameMenu)
             fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
         GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice);
         return 1;

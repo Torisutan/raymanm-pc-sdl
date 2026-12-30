@@ -17,7 +17,6 @@
 #include "PLD/pld_call.h"
 #include "SHW/ShwFunct.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "ERM/Specif/cpaer.h"
 #include "NET/netsession.h"
 #include "SND/sndunknown004621d0.h"
 #include <stdio.h>
@@ -48,9 +47,6 @@ unsigned char fn_bEndOfOneStep(void)
     return ucReturn;
 }
 
-void (*p_fn_vEngine)(int) = (void (*)(int))FUN_00402EA0;
-void (*p_fn_vDisplayAll)(unsigned char) = (void (*)(unsigned char))FUN_00402EA0;
-void (*p_fn_vReadInput)(void) = fn_vEngineReadInput;
 extern unsigned char g_bFrozenWhenStart;
 int bChangedGamedataDirectory = 0;
 extern char szLastFixLoaded[2 * FIL_PATH_BUFFER_SIZE];
@@ -74,8 +70,6 @@ void fn_vChooseTheGoodInit(void)
     case 3:
         GAM_fn_vActualizeAllGameViewportSize();
         fn_vInitGameLoop();
-        p_fn_vEngine = fn_vEngine;
-        p_fn_vDisplayAll = fn_vDisplayAll;
         fn_vChangeEngineMode(9);
         fn_vValidateAllOption();
         fn_vFreeNextLevelName();
@@ -111,8 +105,6 @@ void fn_vChooseTheGoodInit(void)
                 VIG_fn_vDisplayVignette(1);
             }
         }
-        p_fn_vEngine = fn_vEngine;
-        p_fn_vDisplayAll = fn_vDisplayAll;
         fn_vInitLevelLoop();
         fn_vChangeEngineMode(9);
         fn_vValidateAllOption();
@@ -169,7 +161,7 @@ void fn_vOneTrame(void)
     NET_fn_vUpdate();
     if (!fn_bEndOfGame())
     {
-        p_fn_vEngine(0);
+        fn_vEngine();
         AI_vBatchProccessOrder();
         if (g_stEngineStructure.eEngineMode != 2)
         {
@@ -190,7 +182,7 @@ void fn_vOneTrame(void)
                     if (uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode)
                     {
                         g_ucCurrentViewport = uc_ViewPortIndex;
-                        p_fn_vDisplayAll(uc_ViewPortIndex);
+                        fn_vDisplayAll(uc_ViewPortIndex);
                     }
                 }
             }
@@ -199,7 +191,7 @@ void fn_vOneTrame(void)
                 for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
                 {
                     g_ucCurrentViewport = uc_ViewPortIndex;
-                    p_fn_vDisplayAll(uc_ViewPortIndex);
+                    fn_vDisplayAll(uc_ViewPortIndex);
                 }
             }
             g_ucCurrentViewport = 255;
@@ -208,7 +200,7 @@ void fn_vOneTrame(void)
             HIE_fn_bInitCameraMatrixStack(&g_stEngineStructure.a_stViewportAttr[4]);
             fn_vDisplayFix(4);
             fn_vClearPlayanimTempGeometricObjects();
-            p_fn_vReadInput();
+            fn_vEngineReadInput();
             FUN_00439D50();
         }
     }

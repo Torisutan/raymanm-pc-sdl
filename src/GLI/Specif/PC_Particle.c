@@ -52,7 +52,6 @@ void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_
 #include "GLI/Specif/PC_Particle.h"
 #include "ISI/Specif/PC_Func.h"
 #include "RAY/Specif/PC_Light.h"
-#include "ERM/Specif/cpaer.h"
 
 ISI_tdstISI    GLI_g_stAGOLightsISI;                          /* 0x0080F4D0 */
 ISI_tdstISILOD GLI_g_stAGOLightsISILOD;                       /* 0x0080F4C0 */
@@ -61,7 +60,8 @@ GEO_tdstColor  GLI_g_a5000_stAGOLightsSum[5000];           /* 0x00827B80 */
 GEO_tdstColor  GLI_g_a5000_stAGOLightsColor[5000];        /* 0x0080F4E0 */
 float          GLI_g_a5000_xAGOLightsLightMapU[5000];             /* 0x00822D60 */
 
-/* 0x00429700 */
+/* 0x00429700. The colours stay here: the function that took them into the buffers of the element is empty in the original.
+ * Only the light map of the element changes. */
 void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElementIndexedTriangles *p_stElement, void *hRLI, float **d_p_xLightMap, short xNbVertex)
 {
     ISI_tdstColor *d_stVertexRLI;
@@ -72,7 +72,6 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
     MTH3D_tdstVector *p_stNormal;
     float *p_xLightMap;
     float *p_xValue;
-    short xElement;
     short xVertex;
     long i, j;
     long lNbVertex;
@@ -90,9 +89,6 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
     d_stVertexRLI = ISI_fn_dGetVertexRLILOD(hRLI, 0);
     if (d_stVertexRLI == NULL)
         return;
-    xElement = 0;
-    while (hObject->d_stListOfElements[xElement] != p_stElement)
-        xElement++;
     p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_vBuffers;
     p_stPoint = hObject->d_stListOfPoints;
     p_stNormal = hObject->d_stListOfPointsNormals;
@@ -106,11 +102,7 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
     }
     if (!bFound)
     {
-        if (p_stBuffers->ulFlags & 2)
-        {
-            FUN_00402EA0(xElement, hObject, hRLI, 0);
-            p_stBuffers->ulFlags &= ~2;
-        }
+        p_stBuffers->ulFlags &= ~2;
         return;
     }
     GLI_g_stAGOLightsISI.xNbISILOD = 1;
@@ -219,7 +211,6 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
             }
         }
     }
-    FUN_00402EA0(xElement, hObject, &GLI_g_stAGOLightsISI, 1);
 }
 
 /* 0x00429B90 */

@@ -1,7 +1,6 @@
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
 #include "GAM/Actions/MSUnk2C.h"
-#include "ERM/Specif/cpaer.h"
 #include "NET/netsession.h"
 
 #define C_MSUnk2C_SAIInitFlags ((unsigned short)0x0032)
@@ -23,10 +22,6 @@ MS_tdxHandleToMSUnk2C FUN_004439e0(void)
 /* 0x004439A0 */
 void FUN_004439a0(struct tdstEngineObject_ *p_stObject)
 {
-    if (p_stObject == NULL)
-        FUN_00402EA0(2);
-    if (p_stObject->h_Unknown_2C != NULL)
-        FUN_00402EA0(4);
     p_stObject->h_Unknown_2C = FUN_004439e0();
     FUN_00443b70(p_stObject->h_Unknown_2C);
 }
@@ -34,10 +29,6 @@ void FUN_004439a0(struct tdstEngineObject_ *p_stObject)
 /* 0x004439F0 */
 void FUN_004439f0(struct tdstEngineObject_ *p_stObject)
 {
-    if (p_stObject == NULL)
-        FUN_00402EA0(2);
-    if (p_stObject->h_Unknown_2C == NULL)
-        FUN_00402EA0(3);
     FUN_00443bd0(p_stObject->h_Unknown_2C);
     HMU_fn_vFree((void **)&p_stObject->h_Unknown_2C, 0);
 }
@@ -45,21 +36,12 @@ void FUN_004439f0(struct tdstEngineObject_ *p_stObject)
 /* 0x00443A30 */
 void FUN_00443a30(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    if (p_stObject == NULL)
-        FUN_00402EA0(2);
-    if (p_stObject->h_Unknown_2C == NULL)
-        FUN_00402EA0(3);
     switch ((long)eObjectInit)
     {
     case 1:
         FUN_00443b70(p_stObject->h_Unknown_2C);
-        FUN_00402EA0((long)p_stObject->h_Unknown_2C);
         if (p_stObject->h_StandardGame != NULL && p_stObject->h_StandardGame->h_SuperObject != NULL)
             NET_fn_vInitPerso(p_stObject->h_StandardGame->h_SuperObject, 0);
-        break;
-    case 2:
-        if (p_stObject->h_Unknown_2C->hUnknown14 != NULL)
-            FUN_00402EA0(6);
         break;
     case 5:
         NET_fn_vInitPerso(p_stObject->h_StandardGame->h_SuperObject, 1);
@@ -130,9 +112,5 @@ void FUN_00443c30(MS_tdxHandleToMSUnk2C hMSUnk2C)
 /* 0x00443AD0 */
 void FUN_00443ad0(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    if (p_stObject == NULL)
-        FUN_00402EA0(2);
-    if (p_stObject->h_Unknown_2C == NULL)
-        FUN_00402EA0(3);
 }
 

@@ -25,7 +25,6 @@ long GLI_xIsGliInit(void)
 GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial; /* 0x008483A0 */
 #include "GLI/Specif/PC_DevInfo.h"
-#include "ERM/Specif/cpaer.h"
 long GLI_g_lUnknown84BF20;                        /* 0x0084BF20 */
 long GLI_g_lFirstInit = 1;                               /* 0x005AE62C */
 extern unsigned long GLI_g_ulFrameLength;
@@ -57,7 +56,6 @@ void GLI_xInitGli(void)
             GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
             GLI_vIniTextRead();
             GLI_vInitWaterplaneModule();
-            FUN_00402EA0();
             GLI_xInitMatrixStack();
         }
         GLI_fn_vInitDrawing(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
@@ -108,8 +106,6 @@ void GLI_fn_vInitLightMapTable(GLI_tdstTexture *p_stTexture)
                 abort();
             }
         }
-        else
-            FUN_00402EA0("Missing light map texture ...\n");
         for (i = 0; i < lWidth; i++)
         {
             double xValue;
