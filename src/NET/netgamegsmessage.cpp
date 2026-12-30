@@ -967,7 +967,7 @@ void clGSMessage::fv_vPrintTo(std::ostream &r_oStream)
         }
         else
         {
-            fn_po_UnknownInlinedData()->fv_vPrintShort(r_oStream);
+            m_poData->fv_vPrintShort(r_oStream);
             r_oStream << "\n";
         }
     }

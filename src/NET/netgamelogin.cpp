@@ -58,7 +58,7 @@ bool CUnknown00595900::FUN_004AA0F0(const char *szAddress, int iPort)
 {
     if (!m_poConnection)
         return false;
-    if (!m_poConnection->fn_bConnect(szAddress, iPort, 1, 30, 0, 0))
+    if (!m_poConnection->fn_bConnect(szAddress, iPort, 1, 30, 0))
         return false;
     return true;
 }

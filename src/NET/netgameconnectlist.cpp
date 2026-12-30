@@ -160,10 +160,7 @@ bool clConnectList::fn_bSendGameMessage(int iId, clGameMessage *po_Message)
 
     if (oIt != end())
     {
-        if (po_Message->m_ucPriority & 0x20)
-            (*oIt).second->fn_bSendGameMessage(po_Message);
-        else
-            (*oIt).second->fn_bSendGameMessage(po_Message);
+        (*oIt).second->fn_bSendGameMessage(po_Message);
         return true;
     }
     return false;

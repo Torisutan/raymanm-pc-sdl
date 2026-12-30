@@ -267,7 +267,7 @@ bool CUnknown0055BC50::FUN_0055CFE0(void)
         m_iArenaEnd = time(NULL) + 5;
     FUN_0055E520();
     FUN_0055F6D0();
-    return FUN_0055D1C0() >= 0 ? true : false;
+    return FUN_0055D1C0() >= 0;
 }
 
 /* 0x0055D030 */

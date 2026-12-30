@@ -32,8 +32,6 @@ int NET_fn_iGetClock(void)
 /* 0x0056C8B0 */
 clConnectElem::clConnectElem(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)
 {
-    int i;
-
     m_iId = NET_g_iNextConnectId;
     NET_g_iNextConnectId++;
     strcpy(m_a132_cAddress, "");
@@ -45,12 +43,6 @@ clConnectElem::clConnectElem(int iFlags, int iKeepAliveTime, unsigned char ucSen
     m_ulAddress = 0;
     m_iPeerTime = 0;
     m_iPeerTimeReceived = 0;
-    m_iUnknown34 = 0;
-    m_iUnknown38 = 99999;
-    m_iUnknown3C = 800;
-    for (i = 0; i < 20; i++)
-        m_a20_iUnknown40[i] = 0;
-    m_iUnknown90 = 0;
     m_poParent = NULL;
     m_poSocket = new clConnectSocket(iFlags, iKeepAliveTime, ucSender, ucReceiver, iTimeout);
 }
@@ -69,10 +61,6 @@ clConnectElem::clConnectElem(int iFlags, clTCPClient *po_Client, clConnectSocket
     m_ulAddress = 0;
     m_iPeerTime = 0;
     m_iPeerTimeReceived = 0;
-    m_iUnknown34 = 0;
-    m_iUnknown38 = 99999;
-    m_iUnknown3C = 500;
-    m_iUnknown90 = 0;
     m_poSocket = new clConnectSocket(iFlags, po_Client, iKeepAliveTime, ucSender, ucReceiver, iTimeout);
     m_poSocket->fn_vGetAddress(m_a132_cAddress);
     m_ulAddress = ntohl(inet_addr(m_a132_cAddress));
@@ -122,7 +110,6 @@ bool clConnectElem::fn_bUpdate(void)
         iEcho = m_iPeerTime ? m_iPeerTime - m_iPeerTimeReceived + iNow : 0;
         m_iPeerTime = 0;
         m_iPeerTimeReceived = 0;
-        m_iUnknown34 = iNow;
         if (m_poParent)
             m_poParent->fn_bSendByUDP(*oIt, iNow, iEcho, m_ulAddress, (unsigned short)m_iPort);
         else
@@ -162,19 +149,9 @@ bool clConnectElem::fn_bSendMessage(clMessage *po_Message)
 /* 0x0056CE70 */
 bool clConnectElem::fn_bSendGameData(unsigned char ucType, short wSender, unsigned char ucPriority, const char *p_cData, int iSize)
 {
-    clGameMessage *po_Message;
+    clGameMessage oMessage(wSender, ucType, ucPriority, p_cData, iSize);
 
-    if (ucPriority & 0x20)
-    {
-        po_Message = new clGameMessage(wSender, ucType, ucPriority, p_cData, iSize);
-        fn_bSendGameMessage(po_Message);
-    }
-    else
-    {
-        po_Message = new clGameMessage(wSender, ucType, ucPriority, p_cData, iSize);
-        m_poSocket->fn_bSendByTCP(po_Message);
-    }
-    delete po_Message;
+    fn_bSendGameMessage(&oMessage);
     return true;
 }
 

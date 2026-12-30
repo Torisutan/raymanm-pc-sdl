@@ -310,7 +310,7 @@ bool clDataList::fn_bGetDataStr(clDataStr *po_Text, unsigned int uiIndex)
     }
     else
         bError = true;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x005580B0 */
@@ -331,7 +331,7 @@ bool clDataList::fn_bGetDataBin(clDataBin *po_Data, unsigned int uiIndex)
     }
     else
         bError = true;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00558140 */
@@ -340,7 +340,7 @@ bool clDataList::fn_bGetList(clDataList *po_List, unsigned int uiIndex)
     bool bError = false;
 
     po_List->clear();
-    if (fn_bUnknownInlinedHas(uiIndex) && po_List != this)
+    if (uiIndex < size() && po_List != this)
     {
         iterator oIt = begin();
 
@@ -353,7 +353,7 @@ bool clDataList::fn_bGetList(clDataList *po_List, unsigned int uiIndex)
     }
     else
         bError = true;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x005581C0 */
@@ -472,7 +472,7 @@ bool clDataList::fn_bFindDataStr(clDataStr **p_po_Text, int iIndex)
         *p_po_Text = (clDataStr *)po_Data;
     else
         bError = true;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x005589D0 */
@@ -485,7 +485,7 @@ bool clDataList::fn_bFindDataBin(clDataBin **p_po_Data, int iIndex)
         *p_po_Data = (clDataBin *)po_Data;
     else
         bError = true;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00558A10 */
@@ -523,7 +523,7 @@ bool clDataSerialize::fn_bRead(const clDataBin *po_Source, clDataList *po_List)
         else
             bError = true;
     }
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00558AD0 */
@@ -565,7 +565,7 @@ bool clDataSerialize::fn_bReadList(const clDataBin *po_Source, const char *&r_p_
         bError = true;
     po_List->push_back(po_New);
     r_p_cPos = p_cPos;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00558C70 */
@@ -588,7 +588,7 @@ bool clDataSerialize::fn_bReadText(const clDataBin *po_Source, const char *&r_p_
         bError = true;
     po_List->push_back(po_New);
     r_p_cPos = p_cPos;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00558E20 */
@@ -610,7 +610,7 @@ bool clDataSerialize::fn_bReadLong(const clDataBin *po_Source, const char *&r_p_
         bError = true;
     po_List->push_back(po_New);
     r_p_cPos = p_cPos;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00558ED0 */
@@ -644,7 +644,7 @@ bool clDataSerialize::fn_bReadBytes(const clDataBin *po_Source, const char *&r_p
         bError = true;
     po_List->push_back(po_New);
     r_p_cPos = p_cPos;
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00559020 */
@@ -690,7 +690,7 @@ bool clDataSerialize::fn_bWriteList(const clDataList *po_List, clDataBin *po_Des
             bError = true;
         }
     }
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00559150 */
@@ -707,7 +707,7 @@ bool clDataSerialize::fn_bWriteLong(const clDataLong *po_Long, clDataBin *po_Des
 {
     po_Dest->push_back(m_cLong);
     for (unsigned int uiByte = 0; uiByte < sizeof(po_Long->m_ulNetValue); uiByte++)
-        po_Dest->push_back(po_Long->fn_cUnknownInlinedNetByte(uiByte));
+        po_Dest->push_back(po_Long->fn_cGetNetByte(uiByte));
     return true;
 }
 
@@ -729,7 +729,7 @@ bool clDataSerialize::fn_bWriteBytes(const clDataBin *po_Data, clDataBin *po_Des
     }
     else
         bError = true;
-    return bError ? false : true;
+    return !bError;
 }
 
 #include "NET/netgamedatainl.hpp"

@@ -331,7 +331,7 @@ public:
     virtual void fv_vPrintShort(std::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
-    char fn_cUnknownInlinedNetByte(unsigned int uiByte) const { return ((const char *)&m_ulNetValue)[uiByte]; }
+    char fn_cGetNetByte(unsigned int uiByte) const { return ((const char *)&m_ulNetValue)[uiByte]; }
     unsigned long m_ulNetValue;
     long          m_lValue;
 };
@@ -348,9 +348,7 @@ public:
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
     virtual int  fv_iGetNbElements(void);
-    void fn_vRemoveFirstInlined(void) { pop_front(); }
     void fn_vCopy(const clDataList *po_List);
-    bool fn_bUnknownInlinedHas(unsigned int uiIndex) { return uiIndex < size(); }
     void fn_vAddText(const char *szText);
     void fn_vAddBytes(const void *p_vData, int iSize);
     void fn_vAddList(clDataList *po_List);
@@ -400,9 +398,6 @@ public:
     ~CCurMessage();
     unsigned char m_ucType;
     clDataList   *m_poData;
-    int           m_iUnknownC;
-    int           m_iUnknown10;
-    int           m_iUnknown14;
 };
 
 class CMsgQueue : public virtual ExtAlloc::OverrideAllocOperators
@@ -438,7 +433,6 @@ public:
     virtual void  fv_vPrintTo(std::ostream &r_oStream);
     virtual void  fv_vPrint(void);
     void fn_vGetLobbyTypeName(unsigned short uwType, char *szName);
-    clDataList *fn_po_UnknownInlinedData(void) { return m_poData; }
     void fn_vGetTypeName(unsigned char ucType, char *szName);
     unsigned char m_ucSender;
     unsigned char m_ucReceiver;
@@ -489,15 +483,9 @@ public:
     clConnectSocket               *m_poSocket;
     clConnectSocket               *m_poParent;
     int                            m_iFlags;
-    int                            m_iUnknown1C;
     clPointerList<clGameMessage *> m_oMessages;
     int                            m_iPeerTime;
     int                            m_iPeerTimeReceived;
-    int                            m_iUnknown34;
-    int                            m_iUnknown38;
-    int                            m_iUnknown3C;
-    int                            m_a20_iUnknown40[20];
-    int                            m_iUnknown90;
     char                           m_a132_cAddress[132];
     unsigned long                  m_ulAddress;
     int                            m_iPort;
@@ -509,14 +497,13 @@ class CConnection : public virtual ExtAlloc::OverrideAllocOperators
 public:
     CConnection(void);
     ~CConnection();
-    bool fn_bConnect(const char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5);
+    bool fn_bConnect(const char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId);
     bool fn_bClose(void);
     bool fn_bUpdate(void);
     bool fn_bSend(unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data);
     CCurMessage *fn_poReceive(void);
     clConnectElem    *m_poElem;
     int               m_iId;
-    int               m_iUnknownC;
     char              m_a132_cAddress[132];
     int               m_iPort;
 };
@@ -626,7 +613,7 @@ class CConnectionList : public clPointerList<CConnection *>
 public:
     CConnectionList(void);
     virtual ~CConnectionList();
-    bool fn_bAdd(char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5);
+    bool fn_bAdd(char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId);
     bool fn_bRemove(int iId);
     int  fn_iUpdate(void);
     bool fn_bSend(int iId, unsigned char ucType, unsigned char ucReceiver, clDataList *po_Data);
@@ -757,10 +744,6 @@ public:
     void FUN_004AC200(void);
     int  FUN_004AC250(int iUnknown);
     void FUN_004AC2C0(int iUnknown);
-    bool fn_bOpenInlined(char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iId, int iUnknown5)
-    {
-        return fn_bAdd(szAddress, uwPort, iUnknown2, iUnknown3, iId, iUnknown5);
-    }
     void FUN_004AC9C0(int iUnknown);
     void FUN_004ACA50(void);
     bool FUN_004ACB70(int iUnknown0, unsigned char ucType, unsigned char ucUnknown2, clDataList *po_Data);

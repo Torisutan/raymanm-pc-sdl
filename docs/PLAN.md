@@ -178,7 +178,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     - [x] clean-up of the engine's side: copies of inlined functions, members nobody reads
     - [ ] names and clean-up: the library (`netgame*`):
       - [x] names: sockets, connections, messages, data
-      - [ ] clean-up of these
+      - [x] clean-up of these
       - [ ] host, players, LAN list
       - [ ] online: login, session, arena, lobby, data base, share, ping
   - [ ] then `AI` 261, `GLI` 178, `SND` 156, `GAM` 153, the small ones

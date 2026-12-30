@@ -5,9 +5,6 @@ CCurMessage::CCurMessage(unsigned char ucType, const clDataList *po_Data)
 {
     m_ucType = ucType;
     m_poData = new clDataList(po_Data);
-    m_iUnknownC = 0;
-    m_iUnknown10 = 0;
-    m_iUnknown14 = 0;
 }
 
 /* 0x005652A0 */
@@ -15,9 +12,6 @@ CCurMessage::CCurMessage(const CCurMessage &r_oMessage)
 {
     m_ucType = r_oMessage.m_ucType;
     m_poData = new clDataList(r_oMessage.m_poData);
-    m_iUnknownC = r_oMessage.m_iUnknownC;
-    m_iUnknown10 = r_oMessage.m_iUnknown10;
-    m_iUnknown14 = r_oMessage.m_iUnknown14;
 }
 
 CCurMessage::~CCurMessage()
@@ -32,7 +26,6 @@ CConnection::CConnection(void)
     strcpy(m_a132_cAddress, "");
     m_iPort = 0;
     m_iId = 0;
-    m_iUnknownC = 0;
 }
 
 /* 0x00565390 */
@@ -43,7 +36,7 @@ CConnection::~CConnection()
 }
 
 /* 0x005653C0 */
-bool CConnection::fn_bConnect(const char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5)
+bool CConnection::fn_bConnect(const char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId)
 {
     if (m_poElem)
     {
@@ -57,7 +50,6 @@ bool CConnection::fn_bConnect(const char *szAddress, unsigned short uwPort, int 
     strcpy(m_a132_cAddress, szAddress);
     m_iPort = uwPort;
     m_iId = iId;
-    m_iUnknownC = iUnknown5;
     return bOk;
 }
 
@@ -76,7 +68,7 @@ bool CConnection::fn_bClose(void)
 bool CConnection::fn_bUpdate(void)
 {
     if (m_poElem)
-        return (m_poElem->fn_bUpdate() == 1) ? true : false;
+        return (m_poElem->fn_bUpdate() == 1);
     return false;
 }
 
@@ -125,14 +117,14 @@ CConnectionList::CConnectionList(void)
 }
 
 /* 0x00565840 */
-bool CConnectionList::fn_bAdd(char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId, int iUnknown5)
+bool CConnectionList::fn_bAdd(char *szAddress, unsigned short uwPort, int iReceiver, int iKeepAliveTime, int iId)
 {
     CConnection *po_Connection = fn_poFind(iId);
 
     if (!po_Connection)
     {
         po_Connection = new CConnection;
-        if (po_Connection->fn_bConnect(szAddress, uwPort, iReceiver, iKeepAliveTime, iId, iUnknown5))
+        if (po_Connection->fn_bConnect(szAddress, uwPort, iReceiver, iKeepAliveTime, iId))
         {
             iterator oIt;
 

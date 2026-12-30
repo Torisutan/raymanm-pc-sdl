@@ -13,51 +13,26 @@ public:
     virtual bool fv_bCreate(int iType, int iProtocol, int iFamily);
     virtual bool fv_bBind(unsigned short uwPort, const tString &r_oAddress);
     virtual bool fv_bBindAddress(const struct sockaddr *p_stAddress, int iSize);
-    virtual bool FUN_00555490(unsigned short uwPort, const char *szAddress);
     virtual bool fv_bListen(int iBacklog);
     virtual bool fv_bAccept(clInternetSocket *po_Socket, tString *po_Address, unsigned short *p_uwPort);
-    virtual bool FUN_005555B0(clInternetSocket *po_Socket, struct sockaddr *p_stAddress, int *p_iSize);
     virtual bool fv_bConnect(const tString &r_oAddress, unsigned short uwPort);
-    virtual bool FUN_00555780(const struct sockaddr *p_stAddress, int iSize);
-    virtual bool FUN_00555720(const char *szAddress, unsigned short uwPort);
-    virtual int  FUN_00555900(const tBytes &r_oData, int iFlags);
     virtual int  fv_iSend(const char *p_cData, int iSize, int iFlags);
-    virtual int  FUN_00555AB0(const tBytes &r_oData, const struct sockaddr *p_stAddress, int iAddressSize, int iFlags);
-    virtual int  FUN_00555A10(const tBytes &r_oData, const tString &r_oAddress, unsigned short uwPort, int iFlags);
     virtual int  fv_iSendToAddress(const char *p_cData, int iSize, const struct sockaddr *p_stAddress, int iAddressSize, int iFlags);
-    virtual int  FUN_00555970(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort, int iFlags);
-    virtual int  FUN_00555BF0(tBytes &r_oData, int iFlags);
     virtual int  fv_iReceive(char *p_cData, int iSize, int iFlags);
-    virtual int  FUN_00555E90(tBytes &r_oData, tString &r_oAddress, unsigned short *p_uwPort, int iFlags);
-    virtual int  FUN_00555DF0(tBytes &r_oData, struct sockaddr *p_stAddress, int *p_iAddressSize, int iFlags);
-    virtual int  FUN_00555CD0(char *p_cData, int iSize, tString &r_oAddress, unsigned short *p_uwPort, int iFlags);
     virtual int  fv_iReceiveFromAddress(char *p_cData, int iSize, struct sockaddr *p_stAddress, int *p_iAddressSize, int iFlags);
-    virtual bool FUN_00556100(struct sockaddr *p_stAddress, int *p_iSize);
     virtual bool fv_bGetPeer(tString &r_oAddress, unsigned short *p_uwPort);
-    virtual bool FUN_00556250(struct sockaddr *p_stAddress, int *p_iSize);
     virtual bool fv_bGetLocal(tString &r_oAddress, unsigned short *p_uwPort);
     virtual bool fv_bGetOption(int iLevel, int iName, char *p_cValue, int *p_iSize);
     virtual bool fv_bSetOption(int iLevel, int iName, const char *p_cValue, int iSize);
-    virtual int  FUN_00556310(int iUnknown0, int iTime);
     virtual bool fv_bControl(long lCommand, unsigned long *p_ulValue);
     virtual bool fv_bClose(void);
-    virtual bool FUN_005563A0(void);
-    virtual bool fv_bShutdown(int iHow);
     virtual int  fv_iGetError(void) { return m_iError; }
     bool fn_bSetSocket(NET_tdhSocket hSocket);
     bool fn_bWait(unsigned int uiSeconds, int iWhat);
-    NET_tdhSocket fn_hGetSocketInlined(void) { return m_hSocket; }
     static bool fn_bMakeAddress(const char *szAddress, unsigned short uwPort, struct sockaddr_in *p_stAddress);
     static bool fn_bReadAddress(const struct sockaddr_in *p_stAddress, char *szAddress, unsigned int uiSize, unsigned short *p_uwPort);
-    static bool fn_bUpdateClosedSockets(void);
     NET_tdhSocket m_hSocket;
     int    m_iError;
-};
-
-struct tdSocketClosed
-{
-    NET_tdhSocket m_hSocket;
-    int    m_iTime;
 };
 
 class clUDPSocket : public virtual ExtAlloc::OverrideAllocOperators
@@ -71,9 +46,6 @@ public:
     bool  fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort);
     bool  fn_bClose(void);
     bool  fn_bSend(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort);
-    int   fn_iGetErrorInlined(void) { return m_oSocket.fv_iGetError(); }
-    void  fn_vSetStateInlined(int iState) { m_iState = iState; }
-    int   fn_iGetStateInlined(void) { return m_iState; }
     char *fn_p_cReceive(unsigned long *p_ulAddress, unsigned short *p_uwPort, int *p_iSize);
     clInternetSocket   m_oSocket;
     int                m_iState;
@@ -119,8 +91,6 @@ public:
     bool fn_bSendWaiting(void);
     bool fn_bSend(const char *p_cData, int iSize);
     bool fn_bClose(void);
-    int  fn_iGetErrorInlined(void) { return m_oSocket.fv_iGetError(); }
-    int  fn_iGetIdleTimeInlined(void) { return time(NULL) - m_iSendTime; }
     clFifo           m_oReceived;
     clFifo           m_oToSend;
     clInternetSocket m_oSocket;
@@ -199,8 +169,6 @@ class clConnectSocket : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clConnectSocket(int iFlags, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout);
-    void fn_vSetTimeInlined(void) { m_iTime = time(NULL); }
-    int  fn_iGetErrorInlined(void) { return m_poProtocol->m_iError; }
     clConnectSocket(int iFlags, clTCPClient *po_Client, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout);
     ~clConnectSocket();
     bool fn_bConnect(const char *szAddress, unsigned short uwPort);
@@ -226,7 +194,6 @@ public:
     int               m_iKeepAliveTime;
     unsigned char     m_ucSender;
     unsigned char     m_ucReceiver;
-    int               m_iUnknown3C;
     bool              m_bKeepAlive;
 };
 

@@ -593,7 +593,7 @@ bool CUnknown005958F0::FUN_004A8550(int *p_iUnknown0, char *szUnknown1)
         {
             int iUnknown;
 
-            oList.fn_vRemoveFirstInlined();
+            oList.pop_front();
             if (!oList.fn_bGetBytes(&iUnknown, 4, 0))
                 return false;
 

@@ -43,11 +43,11 @@ bool clUDPSocket::fn_bOpen(unsigned short uwPort)
     if (!m_oSocket.fv_bBind(uwPort, oAddress))
     {
         NET_fn_vPrintDebug("Udp bind error\n");
-        m_iError = fn_iGetErrorInlined();
+        m_iError = m_oSocket.fv_iGetError();
         return false;
     }
-    NET_fn_vPrintDebug("Socket=%d\n", m_oSocket.fn_hGetSocketInlined());
-    fn_vSetStateInlined(1);
+    NET_fn_vPrintDebug("Socket=%d\n", m_oSocket.m_hSocket);
+    m_iState = 1;
     return true;
 }
 
@@ -201,7 +201,7 @@ bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned long ulAddre
     ulTo = ntohl(stAddress.sin_addr.s_addr);
     sprintf(a128_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulTo)[3], ((unsigned char *)&ulTo)[2], ((unsigned char *)&ulTo)[1], ((unsigned char *)&ulTo)[0]);
     NET_fn_vPrintDebug("%s %d\n", a128_cAddress, ntohs(stAddress.sin_port));
-    return m_oSocket.fv_iSendToAddress(p_cData, iSize, (struct sockaddr *)&stAddress, sizeof(stAddress), 0) == iSize ? true : false;
+    return m_oSocket.fv_iSendToAddress(p_cData, iSize, (struct sockaddr *)&stAddress, sizeof(stAddress), 0) == iSize;
 }
 
 /* 0x00555050 */

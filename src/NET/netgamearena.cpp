@@ -153,7 +153,7 @@ bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
         (*oIt).second.m_wUnknownA2 = iUnknown1;
         if (!fn_poFind(iUnknown0) && (*oIt).second.m_ucUnknownA8 == 1)
         {
-            bool bOk = fn_bOpenInlined((*oIt).second.m_a129_cUnknown21, (*oIt).second.m_wUnknownA2, 2, 30, iUnknown0, (*oIt).second.m_iUnknownA4);
+            bool bOk = fn_bAdd((*oIt).second.m_a129_cUnknown21, (*oIt).second.m_wUnknownA2, 2, 30, iUnknown0);
 
             if (!bOk)
             {

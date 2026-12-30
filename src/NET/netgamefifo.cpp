@@ -67,7 +67,7 @@ bool clMemoryElement::fn_bRead(int *p_iSize, char *p_cData)
 /* 0x005766A0 */
 bool clMemoryElement::fn_bIsRead(void)
 {
-    return m_iRead == m_iWrite ? true : false;
+    return m_iRead == m_iWrite;
 }
 
 /* 0x005766B0 */

@@ -51,7 +51,7 @@ bool clTCPProtocol::fn_bReceive(void)
     }
     if (m_oSocket.fv_iGetError())
         m_iError = m_oSocket.fv_iGetError();
-    return m_iError == 0 ? true : false;
+    return m_iError == 0;
 }
 
 /* 0x00575A60 */
@@ -75,7 +75,7 @@ bool clTCPProtocol::fn_bSendWaiting(void)
         m_oToSend.fn_bRead(iSent, a1000_cData);
         m_iSendTime = time(NULL);
     }
-    return m_iError == 0 ? true : false;
+    return m_iError == 0;
 }
 
 /* 0x00575AE0 */
@@ -125,7 +125,7 @@ bool clTCPProtocol::fn_bClose(void)
     }
     m_bConnected = false;
     m_oToSend.fn_bEmpty();
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00575BE0 */
@@ -169,7 +169,7 @@ bool clTCPClient::fn_bConnect(const tString &r_oAddress, unsigned short uwPort)
         m_oSocket.fv_bClose();
         bError = true;
     }
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00575E50 */
@@ -178,7 +178,6 @@ bool clTCPServer::fn_bListen(unsigned short uwPort)
     bool            bError = false;
     int             iValue = 0;
     unsigned long   ulNonBlocking;
-    tString         oUnused;
     tString         oAddress;
     bool            bOk = true;
 
@@ -190,7 +189,6 @@ bool clTCPServer::fn_bListen(unsigned short uwPort)
     iValue = 1;
     if (bOk)
         m_oSocket.fv_bSetOption(SOL_SOCKET, SO_REUSEADDR, (const char *)&iValue, sizeof(iValue));
-    iValue = 0;
     NET_fn_vInitLocalAddress();
     oAddress = NET_g_szLocalAddress;
     if (bOk)
@@ -206,7 +204,7 @@ bool clTCPServer::fn_bListen(unsigned short uwPort)
         m_oSocket.fv_bClose();
         bError = true;
     }
-    return bError ? false : true;
+    return !bError;
 }
 
 /* 0x00576130 */
@@ -239,7 +237,7 @@ clTCPClient *clTCPServer::fn_poAccept(void)
             po_Client->m_iError = 0;
             return po_Client;
         }
-        m_iError = fn_iGetErrorInlined();
+        m_iError = m_oSocket.fv_iGetError();
         delete po_Client;
     }
     return NULL;

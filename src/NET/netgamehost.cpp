@@ -73,7 +73,6 @@ bool CUnknown0055BC50::FUN_0055E520(void)
         }
         delete po_Message;
     }
-    clInternetSocket::fn_bUpdateClosedSockets();
     return true;
 }
 

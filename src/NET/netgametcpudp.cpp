@@ -26,8 +26,8 @@ clConnectSocket::clConnectSocket(int iFlags, int iKeepAliveTime, unsigned char u
         m_poUDP = new clUDPSocket;
     else
         m_poUDP = NULL;
-    m_bKeepAlive = iKeepAliveTime > 0 ? true : false;
-    fn_vSetTimeInlined();
+    m_bKeepAlive = iKeepAliveTime > 0;
+    m_iTime = time(NULL);
     m_iKeepAliveTime = iKeepAliveTime;
     m_ucSender = ucSender;
     m_ucReceiver = ucReceiver;
@@ -37,7 +37,7 @@ clConnectSocket::clConnectSocket(int iFlags, int iKeepAliveTime, unsigned char u
 clConnectSocket::clConnectSocket(int iFlags, clTCPClient *po_Client, int iKeepAliveTime, unsigned char ucSender, unsigned char ucReceiver, int iTimeout)
 {
     m_iFlags = iFlags;
-    m_bKeepAlive = iKeepAliveTime > 0 ? true : false;
+    m_bKeepAlive = iKeepAliveTime > 0;
     m_iTime = time(NULL);
     m_iKeepAliveTime = iKeepAliveTime;
     m_ucSender = ucSender;
@@ -278,10 +278,7 @@ bool clConnectSocket::fn_bUpdate(void)
         if (!fn_bReadMessages())
             return false;
         fn_bWriteMessages();
-
-        int iIdleTime = m_poProtocol->fn_iGetIdleTimeInlined();
-
-        if (iIdleTime > m_iKeepAliveTime && m_bKeepAlive)
+        if (m_bKeepAlive && time(NULL) - m_poProtocol->m_iSendTime > m_iKeepAliveTime)
         {
             clDataList   oList;
             clGSMessage *po_Message;
@@ -290,17 +287,11 @@ bool clConnectSocket::fn_bUpdate(void)
             fn_bSendByTCP(po_Message);
             delete po_Message;
         }
-
-        int iError = fn_iGetErrorInlined();
-
-        if (iError)
+        if (m_poProtocol->m_iError)
             return false;
     }
-    if (m_poUDP)
-    {
-        if (m_poUDP->fn_iGetStateInlined() == 0)
-            return false;
-    }
+    if (m_poUDP && m_poUDP->m_iState == 0)
+        return false;
     return true;
 }
 
@@ -374,7 +365,7 @@ bool clConnectSocket::fn_bEmptyQueues(void)
 bool clConnectSocket::fn_bIsAddress(const char *szAddress)
 {
     if (inet_addr(szAddress) == INADDR_NONE)
-        return gethostbyname(szAddress) != NULL ? true : false;
+        return gethostbyname(szAddress) != NULL;
     return true;
 }
 
