@@ -124,6 +124,10 @@ A 3-byte size (big endian), then a list `["counter-address", [type, [values]]]` 
 The data is scrambled by `NET_fn_vCryptData` (order and xor, no key). Over UDP the data of a game message starts with two more
 32-bit numbers: the sender's time and the last time it received.
 
+The numbers in game messages have the lowest byte first on every system (`NET_fn_uwGetShort`, `NET_fn_iGetInt` and their `Set`
+counterparts), those of lists the highest first; the bit stream does not depend on the system. The server's time is sent as two
+32-bit numbers, seconds and milliseconds. The lists of the online service still carry some values in the machine's order (Phase 8).
+
 Game message types: 1 to the others, 2 to a group, 3 to one player, 4 to the server, 5 to all. The first data byte is the
 channel. The game uses channel 1. The library's own channels:
 

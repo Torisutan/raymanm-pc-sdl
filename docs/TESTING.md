@@ -62,7 +62,9 @@ whichever of them is the host.
 
 runs `tests/nettest.cpp`, under a second: numbers, sections and texts of the bit buffers, then every packet of `tests/packets`
 taken apart by the game's own code and put together again, which must give the same bytes. Packets built by hand add what a race
-does not send: objects made while playing, deletion, chat, dead reckoning, small variables. 
+does not send: objects made while playing, deletion, chat, dead reckoning, small variables. The order of the bytes in packets is
+checked against fixed bytes, so that a build for a big-endian system shows a mistake: run once so for 32-bit PowerPC (gcc, emulated),
+with the network code alone and stand-ins for the rest of the game.
 The messages of the online service go through its queues: each whole, cut off and with fields of a wrong kind. Not checked there: what the game does
 with a message, and messages 2, 3 and 4 about players beyond the recordings.
 

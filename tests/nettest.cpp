@@ -7,6 +7,7 @@
 #include "NET/netsharedserver.hpp"
 #include "NET/netshared.hpp"
 #include "NET/netgamesocket.hpp"
+#include "NET/netgameplayers.hpp"
 #include "NET/netgamedb.hpp"
 #include "NET/netgameconfig.hpp"
 #include "NET/netsession.h"
@@ -125,10 +126,40 @@ static void fn_vTestPing(void)
     }
 }
 
+/* numbers in packets have the same bytes on every system: the lowest first in game messages, the highest first in lists */
+static void fn_vTestByteOrder(void)
+{
+    static const unsigned char a8_ucTime[8] = { 0x78, 0x56, 0x34, 0x12, 0xE7, 3, 0, 0 };
+    static const unsigned char a6_ucOwnId[6] = { 2, 1, 4, 0, 8, 0 };
+    static const char          a13_cList[] = "L\xFF\xFF\xFF\xFE" "b\0\0\0\2xy";
+    unsigned char              a8_uc[8];
+    CGameClient                oClient;
+    clDataSerialize            oSerialize;
+    clDataBin                  oSource, oDest;
+    clDataList                 oList;
+
+    NET_fn_vSetInt(a8_uc, 0x12345678);
+    NET_fn_vSetShort(a8_uc + 4, 999);
+    NET_fn_vSetShort(a8_uc + 6, 0);
+    M_CHECK(memcmp(a8_uc, a8_ucTime, 8) == 0, a8_uc[0], a8_uc[4]);
+    NET_fn_vSetInt(a8_uc, -2);
+    M_CHECK(a8_uc[0] == 0xFE && a8_uc[3] == 0xFF && NET_fn_iGetInt(a8_uc) == -2, a8_uc[0], NET_fn_iGetInt(a8_uc));
+
+    oClient.fn_iOwnIdEvent(a6_ucOwnId, sizeof(a6_ucOwnId));
+    M_CHECK(oClient.m_uwId == 0x102, oClient.m_uwId, 0);
+    oClient.m_iTimeAsked = NET_fn_iGetClock();
+    oClient.fn_iServerTimeEvent(a8_ucTime, sizeof(a8_ucTime));
+    M_CHECK(oClient.m_stLastTime.m_iSeconds == 0x12345678 && oClient.m_stLastTime.m_iMilliseconds == 999, oClient.m_stLastTime.m_iSeconds, 0);
+
+    oSource.fv_vSet(a13_cList, sizeof(a13_cList) - 1);
+    M_CHECK(oSerialize.fn_bRead(&oSource, &oList) && oList.size() == 2 && ((clDataLong *)oList.fn_poGetData(0))->m_lValue == -2, oList.size(), 0);
+    M_CHECK(oSerialize.fn_bWrite(&oList, &oDest) && oDest.size() == oSource.size() && memcmp(oDest.data(), a13_cList, oDest.size()) == 0, oDest.size(), 0);
+}
+
 /* a player's values in the data base of the service: from their default texts, into a query, back from an answer */
 static void fn_vTestFields(void)
 {
-    static const unsigned char a16_ucBytes[16] = { 42, 0, 0, 0, 0, 0, 0xC0, 0x3F, 'a', 'b', 'c', 'd', 1, 2, 255, 0 };
+    static const struct { int iWins; float fBest; unsigned char a8_ucRest[8]; } stValues = { 42, 1.5f, { 'a', 'b', 'c', 'd', 1, 2, 255, 0 } };
     clFieldList oFields("SetInfo", "GetInfo");
     clDataList  oQuery, oValues, oRow, oShort;
     clDataBin   oText;
@@ -141,7 +172,7 @@ static void fn_vTestFields(void)
     oFields.fn_vAdd("Team, with a name that is longer than its place", NET_eField_String, "abcdefgh", 4);
     oFields.fn_vAdd("Flags", NET_eField_Bin, "1-2--255", 4);
     p_cData = oFields.fn_p_cGetData(&iSize);
-    M_CHECK(iSize == 16 && memcmp(p_cData, a16_ucBytes, 16) == 0, iSize, 0);
+    M_CHECK(iSize == sizeof(stValues) && memcmp(p_cData, &stValues, sizeof(stValues)) == 0, iSize, 0);
     NET_fn_vFree(p_cData);
 
     clSetInfoQuery oSet("Rayman", &oFields);
@@ -150,7 +181,7 @@ static void fn_vTestFields(void)
     oSet.fn_vGetData(&oQuery);
     M_CHECK(oQuery.fn_bGetDataBin(&oText, 2) && oQuery.fn_bGetList(&oValues, 3) && oValues.size() == 25, oValues.size(), 0);
     M_CHECK(oValues.fn_bGetInt(&iValue, 17) && iValue == 4, iValue, 0);      /* a text that fills its place */
-    M_CHECK(oValues.fn_bGetDataBin(&oText, 24) && oText.size() == 4 && memcmp(oText.data(), a16_ucBytes + 12, 4) == 0, oText.size(), 0);
+    M_CHECK(oValues.fn_bGetDataBin(&oText, 24) && oText.size() == 4 && memcmp(oText.data(), stValues.a8_ucRest + 4, 4) == 0, oText.size(), 0);
 
     clFieldList    oNone("", "");
     clSetInfoQuery oNoSet("Rayman", &oNone);
@@ -169,9 +200,9 @@ static void fn_vTestFields(void)
     M_CHECK(memcmp(p_cData + 8, "abcd\5\0\0", 8) == 0, p_cData[8], p_cData[12]);
     NET_fn_vFree(p_cData);
     oFields.fn_vReadRow(&oShort);
-    oFields.fn_vSetData((const char *)a16_ucBytes, 6);
+    oFields.fn_vSetData((const char *)&stValues, 6);
     p_cData = oFields.fn_p_cGetData(&iSize);
-    M_CHECK(memcmp(p_cData, a16_ucBytes, 6) == 0 && p_cData[8] == 0 && p_cData[12] == 0, p_cData[8], p_cData[12]);
+    M_CHECK(memcmp(p_cData, &stValues, 6) == 0 && p_cData[8] == 0 && p_cData[12] == 0, p_cData[8], p_cData[12]);
     NET_fn_vFree(p_cData);
     M_CHECK(!oResult.fn_bRead(&oRow) && oResult.fn_poGetRow(0) == NULL, 0, 0);
     fn_vCount("data base: fields");
@@ -1289,6 +1320,7 @@ int main(void)
     fn_vTestNumbers();
     fn_vTestSections();
     fn_vTestPing();
+    fn_vTestByteOrder();
     fn_vTestFields();
     fn_vTestConfig();
     fn_vTestData();

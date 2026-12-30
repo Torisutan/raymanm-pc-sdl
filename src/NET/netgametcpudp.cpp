@@ -172,7 +172,7 @@ bool clConnectSocket::fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerT
 {
     clGameMessage *po_Game;
     clGameMessage *po_New;
-    int           *p_iBuffer;
+    char          *p_cBuffer;
     char          *p_cData;
     int            iSize;
 
@@ -189,13 +189,13 @@ bool clConnectSocket::fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerT
             {
                 po_Game = (clGameMessage *)po_Message;
                 iSize = po_Game->m_iSize;
-                p_iBuffer = (int *)NET_fn_p_vMalloc(iSize + 8);
-                p_iBuffer[0] = iTime;
-                p_iBuffer[1] = iPeerTime;
-                memcpy(&p_iBuffer[2], po_Game->m_p_ucData, iSize);
+                p_cBuffer = (char *)NET_fn_p_vMalloc(iSize + 8);
+                NET_fn_vSetInt(p_cBuffer, iTime);
+                NET_fn_vSetInt(p_cBuffer + 4, iPeerTime);
+                memcpy(p_cBuffer + 8, po_Game->m_p_ucData, iSize);
                 iSize += 8;
-                po_New = new clGameMessage(po_Game->m_wSender, po_Game->m_ucType, po_Game->m_ucPriority, (char *)p_iBuffer, iSize);
-                NET_fn_vFree(p_iBuffer);
+                po_New = new clGameMessage(po_Game->m_wSender, po_Game->m_ucType, po_Game->m_ucPriority, p_cBuffer, iSize);
+                NET_fn_vFree(p_cBuffer);
                 p_cData = po_New->fv_p_cWrite(&iSize);
                 m_poUDP->fn_bSend(p_cData, iSize, ulAddress, uwPort);
                 NET_fn_vFree(p_cData);
@@ -244,8 +244,8 @@ clMessage *clConnectSocket::fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime,
                 return po_Message;
             case 1:
                 po_Game = NET_fn_poReadGameMessage(p_cData);
-                *p_iPeerTime = ((int *)po_Game->m_p_ucData)[0];
-                *p_iOwnTime = ((int *)po_Game->m_p_ucData)[1];
+                *p_iPeerTime = NET_fn_iGetInt(po_Game->m_p_ucData);
+                *p_iOwnTime = NET_fn_iGetInt(po_Game->m_p_ucData + 4);
                 p_ucData = (unsigned char *)NET_fn_p_vMalloc(iSize - 8);
                 po_Game->m_iSize -= 8;
                 memcpy(p_ucData, po_Game->m_p_ucData + 8, po_Game->m_iSize);

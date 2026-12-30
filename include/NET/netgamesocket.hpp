@@ -225,6 +225,11 @@ int  NET_fn_iGetClock(void);
 void NET_fn_vGetTimeOfDay(struct timeval *p_stTime);
 int  NET_fn_iGetTime(void);
 
+unsigned short NET_fn_uwGetShort(const void *p_vData);
+int            NET_fn_iGetInt(const void *p_vData);
+void           NET_fn_vSetShort(void *p_vData, unsigned short uwValue);
+void           NET_fn_vSetInt(void *p_vData, int iValue);
+
 unsigned char NET_fn_ucGetHeadKind(const char *p_cHead);
 unsigned char NET_fn_ucGetHeadPriority(const char *p_cHead);
 unsigned char NET_fn_ucGetHeadType(const char *p_cHead);

@@ -273,12 +273,12 @@ int CGameClient::fn_iOwnIdEvent(const unsigned char *p_ucData, int iSize)
     if (iSize != 6)
         return -8;
 
-    unsigned short uwId = *(unsigned short *)p_ucData;
+    unsigned short uwId = NET_fn_uwGetShort(p_ucData);
 
     m_uwId = uwId;
 
-    unsigned short uwNbPlayers = *(unsigned short *)(p_ucData + 2);
-    unsigned short uwNbMaxPlayers = *(unsigned short *)(p_ucData + 4);
+    unsigned short uwNbPlayers = NET_fn_uwGetShort(p_ucData + 2);
+    unsigned short uwNbMaxPlayers = NET_fn_uwGetShort(p_ucData + 4);
 
     m_oPlayers.fn_bAdd(m_a17_cName, uwId);
     if (m_pfnConnected)
@@ -295,7 +295,7 @@ int CGameClient::fn_iNewPlayerEvent(const unsigned char *p_ucData, int iSize)
     if (iSize != 18)
         return -8;
 
-    unsigned short uwId = *(unsigned short *)p_ucData;
+    unsigned short uwId = NET_fn_uwGetShort(p_ucData);
     char           szName[17];
 
     memcpy(szName, p_ucData + 2, 16);
@@ -316,7 +316,7 @@ int CGameClient::fn_iPlayerLeftEvent(const unsigned char *p_ucData, int iSize)
     if (iSize != 2)
         return -8;
 
-    unsigned short uwId = *(unsigned short *)p_ucData;
+    unsigned short uwId = NET_fn_uwGetShort(p_ucData);
 
     if (m_pfnPlayerLeft)
     {
@@ -333,9 +333,7 @@ int CGameClient::fn_iNewMasterEvent(const unsigned char *p_ucData, int iSize)
     if (iSize != 2)
         return -8;
 
-    unsigned short uwId;
-
-    memcpy(&uwId, p_ucData, sizeof(uwId));
+    unsigned short uwId = NET_fn_uwGetShort(p_ucData);
 
     if (m_pfnNewMaster)
     {
@@ -352,7 +350,9 @@ int CGameClient::fn_iServerTimeEvent(const unsigned char *p_ucData, int iSize)
         return -8;
     m_bTimeAsked = false;
     m_bTimeKnown = true;
-    memcpy(&m_stTime, p_ucData, iSize);
+    m_stTime.m_iSeconds = NET_fn_iGetInt(p_ucData);
+    m_stTime.m_iMilliseconds = NET_fn_iGetInt(p_ucData + 4);
+    m_stLastTime = m_stTime;
     m_iTimeReceived = NET_fn_iGetClock();
 
     int iDelay = (m_iTimeReceived - m_iTimeAsked) / 2;
@@ -364,7 +364,6 @@ int CGameClient::fn_iServerTimeEvent(const unsigned char *p_ucData, int iSize)
         m_stTime.m_iSeconds++;
         m_stTime.m_iMilliseconds -= 1000;
     }
-    memcpy(&m_stLastTime, p_ucData, iSize);
     m_iDelays += iDelay;
     m_iNbDelays++;
     return 1;
@@ -376,7 +375,7 @@ int CGameClient::fn_iPlayerInfosEvent(const unsigned char *p_ucData, int iSize)
     if (iSize < 2)
         return -8;
 
-    unsigned short uwId = *(unsigned short *)p_ucData;
+    unsigned short uwId = NET_fn_uwGetShort(p_ucData);
 
     if (m_pfnPlayerInfos)
     {

@@ -56,7 +56,9 @@ void clGameModule::fn_vUpdateScoreQueries(void)
                 p_cData = m_poValues->m_poGet->fn_p_cGetData(&iSize);
             m_poScores->fn_bSetScore(iPlayer, iPlayer, p_cData, iSize);
             fn_bSendPlayerInfos(iPlayer, iPlayer);
-            fn_vAddMessage(0, NET_eEvent_PlayerInfos, (char *)&iPlayer, sizeof(unsigned short));
+            unsigned short uwPlayer = (unsigned short)iPlayer;
+
+            fn_vAddMessage(0, NET_eEvent_PlayerInfos, (char *)&uwPlayer, sizeof(uwPlayer));
             NET_fn_vFree(p_cData);
         }
         oIt = m_oQueries.erase(oIt);

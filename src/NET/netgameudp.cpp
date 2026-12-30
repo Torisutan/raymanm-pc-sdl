@@ -84,7 +84,6 @@ bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
     unsigned long   ulNonBlocking;
     unsigned long   ulAddress;
     unsigned long   ulLocal;
-    char            a16_cAddress[16];
     struct hostent *p_stHost;
     int             i;
 
@@ -101,10 +100,8 @@ bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
         {
             for (i = 0; p_stHost->h_addr_list[i]; i++)
                 ;
-            ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
-            sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
-            NET_fn_vPrintDebug("UDPConnect to %s\n", a16_cAddress);
-            ulAddress = htonl(ulAddress);
+            ulAddress = ((struct in_addr *)p_stHost->h_addr_list[0])->s_addr;
+            NET_fn_vPrintDebug("UDPConnect to %s\n", inet_ntoa(*(struct in_addr *)p_stHost->h_addr_list[0]));
         }
         else
             NET_fn_vPrintDebug("Could not resolve hostname!\n");
@@ -182,8 +179,6 @@ bool clUDPSocket::fn_bClose(void)
 bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort)
 {
     struct sockaddr_in stAddress;
-    unsigned long      ulTo;
-    char               a128_cAddress[128];
 
     NET_fn_vPrintDebug("SendUDPMessage to ");
     if (m_iState == 0)
@@ -197,9 +192,7 @@ bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned long ulAddre
     }
     else
         stAddress = m_stRemote;
-    ulTo = ntohl(stAddress.sin_addr.s_addr);
-    sprintf(a128_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulTo)[3], ((unsigned char *)&ulTo)[2], ((unsigned char *)&ulTo)[1], ((unsigned char *)&ulTo)[0]);
-    NET_fn_vPrintDebug("%s %d\n", a128_cAddress, ntohs(stAddress.sin_port));
+    NET_fn_vPrintDebug("%s %d\n", inet_ntoa(stAddress.sin_addr), ntohs(stAddress.sin_port));
     return m_oSocket.fv_iSendToAddress(p_cData, iSize, (struct sockaddr *)&stAddress, sizeof(stAddress), 0) == iSize;
 }
 

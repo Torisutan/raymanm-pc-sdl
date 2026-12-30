@@ -164,7 +164,7 @@ bool clGameModule::fn_bForwardToPlayer(unsigned short uwPlayer, clGameMessage *p
 
     const unsigned char *p_ucData = po_Message->m_p_ucData;
     unsigned char        ucType = *p_ucData++;
-    unsigned short       uwTo = *(unsigned short *)p_ucData;
+    unsigned short       uwTo = NET_fn_uwGetShort(p_ucData);
 
     p_ucData += 2;
 
@@ -379,10 +379,9 @@ bool clGameModule::fn_bReadAddToGroup(unsigned short uwPlayer, const unsigned ch
         return false;
 
     unsigned char  ucGroup;
-    unsigned short uwOther;
+    unsigned short uwOther = NET_fn_uwGetShort(p_ucData + 1);
 
     memcpy(&ucGroup, p_ucData, sizeof(ucGroup));
-    memcpy(&uwOther, p_ucData + 1, sizeof(uwOther));
     m_poPlayers->fn_bAddToGroup(uwPlayer, ucGroup, uwOther);
     return true;
 }
@@ -394,10 +393,9 @@ bool clGameModule::fn_bReadRemoveFromGroup(unsigned short uwPlayer, const unsign
         return false;
 
     unsigned char  ucGroup;
-    unsigned short uwOther;
+    unsigned short uwOther = NET_fn_uwGetShort(p_ucData + 1);
 
     memcpy(&ucGroup, p_ucData, sizeof(ucGroup));
-    memcpy(&uwOther, p_ucData + 1, sizeof(uwOther));
     m_poPlayers->fn_bRemoveFromGroup(uwPlayer, ucGroup, uwOther);
     return true;
 }
@@ -408,9 +406,8 @@ bool clGameModule::fn_bReadPlayerInfos(unsigned short uwPlayer, const unsigned c
     if (iSize < 2)
         return false;
 
-    unsigned short uwId;
+    unsigned short uwId = NET_fn_uwGetShort(p_ucData);
 
-    memcpy(&uwId, p_ucData, sizeof(uwId));
     if (m_poScores)
         m_poScores->fn_bSetScore(uwId, uwPlayer, (const char *)p_ucData + sizeof(uwId), iSize - sizeof(uwId));
     return true;
@@ -435,12 +432,12 @@ bool clGameModule::fn_bAnswerHello(unsigned short uwPlayer)
 /* 0x0055F340 */
 bool clGameModule::fn_bSendOwnId(unsigned short uwPlayer)
 {
-    unsigned short a3_uwData[3];
+    char a6_cData[6];
 
-    a3_uwData[0] = uwPlayer;
-    a3_uwData[1] = m_uwNb;
-    a3_uwData[2] = m_uwNbMax;
-    return fn_bSendToPlayer(NET_eEvent_OwnId, uwPlayer, 0, false, a3_uwData, sizeof(a3_uwData));
+    NET_fn_vSetShort(a6_cData, uwPlayer);
+    NET_fn_vSetShort(a6_cData + 2, m_uwNb);
+    NET_fn_vSetShort(a6_cData + 4, m_uwNbMax);
+    return fn_bSendToPlayer(NET_eEvent_OwnId, uwPlayer, 0, false, a6_cData, sizeof(a6_cData));
 }
 
 /* 0x0055F390 */
@@ -449,7 +446,7 @@ bool clGameModule::fn_bSendPlayer(unsigned short uwPlayer, unsigned short uwId, 
     char a18_cData[18];
 
     memset(a18_cData, 0, sizeof(a18_cData));
-    memcpy(a18_cData, &uwId, sizeof(uwId));
+    NET_fn_vSetShort(a18_cData, uwId);
     memcpy(a18_cData + sizeof(uwId), szName, strlen(szName));
     return fn_bSendToPlayer(NET_eEvent_NewPlayer, uwPlayer, 0, false, a18_cData, sizeof(a18_cData));
 }
@@ -458,16 +455,21 @@ bool clGameModule::fn_bSendPlayer(unsigned short uwPlayer, unsigned short uwId, 
 bool clGameModule::fn_bSendServerTime(unsigned short uwPlayer)
 {
     struct timeval stTime;
+    char           a8_cData[8];
 
     NET_fn_vGetTimeOfDay(&stTime);
-    stTime.tv_usec /= 1000;
-    return fn_bSendToPlayer(NET_eEvent_ServerTime, uwPlayer, 0, false, &stTime, sizeof(stTime));
+    NET_fn_vSetInt(a8_cData, (int)stTime.tv_sec);
+    NET_fn_vSetInt(a8_cData + 4, (int)(stTime.tv_usec / 1000));
+    return fn_bSendToPlayer(NET_eEvent_ServerTime, uwPlayer, 0, false, a8_cData, sizeof(a8_cData));
 }
 
 /* 0x0055F470 */
 bool clGameModule::fn_bSendMaster(unsigned short uwPlayer, unsigned short uwMaster)
 {
-    return fn_bSendToPlayer(NET_eEvent_NewMaster, uwPlayer, 0, false, &uwMaster, sizeof(uwMaster));
+    char a2_cData[2];
+
+    NET_fn_vSetShort(a2_cData, uwMaster);
+    return fn_bSendToPlayer(NET_eEvent_NewMaster, uwPlayer, 0, false, a2_cData, sizeof(a2_cData));
 }
 
 /* 0x0055F4B0 */
@@ -482,7 +484,7 @@ bool clGameModule::fn_bSendPlayerInfos(unsigned short uwPlayer, unsigned short u
         {
             char *p_cData = (char *)NET_fn_p_vMalloc(iSize + 2);
 
-            *(unsigned short *)p_cData = uwId;
+            NET_fn_vSetShort(p_cData, uwId);
             memcpy(p_cData + 2, p_cScore, iSize);
             fn_bSendToPlayer(NET_eEvent_PlayerInfos, uwPlayer, 0, false, p_cData, iSize + 2);
             NET_fn_vFree(p_cScore);
@@ -499,7 +501,7 @@ bool clGameModule::fn_bSendNewPlayer(unsigned short uwId, const char *szName)
     char a18_cData[18];
 
     memset(a18_cData, 0, sizeof(a18_cData));
-    memcpy(a18_cData, &uwId, sizeof(uwId));
+    NET_fn_vSetShort(a18_cData, uwId);
     memcpy(a18_cData + sizeof(uwId), szName, strlen(szName));
     return fn_bSendToAll(NET_eEvent_NewPlayer, 0, 0, false, a18_cData, sizeof(a18_cData));
 }
@@ -507,13 +509,19 @@ bool clGameModule::fn_bSendNewPlayer(unsigned short uwId, const char *szName)
 /* 0x0055F5B0 */
 bool clGameModule::fn_bSendPlayerLeft(unsigned short uwId)
 {
+    char a2_cData[2];
+
     if (!m_poPlayers->fn_bHasPlayer(uwId))
         return false;
-    return fn_bSendToAll(NET_eEvent_PlayerLeft, 0, 0, false, &uwId, sizeof(uwId));
+    NET_fn_vSetShort(a2_cData, uwId);
+    return fn_bSendToAll(NET_eEvent_PlayerLeft, 0, 0, false, a2_cData, sizeof(a2_cData));
 }
 
 /* 0x0055F610 */
 bool clGameModule::fn_bSendNewMaster(unsigned short uwId)
 {
-    return fn_bSendToAll(NET_eEvent_NewMaster, 0, 0, false, &uwId, sizeof(uwId));
+    char a2_cData[2];
+
+    NET_fn_vSetShort(a2_cData, uwId);
+    return fn_bSendToAll(NET_eEvent_NewMaster, 0, 0, false, a2_cData, sizeof(a2_cData));
 }

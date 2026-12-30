@@ -201,7 +201,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       25 at 1280x720, 48 at 1920x1080. To do with the game itself there (Phase 6): its speed, and a test run without a display, which queues
       frames without end and runs out of memory
 - [x] sockets portable (Winsock / BSD, in `NET/Specif`), threads and shared-memory objects of the network code portable
-- [ ] LAN packets the same on every system: byte order, sizes and layout fixed, for big-endian systems (Wii) too
+- [x] LAN packets the same on every system: byte order, sizes and layout fixed, for big-endian systems (Wii) too
 - [ ] adapter choice in place of the first host address; broadcast on every usable adapter; join by IP address
 - [ ] LAN entry in the main menu, in the front end's own style (see State)
 - [ ] ping without `ICMP.dll`
@@ -239,7 +239,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, LAN packets the same on every system. Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu
+- **Next:** Phase 5, adapter choice, broadcast on every usable adapter, join by IP address. LAN packets have the same bytes on every
+  system: the network test has no error on emulated 32-bit big-endian PowerPC either (the network code alone). Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu
   plays a race, a second one and a battle and comes back to its list; "Restart the level" after a battle does not work yet. Rayman M runs on the loaded structures alone. Linux and the warnings (every one an error, the kinds left out stand in `CMakeLists.txt`) are done: `tools/build.py` there, tests in `docs/TESTING.md`. Phase 4 is done: `GLI/Specif/SDL_Render.c` draws everything through SDL_GPU, Direct3D is gone
   (`docs/RENDERER.md`). Phase 3 is done: clock, locks, window, events, message boxes,
   input, files, settings, sound and videos go through SDL3, FFmpeg or the C library, the engine runs in the main thread. Phase 2 is done: the scenarios
@@ -261,7 +262,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   allocation of its own: no findings.
   The crash of the sound thread seen on Linux was never caught again: two faults were found where it happened and repaired (`docs/BUGS.md`),
   and 36 of 36 runs passed after that. If it comes back, it had another cause.
-- Tests are slow next to other programs, but right: a run counts as hung when it stands still, not when it takes long.
+- Tests are slow next to other programs, but right: a run counts as hung after a minute of its own processor time without a new line, or after ten minutes.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
   the PC version of Rayman Arena had a LAN menu, its pages are described in `docs/NETWORK.md`. The Xbox version
   of Arena has none. An earlier main menu of Rayman M had "OFFLINE", "OPTIONS" and "ONLINE" (`docs/NETWORK.md`): the entry goes there. So: the front end's own pages, fonts, sounds and flow, reached from the main menu; the functions of the developers'

@@ -47,10 +47,37 @@ unsigned char NET_fn_ucGetHeadReceiver(const char *p_cHead)
     return p_cHead[5] & 0xF;
 }
 
+/* the numbers of game messages have the lowest byte first, as on the PC, on every system */
+unsigned short NET_fn_uwGetShort(const void *p_vData)
+{
+    const unsigned char *p_ucData = (const unsigned char *)p_vData;
+
+    return (unsigned short)(p_ucData[0] | p_ucData[1] << 8);
+}
+
+int NET_fn_iGetInt(const void *p_vData)
+{
+    return (int)(NET_fn_uwGetShort(p_vData) | (unsigned int)NET_fn_uwGetShort((const char *)p_vData + 2) << 16);
+}
+
+void NET_fn_vSetShort(void *p_vData, unsigned short uwValue)
+{
+    unsigned char *p_ucData = (unsigned char *)p_vData;
+
+    p_ucData[0] = (unsigned char)uwValue;
+    p_ucData[1] = (unsigned char)(uwValue >> 8);
+}
+
+void NET_fn_vSetInt(void *p_vData, int iValue)
+{
+    NET_fn_vSetShort(p_vData, (unsigned short)iValue);
+    NET_fn_vSetShort((char *)p_vData + 2, (unsigned short)((unsigned int)iValue >> 16));
+}
+
 /* 0x0056FE00 */
 short NET_fn_wGetHeadPlayer(const char *p_cHead)
 {
-    return *(short *)&p_cHead[5];
+    return (short)NET_fn_uwGetShort(p_cHead + 5);
 }
 
 /* 0x0056FE10 */
@@ -222,7 +249,7 @@ void NET_fn_vSetHeadReceiver(char *p_cHead, unsigned char ucReceiver)
 /* 0x005700F0 */
 void NET_fn_vSetHeadPlayer(char *p_cHead, short wSender)
 {
-    *(short *)&p_cHead[5] = wSender;
+    NET_fn_vSetShort(p_cHead + 5, wSender);
 }
 
 /* 0x00570100 */

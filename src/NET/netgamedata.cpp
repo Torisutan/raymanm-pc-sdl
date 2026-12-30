@@ -578,6 +578,20 @@ bool clDataSerialize::fn_bReadText(const clDataBin *po_Source, const char *&r_p_
     return !bError;
 }
 
+/* a number of a list: four bytes, the highest first */
+static unsigned int fn_uiGetNetLong(const char *p_cData)
+{
+    const unsigned char *p_ucData = (const unsigned char *)p_cData;
+
+    return (unsigned int)p_ucData[0] << 24 | p_ucData[1] << 16 | p_ucData[2] << 8 | p_ucData[3];
+}
+
+static void fn_vAddNetLong(clDataBin *po_Dest, unsigned int uiValue)
+{
+    for (int iShift = 24; iShift >= 0; iShift -= 8)
+        po_Dest->push_back((char)(uiValue >> iShift));
+}
+
 /* 0x00558E20 */
 bool clDataSerialize::fn_bReadLong(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
 {
@@ -586,12 +600,10 @@ bool clDataSerialize::fn_bReadLong(const clDataBin *po_Source, const char *&r_p_
     const char *p_cEnd = po_Source->data() + po_Source->size();
     clDataLong *po_New = new clDataLong;
 
-    if (p_cPos != p_cEnd && p_cPos + 1 != p_cEnd && p_cEnd - p_cPos >= sizeof(unsigned long))
+    if (p_cPos != p_cEnd && p_cPos + 1 != p_cEnd && p_cEnd - p_cPos >= 4)
     {
-        unsigned long ulNetValue = *(const unsigned long *)p_cPos;
-
-        p_cPos += sizeof(ulNetValue);
-        po_New->fn_vSetNet(ulNetValue);
+        po_New->m_lValue = (int)fn_uiGetNetLong(p_cPos);
+        p_cPos += 4;
     }
     else
         bError = true;
@@ -608,20 +620,15 @@ bool clDataSerialize::fn_bReadBytes(const clDataBin *po_Source, const char *&r_p
     const char *p_cEnd = po_Source->data() + po_Source->size();
     clDataBin  *po_New = new clDataBin;
 
-    if (p_cEnd - p_cPos >= sizeof(unsigned long))
+    if (p_cEnd - p_cPos >= 4)
     {
-        unsigned long ulSize;
-        char         *p_cSize = (char *)&ulSize;
+        unsigned int uiSize = fn_uiGetNetLong(p_cPos);
 
-        p_cSize[0] = *p_cPos++;
-        p_cSize[1] = *p_cPos++;
-        p_cSize[2] = *p_cPos++;
-        p_cSize[3] = *p_cPos++;
-        ulSize = ntohl(ulSize);
-        if (p_cEnd - p_cPos >= ulSize && ulSize <= 0xFFFFFFFF)
+        p_cPos += 4;
+        if (p_cEnd - p_cPos >= uiSize)
         {
             r_p_cPos = p_cPos;
-            p_cPos += ulSize;
+            p_cPos += uiSize;
             po_New->insert(po_New->begin(), r_p_cPos, p_cPos);
         }
         else
@@ -693,8 +700,7 @@ bool clDataSerialize::fn_bWriteText(const clDataStr *po_Text, clDataBin *po_Dest
 bool clDataSerialize::fn_bWriteLong(const clDataLong *po_Long, clDataBin *po_Dest)
 {
     po_Dest->push_back(m_cLong);
-    for (unsigned int uiByte = 0; uiByte < sizeof(po_Long->m_ulNetValue); uiByte++)
-        po_Dest->push_back(po_Long->fn_cGetNetByte(uiByte));
+    fn_vAddNetLong(po_Dest, po_Long->m_lValue);
     return true;
 }
 
@@ -705,13 +711,8 @@ bool clDataSerialize::fn_bWriteBytes(const clDataBin *po_Data, clDataBin *po_Des
 
     if (po_Data->size() <= 0xFFFFFFFF)
     {
-        unsigned long ulSize = htonl(po_Data->size());
-
         po_Dest->push_back(m_cBytes);
-        po_Dest->push_back((char)((unsigned char *)&ulSize)[0]);
-        po_Dest->push_back((char)((unsigned char *)&ulSize)[1]);
-        po_Dest->push_back((char)((unsigned char *)&ulSize)[2]);
-        po_Dest->push_back((char)((unsigned char *)&ulSize)[3]);
+        fn_vAddNetLong(po_Dest, po_Data->size());
         po_Dest->insert(po_Dest->end(), po_Data->begin(), po_Data->end());
     }
     else

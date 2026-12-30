@@ -254,21 +254,13 @@ public:
     clDataLong(const clDataLong *po_Long) : clData(C_iLong)
     {
         m_lValue = po_Long->m_lValue;
-        m_ulNetValue = po_Long->m_ulNetValue;
     }
     virtual ~clDataLong();
-    void fn_vSetNet(unsigned long ulNetValue)
-    {
-        m_lValue = ntohl(ulNetValue);
-        m_ulNetValue = ulNetValue;
-    }
     virtual void fv_vPrintLong(std::ostream &r_oStream, int iIndent) const;
     virtual void fv_vPrintAll(std::ostream &r_oStream, int iIndent) const { fv_vPrintLong(r_oStream, iIndent); }
     virtual void fv_vPrintShort(std::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
-    char fn_cGetNetByte(unsigned int uiByte) const { return ((const char *)&m_ulNetValue)[uiByte]; }
-    unsigned long m_ulNetValue;
     long          m_lValue;
 };
 

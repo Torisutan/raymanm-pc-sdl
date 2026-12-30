@@ -341,7 +341,7 @@ bool clInternetSocket::fn_bMakeAddress(const char *szAddress, unsigned short uwP
         {
             p_stHost = gethostbyname(szAddress);
             if (p_stHost)
-                p_stAddress->sin_addr.s_addr = *(unsigned long *)p_stHost->h_addr_list[0];
+                p_stAddress->sin_addr.s_addr = ((struct in_addr *)p_stHost->h_addr_list[0])->s_addr;
             else
                 bError = true;
         }
