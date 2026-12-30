@@ -20,10 +20,6 @@ typedef enum e_uwGEOErrNumber_{
 	E_uwGEOTryToKillDynamicChannel,
  E_uwGEODebugDynamicAllocation,
 #endif
-#ifdef __WARNING2_ERR_GEO__
-#endif
-#ifdef __WARNING3_ERR_GEO__
-#endif
 	E_uwGEOErrNumber
 } e_uwGEOErrNumber;
 
@@ -67,10 +63,6 @@ __ERRGEO_EXTERN struct tdstErrorMsg_ g_a_stGEOTabErr []
  E_uwGEOCanNotloadBitmap , " Could Not DownLoad textures 8 or 16 bits in file : " ,
 	E_uwGEOTryToKillDynamicChannel  , "Try to Kill dynamic channel! ",
  E_uwGEODebugDynamicAllocation,"Debug verion : dynamic allocation in bloc GEO (don't forget to increase the bloc)",
-#endif
-#ifdef __WARNING2_ERR_GEO__
-#endif
-#ifdef __WARNING3_ERR_GEO__
 #endif
 	0xFFFF, "\0"
 };

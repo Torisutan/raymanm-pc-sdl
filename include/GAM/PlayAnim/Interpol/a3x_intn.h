@@ -26,9 +26,6 @@ extern MTH3D_tdstMatrix *  fn_p_stGetAngularSpeedMatrix(tdstAnim3d * _p_stAnim3d
 														unsigned short _uwFrame,
 														MTH3D_tdstMatrix * p_stMatrix);
 
-#if defined(U64) || defined(NITRO)
-#endif
-
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "POS.h"
 

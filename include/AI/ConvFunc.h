@@ -9,12 +9,6 @@
 
 enum tdeFuncId_;
 
-#if defined(__DEBUG_AI__) || defined(ACTIVE_EDITOR)
-#endif
-
-#if defined(ACTIVE_EDITOR)
-#endif
-
 EXTERN_AI_DLL enum tdeFuncId_ fn_eGetNbFunc();
 #define M_IsFuncIdValid(eFuncId) ((eFuncId)<fn_eGetNbFunc())
 EXTERN_AI_DLL unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
@@ -23,15 +17,8 @@ EXTERN_AI_DLL unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncI
 
 #if !defined(OPTIMIZED_COMMAND)
 
-	#if defined(ACTIVE_EDITOR)
-		#define M_FUNCTION_ENTRY(a,b,english,c,d,e,f) a,b,english,c,d,e,f
-		void fn_vDefineFunctionEntry(enum tdeFuncId_ eFuncId,char *szFunctionEditorName,char *szFunctionEditorName_En,char *szFunctionScriptName,tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunction,char *szFunctionTypeInParam,char *szFunctionTypeOutParam);
-	#elif defined(_AI_LIB_)
+	#if defined(_AI_LIB_)
 		#define M_FUNCTION_ENTRY(a,b,english,c,d,e,f) a,c,d,e,f
-		void fn_vDefineFunctionEntry(enum tdeFuncId_ eFuncId,char *szFunctionScriptName,tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunction,char *szFunctionTypeInParam,char *szFunctionTypeOutParam);
-	#endif
-
-	#if defined(__DEBUG_AI__)
 	#endif
 
 #endif

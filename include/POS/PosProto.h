@@ -10,11 +10,7 @@ extern "C" {
 #include "MTH/MTH3D.h"
 #include "MTH/MTH4D.h"
 
-#ifdef POS_GLOBALS
- #define __POS_EXTERN extern
-#else
  #define __POS_EXTERN
-#endif
 
 #ifndef M_CheckPointer
 #define M_CheckPointer(a)

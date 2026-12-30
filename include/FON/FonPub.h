@@ -22,8 +22,6 @@ typedef long FON_tdxHandleOfText;
 #undef extern
 
 extern void FON_fn_vInitFonts(void);
-#ifdef ACTIVE_EDITOR
-#endif
 
 #ifdef  __cplusplus
 }

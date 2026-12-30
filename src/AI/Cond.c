@@ -33,9 +33,6 @@ typedef unsigned short AI_GMT_tdxMask;
 #include "AI/WPWayPt.h"
 #undef _WP_D_WAYPOINT_FRIEND_
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
-#endif
-
 /* 0x00502690 */
 ACP_tdxBool fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat,
                                                GMT_tdxMask xTestMask)
@@ -132,7 +129,6 @@ tdstNodeInterpret *fn_p_stBooleanCondition(
         return(p_stTree);
 		break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
 	case eCond_XOr:
 		{
 			long l1 = *p_lValue;
@@ -141,7 +137,6 @@ tdstNodeInterpret *fn_p_stBooleanCondition(
 			return(p_stTree);
 		}
 		break;
-#endif
 
 	default:
 		break;
@@ -573,7 +568,6 @@ tdstNodeInterpret *fn_p_stReportOnZDMSurfaceCondition(
         return p_stTree;
         break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
     case eCond_ZDMCollideWithWall:
         if ((ulSurfState & C_WOT_ulWall) == C_WOT_ulWall)
             *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetMyMaterial(DNM_M_p_stReportGetWall(p_stDynamReport)), xTestMask);
@@ -607,7 +601,6 @@ tdstNodeInterpret *fn_p_stReportOnZDMSurfaceCondition(
             *p_lValue = (long)FALSE;
         return p_stTree;
         break;
-#endif
 
     default:
         break;
@@ -770,12 +763,7 @@ tdstNodeInterpret *fn_p_stMiscCondition(
 			xTestedMask = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
 			M_EvalNextParameter(&stParam);
 			xBits = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
-#ifndef FUDGEFUDGE
-#endif
 			*p_lValue = (long) (( xTestedMask & xBits ) ? TRUE : FALSE);
-
-#ifndef FUDGEFUDGE
-#endif
 
 		}
 		return p_stTree;
@@ -790,7 +778,6 @@ tdstNodeInterpret *fn_p_stMiscCondition(
 		return p_stTree;
 		break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
 	case eCond_IsTypeOfGMTCollide:
 		{
 			GMT_tdxMask xTestMask;
@@ -818,7 +805,6 @@ tdstNodeInterpret *fn_p_stMiscCondition(
 		}
 		return(p_stTree);
 		break;
-#endif
 
 	case eCond_IsInReflexComport:
 	case eCond_IsInComport:
@@ -849,14 +835,10 @@ tdstNodeInterpret *fn_p_stMiscCondition(
 		return(p_stTree);
 		break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
 	case eCond_IsThereMechEvent:
 		{
 			unsigned char ucVarId;
 			unsigned short uwNbFrame;
-#if defined(__DEBUG_AI__)
-			M_AI_DEBUG_ASSERT((M_GetTypeInterpret(p_stTree) == E_ti_DsgVarRef), E_uwAIBadLeftInAffectation);
-#endif
 			ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
 			p_stTree++;
 			uwNbFrame = fn_uwGetNbEngineFrameSinceLastMechEvent(p_SuperObjPerso);
@@ -875,7 +857,6 @@ tdstNodeInterpret *fn_p_stMiscCondition(
 		}
 		return(p_stTree);
 		break;
-#endif
 
 	default:
 		break;

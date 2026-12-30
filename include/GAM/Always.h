@@ -31,9 +31,6 @@ typedef struct tdstAlways_
  	HIE_tdxHandleToSuperObject	d_stAlwaysSuperObject;
 	struct tdstEngineObject_	*d_stAlwaysEngineObjectInit;
 	HIE_tdxHandleToSuperObject	*d_hAlwaysGenerator;
-#if defined(ACTIVE_EDITOR)
-	ACP_tdxBool					*d_bIsReferencedInLevel;
-#endif
 } tdstAlways;
 
 void fn_vLastDesinitAlwaysStructure();
@@ -60,9 +57,7 @@ void fn_vKillAllAlwaysInNonActiveSectors(void);
 extern unsigned char fn_ucIsAlwaysGeneratedByMe( HIE_tdxHandleToSuperObject _hAlways, HIE_tdxHandleToSuperObject _hGenerator );
 extern unsigned long fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdxHandleToSuperObject	_hGenerator);
 
-#if !defined(U64) && !defined(NITRO)
 void fn_vClearUnusedAlwaysInDemoMode();
-#endif
 extern tdstAlways g_stAlways;
 
 struct HIE_tdstSuperObject_;

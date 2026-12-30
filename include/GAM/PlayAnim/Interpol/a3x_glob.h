@@ -44,13 +44,11 @@
 #define	SEB_xTypeHierarchized	0x0800
 #define	SEB_xTypeSoundEvent		0x1000
 
-
 typedef SEB_xReal		tdxMatrix33[3][3];
 typedef SEB_xReal		tdxVector3[3];
 typedef SEB_xReal		tdxQuater4[4];
 typedef unsigned long	tdxULongVector3[3];
 typedef signed short	tdxSShortQuater4[4];
-
 
 typedef char			tdFileName[256];
 
@@ -71,29 +69,16 @@ typedef struct	tdstCuttedAnim_ {
 	unsigned short	uwAlign;
 }	tdstCuttedAnim;
 
-
 typedef struct	tdstFileNTTO_ {
-#if !defined(U64) && !defined(NITRO)
 	unsigned short	uwTypeOfObject;
 	unsigned short	ucNumberInTable;
 	unsigned char	ucTransparency;
-#else
-	unsigned short	uwTypeOfObject;
-	unsigned char	ucNumberInTable;
-	unsigned char	ucTransparency;
-#endif
 }	tdstFileNTTO;
 
 typedef struct	tdstNTTO_ {
-#if !defined(U64) && !defined(NITRO)
 	unsigned short	uwTypeOfObject;
 	unsigned short	ucNumberInTable;
 	unsigned char	ucTransparency;
-#else
-	unsigned short	uwTypeOfObject;
-	unsigned char	ucNumberInTable;
-	unsigned char	ucTransparency;
-#endif
 }	tdstNTTO;
 
 typedef struct	tdstFileHierarchy_ {
@@ -368,7 +353,6 @@ typedef struct	tdstA3dGENERAL_ {
 	unsigned short	uwNumOfFirstEvent;
 	unsigned short	uwNumOfFirstMorphData;
 }	tdstA3dGENERAL;
-
 
 typedef struct tdstFileMorphData_ {
 	unsigned char	ucTarget;

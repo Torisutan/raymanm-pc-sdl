@@ -1,4 +1,3 @@
-#ifndef D_THROW_VISUAL_SET
 
 #ifndef VISUALSETH
 #define VISUALSETH
@@ -25,16 +24,10 @@ extern void   GLI_lSendVisualSetToViewportBV2( struct GLD_tdstViewportAttributes
 extern void   GLI_lSendVisualSetToViewportWithRLI2( struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, MTH3D_tdstVector *p_xCenter, long lDrawModeMask, ACP_tdxHandleToRadiosity hISI);
 
 extern ACP_tdxHandleToRadiosity GLI_hGetRLI ( GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex ) ;
-#ifndef D_THROW_IPO
 extern ACP_tdxHandleToRadiosity GLI_hComputeBlendRLI (GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, ACP_tdxIndex xNumISILOD,MTH_tdxReal xPercent) ;
-#endif
-
-#if !defined(U64) && !defined(NITRO)
-#endif
 
 #ifdef __cplusplus
 }
 #endif
 #endif
 
-#endif

@@ -7,7 +7,6 @@
 #include "MMG/CpaMmg.h"
 #include "GEO/ErrGEO.h"
 
-
 typedef enum e_ucGEOStaticBlocks_{
 	E_ucGEOBlock1,
 	E_ucGEOBlock2,
@@ -32,13 +31,9 @@ __MMGGEO_EXTERN unsigned char g_ucGEOMMemMallocMode
 
 __MMGGEO_EXTERN unsigned char GEO_g_bDynamicAllocation;
 
-#ifndef _FIRE_DEADCODE_U64_
 __MMGGEO_EXTERN struct tdstBlockInfo_ GEO_g_stMyBlockInfo;
-#endif
 
-#ifndef _FIRE_DEADCODE_U64_
 __MMGGEO_EXTERN struct tdstBlockInfo_ g_a_stGEOBlocksInfo[E_ucGEOMaxBlocksNb];
-#endif
 
 #define GEO_C_ActionMalloc  0
 #define GEO_C_ActionRealloc 1
@@ -50,13 +45,9 @@ __MMGGEO_EXTERN struct tdstBlockInfo_ g_a_stGEOBlocksInfo[E_ucGEOMaxBlocksNb];
 
 #define M_GEOInitMem() Mmg_M_SetModeAlloc4Ch( GEO , g_ucGEOMMemMallocMode ,C_ucMmgDefaultChannel)
 
-#if !defined(U64) && !defined(NITRO)
-
 #define GEO_M_CPAMalloc( Var, cast, ulSize, error) (Var) = (cast)HMU_fn_p_vMalloc(ulSize, 0)
 
 #define GEO_M_CPAFree( Var ) HMU_fn_vFree((void **)&(Var), 0)
-
-#endif
 
 #define GEO_M_ucGetMemMallocMode() (g_ucGEOMMemMallocMode)
 

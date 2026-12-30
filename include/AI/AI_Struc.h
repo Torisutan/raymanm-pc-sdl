@@ -8,9 +8,7 @@ typedef struct AI_tdstAIModel_
     struct tdstScriptAI_    *p_stScriptAIIntell;
     struct tdstScriptAI_    *p_stScriptAIReflex;
     struct tdstDsgVar_      *p_stDsgVar;
-#if !defined(U64) && !defined(NITRO)
     struct tdstListOfMacro_ *p_stListOfMacro;
-#endif
     unsigned char               ucSecondPassDone;
 
 #ifndef D_THROW_CFAST_AI
@@ -32,10 +30,8 @@ typedef struct AI_tdstAIModel_
 #define AI_M_p_stGetDsgVarAIModel(p_stModel)                        ((p_stModel)->p_stDsgVar)
 #define AI_M_SetDsgVarAIModel(p_stModel,p_stDsgVar)                 (AI_M_p_stGetDsgVarAIModel(p_stModel) = p_stDsgVar)
 
-#if !defined(U64) && !defined(NITRO)
 #define AI_M_p_stGetListOfMacroAIModel(p_stModel)                   ((p_stModel)->p_stListOfMacro)
 #define AI_M_SetListOfMacroAIModel(p_stModel, p_ListOfMacro)        (AI_M_p_stGetListOfMacroAIModel(p_stModel) = p_ListOfMacro)
-#endif
 
 #define AI_M_ucGetSecondPassDone(p_stModel)                         ((p_stModel)->ucSecondPassDone)
 #define AI_M_SetSecondPassDone(p_stModel, ucDone)                   (AI_M_ucGetSecondPassDone(p_stModel) = ucDone)
@@ -45,24 +41,10 @@ typedef struct AI_tdstMind_
 	struct AI_tdstAIModel_   *p_stAIModel;
     struct tdstIntelligence_ *p_stIntelligence;
 
-#if !defined(PRESS_DEMO)
     struct tdstIntelligence_ *p_stReflex;
 	struct tdstDsgMem_       *p_stDsgMem;
-#else
-	struct tdstDsgMem_       *p_stDsgMem;
-    struct tdstIntelligence_ *p_stReflex;
-#endif
 
-#if defined(__DEBUG_AI__)
-    char                     *szPersoName;
-#endif
 	ACP_tdxBool              bDoingIntel;
-
-
-#if defined(ACTIVE_AIDEBUG)
-	struct AIDebug_tdstTrace_ *p_stTrace;
-    unsigned char            ucErrorFlag;
-#endif
 
 #ifndef D_THROW_CFAST_AI
 	long						CFast_lCmpMetaAction ;
@@ -72,13 +54,8 @@ typedef struct AI_tdstMind_
 #endif
 } AI_tdstMind;
 
-#if defined(__DEBUG_AI__)
-#define AI_M_szGetPersoName(p_stMind)                   ((p_stMind)->szPersoName)
-#define AI_M_SetPersoName(p_stMind, szName)             ( AI_M_szGetPersoName(p_stMind) =(szName))
-#else
 #define AI_M_szGetPersoName(p_stMind)					""
 #define AI_M_SetPersoName(p_stMind, szName)
-#endif
 
 #define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(M_GetEngineObject(p_stSupObj))))
 

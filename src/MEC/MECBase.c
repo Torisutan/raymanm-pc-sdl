@@ -90,12 +90,12 @@ void MEC_vImposeRelativeRotation(DNM_tdstDynamics* p_stDynamic, MTH3D_tdstMatrix
 {
     MAT_tdstTransformation stTmp;
     MAT_tdstTransformation* hCurrentMatrix;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    if (!DNM_M_bDynamicsIsInit(p_stDynamic))
     {
         hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
         MAT_fn_vInitTransformationAndType(&stTmp, MAT_eTransform_Rotation, &p_stRotationMatrix->stCol_0, &p_stRotationMatrix->stCol_1, &p_stRotationMatrix->stCol_2, NULL);
         MAT_fn_vCompose(hCurrentMatrix, hCurrentMatrix, &stTmp);
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
+        if (DNM_M_bDynamicsIsComplexSize(p_stDynamic)) { MEC_fn_vCancelTilt(p_stDynamic); }
     }
 }
 

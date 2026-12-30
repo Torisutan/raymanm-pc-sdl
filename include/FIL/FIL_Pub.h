@@ -83,9 +83,7 @@ typedef struct FIL_tdstFileHeader_
     unsigned char	ucVersion;
 } FIL_tdstFileHeader;
 
-#if !defined(U64) && !defined(NITRO)
 	#pragma pack(push,1)
-#endif
 
 typedef struct FIL_tdstRealGFFileHeader_
 {
@@ -96,9 +94,7 @@ typedef struct FIL_tdstRealGFFileHeader_
     unsigned char ucRLECode;
 } FIL_tdstRealGFFileHeader;
 
-#if !defined(U64) && !defined(NITRO)
 	#pragma pack(pop)
-#endif
 
 typedef struct FIL_tdstGF_
 {

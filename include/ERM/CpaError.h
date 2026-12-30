@@ -2,11 +2,6 @@
 
 #include <stdlib.h>
 
-#if defined(U64) || defined(NITRO)
-#include "cpa_std.h"
-#include "ERM/PrivErm.h"
-#endif
-
 #define __MULTI_THREAD_ERROR_MANAGEMENT__
 
 #define C_szErmVersion  "ERM V5.1.0"
@@ -60,9 +55,6 @@ typedef struct tdstMsgBox_ {
 typedef struct tdstLastErrorInfo_{
         unsigned short uwLastErr;
         unsigned char ucLastFailedModuleId;
-        #ifdef __DEBUG_ERROR__
-        long lDebugData;
-        #endif
         #ifdef __MULTI_THREAD_ERROR_MANAGEMENT__
         unsigned long ulChannelId;
         #endif

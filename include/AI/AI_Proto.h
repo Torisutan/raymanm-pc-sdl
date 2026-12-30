@@ -13,12 +13,6 @@ extern "C"
 
 #include "GAM/InitEnum.h"
 
-#if defined(ACTIVE_EDITOR)
-#endif
-
-#if !defined(U64) && !defined(NITRO)
-#endif
-
 void fn_vTestUnusedComport();
 
 struct AI_tdstMind_ *fn_pstAllocMind(void);
@@ -35,24 +29,6 @@ unsigned long fn_ulGetSizeOfMindWithoutAIModel(AI_tdxHandleToMind p_stMind);
 
 void AI_fn_vInsertDsgVarInSAI(AI_tdxHandleToMind p_stMind);
 
-#if !defined(PRESS_DEMO)
-#if !defined(U64) && !defined(NITRO)
-#ifdef PTC_SYSTEM_ACTIVED
-#endif
-#endif
-#endif
-
-#if defined(ACTIVE_EDITOR)
-#undef extern
-#define EXTERN_AI_DLL extern
-EXTERN_AI_DLL void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
-
-typedef struct tdstTreeInterpret_ tdstTreeInterpret ;
-typedef struct AI_tdstAIModel_  AI_tdstAIModel ;
-
-#undef EXTERN_AI_DLL
-#endif
-
 void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
 void fn_vReInitAllDynamicActors(void);
 
@@ -62,11 +38,7 @@ void fn_vReInitAllDynamicActors(void);
 
 #undef EXTERN
 #undef extern
-#if !defined(__DeclareGlobalVariableAIProto_h__)
 #define EXTERN extern
-#else
-#define EXTERN
-#endif
 
 EXTERN unsigned char AI_g_ucMemoryBlockUsed;
 

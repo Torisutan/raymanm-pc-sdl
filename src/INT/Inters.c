@@ -675,10 +675,8 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stVertexA
 	MTH_tdxReal xDivid;
 	MTH_tdxReal xT;
 
-#if 1
 	if ( !INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3) )
 		return FALSE;
-#endif
 
 	xDotProdPara = MTH3D_M_xDotProductVector ( p_stNormal, p_stVectAB );
 
@@ -771,10 +769,8 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stV
   MTH_tdxReal xT;
   MTH3D_tdstVector stHit;
 
-#if 1
 	if ( !INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3) )
 		return FALSE;
-#endif
 
   xDotProdPara = MTH3D_M_xDotProductVector ( p_stNormal, p_stVectAB );
 
@@ -881,12 +877,10 @@ INT_fn_bIntersectSegmentWithSphere(MTH3D_tdstVector *p_stVertex1,
     double           xInvR;
     double           xT;
 
-#if 1
     if (!INT_fn_bFastRejectIntersectSegmentWithSphere(p_stVertex1, p_stVect12, p_stSphereCenter, xSphereRadius))
     {
         return FALSE;
     }
-#endif
 
     MTH3D_M_vSubVector(&stVectS1, p_stVertex1, p_stSphereCenter);
     xA = MTH3D_M_xSqrVector(p_stVect12);

@@ -38,8 +38,6 @@ extern void fn_vLastDesinitFamilyStructure();
 extern void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 
 extern GEO_tdxHandleToBoundingSphere fn_vGetBoundingVolumeOfFamily(tdxHandleToFamilyList h_Family);
-#if defined (ACTIVE_EDITOR)
-#endif
 
 extern tdxHandleToObjectsTablesList fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex);
 

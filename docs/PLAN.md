@@ -169,10 +169,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     (all read but the network's, which are step 3, the counterpart of `fn_p_SetMechanicOption` and a new record in demo files)
   - [x] passing from one animation to the next with up to four poses; the new byte of the geometric object; the forced frame (four poses and the byte: asked for by no level, `docs/ARENA.md`)
   - [ ] settings and saves of each edition apart
-- [ ] names and traces of byte matching (decision 10), module by module. At the start: 1754 `FUN_`, 180 `DAT_`, 218 other globals named by address,
+- [x] names and traces of byte matching (decision 10), module by module. At the start: 1754 `FUN_`, 180 `DAT_`, 218 other globals named by address,
       503 `Unknown_xx`, 138 `CUnknown`, 26 files named by address, 30 `..Inlined` copies, 26 `goto`
   - [x] a tool that renames from a list and compares the compiled code before and after (`tools/rename.py`, `docs/NAMES.md`)
-  - [ ] what can be named mechanically: script commands, tables of functions, names the program itself holds, the same functions in the Rayman 2 port
+  - [x] what can be named mechanically: script commands, tables of functions, names the program itself holds, the same functions in the Rayman 2 port
   - [x] `NET` (965 functions; before step 3, which works on it):
     - [x] names: the engine's side and the script commands
     - [x] clean-up of the engine's side: copies of inlined functions, members nobody reads
@@ -186,8 +186,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       - [x] names and clean-up: data base, share, ping, settings
   - [x] names: `AI`, `GLI`, `FIL`, the small ones, `GAM`, `SND`; declarations nothing defines
   - [x] clean-up of `GAM` and `SND`: values nothing reads, functions without content, members nobody uses
+  - [x] branches of compile switches nothing sets (debug memory, editor, N64, DS and other systems)
 - [ ] Rayman Arena, step 3: its network code and LAN menu; protocol check keeps the editions apart
-- [ ] calls of SDL and of the system moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
+- [ ] calls of SDL and of the system (its texts and numbers, `SDL_stdinc.h`, count as C library and may stay) moved out of the modules' common code into `Specif` (33 files of `src/` outside it name SDL)
 - [ ] renderer, step 1: no SDL types in the 16 functions of `GLI/Specif/SDL_Render.h` (textures, pictures), so that another system's
       renderer can stand behind them: `PSP_Render.c`, `WII_Render.c`, one chosen when building
 - [ ] renderer, step 3 (early, before Phase 6): does SDL_GPU run on the Raspberry Pi 4? An OpenGL renderer only if it does not

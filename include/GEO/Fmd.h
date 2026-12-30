@@ -5,11 +5,7 @@
 extern "C" {
 #endif
 
-#ifdef GEO_GLOBALS
- #define __GEO_EXTERN extern
-#else
  #define __GEO_EXTERN
-#endif
 
 #include "acp_base.h"
 #include "HDL/HDL.h"

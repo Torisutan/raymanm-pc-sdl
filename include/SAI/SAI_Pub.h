@@ -11,9 +11,7 @@ extern "C"
 {
 #endif
 
-#if !defined(U64) && !defined(NITRO)
 extern unsigned char SAI_fn_bInsertBoolInTable(void *_p_vValue, unsigned char ucMask, SAI_tdeFlags _eFlags);
-#endif
 
 extern unsigned char SAI_fn_bInsertCharInTable(void *_p_vValue, SAI_tdeFlags _eFlags);
 extern unsigned char SAI_fn_bInsertLongInTable(void *_p_vValue, SAI_tdeFlags _eFlags);

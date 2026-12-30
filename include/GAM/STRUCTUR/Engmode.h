@@ -14,7 +14,6 @@ extern "C" {
 #include "GAM/Header.h"
 #include "GAM/GAMHandl.h"
 
-
 #define C_NumberOfCounter 16
 
 M_BeginDeclareEnumerate(tdeEngineMode)
@@ -57,11 +56,9 @@ typedef struct tdstEngineTimerStructure_
  unsigned long ulUsefulDeltaTime;
  unsigned long ulPauseTime;
  MTH_tdxReal xFrameLength;
-#if !defined(U64) && !defined(NITRO)
  struct _stTimerCount stRealTimeCount;
  struct _stTimerCount stPauseTime;
  unsigned long ulTickPerMS;
-#endif
 } tdstEngineTimerStructure;
 
 typedef struct tdstLanguageStructure_
@@ -70,14 +67,11 @@ typedef struct tdstLanguageStructure_
 	char	szLanguageText[20];
 }tdstLanguageStructure;
 
-
-
 #define M_ulGetUsefulDeltaTimeInMilliSeconds(stTimer) ((stTimer).ulUsefulDeltaTime)
 #define M_xGetUsefulDeltaTimeInSeconds(stTimer)\
 	(MTH_M_xMul(MTH_M_xLongToReal(stTimer.ulUsefulDeltaTime),\
 				(float)(1.0f / 1000.0f)))
 #define M_xGetFrameLength(stTimer) ((stTimer).xFrameLength)
-
 
 #define _MAX_NAME_LEVEL		30
 #define C_ucMaxNbViewports	5
@@ -173,15 +167,7 @@ typedef struct tdstEngineStructure_
 
 EXTERN struct tdstEngineStructure_ g_stEngineStructure;
 
-#ifndef _FIRE_DEADCODE_U64_
 EXTERN char	g_cIsLevelOk;
-#endif
-#ifndef _FIRE_DEADCODE_U64_
-#endif
-#ifndef _FIRE_DEADCODE_U64_
-#endif
-#ifndef _FIRE_DEADCODE_U64_
-#endif
 
 #ifdef  __cplusplus
 }

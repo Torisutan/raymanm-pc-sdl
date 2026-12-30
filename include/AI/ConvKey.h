@@ -9,12 +9,6 @@
 
 enum tdeKeyWordId_;
 
-#if defined(ACTIVE_EDITOR) || defined (U64_AIDEBUG)
-#endif
-
-#if defined(ACTIVE_EDITOR)
-#endif
-
 EXTERN_AI_DLL enum tdeKeyWordId_ fn_eGetNbKeyWord();
 #define M_IsKeyWordIdValid(eKeyWordId) ((eKeyWordId)<fn_eGetNbKeyWord())
 
@@ -22,15 +16,8 @@ EXTERN_AI_DLL enum tdeKeyWordId_ fn_eGetNbKeyWord();
 
 #if !defined(OPTIMIZED_COMMAND)
 
-	#if defined(ACTIVE_EDITOR)
-		#define M_KEYWORD_ENTRY(a,b,g,c,d,e,f) a,b,g,c,d,e,f
-		void fn_vDefineKeyWordEntry(enum tdeKeyWordId_ eKeyWordId,char *szKeyWordEditorName,char *szKeyWordEditorName_En,char *szKeyWordScriptName,tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction,char *szKeyWordTypeInParam,char *szKeyWordTypeOutParam);
-	#elif defined(_AI_LIB_)
+	#if defined(_AI_LIB_)
 		#define M_KEYWORD_ENTRY(a,b,g,c,d,e,f) a,c,d,e,f
-		void fn_vDefineKeyWordEntry(enum tdeKeyWordId_ eKeyWordId,char *szKeyWordScriptName,tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction,char *szKeyWordTypeInParam,char *szKeyWordTypeOutParam);
-	#endif
-
-	#if defined(__DEBUG_AI__)
 	#endif
 
 #endif

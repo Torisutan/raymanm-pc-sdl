@@ -28,11 +28,7 @@ typedef struct tdst3dData_ * MS_tdxHandleTo3dData;
 #include "GMT/GmtFunct.h"
 #undef EXTERN
 #undef extern
-#if !defined(D_3dData_VariableDefine)
 #define EXTERN extern
-#else
-#define EXTERN
-#endif
 
 #if defined(__cplusplus)
 extern "C"
@@ -46,13 +42,8 @@ typedef struct GLI_tdstTexture_ GLI_tdstTexture ;
 
 typedef struct tdst3dData_
 {
-#if !defined(PRESS_DEMO)
     tdxHandleToState            h_InitialState;
     tdxHandleToState            h_CurrentState;
-#else
-    tdxHandleToState            h_CurrentState;
-    tdxHandleToState            h_InitialState;
-#endif
 
     tdxHandleToState            h_FirstStateOfAction;
 
@@ -61,13 +52,8 @@ typedef struct tdst3dData_
 
     tdxHandleToFamilyList       h_Family;
 
-#if !defined(PRESS_DEMO)
     POS_tdstCompletePosition stGLIObjectMatrix ;
     POS_tdstCompletePosition *p_stGLIObjectAbsoluteMatrix;
-#else
-    POS_tdstCompletePosition *p_stGLIObjectAbsoluteMatrix;
-    POS_tdstCompletePosition stGLIObjectMatrix ;
-#endif
 
     MTH_tdxReal                 xCurrentFrame;
     unsigned char               ucRepeatAnimation;
@@ -97,16 +83,12 @@ typedef struct tdst3dData_
     unsigned char               bStateJustModified;
     unsigned char               bSkipCurrentFrame;
 
-#if !defined(U64) && !defined(NITRO)
 	ACP_tdxHandleOfMaterial  p_stShadowMaterial;
 	GLI_tdstTexture              *p_stShadowTexture;
-#endif
 
 	MTH_tdxReal                  xShadowScaleX,xShadowScaleY;
 
-#if !defined(U64) && !defined(NITRO)
 	short                        xShadowQuality;
-#endif
 
 	unsigned short              uwNbEngineFrameSinceLastMechEvent;
 
@@ -136,12 +118,10 @@ typedef struct tdst3dData_
     unsigned char               ucIsShadowClosed;
     unsigned char               ucShadowRecLevel;
 
-#if !defined(U64) && !defined(NITRO)
     unsigned char               ucLightComputationFrequency;
 	char						cLightCounter;
 	MTH3D_tdstVector			stSHWDeformationVector;
 	MTH_tdxReal					xSHWHeight;
-#endif
 
 	MTH_tdxReal					xDistNoInterpol;
 	MTH_tdxReal					xDistNoMorphing;
@@ -151,16 +131,7 @@ typedef struct tdst3dData_
 	struct GLI_tdstMaterial_	*hSkinMaterial;
 	short						xSkinIndex;
 
-#if defined(_DEBUG) || defined(_U64_GLI_BENCH_)
-	long lZdxMask;
-#endif
-
 } tdst3dData;
-
-#if defined(U64) || defined(NITRO)
-#if defined USE_PROFILER
-#endif
-#endif
 
 #define C_Section3dDataDescription                "3dData"
 #define C_Entry3dDataListOfState                 "ListOfState"
@@ -175,8 +146,6 @@ typedef struct tdst3dData_
 #define C_Entry3dDataBrainComputationFrequency		  "BrainComputationFrequency"
 #define C_Entry3dDataLightComputationFrequency		  "LightComputationFrequency"
 
-#if !defined(U64) && !defined(NITRO)
-#endif
 extern void fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleTo3dData fn_h_3dDataRealAlloc();
 extern void fn_v3dDataFree(struct tdstEngineObject_ *p_stObject);
@@ -189,20 +158,8 @@ extern void fn_v3dDataFreeInitValueSAI(MS_tdxHandleTo3dData h_3dData);
 
 extern unsigned long fn_ul3dDataSizeOf();
 
-#if defined (ACTIVE_EDITOR)
-#endif
-
-#if defined (ACTIVE_EDITOR)
-#endif
-
-#if defined (ACTIVE_EDITOR)
-#endif
-
 extern void fn_v3dDataSetFrameRate(MS_tdxHandleTo3dData h_3dData,unsigned char ucFrameRate);
 extern void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData,unsigned long _ulFactor100);
-
-#if defined (ACTIVE_EDITOR)
-#endif
 
 extern int fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFlagIndex, MTH3D_tdstVector *_p_stPosition  );
 extern void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _ucFlagIndex, int _bSet, MTH3D_tdstVector *_p_stPosition );
@@ -212,21 +169,13 @@ extern void fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData
 
 extern void fn_v3dDataUpdateBrainCounter(HIE_tdxHandleToSuperObject _hCharacter);
 extern ACP_tdxBool fn_b3dDataCanComputeBrain(HIE_tdxHandleToSuperObject _hCharacter);
-#if !defined(U64) && !defined(NITRO)
 extern void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject _hCharacter);
 extern ACP_tdxBool fn_b3dDataCanComputeLight(HIE_tdxHandleToSuperObject _hCharacter);
-#endif
 
 #define LME_INVALID	65535
 
 extern void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData,unsigned short _wNumberOfElts3d);
 extern void fn_vFreeArrayOfElts3d(MS_tdxHandleTo3dData h_3dData);
-
-#ifdef BIN_SaveBin
-#endif
-
-#ifdef BIN_LoadBin
-#endif
 
 #include "GAM/STRUCTUR/Objects.h"
 
@@ -662,7 +611,6 @@ void fn_v3dDataSetShadowScaleY(MS_tdxHandleTo3dData _h3dData, MTH_tdxReal _xScal
 	_h3dData->xShadowScaleY=_xScaleY;
 }
 
-#if !defined(U64) && !defined(NITRO)
 static __inline
 short fn_x3dDataGetShadowQuality(MS_tdxHandleTo3dData _h3dData)
 {
@@ -673,9 +621,7 @@ void fn_v3dDataSetShadowQuality(MS_tdxHandleTo3dData _h3dData, short _xQuality)
 {
 	_h3dData->xShadowQuality=_xQuality;
 }
-#endif
 
-#if !defined(U64) && !defined(NITRO)
 static __inline
 void fn_v3dDataSetShadowTexture(MS_tdxHandleTo3dData _h3dData,GLI_tdstTexture * _p_stShadowTexture)
 {
@@ -687,7 +633,6 @@ void fn_v3dDataSetShadowMaterial(MS_tdxHandleTo3dData _h3dData,ACP_tdxHandleOfMa
 {
 	_h3dData->p_stShadowMaterial = _p_stShadowMaterial;
 }
-#endif
 
 static __inline
 MTH_tdxReal fn_x3dDataGetShadowScaleXFromSO(HIE_tdxHandleToSuperObject _hSO)
@@ -711,7 +656,6 @@ void fn_v3dDataSetShadowScaleYInSO(HIE_tdxHandleToSuperObject _hSO, MTH_tdxReal 
 	M_GetMSHandle(_hSO,3dData)->xShadowScaleY=_xScaleY;
 }
 
-#if !defined(U64) && !defined(NITRO)
 static __inline
 short fn_x3dDataGetShadowQualityFromSO(HIE_tdxHandleToSuperObject _hSO)
 {
@@ -723,9 +667,7 @@ ACP_tdxHandleOfMaterial fn_x3dDataGetShadowMaterialFromSO(HIE_tdxHandleToSuperOb
 {
 	return M_GetMSHandle(_hSO,3dData)->p_stShadowMaterial;
 }
-#endif
 
-#if !defined(U64) && !defined(NITRO)
 static __inline
 MTH3D_tdstVector	*fn_p_st3dDataGetSHWDeformationVector(MS_tdxHandleTo3dData _h3dData)
 {
@@ -749,22 +691,6 @@ MTH_tdxReal	*fn_p_x3dDataGetSHWHeightFromSO(HIE_tdxHandleToSuperObject _hSO)
 {
 	return &(M_GetMSHandle(_hSO,3dData)->xSHWHeight);
 }
-#endif
-
-#if defined(_DEBUG) || defined(_U64_GLI_BENCH_)
-
-static __inline
-long fn_l3dDataGetZdxMask(MS_tdxHandleTo3dData _h3dData)
-{
-	return _h3dData->lZdxMask;
-}
-
-static __inline
-void fn_v3dDataSetZdxMask(MS_tdxHandleTo3dData _h3dData,long _lState)
-{
-	_h3dData->lZdxMask = _lState;
-}
-#endif
 
 static __inline
 void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,long _lDrawMask)
@@ -790,7 +716,6 @@ unsigned char fn_uc3dDataGetBrainComputationFrequencySO(HIE_tdxHandleToSuperObje
 	return(unsigned char)(_hCharacter ? fn_uc3dDataGetBrainComputationFrequency( M_GetMSHandle(_hCharacter,3dData) ) : 1);
 }
 
-#if !defined(U64) && !defined(NITRO)
 static __inline
 unsigned char fn_uc3dDataGetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData)
 {
@@ -802,7 +727,6 @@ unsigned char fn_uc3dDataGetLightComputationFrequencySO(HIE_tdxHandleToSuperObje
 {
 	return(unsigned char)(_hCharacter ? fn_uc3dDataGetLightComputationFrequency( M_GetMSHandle(_hCharacter,3dData) ) : 1);
 }
-#endif
 #ifdef D_USE_LIPSYNC
 static __inline
 void fn_v3dDataSetLipsTable(MS_tdxHandleTo3dData h_3dData,tdxHandleOfLipsSynchroTable hLipsTable)

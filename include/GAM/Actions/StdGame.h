@@ -107,7 +107,6 @@ INLINE
 void fn_vStandardGameSetFamilyType (MS_tdxHandleToStandardGame h_StdGame,tdObjectType otFamilyType)
     { h_StdGame->otObjectFamilyType=otFamilyType; }
 
-#if !defined(U64) && !defined(NITRO)
 INLINE
 tdObjectType fn_otStandardGameGetModelType(MS_tdxHandleToStandardGame h_StdGame)
     { return(h_StdGame->otObjectModelType); }
@@ -115,7 +114,6 @@ tdObjectType fn_otStandardGameGetModelType(MS_tdxHandleToStandardGame h_StdGame)
 INLINE
 void fn_vStandardGameSetModelType(MS_tdxHandleToStandardGame h_StdGame,tdObjectType otModelType)
     { h_StdGame->otObjectModelType=otModelType; }
-#endif
 
 INLINE
 tdObjectType fn_otStandardGameGetPersonalType(MS_tdxHandleToStandardGame h_StdGame)
@@ -343,14 +341,6 @@ extern void fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vSetHitPointsToInitValue(struct tdstEngineObject_ *_p_stObject);
 extern void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_ *_p_stObject);
-
-#if defined(ACTIVE_EDITOR)
-#endif
-
-#ifdef BIN_SaveBin
-#endif
-#ifdef BIN_LoadBin
-#endif
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;

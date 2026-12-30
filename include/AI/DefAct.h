@@ -2,13 +2,8 @@
 #error You should define M_DEFINE_METAACTION accordingly before including this file !
 #endif
  
-#if defined(_AI_EXCLUDE_NEVER_USED_)
-	#define NU_M_DEFINE_METAACTION(a,b,english,c,d,e,f)
-#else
 	#define NU_M_DEFINE_METAACTION		M_DEFINE_METAACTION
-#endif
- 
- 
+
 	M_DEFINE_METAACTION(eMetaAction_FrozenWait						,"Temps_AttenteFigee",			"TIME_FrozenWait",          "Action_FrozenWait",			    	fn_p_stFrozenWaitInit,fn_ucFrozenWait,USE_CONSTANT_PARAM)
     M_DEFINE_METAACTION(eMetaAction_ExecuteAction					,"ExecuteAction",				"ACTION_ExecuteAction",     "Action_ExecuteAction",					fn_p_stExecuteActionInit,fn_ucExecuteAction,USE_ACTION_PARAM)
     M_DEFINE_METAACTION(eMetaAction_ExecuteActionSmooth				,"",				"",     "",					fn_p_stExecuteActionInit,fn_ucExecuteAction,USE_ACTION_PARAM USE_CONSTANT_PARAM)

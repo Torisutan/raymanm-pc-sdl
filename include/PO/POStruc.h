@@ -9,21 +9,13 @@
 extern "C" {
 #endif
 
-
 typedef struct PO_tdstPhysicalObject_
 {
-#ifndef D_THROW_VISUAL_SET
   GEO_tdxHandleToVisualSet        _hVisualSet;
-#else
-  ACP_tdxHandleOfObject _hGeometricObject;
-#endif
   PCS_tdxHandleToPhysicalCollSet      _hCollideSet;
-#if !defined(U64) && !defined(NITRO)
   GEO_tdxHandleToBoundingSphere		_hBoundingVolume;
-#endif
   GEO_tdxHandleToBoundingSphere		_hCollideBoundingVolume;
 } PO_tdstPhysicalObject;
-
 
 #ifdef  __cplusplus
 }

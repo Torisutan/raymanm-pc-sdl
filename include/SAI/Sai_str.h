@@ -18,7 +18,6 @@ extern "C"
 
 typedef long long tdLong64;
 
-
 typedef struct tdstPointerData_
 {
  void *p_vPointer;
@@ -60,14 +59,10 @@ typedef struct SAI_tdstListEntry_
  unsigned char  ucDummy;
 } SAI_tdstListEntry;
 
-
 typedef SAI_tdstListEntry *SAI_tdxHandleToListEntry;
 
 typedef struct SAI_tdstInternalStructure_
 {
-#ifdef _DEBUG
- unsigned long ulNumberOfEntries;
-#endif
  struct SAI_tdstListEntry_ * p_stFirstEntry;
  struct SAI_tdstListEntry_ * p_stLastEntry;
 } SAI_tdstInternalStructure;

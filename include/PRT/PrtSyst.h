@@ -11,11 +11,7 @@ extern "C" {
 #include "HDL/HDL.h"
 #include "MTH/MTH3D.h"
 
-#ifdef PRT_GLOBALS
- #define PRT_EXTERN extern
-#else
  #define PRT_EXTERN
-#endif
 
 #define PRT_C_xNullParticles      0
 #define PRT_C_xBubbleParticles    1

@@ -3,13 +3,8 @@
 
 #include "cpa_std.h"
 
-#if !defined(U64) && !defined(NITRO)
 #define  INO_C_wNbMaxDevice          20
 #define  INO_C_wNbMaxAxis            8
-#else
-#define  INO_C_wNbMaxDevice          4
-#define  INO_C_wNbMaxAxis            2
-#endif
 
 #define  INO_C_uwUnknown             0
 /* Rayman M: the numbers of the DirectInput 8 device types */

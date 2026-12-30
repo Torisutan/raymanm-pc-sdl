@@ -81,7 +81,7 @@ float MEC_fn_xGetSlide(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stO
         return 0.0f;
 
     xSlide = 0.0f;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0)
+    if (DNM_M_bDynamicsIsCollisionControl(p_stDynamic))
         xSlide = p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlide;
     return xSlide;
 }
@@ -95,7 +95,7 @@ float MEC_fn_xGetRebound(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_s
         return 0.0f;
 
     xRebound = 0.0f;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0)
+    if (DNM_M_bDynamicsIsCollisionControl(p_stDynamic))
         xRebound = p_stDynamic->m_tdstDynamicsBaseBlock.m_xRebound;
     return xRebound;
 }

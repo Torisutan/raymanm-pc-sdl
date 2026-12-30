@@ -88,8 +88,6 @@ extern    int GLD_bGetDeviceAttributes( GLD_tdhDevice, GLD_tdpstDeviceAttributes
 extern int GLD_bBeginWriteToDevice( GLD_tdhDevice hNotUsed );
 extern int GLD_bEndWriteToDevice( GLD_tdhDevice hNotUsed );
 extern int GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
-#if defined(U64) || defined(NITRO)
-#endif
 
 extern    int GLD_bDeleteDevice( GLD_tdhDevice );
 extern    int GLD_bClearDevice( GLD_tdhDevice );
@@ -106,8 +104,6 @@ extern    int GLD_bClearViewportWithChoice( GLD_tdhDevice, GLD_tdhViewport, shor
 extern    int GLD_bGiveSpecificAttributesToViewport( GLD_tdhDevice, GLD_tdhViewport, void * );
 
 extern int GLD_bReleaseViewportAndDevice(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
-#ifdef NITRO
-#endif
 
 #ifdef __cplusplus
 };

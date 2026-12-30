@@ -1,17 +1,13 @@
 #ifndef GLI_MATSTACK_H
 #define GLI_MATSTACK_H
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-
 #include "POS/PosPubSt.h"
 
 extern POS_tdstCompletePosition *g_p_stCurrentMatrix ;
-
-#if !defined(U64) && !defined(NITRO)
 
 #define GLI_C_lMaxMatrixInStack 100
 #define GLI_C_lStackFull 200
@@ -23,8 +19,6 @@ extern long g_lNbMatrixInStack ;
 
 extern void
 GLI_xInitMatrixStack ( void ) ;
-
-#endif
 
 #ifdef __cplusplus
 };

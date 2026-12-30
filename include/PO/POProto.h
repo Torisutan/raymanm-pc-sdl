@@ -12,13 +12,7 @@
 extern "C" {
 #endif
 
-#ifndef D_THROW_VISUAL_SET
 extern GEO_tdxHandleToVisualSet PO_fn_hGetVisualSet(PO_tdxHandleToPhysicalObject _hPhysicalObject);
-#else
-#ifndef PO_fn_hGetGeometricObject
-extern ACP_tdxHandleOfObject PO_fn_hGetGeometricObject(PO_tdxHandleToPhysicalObject _hPhysicalObject);
-#endif
-#endif
 
 extern PCS_tdxHandleToPhysicalCollSet PO_fn_hGetCollideSet(PO_tdxHandleToPhysicalObject _hPhysicalObject);
 

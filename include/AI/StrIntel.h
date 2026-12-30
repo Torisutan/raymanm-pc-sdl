@@ -33,23 +33,12 @@ typedef struct tdstNodeInterpret_
     union tduIdInterpret_           uId;
 	union tduGetSetParamForNode_ uParam;
   }
-#if defined(U64) || defined(NITRO)
-  uDummy
-#endif
   ;
-#if defined(__DEBUG_AI__)
-  enum tdeTypeInterpret_     eType;
-#endif
 #if defined(OPTIMIZE_SWAP_PARAMETER)
   unsigned short             uwNodeToSkip;
 #endif
   unsigned char              ucDepth;
-#if !defined(__DEBUG_AI__)
   unsigned char eType;
-#endif
-#if defined(ACTIVE_AIDEBUG)
-	ACP_tdxBool              bBreakPoint;
-#endif
 
 } tdstNodeInterpret;
 
@@ -99,13 +88,8 @@ typedef struct tdstNodeInterpret_
 #define M_GetNoComportInit(p_stInt)        ((p_stInt)->ulNoComportInit)
 
 #define M_DepthInterpret(p_Tree)           ((p_Tree)->ucDepth)
-#if defined(__DEBUG_AI__)
-#define M_GetTypeInterpret(p_Tree)         ((p_Tree)->eType)
-#define M_SetTypeInterpret(p_Tree,n)       ((p_Tree)->eType)=(enum tdeTypeInterpret_) (n)
-#else
 #define M_GetTypeInterpret(p_Tree)         (enum tdeTypeInterpret_) ((p_Tree)->eType)
 #define M_SetTypeInterpret(p_Tree,n)       ((p_Tree)->eType)=(unsigned char) (n)
-#endif
 #define M_NodeToSkip(p_Tree)               ((p_Tree)->uwNodeToSkip)
 #define M_TypeUnionInterpret(p_Tree)       (&((p_Tree)->uId))
 #define M_eCondIdInterpret(p_Tree)				(M_TypeUnionInterpret(p_Tree)->eCondId)
@@ -158,9 +142,6 @@ typedef struct tdstTreeInterpret_
 
 typedef struct tdstMacro_
 {
-#if defined(__DEBUG_AI__)
-	char					  szName[256];
-#endif
 	struct tdstTreeInterpret_ *p_stInitTree;
 	struct tdstTreeInterpret_ *p_stCurrentTree;
 } tdstMacro;
@@ -173,9 +154,6 @@ typedef struct tdstListOfMacro_
 
 typedef struct tdstComport_
 {
-#if defined(__DEBUG_AI__)
-	char					  szName[256];
-#endif
     struct tdstTreeInterpret_ *p_stRules;
 	struct tdstTreeInterpret_ *p_stSchedule;
 #ifndef D_THROW_CFAST_AI

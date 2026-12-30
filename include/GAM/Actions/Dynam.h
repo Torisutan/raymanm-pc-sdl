@@ -14,11 +14,7 @@ struct tdstEngineObject_;
 
 #undef EXTERN
 #undef extern
-#if !defined(D_Dynam_VariableDefine)
 #define EXTERN extern
-#else
-#define EXTERN
-#endif
 
 #if defined(__cplusplus)
 extern "C"
@@ -58,9 +54,6 @@ typedef struct tdstDynam_ * MS_tdxHandleToDynam;
 #define C_szDynamicSizeAdvanced					"Advanced"
 #define C_szDynamicSizeComplex					"Complex"
 
-#if !defined(U64) && !defined(NITRO)
-#endif
-
 extern unsigned long fn_ulDynamSizeOf();
 extern void fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToDynam fn_h_DynamRealAlloc();
@@ -78,12 +71,6 @@ extern struct DNM_stParsingDatas *fn_p_stDynamGetParsingDatas(MS_tdxHandleToDyna
 extern void fn_vDynamSetDynamics(MS_tdxHandleToDynam h_Dynam,struct DNM_stDynamics *p_stDynam);
 extern void fn_vDynamSetParsingDatas(MS_tdxHandleToDynam h_Dynam,struct DNM_stParsingDatas *p_stParsingDatas);
 extern void fn_vDynamSetUsedMechanics(MS_tdxHandleToDynam h_Dynam,DNM_tdeMechanicsID eUsedMechanics);
-
-#ifdef BIN_SaveBin
-#endif
-
-#ifdef BIN_LoadBin
-#endif
 
 extern struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO (HIE_tdxHandleToSuperObject hSupObj);
 

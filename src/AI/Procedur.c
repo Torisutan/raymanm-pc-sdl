@@ -554,9 +554,6 @@ tdstNodeInterpret *fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *p_SuperObjP
     enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stParam);
-#if defined(__DEBUG_AI__)
-	M_VerifyTypeOfParamAction(&stParam, E_vt_Perso);
-#endif
 
 	switch(eProcedureId)
 	{
@@ -564,7 +561,6 @@ tdstNodeInterpret *fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *p_SuperObjP
 		return(fn_p_stSetHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
 		break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
 	case eProc_SetHitPointsMaxToInitValue :
 		fn_vSetHitPointsMaxToInitValue(M_GetSetParam_p_stEngineObjValue(&stParam));
 		return p_stTree;
@@ -574,17 +570,14 @@ tdstNodeInterpret *fn_p_stHitPointsMaxProcedure(HIE_tdstSuperObject *p_SuperObjP
 		fn_vSetHitPointsMaxToMaxValue(M_GetSetParam_p_stEngineObjValue(&stParam));
 		return p_stTree;
 		break;
-#endif
 
 	case eProc_AddHitPointsMax :
 		return(fn_p_stAddHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
 		break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
 	case eProc_SubHitPointsMax :
 		return(fn_p_stSubHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
 		break;
-#endif
 
 	default:
 		break;
@@ -1288,7 +1281,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
             return(p_stTree);
             break;
 
-            #if !defined(_AI_EXCLUDE_NEVER_USED_)
             case eProc_SetPersoLightLittleBigAlpha:
                 {
                     MTH_tdxReal xAlpha;
@@ -1343,14 +1335,12 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
                 fn_vMSLightSetTypeOfLight(h_MSLight,1);
                 return(p_stTree);
                 break;
-                #endif
 
         case eProc_SetPersoLightSphericalType:
             fn_vMSLightSetTypeOfLight(h_MSLight,2);
             return(p_stTree);
             break;
 
-            #if !defined(_AI_EXCLUDE_NEVER_USED_)
             case eProc_SetPersoLightHotSpotType:
                 fn_vMSLightSetTypeOfLight(h_MSLight,3);
                 return(p_stTree);
@@ -1360,7 +1350,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
                 fn_vMSLightSetTypeOfLight(h_MSLight,4);
                 return(p_stTree);
                 break;
-                #endif
 
         default:
             break;
@@ -3348,7 +3337,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
             fn_vStandardGameSetCustomBits(hStdGame,lCustomBits);
             break;
         }
-        #if !defined(_AI_EXCLUDE_NEVER_USED_)
         case eProc_ChangeShadowHeight:
             M_EvalNextParameter(&stValue);
             xHeight = M_GetSetParam_xValue(&stValue);
@@ -3358,7 +3346,6 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
             M_EvalNextParameter(&stValue);
             MTH3D_M_vCopyVector(fn_p_st3dDataGetSHWDeformationVectorFromSO(hNewSuperObjPerso), &M_GetSetParam_stVectorValue(&stValue));
             break;
-            #endif
 
         default :
         {
@@ -3466,11 +3453,9 @@ tdstNodeInterpret *fn_p_stSetCollSetCollisionFlag( HIE_tdxHandleToSuperObject p_
 		fn_vCollSetSetCharacterNoCollisionWithOtherSectors( hCollSet, bValue );
 		break;
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
 	case eProc_SetNoCollisionWithProjectile:
 		fn_vCollSetSetCharacterNoCollisionWithProjectile( hCollSet, bValue );
 		break;
-#endif
 
 	case eProc_SetNoCollisionZdeWithProjectile:
 		fn_vCollSetSetCharacterNoCollisionZdeWithProjectile( hCollSet, bValue );

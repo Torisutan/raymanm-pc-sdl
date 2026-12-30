@@ -231,10 +231,10 @@ void fn_vReinitSOLRotationOfSPO(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p
 /* 0x00449490 */
 void fn_v_SetRotationMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynamic, HIE_tdstSuperObject* _p_stSpo, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK)
 {
-    if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {
+    if (!DNM_M_bDynamicsIsInit(_p_stDynamic)) {
         MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, _p_stI, _p_stJ, _p_stK);
         MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix, _p_stI, _p_stJ, _p_stK);
-        if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) {
+        if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic)) {
             MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix, _p_stI, _p_stJ, _p_stK);
             MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix, _p_stI, _p_stJ, _p_stK);
         }
@@ -278,7 +278,7 @@ void fn_v_TranslateMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynami
     MAT_tdstTransformation* hPrevPreviousMatrix;
     MTH3D_tdstVector tmpVector;
 
-    if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    if (!DNM_M_bDynamicsIsInit(_p_stDynamic))
     {
         hCurrentMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
         MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hCurrentMatrix->stTransformMatrix.stCol_3);
@@ -288,7 +288,7 @@ void fn_v_TranslateMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynami
         MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hPreviousMatrix->stTransformMatrix.stCol_3);
         MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
         POS_fn_vSetTranslationVector(hPreviousMatrix, &tmpVector);
-        if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)
+        if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic))
         {
             hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
             MTH3D_M_vCopyVector(&tmpVector, (MTH3D_tdstVector *)&hAbsolutePreviousMatrix->stTransformMatrix.stCol_3);
@@ -358,17 +358,14 @@ void fn_v_RotateMechanicsLinkedToOneSPO(DNM_tdstDynamics* _p_stDynamic, MAT_tdst
     MAT_tdstTransformation* hAbsolutePreviousMatrix;
     MAT_tdstTransformation* hPrevPreviousMatrix;
     MAT_tdstTransformation* hPreviousMatrix;
-    if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {
+    if (!DNM_M_bDynamicsIsInit(_p_stDynamic)) {
         hCurrentMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
         MAT_fn_vCompose(hCurrentMatrix, _p_Transformation, hCurrentMatrix);
         MAT_fn_vNormalize(hCurrentMatrix);
         hPreviousMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
-        if (1) {
         MAT_fn_vCompose(hPreviousMatrix, _p_Transformation, hPreviousMatrix);
         MAT_fn_vNormalize(hPreviousMatrix);
-        hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
-        }
-        if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) {
+        if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic)) {
             hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
             MAT_fn_vCompose(hAbsolutePreviousMatrix, _p_Transformation, hAbsolutePreviousMatrix);
             MAT_fn_vNormalize(hAbsolutePreviousMatrix);

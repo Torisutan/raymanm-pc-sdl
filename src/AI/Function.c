@@ -2811,8 +2811,6 @@ tdstNodeInterpret *fn_p_stGetCollidePoint(
             {
                 p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
                 xMask |= fn_xMaskOfObstacle(p_stObstacle);
-#ifndef FUDGEFUDGE
-#endif
             }
             if ( (ulSurfState & C_WOT_ulWall) == C_WOT_ulWall )
             {

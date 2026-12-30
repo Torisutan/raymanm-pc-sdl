@@ -286,10 +286,6 @@ tducActionReturn fn_ucCamCinePosATgtB(HIE_tdxHandleToSuperObject p_SuperObjPerso
     MS_tdxHandleToCineinfo	hCineinfo;
 
 	hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
-#if defined(__DEBUG_AI__)
-	if (hCineinfo == NULL)
-		M_AIFatalError(E_uwAIFatalNotMSCamera);
-#endif
 
 	if
 	(
@@ -311,10 +307,6 @@ tducActionReturn fn_ucCamCinePosAMoveTgtBToC(HIE_tdxHandleToSuperObject p_SuperO
 	MTH3D_tdstVector		stTempVector, stTempVector1, stCurrentTarget;
 
 	hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
-#if defined(__DEBUG_AI__)
-	if (hCineinfo == NULL)
-		M_AIFatalError(E_uwAIFatalNotMSCamera);
-#endif
 
 	if
 	(

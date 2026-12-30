@@ -10,11 +10,7 @@
 
 #undef EXTERN
 #undef extern
-#if !defined(D_Micros_VariableDefine)
 #define EXTERN extern
-#else
-#define EXTERN
-#endif
 
 #define GAM_C_NBLOCKEVENTSLOTNUMBER		10
 

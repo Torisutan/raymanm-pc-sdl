@@ -21,11 +21,7 @@ struct tdstEngineObject_;
 #include "GAM/InitEnum.h"
 #undef EXTERN
 #undef extern
-#if !defined(D_MSPrtSrc_VariableDefine)
 #define EXTERN extern
-#else
-#define EXTERN
-#endif
 
 #define C_lAllEnvironments       0xFFFFFFFF
 #define C_lEnvironmentWater      1
@@ -135,12 +131,6 @@ typedef struct tdstMSPrtSrc_ * MS_tdxHandleToMSPrtSrc;
 #define C_szEntryFootPrintGameMaterial				"FootPrintGameMaterial"
 #define C_szEntryFootPrintDimension					"FootPrintDimension"
 #define C_szEntryMaterialMask						"MaterialMask"
-
-#if defined(ACTIVE_EDITOR)
-#endif
-
-#ifdef BIN_SaveBin
-#endif
 
 #if defined(__cplusplus)
 }

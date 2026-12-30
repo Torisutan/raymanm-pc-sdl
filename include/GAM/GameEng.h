@@ -38,12 +38,6 @@ extern void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSuperObj,ACP_td
 extern long GAM_fn_lGetNbPersoActive();
 extern unsigned char GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj);
 
-#if defined(USE_PROFILER)
-#endif
-
-#if defined(ACTIVE_EDITOR)
-#endif
-
 struct HIE_tdstSuperObject_;
 void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter);
 void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);

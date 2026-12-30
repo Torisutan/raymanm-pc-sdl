@@ -29,16 +29,6 @@ extern "C" {
 #define	GMT_M_vSetCollideMaterial(_hGameMat,_hCollideMat) \
 { (_hGameMat)->hCollideMaterial=(_hCollideMat); }
 
-#ifdef SECTOR_IN_GMT
-
-#define GMT_M_hGetSectorMaterial(_handle) \
-((_handle)->hSectorMaterial)
-
-#define	GMT_M_vSetSectorMaterial(_hGameMat,_hSectorMat) \
-{ (_hGameMat)->hSectorMaterial=(_hSectorMat); }
-
-#endif
-
 #define GMT_M_wGetTypeOfCollideMaterial(_handle) \
 ((_handle)->wTypeOfZone)
 
@@ -64,13 +54,11 @@ __GMTFUNCTIONPOINTERS_EXTERN GMT_tdxHandleToGameMaterial (* GMT_p_fn_hVirtualCre
 #endif
 ;
 
-#if !defined(U64) && !defined(NITRO)
 __GMTFUNCTIONPOINTERS_EXTERN void (* GMT_p_fn_vVirtualDestroy)(GMT_tdxHandleToGameMaterial _hOld)
 #ifdef __DeclareGlobalFunctionPointersVariableGmt_h__
 =NULL
 #endif
 ;
-#endif
 
 __GMTFUNCTIONPOINTERS_EXTERN void (* GMT_p_fn_vVirtualCopy)(GMT_tdxHandleToGameMaterial _hDst,
 															GMT_tdxHandleToGameMaterial _hSrc)

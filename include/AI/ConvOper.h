@@ -9,9 +9,6 @@
 
 enum tdeOperatorId_;
 
-#if defined(ACTIVE_EDITOR)
-#endif
-
 EXTERN_AI_DLL enum tdeOperatorId_ fn_eGetNbOperator();
 #define M_IsOperatorIdValid(eOperatorId) ((eOperatorId)<fn_eGetNbOperator())
 
@@ -19,15 +16,8 @@ EXTERN_AI_DLL enum tdeOperatorId_ fn_eGetNbOperator();
 
 #if !defined(OPTIMIZED_COMMAND)
 
-	#if defined(ACTIVE_EDITOR)
-		#define M_OPERATOR_ENTRY(a,b,c,d,e,f) a,b,c,d,e,f
-		void fn_vDefineOperatorEntry(enum tdeOperatorId_ eOperatorId,char *szOperatorEditorName,char *szOperatorScriptName,tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunction,char *szOperatorTypeInParam,char *szOperatorTypeOutParam);
-	#elif defined(_AI_LIB_)
+	#if defined(_AI_LIB_)
 		#define M_OPERATOR_ENTRY(a,b,c,d,e,f) a,c,d,e,f
-		void fn_vDefineOperatorEntry(enum tdeOperatorId_ eOperatorId,char *szOperatorScriptName,tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunction,char *szOperatorTypeInParam,char *szOperatorTypeOutParam);
-	#endif
-
-	#if defined(__DEBUG_AI__)
 	#endif
 
 #endif

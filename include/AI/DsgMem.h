@@ -42,10 +42,8 @@
 #define C_TypeOfPerso			struct HIE_tdstSuperObject_ *
 #define C_SizeOfPerso			(sizeof (C_TypeOfPerso))
 
-#if !defined(U64) && !defined(NITRO)
 #define C_TypeOfSuperObject		struct HIE_tdstSuperObject_ *
 #define C_SizeOfSuperObject		(sizeof (C_TypeOfPerso))
-#endif
 
 #define C_TypeOfPersoInList		struct HIE_tdstSuperObject_ *
 #define C_SizeOfPersoInList		(sizeof (C_TypeOfPersoInList))
@@ -89,7 +87,6 @@ typedef struct tdstDsgMem_
   char *p_cDsgMemBufferInit;
   char *p_cDsgMemBuffer;
 } tdstDsgMem;
-
 
 #define M_GetDsgMem(p_stMind)              (AI_M_p_stGetDsgMem(p_stMind))
 #define M_GetDsgMemBuffer(p_stMind)        (AI_M_p_stGetDsgMem(p_stMind)->p_cDsgMemBuffer)

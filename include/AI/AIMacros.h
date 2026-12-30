@@ -13,17 +13,9 @@ void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
 
 #include "HMU.h"
 
-#if !defined(U64) && !defined(NITRO)
 #define M_AIAlloc(Var, cast, ucSize) Var = (cast)HMU_fn_p_vMalloc(ucSize, 0)
-#else
-#define M_AIAlloc(Var, cast, ucSize) Var = (cast)HMU_fn_p_vMalloc(ucSize, 0)
-#endif
 
-#if !defined(U64) && !defined(NITRO)
 #define M_AIFree(p_cAdr) HMU_fn_vFree((void **)&p_cAdr, 0)
-#else
-#define M_AIFree(p_cAdr) HMU_fn_vFree((void **)&p_cAdr, 0)
-#endif
 
 #define M_AIWarningErrorAndNeverStopForDebug(ErrorNum, ucOpenInfoWindow, szMytxt)\
  \

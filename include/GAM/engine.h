@@ -19,11 +19,6 @@ extern void fn_vOneTrame(void);
 extern unsigned char fn_bEndOfGame(void);
 extern unsigned char fn_bEndOfOneStep(void);
 
-#if !defined(PRESS_DEMO)
-#if defined (WIN32) && defined(_DEBUG)
-#endif
-#endif
-
 void fn_uiEngineMainLoop(void);
 
 #if defined(__cplusplus)

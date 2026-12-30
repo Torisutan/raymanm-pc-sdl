@@ -5,16 +5,10 @@
 extern "C" {
 #endif
 
-#ifdef GEO_GLOBALS
-#define __GEO_EXTERN extern
-#else
 #define __GEO_EXTERN
-#endif
 
 #include "GEO/GeoObj.h"
 #include "MTH/MTH3D.h"
-#ifdef USE_ALTIMAPS
-#endif
 extern void GEO_fn_vAddObjectToSphere
 							(
 								ACP_tdxHandleOfObject	_hGeometricObject,

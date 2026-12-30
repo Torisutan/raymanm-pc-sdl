@@ -16,10 +16,6 @@ extern SND_tdxHandleToSoundMaterial GMT_fn_hGetSoundMaterial(GMT_tdxHandleToGame
 
 extern GMT_tdxHandleToCollideMaterial GMT_fn_hGetCollideMaterial(GMT_tdxHandleToGameMaterial _hGameMat);
 
-#ifdef SECTOR_IN_GMT
-
-#endif
-
 extern GMT_tdxMask GMT_fn_hGetCollideMaterialIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat);
 
 #ifdef  __cplusplus

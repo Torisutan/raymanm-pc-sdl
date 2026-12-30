@@ -50,7 +50,7 @@ void fn_GetPersoBanking(MTH3D_tdstVector* p_stDest, HIE_tdstSuperObject* hSuperO
     if (h_Dynam)
     {
         p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
-        if (p_stDynamic && ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0))
+        if (p_stDynamic && DNM_M_bDynamicsIsTilt(p_stDynamic))
         {
             p_stDest->xX = 0.0f; p_stDest->xY = 0.0f; p_stDest->xZ = 1.0f;
         }

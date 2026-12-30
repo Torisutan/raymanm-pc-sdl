@@ -551,9 +551,6 @@ void IPT_fn_vActivateAllEntryElements(void)
     }
 }
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
-#endif
-
 /* 0x00403D70 */
 void IPT_fn_vDesactivateAllEntryElements(void)
 {
@@ -763,9 +760,6 @@ unsigned char IPT_fn_bModifyIPTAction(IPT_tdstEntryElement *_hElementToChange,
         }
     return IPT_C_FALSE;
 }
-
-#if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
-#endif
 
 /* 0x00404270 */
 void IPT_fn_vResetIPTValueToDefault(IPT_tdxHandleToEntryElement _hElement)

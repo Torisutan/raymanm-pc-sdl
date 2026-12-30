@@ -51,13 +51,8 @@ typedef struct HIE_tdstSuperObject_
     unsigned char xTransition;
 } HIE_tdstSuperObject;
 
-
 #undef __HIE_EXTERN
-#ifdef __HIE_GLOBALS
-#define __HIE_EXTERN
-#else
 #define __HIE_EXTERN extern
-#endif
 
 __HIE_EXTERN long HIE_gs_lCurrentFrame ;
 
@@ -165,7 +160,6 @@ static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix(struct HIE_tdst
 {
 	return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
 }
-
 
 static __inline unsigned char HIE_fn_bGetSuperObjectExcluLight(struct HIE_tdstSuperObject_ *_hSprObj)
 {

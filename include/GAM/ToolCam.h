@@ -15,7 +15,6 @@ typedef struct tdstViewportManagement_
 	ACP_tdxBool					bValid;
 }tdstViewportManagement;
 
-
 typedef struct tdstNodeCamera_
 {
 	HIE_tdxHandleToSuperObject	p_stSuperObjectCamera;
@@ -27,9 +26,7 @@ void CAM_fn_vCameraManagement(void);
 void CAM_fn_vActualizeAViewport(long _lViewport);
 
 void		CAM_fn_vAssignCameraToAViewport(long, HIE_tdxHandleToSuperObject);
-#if !defined(PRESS_DEMO)
 void		CAM_vDisplayInfo(void);
-#endif
 
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj);
 

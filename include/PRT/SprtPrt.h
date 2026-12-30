@@ -7,11 +7,7 @@
 extern "C" {
 #endif
 
-#ifdef PRT_GLOBALS
- #define PRT_EXTERN extern
-#else
  #define PRT_EXTERN
-#endif
 
 #include "PRT/PrtSyst.h"
 #include "PRT/PrtSrc.h"

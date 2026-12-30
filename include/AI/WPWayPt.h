@@ -47,11 +47,7 @@ typedef struct WP_tdstWayPoint_
 
 #undef WP_WAYPOINT_EXTERN
 #undef extern
-#if !defined(WP_D_WAYPOINT_GLOBALS_)
 #define WP_WAYPOINT_EXTERN extern
-#else
-#define WP_WAYPOINT_EXTERN
-#endif
 
 #undef extern
 #endif
@@ -114,10 +110,6 @@ MTH_tdxReal WP_fnx_WayPoint_GetRadius(WP_tdhWayPoint);
 void WP_fnv_WayPoint_SetRadius(WP_tdhWayPoint,MTH_tdxReal);
 
 ACP_tdxBool WP_fnb_WayPoint_IsDynamic(WP_tdhWayPoint);
-
-#if !defined(U64) && !defined(NITRO)
-
-#endif
 
 void WP_fnv_WayPoint_ComputeLocation(WP_tdhWayPoint,MTH3D_tdstVector*);
 
