@@ -1,7 +1,8 @@
-"""build.py [msvc|clang|gcc ..] [-k] [src/DIR ..] : configure and build build/NAME with Ninja, at the lowest CPU priority
+"""build.py [msvc|clang|gcc|msvc64|clang64|gcc64 ..] [-k] [src/DIR ..] : configure and build build/NAME with Ninja, at the lowest CPU priority
 
 src/DIR compiles only the files of that folder.
-msvc and clang on Windows, clang and gcc on Linux, where VCPKG_ROOT is the folder of vcpkg.
+msvc and clang on Windows, clang and gcc on Linux, where VCPKG_ROOT is the folder of vcpkg; 64: for 64-bit x86. Without a name: both of
+the system, 32-bit.
 -k goes on after errors and ends with a count of them; the full output is in build/NAME/log.txt."""
 import collections
 import glob
@@ -21,15 +22,17 @@ WINDOWS = os.name == "nt"
 COMPILERS = ["msvc", "clang"] if WINDOWS else ["clang", "gcc"]
 
 
-def environment():
+def environment(wide):
     if not WINDOWS:
         env = dict(os.environ)
+        if wide:
+            return env
         for k in ("CFLAGS", "CXXFLAGS"):
             env[k] = "-m32 " + env.get(k, "")
         return env
     vs = subprocess.run([VSWHERE, "-latest", "-products", "*", "-property", "installationPath"], capture_output=True,
                         text=True, check=True).stdout.strip()
-    out = subprocess.run('"%s\\VC\\Auxiliary\\Build\\vcvars32.bat" >nul && set' % vs, shell=True, capture_output=True,
+    out = subprocess.run('"%s\\VC\\Auxiliary\\Build\\vcvars%s.bat" >nul && set' % (vs, "64" if wide else "32"), shell=True, capture_output=True,
                          text=True, errors="replace", check=True).stdout
     env = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
     path = next(k for k in env if k.upper() == "PATH")
@@ -39,19 +42,21 @@ def environment():
 
 
 def build(name, env, keep, targets):
+    wide = name.endswith("64")
+    compiler = name.removesuffix("64")
     d = os.path.join(ROOT, "build", name)
     if not os.path.exists(os.path.join(d, "build.ninja")):
         if WINDOWS:
-            cc = ["cl", "cl"] if name == "msvc" else [CLANG + "clang-cl.exe"] * 2
-            vcpkg, triplet = env["VSINSTALLDIR"] + "VC/vcpkg", "x86-windows-static-md"
+            cc = ["cl", "cl"] if compiler == "msvc" else [CLANG + "clang-cl.exe"] * 2
+            vcpkg, triplet = env["VSINSTALLDIR"] + "VC/vcpkg", "x64-windows-static-md" if wide else "x86-windows-static-md"
         else:
-            cc = ["gcc", "g++"] if name == "gcc" else ["clang", "clang++"]
-            vcpkg, triplet = env["VCPKG_ROOT"], "x86-linux"
+            cc = ["gcc", "g++"] if compiler == "gcc" else ["clang", "clang++"]
+            vcpkg, triplet = env["VCPKG_ROOT"], "x64-linux" if wide else "x86-linux"
         args = ["cmake", "-S", ROOT, "-B", d, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_C_COMPILER=" + cc[0],
                 "-DCMAKE_CXX_COMPILER=" + cc[1], "-DCMAKE_TOOLCHAIN_FILE=" + vcpkg + "/scripts/buildsystems/vcpkg.cmake",
-                "-DVCPKG_TARGET_TRIPLET=" + triplet, "-DVCPKG_INSTALLED_DIR=" + ROOT.replace("\\", "/") + "/build/vcpkg"]
-        if WINDOWS and name == "clang":
-            args += ["-DCMAKE_%s_COMPILER_TARGET=i686-pc-windows-msvc" % x for x in ("C", "CXX")]
+                "-DVCPKG_TARGET_TRIPLET=" + triplet, "-DVCPKG_INSTALLED_DIR=" + ROOT.replace("\\", "/") + ("/build/vcpkg64" if wide else "/build/vcpkg")]
+        if WINDOWS and compiler == "clang":
+            args += ["-DCMAKE_%s_COMPILER_TARGET=%s-pc-windows-msvc" % (x, "x86_64" if wide else "i686") for x in ("C", "CXX")]
             args += ["-DCMAKE_LINKER=" + CLANG + "lld-link.exe"]
         if subprocess.run(args, env=env).returncode:
             return 1
@@ -74,7 +79,7 @@ def build(name, env, keep, targets):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "-k"]
-    names = [a for a in args if a in COMPILERS] or COMPILERS
-    e = environment()
-    results = [build(n, e, "-k" in sys.argv, [a for a in args if a not in names]) for n in names]
+    names = [a for a in args if a.removesuffix("64") in COMPILERS] or COMPILERS
+    environments = {wide: environment(wide) for wide in {n.endswith("64") for n in names}}
+    results = [build(n, environments[n.endswith("64")], "-k" in sys.argv, [a for a in args if a not in names]) for n in names]
     sys.exit(any(results))

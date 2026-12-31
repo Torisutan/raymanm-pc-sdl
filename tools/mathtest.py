@@ -1,4 +1,4 @@
-"""mathtest.py [msvc|clang ..] [FUNCTION] : the arithmetic of build/NAME against the code of the original's compiler
+"""mathtest.py [msvc|clang|msvc64|clang64 ..] [FUNCTION] : the arithmetic of build/NAME against the code of the original's compiler
 
 tests/mathtest.c calls the functions with the same 20000 made records in both programs and compares every bit of the results. The
 one with the VC6 objects of the reference is build/ref/mathtest.exe, linked anew when the test has changed. With FUNCTION: the
@@ -39,7 +39,7 @@ def reference():
 
 
 if __name__ == "__main__":
-    names = [a for a in sys.argv[1:] if a in ("msvc", "clang")] or ["msvc", "clang"]
+    names = [a for a in sys.argv[1:] if a in ("msvc", "clang", "msvc64", "clang64")] or ["msvc", "clang"]
     function = [a for a in sys.argv[1:] if a not in names]
     reference()
     exes = [REF] + [os.path.join(ref.ROOT, "build", n, "mathtest.exe") for n in names]

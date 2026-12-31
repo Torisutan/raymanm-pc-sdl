@@ -145,6 +145,8 @@ games at once, so `tools/ref/nodraw.c` goes in front of SDL: draw calls get thro
     gcc -m32 -shared -fPIC -o build/nodraw.so tools/ref/nodraw.c
     LD_PRELOAD=$PWD/build/nodraw.so SDL_VIDEODRIVER=offscreen python3 -I tools/regress.py build/gcc/RaymanM --against tests/baseline/ref
 
+A 64-bit build needs the same without `-m32` and the `lavapipe` of the system itself. On a Raspberry Pi 4 (ARM64) all scenarios run so.
+
 The harness is at the same calls as on Windows, by the linker's `--wrap` (`src/app/Specif/LNX_hook.c`) in place of the import table.
 
 ## Videos
@@ -166,12 +168,12 @@ A test run keeps settings and saves in its own folder (`RAYMANM_USER_DIR`), neve
 
 ## Loaders of the level data
 
-    python -I tools/loadtest.py [arena] [msvc|clang|gcc] [LEVEL ..]
+    python -I tools/loadtest.py [arena] [msvc|clang|gcc|msvc64|clang64|gcc64] [LEVEL ..]
 
 `tests/loadtest.c` loads the fixed area and a level with the loaders of the modules, without the game, and compares every object with
 its place in the file: values equal, every pointer leads to what was loaded from the place it names, nothing loaded twice. It names
 bytes that no loader reads and pointers that nobody follows, and compares the sound events with the table of the file. All 30 levels take
-about two seconds.
+about two seconds. In a 64-bit build the structures differ from the file's: there every pointer of the file must be found in the object loaded.
 
 ## Reference
 
@@ -209,7 +211,7 @@ VC6 computed on the FPU stack with 53 bits and rounded to float only where it st
 - division by a constant is a multiplication by the rounded inverse: `x * (float)(1.0f / 140.0f)`;
 - the grouping of a sum is retail's, which can differ from one line to the next. Do not "tidy" such expressions.
 
-    python -I tools/mathtest.py [msvc|clang ..] [FUNCTION]
+    python -I tools/mathtest.py [msvc|clang|msvc64|clang64 ..] [FUNCTION]
 
 compares 65 functions and the three tables of `MTH` with the code of the original's compiler, about 2 s: `tests/mathtest.c` calls each with the
 same 20000 made records, once linked with the VC6 objects of the reference and once with the port's. Every bit counts; what is

@@ -229,9 +229,11 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
         kind of number is ever read as a pointer in the scripts of the game
   - [x] the programs of the sounds: the 4-byte places of their stack, parameters and variables hold the address in 32-bit builds, in 64-bit
         ones the number of the pointer in a table (`SND/sndvalue.cpp`)
-- [ ] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
+- [x] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS
-- [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
+  - [x] Windows x64 (clang, MSVC), Linux x86_64 (gcc), ARM64 Linux (clang, on the Raspberry Pi)
+  - [ ] macOS
+- [x] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
 - [ ] the loader and the save files also convert the byte order (Wii)
 
 ### Phase 7: player features
@@ -255,7 +257,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 6, 64-bit. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+- **64-bit:** Windows x64 and Linux x86_64 give the baseline's lines in every scenario and level of both games, the Raspberry Pi in the
+  scenarios of Rayman M; so do LAN games between a 32-bit and a 64-bit build, either as the host. In memory the structures have true pointers,
+  the files keep theirs of 4 bytes, and the loaders stand between. A save has the same form in both by its layout; not yet tried.
+- **Next:** Phase 6, byte order of the loader and the saves; macOS. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6

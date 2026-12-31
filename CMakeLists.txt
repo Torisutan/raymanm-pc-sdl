@@ -1,11 +1,7 @@
-# Rayman M for 32-bit Windows (a current MSVC or clang-cl) and 32-bit Linux (gcc or clang), x86 or ARM. tools/build.py sets up the compiler
-# and calls this.
+# Rayman M for Windows (a current MSVC or clang-cl) and Linux (gcc or clang), 32-bit and 64-bit, x86 or ARM. tools/build.py sets up the
+# compiler and calls this.
 cmake_minimum_required(VERSION 3.25)
 project(RaymanM C CXX)
-
-if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-  message(FATAL_ERROR "32-bit only until Phase 6 of docs/PLAN.md")
-endif()
 
 set(CMAKE_CXX_STANDARD 17)
 if(NOT WIN32)
@@ -69,11 +65,11 @@ foreach(target ${RM_TARGETS})
       target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:C>:/we4013 /we4020 /we4024 /we4028 /we4029 /we4047 /we4133>)
       # every warning is an error, but for the kinds that are the style of the original: names not used or used twice, types mixed
       target_compile_options(${target} PRIVATE /W4 /WX /wd4018 /wd4057 /wd4100 /wd4101 /wd4113 /wd4115 /wd4152 /wd4189 /wd4201 /wd4206
-        /wd4244 /wd4245 /wd4267 /wd4310 /wd4389 /wd4456 /wd4457 /wd4459 /wd4701 /wd4805)
+        /wd4244 /wd4245 /wd4267 /wd4310 /wd4324 /wd4389 /wd4456 /wd4457 /wd4459 /wd4701 /wd4805)
     endif()
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3-static winmm ws2_32 iphlpapi
       ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt legacy_stdio_definitions)
-    target_link_options(${target} PRIVATE /DEBUG /OPT:REF /MAP /SAFESEH:NO)
+    target_link_options(${target} PRIVATE /DEBUG /OPT:REF /MAP $<$<EQUAL:${CMAKE_SIZEOF_VOID_P},4>:/SAFESEH:NO>)
   else()
     # as the code expects it from Microsoft's compiler: SSE2 and nothing kept in more digits, char with a sign, any type at any
     # address, numbers that wrap around; singletons as above
