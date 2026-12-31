@@ -48,6 +48,8 @@ MNC_tdxAddress MNC_fn_xReadPointer(MNC_tdxAddress _xAddress);
 void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, int _lNumber);
 /* _pp_vField gets a list of _lNumber pointers; the caller loads each of them from the address returned, 0: no list */
 MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, int _lNumber);
+/* _pp_vField gets memory that no other structure leads to, all 0, for the caller to fill; NULL where nothing is to be filled now */
+void MNC_fn_vLoadOwn(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned int _ulSize);
 /* a text with its closing 0 */
 void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress);
 /* a string that may get longer, up to _ulRoom bytes */

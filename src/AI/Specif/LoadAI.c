@@ -248,10 +248,10 @@ static void fn_vLoadVariable(char *p_cVariable, MNC_tdxAddress xAddress, tdeDsgV
         MNC_fn_vReadFloats(p_cVariable, xAddress, 3);
         break;
     case eDsgVarType_List:
-        /* the table is empty, the memories of all actors of a model have the same one */
+        /* the table is empty; in the file all actors of a model have the same one */
         p_stList->ucNbElt = MNC_fn_ucRead(xAddress);
         p_stList->ucMaxSize = MNC_fn_ucRead(xAddress + 0x01);
-        MNC_fn_xLoadPointers(&p_stList->p_hTabElt, xAddress + 0x04, p_stList->ucMaxSize);
+        MNC_fn_vLoadOwn(&p_stList->p_hTabElt, xAddress + 0x04, p_stList->ucMaxSize * sizeof(*p_stList->p_hTabElt));
         break;
     case eDsgVarType_IntegerArray:
     case eDsgVarType_FloatArray:

@@ -455,6 +455,15 @@ MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, 
     return _lNumber > 0 && gs_xLink == 0 ? MNC_fn_xReadPointer(_xAddress) : 0;
 }
 
+void MNC_fn_vLoadOwn(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned int _ulSize)
+{
+    char *p_cOwn = NULL;
+
+    if (gs_xLink == 0 && _ulSize != 0)
+        p_cOwn = fn_p_cAlloc(fn_p_stImage(_xAddress), _ulSize);
+    memcpy(_pp_vField, &p_cOwn, sizeof(p_cOwn));
+}
+
 void MNC_fn_vLoadText(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned int _ulRoom)
 {
     MNC_tdxAddress xText = MNC_fn_xReadPointer(_xAddress);

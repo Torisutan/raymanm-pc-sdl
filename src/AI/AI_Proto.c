@@ -94,11 +94,7 @@ void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind* p_stMind, tdeObjectTreeIn
                 if (eDsgVarType == eDsgVarType_List)
                 {
                     tdstList* p_stDstList = (tdstList*)(ptrDst + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
-                    tdstList* p_stSrcList = (tdstList*)(ptrSrc + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
-
-                    p_stDstList->p_hTabElt = p_stSrcList->p_hTabElt;
-                    p_stDstList->ucNbElt = 0;
-                    p_stDstList->ucMaxSize = p_stSrcList->ucMaxSize;
+                    M_ClearList(p_stDstList);
                 }
                 else
                 {
@@ -149,7 +145,12 @@ void ReinitDesignerVariables(AI_tdstMind *p_stMind)
                 unsigned int eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
                 tdeObjectTreeInit eFlags  = M_GetDsgVarInitType(p_stMind, ucVarId);
 
-                if (eFlags != OTI_WhenGameStart)
+                if (eDsgVarType == eDsgVarType_List)
+                {
+                    if (eFlags != OTI_WhenGameStart)
+                        M_ClearList((tdstList *)M_GetDsgVarAddr(p_stMind, ucVarId));
+                }
+                else if (eFlags != OTI_WhenGameStart)
                 {
                     unsigned int ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
                     unsigned int ulMyVarSize;
@@ -401,6 +402,31 @@ static unsigned int fn_ulGetSizeOfIntelligence(tdstScriptAI *p_stScriptAI)
     return ulSize;
 }
 
+/* the values the variables of this mind begin with */
+static char *fn_p_cGetFirstValues(AI_tdstMind *p_stMind)
+{
+    return M_GetDsgMemBufferInit(p_stMind) != NULL ? M_GetDsgMemBufferInit(p_stMind) : M_GetDsgMemDefaultInit(p_stMind);
+}
+
+/* how many places the lists among these values have; a copy of them gets places of its own at _d_hPlaces, NULL: only counted */
+static unsigned int fn_ulSetPlacesOfLists(AI_tdstMind *p_stMind, char *_p_cValues, HIE_tdxHandleToSuperObject *_d_hPlaces)
+{
+    unsigned int ulNumber = 0;
+    unsigned char ucVarId;
+    tdstList *p_stList;
+
+    for (ucVarId = 0; ucVarId < M_GetNbDsgVar(p_stMind); ucVarId++)
+    {
+        if (M_GetDsgVarType(p_stMind, ucVarId) != eDsgVarType_List)
+            continue;
+        p_stList = (tdstList *)(_p_cValues + M_GetDsgVarOffset(p_stMind, ucVarId));
+        if (_d_hPlaces != NULL)
+            p_stList->p_hTabElt = _d_hPlaces + ulNumber;
+        ulNumber += p_stList->ucMaxSize;
+    }
+    return ulNumber;
+}
+
 /* what fn_vSimulateMindAllocationFromAnotherMind needs for a copy of this mind */
 unsigned int fn_ulGetSizeOfMindWithoutAIModel(AI_tdstMind *p_stMind)
 {
@@ -416,6 +442,7 @@ unsigned int fn_ulGetSizeOfMindWithoutAIModel(AI_tdstMind *p_stMind)
         ulSize += sizeof(tdstDsgMem) + AI_M_p_stGetDsgVar(p_stMind)->ulSize;
         if (p_stMind->p_stDsgMem->p_cDsgMemBufferInit != NULL)
             ulSize += AI_M_p_stGetDsgVar(p_stMind)->ulSize;
+        ulSize += fn_ulSetPlacesOfLists(p_stMind, fn_p_cGetFirstValues(p_stMind), NULL) * sizeof(HIE_tdxHandleToSuperObject);
     }
     return ulSize;
 }
@@ -431,6 +458,7 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         tdstScriptAI    **p_p_stScriptAI = NULL;
         tdstIntelligence *p_stIntelligenceOrReflex = NULL;
 
+        HIE_tdxHandleToSuperObject *d_hPlaces;
         char *ptr = (char *)(p_stMindDst + 1);
 
         p_stLoadedAIModel = AI_M_p_stGetAIModel(p_stMindSrc);
@@ -481,10 +509,12 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
         }
 
         p_stLoadedMind->p_stDsgMem = NULL;
+        d_hPlaces = (HIE_tdxHandleToSuperObject *)ptr;
         if (AI_M_p_stGetDsgVar(p_stLoadedMind) != NULL)
         {
             if (AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize != 0)
             {
+                ptr += fn_ulSetPlacesOfLists(p_stMindSrc, fn_p_cGetFirstValues(p_stMindSrc), NULL) * sizeof(HIE_tdxHandleToSuperObject);
                 p_stLoadedMind->p_stDsgMem =
                     fn_p_stSimulateAllocDsgMem(&ptr, &AI_M_p_stGetDsgVar(p_stLoadedMind),
                                                   AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
@@ -528,6 +558,7 @@ void fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
                        p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit,
                        AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
             }
+            fn_ulSetPlacesOfLists(p_stLoadedMind, M_GetDsgMemBuffer(p_stLoadedMind), d_hPlaces);
         }
     }
 }
