@@ -31,7 +31,7 @@ bool usnd::CEnumPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_p_uwValue = (unsigned short *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_p_uwValue = (unsigned short *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     m_roContext.m_uiCodePos += 6;
                     bResult = m_p_uwValue != 0;

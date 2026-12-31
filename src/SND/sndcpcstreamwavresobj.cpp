@@ -178,8 +178,8 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case 0x3EE:
     {
         CWaveFileIdObj *po_File = ((CPCWavResData &)f_roGetResData()).m_oWaveFile;
-        const sstring *po_Name = ((tdstMarkerTarget *)pv_Param)->m_po_Name;
-        CNotifTarget *po_Target = ((tdstMarkerTarget *)pv_Param)->m_poTarget;
+        const sstring *po_Name = fn_oGetValue<const sstring *>(pv_Param);
+        CNotifTarget *po_Target = fn_oGetValue<CNotifTarget *>((unsigned char *)pv_Param + sizeof(tdxProgPointer));
 
         for (smultimap<unsigned int, sstring, less<unsigned int> >::iterator o_It = po_File->m_poEdiWaveFile->m_oMarkers.begin(); o_It != po_File->m_poEdiWaveFile->m_oMarkers.end(); ++o_It)
         {
@@ -246,8 +246,8 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     }
     case 0x3F3:
     {
-        const sstring *po_Name = ((tdstMarkerTarget *)pv_Param)->m_po_Name;
-        CNotifTarget *po_Target = ((tdstMarkerTarget *)pv_Param)->m_poTarget;
+        const sstring *po_Name = fn_oGetValue<const sstring *>(pv_Param);
+        CNotifTarget *po_Target = fn_oGetValue<CNotifTarget *>((unsigned char *)pv_Param + sizeof(tdxProgPointer));
 
         if (m_poSample)
             f_vSetMarkerTarget(po_Name, po_Target);

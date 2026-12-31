@@ -68,13 +68,13 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_p_bValue = (bool *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_p_bValue = (bool *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     m_roContext.m_uiCodePos += 6;
                     bResult = m_p_bValue != 0;
                     break;
                 case 2:
-                    m_poVar = (TTypedVar<bool> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (TTypedVar<bool> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_roContext.m_uiCodePos += 6;
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eBool)
                     {

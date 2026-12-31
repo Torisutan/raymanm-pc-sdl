@@ -30,11 +30,11 @@ bool usnd::CIntPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_p_iValue = (int *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_p_iValue = (int *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     return m_p_iValue ? true : false;
                 case 2:
-                    m_poVar = (TTypedVar<int> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (TTypedVar<int> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eInt)
                     {
                         m_bIsVar = true;
@@ -138,7 +138,7 @@ bool usnd::CIntPtr::f_bReadWriteAccess(int &ri_Value)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_p_iValue = (int *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_p_iValue = (int *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     if (m_p_iValue)
                         ri_Value = fn_oGetValue<int>(m_p_iValue);
@@ -148,7 +148,7 @@ bool usnd::CIntPtr::f_bReadWriteAccess(int &ri_Value)
                     bResult = m_p_iValue != 0;
                     break;
                 case 2:
-                    m_poVar = (TTypedVar<int> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (TTypedVar<int> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_roContext.m_uiCodePos += 6;
                     m_bIsVar = false;
                     m_p_iValue = 0;

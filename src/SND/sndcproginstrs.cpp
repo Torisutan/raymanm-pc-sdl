@@ -1674,6 +1674,7 @@ void usnd::CProgInstrs::fs_vPushReference(CProgExecContext &ro_Context)
     const char *czName;
     CVar *poVar;
     void *pvValue;
+    tdxProgPointer xPointer;
 
     ro_Context.m_uiCodePos += 2;
     unsigned short uwOperand = ro_Context.f_uwGetCode();
@@ -1694,8 +1695,8 @@ void usnd::CProgInstrs::fs_vPushReference(CProgExecContext &ro_Context)
     {
         fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
         iOffset = ro_Context.f_iGetOperand();
-        fn_vReadValue(ro_Context.m_p_ucGlobals, iOffset, pvValue);
-        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, pvValue);
+        fn_vReadValue(ro_Context.m_p_ucGlobals, iOffset, xPointer);
+        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, xPointer);
         ro_Context.m_uiStackPos += 8;
         ro_Context.m_uiCodePos += 6;
         return;
@@ -1707,8 +1708,8 @@ void usnd::CProgInstrs::fs_vPushReference(CProgExecContext &ro_Context)
         iOffset = ro_Context.f_iGetOperand();
         fn_vReadValue(ro_Context.m_p_ucParams, iOffset, iType);
         fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, iType);
-        fn_vReadValue(ro_Context.m_p_ucParams, iOffset + 4, pvValue);
-        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, pvValue);
+        fn_vReadValue(ro_Context.m_p_ucParams, iOffset + 4, xPointer);
+        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, xPointer);
         ro_Context.m_uiStackPos += 8;
         ro_Context.m_uiCodePos += 6;
         return;

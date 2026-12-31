@@ -32,7 +32,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_ppoValue = (CResObj **)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_ppoValue = (CResObj **)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsObjVar = false;
                     bResult = m_ppoValue != 0;
                     if (!bResult)
@@ -42,7 +42,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
                     }
                     break;
                 case 2:
-                    m_poVar = (CVar *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (CVar *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eObjectType)
                     {
                         m_bIsObjVar = true;

@@ -176,7 +176,8 @@ struct tdstOutParam
 {
     unsigned char m_eType;
     unsigned char m_a3_ucGap[3];
-    void         *m_pvValue;
+    tdxProgPointer m_xValue;
+    void *f_pvGetValue(void) const { return fn_pvGetPointer(m_xValue); }
 };
 #pragma pack(pop)
 

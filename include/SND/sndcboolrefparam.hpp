@@ -14,11 +14,7 @@ public:
     char f_bGetValue(void);
     static void fs_vSetValue(void *pv_Param, char bValue);     /* a program's parameter: at any address */
     int uiRefType;
-    union
-    {
-        int             *p_iValue;
-        TTypedVar<char> *poVar;
-    } m_uValue;
+    tdxProgPointer m_xValue;     /* 1: int *, 2: TTypedVar<char> * */
     int m_uiValue;
 };
 

@@ -221,13 +221,14 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] nothing is read at an address the processor may refuse: the programs of the sounds keep their values without gaps (`SND/sndvalue.hpp`);
       32-bit ARM gives the baseline's lines in every frame
 - [x] numbers of 32 bits are `int` everywhere: `long`, which has 64 bits on Linux and macOS, is gone (the prefixes `l` and `ul` stay)
-- [ ] pointer-in-integer sites fixed; warnings for them are errors
+- [x] pointer-in-integer sites fixed; warnings for them are errors
   - [x] casts between pointers and numbers that gcc names with `-m64` (330 at the start): fields and parameters have the pointer's type;
         the ids of sounding objects, which are addresses, are `SND_tdxObjectId`. 64-bit builds take these warnings as errors
   - [x] checks of structure sizes from the time of byte matching: gone, the loaders read each field by itself
-  - [ ] values of the scripts (`tdstGetSetParam`): a number written over a pointer leaves its upper half, so nothing may compare or read
-        the pointer of a value that holds a number (`fn_p_stComparisonOfObjectsCondition`, `fn_vLoadNodeInterpret`)
-  - [ ] the programs of the sounds: pointers in 4-byte places of their stack, parameters and variables
+  - [x] values of the scripts (`tdstGetSetParam`): a constant, which may stand for "no object" (0 or -1), fills the pointer too; no other
+        kind of number is ever read as a pointer in the scripts of the game
+  - [x] the programs of the sounds: the 4-byte places of their stack, parameters and variables hold the address in 32-bit builds, in 64-bit
+        ones the number of the pointer in a table (`SND/sndvalue.cpp`)
 - [ ] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS
 - [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game

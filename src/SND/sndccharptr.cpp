@@ -31,12 +31,12 @@ bool usnd::CCharPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_p_ucValue = (unsigned char *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_p_ucValue = (unsigned char *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     m_roContext.m_uiCodePos += 6;
                     return m_p_ucValue ? true : false;
                 case 2:
-                    m_poVar = (TTypedVar<char> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (TTypedVar<char> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_roContext.m_uiCodePos += 6;
                     m_p_ucValue = 0;
                     m_bIsVar = false;
@@ -114,7 +114,7 @@ bool usnd::CCharPtr::f_bReadWriteAccess(unsigned char &ruc_Value)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_p_ucValue = (unsigned char *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_p_ucValue = (unsigned char *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     if (m_p_ucValue)
                         ruc_Value = *m_p_ucValue;
@@ -123,7 +123,7 @@ bool usnd::CCharPtr::f_bReadWriteAccess(unsigned char &ruc_Value)
                     m_roContext.m_uiCodePos += 6;
                     return m_p_ucValue ? true : false;
                 case 2:
-                    m_poVar = (TTypedVar<char> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (TTypedVar<char> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_roContext.m_uiCodePos += 6;
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eChar)
                     {

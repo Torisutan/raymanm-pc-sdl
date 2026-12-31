@@ -565,12 +565,6 @@ public:
     CPCStreamSample *m_poStream;
 };
 
-struct tdstMarkerTarget
-{
-    const sstring *m_po_Name;
-    CNotifTarget  *m_poTarget;
-};
-
 class CPCStreamWavResObj : public CPCWavResObj, public CNotifTarget
 {
 public:

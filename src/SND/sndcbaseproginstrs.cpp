@@ -100,7 +100,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         {
         case 1:
         {
-            int oValue = fn_oGetValue<int>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue);
+            int oValue = fn_oGetValue<int>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue());
 
             ri_Value = oValue;
             bOk = true;
@@ -108,7 +108,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         }
         case 2:
         {
-            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
 
             if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eInt)
             {
@@ -265,7 +265,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         {
         case 1:
         {
-            float oValue = fn_oGetValue<float>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue);
+            float oValue = fn_oGetValue<float>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue());
 
             rf_Value = oValue;
             bOk = true;
@@ -273,7 +273,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         }
         case 2:
         {
-            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
 
             if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eFloat)
             {
@@ -434,12 +434,12 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
         case 1:
-            (sstring::Base &)ro_Value = *fn_oGetValue<sstring *>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue);
+            (sstring::Base &)ro_Value = *fn_oGetValue<sstring *>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue());
             bOk = true;
             break;
         case 2:
         {
-            TTypedVar<sstring> *poVar = (TTypedVar<sstring> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            TTypedVar<sstring> *poVar = (TTypedVar<sstring> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eString)
             {
@@ -582,11 +582,11 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
         case 1:
-            rpo_Value = fn_oGetValue<CResObj *>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue);
+            rpo_Value = fn_oGetValue<CResObj *>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue());
             bNull = rpo_Value == 0;
             break;
         case 2:
-            rpo_Value = ((CObjectVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue)->f_poGetValue();
+            rpo_Value = ((CObjectVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue())->f_poGetValue();
             bNull = false;
             break;
         }
@@ -719,14 +719,14 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         {
         case 1:
         {
-            p_oValue = (unsigned char *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            p_oValue = (unsigned char *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
             ruc_Value = *p_oValue;
             bOk = true;
             break;
         }
         case 2:
         {
-            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
 
             if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eChar)
             {
@@ -883,14 +883,14 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
         {
         case 1:
         {
-            p_oValue = (unsigned char *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            p_oValue = (unsigned char *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
             rb_Value = *p_oValue != 0;
             bOk = true;
             break;
         }
         case 2:
         {
-            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            poVar = (CVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue();
 
             if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eBool)
             {
@@ -1084,7 +1084,7 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         {
         case 1:
         {
-            unsigned short uwValue = fn_oGetValue<unsigned short>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue);
+            unsigned short uwValue = fn_oGetValue<unsigned short>(((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->f_pvGetValue());
 
             ruw_Value = uwValue;
             bOk = true;

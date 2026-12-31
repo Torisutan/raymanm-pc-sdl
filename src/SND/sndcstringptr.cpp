@@ -29,11 +29,11 @@ bool usnd::CStringPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
-                    m_ppoValue = (sstring **)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_ppoValue = (sstring **)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     m_bIsVar = false;
                     return fn_oGetValue<sstring *>(m_ppoValue) != 0;
                 case 2:
-                    m_poVar = (TTypedVar<sstring> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_poVar = (TTypedVar<sstring> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eString)
                     {
                         m_bIsVar = true;
@@ -169,7 +169,7 @@ bool usnd::CStringPtr::f_bReadWriteAccess(sstring &ro_Value)
             m_roContext.m_uiCodePos += 6;
             return fn_oGetValue<sstring *>(m_ppoValue) != 0;
         case 2:
-            m_poVar = (TTypedVar<sstring> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+            m_poVar = (TTypedVar<sstring> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->f_pvGetValue();
             m_roContext.f_vNextOperand();
             m_bIsVar = false;
             m_ppoValue = 0;
