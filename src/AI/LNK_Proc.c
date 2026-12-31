@@ -617,7 +617,7 @@ void fn_ChangeLinkState(LinkActorType* p_link, LinkState eState, int bInit)
 }
 
 /* 0x004F5740 */
-void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode)
+void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned int ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
     ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];

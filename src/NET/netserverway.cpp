@@ -56,7 +56,7 @@ void CServerWay::fv_vUpdate(void)
 {
     unsigned short uwPlayer;
     unsigned char  ucType;
-    unsigned long  ulNbBytes;
+    unsigned int   ulNbBytes;
     unsigned char *p_ucData;
 
     if (!NET_fn_bModuleUpdate())
@@ -86,7 +86,7 @@ void CServerWay::fv_vUpdate(void)
 }
 
 /* 0x0054D830 */
-void CServerWay::fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits)
+void CServerWay::fv_vSendTo(unsigned int ulPlayer, CBitWriter *po_Bits)
 {
     unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
@@ -94,7 +94,7 @@ void CServerWay::fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits)
 }
 
 /* 0x0054D860 */
-void CServerWay::fv_vSendGuaranteedTo(unsigned long ulPlayer, CBitWriter *po_Bits)
+void CServerWay::fv_vSendGuaranteedTo(unsigned int ulPlayer, CBitWriter *po_Bits)
 {
     unsigned char *p_ucData = NET_fn_p_ucGetData(po_Bits);
 
@@ -102,15 +102,15 @@ void CServerWay::fv_vSendGuaranteedTo(unsigned long ulPlayer, CBitWriter *po_Bit
 }
 
 /* 0x0054D890 */
-void CServerWay::fv_vRemoveClient(unsigned long ulPlayer)
+void CServerWay::fv_vRemoveClient(unsigned int ulPlayer)
 {
     NET_fn_bModuleRemovePlayer(ulPlayer);
 }
 
 /* 0x0054D8A0 */
-void CServerWay::fn_vClientJoined(unsigned long ulPlayer)
+void CServerWay::fn_vClientJoined(unsigned int ulPlayer)
 {
-    unsigned long ulId = 0;
+    unsigned int  ulId = 0;
     char          szName[64];
 
     for (int iPlayer = 1; NET_fn_bModuleGetPlayer(iPlayer, szName, (unsigned short *)&ulId); iPlayer++)
@@ -133,7 +133,7 @@ void CServerWay::fn_vClientJoined(unsigned long ulPlayer)
 }
 
 /* 0x0054D950 */
-void CServerWay::fn_vClientLeft(unsigned long ulPlayer)
+void CServerWay::fn_vClientLeft(unsigned int ulPlayer)
 {
     if (ulPlayer == m_ulAdmin)
     {

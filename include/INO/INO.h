@@ -8,7 +8,7 @@
 
 typedef struct INO_tdstKeyboardCaps_ {
     unsigned char  m_ucNbButtons;
-    unsigned long  m_ulCapsFlags;
+    unsigned int   m_ulCapsFlags;
     unsigned char  m_ucForceFeedBack;
     unsigned short wIsAzerty;
 } INO_tdstKeyboardCaps;
@@ -34,18 +34,18 @@ typedef struct INO_tdstKeyboardRecord_ {
 
 struct stDevice;
 
-void INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDev);
+void INO_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime, INO_tdhDevice hDev);
 
-signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
-void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
-void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevice hDev);
-void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime);
+signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
+void INO_fn_vStopFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
+void INO_fn_vStopAllFFBEffectForDevice(unsigned int ulCurrentTime, INO_tdhDevice hDev);
+void INO_fn_vStopAllFFBEffectForAllDevice(unsigned int ulCurrentTime);
 signed char INO_fn_cPreCreateConstantFFBEffect(INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
 void INO_fn_vDeletePreCreatedConstantFFBEffect(INO_tdhDevice hDev, signed char cEffectNumber);
 void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(INO_tdhDevice hDev);
 void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
-void INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
-void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
-signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
-void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned long ulCurrentTime);
+void INO_fn_vStartPreCreatedFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
+void INO_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
+signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
+void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned int ulCurrentTime);
 void INO_fn_vResumeAllFFBEffectForAllDevice(void);

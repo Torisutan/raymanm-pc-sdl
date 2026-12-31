@@ -3,7 +3,7 @@
 
 #include "MTH/MTH3D.h"
 
-typedef unsigned long RND_tdxHandleToRandomIndex;
+typedef unsigned int RND_tdxHandleToRandomIndex;
 
 #if defined (__cplusplus)
 extern "C"
@@ -14,11 +14,11 @@ extern void RND_fn_vFirstInitRandom(void);
 
 extern RND_tdxHandleToRandomIndex RND_fn_hReserveANewHandleIndex(void);
 
-extern void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, long _lNewSeed);
-extern long RND_fn_lGetLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber,long _lMin,long _lMax);
+extern void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, int _lNewSeed);
+extern int RND_fn_lGetLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber,int _lMin,int _lMax);
 extern double RND_fn_xGetRealRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber,MTH_tdxReal _xMin,MTH_tdxReal _xMax);
 
-unsigned long RND_fn_ulGetUnsignedLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, unsigned long _ulMin, unsigned long _ulMax);
+unsigned int RND_fn_ulGetUnsignedLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, unsigned int _ulMin, unsigned int _ulMax);
 
 #if defined (__cplusplus)
 }

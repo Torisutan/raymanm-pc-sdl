@@ -40,17 +40,17 @@ int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int 
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }
 
-static SndReal fn_s32GhostObjectCoordinate(long obj)
+static SndReal fn_s32GhostObjectCoordinate(int obj)
 {
     return 0;
 }
 
-static unsigned char fn_u8GhostObjectReverb(long obj)
+static unsigned char fn_u8GhostObjectReverb(int obj)
 {
     return 0;
 }
 
-static void fn_vGhostObjectExtraCoef(long obj, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol)
+static void fn_vGhostObjectExtraCoef(int obj, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol)
 {
     if (pitch)
         *pitch = 0x10000;
@@ -60,12 +60,12 @@ static void fn_vGhostObjectExtraCoef(long obj, SND_tduRefEvt evt, SndReal *pitch
         *vol = 0x400000;
 }
 
-static SND_tdxHandleToSoundInfo fn_s32GhostObjectSwitch(long obj, long type_switch)
+static SND_tdxHandleToSoundInfo fn_s32GhostObjectSwitch(int obj, int type_switch)
 {
     return 0;
 }
 
-static SndBool fn_bGhostObjectLink(long obj, long micro)
+static SndBool fn_bGhostObjectLink(int obj, int micro)
 {
     return 1;
 }

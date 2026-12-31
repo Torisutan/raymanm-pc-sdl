@@ -133,12 +133,12 @@ INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector *p_stCenter1,
 }
 
 /* 0x005075D0 */
-unsigned long
+unsigned int
 INT_fn_ulGetPositionPointWithBox(MTH3D_tdstVector *p_stPoint,
                                  MTH3D_tdstVector *p_stMinPoint,
                                  MTH3D_tdstVector *p_stMaxPoint)
 {
-    unsigned long ulOutCode = COL_C_ulNullMask;
+    unsigned int ulOutCode = COL_C_ulNullMask;
 
     if (MTH_M_bLess(p_stPoint->xX,
                     p_stMinPoint->xX))
@@ -252,9 +252,9 @@ INT_fn_bIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
                                 MTH3D_tdstVector *p_stNormal)
 {
     double xT;      /* retail: not rounded for the X of the hit point */
-    unsigned long ulVertex1Test;
-    unsigned long ulVertex2Test;
-    unsigned long ulExploredPlan;
+    unsigned int ulVertex1Test;
+    unsigned int ulVertex2Test;
+    unsigned int ulExploredPlan;
 
     ulVertex1Test = INT_fn_ulGetPositionPointWithBox(p_stVertex1, p_stMinPoint, p_stMaxPoint);
     if (ulVertex1Test == COL_C_ulNullMask)
@@ -348,9 +348,9 @@ INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
                                       MTH3D_tdstVector *p_stMaxPoint,
                                       MTH_tdxReal      *_p_xT)
 {
-    unsigned long      ulVertex1Test;
-    unsigned long      ulVertex2Test;
-    unsigned long      ulExploredPlan;
+    unsigned int       ulVertex1Test;
+    unsigned int       ulVertex2Test;
+    unsigned int       ulExploredPlan;
     MTH_tdxReal        xT;
     MTH_tdxReal       *p_xT;
     MTH3D_tdstVector   stVertex2;
@@ -457,7 +457,7 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 										   char				cFace)
 
 {
-	unsigned long idx1 = 0, idx2 = 0;
+	unsigned int idx1 = 0, idx2 = 0;
 	MTH_tdxReal xTmp;
 
 	switch (cFace)

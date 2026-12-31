@@ -26,12 +26,12 @@ struct tdstMSLight_
 
 typedef struct tdstMSLight_ * MS_tdxHandleToMSLight;
 
-void fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNbRLI, long lIndex1, long lIndex2, long lPercent);
+void fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent);
 
 #include "SCT/Sector.h"
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern unsigned long fn_ulLightSizeOf();
+extern unsigned int fn_ulLightSizeOf();
 extern void fn_vLightAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToMSLight fn_h_LightRealAlloc();
 extern void fn_vLightFree(struct tdstEngineObject_ *p_stObject);
@@ -41,9 +41,9 @@ extern void fn_vLightCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct
 extern unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h_MSLight);
 
 void fn_vMSLightSetOnOff(MS_tdxHandleToMSLight h_MSLight, unsigned char bOnOff);
-extern void fn_vMSCreateLightWithType(MS_tdxHandleToMSLight h_MSLight,long lTypeOfLight);
+extern void fn_vMSCreateLightWithType(MS_tdxHandleToMSLight h_MSLight,int lTypeOfLight);
 
-void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h_MSLight, long lTypeOfLight);
+void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h_MSLight, int lTypeOfLight);
 
 void fn_vMSLightSetLittleAlpha(MS_tdxHandleToMSLight h_MSLight, float xAlpha);
 

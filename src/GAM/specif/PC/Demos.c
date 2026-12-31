@@ -16,7 +16,7 @@
 
 char *gp_DEMO_AllocatedMemory = NULL;
 char *gp_DEMO_CurrentPosInMemory = NULL;
-unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
+unsigned int g_ulDEMO_StartDEMO_EngineTimerCount;
 int g_iNbFramesToWaitBeforePlaying = 0;
 unsigned short g_DEMO_KeybTest = 0;
 unsigned short g_DEMO_AutoPlay = 0;
@@ -30,9 +30,9 @@ extern int g_bAnimConstantSpeed;
 char *g_aRemindedMoveModule[20];
 int g_iNbMoveModule = 0;
 int gl_DEMO_ConstantSpeed = 0;
-unsigned long gl_DEMO_NumberOfFrames = 0;
-unsigned long gl_DEMO_CurrentFrame = 0;
-unsigned long g_ulDEMO_ElapsedDemoTimerCount = 0;
+unsigned int gl_DEMO_NumberOfFrames = 0;
+unsigned int gl_DEMO_CurrentFrame = 0;
+unsigned int g_ulDEMO_ElapsedDemoTimerCount = 0;
 extern void DEMO_fn_vStopKeybTest(void);
 tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO);
 #include "GLI/watrplan.h"
@@ -334,7 +334,7 @@ void DEMO_fn_vPrepareForRead(int _iNbFramesToWait)
 /* 0x00439D60 */
 void DEMO_fn_vAskToLoadDemo(char *szDemoName)
 {
-    unsigned long ulSize;
+    unsigned int ulSize;
     FILE *p_stFile;
 
     p_stFile = FIL_fn_p_stOpenFile(szDemoName, "rb");
@@ -393,7 +393,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned char ucTransparencyValue;
         HIE_tdstSuperObject *hModuleSuperObject;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -419,9 +419,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short wSO_Number;
         unsigned char ucChannelNumber;
         HIE_tdstSuperObject *hModuleSuperObject;
-        long lValue;
+        int lValue;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -476,7 +476,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         unsigned short uwMaterialIndex;
         unsigned short uwShort;
-        unsigned long PartType;
+        unsigned int PartType;
         MTH3D_tdstVector stPosition;
         MTH3D_tdstVector stDirection;
         short a3_fCompressedVector[3];
@@ -515,9 +515,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         SND_tduRefEvt uRefEvt;
-        long lSoundObjetType;
+        int lSoundObjetType;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -525,13 +525,13 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&uRefEvt, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
-        uRefEvt.Id = (unsigned long)SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
+        uRefEvt.Id = (unsigned int)SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
         if (wSO_Number == -1)
             SND_fn_s32SendRequestSound(-1, -1, lSoundObjetType, uRefEvt, 0, NULL);
         else
         {
             LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
-            SND_fn_s32SendRequestSound((long)p_stListElement->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, NULL);
+            SND_fn_s32SendRequestSound((int)p_stListElement->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, NULL);
         }
         break;
     }
@@ -539,9 +539,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         unsigned char ucSubCommand;
         char cChar;
-        long l1;
-        long l2;
-        long l3;
+        int l1;
+        int l2;
+        int l3;
         MTH3D_tdstVector stV;
         float x1;
         float x2;
@@ -600,12 +600,12 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case 13:
     {
         short wSO_Number;
-        unsigned long ulFlagId;
+        unsigned int ulFlagId;
         unsigned char ucSet;
-        unsigned long ulFlag;
-        unsigned long ulFlags;
+        unsigned int ulFlag;
+        unsigned int ulFlags;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -626,9 +626,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case 14:
     {
         short wSO_Number;
-        long lDrawMask;
+        int lDrawMask;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -644,9 +644,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         unsigned short uwModuleBlockId;
-        unsigned long ulOffset;
+        unsigned int ulOffset;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -662,11 +662,11 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case 27:
     case 28:
     {
-        long NumeroVp;
-        long iStringNumber;
-        unsigned long ulStringLen;
+        int NumeroVp;
+        int iStringNumber;
+        unsigned int ulStringLen;
         float xParameter;
-        long hText;
+        int hText;
         MTH3D_tdstVector stPosition;
         char *p_szString;
         char *szTableString;
@@ -711,10 +711,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case 17:
     {
-        long iStringNumber;
-        unsigned long ulRed;
-        unsigned long ulGreen;
-        unsigned long ulBlue;
+        int iStringNumber;
+        unsigned int ulRed;
+        unsigned int ulGreen;
+        unsigned int ulBlue;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -729,8 +729,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case 18:
     {
-        long iStringNumber;
-        unsigned long ulTransparence;
+        int iStringNumber;
+        unsigned int ulTransparence;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -741,7 +741,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case 19:
     {
-        long iStringNumber;
+        int iStringNumber;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -750,7 +750,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case 20:
     {
-        long iStringNumber;
+        int iStringNumber;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -759,8 +759,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case 21:
     {
-        long iStringNumber;
-        long bFrameMode;
+        int iStringNumber;
+        int bFrameMode;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -775,7 +775,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         GEO_tdstColor stColor;
         MS_tdxHandleToMSLight h_MSLight;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -792,7 +792,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short bOnOff;
         MS_tdxHandleToMSLight h_MSLight;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -812,7 +812,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         HIE_tdstSuperObject *p_SuperObjPersoTreated;
         HIE_tdstSuperObject *hSector;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -855,7 +855,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         MTH3D_tdstVector stTranslationVector;
         tdstDemoSOList *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -977,7 +977,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
     tdxHandleToState p_stTmpState;
     unsigned char bNoDisplay;
     int lOldConstantSpeed;
-    long i;
+    int i;
 
     h3dData = hSO->hLinkedObject.p_stCharacter->h_3dData;
     if (g_DEMO_KeybTest == 2 && g_iNbFramesToWaitBeforePlaying == 0)
@@ -1120,7 +1120,7 @@ static __inline void DEMO_fn_vMoveModuleDelayedHandling(void)
     tdstDemoCompressedTransform stCompressedTransform;
     MTH3D_tdstVector stTranslationVector;
     int ii;
-    long i;
+    int i;
     char *p_cCurrentDemoPosition;
     HIE_tdstSuperObject *hChild;
     MAT_tdstTransformation *hMatrix;
@@ -1172,14 +1172,14 @@ static __inline void DEMO_fn_vMoveModuleDelayedHandling(void)
 /* 0x0043B130 */
 unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
 {
-    unsigned long ulDEMO_ElapsedEngineTimerCount;
+    unsigned int ulDEMO_ElapsedEngineTimerCount;
     unsigned short Demo_Flag;
     unsigned short wCurrentSO_Number;
     unsigned char ucCurrentSO_Number;
     int bSuperimposedSO;
     tdstDemoSOList *p_stListElement;
     tdstEngineObject *p_stObj;
-    long i;
+    int i;
     int bNewFrame;
     int bLate;
     int bEnd;

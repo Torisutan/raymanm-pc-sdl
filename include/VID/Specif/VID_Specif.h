@@ -2,8 +2,8 @@
 #ifndef __VID_SPECIF_H__
 #define __VID_SPECIF_H__
 
-void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume);
-void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume);
+void VIDSPE_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
+void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, int lVolume);
 void VIDSPE_fn_vPause(unsigned char bPause);
 
 void VIDSPE_fn_vLoseTexture(void);

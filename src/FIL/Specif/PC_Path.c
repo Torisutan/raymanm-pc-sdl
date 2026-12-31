@@ -217,7 +217,7 @@ static char *fn_p_cLoadIniFile(const char *szFile)
     return (char *)SDL_LoadFile(szFound, NULL);     /* with a 0 behind the text */
 }
 
-void FIL_fn_vReadIniString(const char *szFile, const char *szSection, const char *szKey, char *szValue, long lSize)
+void FIL_fn_vReadIniString(const char *szFile, const char *szSection, const char *szKey, char *szValue, int lSize)
 {
     char  *p_cText = fn_p_cLoadIniFile(szFile);
     char  *p_cValue;

@@ -20,10 +20,10 @@ INLINE void MTH3D_M_vSubVector(MTH3D_tdstVector *VectDest, MTH3D_tdstVector *Vec
 
 /* VectDest = - VectA, by the sign bits */
 #define MTH3D_M_vNegVector( VectDest, VectA) \
-		{		long register NegMask=0x80000000; \
-				*((long*) &((VectDest)->xX)) = *((long*) &((VectA)->xX )) ^ NegMask; \
-				*((long*) &((VectDest)->xY)) = *((long*) &((VectA)->xY )) ^ NegMask; \
-				*((long*) &((VectDest)->xZ)) = *((long*) &((VectA)->xZ )) ^ NegMask; \
+		{		int register NegMask=0x80000000; \
+				*((int*) &((VectDest)->xX)) = *((int*) &((VectA)->xX )) ^ NegMask; \
+				*((int*) &((VectDest)->xY)) = *((int*) &((VectA)->xY )) ^ NegMask; \
+				*((int*) &((VectDest)->xZ)) = *((int*) &((VectA)->xZ )) ^ NegMask; \
 		}
 
 /* VectDest = a * VectA */

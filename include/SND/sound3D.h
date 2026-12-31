@@ -11,7 +11,7 @@
 #define EVT_FANTOME_PTR NULL
 #define SND_C_OBJET_FANTOME -1
 
-#define SND_C_LINE_FANTOME ((long)NULL)
+#define SND_C_LINE_FANTOME ((int)NULL)
 
 #define SND_C_POS_UNKNOWN -1
 #define SND_C_POS_ENDED -2

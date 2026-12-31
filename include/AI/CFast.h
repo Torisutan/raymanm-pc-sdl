@@ -142,7 +142,7 @@ EXTERN_AI_DLL tdp_fn_ucMetaActionFunctionPtr       CFast_g_p_fn_MetaPtr ;
 
 EXTERN_AI_DLL tdstGetSetParam                      CFast_g_a_stParam[CFast_lMaxTreeDepth] ;
 EXTERN_AI_DLL tdstNodeInterpret                    CFast_g_a_stPseudoTree[7][CFast_lMaxTreeDepth] ;
-EXTERN_AI_DLL long                                 CFast_g_a_lLong[CFast_lMaxTreeDepth] ;
+EXTERN_AI_DLL int                                 CFast_g_a_lLong[CFast_lMaxTreeDepth] ;
 EXTERN_AI_DLL tdeTypeInterpret                     CFast_g_aEvt2Eti[] ;
 EXTERN_AI_DLL ACP_tdxBool                          CFast_g_bProcessReflex ;
 EXTERN_AI_DLL ACP_tdxBool                          CFast_g_bMetaActionInRfx ;

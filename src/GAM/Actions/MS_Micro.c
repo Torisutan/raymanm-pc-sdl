@@ -22,7 +22,7 @@ extern int fn_bGetMicroNormal(int s32_ObjectId, _stVector* pst_Vector);
 extern int fn_bGetMicroTangent(int s32_ObjectId, _stVector* pst_Vector);
 
 /* 0x0043F620 */
-unsigned long fn_ulMicroSizeOf()
+unsigned int fn_ulMicroSizeOf()
 {
     return sizeof(struct tdstMicro_);
 }
@@ -157,7 +157,7 @@ void fn_vMicroSetActivationFlag(tdstEngineObject* hEngObj, struct tdstMicro_* h_
 }
 
 /* 0x0043F910 */
-struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
+struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(int lIndex)
 {
    MIC_tdxHandleToMicro hMicro;
    int i;
@@ -208,7 +208,7 @@ void fn_vDeleteMicro(tdstEngineObject* _hEngObj)
 void fn_vRemoveAllMicros()
 {
    MIC_tdxHandleToMicro hMicro,hNextElement;
-   long lI;
+   int lI;
 
    LST2_M_DynamicForEachMovingElementOf( &g_stIndexMicrosList.hMicrosList,hMicro,hNextElement,lI )
    {
@@ -231,7 +231,7 @@ extern int fn_rGetMicroTangentX(int s32_ObjectId);
 extern int fn_rGetMicroTangentY(int s32_ObjectId);
 extern int fn_rGetMicroTangentZ(int s32_ObjectId);
 extern int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector);
-extern long RetMicroSonoreFILTRE(long lObj);
+extern int RetMicroSonoreFILTRE(int lObj);
 
 /* 0x0043FB00 */
 void fn_vInitMicrosFunction(void)
@@ -582,7 +582,7 @@ void GAM_fn_vChangeCharacterForMicro(HIE_tdstSuperObject* _hCharacter)
     g_stIndexMicrosList.hMicrosList.hFirstElementDyn->hMicroObj = _hCharacter->hLinkedObject.p_stCharacter;
 }
 
-long RetMicroSonoreFILTRE(long lObj)
+int RetMicroSonoreFILTRE(int lObj)
 {
     return 0;
 }

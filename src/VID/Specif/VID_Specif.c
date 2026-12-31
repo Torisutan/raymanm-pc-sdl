@@ -31,26 +31,26 @@ typedef struct VID_tdstPlayer_
     int              iPlanesSize;
     unsigned char   *p_ucPixels;            /* the picture in the colours of the screen */
     SDL_AudioStream *p_stOutput;
-    unsigned long    ulFrame;               /* number of the decoded picture */
-    unsigned long    ulStart;               /* when the first one was shown */
-    unsigned long    ulPaused;              /* when the game was paused */
+    unsigned int     ulFrame;               /* number of the decoded picture */
+    unsigned int     ulStart;               /* when the first one was shown */
+    unsigned int     ulPaused;              /* when the game was paused */
 } VID_tdstPlayer;
 
 static VID_tdstPlayer gs_stPlayer;                       /* in the place of the Bink handle at 0x0080EFC0 */
 static IPT_tdxHandleToEntryElement gs_hStopVideo;         /* 0x0080F024 */
 void *gs_p_vVideoTexture;                                   /* 0x0080F028 */
-long gs_lVideoSoundVolume;                                    /* 0x0080F030 */
-unsigned long gs_ulVideoWidth;                           /* 0x0080F034 */
-unsigned long gs_ulVideoHeight;                          /* 0x0080F038 */
+int gs_lVideoSoundVolume;                                     /* 0x0080F030 */
+unsigned int gs_ulVideoWidth;                            /* 0x0080F034 */
+unsigned int gs_ulVideoHeight;                           /* 0x0080F038 */
 struct
 {
-    long lTop;
-    long lBottom;
-    long lLeft;
-    long lRight;
+    int lTop;
+    int lBottom;
+    int lLeft;
+    int lRight;
 } gs_stVideoPlace;                                             /* 0x0080F03C, place of the video on the screen */
 unsigned char gs_ucVideoIsFinished;                             /* 0x0080F04C */
-unsigned long gs_ulNbLettersOfEsc = 0;                      /* 0x005C0258 */
+unsigned int gs_ulNbLettersOfEsc = 0;                       /* 0x005C0258 */
 
 static void VIDSPE_fn_vClose(void)
 {
@@ -87,7 +87,7 @@ static AVCodecContext *VIDSPE_fn_p_stOpenDecoder(enum AVMediaType eType, int *p_
 }
 
 /* FALSE: there is no such file, or it cannot be read. Without a sound the pictures play alone */
-static unsigned char VIDSPE_fn_bOpen(const char *szName, long lVolume)
+static unsigned char VIDSPE_fn_bOpen(const char *szName, int lVolume)
 {
     VID_tdstPlayer *p_stPlayer = &gs_stPlayer;
     char szPath[260];
@@ -152,11 +152,11 @@ static unsigned char VIDSPE_fn_bNextFrame(void)
 }
 
 /* the time of a picture in ms after the first */
-static unsigned long VIDSPE_fn_ulGetTime(unsigned long ulFrame)
+static unsigned int VIDSPE_fn_ulGetTime(unsigned int ulFrame)
 {
     AVRational stRate = gs_stPlayer.p_stFile->streams[gs_stPlayer.iPictureStream]->avg_frame_rate;
 
-    return (unsigned long)((unsigned long long)ulFrame * 1000 * stRate.den / stRate.num);
+    return (unsigned int)((unsigned long long)ulFrame * 1000 * stRate.den / stRate.num);
 }
 
 /* the game stands still, or goes on */
@@ -177,7 +177,7 @@ void VIDSPE_fn_vPause(unsigned char bPause)
 }
 
 /* 0x0040B760 */
-void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume)
+void VIDSPE_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume)
 {
     gs_lVideoSoundVolume = ulVideoSoundVolume * 206;
 }
@@ -284,13 +284,13 @@ static void VIDSPE_fn_vPlayLoop(void)
 }
 
 /* 0x0040B780. A video that is missing or cannot be read is left out */
-void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume)
+void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, int lVolume)
 {
     char szFileName[260];
     GLD_tdstViewportAttributes stViewAttrib;
     unsigned char ucVideoNumber = VID_g_stGeneralVideos.stNextVideoToPlay.ucVideoNumber;
     double fRatio;
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
 
     gs_hStopVideo = IPT_fn_hGetEntryActionHandle("StopVideo");
     if (bStopSound)
@@ -321,8 +321,8 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     GLD_bClearViewportWithChoice(0, 0, 1);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     fRatio = (double)((double)stViewAttrib.dwWidth / (double)(gs_ulVideoWidth * 2));
-    ulWidth = (unsigned long)(gs_ulVideoWidth * fRatio * 2.0f);
-    ulHeight = (unsigned long)(gs_ulVideoHeight * fRatio);
+    ulWidth = (unsigned int)(gs_ulVideoWidth * fRatio * 2.0f);
+    ulHeight = (unsigned int)(gs_ulVideoHeight * fRatio);
     gs_stVideoPlace.lTop = (stViewAttrib.dwHeight - ulHeight) / 2;
     gs_stVideoPlace.lLeft = (stViewAttrib.dwWidth - ulWidth) / 2;
     gs_stVideoPlace.lBottom = gs_stVideoPlace.lTop + ulHeight;

@@ -4,9 +4,9 @@
 CServerSession *NET_g_poServerSession = NULL;
 
 /* 0x0054E610 */
-bool CServerPort::fn_bIsTimeToUpdate(unsigned long ulTime)
+bool CServerPort::fn_bIsTimeToUpdate(unsigned int ulTime)
 {
-    if (abs((long)(ulTime - m_ulLastUpdate)) >= m_ulPeriod)
+    if (abs((int)(ulTime - m_ulLastUpdate)) >= m_ulPeriod)
     {
         m_ulLastUpdate = ulTime;
         return true;
@@ -15,7 +15,7 @@ bool CServerPort::fn_bIsTimeToUpdate(unsigned long ulTime)
 }
 
 /* 0x0054E640 */
-CServerClient::CServerClient(unsigned long ulPlayer, const char *szName, CServerSession *po_Server, CWay *po_Way)
+CServerClient::CServerClient(unsigned int ulPlayer, const char *szName, CServerSession *po_Server, CWay *po_Way)
     : CClient(szName), m_poServer(po_Server), m_ulNumber(ulPlayer), m_poWay(po_Way)
 {
 }
@@ -26,7 +26,7 @@ CServerClient::~CServerClient()
 }
 
 /* 0x0054E7F0 */
-void CServerClient::fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits)
+void CServerClient::fv_vReceiveMessage(unsigned int ulType, CBitReader *po_Bits)
 {
     m_poServer->fn_poGetServerPort(ulType)->fv_vReceive(m_ulNumber, po_Bits);
 }
@@ -58,9 +58,9 @@ CServerSession::~CServerSession()
 }
 
 /* 0x0054EB10 */
-long CServerSession::fn_lGiveNumber(unsigned long ulPlayer)
+int CServerSession::fn_lGiveNumber(unsigned int ulPlayer)
 {
-    for (long i = 0; i < 4; i++)
+    for (int i = 0; i < 4; i++)
     {
         if (m_awClientOfPlayer[i] == -1)
         {
@@ -72,9 +72,9 @@ long CServerSession::fn_lGiveNumber(unsigned long ulPlayer)
 }
 
 /* 0x0054EB40 */
-void CServerSession::fn_vTakeNumberBack(unsigned long ulPlayer)
+void CServerSession::fn_vTakeNumberBack(unsigned int ulPlayer)
 {
-    for (long i = 0; i < 4; i++)
+    for (int i = 0; i < 4; i++)
     {
         if (m_awClientOfPlayer[i] == (short)ulPlayer)
         {
@@ -87,9 +87,9 @@ void CServerSession::fn_vTakeNumberBack(unsigned long ulPlayer)
 /* Rayman Arena, 0x0056E71D: the players there are have the first numbers, in their order */
 void CServerSession::fn_vShareNumbers(void)
 {
-    long lNb = 0;
+    int lNb = 0;
 
-    for (long i = 0; i < 4; i++)
+    for (int i = 0; i < 4; i++)
     {
         short wClient = m_awClientOfPlayer[i];
 
@@ -100,26 +100,26 @@ void CServerSession::fn_vShareNumbers(void)
 }
 
 /* 0x0054EB70 */
-CClient *CServerSession::fv_poNewClient(unsigned long ulPlayer, const char *szName)
+CClient *CServerSession::fv_poNewClient(unsigned int ulPlayer, const char *szName)
 {
     return new CServerClient(ulPlayer, szName, this, fn_poGetWay());
 }
 
 /* 0x0054EBF0 */
-void CServerSession::fv_vAddClient(unsigned long ulPlayer, const char *szName)
+void CServerSession::fv_vAddClient(unsigned int ulPlayer, const char *szName)
 {
     CSession::fv_vAddClient(ulPlayer, szName);
 
-    unsigned long ulNumber = fn_lGiveNumber(ulPlayer);
+    unsigned int ulNumber = fn_lGiveNumber(ulPlayer);
 
-    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+    for (CNetMap<unsigned int, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
         (*oIt).second->fv_vAddClient(ulPlayer, ulNumber);
 }
 
 /* 0x0054EC50 */
-void CServerSession::fv_vRemoveClient(unsigned long ulPlayer)
+void CServerSession::fv_vRemoveClient(unsigned int ulPlayer)
 {
-    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+    for (CNetMap<unsigned int, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
         (*oIt).second->fv_vRemoveClient(ulPlayer);
     fn_vTakeNumberBack(ulPlayer);
     CSession::fv_vRemoveClient(ulPlayer);
@@ -132,27 +132,27 @@ void CServerSession::fv_vConnectionLost(void)
 }
 
 /* 0x0054ECC0 */
-void CServerSession::fn_vAddServerPort(unsigned long ulType, CServerPort *po_Handler)
+void CServerSession::fn_vAddServerPort(unsigned int ulType, CServerPort *po_Handler)
 {
-    m_oPorts.insert(std::pair<const unsigned long, CServerPort *>(ulType, po_Handler));
+    m_oPorts.insert(std::pair<const unsigned int, CServerPort *>(ulType, po_Handler));
     po_Handler->fn_vSetPortID(ulType);
 }
 
 /* 0x0054ED80 */
-void CServerSession::fv_vUpdate(unsigned long ulTime, bool bSend)
+void CServerSession::fv_vUpdate(unsigned int ulTime, bool bSend)
 {
-    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+    for (CNetMap<unsigned int, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
     {
         if ((*oIt).second->fn_bIsTimeToUpdate(ulTime))
             (*oIt).second->fv_vUpdate(ulTime);
     }
-    for (CNetMap<unsigned long, CClient *>::iterator oIt2 = m_oClients.begin(); oIt2 != m_oClients.end(); ++oIt2)
+    for (CNetMap<unsigned int, CClient *>::iterator oIt2 = m_oClients.begin(); oIt2 != m_oClients.end(); ++oIt2)
         ((CServerClient *)(*oIt2).second)->fn_vSendMessages();
     CSession::fv_vUpdate(ulTime, bSend);
 }
 
 /* 0x0054EE10 */
-void CServerSession::fn_vSendUnreliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife)
+void CServerSession::fn_vSendUnreliable(unsigned int ulType, unsigned int ulPlayer, CBitWriter *po_Bits, unsigned int ulPriority, unsigned int ulLife)
 {
     tdstUnreliableMessage stMessage(ulType, po_Bits, ulPriority, ulLife);
 
@@ -162,7 +162,7 @@ void CServerSession::fn_vSendUnreliable(unsigned long ulType, unsigned long ulPl
     {
         bool bFirst = true;
 
-        for (CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
+        for (CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
         {
             if (bFirst)
                 bFirst = false;
@@ -182,7 +182,7 @@ void tdstUnreliableMessage::fn_vCopyBits(void)
 }
 
 /* 0x0054F040 */
-void CServerSession::fn_vSendReliable(unsigned long ulType, unsigned long ulPlayer, CBitWriter *po_Bits)
+void CServerSession::fn_vSendReliable(unsigned int ulType, unsigned int ulPlayer, CBitWriter *po_Bits)
 {
     tdstReliableMessage stMessage(ulType, po_Bits);
 
@@ -192,7 +192,7 @@ void CServerSession::fn_vSendReliable(unsigned long ulType, unsigned long ulPlay
     {
         bool bFirst = true;
 
-        for (CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
+        for (CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
         {
             if (bFirst)
                 bFirst = false;
@@ -206,9 +206,9 @@ void CServerSession::fn_vSendReliable(unsigned long ulType, unsigned long ulPlay
 }
 
 /* 0x0054F170 */
-CServerPort *CServerSession::fn_poGetServerPort(unsigned long ulType)
+CServerPort *CServerSession::fn_poGetServerPort(unsigned int ulType)
 {
-    CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.find(ulType);
+    CNetMap<unsigned int, CServerPort *>::iterator oIt = m_oPorts.find(ulType);
 
     if (oIt == m_oPorts.end())
         NET_fn_vThrowError("Unknown port ID received");
@@ -216,24 +216,24 @@ CServerPort *CServerSession::fn_poGetServerPort(unsigned long ulType)
 }
 
 /* 0x0054F1C0 */
-void CServerSession::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
+void CServerSession::fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits)
 {
     ((CServerClient *)CSession::fv_poGetClient(ulPlayer))->fn_vReadPacket(po_Bits);
 }
 
 /* 0x0054F1E0 */
-void CServerSession::fv_vAddAdministrator(unsigned long ulPlayer)
+void CServerSession::fv_vAddAdministrator(unsigned int ulPlayer)
 {
     CSession::fv_vAddClient(ulPlayer, "Administrator");
     m_ulAdministrator = ulPlayer;
-    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+    for (CNetMap<unsigned int, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
         (*oIt).second->fv_vAddAdministrator(ulPlayer);
 }
 
 /* 0x0054F230 */
-void CServerSession::fv_vRemoveAdministrator(unsigned long ulPlayer)
+void CServerSession::fv_vRemoveAdministrator(unsigned int ulPlayer)
 {
-    for (CNetMap<unsigned long, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
+    for (CNetMap<unsigned int, CServerPort *>::iterator oIt = m_oPorts.begin(); oIt != m_oPorts.end(); ++oIt)
         (*oIt).second->fv_vRemoveAdministrator(ulPlayer);
     m_ulAdministrator = 0;
     CSession::fv_vRemoveClient(ulPlayer);

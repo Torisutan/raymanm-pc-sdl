@@ -14,7 +14,7 @@
 
 #define C_FirstFreeValueForBlockWithoutFree ((char *)0XFFFFFFFF)
 
-#define C_TypeOfOverflowCheckKeyForBlockWithoutFree unsigned long
+#define C_TypeOfOverflowCheckKeyForBlockWithoutFree unsigned int
 
 #define C_ulOverflowCheckKey				(0XE123456E)
 

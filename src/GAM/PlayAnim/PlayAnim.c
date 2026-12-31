@@ -27,12 +27,12 @@ int g_bAnimConstantSpeed=FALSE;
 
 #include "GAM/PlayAnim/PlayAnim.h"
 
-unsigned long g_Randomhandle;
-unsigned long PLA_g_ulMaxOccupationOfSupObjHeap;
-unsigned long PLA_g_ulMaxOccupationOfChannels;
+unsigned int g_Randomhandle;
+unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
+unsigned int PLA_g_ulMaxOccupationOfChannels;
 
-static unsigned long PLA_g_ulNbAllocInSupObjHeap;
-static unsigned long PLA_g_ulCurrentPosInSupObjHeap;
+static unsigned int PLA_g_ulNbAllocInSupObjHeap;
+static unsigned int PLA_g_ulCurrentPosInSupObjHeap;
 static unsigned short PLA_g_a_wStateOfSupObjHeap[__PLA_NB_MAX_SUPOBJ__];
 
 static POS_tdxHandleToPosition  PLA_g_d_stMatrixHeap;
@@ -624,9 +624,9 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
     tdstA3dGENERAL *p_stCurrentA3dGENERAL;
     ACP_tdxBool bDidChangeState;
     double xAddFrames;
-    unsigned long ulAddFrames;
-    unsigned long ulAnimLength;
-    long lValue;
+    unsigned int ulAddFrames;
+    unsigned int ulAnimLength;
+    int lValue;
     double xCurrentFrame;
     tdxHandleToSubAnimInUse hSubAnimInUse;
     tdxHandleToSubAnimInUse hNextSubAnim;
@@ -673,7 +673,7 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
             else
                 xAddFrames = (double)(fn_uc3dDataGetFrameRate(h_Current3dData) * fn_ul3dDataGetTimeDelay(h_Current3dData)) * 0.001f;
             h_Current3dData->uwCurrentSynchroFrame += (unsigned short)MTH_M_xRealToLong(xAddFrames) - (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame);
-            ulAddFrames = (unsigned long)MTH_M_xRealToLong(xAddFrames);
+            ulAddFrames = (unsigned int)MTH_M_xRealToLong(xAddFrames);
             xAddFrames += (double)(ulAddFrames % p_stCurrentAnim->uwNumberOfFrames);
             xAddFrames -= (double)ulAddFrames;
             lValue = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - MTH_M_xRealToLong(1000.0f * xAddFrames / (double)h_Current3dData->ucFrameRate);
@@ -758,7 +758,7 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
 
             if (p_stCurrentState->h_NextState != NULL)
             {
-                ulAddFrames = (unsigned long)MTH_M_xRealToLong(xAddFrames);
+                ulAddFrames = (unsigned int)MTH_M_xRealToLong(xAddFrames);
                 xAddFrames += (double)(ulAddFrames % p_stCurrentAnim->uwNumberOfFrames);
                 xAddFrames -= (double)ulAddFrames;
             }
@@ -806,7 +806,7 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
                 else
                 {
                     hSubAnimInUse->xFrameNumber = fn_xRModulus(hSubAnimInUse->xFrameNumber, (double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames);
-                    ulAnimLength = (unsigned long)MTH_M_xRealToLong((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims) * 1000.0f);
+                    ulAnimLength = (unsigned int)MTH_M_xRealToLong((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims) * 1000.0f);
                     while (hSubAnimInUse->ulStartFrame + ulAnimLength <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
                         hSubAnimInUse->ulStartFrame += ulAnimLength;
                 }
@@ -814,7 +814,7 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
             else
             {
                     hSubAnimInUse->xFrameNumber = fn_xRModulus(hSubAnimInUse->xFrameNumber, (double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames);
-                    ulAnimLength = (unsigned long)MTH_M_xRealToLong((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims) * 1000.0f);
+                    ulAnimLength = (unsigned int)MTH_M_xRealToLong((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames / ((double)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims) * 1000.0f);
                     while (hSubAnimInUse->ulStartFrame + ulAnimLength <= g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
                         hSubAnimInUse->ulStartFrame += ulAnimLength;
             }
@@ -892,7 +892,7 @@ void PLA_fn_vComputeNextFrame(HIE_tdstSuperObject *p_stSuperObject)
 /* 0x00434060 */
 void PLA_fn_vInitMatrixHeap(void)
 {
-	unsigned long i;
+	unsigned int i;
 
 	for(i=0; i<__PLA_NB_MAX_SUPOBJ__ + 1; i++)
 	{
@@ -926,8 +926,8 @@ void PLA_fn_vInitSupObjHeap(void)
 		p_stSO++;
 	}
 
-	PLA_g_ulCurrentPosInSupObjHeap = 0L;
-	PLA_g_ulNbAllocInSupObjHeap = 0L;
+	PLA_g_ulCurrentPosInSupObjHeap = 0;
+	PLA_g_ulNbAllocInSupObjHeap = 0;
 }
 
 /* 0x00434100 */
@@ -951,8 +951,8 @@ void PLA_fn_vCreateAndInitHeaps(void)
     PLA_fn_vCreateSupObjHeap();
     PLA_fn_vInitMatrixHeap();
     PLA_fn_vInitSupObjHeap();
-    PLA_g_ulMaxOccupationOfSupObjHeap = 0L;
-    PLA_g_ulMaxOccupationOfChannels = 0L;
+    PLA_g_ulMaxOccupationOfSupObjHeap = 0;
+    PLA_g_ulMaxOccupationOfChannels = 0;
 }
 
 /* 0x00434190 */
@@ -962,7 +962,7 @@ HIE_tdstSuperObject* PLA_fn_hFindNextFreeSupObj(void)
 
     PLA_g_ulNbAllocInSupObjHeap++;
 
-    if (PLA_g_ulNbAllocInSupObjHeap >= 1024L)
+    if (PLA_g_ulNbAllocInSupObjHeap >= 1024)
     {
         p_stSO_Child = (HIE_tdstSuperObject*)PLA_g_d_stSupObjHeap + 1024;
     }
@@ -971,7 +971,7 @@ HIE_tdstSuperObject* PLA_fn_hFindNextFreeSupObj(void)
         while (PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] != 0)
         {
             PLA_g_ulCurrentPosInSupObjHeap++;
-            if (PLA_g_ulCurrentPosInSupObjHeap == 1024L)
+            if (PLA_g_ulCurrentPosInSupObjHeap == 1024)
                 PLA_g_ulCurrentPosInSupObjHeap = 0;
         }
         PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] = 1;
@@ -995,7 +995,7 @@ HIE_tdstSuperObject* PLA_fn_hFindNextFreeSupObj(void)
 /* 0x00434270 */
 void PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj)
 {
-	long lPos;
+	int lPos;
 
 	if (_hSupObj != HIE_fn_hGetElementFromSuperObjectTab(PLA_g_d_stSupObjHeap,__PLA_NB_MAX_SUPOBJ__))
 	{
@@ -1043,7 +1043,7 @@ void PLA_fn_vInitAllChildInHeapNewAnim(HIE_tdstSuperObject *p_stSuperObject,
     tdstElement3d               *p_stElt3d;
     tdstElement3d               *p_stStopElt3d;
     tdstAChannel       *p_stNewChannel;
-    unsigned long                ulNextChannelNumber;
+    unsigned int                 ulNextChannelNumber;
     tdstCouple                  *p_stNewCouples, *p_stOldCouples;
 
     CHN_tdxHandleToChannelArray  hChannelArray;
@@ -1074,7 +1074,7 @@ void PLA_fn_vInitAllChildInHeapNewAnim(HIE_tdstSuperObject *p_stSuperObject,
 
     if (p_stOldCouples != p_stNewCouples)
     {
-        unsigned long  i;
+        unsigned int   i;
 
         bHieChanged = TRUE;
         if (p_stOldCouples)
@@ -1290,7 +1290,7 @@ void PLA_fn_vDesInitAllChildOfCharacter(HIE_tdstSuperObject *p_stSuperObject,
 /* 0x00434A50 */
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdstSuperObject *_hSprObj)
 {
-    long lType;
+    int lType;
     HIE_tdstSuperObject *hChild;
 
     lType = _hSprObj->ulTypeOfLinkedObject;
@@ -1310,7 +1310,7 @@ extern unsigned char fn_ucActorIsDeformed(HIE_tdxHandleToSuperObject _hSprObj);
 /* 0x00434A90 */
 void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdxHandleToSuperObject _hSprObj)
 {
-	long i;
+	int i;
 	HIE_tdxHandleToSuperObject hChild;
 
 	if((fn_ulStandardGameGetCustomBitsSO(_hSprObj) & GAM_C_CustBitNeedModuleMatrices) || fn_ucActorIsDeformed(_hSprObj))
@@ -1320,18 +1320,18 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdxHandleToSuperObject _hSprO
 	}
 }
 
-extern tdxHandleToState fn_hMergeAnimForInterpolation(tdstAnim3d *p_stAnim, unsigned short uwFrame, tdxHandleToState h_WantedState, HIE_tdstSuperObject *p_stSuperObject, unsigned long ulNbFrame, MTH_tdxReal xNLParameter);
+extern tdxHandleToState fn_hMergeAnimForInterpolation(tdstAnim3d *p_stAnim, unsigned short uwFrame, tdxHandleToState h_WantedState, HIE_tdstSuperObject *p_stSuperObject, unsigned int ulNbFrame, MTH_tdxReal xNLParameter);
 /* 0x00434AD0 */
-ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleToState h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned long ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter)
+ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleToState h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter)
 {
     tdxHandleToState h_CurrentState;
     MS_tdxHandleTo3dData h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
     tdxHandleToState h_ResultState;
     tdxHandleToTransition h_Transition;
-    unsigned long ulForcedFrame;
+    unsigned int ulForcedFrame;
     double xForcedFrame;
     MTH_tdxReal xForcedTime;
-    long lNewStartTime;
+    int lNewStartTime;
 
     if ((h_WantedState == fn_h3dDataGetFirstStateOfAction(h_Current3dData)) && !_bForce)
         return TRUE;
@@ -1455,7 +1455,7 @@ ACP_tdxBool PLA_fn_bSetNewStateWithRandom(HIE_tdstSuperObject *p_stSuperObject,
     fn_v3dDataSetFlagModifState(h_Current3dData, TRUE);
 
     p_stNextAnim = fn_h3dDataGetWantedState(h_Current3dData)->p_stAnim;
-    uwFrameNumber = (unsigned char)RND_fn_lGetLongRandomValue((long)g_Randomhandle, 0,
+    uwFrameNumber = (unsigned char)RND_fn_lGetLongRandomValue((int)g_Randomhandle, 0,
                                                               p_stNextAnim->uwNumberOfFrames - 1);
     fn_v3dDataSetForcedFrame(h_Current3dData, uwFrameNumber);
     fn_v3dDataSetLastFrame(h_Current3dData, (short)(uwFrameNumber - 1));
@@ -1741,7 +1741,7 @@ void fn_vInitSwapInfo(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhy
 }
 
 /* 0x004355F0 */
-void fn_vCopyPointsInSwapInfo(stSwapInfo* p_stSwapInfo, long lNbPoints)
+void fn_vCopyPointsInSwapInfo(stSwapInfo* p_stSwapInfo, int lNbPoints)
 {
     memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPoints, lNbPoints * sizeof(MTH3D_tdstVector));
     p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals = p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPointsNormals;
@@ -1749,7 +1749,7 @@ void fn_vCopyPointsInSwapInfo(stSwapInfo* p_stSwapInfo, long lNbPoints)
 
 /* 0x00435640 */
 MTH3D_tdstVector g_a10000_stVectorAllocation[10000];
-void fn_vAllocVectors(long lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
+void fn_vAllocVectors(int lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
 {
     *pp_stVector = &g_a10000_stVectorAllocation[gulVectorAllocationIndex];
     gulVectorAllocationIndex += lNbVectors;
@@ -1771,7 +1771,7 @@ void fn_vSwapPhysicalObject(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp
 /* 0x004356A0 */
 void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void)
 {
-    unsigned long ulCount;
+    unsigned int ulCount;
 
     for (ulCount = 0; ulCount < gulSwapAllocationIndex; ulCount++)
     {
@@ -1847,7 +1847,7 @@ typedef struct
 tdstDeformationMatrices g_a32_stDeformationMatrices[32] = {0};
 
 /* 0x004357F0 */
-void fn_vDeformObject(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation *p_stDeformation, GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo)
+void fn_vDeformObject(GEO_tdstGeometricObject *p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation *p_stDeformation, GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo)
 {
     MAT_tdstTransformation stInverse;
     MAT_tdstTransformation stBorderMatrix;
@@ -1856,14 +1856,14 @@ void fn_vDeformObject(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVer
     MTH3D_tdstVector *p_stVector = &stVector;
     MTH3D_tdstVector *p_stResult = &stResult;
     MTH3D_tdstVector *p_stVectorInObject;
-    unsigned long ulIndex;
-    unsigned long ulIndex2;
+    unsigned int ulIndex;
+    unsigned int ulIndex2;
     MAT_tdstTransformation *p_stGlobalMatrix;
     tdstAChannel *p_stChannel;
     GEO_tdstDeformationVertex *p_stDeformationVertex;
     GEO_tdstDeformationInfluence *p_stDeformationInfluence;
-    long lInfluence;
-    unsigned long ulLink;
+    int lInfluence;
+    unsigned int ulLink;
     MTH_tdxReal xInfluence;
 
     p_stChannel = &gh_st3dData->hArrayOfChannels[(unsigned short)ulChannelNumber];
@@ -1933,7 +1933,7 @@ void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO)
     GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo;
     HIE_tdstSuperObject *p_stWorkSO;
     PO_tdstPhysicalObject **pp_stPhysicalObject;
-    long lNbVertices;
+    int lNbVertices;
     unsigned short uwCurrentChannel;
     unsigned int index;
     unsigned int Found;
@@ -2005,7 +2005,7 @@ void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO)
 }
 
 /* 0x00435C80 */
-tdxHandleToState fn_hMergeAnimForInterpolation(tdstAnim3d *p_stPreviousAnim, unsigned short uwPreviousFrame, tdxHandleToState h_WantedState, HIE_tdstSuperObject *p_stSuperObject, unsigned long ulNbFramesForIntermAnim, MTH_tdxReal xNLParameter)
+tdxHandleToState fn_hMergeAnimForInterpolation(tdstAnim3d *p_stPreviousAnim, unsigned short uwPreviousFrame, tdxHandleToState h_WantedState, HIE_tdstSuperObject *p_stSuperObject, unsigned int ulNbFramesForIntermAnim, MTH_tdxReal xNLParameter)
 {
     tdxHandleToState h_Result;
     tdstAnim3d *p_stNextAnim;

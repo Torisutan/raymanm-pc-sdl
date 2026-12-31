@@ -53,7 +53,7 @@ void clDataBin::fv_vPrintLong(ostream &r_oStream, int iIndent) const
 /* 0x00556D20 */
 void clDataBin::fv_vPrintShort(ostream &r_oStream) const
 {
-    long  lValue;
+    int   lValue;
     short wValue;
     char  cValue;
 
@@ -80,7 +80,7 @@ void clDataBin::fv_vPrintShort(ostream &r_oStream) const
 /* 0x00556E30 */
 void clDataBin::fv_vPrint(void)
 {
-    long  lValue;
+    int   lValue;
     short wValue;
     char  cValue;
 
@@ -96,7 +96,7 @@ void clDataBin::fv_vPrint(void)
         break;
     case 4:
         std::copy(begin(), begin() + sizeof(lValue), (char *)&lValue);
-        printf(" b%ld ", lValue);
+        printf(" b%d ", lValue);
         break;
     default:
         printf("... %d ...", size());

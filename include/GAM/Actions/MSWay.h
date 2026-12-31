@@ -7,7 +7,7 @@ typedef struct tdstMSWay_ * MS_tdxHandleToMSWay;
 typedef struct tdstMSWay_
 {
  WP_tdHandleOfGraph m_hPath ;
- long m_lIndex ;
+ int m_lIndex ;
  char m_bIsCircular;
 } tdstMSWay;
 #endif
@@ -19,22 +19,22 @@ typedef struct tdstMSWay_
 
 struct WP_tdstWayPoint_;
 struct WP_tdstGraph_;
-long MSWay_fn_lGetNumberWayPointInPath(MS_tdxHandleToMSWay hWay);
-long MSWay_fn_lGetCurrentIndexInPath(MS_tdxHandleToMSWay hWay);
-long MSWay_fn_lGetLastIndexInPath(MS_tdxHandleToMSWay hWay);
-long MSWay_fn_lGetFirstIndexInPath(MS_tdxHandleToMSWay hWay);
-long MSWay_fn_lSetCurrentIndexInPath(MS_tdxHandleToMSWay hWay, long _lIndex);
-long MSWay_fn_lIncrementCurrentIndexInPath(MS_tdxHandleToMSWay hWay, int iStep);
+int MSWay_fn_lGetNumberWayPointInPath(MS_tdxHandleToMSWay hWay);
+int MSWay_fn_lGetCurrentIndexInPath(MS_tdxHandleToMSWay hWay);
+int MSWay_fn_lGetLastIndexInPath(MS_tdxHandleToMSWay hWay);
+int MSWay_fn_lGetFirstIndexInPath(MS_tdxHandleToMSWay hWay);
+int MSWay_fn_lSetCurrentIndexInPath(MS_tdxHandleToMSWay hWay, int _lIndex);
+int MSWay_fn_lIncrementCurrentIndexInPath(MS_tdxHandleToMSWay hWay, int iStep);
 struct WP_tdstWayPoint_ * MSWay_fn_hGetWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
-long  MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ * _hWayPoint);
-unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
-long MSWay_fn_lGetWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
-long MSWay_fn_lChangeWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, long lWeight);
-long MSWay_fn_lChangeCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, unsigned long ulNewCaps, long lValue);
+int   MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ * _hWayPoint);
+unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
+int MSWay_fn_lGetWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
+int MSWay_fn_lChangeWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, int lWeight);
+int MSWay_fn_lChangeCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, unsigned int ulNewCaps, int lValue);
 
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern unsigned long fn_ulMSWaySizeOf();
+extern unsigned int fn_ulMSWaySizeOf();
 extern void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToMSWay fn_h_MSWayRealAlloc();
 extern void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject);

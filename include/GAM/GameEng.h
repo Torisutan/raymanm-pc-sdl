@@ -35,7 +35,7 @@ extern void fn_vDestructAllFatherSonLinks(void);
 
 extern void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSuperObj,ACP_tdxBool bForcedActivity);
 
-extern long GAM_fn_lGetNbPersoActive();
+extern int GAM_fn_lGetNbPersoActive();
 extern unsigned char GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj);
 
 struct HIE_tdstSuperObject_;

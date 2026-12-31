@@ -9,7 +9,7 @@ typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn
 {
 	struct CINE_tdstCineActor_ * hFirstElementDyn;
 	struct CINE_tdstCineActor_ * hLastElementDyn;
-	long lNumberOfElementsDyn;
+	int lNumberOfElementsDyn;
 } LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn;
 
 typedef struct CINE_tdstCine_
@@ -19,7 +19,7 @@ typedef struct CINE_tdstCine_
 	struct CINE_tdstCine_ * hPrevBrotherDyn;
 	struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn * hFatherDyn;
 	unsigned char bPlaying;
-	long lGenerateEvent;
+	int lGenerateEvent;
 	char szName[255];
 } CINE_tdstCine;
 
@@ -31,13 +31,13 @@ struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn
 {
 	struct CINE_tdstChannelLink_ * hFirstElementDyn;
 	struct CINE_tdstChannelLink_ * hLastElementDyn;
-	long lNumberOfElementsDyn;
+	int lNumberOfElementsDyn;
 };
 
 typedef struct CINE_tdstChannelLink_
 {
 	struct HIE_tdstSuperObject_ * hSPOLinked;
-	long lIndexOfChannel;
+	int lIndexOfChannel;
 	struct CINE_tdstChannelLink_ * hNextBrotherDyn;
 	struct CINE_tdstChannelLink_ * hPrevBrotherDyn;
 	struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn * hFatherDyn;
@@ -105,6 +105,6 @@ void fn_vSetDistanceActMax(float xDistACT);
 float fn_xGetDistanceActMin(void);
 float fn_xGetDistanceActMax(void);
 void fn_vInitRecherchePerso(void);
-long fn_lIsCharacterMaskedForResearch(struct HIE_tdstSuperObject_ *hCharacter);
+int fn_lIsCharacterMaskedForResearch(struct HIE_tdstSuperObject_ *hCharacter);
 
 #endif

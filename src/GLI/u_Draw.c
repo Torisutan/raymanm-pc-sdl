@@ -36,7 +36,7 @@ unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
     float a4_a4_xCorner[4][4];
     float a4_a2_xUV[4][2];
     double xAlpha;
-    long lSavedFog;
+    int lSavedFog;
 
     p_stVptAttr = (struct GLD_tdstViewportAttributes_ *)p_stVpt;
     hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)hCamSector);
@@ -109,16 +109,16 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
 }
 
 extern MAT_tdstTransformation GLI_g_stInverseCameraMatrix; /* 0x0084B5A0 */
-extern unsigned long GLI_g_ulNbSpriteVertices;           /* 0x008475AC */
+extern unsigned int GLI_g_ulNbSpriteVertices;            /* 0x008475AC */
 extern GLI_tdstSpriteVertex GLI_g_a_stSpriteVertex[4000]; /* 0x008475A8 */
 
 /* 0x0041CD60 */
-long GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulPriority)
+int GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int ulPriority)
 {
     MTH3D_tdstVector stUp;
     MTH3D_tdstVector stRight;
-    unsigned long ulSpriteColor;
-    unsigned long lSavedMask = GLI_BIG_GLOBALS->lDrawModeMask;
+    unsigned int ulSpriteColor;
+    unsigned int lSavedMask = GLI_BIG_GLOBALS->lDrawModeMask;
 
     g_bTakeCareOfAnimationCoordination = 1;
     g_bOneShotAnim = 1;
@@ -164,7 +164,7 @@ long GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, struct GLI_t
     return g_bHasTextureAnimationFinished;
 }
 
-unsigned long GLI_g_ulFogColor = 0;              /* 0x00611258 */
+unsigned int GLI_g_ulFogColor = 0;               /* 0x00611258 */
 
 /* 0x0041D0D0 */
 void GLI_vSetFogParams(struct tdstFogParams_ *p_stFog)
@@ -237,7 +237,7 @@ void GLI_fn_vRefreshFogParams(void)
 void GLI_fn_vEnableZWrite(void);
 
 /* 0x0041D3F0 */
-long GLI_fn_lBeginWrite(void)
+int GLI_fn_lBeginWrite(void)
 {
     GLI_fn_vEnableZWrite();
     return 1;

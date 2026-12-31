@@ -207,7 +207,7 @@ clMessage *clConnectElem::fn_poReceiveByUDP(void)
 {
     int            iPeerTime;
     int            iOwnTime;
-    unsigned long  ulAddress;
+    unsigned int   ulAddress;
     unsigned short uwPort;
     clMessage     *po_Message;
 

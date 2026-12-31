@@ -54,34 +54,34 @@
 #define REGRESS_C_ulGather  30000         /* ms the start of a LAN game takes at most, and counts as */
 #define REGRESS_C_ulAbsent  100000        /* ms of real time after which an instance is taken for lost */
 #define REGRESS_C_lMaxPackets 512
-#define REGRESS_C_ulFnv     0x811C9DC5UL
+#define REGRESS_C_ulFnv     0x811C9DC5U
 
 typedef struct REGRESS_tdstLine_
 {
-    unsigned long ulFirst, ulLast;
+    unsigned int  ulFirst, ulLast;
     int           iNbKeys;                /* 0: the cursor, or one of the two below */
     int           bPlace, bEnd;
     MTH3D_tdstVector stPlace;
     int           a_iKey[8];              /* scan code, 256 = left mouse button */
-    long          lX, lY;
+    int           lX, lY;
 } REGRESS_tdstLine;
 
 static int              gs_iActive = -1;  /* -1: the environment is not read yet */
 static FILE            *gs_p_stOut;
 static REGRESS_tdstLine gs_a_stLine[REGRESS_C_lMaxLines];
 static int              gs_iNbLines;
-static unsigned long    gs_a_ulShot[REGRESS_C_lMaxShots];
+static unsigned int     gs_a_ulShot[REGRESS_C_lMaxShots];
 static int              gs_iNbShots;
-static unsigned long    gs_ulFrame, gs_ulNbFrames = 3600;
-static unsigned long    gs_ulPolls, gs_ulWaited;
-static unsigned long    gs_ulRand = 1;
-static unsigned long    gs_ulDump;
+static unsigned int     gs_ulFrame, gs_ulNbFrames = 3600;
+static unsigned int     gs_ulPolls, gs_ulWaited;
+static unsigned int     gs_ulRand = 1;
+static unsigned int     gs_ulDump;
 static char            *gs_szLevel;                         /* the levels still to come */
-static unsigned long    gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
+static unsigned int     gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
 
 static int              gs_bNetFar;                         /* the other instances are on other computers */
 static int              gs_iNet, gs_iNbNet;                 /* RM_REGRESS_NET; 0 instances: no LAN game */
-static unsigned long    gs_ulGroup;
+static unsigned int     gs_ulGroup;
 static int              gs_bNetMenu;                        /* the menu opens and joins the LAN game: turns from the start */
 static int              gs_bSession;                        /* all instances are there */
 static SDL_AtomicInt   *gs_p_stInTurn;                      /* shared: instances that take turns, a bit each */
@@ -90,13 +90,13 @@ typedef struct REGRESS_tdstPacket_
 {
     char         *p_cData;                /* NULL: free */
     int           iSize, iAddressSize;
-    unsigned long ulSocket, ulTime;       /* when it arrives */
+    unsigned int  ulSocket, ulTime;       /* when it arrives */
     char          a_cAddress[32];
 } REGRESS_tdstPacket;
 
 static int              gs_bLine;                           /* RM_REGRESS_LINE */
-static unsigned long    gs_ulDelay, gs_ulJitter, gs_ulLoss, gs_ulCutFirst, gs_ulCutLast;
-static unsigned long    gs_ulLineRand = 1;
+static unsigned int     gs_ulDelay, gs_ulJitter, gs_ulLoss, gs_ulCutFirst, gs_ulCutLast;
+static unsigned int     gs_ulLineRand = 1;
 static REGRESS_tdstPacket gs_a_stPacket[REGRESS_C_lMaxPackets];
 
 static const struct { const char *szName; int iCode; } gs_a_stKey[] = {
@@ -122,24 +122,24 @@ static void fn_vReadLine(char *szLine)
         szLine += 2;
     }
     memset(p_stLine, 0, sizeof(*p_stLine));
-    if (sscanf(szLine, "%lu =%f_%f_%f", &p_stLine->ulFirst, &p_stLine->stPlace.xX, &p_stLine->stPlace.xY, &p_stLine->stPlace.xZ) == 4)
+    if (sscanf(szLine, "%u =%f_%f_%f", &p_stLine->ulFirst, &p_stLine->stPlace.xX, &p_stLine->stPlace.xY, &p_stLine->stPlace.xZ) == 4)
     {
         p_stLine->bPlace = 1;
         gs_iNbLines++;
         return;
     }
-    if (sscanf(szLine, "%lu %199s", &p_stLine->ulFirst, szKeys) == 2 && strcmp(szKeys, "END") == 0)
+    if (sscanf(szLine, "%u %199s", &p_stLine->ulFirst, szKeys) == 2 && strcmp(szKeys, "END") == 0)
     {
         p_stLine->bEnd = 1;
         gs_iNbLines++;
         return;
     }
-    if (sscanf(szLine, "%lu @%ld_%ld", &p_stLine->ulFirst, &p_stLine->lX, &p_stLine->lY) == 3)
+    if (sscanf(szLine, "%u @%d_%d", &p_stLine->ulFirst, &p_stLine->lX, &p_stLine->lY) == 3)
     {
         gs_iNbLines++;
         return;
     }
-    if (sscanf(szLine, "%lu %lu %199s", &p_stLine->ulFirst, &p_stLine->ulLast, szKeys) != 3)
+    if (sscanf(szLine, "%u %u %199s", &p_stLine->ulFirst, &p_stLine->ulLast, szKeys) != 3)
         return;
     for (szTok = strtok(szKeys, ","); szTok != NULL && p_stLine->iNbKeys < 8; szTok = strtok(NULL, ","))
     {
@@ -185,7 +185,7 @@ int REGRESS_fn_bActive(void)
         gs_ulGroup = strtoul(sz, NULL, 10) & 0xFFFF;
     if ((sz = getenv("RM_REGRESS_LINE")) != NULL)
     {
-        gs_bLine = sscanf(sz, "%lu %lu %lu %lu %lu", &gs_ulDelay, &gs_ulJitter, &gs_ulLoss, &gs_ulCutFirst, &gs_ulCutLast) >= 3;
+        gs_bLine = sscanf(sz, "%u %u %u %u %u", &gs_ulDelay, &gs_ulJitter, &gs_ulLoss, &gs_ulCutFirst, &gs_ulCutLast) >= 3;
         gs_ulLineRand = gs_iNet + 1;
     }
     if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
@@ -212,7 +212,7 @@ int REGRESS_fn_bActive(void)
     return 1;
 }
 
-unsigned long REGRESS_fn_ulFrame(void)
+unsigned int REGRESS_fn_ulFrame(void)
 {
     return gs_ulFrame;
 }
@@ -220,7 +220,7 @@ unsigned long REGRESS_fn_ulFrame(void)
 void REGRESS_fn_vGetInput(REGRESS_tdstInput *p_stInput)
 {
     REGRESS_tdstLine *p_stLine;
-    unsigned long ulFrame = gs_ulFrame - (gs_ulLastChange - gs_ulFirstChange);
+    unsigned int ulFrame = gs_ulFrame - (gs_ulLastChange - gs_ulFirstChange);
     int i;
 
     memset(p_stInput, 0, sizeof(*p_stInput));
@@ -258,7 +258,7 @@ int REGRESS_fn_bShot(void)
 
 /* ---- clock and random numbers ---- */
 
-unsigned long REGRESS_fn_ulClock(int bPoll)
+unsigned int REGRESS_fn_ulClock(int bPoll)
 {
     if ((bPoll == 1 || (bPoll == 2 && !gs_bSession)) && ++gs_ulPolls > REGRESS_C_ulPolls)
         gs_ulWaited++;
@@ -267,24 +267,24 @@ unsigned long REGRESS_fn_ulClock(int bPoll)
 
 int REGRESS_fn_iRand(void)
 {
-    gs_ulRand = (gs_ulRand * 214013UL + 2531011UL) & 0xFFFFFFFFUL;
+    gs_ulRand = (gs_ulRand * 214013U + 2531011U) & 0xFFFFFFFFU;
     return (int)((gs_ulRand >> 16) & 0x7FFF);
 }
 
 /* ---- state hash ---- */
 
-static unsigned long gs_ulHash;
+static unsigned int gs_ulHash;
 
-static void fn_vDigest(unsigned long *p_ulDigest, const void *p_vData, unsigned long ulSize)
+static void fn_vDigest(unsigned int *p_ulDigest, const void *p_vData, unsigned int ulSize)
 {
     const unsigned char *p_ucData = (const unsigned char *)p_vData;
 
     for (; ulSize != 0; ulSize--, p_ucData++)
-        *p_ulDigest = ((*p_ulDigest ^ *p_ucData) * 0x01000193UL) & 0xFFFFFFFFUL;
+        *p_ulDigest = ((*p_ulDigest ^ *p_ucData) * 0x01000193U) & 0xFFFFFFFFU;
 }
 
 /* 32-bit integers of the engine: the same four bytes on every target */
-static void fn_vDigestLong(unsigned long *p_ulDigest, unsigned long ulValue)
+static void fn_vDigestLong(unsigned int *p_ulDigest, unsigned int ulValue)
 {
     unsigned char a_ucValue[4];
 
@@ -295,15 +295,15 @@ static void fn_vDigestLong(unsigned long *p_ulDigest, unsigned long ulValue)
     fn_vDigest(p_ulDigest, a_ucValue, 4);
 }
 
-static void fn_vAdd(const char *szName, unsigned long ulDigest)
+static void fn_vAdd(const char *szName, unsigned int ulDigest)
 {
     fn_vDigestLong(&gs_ulHash, ulDigest);
-    fprintf(gs_p_stOut, " %s=%08lx", szName, ulDigest);
+    fprintf(gs_p_stOut, " %s=%08x", szName, ulDigest);
 }
 
-static void fn_vDigestMatrix(unsigned long *p_ulDigest, const MAT_tdstTransformation *p_stMatrix)
+static void fn_vDigestMatrix(unsigned int *p_ulDigest, const MAT_tdstTransformation *p_stMatrix)
 {
-    fn_vDigestLong(p_ulDigest, (unsigned long)p_stMatrix->eType);
+    fn_vDigestLong(p_ulDigest, (unsigned int)p_stMatrix->eType);
     fn_vDigest(p_ulDigest, &p_stMatrix->stTransformMatrix, sizeof(p_stMatrix->stTransformMatrix));
 }
 
@@ -318,7 +318,7 @@ static AI_tdstMind *fn_p_stMindWithDsgVar(tdstEngineObject *p_stObject)
 }
 
 /* 0: a type that is not compared (pointers, arrays) */
-static unsigned long fn_ulDsgVarSize(AI_tdstMind *p_stMind, unsigned long ulVar)
+static unsigned int fn_ulDsgVarSize(AI_tdstMind *p_stMind, unsigned int ulVar)
 {
     switch (M_GetDsgVarType(p_stMind, ulVar))
     {
@@ -342,19 +342,19 @@ static unsigned long fn_ulDsgVarSize(AI_tdstMind *p_stMind, unsigned long ulVar)
 }
 
 /* standard game values and the scalar designer variables (no pointers, no arrays) of one actor */
-static void fn_vDigestActor(HIE_tdstSuperObject *p_stActor, unsigned long *p_ulGame, unsigned long *p_ulDsg)
+static void fn_vDigestActor(HIE_tdstSuperObject *p_stActor, unsigned int *p_ulGame, unsigned int *p_ulDsg)
 {
     tdstEngineObject *p_stObject;
     MS_tdxHandleToStandardGame h_StdGame;
     AI_tdstMind *p_stMind;
-    unsigned long i;
+    unsigned int i;
 
     if (p_stActor->ulTypeOfLinkedObject != HIE_C_ulActor || p_stActor->hLinkedObject.p_Void == NULL)
         return;
     p_stObject = (tdstEngineObject *)p_stActor->hLinkedObject.p_Void;
     if ((h_StdGame = p_stObject->h_StandardGame) != NULL)
     {
-        fn_vDigestLong(p_ulGame, (unsigned long)h_StdGame->otObjectPersonalType);
+        fn_vDigestLong(p_ulGame, (unsigned int)h_StdGame->otObjectPersonalType);
         fn_vDigestLong(p_ulGame, h_StdGame->ubf32Capabilities);
         fn_vDigestLong(p_ulGame, h_StdGame->ulCustomBits);
         fn_vDigestLong(p_ulGame, h_StdGame->ulAICustomBits);
@@ -362,8 +362,8 @@ static void fn_vDigestActor(HIE_tdstSuperObject *p_stActor, unsigned long *p_ulG
         fn_vDigest(p_ulGame, &h_StdGame->ucHitPointsMax, 1);
         fn_vDigest(p_ulGame, &h_StdGame->ucMiscFlags, 1);
         fn_vDigest(p_ulGame, h_StdGame->a_xCustomFloats, sizeof(h_StdGame->a_xCustomFloats));
-        fn_vDigestLong(p_ulGame, (unsigned long)h_StdGame->a_lCustomLongs[0]);
-        fn_vDigestLong(p_ulGame, (unsigned long)h_StdGame->a_lCustomLongs[1]);
+        fn_vDigestLong(p_ulGame, (unsigned int)h_StdGame->a_lCustomLongs[0]);
+        fn_vDigestLong(p_ulGame, (unsigned int)h_StdGame->a_lCustomLongs[1]);
     }
     if ((p_stMind = fn_p_stMindWithDsgVar(p_stObject)) != NULL)
         for (i = 0; i < M_GetDsgVar(p_stMind)->ucNbDsgVar; i++)
@@ -374,20 +374,20 @@ static void fn_vHashFrame(void)
 {
     tdstEngineStructure *p_stEng = &g_stEngineStructure;
     HIE_tdstSuperObject *p_stChild;
-    unsigned long i, ulNbActors = 0;
-    unsigned long ulEngine = REGRESS_C_ulFnv, ulTimer = REGRESS_C_ulFnv, ulCamera = REGRESS_C_ulFnv;
-    unsigned long ulMatrix = REGRESS_C_ulFnv, ulGame = REGRESS_C_ulFnv, ulDsg = REGRESS_C_ulFnv;
-    unsigned long ulPlayers = REGRESS_C_ulFnv, ulRandom = REGRESS_C_ulFnv;
+    unsigned int i, ulNbActors = 0;
+    unsigned int ulEngine = REGRESS_C_ulFnv, ulTimer = REGRESS_C_ulFnv, ulCamera = REGRESS_C_ulFnv;
+    unsigned int ulMatrix = REGRESS_C_ulFnv, ulGame = REGRESS_C_ulFnv, ulDsg = REGRESS_C_ulFnv;
+    unsigned int ulPlayers = REGRESS_C_ulFnv, ulRandom = REGRESS_C_ulFnv;
 
     gs_ulHash = REGRESS_C_ulFnv;
-    fprintf(gs_p_stOut, "%lu mode=%u lvl=%s", gs_ulFrame - 1, (unsigned)p_stEng->eEngineMode,
+    fprintf(gs_p_stOut, "%u mode=%u lvl=%s", gs_ulFrame - 1, (unsigned)p_stEng->eEngineMode,
             p_stEng->szLevelName[0] != 0 ? p_stEng->szLevelName : "-");
-    fn_vDigestLong(&ulEngine, (unsigned long)p_stEng->eEngineMode);
+    fn_vDigestLong(&ulEngine, (unsigned int)p_stEng->eEngineMode);
     fn_vDigest(&ulEngine, p_stEng->szLevelName, strlen(p_stEng->szLevelName));
     fn_vDigest(&ulEngine, p_stEng->szNextLevelName, strlen(p_stEng->szNextLevelName));
-    fn_vDigestLong(&ulEngine, (unsigned long)p_stEng->eInputMode);
+    fn_vDigestLong(&ulEngine, (unsigned int)p_stEng->eInputMode);
     fn_vDigestLong(&ulEngine, p_stEng->ulDisplayMode);
-    fn_vDigestLong(&ulEngine, (unsigned long)p_stEng->lSubMapNumber);
+    fn_vDigestLong(&ulEngine, (unsigned int)p_stEng->lSubMapNumber);
     fn_vDigestLong(&ulEngine, p_stEng->ucNumberOfPlayersInMultiMode);
     fn_vDigestLong(&ulEngine, p_stEng->bEngineIsInPaused);
     fn_vDigestLong(&ulEngine, p_stEng->ucCurrentLevel);
@@ -427,10 +427,10 @@ static void fn_vHashFrame(void)
         fn_vAdd("game", ulGame);
         fn_vAdd("dsg", ulDsg);
     }
-    fprintf(gs_p_stOut, " hash=%08lx\n", gs_ulHash);
+    fprintf(gs_p_stOut, " hash=%08x\n", gs_ulHash);
 }
 
-static long fn_lComport(struct tdstIntelligence_ *p_stIntelligence)
+static int fn_lComport(struct tdstIntelligence_ *p_stIntelligence)
 {
     if (p_stIntelligence == NULL || p_stIntelligence->p_stCurrentComport == NULL || p_stIntelligence->p_p_stScriptAI == NULL
         || *p_stIntelligence->p_p_stScriptAI == NULL)
@@ -443,9 +443,9 @@ static void fn_vDumpFrame(void)
 {
     HIE_tdstSuperObject *p_stChild;
     tdstEngineObject    *p_stObject;
-    const unsigned long *p_ulValue;
+    const unsigned int  *p_ulValue;
     AI_tdstMind         *p_stMind;
-    unsigned long        i, j, ulNumber = 0;
+    unsigned int         i, j, ulNumber = 0;
 
     if (g_stEngineStructure.eEngineMode != EM_ModePlaying || gp_stDynamicWorld == NULL)
         return;
@@ -454,25 +454,25 @@ static void fn_vDumpFrame(void)
         p_stObject = (tdstEngineObject *)p_stChild->hLinkedObject.p_Void;
         if (p_stChild->ulTypeOfLinkedObject != HIE_C_ulActor || p_stObject == NULL || p_stChild->hGlobalMatrix == NULL)
             continue;
-        fprintf(gs_p_stOut, "# %lu %ld", ulNumber, p_stObject->h_StandardGame != NULL ? (long)p_stObject->h_StandardGame->otObjectPersonalType : -1L);
-        p_ulValue = (const unsigned long *)&p_stChild->hGlobalMatrix->stTransformMatrix;
+        fprintf(gs_p_stOut, "# %u %d", ulNumber, p_stObject->h_StandardGame != NULL ? (int)p_stObject->h_StandardGame->otObjectPersonalType : -1);
+        p_ulValue = (const unsigned int *)&p_stChild->hGlobalMatrix->stTransformMatrix;
         for (i = 0; i < sizeof(p_stChild->hGlobalMatrix->stTransformMatrix) / 4; i++)
-            fprintf(gs_p_stOut, " %08lx", p_ulValue[i]);
+            fprintf(gs_p_stOut, " %08x", p_ulValue[i]);
         fprintf(gs_p_stOut, "\n");
         if (p_stObject->h_StandardGame != NULL)
-            fprintf(gs_p_stOut, "#g %lu %08lx %08lx %08lx %u %u %02x %08lx %08lx\n", ulNumber,
-                    (unsigned long)p_stObject->h_StandardGame->ubf32Capabilities, (unsigned long)p_stObject->h_StandardGame->ulCustomBits,
-                    (unsigned long)p_stObject->h_StandardGame->ulAICustomBits,
+            fprintf(gs_p_stOut, "#g %u %08x %08x %08x %u %u %02x %08x %08x\n", ulNumber,
+                    (unsigned int)p_stObject->h_StandardGame->ubf32Capabilities, (unsigned int)p_stObject->h_StandardGame->ulCustomBits,
+                    (unsigned int)p_stObject->h_StandardGame->ulAICustomBits,
                     p_stObject->h_StandardGame->ucHitPoints, p_stObject->h_StandardGame->ucHitPointsMax,
-                    p_stObject->h_StandardGame->ucMiscFlags, (unsigned long)p_stObject->h_StandardGame->a_lCustomLongs[0],
-                    (unsigned long)p_stObject->h_StandardGame->a_lCustomLongs[1]);
+                    p_stObject->h_StandardGame->ucMiscFlags, (unsigned int)p_stObject->h_StandardGame->a_lCustomLongs[0],
+                    (unsigned int)p_stObject->h_StandardGame->a_lCustomLongs[1]);
         if ((p_stMind = fn_p_stMindWithDsgVar(p_stObject)) == NULL)
             continue;
-        fprintf(gs_p_stOut, "#c %lu %ld %ld\n", ulNumber, fn_lComport(p_stMind->p_stIntelligence), fn_lComport(p_stMind->p_stReflex));
+        fprintf(gs_p_stOut, "#c %u %d %d\n", ulNumber, fn_lComport(p_stMind->p_stIntelligence), fn_lComport(p_stMind->p_stReflex));
         for (i = 0; i < M_GetDsgVar(p_stMind)->ucNbDsgVar; i++)
             if (fn_ulDsgVarSize(p_stMind, i) != 0)
             {
-                fprintf(gs_p_stOut, "#v %lu %lu %lu ", ulNumber, i, (unsigned long)M_GetDsgVarType(p_stMind, i));
+                fprintf(gs_p_stOut, "#v %u %u %u ", ulNumber, i, (unsigned int)M_GetDsgVarType(p_stMind, i));
                 for (j = 0; j < fn_ulDsgVarSize(p_stMind, i); j++)
                     fprintf(gs_p_stOut, "%02x", (unsigned char)M_GetDsgVarAddr(p_stMind, i)[j]);
                 fprintf(gs_p_stOut, "\n");
@@ -481,9 +481,9 @@ static void fn_vDumpFrame(void)
             {
                 tdstArray *p_stArray = (tdstArray *)M_GetDsgVarAddr(p_stMind, i);
 
-                fprintf(gs_p_stOut, "#a %lu %lu", ulNumber, i);
+                fprintf(gs_p_stOut, "#a %u %u", ulNumber, i);
                 for (j = 0; j < M_ARRAY_SIZE(p_stArray); j++)
-                    fprintf(gs_p_stOut, " %ld", *(long *)M_ARRAY_ELEMENT(p_stArray, j));
+                    fprintf(gs_p_stOut, " %d", *(int *)M_ARRAY_ELEMENT(p_stArray, j));
                 fprintf(gs_p_stOut, "\n");
             }
     }
@@ -517,9 +517,9 @@ static void fn_vNextLevel(void)
 
 /* ---- LAN game ---- */
 
-unsigned long REGRESS_fn_ulNetAddress(void)
+unsigned int REGRESS_fn_ulNetAddress(void)
 {
-    return gs_iNbNet != 0 && !gs_bNetFar ? 0x7F | (gs_ulGroup >> 8 << 8) | ((gs_ulGroup & 0xFF) << 16) | ((unsigned long)(gs_iNet + 2) << 24) : 0;
+    return gs_iNbNet != 0 && !gs_bNetFar ? 0x7F | (gs_ulGroup >> 8 << 8) | ((gs_ulGroup & 0xFF) << 16) | ((unsigned int)(gs_iNet + 2) << 24) : 0;
 }
 
 static void fn_vNetFail(const char *szText)
@@ -554,9 +554,9 @@ void REGRESS_fn_vWaitForOthers(void)
     fn_vWaitTurn();
 }
 
-int REGRESS_fn_bOtherGroup(unsigned long ulAddress)
+int REGRESS_fn_bOtherGroup(unsigned int ulAddress)
 {
-    unsigned long ulOwn = REGRESS_fn_ulNetAddress();
+    unsigned int ulOwn = REGRESS_fn_ulNetAddress();
 
     return ulOwn != 0 && (ulAddress & 0xFFFFFF) != 0x7F && (ulAddress & 0xFFFFFF) != (ulOwn & 0xFFFFFF);
 }
@@ -572,15 +572,15 @@ int REGRESS_fn_bLineCut(void)
 }
 
 /* numbers of its own: the game's do not change with the line */
-static unsigned long fn_ulLineRand(unsigned long ulNb)
+static unsigned int fn_ulLineRand(unsigned int ulNb)
 {
-    gs_ulLineRand = (gs_ulLineRand * 1103515245UL + 12345UL) & 0x7FFFFFFFUL;
+    gs_ulLineRand = (gs_ulLineRand * 1103515245U + 12345U) & 0x7FFFFFFFU;
     return (gs_ulLineRand >> 8) % ulNb;
 }
 
-void REGRESS_fn_vPutPacket(unsigned long ulSocket, const char *p_cData, int iSize, const void *p_vAddress, int iAddressSize)
+void REGRESS_fn_vPutPacket(unsigned int ulSocket, const char *p_cData, int iSize, const void *p_vAddress, int iAddressSize)
 {
-    unsigned long       ulLost = fn_ulLineRand(1000), ulLate = fn_ulLineRand(gs_ulJitter + 1);
+    unsigned int        ulLost = fn_ulLineRand(1000), ulLate = fn_ulLineRand(gs_ulJitter + 1);
     REGRESS_tdstPacket *p_stPacket;
 
     if (REGRESS_fn_bLineCut() || ulLost < gs_ulLoss)
@@ -598,7 +598,7 @@ void REGRESS_fn_vPutPacket(unsigned long ulSocket, const char *p_cData, int iSiz
     p_stPacket->ulTime = REGRESS_fn_ulClock(0) + gs_ulDelay + ulLate;
 }
 
-int REGRESS_fn_iGetPacket(unsigned long ulSocket, char *p_cData, int iSize, void *p_vAddress)
+int REGRESS_fn_iGetPacket(unsigned int ulSocket, char *p_cData, int iSize, void *p_vAddress)
 {
     REGRESS_tdstPacket *p_stPacket, *p_stFirst = NULL;
 
@@ -625,7 +625,7 @@ static void fn_vLeaveTurns(void)
     fn_vPassTurn();
 }
 
-static void fn_vPipelineInteger(char *szName, long lValue)
+static void fn_vPipelineInteger(char *szName, int lValue)
 {
     tdstGetSetParam stParam;
 
@@ -638,7 +638,7 @@ static void fn_vPipelineInteger(char *szName, long lValue)
 /* the turns begin when everybody is there; until then each one goes on answering the others */
 static void fn_vWaitForAll(int bUpdate)
 {
-    unsigned long ulWait;
+    unsigned int ulWait;
 
     SDL_AddAtomicInt(gs_p_stInTurn, 1 << gs_iNet);
     for (ulWait = 0; SDL_GetAtomicInt(gs_p_stInTurn) != (1 << gs_iNbNet) - 1; ulWait += 10)
@@ -677,7 +677,7 @@ static void fn_vStartNet(void)
 
     HMU_fn_vSetActualTempMemoryBlock(E_ucHMUFixTempMemoryBlock);
     NET_fn_vSetMode(3);
-    sprintf(szGame, "Regress%lu", gs_ulGroup); /* a broadcast reaches the other groups too */
+    sprintf(szGame, "Regress%u", gs_ulGroup); /* a broadcast reaches the other groups too */
     sprintf(szName, "Player%d", gs_iNet + 1);
     NET_fn_vSetPlayerName(szName);
     if (gs_iNet == 0)
@@ -707,7 +707,7 @@ static void fn_vStartNet(void)
             fn_vNetFail("not joined");
     }
     fn_vWaitForAll(1);
-    fprintf(gs_p_stOut, "# net: player %ld at frame %lu, after %lu ms\n", NET_fn_lGetClientID(), gs_ulFrame, gs_ulWaited);
+    fprintf(gs_p_stOut, "# net: player %d at frame %u, after %u ms\n", NET_fn_lGetClientID(), gs_ulFrame, gs_ulWaited);
     if (gs_ulWaited > REGRESS_C_ulGather)
         fn_vNetFail("finding each other took too long");
     /* that took a different time in every run and instance. From here on all have the same; a second of packets lets the

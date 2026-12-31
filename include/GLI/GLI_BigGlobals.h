@@ -30,10 +30,10 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
 {
     struct GLD_tdstViewportAttributes_ *p_stVpt;
     struct GEO_tdstGeometricObject_ *p_stObj;
-    long lDrawModeMask;
-    long lCurrentDrawMask;
-    long GLD_RenderingCounter;
-    long lClippingModeMask;
+    int lDrawModeMask;
+    int lCurrentDrawMask;
+    int GLD_RenderingCounter;
+    int lClippingModeMask;
 
     MTH3D_tdstVector stCenterOfCurrentBoundingSphere;
     MTH_tdxReal stRadiusOfCurrentBoundingSphere;
@@ -51,7 +51,7 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
 
     float *d_xLightMapU;
     struct GLI_tdstTexture_ *p_stLightMapTexture;
-    long lLightMapPassIsDone;
+    int lLightMapPassIsDone;
     POS_tdstCompletePosition *gs_st_CameraMatrix;
     POS_tdstCompletePosition *gs_st_CurrentMatrix;
     POS_tdstCompletePosition gs_st_CurrentMatrixInverted;
@@ -59,24 +59,24 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
 
     struct GLI_tdstMaterial_ *hCurrentMaterial;
     struct GLI_tdstCamera_ *p_stCurrentCamera;
-    long xWaterPlaneDistance;
+    int xWaterPlaneDistance;
     GLI_tdstAligned3DVector stWaterPlanNormale;
-    unsigned long ulColorInitForSprite;
+    unsigned int ulColorInitForSprite;
     struct GLI_tdstDrawList_ *p_TheZListe;
     float a4_a4_fWorldMatrix[4][4];
 
     struct tdstFogParams_ *p_stActiveFog;
     struct tdstFogParams_ *p_stLastComputedFog;
-    long xFogIsOn;
-    long xTextureDontAcceptFog;
+    int xFogIsOn;
+    int xTextureDontAcceptFog;
 
-    long lAMirrorIsDetected;
-    long bDrawMirrorSymetric;
-    long lDisplayMenuIsDetected;
+    int lAMirrorIsDetected;
+    int bDrawMirrorSymetric;
+    int lDisplayMenuIsDetected;
 
     float xGlobalAlpha;
-    long lModifierMulIntensity;
-    long lModifierAddIntensity;
+    int lModifierMulIntensity;
+    int lModifierAddIntensity;
     short wCurrentElement;
 }
 GLI_tdstInternalGlobalValuesFor3dEngine;

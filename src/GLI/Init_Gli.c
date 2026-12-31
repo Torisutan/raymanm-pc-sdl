@@ -15,10 +15,10 @@
 #include "GLI/Tex.h"
 #include "TMR/TimerPrv.h"
 
-long g_lGliInit = 0;                                 /* 0x005C0294 */
+int g_lGliInit = 0;                                  /* 0x005C0294 */
 
 /* 0x0040D9A0 */
-long GLI_xIsGliInit(void)
+int GLI_xIsGliInit(void)
 {
     return g_lGliInit == 1;
 }
@@ -26,10 +26,10 @@ long GLI_xIsGliInit(void)
 GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial; /* 0x008483A0 */
 #include "GLI/Specif/PC_DevInfo.h"
-long GLI_g_lFirstInit = 1;                               /* 0x005AE62C */
-extern unsigned long GLI_g_ulFrameLength;
-void GLI_fn_vInitDrawing(unsigned long ulWidth, unsigned long ulHeight);
-void GLI_fn_vInitDevice(unsigned long ulWidth, unsigned long ulHeight);
+int GLI_g_lFirstInit = 1;                                /* 0x005AE62C */
+extern unsigned int GLI_g_ulFrameLength;
+void GLI_fn_vInitDrawing(unsigned int ulWidth, unsigned int ulHeight);
+void GLI_fn_vInitDevice(unsigned int ulWidth, unsigned int ulHeight);
 
 /* 0x0040D9B0 */
 void GLI_xInitGli(void)
@@ -65,7 +65,7 @@ void GLI_xInitGli(void)
             GLI_g_stCaps.xRefreshRate = 60.0f;
             GLI_g_stCaps.ulDriverCaps |= 0x40;
         }
-        GLI_g_ulFrameLength = (unsigned long)((double)fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.xRefreshRate);
+        GLI_g_ulFrameLength = (unsigned int)((double)fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.xRefreshRate);
         fn_vInitFrameLenght();
         g_lGliInit = 1;
         GLI_fn_vCreateBlitTexture();
@@ -90,8 +90,8 @@ float GLI_g_a512_fLightMapTable[512];                /* 0x0084B720 */
 void GLI_fn_vInitLightMapTable(GLI_tdstTexture *p_stTexture)
 {
     unsigned char *p_ucBuffer = NULL;
-    long lWidth = 0x200;
-    long i;
+    int lWidth = 0x200;
+    int i;
 
     if (p_stTexture != NULL)
     {
@@ -134,7 +134,7 @@ void GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel)
 }
 
 /* 0x0040DCC0 */
-void GLI_fn_vInitDrawing(unsigned long ulWidth, unsigned long ulHeight)
+void GLI_fn_vInitDrawing(unsigned int ulWidth, unsigned int ulHeight)
 {
     if (GLI_BIG_GLOBALS->p_TheZListe == NULL)
         GLI_BIG_GLOBALS->p_TheZListe = HMU_fn_p_vMalloc(sizeof(GLI_tdstDrawList), 1);
@@ -146,9 +146,9 @@ void GLI_fn_vInitDrawing(unsigned long ulWidth, unsigned long ulHeight)
 
 /* starts the renderer and sets the first states */
 /* 0x0040DDB0 */
-void GLI_fn_vInitDevice(unsigned long ulWidth, unsigned long ulHeight)
+void GLI_fn_vInitDevice(unsigned int ulWidth, unsigned int ulHeight)
 {
-    long i;
+    int i;
 
     memset(&GLI_g_stRenderStates, 0, sizeof(GLI_g_stRenderStates));
     memset(GLI_g_a2_stTextureStage, 0, sizeof(GLI_g_a2_stTextureStage));

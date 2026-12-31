@@ -18,7 +18,7 @@ typedef struct tdstSectInfo_
 typedef struct tdstSectInfo_ * MS_tdxHandleToSectInfo;
 
 struct tdstEngineObject_;
-extern unsigned long fn_ulSectInfoSizeOf();
+extern unsigned int fn_ulSectInfoSizeOf();
 extern void fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToSectInfo fn_h_SectInfoRealAlloc();
 extern void fn_vSectInfoFree(struct tdstEngineObject_ *p_stObject);

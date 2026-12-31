@@ -49,7 +49,7 @@ HIE_tdstSuperObject *fn_hGetZoomSuperObjectInChannel(CHN_tdxHandleToChannelArray
 	return (hChannelArray) ? hChannelArray[uwChannelNumber].hZoomSupObject : NULL;
 }
 
-void fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels);
+void fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned int ulNumberOfChannels);
 
 void fn_vFreeCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray);
 

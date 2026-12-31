@@ -5,10 +5,10 @@
 void IPT_fn_vReadInput(unsigned int ulCurrentTime);
 
 /* entry-element state predicates */
-long IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
-long IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
-long IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement *_hEntryElement);
-long IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
+int IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
+int IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
+int IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement *_hEntryElement);
+int IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
 
 float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement);
 

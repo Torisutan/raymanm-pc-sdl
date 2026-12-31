@@ -42,7 +42,7 @@ void CLocalWay::fv_vSend(CBitWriter *po_Bits)
 }
 
 /* 0x0054F540 */
-void CLocalWay::fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits)
+void CLocalWay::fv_vSendTo(unsigned int ulPlayer, CBitWriter *po_Bits)
 {
     unsigned int uiNbBytes = NET_fn_uiGetNbBytes(po_Bits);
 

@@ -6,8 +6,8 @@
 #include "AI/EnumFunc.h"
 #include "AI/EnumProc.h"
 
-tdeCondId fn_eGetConditionOfEdition(unsigned long _ulNumber);
-tdeFuncId fn_eGetFunctionOfEdition(unsigned long _ulNumber);
-tdeProcedureId fn_eGetProcedureOfEdition(unsigned long _ulNumber);
+tdeCondId fn_eGetConditionOfEdition(unsigned int _ulNumber);
+tdeFuncId fn_eGetFunctionOfEdition(unsigned int _ulNumber);
+tdeProcedureId fn_eGetProcedureOfEdition(unsigned int _ulNumber);
 
 #endif

@@ -7,7 +7,7 @@
 #define CAM_p_pGameMallocInHLM(sz)   fnp_vGameMallocInHLM((unsigned int)(sz))
 
 /* 0x004376E0 */
-tdstViewportManagement *CAM_fn_p_stGetViewPortManagement(long lViewport)
+tdstViewportManagement *CAM_fn_p_stGetViewPortManagement(int lViewport)
 {
     if (lViewport > 4 || lViewport < 0)
         return NULL;
@@ -15,7 +15,7 @@ tdstViewportManagement *CAM_fn_p_stGetViewPortManagement(long lViewport)
 }
 
 /* 0x00437700 */
-HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(long _lViewportNumber)
+HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(int _lViewportNumber)
 {
 	tdxHandleToViewportManagement	hViewport;
 
@@ -24,7 +24,7 @@ HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(long _lViewportNumber)
 }
 
 /* 0x00437710 */
-void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, HIE_tdxHandleToSuperObject _hCamera)
+void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, HIE_tdxHandleToSuperObject _hCamera)
 {
 	tdxHandleToViewportManagement	hViewport;
 
@@ -36,7 +36,7 @@ void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, HIE_tdxHandleToSuper
 /* 0x00437790 */
 void CAM_fn_vInitCameras(void)
 {
-    long i;
+    int i;
     tdstViewportManagement *p_stViewport;
 
     CAM_fn_vReInitCameras();
@@ -54,7 +54,7 @@ void CAM_fn_vInitCameras(void)
 /* 0x00437730 */
 void CAM_fn_vReInitCameras(void)
 {
-    long i;
+    int i;
     tdxHandleToNodeCamera p_stNodeCamera;
     tdxHandleToNodeCamera p_stNextNodeCamera;
     tdstViewportManagement *p_stViewport;
@@ -88,11 +88,11 @@ ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj)
 }
 
 /* 0x004379B0 */
-HIE_tdxHandleToSuperObject fn_hGetDebugCamera(long index)
+HIE_tdxHandleToSuperObject fn_hGetDebugCamera(int index)
 {
     tdxHandleToNodeCamera p_stNodeCamera;
-    long i;
-    long j;
+    int i;
+    int j;
     struct tdstCineinfo_ *hCineinfo;
 
     j = 0;
@@ -115,7 +115,7 @@ void CAM_fn_vCameraManagement(void)
     struct tdstInternalStructurCineinfo_ *hIntCineinfo;
     HIE_tdxHandleToSuperObject hCamera;
     tdxHandleToNodeCamera p_stNodeCamera;
-    long i;
+    int i;
     tdstViewportManagement *p_stViewport;
 
     if (g_DEMO_KeybTest != 2)
@@ -145,7 +145,7 @@ void CAM_fn_vCameraManagement(void)
 }
 
 /* 0x00437800 */
-void CAM_fn_vActualizeAViewport(long _lViewport)
+void CAM_fn_vActualizeAViewport(int _lViewport)
 {
     tdstViewportManagement *p_stViewport;
     HIE_tdxHandleToSuperObject hCamera;

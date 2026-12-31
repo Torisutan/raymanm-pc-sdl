@@ -130,11 +130,11 @@ int fn_iZCompare(void* arg1, void* arg2)
 }
 
 unsigned char g_bMirrorOnly = 0;
-unsigned long SCT_g_ulDisplayingAgos = 0;
+unsigned int SCT_g_ulDisplayingAgos = 0;
 extern unsigned char bViewingInMirror;
 
 /* 0x0053CF40 */
-void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsolutePositionOfCamera, GLD_tdhDevice _hDevice, GLD_tdhViewport _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject* _hSprObjSector, long _lDrawMask)
+void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsolutePositionOfCamera, GLD_tdhDevice _hDevice, GLD_tdhViewport _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject* _hSprObjSector, int _lDrawMask)
 {
     HIE_tdstSuperObject* hHandleOfMirror[6];
     HIE_tdstSuperObject* hSectorOfMirror[6];
@@ -164,7 +164,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
     IPO_tdxHandleToInstanciatedPhysicalObject hMirrorIPO;
     unsigned char bTVMode;
     MTH3D_tdstVector stVector;
-    unsigned long dwClipLeft, dwClipRight, dwClipTop, dwClipBottom;
+    unsigned int dwClipLeft, dwClipRight, dwClipTop, dwClipBottom;
 
     hMainCamera = CAM_fn_hGetActiveCamera(0);
     hMirrorIPO = NULL;
@@ -401,7 +401,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
                     MTH_tdxReal xThreshold;
                     ACP_tdxHandleOfMaterial hMaterial;
                     struct GLI_tdstTexture_* p_stTexture;
-                    unsigned long ulTextureOp;
+                    unsigned int ulTextureOp;
 
                     hVisualSet = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(hMirrorIPO));
                     GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);

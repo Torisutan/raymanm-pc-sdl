@@ -18,9 +18,9 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
     unsigned char ucVarId;
     void *p_vVariable;
     tdstGetSetParam stParam;
-    unsigned long ulFlags, ulFlag, ulMode, ulNumber;
-    long lTimeOut;
-    long lType;
+    unsigned int ulFlags, ulFlag, ulMode, ulNumber;
+    int lTimeOut;
+    int lType;
     struct AI_tdstMind_ *p_stMind;
 
     M_vEvalNextVarId(p_stMind, ucVarId);
@@ -40,7 +40,7 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
         break;
     case eProc_NetNewVectorVarWithSize:
         {
-            long l1a, l1b, l2a, l2b, l3a, l3b;
+            int l1a, l1b, l2a, l2b, l3a, l3b;
             char *szText;
 
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -66,7 +66,7 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
         break;
     case eProc_NetNewRealVarWithSize:
         {
-            long l1;
+            int l1;
 
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
             l1 = stParam.uParam.lValue;
@@ -76,7 +76,7 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
         }
     case eProc_NetNewIntegerVar:
         {
-            long lNbBits;
+            int lNbBits;
 
             switch (lType)
             {
@@ -118,7 +118,7 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
 tdstNodeInterpret *fn_p_stNetReportResultsProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
-    long i;
+    int i;
 
     for (i = 0; i < 4; i++)
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -219,7 +219,7 @@ tdstNodeInterpret *fn_p_stACTSetStateNumberProcedure(HIE_tdstSuperObject *p_Supe
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *h_UltraAbleObject;
     tdxHandleToState hState;
-    unsigned long i;
+    unsigned int i;
     struct DNM_stDynamics *p_stDynamics;
     void *hIdCard;
 
@@ -257,7 +257,7 @@ tdstNodeInterpret *fn_p_stNetConnectOnlineProcedure(HIE_tdstSuperObject *p_Super
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
-    long l1, l2, l3, l4;
+    int l1, l2, l3, l4;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     l1 = stParam.uParam.lValue;
@@ -297,7 +297,7 @@ tdstNodeInterpret *fn_p_stNetGetOnlineSessionProcedure(HIE_tdstSuperObject *p_Su
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     unsigned char ucVarId;
     void *p_vVariable;
-    long l1, lText;
+    int l1, lText;
     struct AI_tdstMind_ *p_stMind;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -383,7 +383,7 @@ tdstNodeInterpret *fn_p_stNetPersoProcedure(HIE_tdstSuperObject *p_SuperObjPerso
 tdstNodeInterpret *fn_p_stNetLanProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stParam;
-    long lText;
+    int lText;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetMode)
     {
@@ -416,7 +416,7 @@ tdstNodeInterpret *fn_p_stNetLanProcedure(HIE_tdstSuperObject *p_SuperObjPerso, 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lText = stParam.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        sprintf(szNumber, "%ld", (long)stParam.uParam.lValue);
+        sprintf(szNumber, "%d", (int)stParam.uParam.lValue);
         NET_fn_vSetGameParameter(FON_fn_szGetTextPointerForHandle(lText), szNumber);
     }
     else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_NetSetPlayerValue)

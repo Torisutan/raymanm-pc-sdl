@@ -3,8 +3,8 @@
 
 #define PLA_C_wRandomFrame	 -32768
 
-#define __PLA_NB_MAX_SUPOBJ__		1024L
-#define __PLA_LIM_SUPOBJ_ALLOC__	512L
+#define __PLA_NB_MAX_SUPOBJ__		1024
+#define __PLA_LIM_SUPOBJ_ALLOC__	512
 
 #include "acp_base.h"
 #include "SPO/HieHand.h"

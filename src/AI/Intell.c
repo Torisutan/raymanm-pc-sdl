@@ -386,7 +386,7 @@ tdstNodeInterpret *fn_p_stEvalCondition(
     tdstNodeInterpret *p_stTree,
     tdstGetSetParam   *p_stValue)
 {
-  long lValue=(long) FALSE;
+  int lValue=(int) FALSE;
   enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree++);
    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunctionPtr=fn_p_fn_pGetConditionFunctionPtr(eCondId);
 
@@ -501,7 +501,7 @@ tdstNodeInterpret *fn_p_stComputeActionStartPerso(HIE_tdstSuperObject *p_SuperOb
     tdp_fn_p_stMetaActionInitFunctionPtr p_fn_ucMetaActionInitFunctionPtr = fn_p_fn_pGetMetaActionInitFunctionPtr(eMetaActionId);
     p_stTree = p_fn_ucMetaActionInitFunctionPtr(p_SuperObjPerso, p_stTree);
 
-    M_Full_GetSetParam_ActionReturn(p_stValue, (long) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId));
+    M_Full_GetSetParam_ActionReturn(p_stValue, (int) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId));
     return p_stTree;
 }
 
@@ -536,7 +536,7 @@ tdstNodeInterpret *fn_p_stEvalMetaAction(
    		  M_NodeToSkip(p_stTreeInit)=(unsigned short) (p_stTree-p_stTreeInit);
 		}
 
-        M_Full_GetSetParam_ActionReturn(p_stValue, (long) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId) );
+        M_Full_GetSetParam_ActionReturn(p_stValue, (int) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId) );
         bSomethingDone = TRUE;
         return p_stTree;
     }

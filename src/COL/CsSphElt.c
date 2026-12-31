@@ -5,7 +5,7 @@
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
 #define COL_M_bIsSetBitOfLong(lValue, lBitNumber) ((lValue) & (1 << (lBitNumber)))
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
+ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , int *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 
 #define COL_M_vSetBitOfLong(lValue, lBitNumber) ((lValue) |= (1 << (lBitNumber)))
 #define COL_C_lUsesAllElements 0xFFFFFFFF
@@ -691,7 +691,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticOctree ( COL_tdstGVForCollisio
 						if ( p_stGV->ulSelectedCollisionCases & COL_C_ulDynamicSphWithStaticEdg )
 						{
 							MTH3D_tdstVector *p_stEdgeNormal;
-							long xEdgeIndex;
+							int xEdgeIndex;
 
 							for ( xStaticEdgeIndex = 0 ; xStaticEdgeIndex < 3 ; xStaticEdgeIndex++ )
 							{
@@ -735,7 +735,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticOctree ( COL_tdstGVForCollisio
 void 
 COL_fn_vCollideStaticElementSpheresWithStaticElements(COL_tdstGVForCollision *p_stGV)
 {
-    long         a_DEF_lBitsFieldOfCollisionsWithBoundingBox[COL_C_xMaxStaticBoundingBoxes];
+    int          a_DEF_lBitsFieldOfCollisionsWithBoundingBox[COL_C_xMaxStaticBoundingBoxes];
     ACP_tdxIndex xIndexBox;
 
     if (p_stGV->p_stStaticColObj->xNbParallelBoxes &&
@@ -803,11 +803,11 @@ COL_fn_vCollideStaticElementSpheresWithStaticElements(COL_tdstGVForCollision *p_
 }
 
 /* 0x0056BD00 */
-ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision,
+ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , int *_aDEF_lBitsFieldInCollision,
                                                                           ACP_tdxBool _bPartialResult)
 {
 	ACP_tdxIndex				xIndexBox , xIndexSphere;
-	long						*p_lCurrentBitsField;
+	int						*p_lCurrentBitsField;
 	COL_tdstParallelBox *	hBox;
 	MTH3D_tdstVector			*p_stMinPointBox , *p_stMaxPointBox;
 	MTH3D_tdstVector			*p_stCenter , stFirstCenter ,

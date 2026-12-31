@@ -37,7 +37,7 @@ static void fn_vCheckString(int iLine, const char *szIs, const char *szWanted)
 }
 
 /* the memory of the engine */
-void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char ucAlign) { return calloc(1, ulSize); }
+void *HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char ucAlign) { return calloc(1, ulSize); }
 
 static void fn_vWrite(const char *szName, const char *szText)
 {
@@ -73,7 +73,7 @@ static char *fn_szList(char *szPattern, unsigned char bFolders)
     static char szAll[1000];
     FIL_tdxHandleToFileNameList hList = FIL_fn_hSearchFile(szPattern, bFolders);
     FIL_tdxHandleToFileNameListElement hElement;
-    long i;
+    int i;
 
     szAll[0] = 0;
     LST2_M_DynamicForEachElementOf(&hList->hFileNameListAnchor, hElement, i)
@@ -112,7 +112,7 @@ static void fn_vNames(void)
     CHECK_SZ(fn_szList("Demos/*/*.sav", 0), "Level1/c.sav|Level2/A.sav|Level2/b.SAV|");
 }
 
-static char *fn_szIni(const char *szSection, const char *szKey, const char *szDefault, long lSize)
+static char *fn_szIni(const char *szSection, const char *szKey, const char *szDefault, int lSize)
 {
     static char szValue[100];
 

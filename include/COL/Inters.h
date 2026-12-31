@@ -32,7 +32,7 @@ extern ACP_tdxBool INT_fn_bIntersectSphereWithSphere ( MTH3D_tdstVector *p_stCen
                                                 MTH3D_tdstVector *p_stCenter2,
                                                 MTH_tdxReal xRadius2 );
 
-extern unsigned long INT_fn_ulGetPositionPointWithBox ( MTH3D_tdstVector *p_stPoint,
+extern unsigned int INT_fn_ulGetPositionPointWithBox ( MTH3D_tdstVector *p_stPoint,
                                                  MTH3D_tdstVector *p_stMinPoint,
                                                  MTH3D_tdstVector *p_stMaxPoint );
 

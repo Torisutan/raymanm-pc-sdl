@@ -11,17 +11,17 @@
 
 /* 0x00502710 */
 tdstNodeInterpret *fn_p_stComparisonCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, int *p_lValue)
 {
     tdstGetSetParam    stParam1 = {0}, stParam2 = {0};
     enum tdeCondId_    eCondId = M_eCondIdInterpret(p_stTree - 1);
-    long               lIsFloat;
+    int                lIsFloat;
     double             xParam1, xParam2;
 
     M_EvalNextTwoParameter();
 
-    lIsFloat = (long)M_GetSetParam_Type(&stParam1);
-    if (lIsFloat == (long)M_GetSetParam_Type(&stParam2))
+    lIsFloat = (int)M_GetSetParam_Type(&stParam1);
+    if (lIsFloat == (int)M_GetSetParam_Type(&stParam2))
     {
         if (lIsFloat == E_vt_Float)
         {
@@ -41,7 +41,7 @@ tdstNodeInterpret *fn_p_stComparisonCondition(
                 break;
 
             default:
-                *p_lValue=(long) FALSE;
+                *p_lValue=(int) FALSE;
                 break;
             }
             return(p_stTree);
@@ -75,7 +75,7 @@ tdstNodeInterpret *fn_p_stComparisonCondition(
                 break;
 
             default:
-                *p_lValue=(long) FALSE;
+                *p_lValue=(int) FALSE;
                 break;
             }
             return(p_stTree);
@@ -122,7 +122,7 @@ tdstNodeInterpret *fn_p_stComparisonCondition(
         break;
 
     default:
-        *p_lValue=(long) FALSE;
+        *p_lValue=(int) FALSE;
         break;
     }
     return(p_stTree);

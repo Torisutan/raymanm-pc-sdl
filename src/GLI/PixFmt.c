@@ -53,13 +53,13 @@ ACP_tdxBool GLD_bGetPixelFormatOfDevice(GLD_tdpstPixelFormat p_stDstPixelFormat,
 /* 0x00424990 */
 void GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelFormat,
                                               GLD_tdpstPixelFormat p_stSrcPixelFormat,
-                                              unsigned short *p_usBuffer, long lBufferSize)
+                                              unsigned short *p_usBuffer, int lBufferSize)
 {
     unsigned short *p_usPixel;
     unsigned short *p_usEnd;
     unsigned short usRed, usGreen, usBlue;
-    long lSrcRed, lSrcGreen, lSrcBlue;
-    long lDstRed, lDstGreen, lDstBlue;
+    int lSrcRed, lSrcGreen, lSrcBlue;
+    int lDstRed, lDstGreen, lDstBlue;
 
     if (p_stDstPixelFormat->xFormatNumber != p_stSrcPixelFormat->xFormatNumber)
     {
@@ -89,10 +89,10 @@ void GLD_vBitmapConvert16bPixelFormat(GLD_tdpstPixelFormat p_stDstPixelFormat,
 /* 0x00424AE0 */
 void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer,
                                                    unsigned char *p_ucSrcBuffer,
-                                                   long lWidth, long lHeight)
+                                                   int lWidth, int lHeight)
 {
-    long lX, lY;
-    unsigned long ulRed, ulGreen, ulBlue;
+    int lX, lY;
+    unsigned int ulRed, ulGreen, ulBlue;
 
     for (lY = 0; lY < lHeight; lY++)
     {

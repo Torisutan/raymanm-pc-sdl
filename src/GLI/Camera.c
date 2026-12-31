@@ -9,7 +9,7 @@
 #include "GLI/Specif/PC_Quads.h"
 
 /* 0x0040FB50 */
-void GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode)
+void GLI_xCreateCamera(GLI_tdstCamera **h_stCam, int lCameraMode)
 {
 	*h_stCam = (GLI_tdstCamera *)HMU_fn_p_vMalloc(sizeof(GLI_tdstCamera), 0);
 
@@ -83,7 +83,7 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
             xHeightForAlphaY = MTH_M_xDiv(MTH_M_xMul(MTH_C_2, xScreen), p_stCam->xYProjectionRatio);
             p_stCam->stScale.xY = MTH_M_xNeg(MTH_M_xDiv(xVptHeightInPix, xHeightForAlphaY));
 
-            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwClipRightInPix - p_stVpt->iOffsetPosX - p_stVpt->dwWidth / 2));
+            xPos = MTH_M_xLongToReal((int)(p_stVpt->dwClipRightInPix - p_stVpt->iOffsetPosX - p_stVpt->dwWidth / 2));
             if (xVptRatio >= 0.75f)
                 xDist = (double)((double)(p_stVpt->dwWidth / 2) / tan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)));
             else
@@ -94,14 +94,14 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
             p_stCam->stNormPlaneLeft.xY = MTH_C_ZERO;
             p_stCam->stNormPlaneLeft.xZ = -xPos * xNorm;
 
-            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwWidth / 2 - (p_stVpt->dwClipLeftInPix - p_stVpt->iOffsetPosX)));
+            xPos = MTH_M_xLongToReal((int)(p_stVpt->dwWidth / 2 - (p_stVpt->dwClipLeftInPix - p_stVpt->iOffsetPosX)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
             xNorm = MTH_M_xInvSqrt(xNorm);
             p_stCam->stNormPlaneRight.xX = MTH_M_xMul(xDist, xNorm);
             p_stCam->stNormPlaneRight.xY = MTH_C_ZERO;
             p_stCam->stNormPlaneRight.xZ = -xPos * xNorm;
 
-            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwClipBottomInPix - p_stVpt->iOffsetPosY - p_stVpt->dwHeight / 2));
+            xPos = MTH_M_xLongToReal((int)(p_stVpt->dwClipBottomInPix - p_stVpt->iOffsetPosY - p_stVpt->dwHeight / 2));
             if (xVptRatio >= 0.75f)
                 xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwHeight / 2), tan(MTH_M_xMul((double)xVptRatio * p_stCam->xAlphaY * (float)(4.0f / 3.0f), MTH_C_Inv2)));
             else
@@ -112,7 +112,7 @@ void GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
             p_stCam->stNormPlaneDown.xY = -xDist * xNorm;
             p_stCam->stNormPlaneDown.xZ = -xPos * xNorm;
 
-            xPos = MTH_M_xLongToReal((long)(p_stVpt->dwHeight / 2 - (p_stVpt->dwClipTopInPix - p_stVpt->iOffsetPosY)));
+            xPos = MTH_M_xLongToReal((int)(p_stVpt->dwHeight / 2 - (p_stVpt->dwClipTopInPix - p_stVpt->iOffsetPosY)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);
             xNorm = MTH_M_xInvSqrt(xNorm);
             p_stCam->stNormPlaneUp.xX = MTH_C_ZERO;
@@ -135,7 +135,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
                         GEO_tdxHandleToMatrix hGlobalMatrixOfCamera,
                         struct GLI_tdstCamera_ *pstCamera,
                         GLD_tdstViewportAttributes *p_stVpt,
-                        long lDrawModeMask)
+                        int lDrawModeMask)
 {
     MTH3D_tdstVector         a4_stPoint[4];
     GLI_tdstAligned3DVector  a4_stCamPoint[4];

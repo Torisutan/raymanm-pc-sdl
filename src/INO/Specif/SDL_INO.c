@@ -39,7 +39,7 @@ static float            gs_xWheel;
 
 /* One mouse axis scaled by the device sensitivity, in [-255, 255] */
 #define INO_PC_M_lClampMouseAxis(pDevice, lAxis) \
-    max(-0xff, min(0xff, (long)((double)INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
+    max(-0xff, min(0xff, (int)((double)INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
 
 /* Key code -> SDL scancode; NumLock is 0x45 and Pause 0xC5 */
 static const unsigned short gs_a_uwKeyToScancode[256] =
@@ -371,7 +371,7 @@ short INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
 }
 
 /* The directional pad or the first hat, as the ends of the axes X and Y */
-static void fn_vReadPadDirections(INO_SDL_tdstPad *_p_stPad, long *_a_lAxis)
+static void fn_vReadPadDirections(INO_SDL_tdstPad *_p_stPad, int *_a_lAxis)
 {
     Uint8 ucHat = 0;
 
@@ -437,7 +437,7 @@ short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice)
             pstJoy->a_lAxis[i] = SDL_GetJoystickAxis(p_stPad->p_stJoystick, i);
         for (i = 0; i < pDevice->m_p_stCaps->m_ucNbButtons; i++)
             if (SDL_GetJoystickButton(p_stPad->p_stJoystick, i))
-                pstJoy->ulButtons |= 1UL << i;
+                pstJoy->ulButtons |= 1U << i;
     }
     if (labs(pstJoy->a_lAxis[0]) <= INO_PC_C_lAxisRange >> 1 && labs(pstJoy->a_lAxis[1]) <= INO_PC_C_lAxisRange >> 1)
         fn_vReadPadDirections(p_stPad, pstJoy->a_lAxis);

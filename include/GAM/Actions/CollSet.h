@@ -29,10 +29,10 @@ typedef struct tdstCollSet_
    ZDX_tdxHandleToZoneSetList hZdrCurrentActivation;
    ZDX_tdxHandleToZoneSetList hZdmCurrentActivation;
 
-	unsigned long ulFBZddPriviligedZones;
-	unsigned long ulFBZdePriviligedZones;
-	unsigned long ulFBZdmPriviligedZones;
-	unsigned long ulFBZdrPriviligedZones;
+	unsigned int ulFBZddPriviligedZones;
+	unsigned int ulFBZdePriviligedZones;
+	unsigned int ulFBZdmPriviligedZones;
+	unsigned int ulFBZdrPriviligedZones;
     unsigned char ucCollComputeFrequency;
 
     unsigned char ucCharacterPriority;
@@ -82,7 +82,7 @@ extern void CS_fn_vSetCharacterPriority(MS_tdxHandleToCollSet hCollSet,unsigned 
 
 void                fn_vCorrectAllActivationLists(struct tdstEngineObject_ *p_stObject);
 
-extern unsigned long fn_ulCollSetSizeOf();
+extern unsigned int fn_ulCollSetSizeOf();
 extern void fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToCollSet fn_h_CollSetRealAlloc();
 extern void fn_vCollSetFree(struct tdstEngineObject_ *p_stObject);
@@ -112,8 +112,8 @@ extern unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdxHandleToSuperO
 void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet,ZDX_tdxHandleToZoneSetList _hCurrentZoneSet);
 ZDX_tdxHandleToZoneSetList fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet);
 
-extern unsigned long CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet);
-extern void			CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet, unsigned long _ulFB);
+extern unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet);
+extern void			CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet, unsigned int _ulFB);
 extern void			CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet,short _wIndex, tdeCollSetPrivilegedActivation _ePrivilege);
 extern tdeCollSetPrivilegedActivation CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet,short _wIndex);
 

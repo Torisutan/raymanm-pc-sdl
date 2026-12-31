@@ -6,10 +6,10 @@
 extern "C" {
 #endif
 
-long SND_fn_s32AddVolumeLineSound(void);
-void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
-long SND_fn_s32GetVolumeLineSound(long s32_LineId);
-long SND_fn_lCreateMicroSound(void);
+int SND_fn_s32AddVolumeLineSound(void);
+void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
+int SND_fn_s32GetVolumeLineSound(int s32_LineId);
+int SND_fn_lCreateMicroSound(void);
 
 #ifdef __cplusplus
 }

@@ -29,7 +29,7 @@ void fn_vSectInfoCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tds
 }
 
 /* 0x00436E90 */
-unsigned long fn_ulSectInfoSizeOf(void)
+unsigned int fn_ulSectInfoSizeOf(void)
 {
 	return(sizeof(tdstSectInfo));
 }
@@ -65,13 +65,13 @@ void fn_vSectInfoFree(tdstEngineObject* p_stObject)
 /* 0x00436F40 */
 typedef struct _tdstFixInfo_
 {
-	unsigned long ulNbObject;
+	unsigned int ulNbObject;
 	struct tdstEngineObject_ *a20_stObjects[20];
 } _tdstFixInfo;
 extern _tdstFixInfo g_stFixInfo;
 ACP_tdxBool fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
 {
-	unsigned long ulI;
+	unsigned int ulI;
 
 	for (ulI = 0; ulI < g_stFixInfo.ulNbObject; ulI++)
 	{
@@ -158,7 +158,7 @@ void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTree
     }
 }
 
-static __inline long HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
+static __inline int HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_lGetNumberOfChildren(_hSprObj);
 }
@@ -270,7 +270,7 @@ void GAM_fn_vSetObjectSectorSynchro(HIE_tdstSuperObject *hCharacter, HIE_tdstSup
 /* 0x00437330 */
 void fn_vSectInfoLaunchEventsFromS1ToS2(HIE_tdxHandleToSuperObject _hSector1,HIE_tdxHandleToSuperObject _hSector2)
 {
-	unsigned long  ulI;
+	unsigned int   ulI;
 	SCT_tdxHandleOfLstSoundEvent hSoundEventList;
 	SND_tduRefEvt stEvent;
 
@@ -350,9 +350,9 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject * _hCharac
 }
 
 /* 0x0043B530 */
-POS_tdstCompletePosition *GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
+POS_tdstCompletePosition *GAM_fn_hGetSubMapPosition(int lSubMap, int lEntry)
 {
-    long lSubMapNumber;
+    int lSubMapNumber;
     GAM_PC_tdstMapLinkPos *p_stLink;
 
     lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);

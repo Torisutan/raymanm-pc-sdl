@@ -7,25 +7,25 @@
 #include <limits.h>
 
 /* 0x00407170 */
-unsigned long IPT_fn_ulSizeOfHistoric(void)
+unsigned int IPT_fn_ulSizeOfHistoric(void)
 {
     return IPT_g_hInputStructure.sEventHistoricSize;
 }
 
 /* 0x00407180 */
-unsigned char IPT_fn_bIsEmptyHistoricElement(unsigned long _ulElement)
+unsigned char IPT_fn_bIsEmptyHistoricElement(unsigned int _ulElement)
 {
     return IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType == 0;
 }
 
 /* 0x004071A0 */
-unsigned char IPT_fn_bIsKeyboardHistoricElement(unsigned long _ulElement)
+unsigned char IPT_fn_bIsKeyboardHistoricElement(unsigned int _ulElement)
 {
     return IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType == IPT_E_KeyboardDeviceEvent;
 }
 
 /* 0x004071C0 */
-unsigned char IPT_fn_bIsPadHistoricElement(unsigned long _ulElement)
+unsigned char IPT_fn_bIsPadHistoricElement(unsigned int _ulElement)
 {
     return IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType >= IPT_E_Pad00DeviceEvent
         && IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType <= IPT_E_Pad15DeviceEvent;
@@ -34,9 +34,9 @@ unsigned char IPT_fn_bIsPadHistoricElement(unsigned long _ulElement)
 /* 0x004071F0 */
 void IPT_fn_vActualizeHistoric(void)
 {
-    long            i,j;
-    long            lPadNumber;
-    long            lFound = 0;
+    int             i,j;
+    int             lPadNumber;
+    int             lFound = 0;
     INO_tdstDevice *hDevice;
     INO_tdstDevice *hKeyboardDevice;
     unsigned short  uwJustReleased;

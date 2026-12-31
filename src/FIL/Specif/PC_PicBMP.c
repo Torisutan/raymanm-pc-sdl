@@ -9,24 +9,24 @@
 typedef struct
 {
     unsigned short usType;
-    unsigned long  ulSize;
-    unsigned long  ulReserved;
-    unsigned long  ulOffBits;
+    unsigned int   ulSize;
+    unsigned int   ulReserved;
+    unsigned int   ulOffBits;
 } FIL_tdstPcBmpFileHeader;
 
 typedef struct
 {
-    unsigned long  ulSize;
-    long           lWidth;
-    long           lHeight;
+    unsigned int   ulSize;
+    int            lWidth;
+    int            lHeight;
     unsigned short usPlanes;
     unsigned short usBitCount;
-    unsigned long  ulCompression;
-    unsigned long  ulSizeImage;
-    unsigned long  ulXPelsPerMeter;
-    unsigned long  ulYPelsPerMeter;
-    unsigned long  ulClrUsed;
-    unsigned long  ulClrImportant;
+    unsigned int   ulCompression;
+    unsigned int   ulSizeImage;
+    unsigned int   ulXPelsPerMeter;
+    unsigned int   ulYPelsPerMeter;
+    unsigned int   ulClrUsed;
+    unsigned int   ulClrImportant;
 } FIL_tdstPcBmpInfoHeader;
 
 typedef struct
@@ -47,7 +47,7 @@ void FIL_fn_vSaveBMP(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     FIL_tdstBMP stBmp;
     FILE *p_stFile;
-    long x, y;
+    int x, y;
 
     stBmp.stHeader.stFileHeader.usType = 0x4D42;
     stBmp.stHeader.stFileHeader.ulSize = p_stGF->ucBytesPerPixel * p_stGF->lWidth * p_stGF->lHeight + sizeof(FIL_tdstPcBmpHeader);
@@ -94,7 +94,7 @@ void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     char szFileName[260];
     FIL_tdstBMP stBmp;
     FIL_tdstMemFile stFile;
-    unsigned long ulPaletteSize;
+    unsigned int ulPaletteSize;
 
     if (p_szFileName)
     {

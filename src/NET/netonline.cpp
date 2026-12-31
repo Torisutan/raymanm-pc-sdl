@@ -85,7 +85,7 @@ void NET_fn_vOnlineConnectionLost(void)
 void NET_fn_vOnlineSessionRemoved(int iId)
 {
     COnlineService                                 *po_Online = M_poOnline;
-    CNetMap<long, tdstOnlineSession *>::iterator oIt = po_Online->m_oById.find(iId);
+    CNetMap<int, tdstOnlineSession *>::iterator oIt = po_Online->m_oById.find(iId);
 
     if (oIt != po_Online->m_oById.end())
         po_Online->fn_vDeleteSession(oIt);
@@ -275,7 +275,7 @@ void COnlineService::fv_vDisconnect(void)
 }
 
 /* 0x0049EE80 */
-extern "C" void NET_fn_vConnectOnline(char *szAddress, unsigned long ulPort, char *szName, char *szPassword)
+extern "C" void NET_fn_vConnectOnline(char *szAddress, unsigned int ulPort, char *szName, char *szPassword)
 {
     CNetService *po_Online = new COnlineService;
 
@@ -293,7 +293,7 @@ extern "C" void NET_fn_vDisconnectOnline(void)
 }
 
 /* 0x0049EEE0 */
-extern "C" long NET_fn_lGetEvent(long *p_lType, long *p_lValue, const char **p_szText)
+extern "C" int NET_fn_lGetEvent(int *p_lType, int *p_lValue, const char **p_szText)
 {
     static tdNetString s_oText;
     int iType;
@@ -313,13 +313,13 @@ extern "C" long NET_fn_lGetEvent(long *p_lType, long *p_lValue, const char **p_s
 }
 
 /* 0x0049EF90 */
-extern "C" long NET_fn_lGetNumberOfOnlineSessions(void)
+extern "C" int NET_fn_lGetNumberOfOnlineSessions(void)
 {
     return M_poOnline->m_oSessions.size();
 }
 
 /* 0x0049EFB0 */
-extern "C" void NET_fn_vGetOnlineSession(long lSession, char *szName, long *p_lId)
+extern "C" void NET_fn_vGetOnlineSession(int lSession, char *szName, int *p_lId)
 {
     tdstOnlineSession *p_stSession = M_poOnline->m_oSessions[lSession];
 

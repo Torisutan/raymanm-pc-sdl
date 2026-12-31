@@ -157,7 +157,7 @@ typedef struct tdstComport_
     struct tdstTreeInterpret_ *p_stRules;
 	struct tdstTreeInterpret_ *p_stSchedule;
 #ifndef D_THROW_CFAST_AI
-	long					CFast_lMyIndex;
+	int					CFast_lMyIndex;
 #endif
     unsigned char ucNbRules;
 } tdstComport;
@@ -165,7 +165,7 @@ typedef struct tdstComport_
 typedef struct tdstScriptAI_
 {
   struct tdstComport_         *p_stComport;
-  unsigned long               ulNbComport;
+  unsigned int                ulNbComport;
   struct tdstComport_         *ulNoComportInitDefault;
   unsigned char               ucActionTableNbEntry;
 } tdstScriptAI;

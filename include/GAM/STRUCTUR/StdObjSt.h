@@ -14,7 +14,7 @@ M_BeginDeclareEnumerate(tdeObjectinitInit)
 	OI_WhenGeneratorIsDesactivated
 M_EndDeclareEnumerate(tdeObjectinitInit,unsigned char)
 
-typedef long tdObjectType;
+typedef int tdObjectType;
 #define C_InvalidObjectType -1
 #define C_AlwaysObjectType  0x00010000
 

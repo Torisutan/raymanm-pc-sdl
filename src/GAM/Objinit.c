@@ -60,7 +60,7 @@ void fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 /* 0x004380D0 */
 void fn_vInitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjIniType)
 {
-    long i;
+    int i;
 
     if (p_stObject->h_3dData==NULL||p_stObject->h_StandardGame==NULL)
         M_GameFatalError(E_uwGameInitDesinitOneObjectNullPointer);
@@ -80,7 +80,7 @@ void fn_vInitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeI
 /* 0x00438170 */
 void fn_vDesinitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjIniType)
 {
-    long i;
+    int i;
 
     if (p_stObject->h_3dData==NULL||p_stObject->h_StandardGame==NULL)
         M_GameFatalError(E_uwGameInitDesinitOneObjectNullPointer);
@@ -149,7 +149,7 @@ void fn_vForceActiveAnObject(struct tdstEngineObject_ *p_stObject)
 void fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
 {
     PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
-    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((int)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 
     if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame) && M_ObjectIsActivable(p_stObject))
     {
@@ -177,7 +177,7 @@ void fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
             M_UnactivateObject(p_stObject);
     }
 
-    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((int)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 }
 
 /* 0x00438520 */
@@ -218,7 +218,7 @@ void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdstSuperObject *_hSector)
 {
 	SECT_tdxHandleOfElementLstCharacter hCharacterList, hNextCharacterList;
 	tdstEngineObject *p_stTreatObject;
-	long j;
+	int j;
 
 	for (j = LST2_M_DynamicGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfCharacters), hCharacterList = SECT_fn_hGetFirstCharListInSector(_hSector),
 	     hNextCharacterList = hCharacterList ? SECT_fn_hGetNextCharListInSector(hCharacterList) : NULL;
@@ -240,7 +240,7 @@ void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharacter,
                                            HIE_tdstSuperObject *hCurrentSector,
                                            HIE_tdstSuperObject *hPreviousSector)
 {
-	long i,j;
+	int i,j;
 	HIE_tdstSuperObject *hListInActiveSector;
 	HIE_tdstSuperObject *hListInPreviousSector;
 	SECT_tdxHandleOfElementLstActivityInteraction hActivityListInActiveSector;
@@ -355,10 +355,10 @@ void fn_vInitAllObjectsWhenPlayerDead(void)
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdstSuperObject *p_stSupObject)
 {
     HIE_tdstSuperObject *p_stChild;
-    long i;
+    int i;
 
     tdstEngineObject *p_stObject;
-    unsigned long ulSuperObjectType;
+    unsigned int ulSuperObjectType;
     tdxHandleToFamilyList hFamily;
     struct tdst3dData_ *h3dData;
 

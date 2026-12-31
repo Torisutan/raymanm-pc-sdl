@@ -10,12 +10,12 @@ void GLI_vDownLoadTexture(int bReload);
 
 void GLI_PC_fn_vParseTexturesMemIni(char *szValue);
 
-extern long g_lTextureMode;
+extern int g_lTextureMode;
 
-long GLI_lGetLog2n(long lSize);
+int GLI_lGetLog2n(int lSize);
 
 void GLI_vReloadTextures(void);
 
-void VIG_fn_vAddToProgressBar(long lIncrement);
+void VIG_fn_vAddToProgressBar(int lIncrement);
 
 #endif

@@ -70,7 +70,7 @@ void CHAT_fn_vClearText(void)
 /* 0x004402B0 */
 unsigned char CHAT_fn_ucAddKey(char _cKey)
 {
-    unsigned long ulLength;
+    unsigned int ulLength;
 
     if (CHAT_g_bIgnoreNextKey)
     {

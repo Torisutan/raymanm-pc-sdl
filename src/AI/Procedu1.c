@@ -28,7 +28,7 @@ tdstNodeInterpret *fn_p_stCustomBitsProc(
     tdstGetSetParam stParam;
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hNewSuperObjPerso;
-    unsigned long ulCurrentBits;
+    unsigned int ulCurrentBits;
     MS_tdxHandleToStandardGame hStdGame;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -42,7 +42,7 @@ tdstNodeInterpret *fn_p_stCustomBitsProc(
         {
             short wBit = (short)(M_GetSetParam_lValue(&stParam) - 1);
             unsigned char bSet;
-            unsigned long ulMask;
+            unsigned int ulMask;
 
             M_EvalNextParameter(&stParam);
             bSet = (M_GetSetParam_lValue(&stParam) != 0);
@@ -72,7 +72,7 @@ tdstNodeInterpret *fn_p_stCustomBitsProc(
     case eProc_ChangeManyCustomBits:
     case eProc_ChangeManyCustomBitsExtended:
         {
-            unsigned long ulBitMask, ulNewBits;
+            unsigned int ulBitMask, ulNewBits;
             ulBitMask = M_GetSetParam_lValue(&stParam);
             M_EvalNextParameter(&stParam);
             ulNewBits = M_GetSetParam_lValue(&stParam);
@@ -181,7 +181,7 @@ tdstNodeInterpret *fn_p_stCreateTextWithFormat(HIE_tdstSuperObject *p_SuperObjPe
 		switch (M_GetSetParam_Type(&stParam))
 		{
 		case E_vt_Integer:
-			sprintf(szNumTmp, "%ld", M_GetSetParam_lValue(&stParam));
+			sprintf(szNumTmp, "%d", M_GetSetParam_lValue(&stParam));
 			SDL_strlcat(szFormatedText, szNumTmp, sizeof(szFormatedText));
 			break;
 		case E_vt_Float:
@@ -260,15 +260,15 @@ tdstNodeInterpret *fn_p_stRealToText(HIE_tdstSuperObject *p_SuperObjPerso, tdstN
 	char *pszString;
 	char cFormater[32];
 	float xValue;
-	long lPrecision;
+	int lPrecision;
 
 	M_EvalNextParameter(&stParam);
 	pszString = fn_szGetStringFromTextOrStringParam(&stParam);
 	M_EvalNextParameter(&stParam);
 	xValue = M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (double)M_GetSetParam_lValue(&stParam);
 	M_EvalNextParameter(&stParam);
-	lPrecision = M_GetSetParam_Type(&stParam) == E_vt_Float ? (long)M_GetSetParam_xValue(&stParam) : M_GetSetParam_lValue(&stParam);
-	sprintf(cFormater, "%%.%ldf", lPrecision);
+	lPrecision = M_GetSetParam_Type(&stParam) == E_vt_Float ? (int)M_GetSetParam_xValue(&stParam) : M_GetSetParam_lValue(&stParam);
+	sprintf(cFormater, "%%.%df", lPrecision);
 	snprintf(pszString, FON_C_ulSizeOfText, cFormater, xValue);
 	return p_stTree;
 }
@@ -1502,7 +1502,7 @@ tdstNodeInterpret *fn_p_stSetAnalogJoystickAxes(HIE_tdstSuperObject *p_SuperObjP
 			AI_tdstMind *p_stMind;
 			unsigned char ucVarId;
 			unsigned short uwCenter;
-			unsigned long ulBounds;
+			unsigned int ulBounds;
 
 			M_EvalNextParameter(&stParam);
 			ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (double)M_GetSetParam_lValue(&stParam));
@@ -1523,7 +1523,7 @@ tdstNodeInterpret *fn_p_stSetAnalogJoystickAxes(HIE_tdstSuperObject *p_SuperObjP
 		break;
 	case eProc_SetPadCalibration:
 		{
-			unsigned long ulBounds;
+			unsigned int ulBounds;
 			unsigned short uwCenter;
 
 			M_EvalNextParameter(&stParam);
@@ -1634,7 +1634,7 @@ tdstNodeInterpret *fn_p_stSetCenterPosition(HIE_tdstSuperObject *p_SuperObjPerso
 	unsigned char ucPadNumber;
 	IPT_tdstEntryElement *hJoystickAxeX, *hJoystickAxeY;
 	signed char cJoystickXmin, cJoystickXmax, cJoystickYmin, cJoystickYmax;
-	long lX, lY;
+	int lX, lY;
 
 	M_EvalNextParameter(&stParam);
 	ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (double)M_GetSetParam_lValue(&stParam));
@@ -1643,8 +1643,8 @@ tdstNodeInterpret *fn_p_stSetCenterPosition(HIE_tdstSuperObject *p_SuperObjPerso
 	IPT_fn_vGetJoystickAxesForPadNumber(ucPadNumber, &hJoystickAxeX, &hJoystickAxeY);
 	IPT_fn_vGetMinMaxAxeXForPadNumber(ucPadNumber, &cJoystickXmin, &cJoystickXmax);
 	IPT_fn_vGetMinMaxAxeYForPadNumber(ucPadNumber, &cJoystickYmin, &cJoystickYmax);
-	lX = hJoystickAxeX != NULL ? (long)IPT_fn_xGetAnalogicValue(hJoystickAxeX) : 0;
-	lY = hJoystickAxeY != NULL ? (long)IPT_fn_xGetAnalogicValue(hJoystickAxeY) : 0;
+	lX = hJoystickAxeX != NULL ? (int)IPT_fn_xGetAnalogicValue(hJoystickAxeX) : 0;
+	lY = hJoystickAxeY != NULL ? (int)IPT_fn_xGetAnalogicValue(hJoystickAxeY) : 0;
 	if ((signed char)lX >= cJoystickXmax)
 		cJoystickXmax = (signed char)lX + 1;
 	if ((signed char)lX <= cJoystickXmin)
@@ -1666,7 +1666,7 @@ tdstNodeInterpret *fn_p_stSetMaximalValues(HIE_tdstSuperObject *p_SuperObjPerso,
 	unsigned char ucPadNumber;
 	IPT_tdstEntryElement *hJoystickAxeX, *hJoystickAxeY;
 	signed char cJoystickXmin, cJoystickXmax, cJoystickYmin, cJoystickYmax;
-	long lX, lY;
+	int lX, lY;
 
 	M_EvalNextParameter(&stParam);
 	ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (double)M_GetSetParam_lValue(&stParam));
@@ -1675,8 +1675,8 @@ tdstNodeInterpret *fn_p_stSetMaximalValues(HIE_tdstSuperObject *p_SuperObjPerso,
 	IPT_fn_vGetJoystickAxesForPadNumber(ucPadNumber, &hJoystickAxeX, &hJoystickAxeY);
 	IPT_fn_vGetMinMaxAxeXForPadNumber(ucPadNumber, &cJoystickXmin, &cJoystickXmax);
 	IPT_fn_vGetMinMaxAxeYForPadNumber(ucPadNumber, &cJoystickYmin, &cJoystickYmax);
-	lX = hJoystickAxeX != NULL ? (long)IPT_fn_xGetAnalogicValue(hJoystickAxeX) : 0;
-	lY = hJoystickAxeY != NULL ? (long)IPT_fn_xGetAnalogicValue(hJoystickAxeY) : 0;
+	lX = hJoystickAxeX != NULL ? (int)IPT_fn_xGetAnalogicValue(hJoystickAxeX) : 0;
+	lY = hJoystickAxeY != NULL ? (int)IPT_fn_xGetAnalogicValue(hJoystickAxeY) : 0;
 	if ((short)lY > cJoystickYmax)
 		cJoystickYmax = (signed char)lY;
 	else if ((short)lY < cJoystickYmin)
@@ -1765,7 +1765,7 @@ tdstNodeInterpret* fn_p_stTemporalChangeSighting(HIE_tdstSuperObject* p_SuperObj
 	MTH_tdxReal xScalar;
 	double xTmp;
 	MS_tdxHandleToDynam hDynam;
-	unsigned long ulCurrentBits;
+	unsigned int ulCurrentBits;
 	MAT_tdstTransformation* hMatrix;
 	MTH3D_tdstVector stTmpV0;
 	MTH3D_tdstVector stT;

@@ -48,7 +48,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     char szFileName[260];
     FIL_tdstMemFile stFile;
     FIL_tdstTGA stTGA;
-    unsigned long i, j;
+    unsigned int i, j;
     unsigned char ucCount;
     unsigned char a4_ucPixel[4];
 
@@ -127,7 +127,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             p_stGF->ucBytesPerPixel = 3;
             stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->lHeight * p_stGF->lWidth * 3, 1);
             FIL_fn_vSeekMemFile(&stFile, stTGA.stHeader.ucIdLength + stTGA.stHeader.uwColorMapLength + 18);
-            for (i = 0; i < (unsigned long)(p_stGF->lWidth * p_stGF->lHeight); i++)
+            for (i = 0; i < (unsigned int)(p_stGF->lWidth * p_stGF->lHeight); i++)
             {
                 FIL_fn_ulReadMemFile(&ucCount, 1, 1, &stFile);
                 memset(stTGA.p_ucBitMap + i * p_stGF->ucBytesPerPixel, ucCount, p_stGF->ucBytesPerPixel);
@@ -138,7 +138,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
             stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->lHeight * p_stGF->lWidth, 1);
             FIL_fn_vSeekMemFile(&stFile, stTGA.stHeader.ucIdLength + stTGA.stHeader.uwColorMapLength + 18);
             i = 0;
-            while (i < (unsigned long)(p_stGF->lWidth * p_stGF->lHeight))
+            while (i < (unsigned int)(p_stGF->lWidth * p_stGF->lHeight))
             {
                 FIL_fn_ulReadMemFile(&ucCount, 1, 1, &stFile);
                 if (ucCount & 0x80)

@@ -8,7 +8,7 @@ struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn
 {
     CINE_tdstCine *hFirstElementDyn;
     CINE_tdstCine *hLastElementDyn;
-    long lNumberOfElementsDyn;
+    int lNumberOfElementsDyn;
 };
 
 struct CINE_Manager_

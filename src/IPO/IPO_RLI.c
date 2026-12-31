@@ -187,7 +187,7 @@ void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration,
 /* 0x00520790 */
 void IPO_fn_vFrameInitForRLITables(void)
 {
-    unsigned long ulCurrentTime;
+    unsigned int ulCurrentTime;
 
     if (IPO_g_cTransitionInProgress)
     {

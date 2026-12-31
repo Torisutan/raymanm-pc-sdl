@@ -10,7 +10,7 @@
 
 void fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 
-unsigned long fn_ulBrainSizeOf()
+unsigned int fn_ulBrainSizeOf()
 {
     return(sizeof(struct tdstBrain_));
 }

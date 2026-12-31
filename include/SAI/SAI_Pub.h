@@ -18,7 +18,7 @@ extern unsigned char SAI_fn_bInsertLongInTable(void *_p_vValue, SAI_tdeFlags _eF
 extern unsigned char SAI_fn_bInsertFloatInTable(void *_p_vValue, SAI_tdeFlags _eFlags);
 extern unsigned char SAI_fn_bInsertPointerInTable(void *_p_vValue, SAI_tdeFlags _eFlags);
 extern unsigned char SAI_fn_bInsertMTHVectorInTable(void *_p_vValue, SAI_tdeFlags _eFlags);
-extern unsigned char SAI_fn_bInsertArrayInTable(void *_p_vValue, unsigned long _ulSize, SAI_tdeFlags _eFlags);
+extern unsigned char SAI_fn_bInsertArrayInTable(void *_p_vValue, unsigned int _ulSize, SAI_tdeFlags _eFlags);
 
 extern unsigned char SAI_fn_bRemoveValueFromTable(void *_p_vValue, SAI_tdeFlags _eFlags);
 

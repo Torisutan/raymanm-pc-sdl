@@ -38,15 +38,15 @@ void *g_ax_pA3dGENERAL[100], *g_ax_pVectors[100], *g_ax_pQuaternions[100], *g_ax
 
 static unsigned char *gs_a_ucReached[MNC_C_lNbAreas];
 static MNC_tdstObject **gs_a_p_stOwner[MNC_C_lNbAreas];
-static unsigned long gs_ulErrors;
-static unsigned long gs_ulNbObjectsInFix;
+static unsigned int gs_ulErrors;
+static unsigned int gs_ulNbObjectsInFix;
 static MNC_tdxAddress gs_a_xEvents[2];
 
 /* no sound: the numbers of the events stay */
-void *SND_fn_pstGetBlockEventFromId(unsigned int uiId) { return (void *)(unsigned long)uiId; }
+void *SND_fn_pstGetBlockEventFromId(unsigned int uiId) { return (void *)(unsigned int)uiId; }
 
 /* the memory of the engine */
-void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc) { return malloc(ulSize); }
+void *HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char bTempMalloc) { return malloc(ulSize); }
 void HMU_fn_vFree(void *p_vPointer, unsigned char bTempFree) { free(*(void **)p_vPointer); *(void **)p_vPointer = NULL; }
 void HMU_fn_vSetMemoriesInBinaryMode(void) {}
 void HMU_fn_vSetActualNormalMemoryBlock(unsigned char ucBlocNumber) {}
@@ -64,10 +64,10 @@ int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
     return 0;
 }
 
-unsigned long FIL_fn_ulGetFileSize(char *_szFileName)
+unsigned int FIL_fn_ulGetFileSize(char *_szFileName)
 {
     FILE *p_stFile = FIL_fn_p_stOpenFile(_szFileName, "rb");
-    long lSize;
+    int lSize;
 
     fseek(p_stFile, 0, SEEK_END);
     lSize = ftell(p_stFile);
@@ -75,19 +75,19 @@ unsigned long FIL_fn_ulGetFileSize(char *_szFileName)
     return lSize;
 }
 
-static void fn_vError(const char *szWhat, MNC_tdstObject *p_stObject, unsigned long ulOffset)
+static void fn_vError(const char *szWhat, MNC_tdstObject *p_stObject, unsigned int ulOffset)
 {
     if (gs_ulErrors++ < 20)
-        printf("%s: 0x%lx + 0x%lx of %s at 0x%lx\n", szWhat, ulOffset / p_stObject->p_stLoader->ulSizeInFile, ulOffset % p_stObject->p_stLoader->ulSizeInFile,
+        printf("%s: 0x%x + 0x%x of %s at 0x%x\n", szWhat, ulOffset / p_stObject->p_stLoader->ulSizeInFile, ulOffset % p_stObject->p_stLoader->ulSizeInFile,
             p_stObject->p_stLoader->szName, p_stObject->xAddress);
 }
 
 /* a byte that is not 0 in the file, but in the loaded object: padding, or a field that was forgotten */
-static void fn_vNotRead(const MNC_tdstLoader *p_stLoader, unsigned long ulOffset)
+static void fn_vNotRead(const MNC_tdstLoader *p_stLoader, unsigned int ulOffset)
 {
-    static struct { const MNC_tdstLoader *p_stLoader; unsigned long ulOffset; } a_stNotRead[1000];
-    static unsigned long ulNumber;
-    unsigned long i;
+    static struct { const MNC_tdstLoader *p_stLoader; unsigned int ulOffset; } a_stNotRead[1000];
+    static unsigned int ulNumber;
+    unsigned int i;
 
     for (i = 0; i < ulNumber; i++)
     {
@@ -99,14 +99,14 @@ static void fn_vNotRead(const MNC_tdstLoader *p_stLoader, unsigned long ulOffset
         a_stNotRead[ulNumber].p_stLoader = p_stLoader;
         a_stNotRead[ulNumber++].ulOffset = ulOffset;
     }
-    printf("not read: 0x%lx of %s\n", ulOffset, p_stLoader->szName);
+    printf("not read: 0x%x of %s\n", ulOffset, p_stLoader->szName);
 }
 
 /* is there an object of this memory from this place */
 static int fn_bLoadedFrom(char *p_cObject, MNC_tdxAddress xAddress)
 {
     MNC_tdstImage *p_stImage = fn_p_stImage(xAddress);
-    unsigned long i;
+    unsigned int i;
 
     for (i = p_stImage->d_ulFirst[xAddress % MNC_C_ulAreaSize / 4]; i != 0; i = p_stImage->d_stObject[i].ulNext)
     {
@@ -117,9 +117,9 @@ static int fn_bLoadedFrom(char *p_cObject, MNC_tdxAddress xAddress)
 }
 
 /* where a byte of the file stands in the object; -1: nowhere, the object has nothing or something else for it */
-static long fn_lPlaceInObject(const MNC_tdstLoader *p_stLoader, long lOffset)
+static int fn_lPlaceInObject(const MNC_tdstLoader *p_stLoader, int lOffset)
 {
-    long lElement = lOffset / p_stLoader->ulSizeInFile;
+    int lElement = lOffset / p_stLoader->ulSizeInFile;
     static const char a_cKeyFrame[] = { 0x10, 0x12, 0x14, 0x16, 0x18, 0x1A, 0x22 };
 
     lOffset %= p_stLoader->ulSizeInFile;
@@ -142,8 +142,8 @@ static long fn_lPlaceInObject(const MNC_tdstLoader *p_stLoader, long lOffset)
 static void fn_vCheckPlace(MNC_tdstObject *p_stObject)
 {
     MNC_tdstImage *p_stImage = fn_p_stImage(p_stObject->xAddress);
-    unsigned long ulStart = p_stObject->xAddress % MNC_C_ulAreaSize;
-    unsigned long i;
+    unsigned int ulStart = p_stObject->xAddress % MNC_C_ulAreaSize;
+    unsigned int i;
     MNC_tdstObject **p_p_stOwner;
     MNC_tdstObject *p_stOwner;
 
@@ -157,7 +157,7 @@ static void fn_vCheckPlace(MNC_tdstObject *p_stObject)
             && p_stOwner->p_cObject + fn_lPlaceInObject(p_stOwner->p_stLoader, p_stObject->xAddress + i - p_stOwner->xAddress) != p_stObject->p_cObject + fn_lPlaceInObject(p_stObject->p_stLoader, i))
         {
             if (gs_ulErrors++ < 20)
-                printf("loaded twice: 0x%lx of %s and 0x%lx of %s, 0x%lx\n", i, p_stObject->p_stLoader->szName, p_stObject->xAddress + i - p_stOwner->xAddress,
+                printf("loaded twice: 0x%x of %s and 0x%x of %s, 0x%x\n", i, p_stObject->p_stLoader->szName, p_stObject->xAddress + i - p_stOwner->xAddress,
                     p_stOwner->p_stLoader->szName, p_stObject->xAddress);
             return;
         }
@@ -188,11 +188,11 @@ static int fn_bSameForcedFrame(struct tdst3dData_ *p_st3dData, MNC_tdxAddress xA
 
 static void fn_vCheckObject(MNC_tdstObject *p_stObject)
 {
-    long lPlace;
+    int lPlace;
     MNC_tdstImage *p_stImage = fn_p_stImage(p_stObject->xAddress);
-    unsigned long ulStart = p_stObject->xAddress % MNC_C_ulAreaSize;
-    unsigned long ulSize = p_stObject->lNumber * p_stObject->p_stLoader->ulSizeInFile;
-    unsigned long i;
+    unsigned int ulStart = p_stObject->xAddress % MNC_C_ulAreaSize;
+    unsigned int ulSize = p_stObject->lNumber * p_stObject->p_stLoader->ulSizeInFile;
+    unsigned int i;
     char *p_cTarget;
 
     if (GAM_g_eEdition != GAM_eRaymanArena && strcmp(p_stObject->p_stLoader->szName, "tdst3dData") == 0
@@ -241,7 +241,7 @@ static MNC_tdxAddress fn_xFollow(MNC_tdxAddress xAddress)
     return MNC_fn_xReadPointer(xAddress);
 }
 
-static void fn_vLoadList(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, long lNumber)
+static void fn_vLoadList(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, int lNumber)
 {
     void *p_vObject;
 
@@ -254,10 +254,10 @@ static void fn_vLoadRoot(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoad
     fn_vLoadList(xAddress, p_stLoader, 1);
 }
 
-static void fn_vLoadRoots(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, unsigned long ulNumber)
+static void fn_vLoadRoots(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, unsigned int ulNumber)
 {
     MNC_tdxAddress xList = fn_xFollow(xAddress);
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; xList != 0 && i < ulNumber; i++)
         fn_vLoadRoot(xList + 4 * i, p_stLoader);
@@ -273,7 +273,7 @@ static void fn_vLoadInside(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLo
 static void fn_vLoadKeys(MNC_tdxAddress xAddress)
 {
     MNC_tdxAddress xKey = MNC_fn_xReadPointer(xAddress);
-    long lNumber = 0;
+    int lNumber = 0;
 
     while (xKey != 0 && MNC_fn_uwRead(xKey + 12 * lNumber++) != 0xFFFF)
         ;
@@ -296,25 +296,25 @@ static void fn_vCheckEvents(MNC_tdxAddress xAddress)
 {
     MNC_tdxAddress xArea = xAddress - xAddress % MNC_C_ulAreaSize;
     MNC_tdxAddress xTable = fn_xFollow(xAddress + 4);
-    unsigned long ulNumber = xTable != 0 ? MNC_fn_ulRead(xAddress) : 0;
+    unsigned int ulNumber = xTable != 0 ? MNC_fn_ulRead(xAddress) : 0;
     MNC_tdstImage *p_stImage = fn_p_stImage(xAddress);
-    unsigned long i, ulLoaded = 0;
+    unsigned int i, ulLoaded = 0;
 
     for (i = 0; i < ulNumber; i++)
     {
         if (fn_p_stFind(xArea + MNC_fn_ulRead(xTable + 4 * i), &SND_g_stLoadBlockEvent) == NULL && gs_ulErrors++ < 20)
-            printf("not known as a sound event: 0x%lx\n", xArea + MNC_fn_ulRead(xTable + 4 * i));
+            printf("not known as a sound event: 0x%x\n", xArea + MNC_fn_ulRead(xTable + 4 * i));
     }
     for (i = 1; i < p_stImage->ulNbObjects; i++)
         ulLoaded += p_stImage->d_stObject[i].p_stLoader == &SND_g_stLoadBlockEvent;
     if (ulLoaded != ulNumber && gs_ulErrors++ < 20)
-        printf("%lu sound events, %lu in the table\n", ulLoaded, ulNumber);
+        printf("%u sound events, %u in the table\n", ulLoaded, ulNumber);
 }
 
 /* the head of the fixed area in the order of PLD_fn_vLoadFix */
 static void fn_vLoadFix(MNC_tdxAddress xAddress)
 {
-    unsigned long i, ulNumber;
+    unsigned int i, ulNumber;
     unsigned char ucNbFontBitmap, ucNbFont;
 
     /* the game does not use this one */
@@ -347,7 +347,7 @@ static void fn_vLoadFix(MNC_tdxAddress xAddress)
     xAddress += 8;
     ucNbFontBitmap = MNC_fn_ucRead(xAddress);
     ucNbFont = MNC_fn_ucRead(xAddress + 1);
-    xAddress = (xAddress + 2 + 0x12B2 * ucNbFont + 3) & ~3UL;
+    xAddress = (xAddress + 2 + 0x12B2 * ucNbFont + 3) & ~3U;
     for (i = 0; i < ucNbFontBitmap; i++)
         fn_vLoadRoot(xAddress + 4 * i, &GLI_g_stLoadTexture);
     xAddress += 4 * ucNbFontBitmap;
@@ -358,7 +358,7 @@ static void fn_vLoadFix(MNC_tdxAddress xAddress)
 /* the head of a level in the order of PLD_fn_vLoadLevel */
 static void fn_vLoadLevel(MNC_tdxAddress xAddress)
 {
-    unsigned long i, ulNumber;
+    unsigned int i, ulNumber;
 
     xAddress += 0x120;
     ulNumber = 1024 - MNC_fn_ulRead(xAddress);
@@ -398,10 +398,10 @@ static void fn_vLoadLevel(MNC_tdxAddress xAddress)
 }
 
 /* the sum of the first objects loaded from the fixed area; a level may load more of them */
-static unsigned long fn_ulSumOfFix(unsigned long ulNbObjects)
+static unsigned int fn_ulSumOfFix(unsigned int ulNbObjects)
 {
     MNC_tdstObject *p_stObject;
-    unsigned long i, j, ulSum = 0;
+    unsigned int i, j, ulSum = 0;
 
     for (i = 1; i < ulNbObjects; i++)
     {
@@ -414,9 +414,9 @@ static unsigned long fn_ulSumOfFix(unsigned long ulNbObjects)
 
 int main(int argc, char **argv)
 {
-    unsigned long i, ulReached, ulPointers, ulNbInFix = 0, ulSum = 0;
+    unsigned int i, ulReached, ulPointers, ulNbInFix = 0, ulSum = 0;
     MNC_tdxAddress xArea;
-    long lArea, a_lArea[MNC_C_lNbAreas], lNbAreas, lRank;
+    int lArea, a_lArea[MNC_C_lNbAreas], lNbAreas, lRank;
 
     /* the fixed area, the level, then the animations of families: bank and file */
     if (argc < 3 || argc % 2 == 0 || argc > 2 * MNC_C_lNbAreas - 1)
@@ -466,9 +466,9 @@ int main(int argc, char **argv)
             if (gs_a_ucReached[lArea][i])
                 ulReached++;
             else if (gs_ulErrors++ < 20)
-                printf("nobody follows the pointer at 0x%lx\n", (lArea + 1) * MNC_C_ulAreaSize + 4 * i);
+                printf("nobody follows the pointer at 0x%x\n", (lArea + 1) * MNC_C_ulAreaSize + 4 * i);
         }
-        printf("area %ld: %lu objects, %lu of %lu pointers\n", lArea, gs_a_stImage[lArea].ulNbObjects, ulReached, ulPointers);
+        printf("area %d: %u objects, %u of %u pointers\n", lArea, gs_a_stImage[lArea].ulNbObjects, ulReached, ulPointers);
     }
     for (lRank = lNbAreas - 1; lRank >= 0; lRank--)
     {
@@ -479,6 +479,6 @@ int main(int argc, char **argv)
         free(gs_a_ucReached[lArea]);
         free(gs_a_p_stOwner[lArea]);
     }
-    printf("%lu errors\n", gs_ulErrors);
+    printf("%u errors\n", gs_ulErrors);
     return gs_ulErrors != 0;
 }

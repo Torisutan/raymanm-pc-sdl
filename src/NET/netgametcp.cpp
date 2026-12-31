@@ -140,7 +140,7 @@ bool clTCPClient::fn_bConnect(const tString &r_oAddress, unsigned short uwPort)
 {
     bool          bOk;
     bool          bError = false;
-    unsigned long ulNonBlocking;
+    unsigned int  ulNonBlocking;
 
     bOk = m_oSocket.fv_bCreate(SOCK_STREAM, 0, AF_INET);
     ulNonBlocking = 1;
@@ -176,7 +176,7 @@ bool clTCPServer::fn_bListen(unsigned short uwPort)
 {
     bool            bError = false;
     int             iValue = 0;
-    unsigned long   ulNonBlocking;
+    unsigned int    ulNonBlocking;
     tString         oAddress;
     bool            bOk = true;
 
@@ -212,7 +212,7 @@ clTCPClient *clTCPServer::fn_poAccept(void)
     clInternetSocket oSocket;
     tString          oAddress;
     unsigned short   uwPort;
-    unsigned long    ulNonBlocking;
+    unsigned int     ulNonBlocking;
     clTCPClient     *po_Client;
     bool             bOk;
 

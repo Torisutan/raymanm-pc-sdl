@@ -22,15 +22,15 @@ typedef struct MNC_tdstObject_
     MNC_tdxAddress xAddress;
     const MNC_tdstLoader *p_stLoader;
     char *p_cObject;
-    long lNumber;
-    unsigned long ulNext;                       /* the next one from the same place, 0: none */
+    int lNumber;
+    unsigned int ulNext;                        /* the next one from the same place, 0: none */
 } MNC_tdstObject;
 
 typedef struct MNC_tdstBlock_
 {
     struct MNC_tdstBlock_ *p_stNext;
-    unsigned long ulSize;
-    unsigned long ulUsed;
+    unsigned int ulSize;
+    unsigned int ulUsed;
 } MNC_tdstBlock;
 
 /* a pointer in another area, already loaded, that this area changes as long as it is there */
@@ -45,14 +45,14 @@ typedef struct MNC_tdstImage_
 {
     unsigned char *d_ucData;
     unsigned char *d_ucIsPointer;               /* one for each 4 bytes */
-    unsigned long *d_ulFirst;                   /* the first object from these 4 bytes */
-    unsigned long ulSize;
+    unsigned int *d_ulFirst;                    /* the first object from these 4 bytes */
+    unsigned int ulSize;
     MNC_tdstObject *d_stObject;                 /* from 1 on */
-    unsigned long ulNbObjects;
-    unsigned long ulMaxObjects;
+    unsigned int ulNbObjects;
+    unsigned int ulMaxObjects;
     MNC_tdstBlock *p_stBlock;
     MNC_tdstLink *d_stLink;
-    unsigned long ulNbLinks;
+    unsigned int ulNbLinks;
     unsigned char bLinksToSet;
 } MNC_tdstImage;
 
@@ -65,24 +65,24 @@ typedef struct MNC_tdstReference_
 
 typedef struct MNC_tdstToFill_
 {
-    long lArea;
-    unsigned long ulObject;
+    int lArea;
+    unsigned int ulObject;
 } MNC_tdstToFill;
 
 static MNC_tdstImage gs_a_stImage[MNC_C_lNbAreas];
 static MNC_tdstReference *gs_d_stReference;
-static unsigned long gs_ulNbReferences, gs_ulMaxReferences;
+static unsigned int gs_ulNbReferences, gs_ulMaxReferences;
 static MNC_tdstToFill *gs_d_stToFill;
-static unsigned long gs_ulNbToFill, gs_ulMaxToFill;
+static unsigned int gs_ulNbToFill, gs_ulMaxToFill;
 
 /* the pointer that is looked for in fn_vSetLink, and what its loader asks for it */
 static MNC_tdxAddress gs_xLink;
 static char *gs_p_cLinkObject;
-static long gs_lLinkField;
+static int gs_lLinkField;
 static const MNC_tdstLoader *gs_p_stLinkLoader;
-static long gs_lLinkNumber;
+static int gs_lLinkNumber;
 
-static void *fn_p_vAlloc(unsigned long ulSize)
+static void *fn_p_vAlloc(unsigned int ulSize)
 {
     unsigned char ucBlock = HMU_fn_ucGetActualNormalMemoryBlockUsed();
     void *p_vNew;
@@ -93,7 +93,7 @@ static void *fn_p_vAlloc(unsigned long ulSize)
     return p_vNew;
 }
 
-static void *fn_p_vAllocZero(unsigned long ulSize)
+static void *fn_p_vAllocZero(unsigned int ulSize)
 {
     void *p_vNew = fn_p_vAlloc(ulSize);
 
@@ -102,7 +102,7 @@ static void *fn_p_vAllocZero(unsigned long ulSize)
 }
 
 /* room for one more element of a list that grows */
-static void *fn_p_vGrow(void *p_vList, unsigned long ulNumber, unsigned long *p_ulMax, unsigned long ulSize)
+static void *fn_p_vGrow(void *p_vList, unsigned int ulNumber, unsigned int *p_ulMax, unsigned int ulSize)
 {
     void *p_vNew;
 
@@ -128,25 +128,25 @@ static unsigned char *fn_p_ucData(MNC_tdxAddress xAddress)
     return &fn_p_stImage(xAddress)->d_ucData[xAddress % MNC_C_ulAreaSize];
 }
 
-static unsigned long fn_ulGet(const unsigned char *p_ucData)
+static unsigned int fn_ulGet(const unsigned char *p_ucData)
 {
-    return p_ucData[0] | (unsigned long)p_ucData[1] << 8 | (unsigned long)p_ucData[2] << 16 | (unsigned long)p_ucData[3] << 24;
+    return p_ucData[0] | (unsigned int)p_ucData[1] << 8 | (unsigned int)p_ucData[2] << 16 | (unsigned int)p_ucData[3] << 24;
 }
 
 /* the area of a pointer in a file: the banks of the families have in Rayman M the numbers of the banks, in Arena they begin at 0x66 */
-static unsigned long fn_ulGetArea(const unsigned char *p_ucData)
+static unsigned int fn_ulGetArea(const unsigned char *p_ucData)
 {
-    unsigned long ulArea = fn_ulGet(p_ucData);
+    unsigned int ulArea = fn_ulGet(p_ucData);
 
     if (GAM_g_eEdition == GAM_eRaymanArena && ulArea >= MNC_C_ulArenaBanks)
         ulArea -= MNC_C_ulArenaBanks;
     return ulArea;
 }
 
-static void fn_vPutAddress(MNC_tdxAddress xPlace, unsigned long ulArea, unsigned long ulOffset)
+static void fn_vPutAddress(MNC_tdxAddress xPlace, unsigned int ulArea, unsigned int ulOffset)
 {
     unsigned char *p_ucData = fn_p_ucData(xPlace);
-    unsigned long ulAddress = (ulArea + 1) * MNC_C_ulAreaSize + ulOffset;
+    unsigned int ulAddress = (ulArea + 1) * MNC_C_ulAreaSize + ulOffset;
 
     p_ucData[0] = (unsigned char)ulAddress;
     p_ucData[1] = (unsigned char)(ulAddress >> 8);
@@ -155,7 +155,7 @@ static void fn_vPutAddress(MNC_tdxAddress xPlace, unsigned long ulArea, unsigned
     fn_p_stImage(xPlace)->d_ucIsPointer[xPlace % MNC_C_ulAreaSize / 4] = 1;
 }
 
-static unsigned char *fn_d_ucReadFile(char *szName, char *szExtension, unsigned long *p_ulSize)
+static unsigned char *fn_d_ucReadFile(char *szName, char *szExtension, unsigned int *p_ulSize)
 {
     char szFilename[256];
     unsigned char *d_ucFile;
@@ -173,11 +173,11 @@ static unsigned char *fn_d_ucReadFile(char *szName, char *szExtension, unsigned 
     return d_ucFile;
 }
 
-MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, long _lAreaId)
+MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, int _lAreaId)
 {
     MNC_tdstImage *p_stImage = &gs_a_stImage[_lAreaId];
     unsigned char *d_ucFile, *p_ucTable;
-    unsigned long ulFileSize, ulNbLinks, ulNbPointers, i;
+    unsigned int ulFileSize, ulNbLinks, ulNbPointers, i;
     MNC_tdxAddress xStart = (_lAreaId + 1) * MNC_C_ulAreaSize;
 
     MNC_fn_vCloseImage(_lAreaId);
@@ -192,7 +192,7 @@ MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, long _lAreaId)
     memmove(d_ucFile, d_ucFile + 4, p_stImage->ulSize);
     p_stImage->d_ucData = d_ucFile;
     p_stImage->d_ucIsPointer = (unsigned char *)fn_p_vAllocZero(p_stImage->ulSize / 4 + 1);
-    p_stImage->d_ulFirst = (unsigned long *)fn_p_vAllocZero((p_stImage->ulSize / 4 + 1) * sizeof(unsigned long));
+    p_stImage->d_ulFirst = (unsigned int *)fn_p_vAllocZero((p_stImage->ulSize / 4 + 1) * sizeof(unsigned int));
 
     /* pointers: area and offset, then links: the place and where it leads, both with area and offset */
     d_ucFile = fn_d_ucReadFile(_szAreaName, ".ptr", &ulFileSize);
@@ -213,11 +213,11 @@ MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, long _lAreaId)
     return xStart;
 }
 
-void MNC_fn_vCloseImage(long _lAreaId)
+void MNC_fn_vCloseImage(int _lAreaId)
 {
     MNC_tdstImage *p_stImage = &gs_a_stImage[_lAreaId];
     MNC_tdstBlock *p_stBlock;
-    unsigned long i;
+    unsigned int i;
 
     if (p_stImage->d_ucData == NULL)
         return;
@@ -253,14 +253,14 @@ unsigned short MNC_fn_uwRead(MNC_tdxAddress _xAddress)
     return (unsigned short)(p_ucData[0] | p_ucData[1] << 8);
 }
 
-unsigned long MNC_fn_ulRead(MNC_tdxAddress _xAddress)
+unsigned int MNC_fn_ulRead(MNC_tdxAddress _xAddress)
 {
     return fn_ulGet(fn_p_ucData(_xAddress));
 }
 
-long MNC_fn_lRead(MNC_tdxAddress _xAddress)
+int MNC_fn_lRead(MNC_tdxAddress _xAddress)
 {
-    return (long)(int)MNC_fn_ulRead(_xAddress);
+    return (int)(int)MNC_fn_ulRead(_xAddress);
 }
 
 float MNC_fn_xRead(MNC_tdxAddress _xAddress)
@@ -271,16 +271,16 @@ float MNC_fn_xRead(MNC_tdxAddress _xAddress)
     return xValue;
 }
 
-void MNC_fn_vReadBytes(void *_p_vBytes, MNC_tdxAddress _xAddress, long _lNumber)
+void MNC_fn_vReadBytes(void *_p_vBytes, MNC_tdxAddress _xAddress, int _lNumber)
 {
     memcpy(_p_vBytes, fn_p_ucData(_xAddress), _lNumber);
 }
 
 /* as bits: a value that is no number stays what it is */
-void MNC_fn_vReadFloats(void *_p_vFloats, MNC_tdxAddress _xAddress, long _lNumber)
+void MNC_fn_vReadFloats(void *_p_vFloats, MNC_tdxAddress _xAddress, int _lNumber)
 {
     unsigned int uiBits;
-    long i;
+    int i;
 
     for (i = 0; i < _lNumber; i++)
     {
@@ -324,7 +324,7 @@ static const MNC_tdstLoader gs_stLoadPlace = { "place", fn_vLoadNothing, 1, 1 };
 static MNC_tdstObject *fn_p_stFind(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader)
 {
     MNC_tdstImage *p_stImage = fn_p_stImage(xAddress);
-    unsigned long i;
+    unsigned int i;
 
     for (i = p_stImage->d_ulFirst[xAddress % MNC_C_ulAreaSize / 4]; i != 0; i = p_stImage->d_stObject[i].ulNext)
     {
@@ -338,18 +338,18 @@ static void fn_vWrongData(char *szName, MNC_tdxAddress xAddress)
 {
     char szText[200];
 
-    sprintf(szText, "Level data: %s at 0x%lx", szName, xAddress);
+    sprintf(szText, "Level data: %s at 0x%x", szName, xAddress);
     Erm_fn_iMessageBox(szText, "Error", 0);
     exit(1);
 }
 
 /* memory that lives as long as the image */
-static char *fn_p_cAlloc(MNC_tdstImage *p_stImage, unsigned long ulSize)
+static char *fn_p_cAlloc(MNC_tdstImage *p_stImage, unsigned int ulSize)
 {
     MNC_tdstBlock *p_stBlock = p_stImage->p_stBlock;
-    unsigned long ulBlockSize;
+    unsigned int ulBlockSize;
 
-    ulSize = (ulSize + 7) & ~7UL;
+    ulSize = (ulSize + 7) & ~7U;
     if (p_stBlock == NULL || p_stBlock->ulSize - p_stBlock->ulUsed < ulSize)
     {
         ulBlockSize = ulSize > MNC_C_ulBlockSize ? ulSize : MNC_C_ulBlockSize;
@@ -363,16 +363,16 @@ static char *fn_p_cAlloc(MNC_tdstImage *p_stImage, unsigned long ulSize)
     return (char *)p_stBlock + ((sizeof(MNC_tdstBlock) + 7) & ~7) + p_stBlock->ulUsed - ulSize;
 }
 
-void *MNC_fn_p_vAlloc(long _lAreaId, unsigned long _ulSize)
+void *MNC_fn_p_vAlloc(int _lAreaId, unsigned int _ulSize)
 {
     return fn_p_cAlloc(&gs_a_stImage[_lAreaId], _ulSize);
 }
 
 /* lists of plain values are one object, of structures each element is one: pointers may lead to it */
-static void fn_vAddObject(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, char *p_cObject, long lNumber)
+static void fn_vAddObject(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, char *p_cObject, int lNumber)
 {
     MNC_tdstImage *p_stImage = fn_p_stImage(xAddress);
-    unsigned long *p_ulFirst = &p_stImage->d_ulFirst[xAddress % MNC_C_ulAreaSize / 4];
+    unsigned int *p_ulFirst = &p_stImage->d_ulFirst[xAddress % MNC_C_ulAreaSize / 4];
     MNC_tdstObject *p_stObject;
 
     if (p_stImage->ulNbObjects == 0)
@@ -386,27 +386,27 @@ static void fn_vAddObject(MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoa
     p_stObject->ulNext = *p_ulFirst;
     *p_ulFirst = p_stImage->ulNbObjects;
     gs_d_stToFill = (MNC_tdstToFill *)fn_p_vGrow(gs_d_stToFill, gs_ulNbToFill, &gs_ulMaxToFill, sizeof(MNC_tdstToFill));
-    gs_d_stToFill[gs_ulNbToFill].lArea = (long)(xAddress / MNC_C_ulAreaSize - 1);
+    gs_d_stToFill[gs_ulNbToFill].lArea = (int)(xAddress / MNC_C_ulAreaSize - 1);
     gs_d_stToFill[gs_ulNbToFill++].ulObject = p_stImage->ulNbObjects++;
 }
 
 /* only one pointer of the structure is looked for: this one? _lNumber 0: a reference */
-static void fn_vIsLink(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
+static void fn_vIsLink(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, int _lNumber)
 {
     if (_xAddress != gs_xLink)
         return;
-    gs_lLinkField = (long)((char *)_pp_vField - gs_p_cLinkObject);
+    gs_lLinkField = (int)((char *)_pp_vField - gs_p_cLinkObject);
     gs_p_stLinkLoader = _p_stLoader;
     gs_lLinkNumber = _lNumber;
 }
 
 /* _ulRoom: the memory for it, if that is more than it needs */
-static void fn_vLoadWithRoom(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber, unsigned long _ulRoom)
+static void fn_vLoadWithRoom(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, int _lNumber, unsigned int _ulRoom)
 {
     MNC_tdxAddress xObject = MNC_fn_xReadPointer(_xAddress);
     MNC_tdstObject *p_stObject;
     char *p_cObject = NULL;
-    long i;
+    int i;
 
     if (gs_xLink != 0)
     {
@@ -444,21 +444,21 @@ static void fn_vLoadWithRoom(void *_pp_vField, MNC_tdxAddress _xAddress, const M
     memcpy(_pp_vField, &p_cObject, sizeof(p_cObject));
 }
 
-void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
+void MNC_fn_vLoad(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, int _lNumber)
 {
     fn_vLoadWithRoom(_pp_vField, _xAddress, _p_stLoader, _lNumber, 0);
 }
 
-MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, long _lNumber)
+MNC_tdxAddress MNC_fn_xLoadPointers(void *_pp_vField, MNC_tdxAddress _xAddress, int _lNumber)
 {
     MNC_fn_vLoad(_pp_vField, _xAddress, &MNC_g_stLoadPointers, _lNumber);
     return _lNumber > 0 && gs_xLink == 0 ? MNC_fn_xReadPointer(_xAddress) : 0;
 }
 
-void MNC_fn_vLoadText(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned long _ulRoom)
+void MNC_fn_vLoadText(void *_pp_vField, MNC_tdxAddress _xAddress, unsigned int _ulRoom)
 {
     MNC_tdxAddress xText = MNC_fn_xReadPointer(_xAddress);
-    long lNumber = 0;
+    int lNumber = 0;
 
     while (xText != 0 && MNC_fn_ucRead(xText + lNumber++) != 0)
         ;
@@ -470,7 +470,7 @@ void MNC_fn_vLoadString(void *_pp_vField, MNC_tdxAddress _xAddress)
     MNC_fn_vLoadText(_pp_vField, _xAddress, 0);
 }
 
-void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, long _lNumber)
+void MNC_fn_vLoadInside(void *_p_vObject, MNC_tdxAddress _xAddress, const MNC_tdstLoader *_p_stLoader, int _lNumber)
 {
     if (gs_xLink != 0)
         return;
@@ -501,10 +501,10 @@ void MNC_fn_vLoadReference(void *_pp_vField, MNC_tdxAddress _xAddress, const MNC
     gs_d_stReference[gs_ulNbReferences++].p_stLoader = _p_stLoader;
 }
 
-void MNC_fn_vForEachObject(long _lAreaId, const MNC_tdstLoader *_p_stLoader, void (*_p_fn_vDo)(void *_p_vObject))
+void MNC_fn_vForEachObject(int _lAreaId, const MNC_tdstLoader *_p_stLoader, void (*_p_fn_vDo)(void *_p_vObject))
 {
     MNC_tdstImage *p_stImage = &gs_a_stImage[_lAreaId];
-    unsigned long i;
+    unsigned int i;
 
     for (i = 1; i < p_stImage->ulNbObjects; i++)
     {
@@ -520,7 +520,7 @@ static void fn_vSetLink(MNC_tdstLink *p_stLink)
     MNC_tdstImage *p_stImage = fn_p_stImage(p_stLink->xPlace);
     MNC_tdstObject stObject;
     void *p_vCopy;
-    unsigned long i, ulElement;
+    unsigned int i, ulElement;
 
     for (i = 1; i < p_stImage->ulNbObjects && p_stLink->p_cField == NULL; i++)
     {
@@ -537,7 +537,7 @@ static void fn_vSetLink(MNC_tdstLink *p_stLink)
         if (gs_lLinkField != -1)
         {
             /* read into a variable of the loader: which field gets it is not known */
-            if (gs_lLinkField < 0 || gs_lLinkField >= (long)stObject.p_stLoader->ulSize)
+            if (gs_lLinkField < 0 || gs_lLinkField >= (int)stObject.p_stLoader->ulSize)
                 fn_vWrongData(stObject.p_stLoader->szName, p_stLink->xPlace);
             p_stLink->p_cField = stObject.p_cObject + ulElement * stObject.p_stLoader->ulSize + gs_lLinkField;
             memcpy(&p_stLink->p_cOldValue, p_stLink->p_cField, sizeof(char *));
@@ -554,7 +554,7 @@ static void fn_vSetLink(MNC_tdstLink *p_stLink)
 static void fn_vFill(void)
 {
     MNC_tdstObject stObject;
-    long j;
+    int j;
 
     while (gs_ulNbToFill != 0)
     {
@@ -569,7 +569,7 @@ void MNC_fn_vFinishLoad(void)
 {
     MNC_tdstImage *p_stImage;
     MNC_tdstObject *p_stObject;
-    unsigned long i;
+    unsigned int i;
 
     fn_vFill();
     for (p_stImage = gs_a_stImage; p_stImage < gs_a_stImage + MNC_C_lNbAreas; p_stImage++)

@@ -55,7 +55,7 @@ int clLobbyLanSockets::fn_iOpenPort(unsigned short uwPort)
 char *clLobbyLanSockets::fn_p_cReceive(int *p_iSize)
 {
     unsigned short uwPort = 0;
-    unsigned long  ulAddress = 0;
+    unsigned int   ulAddress = 0;
     char          *p_cReceived;
 
     if (m_poReceive->m_iState == 0)

@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x005540F0 */
-CORBPage::CORBPage(long lId, long lBackPage)
+CORBPage::CORBPage(int lId, int lBackPage)
 {
     m_lId = lId;
     m_lBackPage = lBackPage;
@@ -17,7 +17,7 @@ CORBPage::~CORBPage()
 }
 
 /* 0x00554170 */
-CORBOrbit *CORBPage::fn_poAddOrbit(long lId)
+CORBOrbit *CORBPage::fn_poAddOrbit(int lId)
 {
     if (m_poOrbit == NULL)
     {
@@ -28,7 +28,7 @@ CORBOrbit *CORBPage::fn_poAddOrbit(long lId)
 }
 
 /* 0x00554200 */
-bool CORBPage::fn_bRemoveOrbit(long lId)
+bool CORBPage::fn_bRemoveOrbit(int lId)
 {
     if (m_poOrbit)
     {

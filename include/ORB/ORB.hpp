@@ -21,27 +21,27 @@ class CORBButton
 {
 public:
     NET_M_NewDelete
-    CORBButton(long lId, long lButtonSet);
+    CORBButton(int lId, int lButtonSet);
     virtual ~CORBButton();
     void fn_vSetStatusFlag(unsigned char ucFlag);
     void fn_vResetStatusFlag(unsigned char ucFlag);
     bool fn_bGetStatusFlag(unsigned char ucFlag);
-    long             m_lId;
-    long             m_lButtonSet;
+    int              m_lId;
+    int              m_lButtonSet;
     unsigned char    m_bCenter;
     float            m_xWeight;
     float            m_xAngle;
     float            m_xStartAngle;
     float            m_xIconSize;
     float            m_xIconPosition;
-    long             m_lFirstPart;
-    long             m_lNbParts;
+    int              m_lFirstPart;
+    int              m_lNbParts;
     float            m_xPartAngle;
     char            *m_szName;
     char            *m_szDescription;
     unsigned char    m_ucStatus;
-    long             m_lType;
-    long             m_lData;
+    int              m_lType;
+    int              m_lData;
     void            *m_hIcon;
     void            *m_hInactiveIcon;
     MTH3D_tdstVector m_stIconBasePoint;
@@ -51,17 +51,17 @@ class CORBButtonSet
 {
 public:
     NET_M_NewDelete
-    CORBButtonSet(long lId, long lDisc);
+    CORBButtonSet(int lId, int lDisc);
     virtual ~CORBButtonSet();
-    CORBButton *fn_poAddButton(long lId);
-    bool              fn_bRemoveButton(long lId);
+    CORBButton *fn_poAddButton(int lId);
+    bool              fn_bRemoveButton(int lId);
     CORBButton *fn_poGetFirstButton(void);
     CORBButton *fn_poGetNextButton(void);
     CORBButton *fn_poGetPreviousButton(void);
     CORBButton *fn_poGetCurrentButton(void);
     CORBButton *fn_poGetLastButton(void);
-    long                                     m_lId;
-    long                                     m_lDisc;
+    int                                      m_lId;
+    int                                      m_lDisc;
     float                                    m_xAngle;
     float                                    m_xStartAngle;
     HIE_tdxHandleToSuperObject               m_hSeparator;
@@ -73,18 +73,18 @@ class CORBDisc
 {
 public:
     NET_M_NewDelete
-    CORBDisc(long lId, long lOrbit);
+    CORBDisc(int lId, int lOrbit);
     virtual ~CORBDisc();
-    CORBButtonSet *fn_poAddButtonSet(long lId);
-    bool              fn_bRemoveButtonSet(long lId);
+    CORBButtonSet *fn_poAddButtonSet(int lId);
+    bool              fn_bRemoveButtonSet(int lId);
     CORBButtonSet *fn_poGetFirstButtonSet(void);
     CORBButtonSet *fn_poGetNextButtonSet(void);
     CORBButtonSet *fn_poGetPreviousButtonSet(void);
     CORBButtonSet *fn_poGetCurrentButtonSet(void);
     CORBButtonSet *fn_poGetLastButtonSet(void);
     void              fn_vUpdate(void);
-    long                                     m_lId;
-    long                                     m_lOrbit;
+    int                                      m_lId;
+    int                                      m_lOrbit;
     float                                    m_xStartAngle;
     HIE_tdxHandleToSuperObject               m_hSkin;
     char                                    *m_szName;
@@ -100,19 +100,19 @@ class CORBOrbit
 {
 public:
     NET_M_NewDelete
-    CORBOrbit(long lId, long lPage);
+    CORBOrbit(int lId, int lPage);
     virtual ~CORBOrbit();
-    CORBDisc *fn_poAddDisc(long lId);
-    bool              fn_bRemoveDisc(long lId);
+    CORBDisc *fn_poAddDisc(int lId);
+    bool              fn_bRemoveDisc(int lId);
     CORBDisc *fn_poGetFirstDisc(void);
     CORBDisc *fn_poGetNextDisc(void);
     CORBDisc *fn_poGetPreviousDisc(void);
     CORBDisc *fn_poGetCurrentDisc(void);
     CORBDisc *fn_poGetLastDisc(void);
     void              fn_vUpdate(void);
-    long                                     m_lId;
-    long                                     m_lPage;
-    long                                     m_lData;
+    int                                      m_lId;
+    int                                      m_lPage;
+    int                                      m_lData;
     float                                    m_xData;
     CUnknownList<CORBDisc *>           m_oDiscs;
     CUnknownList<CORBDisc *>::iterator m_oIt;
@@ -122,13 +122,13 @@ class CORBPage
 {
 public:
     NET_M_NewDelete
-    CORBPage(long lId, long lBackPage);
+    CORBPage(int lId, int lBackPage);
     virtual ~CORBPage();
-    CORBOrbit *fn_poAddOrbit(long lId);
-    bool              fn_bRemoveOrbit(long lId);
+    CORBOrbit *fn_poAddOrbit(int lId);
+    bool              fn_bRemoveOrbit(int lId);
     void              fn_vUpdate(void);
-    long              m_lId;
-    long              m_lBackPage;
+    int               m_lId;
+    int               m_lBackPage;
     char             *m_szName;
     void             *m_hCamera;
     void             *m_hTarget;
@@ -141,11 +141,11 @@ class CORBWindow
 {
 public:
     NET_M_NewDelete
-    CORBWindow(long lId);
+    CORBWindow(int lId);
     virtual ~CORBWindow();
     void fn_vSetStatusFlag(unsigned char ucFlag);
     void fn_vResetStatusFlag(unsigned char ucFlag);
-    long             m_lId;
+    int              m_lId;
     char            *m_szName;
     MTH3D_tdstVector m_stTopLeft;
     MTH3D_tdstVector m_stBottomRight;
@@ -157,37 +157,37 @@ class CORBMenu
 public:
     CORBMenu(void);
     virtual ~CORBMenu();
-    bool fn_bAddPage(long lId, long lBackPage);
-    bool fn_bRemovePage(long lId);
-    bool fn_bAddWindow(long lId);
-    bool fn_bRemoveWindow(long lId);
-    bool fn_bAddOrbit(long lId);
-    bool fn_bRemoveOrbit(long lId);
-    bool fn_bAddDisc(long lId);
-    bool fn_bRemoveDisc(long lId);
-    bool fn_bAddButtonSet(long lId);
-    bool fn_bRemoveButtonSet(long lId);
-    bool fn_bAddButton(long lId);
-    bool fn_bRemoveButton(long lId);
-    bool fn_bAddCenterButton(long lId);
-    bool fn_bRemoveCenterButton(long lId);
-    bool fn_bSetCurrentPage(long lId);
-    bool fn_bSetCurrentWindow(long lId);
-    bool fn_bSetCurrentOrbit(long lId);
-    bool fn_bSetCurrentDisc(long lId);
-    bool fn_bSetCurrentButtonSet(long lId);
-    bool fn_bSetCurrentButton(long lId);
+    bool fn_bAddPage(int lId, int lBackPage);
+    bool fn_bRemovePage(int lId);
+    bool fn_bAddWindow(int lId);
+    bool fn_bRemoveWindow(int lId);
+    bool fn_bAddOrbit(int lId);
+    bool fn_bRemoveOrbit(int lId);
+    bool fn_bAddDisc(int lId);
+    bool fn_bRemoveDisc(int lId);
+    bool fn_bAddButtonSet(int lId);
+    bool fn_bRemoveButtonSet(int lId);
+    bool fn_bAddButton(int lId);
+    bool fn_bRemoveButton(int lId);
+    bool fn_bAddCenterButton(int lId);
+    bool fn_bRemoveCenterButton(int lId);
+    bool fn_bSetCurrentPage(int lId);
+    bool fn_bSetCurrentWindow(int lId);
+    bool fn_bSetCurrentOrbit(int lId);
+    bool fn_bSetCurrentDisc(int lId);
+    bool fn_bSetCurrentButtonSet(int lId);
+    bool fn_bSetCurrentButton(int lId);
     HIE_tdxHandleToSuperObject fn_hGetRemovedObject(void);
     CORBWindow *fn_poGetFirstWindow(void);
     CORBWindow *fn_poGetNextWindow(void);
     CORBWindow *fn_poGetPreviousWindow(void);
     CORBWindow *fn_poGetLastWindow(void);
-    CNetMap<long, CORBPage *>      m_oPages;
-    CNetMap<long, CORBOrbit *>      m_oOrbits;
-    CNetMap<long, CORBDisc *>      m_oDiscs;
-    CNetMap<long, CORBButtonSet *>      m_oButtonSets;
-    CNetMap<long, CORBButton *>      m_oButtons;
-    CNetMap<long, CORBWindow *>      m_oWindows;
+    CNetMap<int, CORBPage *>      m_oPages;
+    CNetMap<int, CORBOrbit *>      m_oOrbits;
+    CNetMap<int, CORBDisc *>      m_oDiscs;
+    CNetMap<int, CORBButtonSet *>      m_oButtonSets;
+    CNetMap<int, CORBButton *>      m_oButtons;
+    CNetMap<int, CORBWindow *>      m_oWindows;
     CORBPage                        *m_poPage;
     CORBOrbit                        *m_poOrbit;
     CORBDisc                        *m_poDisc;
@@ -204,17 +204,17 @@ public:
     void                                    *m_hSelectedPointedPlayer3;
     void                                    *m_hSelectedPlayer4;
     void                                    *m_hSelectedPointedPlayer4;
-    long                                     m_lModifier4;
-    long                                     m_lModifier5;
-    unsigned long                            m_ulFrame;
+    int                                      m_lModifier4;
+    int                                      m_lModifier5;
+    unsigned int                             m_ulFrame;
 };
 
 class CORBSameId
 {
 public:
-    CORBSameId(long lId) : m_lId(lId) {}
+    CORBSameId(int lId) : m_lId(lId) {}
     template <class T> bool operator()(T *po_Element) const { return po_Element->m_lId == m_lId; }
-    long m_lId;
+    int m_lId;
 };
 
 extern CORBMenu *ORB_g_poMenu;

@@ -14,11 +14,11 @@ public:
     virtual bool fv_bConnect(void);
     virtual void fv_vUpdate(void);
     virtual void fv_vDisconnect(void) {}
-    virtual void fv_vRemoveClient(unsigned long ulPlayer);
-    virtual void fv_vSendTo(unsigned long ulPlayer, CBitWriter *po_Bits);
-    virtual void fv_vSendGuaranteedTo(unsigned long ulPlayer, CBitWriter *po_Bits);
-    void fn_vClientJoined(unsigned long ulPlayer);
-    void fn_vClientLeft(unsigned long ulPlayer);
+    virtual void fv_vRemoveClient(unsigned int ulPlayer);
+    virtual void fv_vSendTo(unsigned int ulPlayer, CBitWriter *po_Bits);
+    virtual void fv_vSendGuaranteedTo(unsigned int ulPlayer, CBitWriter *po_Bits);
+    void fn_vClientJoined(unsigned int ulPlayer);
+    void fn_vClientLeft(unsigned int ulPlayer);
     tdNetString   m_oGame;
     tdNetString   m_oSessionName;
     int           m_iSession;
@@ -26,7 +26,7 @@ public:
     int           m_iPort;
     tdNetString   m_oMaster;
     int           m_iMasterPort;
-    unsigned long m_ulAdmin;
+    unsigned int  m_ulAdmin;
     bool          m_bOnline;
 };
 

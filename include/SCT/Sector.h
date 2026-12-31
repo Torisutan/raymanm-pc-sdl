@@ -68,7 +68,7 @@ typedef struct SECT_tdstListOfSOSectorsInActivityInteraction_
 typedef struct SECT_tdstListOfSOSectorsInSoundInteraction_
 {
 	HIE_tdstSuperObject *hPointerOfSectorSO;
-  long lVolume;
+  int lVolume;
 	LST2_M_StaticElementDeclaration(SECT_tdxHandleOfElementLstSoundInteraction)
 } SECT_tdstListOfSOSectorsInSoundInteraction;
 
@@ -95,8 +95,8 @@ typedef struct SECT_tdstSector_
 	unsigned char FogIntensity;
 	struct HIE_tdstSuperObject_ *h_PreviousSectorInList;
 	struct HIE_tdstSuperObject_ *h_NextSectorInList;
-	long lModifierMulIntensity;
-	long lModifierAddIntensity;
+	int lModifierMulIntensity;
+	int lModifierAddIntensity;
 	char cCurrentActivity;
 	char cWantedActivity;
 	unsigned char ucInList;
@@ -129,7 +129,7 @@ __inline HIE_tdstSuperObject *SECT_GetSectorInSoundList(SECT_tdxHandleOfElementL
     { return(hSoundList->hPointerOfSectorSO); }
 
 static
-__inline long SCT_fn_lGetVolumeInSoundList(SECT_tdxHandleOfElementLstSoundInteraction hSoundList)
+__inline int SCT_fn_lGetVolumeInSoundList(SECT_tdxHandleOfElementLstSoundInteraction hSoundList)
     { return(hSoundList->lVolume); }
 
 static

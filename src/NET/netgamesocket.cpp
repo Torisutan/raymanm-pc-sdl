@@ -265,7 +265,7 @@ bool clInternetSocket::fv_bSetOption(int iLevel, int iName, const char *p_cValue
 }
 
 /* 0x00556320 */
-bool clInternetSocket::fv_bControl(long lCommand, unsigned long *p_ulValue)
+bool clInternetSocket::fv_bControl(int lCommand, unsigned int *p_ulValue)
 {
     if (NET_fn_iControlSocket(m_hSocket, lCommand, p_ulValue) == NET_C_iSocketError)
     {
@@ -324,7 +324,7 @@ bool clInternetSocket::fn_bWait(unsigned int uiSeconds, int iWhat)
 bool clInternetSocket::fn_bMakeAddress(const char *szAddress, unsigned short uwPort, struct sockaddr_in *p_stAddress)
 {
     bool            bError = false;
-    unsigned long   ulAddress;
+    unsigned int    ulAddress;
     struct hostent *p_stHost;
 
     memset(p_stAddress, 0, sizeof(*p_stAddress));

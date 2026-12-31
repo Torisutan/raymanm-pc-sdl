@@ -10,7 +10,7 @@ void GAM_fn_vCaptureMouse(void);
 void GAM_fn_vGiveMouseToGame(void);
 void *GAM_fn_p_vGetWindowHandle(void);
 void *GAM_fn_p_vGetWindow(void);         /* as the system knows it */
-GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+GLD_tdhDevice fn_hGetGLDDevice(unsigned int _ulValue);
 char *GAM_PC_fn_szGetCmdLine(void);
 void GLI_FatalExitOrSleep(void);
 void fn_vFileNotFound(char *_szFileName);

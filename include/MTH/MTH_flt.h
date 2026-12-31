@@ -69,13 +69,13 @@
 #define MTH_C_MinusInvSqrt5     (float) -4.472135954999579E-1
  
 #define MTH_C_MAX_UNSIGNED_CHAR (float) 256.0
-#define MTH_C_MAX_LONG			(long) 2147483647
+#define MTH_C_MAX_LONG			(int) 2147483647
  
 #define MTH_M_xInterpretLongAsFloat(a) (*((float*)&(a)))
  
  
  
-#define MTH_M_xRealToLongRound(A) (long) ( (long)(A*2.0F)-(long)(A) )
+#define MTH_M_xRealToLongRound(A) (int) ( (int)(A*2.0F)-(int)(A) )
  
  
 #define MTH_M_xAdd( A, B)                       \
@@ -97,8 +97,8 @@
 INLINE
 float MTH_M_xNegOpt( MTH_tdxReal xA ) 
 	{
-		unsigned long	xNeg;
-		unsigned long*	pA=(unsigned long*)&xA;
+		unsigned int	xNeg;
+		unsigned int*	pA=(unsigned int*)&xA;
  
 		xNeg=(*pA)+0x80000000;
  
@@ -126,8 +126,8 @@ double MTH_M_xSqrOpt( double xA )
 INLINE
 MTH_tdxReal MTH_M_xSign( MTH_tdxReal x) 
 {
-	long*	px=(long*)&x;
-	long			xSign;
+	int*	px=(int*)&x;
+	int			xSign;
  
 	if (((*px)&0x7FFFFFFF)==0) return MTH_C_ZERO;
 	else
@@ -144,8 +144,8 @@ INLINE
 MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x) 
 {
  
-	long*	px=(long*)&x;
-	long			xAbs;
+	int*	px=(int*)&x;
+	int			xAbs;
  
 	xAbs=(*px)&0x7FFFFFFF;
  
@@ -156,8 +156,8 @@ INLINE
 MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x) 
 {
  
-	long*	px=(long*)&x;
-	long			xNegAbs;
+	int*	px=(int*)&x;
+	int			xNegAbs;
  
 	xNegAbs=(*px)|0x80000000;
  

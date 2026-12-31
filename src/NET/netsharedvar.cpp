@@ -7,7 +7,7 @@ extern "C"
 }
 
 /* 0x004A2060 */
-CSharedVar::CSharedVar(unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
+CSharedVar::CSharedVar(unsigned int ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
     : m_ulVarId(ulVarId), m_oFlag(oFlag), m_iPriority(ucPriority), m_iTimeOut(iTimeOut), m_iLastTime(0), m_bUpdated(false), m_bActive(true)
 {
 }
@@ -22,7 +22,7 @@ void CSharedVar::fv_vUpdate(void)
 }
 
 /* 0x004A20E0 */
-CPersoVar::CPersoVar(unsigned long ulVarId, CNetNumber oFlag, HIE_tdxHandleToSuperObject *p_hValue)
+CPersoVar::CPersoVar(unsigned int ulVarId, CNetNumber oFlag, HIE_tdxHandleToSuperObject *p_hValue)
     : CSharedVar(ulVarId, oFlag, 0, 0), m_p_hValue(p_hValue), m_hOld(*p_hValue)
 {
 }
@@ -55,7 +55,7 @@ void CPersoVar::fv_vRead(CBitReader *po_Bits)
 }
 
 /* 0x004A21C0 */
-CBooleanVar::CBooleanVar(unsigned long ulVarId, CNetNumber oFlag, char *p_cValue)
+CBooleanVar::CBooleanVar(unsigned int ulVarId, CNetNumber oFlag, char *p_cValue)
     : CSharedVar(ulVarId, oFlag, 0, 0), m_p_cValue(p_cValue), m_cOld(*p_cValue)
 {
 }
@@ -88,7 +88,7 @@ int CBooleanVar::fv_iGetNbBits(void)
 }
 
 /* 0x004A2280 */
-CMatrixVar::CMatrixVar(unsigned long ulVarId, HIE_tdxHandleToSuperObject hSuperObject, int iType)
+CMatrixVar::CMatrixVar(unsigned int ulVarId, HIE_tdxHandleToSuperObject hSuperObject, int iType)
     : CSharedVar(ulVarId, 0, 0, 0), m_hSuperObject(hSuperObject), m_iType(iType)
 {
     m_stOld = *m_hSuperObject->hGlobalMatrix;
@@ -207,7 +207,7 @@ int CDeadReckoningVar::fv_iGetNbBits(void)
 /* 0x004A25A0 */
 void CDeadReckoningVar::fv_vWrite(CBitWriter *po_Bits)
 {
-    unsigned long     ulTime = NET_g_poClientSession->fv_lGetTime();
+    unsigned int      ulTime = NET_g_poClientSession->fv_lGetTime();
     MTH3D_tdstVector *p_stVector = m_oPosition.m_p_stVector;
 
     NET_fn_vWriteReal(po_Bits, p_stVector->xX, 14, 6);
@@ -248,14 +248,14 @@ void CDeadReckoningVar::fv_vRead(CBitReader *po_Bits)
     p_stVector->xY = NET_fn_dReadReal(po_Bits, 8, 10);
     p_stVector->xZ = NET_fn_dReadReal(po_Bits, 8, 10);
 
-    unsigned long ulTime = NET_fn_lReadLong(po_Bits);
+    unsigned int ulTime = NET_fn_lReadLong(po_Bits);
 
     m_oReckoning.fn_vReceive(m_oPosition, m_oSpeed, m_oDirection, ulTime, NET_g_poClientSession->fv_lGetTime());
     m_oReckoning.fn_vGet(m_oPosition, m_oDirection);
 }
 
 /* 0x004A2030 */
-unsigned long CSharedVar::fn_ulGetSection(void)
+unsigned int CSharedVar::fn_ulGetSection(void)
 {
     return m_iSection;
 }

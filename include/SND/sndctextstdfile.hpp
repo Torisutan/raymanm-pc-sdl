@@ -26,7 +26,7 @@ public:
 
         if (m_stFile.p_stFile)
         {
-            long lPos = SND_fn_iTellStdFile(&m_stFile);
+            int lPos = SND_fn_iTellStdFile(&m_stFile);
 
             uiSize = SND_fn_iSeekStdFile(&m_stFile, 0, SEEK_END);
             SND_fn_iSeekStdFile(&m_stFile, lPos, SEEK_SET);

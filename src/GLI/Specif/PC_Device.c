@@ -11,12 +11,12 @@
 GLI_tdstDisplayMode  GLI_g_stRequestedDisplayMode;          /* 0x0084B680 */
 GLI_tdstDisplayMode  GLI_g_stDisplayMode;                /* 0x0084B690 */
 unsigned char        GLI_g_ucTrilinear;                   /* 0x0084B6A6 */
-unsigned long        GLI_g_ulTimeOfLastFlip = 0;               /* 0x005C02AC */
-unsigned long        GLI_g_ulTimeOfFlip = 0;            /* 0x005C02B0 */
+unsigned int         GLI_g_ulTimeOfLastFlip = 0;               /* 0x005C02AC */
+unsigned int         GLI_g_ulTimeOfFlip = 0;            /* 0x005C02B0 */
 unsigned char        GLI_g_ucHasWaitedForFlip = 0;               /* 0x005C02B4 */
 unsigned char        GLI_g_ucFirstFlip = 1;               /* 0x005AE6B8 */
 void               **GLI_g_d_hGeometricObjects = NULL;             /* 0x0061529C */
-unsigned long        GLI_g_ulNbGeometricObjects = 0;            /* 0x006152A0 */
+unsigned int         GLI_g_ulNbGeometricObjects = 0;            /* 0x006152A0 */
 void               **GLI_g_d_hRadiositiesOfGeometricObjects = NULL;             /* 0x006152A4 */
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
@@ -32,14 +32,14 @@ void GLI_fn_vCloseDevice(void)
 }
 
 /* 0x0040E320 */
-void GLI_DRV_vClearDevice(int bClearZBuffer, int bClearTarget, unsigned long ulColor)
+void GLI_DRV_vClearDevice(int bClearZBuffer, int bClearTarget, unsigned int ulColor)
 {
     if (GLI_xIsGliInit())
         GLI_fn_vClearTarget(bClearZBuffer != 0, bClearTarget != 0, ((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF));
 }
 
 /* 0x0040E390 */
-void GLI_DRV_vClearZBufferRegion(long lParam1, long lParam2, long lParam3, long lParam4)
+void GLI_DRV_vClearZBufferRegion(int lParam1, int lParam2, int lParam3, int lParam4)
 {
     GLI_DRV_vClearDevice(TRUE, FALSE, 0);
 }
@@ -56,7 +56,7 @@ void GLI_DRV_vFlipDevice(void)
     }
     else
     {
-        unsigned long ulTime = TMR_fn_ulGetTicks();
+        unsigned int ulTime = TMR_fn_ulGetTicks();
 
         GLI_g_ucHasWaitedForFlip = 0;
         while (1)
@@ -126,16 +126,16 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport
 }
 
 /* 0x0040E6F0 */
-int GLI_fn_bGetPictureOfScreen(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+int GLI_fn_bGetPictureOfScreen(unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer)
 {
     GLI_tdstSurface *p_stPicture;
-    unsigned long ulX, ulY;
+    unsigned int ulX, ulY;
 
     if (!p_ucBuffer)
         return FALSE;
     p_stPicture = GLI_fn_p_stGetPicture(1);
-    for (ulY = 0; ulY < ulHeight && ulY < (unsigned long)p_stPicture->lHeight; ulY++)
-        for (ulX = 0; ulX < ulWidth && ulX < (unsigned long)p_stPicture->lWidth; ulX++)
+    for (ulY = 0; ulY < ulHeight && ulY < (unsigned int)p_stPicture->lHeight; ulY++)
+        for (ulX = 0; ulX < ulWidth && ulX < (unsigned int)p_stPicture->lWidth; ulX++)
             memcpy(p_ucBuffer + (ulY * ulWidth + ulX) * 3, p_stPicture->p_ucPixels + (ulY * p_stPicture->lWidth + ulX) * 4, 3);
     GLI_fn_vFreeSurfaceForBlit(&p_stPicture);
     return TRUE;

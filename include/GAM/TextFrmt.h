@@ -37,9 +37,9 @@ typedef struct stTfmtLineResults_
 typedef struct stInfoTextAffiche_
 {
     int            bFirstInit;
-    unsigned long   ulCurrentDelay;
-    unsigned long   ulTimer;
-    unsigned long   ulEvent;
+    unsigned int    ulCurrentDelay;
+    unsigned int    ulTimer;
+    unsigned int    ulEvent;
     short           wCurrentLetterInString;
 }  tdstInfoTextAffiche;
 
@@ -51,8 +51,8 @@ extern HIE_tdxHandleToSuperObject   gp_SuperObjPersoGenerated[MAX_TEXTAFFICHE];
 extern tdstInfoTextAffiche g_stInfoTextAffiche[MAX_TEXTAFFICHE];
 extern int g_bFreeTextAfficheBlocs[MAX_TEXTAFFICHE];
 
-short TFMT_wPositionModulesAccordingToText(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char *_pszText, long _lStart, long _lEnd, MTH_tdxReal _xScreenWidth, tdstTfmtLineResults *_d_stLineResults, short _wNbLines);
-unsigned long TFMT_wPositionModulesAccordingToText2(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char *_pszText, long _lStart, long _lEnd, ACP_tdxBool *bFirstTime, short *pwCurrentChar, unsigned long *ulDelay);
+short TFMT_wPositionModulesAccordingToText(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char *_pszText, int _lStart, int _lEnd, MTH_tdxReal _xScreenWidth, tdstTfmtLineResults *_d_stLineResults, short _wNbLines);
+unsigned int TFMT_wPositionModulesAccordingToText2(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char *_pszText, int _lStart, int _lEnd, ACP_tdxBool *bFirstTime, short *pwCurrentChar, unsigned int *ulDelay);
 
 void TFMT_vInitFormatterStatus(tdstTfmtStatus *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, MTH_tdxReal _xScreenWidth);
 

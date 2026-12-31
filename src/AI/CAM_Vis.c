@@ -55,7 +55,7 @@ char CAM_fn_cSendSegmentInDynamicWorld
 	HIE_tdxHandleToSuperObject  _hCamera
 )
 {
-	long								j;
+	int								j;
 	SECT_tdxHandleOfElementLstCharacter hCharacterList;
 	HIE_tdxHandleToSuperObject			hTreatCharacter;
 	unsigned char						ucCameraPriority;
@@ -293,7 +293,7 @@ MTH3D_tdstVector		*_p_stSourcePos,
 MTH3D_tdstVector		*_p_stTargetPos,
 MTH_tdxReal				_xRadiusCamera,
 MTH_tdxReal				_xRadiusTarget,
-long					_lNbRay,
+int					_lNbRay,
 MS_tdxHandleToCineinfo	_hCineinfo
 )
 {
@@ -302,7 +302,7 @@ MS_tdxHandleToCineinfo	_hCineinfo
     MTH3D_tdstVector		stPositionTarget, stPositionTarget1;
     MTH_tdstRotation		stRotation;
     MTH3D_tdstVector		stAxisZ, stVector;
-    long					i;
+    int					i;
 
     if(_lNbRay == 1)
     {
@@ -591,7 +591,7 @@ void CAM_fn_vFillVectorArray(CAM_tdstUpdateCamera *_p_stStruct, char _cMode)
 	MTH3D_tdstVector						stAxis, stTempVector, *p_stDir;
 	double xBaseAngle, xSaveTheta;
 	MTH_tdxReal xAngle, xNormIdeal;
-	unsigned long							ulCounter, ulMax, ulAngle;
+	unsigned int							ulCounter, ulMax, ulAngle;
 	struct tdstInternalStructurCineinfo_	stTemp;
 	CAM_tdstUpdateCamera					stStruct;
 	int										eState;
@@ -696,7 +696,7 @@ char CAM_fn_cFindNewGoodIdealPos
 	char					_cMode
 )
 {
-	unsigned long		ulCounter;
+	unsigned int		ulCounter;
 	MTH3D_tdstVector	stTempVector, *p_stDir;
 	MTH_tdxReal			xPoundRef;
 

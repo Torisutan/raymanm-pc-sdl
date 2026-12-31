@@ -28,9 +28,9 @@ typedef struct _SND_tdstInitStruct
 
 } SND_tdstInitStruct;
 
-typedef unsigned long tdxId;
+typedef unsigned int tdxId;
 
-typedef void (*SND_td_pfn_vSoundCallback)(long par);
+typedef void (*SND_td_pfn_vSoundCallback)(int par);
 
 #define UNINITIALIZED_VALUE 0x12345678
 
@@ -43,6 +43,6 @@ typedef void (*SND_td_pfn_vSoundCallback)(long par);
 
 typedef int SndBool;
 
-#define SND_ENUM_ALIGNEMENT (long)0x13245678
+#define SND_ENUM_ALIGNEMENT (int)0x13245678
 
 #endif

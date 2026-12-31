@@ -44,7 +44,7 @@ extern "C" {
 typedef struct DNM_stMecBaseIdCard
 {
 	DNM_tdeMechanicsID	m_eIdentity;
-	unsigned long		ulFlags;
+	unsigned int		ulFlags;
 
 	MTH_tdxReal m_xGravity;
 	MTH_tdxReal m_xSlide;

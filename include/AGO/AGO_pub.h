@@ -31,8 +31,8 @@ extern double	AGO_fGetTimeInSeconds(void);
 
 void AGO_vInit(void);
 void AGO_vProcessAllParts(GLD_tdstViewportAttributes *p_stVpt);
-void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *p_stVpt);
-void AGO_vAddParticle(unsigned long PartType,
+void AGO_vProcessPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes *p_stVpt);
+void AGO_vAddParticle(unsigned int PartType,
 					  MTH3D_tdstVector *p_stPosition,
 					  MTH3D_tdstVector *p_stDirection,
 					  void *hVisualMaterial,

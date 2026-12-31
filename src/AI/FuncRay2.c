@@ -68,7 +68,7 @@ void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject* hCharacter)
 }
 
 /* 0x004DD420 */
-long fn_lIsCharacterMaskedForResearch(HIE_tdstSuperObject *hCharacter)
+int fn_lIsCharacterMaskedForResearch(HIE_tdstSuperObject *hCharacter)
 {
     return g_hCharacterMaskedForResearch == hCharacter;
 }
@@ -78,7 +78,7 @@ HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
 	HIE_tdstSuperObject *_hCloserSO, MTH_tdxReal *_p_xBestDist, MTH_tdxReal *_p_xPrevWeight,
 	HIE_tdstSuperObject *_hMe, MTH3D_tdstVector *_p_stMyVector, MTH3D_tdstVector *_p_stActorSighting,
 	MAT_tdstTransformation *_p_stGlobToPerso, HIE_tdstSuperObject *_hSector,
-	unsigned long _ulFilterCustomBits, MTH_tdxReal _xXWeight, MTH_tdxReal _x2DWeight,
+	unsigned int _ulFilterCustomBits, MTH_tdxReal _xXWeight, MTH_tdxReal _x2DWeight,
 	MTH_tdxReal _x3DWeight, GMT_tdxMask _xMask, MTH_tdxReal _xCosXoY, MTH_tdxReal _xCosYoZ,
 	tdxHandleToFamilyList _hFamily, enum tdeFuncId_ _eFuncId)
 {
@@ -88,7 +88,7 @@ HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
 	double xTmp;
 	MTH3D_tdstVector stVector;
 	MS_tdxHandleToStandardGame hStdGame;
-	unsigned long ulCustomBits;
+	unsigned int ulCustomBits;
 #ifdef ONLY4DEBUG
 	char *cName, *cCloserName;
 	MS_tdxHandleToBrain hBrain;
@@ -218,7 +218,7 @@ tdstNodeInterpret *fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject *p_SuperObj
 	MTH3D_tdstVector stMyVector;
 	MAT_tdstTransformation stGlobToPerso;
 	MTH_tdxReal xBestDist = MTH_C_InfinitPlus;
-	unsigned long ulCustomBitValue;
+	unsigned int ulCustomBitValue;
 	MTH_tdxReal xXWeight = MTH_C_ZERO, x2DWeight = MTH_C_ZERO, x3DWeight = MTH_C_ZERO;
 	MTH_tdxReal xPrevWeight = -1.70141102e38f;
 	MTH3D_tdstVector stActorSighting, stDirection;
@@ -366,7 +366,7 @@ tdstNodeInterpret *fn_p_stGetCloserNetwork(HIE_tdstSuperObject *p_SuperObjPerso,
 tdstNodeInterpret *fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	long lIndex, lNbWPInGraph, lTypeOfWP;
+	int lIndex, lNbWPInGraph, lTypeOfWP;
 	WP_tdHandleOfGraph hGraph;
 	WP_tdhWayPoint hBestWP = NULL;
 	WP_tdhWayPoint hWayPoint;
@@ -422,7 +422,7 @@ tdstNodeInterpret *fn_p_stCloserAndCollisionWPInGraph(HIE_tdstSuperObject *p_Sup
 tdstNodeInterpret *fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	long lValue = 0, lIndex, lNbWPInGraph, lTypeOfWPToTest = 0, lTypeOfWP;
+	int lValue = 0, lIndex, lNbWPInGraph, lTypeOfWPToTest = 0, lTypeOfWP;
 	WP_tdHandleOfGraph hGraph;
 	WP_tdhWayPoint hBestWP = NULL;
 	WP_tdhWayPoint hWayPoint = NULL, hWayPoint1 = NULL, hWayPoint2 = NULL;
@@ -458,7 +458,7 @@ tdstNodeInterpret *fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperObjPerso, 
 		M_EvalNextParameter(p_stValue);
 		xAngle = M_ReturnParam_xValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
 		hWayPoint1 = M_GetSetParam_WayPointValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
@@ -478,7 +478,7 @@ tdstNodeInterpret *fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperObjPerso, 
 	case eFunc_NetworkCloserCollisionWPOfType:
 	case eFunc_NetworkCloserWPOfExactType:
 		M_EvalNextParameter(p_stValue);
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
 		hWayPoint1 = M_GetSetParam_WayPointValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
@@ -569,7 +569,7 @@ tdstNodeInterpret *fn_p_stCloserWPInGraph(HIE_tdstSuperObject *p_SuperObjPerso, 
 
 	case eFunc_ReseauWPLePlusDansLAxe2:
 		M_EvalNextParameter(p_stValue);
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 
 	case eFunc_ReseauWPLePlusDansLAxe:
 		{
@@ -637,13 +637,13 @@ tdstNodeInterpret *fn_p_stTravelOnAGraph(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	enum tdeFuncId_		         eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	long                       lIndex;
-	unsigned long ulCapaToTest = 0;
-	long lTypeOfWPToTest = 0;
+	int                        lIndex;
+	unsigned int ulCapaToTest = 0;
+	int lTypeOfWPToTest = 0;
 	WP_tdHandleOfListOfArc		hListOfArc = NULL;
-	long lWeightToTest = 0;
-	long lTypeOfWP = 0L;
-	long lValue = 0;
+	int lWeightToTest = 0;
+	int lTypeOfWP = 0;
+	int lValue = 0;
 	WP_tdHandleOfGraph         hGraph;
 	WP_tdhWayPoint		         hWayPoint, hWayPoint2;
 	WP_tdhGraphNode				hCurrentNode;
@@ -652,7 +652,7 @@ tdstNodeInterpret *fn_p_stTravelOnAGraph(
 
 	if ( (eFuncId == eFunc_NetworkAffectTypeOfConnectedWP) || (eFuncId == eFunc_NetworkAffectTypeOfConnectedWPWithCapa) ) {
 		M_EvalNextParameter( p_stValue );
-		lTypeOfWP = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWP = (int)M_GetSetParam_CapsValue(p_stValue);
 	}
 	M_EvalNextParameter( p_stValue );
 	hWayPoint = M_GetSetParam_WayPointValue(p_stValue) ;
@@ -663,18 +663,18 @@ tdstNodeInterpret *fn_p_stTravelOnAGraph(
 		M_EvalNextParameter( p_stValue );
 		lWeightToTest = M_GetSetParam_lValue(p_stValue);
 		M_EvalNextParameter( p_stValue );
-		ulCapaToTest = (unsigned long)M_GetSetParam_CapsValue(p_stValue);
+		ulCapaToTest = (unsigned int)M_GetSetParam_CapsValue(p_stValue);
 		break;
 	case eFunc_NetworkNextWPWithCapa:
 	case eFunc_NetworkNextWPWithExactCapa:
 	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
 		M_EvalNextParameter( p_stValue );
-		ulCapaToTest = (unsigned long)M_GetSetParam_CapsValue(p_stValue);
+		ulCapaToTest = (unsigned int)M_GetSetParam_CapsValue(p_stValue);
 		break;
 	case eFunc_NetworkNextWPOfType:
 	case eFunc_NetworkNextWPOfExactType:
 		M_EvalNextParameter( p_stValue );
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 		break;
 	}
 
@@ -704,8 +704,8 @@ tdstNodeInterpret *fn_p_stTravelOnAGraph(
 		{
 			hWayPoint2 = (WP_tdhWayPoint) NULL;
 			if ( hListOfArc ) {
-				long lBestWeight = (long) ( ((unsigned long) (1 << 31)) - 1 );
-				long lMaxWeight = 0;
+				int lBestWeight = (int) ( ((unsigned int) (1 << 31)) - 1 );
+				int lMaxWeight = 0;
 				WP_tdHandleOfArc hElement;
 				LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, lIndex) {
 
@@ -732,7 +732,7 @@ tdstNodeInterpret *fn_p_stTravelOnAGraph(
 	case eFunc_NetworkAffectTypeOfConnectedWP:
 	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
 		{
-			long lNbOfConnectedWP = 0;
+			int lNbOfConnectedWP = 0;
 			if (lValue == 2)
 			{
 				LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
@@ -862,16 +862,16 @@ tdstNodeInterpret* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject* p_SuperObjPe
     return p_stTree;
 }
 /* 0x004E0960 */
-static unsigned long g_ul1 = 50;
-static unsigned long g_ul2;
+static unsigned int g_ul1 = 50;
+static unsigned int g_ul2;
 extern HIE_tdstSuperObject *g_hMagicBoxPerso;
 
 tdstNodeInterpret *fn_p_stPS2Function(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
-	unsigned long Val1;
-	unsigned long Val2;
+	unsigned int Val1;
+	unsigned int Val2;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	unsigned long ulValue;
+	unsigned int ulValue;
 
 	switch (eFuncId)
 	{

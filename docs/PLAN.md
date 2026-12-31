@@ -220,7 +220,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 ### Phase 6: 64-bit
 - [x] nothing is read at an address the processor may refuse: the programs of the sounds keep their values without gaps (`SND/sndvalue.hpp`);
       32-bit ARM gives the baseline's lines in every frame
+- [x] numbers of 32 bits are `int` everywhere: `long`, which has 64 bits on Linux and macOS, is gone (the prefixes `l` and `ul` stay)
 - [ ] pointer-in-integer sites fixed; warnings for them are errors
+  - [ ] 330 casts between pointers and numbers that gcc names with `-m64`: `GAM` (saves), `AI` (parameters of the scripts), `AGO`, `IPT`, `MMG`, `SND`
+  - [ ] checks of structure sizes that count on pointers of 4 bytes (`Initeng.c`, `IPT_Main.c`, `MECCol.c`, `Timer.c`)
   - [ ] the programs of the sounds: pointers in 4-byte places of their stack, parameters and variables
 - [ ] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS

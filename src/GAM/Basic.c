@@ -13,9 +13,9 @@
 
 char g_szTrueExePath[260] = {0};
 
-long g_iSoundOnHD = 0;
+int g_iSoundOnHD = 0;
 
-long g_iComplete = 0;
+int g_iComplete = 0;
 
 /* 0x0042D150 */
 void GAM_fn_vCreateListOfLevel(void)
@@ -23,7 +23,7 @@ void GAM_fn_vCreateListOfLevel(void)
     char  szPath[260];
     FIL_tdxHandleToFileNameList hFileNameList;
     FIL_tdxHandleToFileNameListElement hFileNameListElement, hNextFileNameListElement;
-    long i;
+    int i;
 
     sprintf(szPath, "%s/*", fn_szGetLevelsDataPath());
     hFileNameList = FIL_fn_hSearchFile(szPath, 1);
@@ -56,7 +56,7 @@ void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 }
 
 /* 0x0042D310 */
-long fn_lAToI(char *szString)
+int fn_lAToI(char *szString)
 {
     if ((szString[0]<'0'||szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
     {
@@ -105,8 +105,8 @@ char* fn_p_szGetFirstLevelName(void)
 void fn_vSetLevelName(char* _szName)
 {
     char* p_cDelimiter;
-    long lSubMap;
-    long lEntry;
+    int lSubMap;
+    int lEntry;
 
     strcpy(g_stEngineStructure.szLevelName, _szName);
     p_cDelimiter = strchr(g_stEngineStructure.szLevelName, '$');
@@ -135,7 +135,7 @@ char* fn_p_szGetLevelName(void)
 }
 
 /* 0x0042D440 */
-long fn_lGetSubMapNumber(void)
+int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
 }
@@ -171,7 +171,7 @@ void fn_vSetDisplayFlag(tdeEngineDisplayMode ulFlag, unsigned char ucValue)
 }
 
 /* 0x0042D4C0 */
-void fn_vSetGLIDisplayFlag(unsigned long* p_DisplayMode, tdeEngineDisplayMode ulFlag, unsigned char ucValue)
+void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, tdeEngineDisplayMode ulFlag, unsigned char ucValue)
 {
     if (ulFlag == 0)
     {
@@ -224,18 +224,18 @@ void fn_vSetGLIDisplayFlag(unsigned long* p_DisplayMode, tdeEngineDisplayMode ul
     }
 }
 
-static long GAM_gs_tdeLoadingMode = 0;
+static int GAM_gs_tdeLoadingMode = 0;
 
 /* 0x0042D5A0 */
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool _bAskForAutosave)
 {
-    long lSubMapNumber;
+    int lSubMapNumber;
     char szLevelName[80];
     char* p_cDelimiter;
     HIE_tdstSuperObject* hMaincharacter;
     MAT_tdstTransformation* hNewPosition;
     MAT_tdstTransformation* hGlobalMatrix;
-    long lEntryNumber;
+    int lEntryNumber;
     HIE_tdstSuperObject* hSectorBeforeTeleport;
     HIE_tdstSuperObject* hSectorAfterTeleport;
     HIE_tdstSuperObject* hCamera;
@@ -266,7 +266,7 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool _bAskForAutosave
         else
         {
             lSubMapNumber = fn_lAToI(p_cDelimiter);
-            if (lSubMapNumber != (long)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+            if (lSubMapNumber != (int)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
             {
                 hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
                 p_cDelimiter = strchr(++p_cDelimiter, '$');
@@ -372,7 +372,7 @@ tdeEngineMode fn_eGetEngineMode(void)
 }
 
 /* 0x0042DF50 */
-long g_lCurrentFrameSave = 0;
+int g_lCurrentFrameSave = 0;
 void fn_vSetEngineInPaused(void)
 {
     g_stEngineStructure.bEngineIsInPaused = 1;
@@ -398,7 +398,7 @@ unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
 /* 0x0042DF90 */
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
 {
-    long lRandomValue;
+    int lRandomValue;
     *pp_cMapName = 0;
     *pp_cDemoName = 0;
     if (g_stEngineStructure.ucNumberOfDemos > 0)
@@ -410,7 +410,7 @@ void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
 }
 
 /* 0x0042E0F0 */
-unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMemoryAddress, unsigned char ucType, long NumeroVp, MTH3D_tdstVector *p_stVect1, MTH3D_tdstVector *p_stVect2)
+unsigned char GAM_fn_bLoadBitmapForAGO(int NumeroBitmap, char *p_ucFilenameOrMemoryAddress, unsigned char ucType, int NumeroVp, MTH3D_tdstVector *p_stVect1, MTH3D_tdstVector *p_stVect2)
 {
     char szFile[260];
     GLD_tdstPixelFormat stSrcFormat;
@@ -421,8 +421,8 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
     unsigned char *p_ucBitMap = NULL;
     unsigned char ucBitsPerPixel;
     unsigned char ucSurfaceBits;
-    unsigned long ulWidth;
-    unsigned long i;
+    unsigned int ulWidth;
+    unsigned int i;
     char *p_szPath;
     char *p_szName;
 
@@ -462,7 +462,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
         p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(ulWidth * stGF.lHeight * stGF.ucBytesPerPixel, 1);
         for (i = 0; i < stGF.lHeight; i++)
         {
-            memcpy(p_ucBitMap + i * stGF.ucBytesPerPixel * ulWidth, stGF.p_ucBitMap + i * stGF.ucBytesPerPixel * stGF.lWidth, (unsigned long)(ucBitsPerPixel * stGF.lWidth) >> 3);
+            memcpy(p_ucBitMap + i * stGF.ucBytesPerPixel * ulWidth, stGF.p_ucBitMap + i * stGF.ucBytesPerPixel * stGF.lWidth, (unsigned int)(ucBitsPerPixel * stGF.lWidth) >> 3);
             memset(p_ucBitMap + (i * ulWidth + stGF.lWidth) * stGF.ucBytesPerPixel, 0, (ulWidth - stGF.lWidth) * stGF.ucBytesPerPixel);
         }
     }
@@ -472,7 +472,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
     ucSurfaceBits = GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, ulWidth, stGF.lHeight, ucBitsPerPixel);
     p_ucBuffer = GLI_fn_p_ucLockSurfaceForBlit(p_stSurface);
     if (ucSurfaceBits == ucBitsPerPixel)
-        memcpy(p_ucBuffer, p_ucBitMap, (unsigned long)(ucSurfaceBits * stGF.lHeight * ulWidth) >> 3);
+        memcpy(p_ucBuffer, p_ucBitMap, (unsigned int)(ucSurfaceBits * stGF.lHeight * ulWidth) >> 3);
     else if (ucSurfaceBits == 32 && ucBitsPerPixel == 24)
         GLI_fn_vConvert24bTo32b(p_ucBuffer, p_ucBitMap, ulWidth, stGF.lHeight);
     else if (ucSurfaceBits == 16 && ucBitsPerPixel == 24)
@@ -498,13 +498,13 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
 
 void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName, ACP_tdxBool _bAskForAutosave)
 {
-    long lSubMapNumber;
+    int lSubMapNumber;
     char szLevelName[80];
     char* p_cDelimiter;
     HIE_tdstSuperObject* hMaincharacter;
     MAT_tdstTransformation* hNewPosition;
     MAT_tdstTransformation* hGlobalMatrix;
-    long lEntryNumber;
+    int lEntryNumber;
     HIE_tdstSuperObject* hSectorBeforeTeleport;
     HIE_tdstSuperObject* hSectorAfterTeleport;
     HIE_tdstSuperObject* hCamera;
@@ -535,7 +535,7 @@ void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName, ACP_tdxBool _b
         else
         {
             lSubMapNumber = fn_lAToI(p_cDelimiter);
-            if (lSubMapNumber != (long)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+            if (lSubMapNumber != (int)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
             {
                 hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
                 p_cDelimiter = strchr(++p_cDelimiter, '$');

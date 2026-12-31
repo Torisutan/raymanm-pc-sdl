@@ -27,15 +27,15 @@ static SDL_Window *gs_p_stWindow;
 static int         gs_iChecks, gs_iErrors;
 static Uint16      gs_uwLow, gs_uwHigh;
 
-#define CHECK(lValue, lWanted) fn_vCheck(__LINE__, #lValue, (long)(lValue), (long)(lWanted))
+#define CHECK(lValue, lWanted) fn_vCheck(__LINE__, #lValue, (int)(lValue), (int)(lWanted))
 
-static void fn_vCheck(int _iLine, const char *_sz, long _lValue, long _lWanted)
+static void fn_vCheck(int _iLine, const char *_sz, int _lValue, int _lWanted)
 {
     gs_iChecks++;
     if (_lValue != _lWanted)
     {
         gs_iErrors++;
-        printf("line %d: %s is %ld, not %ld\n", _iLine, _sz, _lValue, _lWanted);
+        printf("line %d: %s is %d, not %d\n", _iLine, _sz, _lValue, _lWanted);
     }
 }
 
@@ -244,7 +244,7 @@ static void fn_vTestPads(void)
         SDL_SetJoystickVirtualButton(p_stPad, a_eButton[i], true);
         fn_vReadPads();
         CHECK(p_stState->ulButtons, 1 << i);
-        CHECK(INO_PC_M_bJoystickButtonJustPressed(hPad, 1UL << i), 1);
+        CHECK(INO_PC_M_bJoystickButtonJustPressed(hPad, 1U << i), 1);
         SDL_SetJoystickVirtualButton(p_stPad, a_eButton[i], false);
         fn_vReadPads();
         CHECK(p_stState->ulButtons, 0);
@@ -306,11 +306,11 @@ static void fn_vTestPads(void)
 /**** Force feedback ****/
 
 /* the motors at a time of the engine, in per cent */
-static void fn_vMotors(unsigned long _ulTime, int _iLow, int _iHigh, int _iLine)
+static void fn_vMotors(unsigned int _ulTime, int _iLow, int _iHigh, int _iLine)
 {
     INO_fn_vForceFeedBackRunTime(_ulTime, fn_hPad(0));
-    fn_vCheck(_iLine, "low motor", (gs_uwLow * 100L + 32767) / 65535, _iLow);
-    fn_vCheck(_iLine, "high motor", (gs_uwHigh * 100L + 32767) / 65535, _iHigh);
+    fn_vCheck(_iLine, "low motor", (gs_uwLow * 100 + 32767) / 65535, _iLow);
+    fn_vCheck(_iLine, "high motor", (gs_uwHigh * 100 + 32767) / 65535, _iHigh);
 }
 #define MOTORS(ulTime, iLow, iHigh) fn_vMotors(ulTime, iLow, iHigh, __LINE__)
 

@@ -19,25 +19,25 @@ DNM_tdstMecReport g_stReport;
 MTH_tdxReal MEC_g_xBaseCoeff = C_xDNM_BASE_COEF;
 MTH_tdxReal MEC_g_xWalkCoeff = C_xDNM_WALK_COEF;
 
-extern long g_lCallCounter;
+extern int g_lCallCounter;
 extern ACP_tdxBool g_bHighSpeed;
 
 POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
 
 MTH_tdxReal MEC_g_xClimbSpeedLimit = 0.7f;
-long g_iNewMecaTribe = 1;
+int g_iNewMecaTribe = 1;
 #define MEC_C_lNbFrame	1
 
-extern long lZWaterValidity;
+extern int lZWaterValidity;
 
 int g_iNewImpulseTribe = 1;
 
 /* 0x00528700 */
-long MEC_fn_lComputeCall(DNM_tdstDynamics *p_stDynamic,
+int MEC_fn_lComputeCall(DNM_tdstDynamics *p_stDynamic,
 HIE_tdstSuperObject *hSupObj,
 MTH_tdxReal xDT, MTH_tdxReal xCoef)
 {
-    long lNbFrame, lCall;
+    int lNbFrame, lCall;
     POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
     MTH3D_tdstVector *p_stPreviousPosition, *p_stCurrentPosition;
     MTH3D_tdstVector stVector;
@@ -324,7 +324,7 @@ void MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj)
 /* 0x00528800 */
 void MEC_fn_vBaseManager(DNM_tdstDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT)
 {
-	long lCall, lCounter;
+	int lCall, lCounter;
 
 	lCall = MEC_fn_lComputeCall ( p_stDynamic, hSupObj, xDT, MEC_g_xBaseCoeff );
 
@@ -341,7 +341,7 @@ void MEC_fn_vBaseManager(DNM_tdstDynamics *p_stDynamic, HIE_tdxHandleToSuperObje
 /* 0x00528870 */
 void MEC_fn_vWalkManager(DNM_tdstDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT)
 {
-	long lCall, lCounter;
+	int lCall, lCounter;
 
 	lCall = MEC_fn_lComputeCall ( p_stDynamic, hSupObj, xDT, MEC_g_xWalkCoeff );
 
@@ -403,7 +403,7 @@ DNM_tdstDynamics *MEC_p_stDynamicsBaseMechanics(
 	ACP_tdxBool bPlatformChange=FALSE;
 	ACP_tdxBool bImposeRotation;
 	MTH3D_tdstVector stI, stJ;
-	long lNbFrame, lFrame;
+	int lNbFrame, lFrame;
 	double xDelta;
 	MTH_tdstMove stMove;
 	MTH3D_tdstVector stVector;

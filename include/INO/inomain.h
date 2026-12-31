@@ -29,7 +29,7 @@
 typedef struct stDevCaps
 {
     unsigned char  m_ucNbButtons;
-    unsigned long  m_ulCapsFlags;
+    unsigned int   m_ulCapsFlags;
     unsigned char  m_ucForceFeedBack;
 
 } INO_tdstDevCaps;
@@ -41,9 +41,9 @@ typedef struct stDevState
 
 typedef struct stAxisCaps
 {
-    long m_lCenter;
-    long m_lRange;
-    long m_lThreshold;
+    int m_lCenter;
+    int m_lRange;
+    int m_lThreshold;
 
 } INO_tdstAxisCaps;
 
@@ -56,7 +56,7 @@ struct stDevice
     unsigned short    m_uwType;
     INO_tdstDevCaps  *m_p_stCaps;
     INO_tdstDevState *m_p_stState;
-    unsigned long     m_ulLastTimeCount;
+    unsigned int      m_ulLastTimeCount;
     short             m_wHistoricSize;
   	short		      m_wHistoricHead;
 	short             m_wRecordNumber;

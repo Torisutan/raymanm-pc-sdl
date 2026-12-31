@@ -17,11 +17,11 @@ IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 /* 0x00406E30 */
 void IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
-    unsigned long          i;
+    unsigned int           i;
     IPT_tdstEntryElement  *hEntryElement;
     unsigned char          ucIsActionValid;
     unsigned char          ucAnyDeviceHasInput = IPT_C_FALSE;
-    long                   lState;
+    int                    lState;
 
     if (IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
     {
@@ -82,7 +82,7 @@ void IPT_fn_vReadInput(unsigned int ulCurrentTime)
 }
 
 /* 0x00406F90 */
-long IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
+int IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState == 1)
         return IPT_C_TRUE;
@@ -90,20 +90,20 @@ long IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
 }
 
 /* 0x00406FD0 */
-long IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement* _hEntryElement)
+int IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement* _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ?
         1 : 0;
 }
 
 /* 0x00407010 */
-long IPT_fn_lHowManyFrame(IPT_tdstEntryElement *hEntryElement)
+int IPT_fn_lHowManyFrame(IPT_tdstEntryElement *hEntryElement)
 {
     return hEntryElement != NULL ? hEntryElement->lState : -2;
 }
 
 /* 0x00407030 */
-unsigned long IPT_fn_ulHowManyAbsoluteFrame(IPT_tdstEntryElement *hEntryElement)
+unsigned int IPT_fn_ulHowManyAbsoluteFrame(IPT_tdstEntryElement *hEntryElement)
 {
     return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
 }
@@ -117,7 +117,7 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 }
 
 /* 0x00406FB0 */
-long IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
+int IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState > 0)
         return IPT_C_TRUE;
@@ -125,7 +125,7 @@ long IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 }
 
 /* 0x00406FF0 */
-long IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
+int IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState >= 0)
         return IPT_C_FALSE;

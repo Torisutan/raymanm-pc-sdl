@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-extern const long g_c_lNbSynchroDelays = 0;
+extern const int g_c_lNbSynchroDelays = 0;
 
 /* 0x00468100 */
 usnd::CIdObjSource::CIdObjSource(void)

@@ -10,17 +10,17 @@
 #include "AI/DsgMem.h"
 #include "AI/Function.h"
 
-extern unsigned long g_ulTypeMode;
+extern unsigned int g_ulTypeMode;
 extern int g_iNewImpulseTribe;
 
 extern MTH3D_tdstVector g_stCollideParameterPoint;
 extern MTH3D_tdstVector g_stCollideParameterVector;
 extern MTH3D_tdstVector g_stCollideResultPoint;
 extern MTH3D_tdstVector g_stCollideResultVector;
-extern unsigned long g_ulMode;
-extern unsigned long g_ulCollideTimeCounter;
-extern unsigned long g_xMask;
-extern unsigned long g_ulOverRideRayTraceSpoMask;
+extern unsigned int g_ulMode;
+extern unsigned int g_ulCollideTimeCounter;
+extern unsigned int g_xMask;
+extern unsigned int g_ulOverRideRayTraceSpoMask;
 extern HIE_tdstSuperObject* g_hSuperObjectHit;
 
 /* 0x004E1300 */
@@ -44,7 +44,7 @@ tdstNodeInterpret *fn_p_stGetCollision(
 	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
 	MTH3D_tdstVector *p_stPoint;
 	MTH3D_tdstVector *p_stVector,stVectorSave;
-	unsigned long ulMode;
+	unsigned int ulMode;
 	int	bCompute = FALSE;
 
 	M_EvalNextParameter(p_stValue);
@@ -111,8 +111,8 @@ tdstNodeInterpret *fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject *p_SuperObjP
 {
 	tdstGetSetParam stParam;
 	MTH3D_tdstVector stVectorSave;
-	unsigned long ulMaterialId;
-	unsigned long ulMode;
+	unsigned int ulMaterialId;
+	unsigned int ulMode;
 	unsigned char ucVarId;
 	AI_tdstMind *p_stMind;
 
@@ -369,7 +369,7 @@ tdstNodeInterpret* fn_p_GetCollidedSPO(HIE_tdstSuperObject* p_SuperObjPerso, tds
             break;
         }
     }
-    p_stValue->uParam.lValue = (long)p_CollidedSPO;
+    p_stValue->uParam.lValue = (int)p_CollidedSPO;
     p_stValue->eType = E_vt_SuperObject;
     return p_stTree;
 }
@@ -572,27 +572,27 @@ tdstNodeInterpret *fn_p_stComputeXor(
 {
     tdstGetSetParam       stParam1, stParam2;
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    unsigned long         ulResult = 0;
-    unsigned long         ulValue1;
+    unsigned int          ulResult = 0;
+    unsigned int          ulValue1;
 
     M_EvalNextParameter(&stParam1);
-    ulValue1 = (unsigned long)M_GetSetParam_lValue(&stParam1);
+    ulValue1 = (unsigned int)M_GetSetParam_lValue(&stParam1);
     if (eFuncId != eFunc_GetMemoryValue)    /* retail reads its own program there (protection); no level uses it */
     {
         M_EvalNextParameter(&stParam2);
         switch (eFuncId)
         {
-        case eFunc_Xor:         ulResult = ulValue1 ^ (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case AI_PC_C_And:       ulResult = ulValue1 & (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case AI_PC_C_Or:        ulResult = ulValue1 | (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_DivUnsigned: ulResult = ulValue1 / (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_MulUnsigned: ulResult = ulValue1 * (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_AddUnsigned: ulResult = ulValue1 + (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_SubUnsigned: ulResult = ulValue1 - (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_Xor:         ulResult = ulValue1 ^ (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case AI_PC_C_And:       ulResult = ulValue1 & (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case AI_PC_C_Or:        ulResult = ulValue1 | (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_DivUnsigned: ulResult = ulValue1 / (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_MulUnsigned: ulResult = ulValue1 * (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_AddUnsigned: ulResult = ulValue1 + (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_SubUnsigned: ulResult = ulValue1 - (unsigned int)M_GetSetParam_lValue(&stParam2); break;
         }
     }
 
-    M_GetSetParam_lValue(p_stValue) = (long)ulResult;
+    M_GetSetParam_lValue(p_stValue) = (int)ulResult;
     M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
     return p_stTree;
 }
@@ -626,7 +626,7 @@ tdstNodeInterpret *fn_p_stMiscFunction(
 
   case eFunc_CountGeneratedObjects:
     {
-      long lNbAlways;
+      int lNbAlways;
 			M_EvalNextParameter(p_stValue);
       lNbAlways = fn_ulGetNumberOfAlwaysBelongingToMe(M_GetSetParam_p_stSupObjValue(p_stValue));
 

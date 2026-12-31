@@ -1,4 +1,4 @@
-extern long GLI_gs_lBackGroundColor;
+extern int GLI_gs_lBackGroundColor;
 
 /* 0x0040D930 */
 int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)

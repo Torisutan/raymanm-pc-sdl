@@ -17,7 +17,7 @@ enum e_ucGameStaticBlocks{
 
 #define C_ucSAIFirstBlockMemory E_ucSAIFixMemory
 
-void SAI_fn_vMemoryLogFile(void *p_vPointer,unsigned char ucAction,char *szFile,unsigned long ulLine);
+void SAI_fn_vMemoryLogFile(void *p_vPointer,unsigned char ucAction,char *szFile,unsigned int ulLine);
 
 #define SAI_C_ActionMalloc  0
 #define SAI_C_ActionRealloc 1

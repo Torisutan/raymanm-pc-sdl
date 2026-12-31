@@ -31,7 +31,7 @@ unsigned char Erm_fn_ucInitErrMsg(void)
 }
 
 /* 0x00402B80 */
-unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId)
+unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned int ulChannelId)
 {
     unsigned char ucI;
     for (ucI = 0;
@@ -58,7 +58,7 @@ unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulCha
 }
 
 /* 0x00402C30 */
-tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
+tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned int ulChannelId)
 {
     unsigned char ucI;
     for (ucI = 0;
@@ -78,7 +78,7 @@ tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
 }
 
 /* 0x00402C90 */
-void Erm_fn_ClearLastError(unsigned long ulChannelId)
+void Erm_fn_ClearLastError(unsigned int ulChannelId)
 {
     unsigned char ucJ;
     unsigned char ucI;
@@ -119,9 +119,9 @@ void Erm_fn_ClearLastError(unsigned long ulChannelId)
 /* 0x00402D90 */
 void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
                              unsigned char  ucModuleId,
-                             unsigned long  ulChannelId,
+                             unsigned int   ulChannelId,
                              unsigned short uwErrNum,
-                             long           lDebugData,
+                             int            lDebugData,
                              unsigned char  ucOpenInfoWindow,
                              unsigned char  ucStopForDebug,
                              char          *szPersonalMsg)

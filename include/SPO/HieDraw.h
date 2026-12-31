@@ -8,15 +8,15 @@
 extern void HIE_fn_vSendStaticWorldToViewport(
 	GLD_tdxHandleToViewportAttributes _hVpt,
 	HIE_tdxHandleToSuperObject   _hSprObj,
-	long _DrawMask,
-	long _lCullingResult
+	int _DrawMask,
+	int _lCullingResult
 );
 
 extern void HIE_fn_vSendCharacterToViewport(
 	GLD_tdxHandleToViewportAttributes _hVpt,
 	HIE_tdxHandleToSuperObject   _hSprObj,
-	long _DrawMask,
-	long _lCullingResult
+	int _DrawMask,
+	int _lCullingResult
 );
 
 extern void HIE_fn_hFindAllMirrorsInHierarchy(
@@ -28,7 +28,7 @@ extern void HIE_fn_hFindAllMirrorsInHierarchy(
 	short shNbMaxOfMirrors
 );
 
-extern ACP_tdxBool HIE_fn_bSendSPOToFixViewport ( struct GLD_tdstViewportAttributes_ *p_stFixViewportAttr, long _lDrawMask ) ;
+extern ACP_tdxBool HIE_fn_bSendSPOToFixViewport ( struct GLD_tdstViewportAttributes_ *p_stFixViewportAttr, int _lDrawMask ) ;
 
 POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void);
 

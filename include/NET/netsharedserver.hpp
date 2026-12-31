@@ -10,19 +10,19 @@ template <class T> class CNetSet : public std::set<T, std::less<T>, CNetAllocato
 
 struct tdstServerSection
 {
-    unsigned long m_ulFirstBit;
-    unsigned long m_ulFlags;
-    unsigned long m_ulPriority;
+    unsigned int m_ulFirstBit;
+    unsigned int m_ulFlags;
+    unsigned int m_ulPriority;
 };
 
 struct tdstServerSlotDescription
 {
     NET_M_NewDelete
-    tdstServerSlotDescription(unsigned long ulType);
-    unsigned long m_ulType;
-    unsigned long m_ulKind;
-    unsigned long m_ulNbBits;
-    void fn_vAddSection(unsigned long ulFirstBit, unsigned long ulFlags, unsigned long ulPriority)
+    tdstServerSlotDescription(unsigned int ulType);
+    unsigned int m_ulType;
+    unsigned int m_ulKind;
+    unsigned int m_ulNbBits;
+    void fn_vAddSection(unsigned int ulFirstBit, unsigned int ulFlags, unsigned int ulPriority)
     {
         tdstServerSection stElement;
 
@@ -31,7 +31,7 @@ struct tdstServerSlotDescription
         stElement.m_ulPriority = ulPriority;
         m_oSections.push_back(stElement);
     }
-    unsigned long fn_ulGetNbBytes(void) { return (m_ulNbBits + 7) >> 3; }
+    unsigned int fn_ulGetNbBytes(void) { return (m_ulNbBits + 7) >> 3; }
     CNetVector<tdstServerSection> m_oSections;
 };
 
@@ -39,7 +39,7 @@ struct tdstServerSlot
 {
     NET_M_NewDelete
     tdstServerSlot(void);
-    unsigned long fn_ulGetOwner(void) { return m_ulOwner; }
+    unsigned int  fn_ulGetOwner(void) { return m_ulOwner; }
     void          fn_vChangeOwner(CBitNumber<8> oOwner) { m_ulOwner = oOwner; }
     void fn_vClear(void)
     {
@@ -51,28 +51,28 @@ struct tdstServerSlot
     }
     ~tdstServerSlot();
     void fn_vSetMode(CBitNumber<8> oMode) { m_oMode.m_ulNumber = oMode; }
-    unsigned long              m_ulOwner;
+    unsigned int               m_ulOwner;
     CNetNumber           m_oMode;
     tdstServerSlotDescription       *m_p_stDescription;
     CNetGroups           m_oFlags;
     unsigned char             *m_p_ucData;
-    unsigned long              m_ulNbBits;
+    unsigned int               m_ulNbBits;
     unsigned char             *m_p_ucVars;
     tdNetString                m_oName;
     bool                       m_bDeleted;
-    CNetSet<unsigned long> m_oClients;
-    CNetSet<unsigned long> m_oChangedSections;
+    CNetSet<unsigned int> m_oClients;
+    CNetSet<unsigned int> m_oChangedSections;
     CNetNumber           m_oTime;
 };
 
 struct tdstNewSlotMessage
 {
-    tdstNewSlotMessage(unsigned long ulSlot, tdstServerSlot *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
+    tdstNewSlotMessage(unsigned int ulSlot, tdstServerSlot *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
     /* 0x005498C0 */
     CBitWriter *fn_po_Bits(void) const
     {
         CBitWriter *po_Bits = new CBitWriter(m_p_stObject->m_ulNbBits + 0x61);
-        unsigned long     ulOwner = m_p_stObject->fn_ulGetOwner();
+        unsigned int      ulOwner = m_p_stObject->fn_ulGetOwner();
 
         po_Bits->fn_vWrite(1, 3);
         po_Bits->fn_vWrite(m_p_stObject->m_oTime.m_ulNumber, 32);
@@ -86,13 +86,13 @@ struct tdstNewSlotMessage
             NET_fn_vWriteData(po_Bits, m_p_stObject->m_p_ucData, m_p_stObject->m_ulNbBits);
         return po_Bits;
     }
-    unsigned long        m_ulSlot;
+    unsigned int         m_ulSlot;
     tdstServerSlot *m_p_stObject;
 };
 
 struct tdstSlotAcceptedMessage
 {
-    tdstSlotAcceptedMessage(unsigned long ulSlot, unsigned long ulLocal, tdstServerSlot *p_stObject) : m_oSlot(ulSlot), m_oLocal(ulLocal), m_p_stObject(p_stObject) {}
+    tdstSlotAcceptedMessage(unsigned int ulSlot, unsigned int ulLocal, tdstServerSlot *p_stObject) : m_oSlot(ulSlot), m_oLocal(ulLocal), m_p_stObject(p_stObject) {}
     /* 0x0054A180 */
     CBitWriter *fn_po_Bits(void) const
     {
@@ -112,12 +112,12 @@ struct tdstSlotAcceptedMessage
 
 struct tdstAllSectionsMessage
 {
-    tdstAllSectionsMessage(unsigned long ulSlot, tdstServerSlot *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
+    tdstAllSectionsMessage(unsigned int ulSlot, tdstServerSlot *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
     /* 0x0054A220 */
     CBitWriter *fn_po_Bits(void) const
     {
         CBitWriter *po_Bits = new CBitWriter(m_p_stObject->m_p_stDescription->m_ulNbBits + 0x18);
-        unsigned long     ulLast = m_p_stObject->m_p_stDescription->m_oSections.size() - 1;
+        unsigned int      ulLast = m_p_stObject->m_p_stDescription->m_oSections.size() - 1;
 
         po_Bits->fn_vWrite(3, 3);
         po_Bits->fn_vWrite(m_ulSlot, 16);
@@ -125,13 +125,13 @@ struct tdstAllSectionsMessage
         NET_fn_vWriteData(po_Bits, m_p_stObject->m_p_ucVars, m_p_stObject->m_p_stDescription->m_ulNbBits);
         return po_Bits;
     }
-    unsigned long        m_ulSlot;
+    unsigned int         m_ulSlot;
     tdstServerSlot *m_p_stObject;
 };
 
 struct tdstDeleteSlotMessage
 {
-    tdstDeleteSlotMessage(unsigned long ulSlot) : m_ulSlot(ulSlot) {}
+    tdstDeleteSlotMessage(unsigned int ulSlot) : m_ulSlot(ulSlot) {}
     /* 0x0054A670 */
     CBitWriter *fn_po_Bits(void) const
     {
@@ -141,12 +141,12 @@ struct tdstDeleteSlotMessage
         po_Bits->fn_vWrite(m_ulSlot, 16);
         return po_Bits;
     }
-    unsigned long     m_ulSlot;
+    unsigned int      m_ulSlot;
 };
 
 struct tdstOwnerMessage
 {
-    tdstOwnerMessage(unsigned long ulSlot, unsigned long ulOwner) : m_ulSlot(ulSlot), m_ulOwner(ulOwner) {}
+    tdstOwnerMessage(unsigned int ulSlot, unsigned int ulOwner) : m_ulSlot(ulSlot), m_ulOwner(ulOwner) {}
     CBitWriter *fn_po_Bits(void) const
     {
         CBitWriter *po_Bits = new CBitWriter(0x1B);
@@ -156,21 +156,21 @@ struct tdstOwnerMessage
         po_Bits->fn_vWrite(m_ulOwner, 8);
         return po_Bits;
     }
-    unsigned long m_ulSlot;
-    unsigned long m_ulOwner;
+    unsigned int m_ulSlot;
+    unsigned int m_ulOwner;
 };
 
 struct tdstSectionMessage
 {
-    tdstSectionMessage(unsigned long ulSlot, tdstServerSlot *p_stObject, CBitNumber<5> oSection)
+    tdstSectionMessage(unsigned int ulSlot, tdstServerSlot *p_stObject, CBitNumber<5> oSection)
         : m_ulSlot(ulSlot), m_p_stObject(p_stObject), m_ulSection(oSection)
     {
         m_p_stSection = &m_p_stObject->m_p_stDescription->m_oSections[m_ulSection];
     }
     CBitWriter           *fn_po_Bits(void) const;
-    unsigned long               m_ulSlot;
+    unsigned int                m_ulSlot;
     tdstServerSlot        *m_p_stObject;
-    unsigned long               m_ulSection;
+    unsigned int                m_ulSection;
     tdstServerSection *m_p_stSection;
 };
 
@@ -185,46 +185,46 @@ class CSlotServerPort : public CServerPortOfClients<CSlotClientGroups>
 {
 public:
     CSlotServerPort(void);
-    virtual void fv_vUpdate(unsigned long ulTime);
-    virtual void fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits);
-    virtual void fv_vRemoveClient(unsigned long ulPlayer);
-    virtual void fv_vAddAdministrator(unsigned long ulPlayer);
-    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer) { fv_vRemoveClient(ulPlayer); }
-    virtual void fv_vSetGroups(unsigned long ulPlayer, CClientGroups *po_Old, CNetGroups *po_New);
-    void fn_vReadNewSlot(unsigned long ulPlayer, CBitReader *po_Bits);
-    void fn_vReadNamedSlot(unsigned long ulPlayer, CBitReader *po_Bits);
-    void fn_vReadSection(unsigned long ulPlayer, CBitReader *po_Bits);
-    void fn_vReadDelete(unsigned long ulPlayer, CBitReader *po_Bits);
-    bool fn_bIsNewType(const unsigned long &r_ulType) { return m_oDescriptions.find(r_ulType) == m_oDescriptions.end(); }
-    void fn_vAddType(const unsigned long &r_ulType, tdstServerSlotDescription *p_stType) { m_oDescriptions[r_ulType] = p_stType; }
-    void fn_vReadType(unsigned long ulPlayer, CBitReader *po_Bits);
-    void fn_vReadOwner(unsigned long ulPlayer, CBitReader *po_Bits);
+    virtual void fv_vUpdate(unsigned int ulTime);
+    virtual void fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits);
+    virtual void fv_vRemoveClient(unsigned int ulPlayer);
+    virtual void fv_vAddAdministrator(unsigned int ulPlayer);
+    virtual void fv_vRemoveAdministrator(unsigned int ulPlayer) { fv_vRemoveClient(ulPlayer); }
+    virtual void fv_vSetGroups(unsigned int ulPlayer, CClientGroups *po_Old, CNetGroups *po_New);
+    void fn_vReadNewSlot(unsigned int ulPlayer, CBitReader *po_Bits);
+    void fn_vReadNamedSlot(unsigned int ulPlayer, CBitReader *po_Bits);
+    void fn_vReadSection(unsigned int ulPlayer, CBitReader *po_Bits);
+    void fn_vReadDelete(unsigned int ulPlayer, CBitReader *po_Bits);
+    bool fn_bIsNewType(const unsigned int &r_ulType) { return m_oDescriptions.find(r_ulType) == m_oDescriptions.end(); }
+    void fn_vAddType(const unsigned int &r_ulType, tdstServerSlotDescription *p_stType) { m_oDescriptions[r_ulType] = p_stType; }
+    void fn_vReadType(unsigned int ulPlayer, CBitReader *po_Bits);
+    void fn_vReadOwner(unsigned int ulPlayer, CBitReader *po_Bits);
     void fn_vClear(void);
-    void fn_vGetClients(CNetSet<unsigned long> &r_oPlayers, tdstServerSlot *p_stObject, unsigned char ucHas);
-    void fn_vSendNewSlot(unsigned long ulSlot, tdstServerSlot *p_stObject);
-    void fn_vDeleteUnused(CNetMap<unsigned long, tdstServerSlot *>::iterator oObject);
-    void fn_vSendChangedSections(unsigned long ulSlot, tdstServerSlot *p_stObject);
-    void fn_vSetOwner(unsigned long ulSlot, tdstServerSlot *p_stObject, unsigned long ulOwner, unsigned long ulPlayer);
-    void fn_vSendSection(unsigned long ulPlayer, unsigned long ulSlot, CNetNumber oSection, tdstServerSlot *p_stObject);
-    void fn_vSendSlotTo(unsigned long ulPlayer, unsigned long ulSlot, tdstServerSlot *p_stObject)
+    void fn_vGetClients(CNetSet<unsigned int> &r_oPlayers, tdstServerSlot *p_stObject, unsigned char ucHas);
+    void fn_vSendNewSlot(unsigned int ulSlot, tdstServerSlot *p_stObject);
+    void fn_vDeleteUnused(CNetMap<unsigned int, tdstServerSlot *>::iterator oObject);
+    void fn_vSendChangedSections(unsigned int ulSlot, tdstServerSlot *p_stObject);
+    void fn_vSetOwner(unsigned int ulSlot, tdstServerSlot *p_stObject, unsigned int ulOwner, unsigned int ulPlayer);
+    void fn_vSendSection(unsigned int ulPlayer, unsigned int ulSlot, CNetNumber oSection, tdstServerSlot *p_stObject);
+    void fn_vSendSlotTo(unsigned int ulPlayer, unsigned int ulSlot, tdstServerSlot *p_stObject)
     {
         fn_vSendReliableTo(ulPlayer, tdstNewSlotMessage(ulSlot, p_stObject).fn_po_Bits());
         p_stObject->m_oClients.insert(ulPlayer);
     }
-    void fn_vSendSlotAccepted(unsigned long ulPlayer, unsigned long ulSlot, unsigned long ulLocal, tdstServerSlot *p_stObject)
+    void fn_vSendSlotAccepted(unsigned int ulPlayer, unsigned int ulSlot, unsigned int ulLocal, tdstServerSlot *p_stObject)
     {
         fn_vSendReliableTo(ulPlayer, tdstSlotAcceptedMessage(ulSlot, ulLocal, p_stObject).fn_po_Bits());
         p_stObject->m_oClients.insert(ulPlayer);
     }
-    void fn_vSendAllSections(unsigned long ulPlayer, unsigned long ulSlot, tdstServerSlot *p_stObject)
+    void fn_vSendAllSections(unsigned int ulPlayer, unsigned int ulSlot, tdstServerSlot *p_stObject)
     {
         fn_vSendReliableTo(ulPlayer, tdstAllSectionsMessage(ulSlot, p_stObject).fn_po_Bits());
     }
-    template <class M> void fn_vSendToAll(CNetSet<unsigned long> &r_oPlayers, const M &r_stMessage)
+    template <class M> void fn_vSendToAll(CNetSet<unsigned int> &r_oPlayers, const M &r_stMessage)
     {
         CBitWriter *po_Bits = NULL;
 
-        for (CNetSet<unsigned long>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
+        for (CNetSet<unsigned int>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
         {
             if (po_Bits == NULL)
                 po_Bits = r_stMessage.fn_po_Bits();
@@ -233,11 +233,11 @@ public:
             fn_vSendReliableTo(*oIt, po_Bits);
         }
     }
-    template <class M> void fn_vSendToAll(CNetSet<unsigned long> &r_oPlayers, const M &r_stMessage, unsigned long ulPriority)
+    template <class M> void fn_vSendToAll(CNetSet<unsigned int> &r_oPlayers, const M &r_stMessage, unsigned int ulPriority)
     {
         CBitWriter *po_Bits = NULL;
 
-        for (CNetSet<unsigned long>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
+        for (CNetSet<unsigned int>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
         {
             if (po_Bits == NULL)
                 po_Bits = r_stMessage.fn_po_Bits();
@@ -247,9 +247,9 @@ public:
         }
     }
     CBitNumber<16>                            m_oLast;
-    CNetMap<unsigned long, tdstServerSlotDescription *>  m_oDescriptions;
-    CNetMap<unsigned long, tdstServerSlot *>  m_oSlots;
-    CNetMap<tdNetString, unsigned long>            m_oNames;
+    CNetMap<unsigned int, tdstServerSlotDescription *>  m_oDescriptions;
+    CNetMap<unsigned int, tdstServerSlot *>  m_oSlots;
+    CNetMap<tdNetString, unsigned int>            m_oNames;
 };
 
 #endif

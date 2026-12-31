@@ -5,7 +5,7 @@
 #include <math.h>
 
 /* 0x00521A60 */
-void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
+void ISI_ColISIToGEO(float *pfDst, const short *psSrc, int lCount)
 {
     float       *pf    = pfDst;
     const short *ps    = psSrc;
@@ -21,19 +21,19 @@ void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
 }
 
 /* 0x00521AF0 */
-void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
+void ISI_ColGEOToISI(short *psDst, const float *pfSrc, int lCount)
 {
-    long lX;
-    long lY;
-    long lZ;
-    long lW;
+    int lX;
+    int lY;
+    int lZ;
+    int lW;
 
     while (lCount--)
     {
-        lX = (long)((double)pfSrc[0] * ISI_tdxColorCompFac);
-        lY = (long)((double)pfSrc[1] * ISI_tdxColorCompFac);
-        lZ = (long)((double)pfSrc[2] * ISI_tdxColorCompFac);
-        lW = (long)((double)pfSrc[3] * ISI_tdxColorCompFac);
+        lX = (int)((double)pfSrc[0] * ISI_tdxColorCompFac);
+        lY = (int)((double)pfSrc[1] * ISI_tdxColorCompFac);
+        lZ = (int)((double)pfSrc[2] * ISI_tdxColorCompFac);
+        lW = (int)((double)pfSrc[3] * ISI_tdxColorCompFac);
         if (lX < ISI_tdxColorCompMin) lX = ISI_tdxColorCompMin; else if (lX > ISI_tdxColorCompMax) lX = ISI_tdxColorCompMax;
         if (lY < ISI_tdxColorCompMin) lY = ISI_tdxColorCompMin; else if (lY > ISI_tdxColorCompMax) lY = ISI_tdxColorCompMax;
         if (lZ < ISI_tdxColorCompMin) lZ = ISI_tdxColorCompMin; else if (lZ > ISI_tdxColorCompMax) lZ = ISI_tdxColorCompMax;
@@ -48,11 +48,11 @@ void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
 }
 
 /* 0x00521C00 */
-void ISI_fn_vColISIToRGBA32Root(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vColISIToRGBA32Root(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fLightMap)
 {
-    unsigned long *p_ul = p_ulDst;
-    unsigned long *p_ulEnd = p_ul + lCount;
-    long lR, lG, lB, lA;
+    unsigned int *p_ul = p_ulDst;
+    unsigned int *p_ulEnd = p_ul + lCount;
+    int lR, lG, lB, lA;
     double x;
     short *p_sColor = p_sSrc;
 
@@ -60,10 +60,10 @@ void ISI_fn_vColISIToRGBA32Root(unsigned long *p_ulDst, short *p_sSrc, long lCou
     {
         x = (*p_fLightMap >= 1.0f) ? 1.0f : *p_fLightMap;
         x = sqrt(x);
-        lR = (long)(p_sColor[0] * x);
-        lG = (long)(p_sColor[1] * x);
-        lB = (long)(p_sColor[2] * x);
-        lA = (long)(p_sColor[3] * x);
+        lR = (int)(p_sColor[0] * x);
+        lG = (int)(p_sColor[1] * x);
+        lB = (int)(p_sColor[2] * x);
+        lA = (int)(p_sColor[3] * x);
         if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
         if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
         if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
@@ -75,11 +75,11 @@ void ISI_fn_vColISIToRGBA32Root(unsigned long *p_ulDst, short *p_sSrc, long lCou
 }
 
 /* 0x00521D30 */
-void ISI_fn_vColISIToRGBA32Square(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vColISIToRGBA32Square(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fLightMap)
 {
-    unsigned long *p_ul = p_ulDst;
-    unsigned long *p_ulEnd = p_ul + lCount;
-    long lR, lG, lB, lA;
+    unsigned int *p_ul = p_ulDst;
+    unsigned int *p_ulEnd = p_ul + lCount;
+    int lR, lG, lB, lA;
     double x;
     double xR;
     float xG, xB, xA;
@@ -92,10 +92,10 @@ void ISI_fn_vColISIToRGBA32Square(unsigned long *p_ulDst, short *p_sSrc, long lC
         xG = p_sColor[1] * 0.00390625f;
         xB = p_sColor[2] * 0.00390625f;
         xA = p_sColor[3] * 0.00390625f;
-        lR = (long)(xR * xR * x * 256.0f);
-        lG = (long)((double)xG * xG * x * 256.0f);
-        lB = (long)((double)xB * xB * x * 256.0f);
-        lA = (long)((double)xA * xA * x * 256.0f);
+        lR = (int)(xR * xR * x * 256.0f);
+        lG = (int)((double)xG * xG * x * 256.0f);
+        lB = (int)((double)xB * xB * x * 256.0f);
+        lA = (int)((double)xA * xA * x * 256.0f);
         if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
         if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
         if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
@@ -126,11 +126,11 @@ void ISI_fn_vColISIToRGBA32Square(unsigned long *p_ulDst, short *p_sSrc, long lC
 }
 
 /* 0x00521EC0 */
-void ISI_fn_vColISIToRGBA32Table(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable)
+void ISI_fn_vColISIToRGBA32Table(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fTable)
 {
-    unsigned long *p_ul = p_ulDst;
-    unsigned long *p_ulEnd = p_ul + lCount;
-    long lR, lG, lB, lA;
+    unsigned int *p_ul = p_ulDst;
+    unsigned int *p_ulEnd = p_ul + lCount;
+    int lR, lG, lB, lA;
     float xR, xG, xB;
     double xLum, xCoef;
     short *p_sColor = p_sSrc;
@@ -162,16 +162,16 @@ void ISI_fn_vColISIToRGBA32Table(unsigned long *p_ulDst, short *p_sSrc, long lCo
             xR = (double)lR * (float)(1.0f / 255.0f);
             xG = (double)lG * (float)(1.0f / 255.0f);
             xB = (double)lB * (float)(1.0f / 255.0f);
-            if (*(long *)&xR & 0x80000000) xR = 0.0f;
-            if (*(long *)&xG & 0x80000000) xG = 0.0f;
-            if (*(long *)&xB & 0x80000000) xB = 0.0f;
+            if (*(int *)&xR & 0x80000000) xR = 0.0f;
+            if (*(int *)&xG & 0x80000000) xG = 0.0f;
+            if (*(int *)&xB & 0x80000000) xB = 0.0f;
             xLum = ((double)MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f;
             if (xLum <= 0.5f)
             {
-                xCoef = p_fTable[-(long)(xLum * -255.0f)];
-                lR = (long)(lR * xCoef * xR);
-                lG = (long)(lG * xCoef * xG);
-                lB = (long)(lB * xCoef * xB);
+                xCoef = p_fTable[-(int)(xLum * -255.0f)];
+                lR = (int)(lR * xCoef * xR);
+                lG = (int)(lG * xCoef * xG);
+                lB = (int)(lB * xCoef * xB);
             }
             if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;

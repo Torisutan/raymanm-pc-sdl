@@ -21,7 +21,7 @@ HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 
 typedef struct _tdstFixInfo_
 {
-	unsigned long ulNbObject;
+	unsigned int ulNbObject;
 	struct tdstEngineObject_ *a20_stObjects[20];
 } _tdstFixInfo;
 _tdstFixInfo g_stFixInfo;
@@ -231,12 +231,12 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
 /* 0x0042BF60 */
 void fn_vVerifySomeProgramVariables()
 {
-	if (  (g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vCopyCloneMSFunction!=(tdfn_vCopyCloneMSFunction *)0x00000001)
-		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_ulSizeOfFunction!=(tdfn_ulSizeofHandleFunction *)0x00000002)
-		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vAllocFunction!=(tdfn_vAllocHandleFunction *)0x00000003)
-		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vFreeFunction!=(tdfn_vAllocHandleFunction *)0x00000004)
-		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vInitFunction!=(tdfn_vInitHandleFunction *)0x00000005)
-		||(g_a_stStructureHandleFunction[(long)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vDesinitFunction!=(tdfn_vInitHandleFunction *)0x00000006)
+	if (  (g_a_stStructureHandleFunction[(int)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vCopyCloneMSFunction!=(tdfn_vCopyCloneMSFunction *)0x00000001)
+		||(g_a_stStructureHandleFunction[(int)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_ulSizeOfFunction!=(tdfn_ulSizeofHandleFunction *)0x00000002)
+		||(g_a_stStructureHandleFunction[(int)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vAllocFunction!=(tdfn_vAllocHandleFunction *)0x00000003)
+		||(g_a_stStructureHandleFunction[(int)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vFreeFunction!=(tdfn_vAllocHandleFunction *)0x00000004)
+		||(g_a_stStructureHandleFunction[(int)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vInitFunction!=(tdfn_vInitHandleFunction *)0x00000005)
+		||(g_a_stStructureHandleFunction[(int)(sizeof(tdstEngineObject)/sizeof(void*))].p_fn_vDesinitFunction!=(tdfn_vInitHandleFunction *)0x00000006)
 		)
 	{
 		M_GameFatalError(E_uwGameVerifySomeProgramVariableHandleFunction);
@@ -245,7 +245,7 @@ void fn_vVerifySomeProgramVariables()
 
 static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 
-static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
+static unsigned int GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
 #include "GAM/Initeng.h"
 #include <stddef.h>

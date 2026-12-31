@@ -3,10 +3,10 @@
 
 struct tdstEngineObject_;
 
-void          fn_vSetCapabilities(struct tdstEngineObject_ *p_stObject, unsigned long ubf32Capabilities);
-unsigned long fn_ulGetCapabilities(struct tdstEngineObject_ *p_stObject);
-void          fn_vAddCapabilities(struct tdstEngineObject_ *p_stObject, unsigned long ubf32Capabilities);
-void          fn_vSubCapabilities(struct tdstEngineObject_ *p_stObject, unsigned long ubf32Capabilities);
-void          fn_vChangeCapabilities(struct tdstEngineObject_ *p_stObject, unsigned long ubf32Capabilities, long lValue);
+void          fn_vSetCapabilities(struct tdstEngineObject_ *p_stObject, unsigned int ubf32Capabilities);
+unsigned int  fn_ulGetCapabilities(struct tdstEngineObject_ *p_stObject);
+void          fn_vAddCapabilities(struct tdstEngineObject_ *p_stObject, unsigned int ubf32Capabilities);
+void          fn_vSubCapabilities(struct tdstEngineObject_ *p_stObject, unsigned int ubf32Capabilities);
+void          fn_vChangeCapabilities(struct tdstEngineObject_ *p_stObject, unsigned int ubf32Capabilities, int lValue);
 
 #endif

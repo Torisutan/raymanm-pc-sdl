@@ -31,12 +31,12 @@ tdstStructureHandleFunction g_a_stStructureHandleFunction[]
 unsigned char g_ucGameModuleId
 = C_ucModuleNotInitialized;
 
-unsigned long g_SCR_a9MemTable[9]
+unsigned int g_SCR_a9MemTable[9]
 ={0,0,0,0,0,0,0,0,0}
 ;
 
 tdstAlways g_stAlways
-	= {  0L, NULL, NULL, 0L, NULL, NULL, NULL}
+	= {  0, NULL, NULL, 0, NULL, NULL, NULL}
 ;
 
 tdstDisplayVignetteDuringPlaying g_stDisplayVignetteDuringPlaying;

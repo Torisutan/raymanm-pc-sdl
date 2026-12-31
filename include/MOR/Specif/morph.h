@@ -37,7 +37,7 @@ typedef struct MOR_stMorphVector_
 typedef struct MOR_stMorphObject_
 {
 	struct GEO_tdstGeometricObject_ *hBaseObject;
-	unsigned long              ulNbVectors;
+	unsigned int               ulNbVectors;
 	MOR_tdstMorphVector       *d_stMorphVector;
 } MOR_tdstMorphObject;
 

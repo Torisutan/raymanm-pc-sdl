@@ -1,7 +1,7 @@
 #include "NET/netsession.hpp"
 
 /* 0x00547FE0 */
-void CPort::fn_vSendUnreliable(CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife)
+void CPort::fn_vSendUnreliable(CBitWriter *po_Bits, unsigned int ulPriority, unsigned int ulLife)
 {
     m_poSession->m_oUnreliable.push_back(tdstUnreliableMessage(m_iPortID, po_Bits, ulPriority, ulLife));
 }

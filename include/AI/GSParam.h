@@ -20,7 +20,7 @@ typedef struct RGBAComponent_
 
 typedef union RGBAStruct_
 {
-	long Color;
+	int Color;
 	RGBAComponent Component;
 } RGBAStruct;
 
@@ -34,8 +34,8 @@ typedef union RGBAStruct_
 typedef union tduGetSetParam_
 {
   float          xValue;
-  long           lValue;
-  unsigned long  ulValue;
+  int            lValue;
+  unsigned int   ulValue;
   short          wValue;
   unsigned short uwValue;
   char           cValue;
@@ -59,7 +59,7 @@ typedef union tduGetSetParam_
   struct tdstFamilyList_      *hFamily;
   struct _SND_tdstBlockEvent  *pSoundEvent;
   struct tdstComport_      *pComport;
-  long                         hText;
+  int                          hText;
   struct tdstParticleGenerator_ *hParticleGenerator;
   struct GMT_tdstGameMaterial_ *hGameMaterial;
   struct AI_tdstAIModel_      *p_stModel;
@@ -75,8 +75,8 @@ typedef union tduGetSetParam_
 typedef union tduGetSetParamForNode_
 {
   float          xValue;
-  long           lValue;
-  unsigned long  ulValue;
+  int            lValue;
+  unsigned int   ulValue;
   short          wValue;
   unsigned short uwValue;
   char           cValue;
@@ -93,7 +93,7 @@ typedef union tduGetSetParamForNode_
   struct tdstFamilyList_      *hFamily;
   struct _SND_tdstBlockEvent  *pSoundEvent;
   struct tdstComport_      *pComport;
-  long                         hText;
+  int                          hText;
   struct tdstParticleGenerator_ *hParticleGenerator;
   struct GMT_tdstGameMaterial_ *hGameMaterial;
   struct AI_tdstAIModel_      *p_stModel;
@@ -248,10 +248,10 @@ typedef struct tdstGetSetParam_
   )
 
 /* the number cut to an integer, for the commands of the menus */
-#define M_ORB_lNumber(stValue) ((stValue).eType == E_vt_Float ? (long)(stValue).uParam.xValue : (stValue).uParam.lValue)
+#define M_ORB_lNumber(stValue) ((stValue).eType == E_vt_Float ? (int)(stValue).uParam.xValue : (stValue).uParam.lValue)
 
 #define M_Full_GetSetParam_Integer(p_stValue,lValue) \
-   M_GetSetParam_lValue(p_stValue)=(long) (lValue); \
+   M_GetSetParam_lValue(p_stValue)=(int) (lValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Integer;
 
 #define M_Full_GetSetParam_Float(p_stValue,xValue) \
@@ -287,11 +287,11 @@ typedef struct tdstGetSetParam_
     M_GetSetParam_Type(p_stValue)=E_vt_Vector;
 
 #define M_Full_GetSetParam_Button(p_stValue,lValue) \
-   M_GetSetParam_lValue(p_stValue)=(long)(lValue); \
+   M_GetSetParam_lValue(p_stValue)=(int)(lValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Button;
 
 #define M_Full_GetSetParam_List(p_stValue,lValue) \
-   M_GetSetParam_Dsg_List(p_stValue)=(long) ((tdstList*) (lValue) ); \
+   M_GetSetParam_Dsg_List(p_stValue)=(int) ((tdstList*) (lValue) ); \
    M_GetSetParam_Type(p_stValue)=E_vt_List;
 
 #define M_Full_GetSetParam_WayPoint(p_stValue,lWP)\
@@ -299,11 +299,11 @@ typedef struct tdstGetSetParam_
   M_GetSetParam_Type(p_stValue) = E_vt_WayPoint;
 
 #define M_Full_GetSetParam_Module(p_stValue,lModule) \
-	M_GetSetParam_lModuleValue(p_stValue)=(long) (lModule);	\
+	M_GetSetParam_lModuleValue(p_stValue)=(int) (lModule);	\
 	M_GetSetParam_Type(p_stValue)=E_vt_Module;
 
 #define M_Full_GetSetParam_DsgVarId(p_stValue,lDsgVarId) \
-	M_GetSetParam_lDsgVarIdValue(p_stValue)=(long) (lDsgVarId);	\
+	M_GetSetParam_lDsgVarIdValue(p_stValue)=(int) (lDsgVarId);	\
 	M_GetSetParam_Type(p_stValue)=E_vt_DsgVarId;
 
 #define M_Full_GetSetParam_String(p_stValue, szString) \
@@ -311,11 +311,11 @@ typedef struct tdstGetSetParam_
 	M_GetSetParam_Type(p_stValue) = E_vt_String;
 
 #define M_Full_GetSetParam_Mask(p_stValue,xMask) \
-   M_GetSetParam_lValue(p_stValue) = (long) (xMask); \
+   M_GetSetParam_lValue(p_stValue) = (int) (xMask); \
    M_GetSetParam_Type(p_stValue)=E_vt_Mask;
 
 #define M_Full_GetSetParam_Time(p_stValue,ulValue) \
-   M_GetSetParam_ulTimeValue(p_stValue)=(unsigned long) (ulValue); \
+   M_GetSetParam_ulTimeValue(p_stValue)=(unsigned int) (ulValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_PositiveInteger;
 
 #define M_Full_GetSetParam_SoundEvent(p_stValue,pSndEvent) \
@@ -343,7 +343,7 @@ typedef struct tdstGetSetParam_
    M_GetSetParam_Type(p_stValue)=E_vt_GameMaterial;
 
 #define M_Full_GetSetParam_ColorValue(p_stValue,ColorValue) \
-   M_GetSetParam_ColorValue(p_stValue)=(long) (ColorValue); \
+   M_GetSetParam_ColorValue(p_stValue)=(int) (ColorValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Color;
 
 #define M_Full_GetSetParam_p_stModel(p_stValue,ModelValue) \

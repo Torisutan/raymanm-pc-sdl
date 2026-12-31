@@ -24,12 +24,12 @@ typedef struct {
 
 typedef struct {
     char     aucFourCc[4];
-    unsigned long ulPayloadSize;
+    unsigned int ulPayloadSize;
     char     aucType[4];
 } FIL_tdstRiffHeaderScratch;
 typedef struct {
     char     aucFourCc[4];
-    unsigned long ulChunkSize;
+    unsigned int ulChunkSize;
 } FIL_tdstRiffChunkScratch;
 typedef char FIL_RiffScratch_size_check[
     (sizeof(FIL_tdstRiffHeaderScratch) == 0x0C &&
@@ -51,24 +51,24 @@ FIL_tdxHandleToFileInConcatFile FIL_g_hHandleToFileInConcatFile = NULL;
 typedef struct
 {
     unsigned short usType;
-    unsigned long  ulSize;
-    unsigned long  ulReserved;
-    unsigned long  ulOffBits;
+    unsigned int   ulSize;
+    unsigned int   ulReserved;
+    unsigned int   ulOffBits;
 } FIL_tdstPcBmpFileHeader;
 
 typedef struct
 {
-    unsigned long  ulSize;
-    long           lWidth;
-    long           lHeight;
+    unsigned int   ulSize;
+    int            lWidth;
+    int            lHeight;
     unsigned short usPlanes;
     unsigned short usBitCount;
-    unsigned long  ulCompression;
-    unsigned long  ulSizeImage;
-    unsigned long  ulXPelsPerMeter;
-    unsigned long  ulYPelsPerMeter;
-    unsigned long  ulClrUsed;
-    unsigned long  ulClrImportant;
+    unsigned int   ulCompression;
+    unsigned int   ulSizeImage;
+    unsigned int   ulXPelsPerMeter;
+    unsigned int   ulYPelsPerMeter;
+    unsigned int   ulClrUsed;
+    unsigned int   ulClrImportant;
 } FIL_tdstPcBmpInfoHeader;
 
 typedef struct
@@ -85,7 +85,7 @@ typedef struct
 } FIL_tdstPcBmp;
 
 /* 0x0044A150 */
-FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles)
+FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned int ulNumberOfPath,unsigned int ulNumberOfFiles)
 {
     FIL_tdxHandleToConcatFile hConcatFile;
 
@@ -103,7 +103,7 @@ FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberO
 /* 0x0044A1B0 */
 void fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 {
-    unsigned long i;
+    unsigned int i;
 
     if (hConcatFile->d_szPathList != NULL) {
         for (i = 0; i < hConcatFile->ulNumberOfPath; ++i) {
@@ -124,7 +124,7 @@ void fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 
 /* 0x0044A250 */
 unsigned char FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,
-                                                    unsigned long ulPathNumber,
+                                                    unsigned int ulPathNumber,
                                                     char *p_szPathName)
 {
     unsigned char bResult;
@@ -140,7 +140,7 @@ unsigned char FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile
 
 /* 0x0044A2A0 */
 unsigned char FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,
-                                                    unsigned long ulFileNumber,
+                                                    unsigned int ulFileNumber,
                                                     char *p_szFileName)
 {
     unsigned char bResult;
@@ -157,12 +157,12 @@ unsigned char FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile
 /* 0x0044A300 */
 void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
                                                   FIL_tdxHandleToConcatFile hConcatFile,
-                                                  unsigned long ulIndex)
+                                                  unsigned int ulIndex)
 {
     FIL_tdstConcatFile *pConcatFile = (FIL_tdstConcatFile *)hConcatFile;
     FIL_tdstConcatFileElement *pEntry = &pConcatFile->d_stConcatFileElement[ulIndex];
 
-    if (pEntry->lPathNumber == -1L) {
+    if (pEntry->lPathNumber == -1) {
         strcpy(szCompleteFilename, pEntry->p_szFileName);
     } else {
         sprintf(szCompleteFilename, "%s\\%s",
@@ -172,13 +172,13 @@ void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
 }
 
 /* 0x0044A350 */
-long fn_lCheckForFileinAVI(FILE *pFile,
+int fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension)
 {
-    long lResult;
-    long lScanEnd;
-    long lPos;
+    int lResult;
+    int lScanEnd;
+    int lPos;
     unsigned char ucNameLength;
     char szRecordName[260];
 
@@ -188,7 +188,7 @@ long fn_lCheckForFileinAVI(FILE *pFile,
         (strncmp(FIL_g_aucRiffHeaderScratch, "RIFF", 4) == 0) &&
         (strncmp(FIL_g_aucRiffTypeScratch, "AVI ", 4) == 0))
     {
-        lScanEnd = (long)(FIL_g_stRiffHeaderScratch.ulPayloadSize + 8);
+        lScanEnd = (int)(FIL_g_stRiffHeaderScratch.ulPayloadSize + 8);
         ucNameLength = 0;
         lPos = s_ftell(pFile);
         while ((lPos != -1) && (lPos < lScanEnd))
@@ -203,7 +203,7 @@ long fn_lCheckForFileinAVI(FILE *pFile,
                 lResult = s_ftell(pFile);
                 break;
             }
-            if (s_fseek(pFile, (long)((FIL_g_stRiffChunkScratch.ulChunkSize & 1) + FIL_g_stRiffChunkScratch.ulChunkSize), SEEK_CUR) != 0)
+            if (s_fseek(pFile, (int)((FIL_g_stRiffChunkScratch.ulChunkSize & 1) + FIL_g_stRiffChunkScratch.ulChunkSize), SEEK_CUR) != 0)
                 break;
             lPos = s_ftell(pFile);
         }
@@ -212,12 +212,12 @@ long fn_lCheckForFileinAVI(FILE *pFile,
 }
 
 /* 0x0044A4F0 */
-FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
+FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, int *p_lOffset)
 {
     char *pcAt;
     char *pcDot;
     FILE *pFile;
-    long  lOffset;
+    int   lOffset;
     char szSection[260];
     char szFilePath[260];
     char szExtension[8];
@@ -263,13 +263,13 @@ FILE * fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
 FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
 {
     FILE               *pFile;
-    long                lSectionBase;
-    unsigned long       ulNumberOfPath;
-    unsigned long       ulNumberOfFile;
+    int                 lSectionBase;
+    unsigned int        ulNumberOfPath;
+    unsigned int        ulNumberOfFile;
     FIL_tdxHandleToConcatFile hConcatFile;
     unsigned char       ucComputedCheckSum;
-    unsigned long       i, j;
-    unsigned long       ulNameLen;
+    unsigned int        i, j;
+    unsigned int        ulNameLen;
     char                szNameBuf[260];
 
     hConcatFile = NULL;
@@ -309,7 +309,7 @@ FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
         {
             Erm_fn_ClearLastError(0);
             Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 4,
-                                    (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
+                                    (int)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
         }
 
         for (i = 0; i < hConcatFile->ulNumberOfFile; i++)
@@ -354,9 +354,9 @@ FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(
     char *pcBasename;
     char *pcSlash;
     FIL_tdstFileInConcatFile *pHandle;
-    unsigned long uLen;
+    unsigned int uLen;
     FILE *pFile;
-    unsigned long ulIdx;
+    unsigned int ulIdx;
     char szCompleteName[260];
 
     pHandle = NULL;
@@ -445,10 +445,10 @@ FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(
 }
 
 /* 0x0044AB00 */
-unsigned long FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
+unsigned int FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
 {
-    unsigned long ulBytesRead;
-    unsigned long ulIdx;
+    unsigned int ulBytesRead;
+    unsigned int ulIdx;
 
     fseek(hHandleToFile->p_stFile, hHandleToFile->ulFileActualSeek, SEEK_SET);
     if (hHandleToFile->ulCacheSize + hHandleToFile->ulFileActualSeek > hHandleToFile->ulFileEndSeek)
@@ -464,9 +464,9 @@ unsigned long FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleTo
         for (ulIdx = 0; ulIdx < (ulBytesRead >> 2); ulIdx++)
         {
             if (hHandleToFile->ulFileXorCode)
-                ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx] ^= hHandleToFile->ulFileXorCode;
+                ((unsigned int *)hHandleToFile->p_ucCache)[ulIdx] ^= hHandleToFile->ulFileXorCode;
             if (hHandleToFile->ulFileCheckSum)
-                hHandleToFile->ulCacheCheckSum += ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx];
+                hHandleToFile->ulCacheCheckSum += ((unsigned int *)hHandleToFile->p_ucCache)[ulIdx];
         }
     }
     return ulBytesRead;
@@ -480,7 +480,7 @@ void FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFil
         ((*hHandleToFile)->ulCacheCheckSum != (*hHandleToFile)->ulFileCheckSum)) {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 5,
-                                (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+                                (int)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 
     if ((*hHandleToFile)->bUseConcatFile == 0) {
@@ -499,22 +499,22 @@ void FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFil
 #define FIL_M_ulMin(a, b) (((a) <= (b)) ? (a) : (b))
 
 /* 0x0044AC40 */
-long FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
+int FIL_fn_lReadFileInConcatFile(void *p_vBuffer, int lSize, int lNumber,
                                           FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
-    unsigned long ulBytesAsked;
-    unsigned long ulBytesNeeded;
-    long          lItemsRead;
+    unsigned int ulBytesAsked;
+    unsigned int  ulBytesNeeded;
+    int           lItemsRead;
     unsigned char *pOut;
 
     lItemsRead = 0;
     if (hHandleToFile != NULL)
     {
         ulBytesAsked = lSize * lNumber;
-        if ((long)ulBytesAsked > 0)
+        if ((int)ulBytesAsked > 0)
         {
             ulBytesNeeded = FIL_M_ulMin(ulBytesAsked, hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek - hHandleToFile->ulCacheSeek + hHandleToFile->ulCacheSize);
-            lItemsRead = (long)ulBytesNeeded / lSize;
+            lItemsRead = (int)ulBytesNeeded / lSize;
             pOut = (unsigned char *)p_vBuffer;
             while (ulBytesNeeded)
             {

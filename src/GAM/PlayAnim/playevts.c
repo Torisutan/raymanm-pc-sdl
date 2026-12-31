@@ -202,7 +202,7 @@ void fn_vPlayEventsSinceLastOneNoLoop( HIE_tdstSuperObject *p_stSuperObject )
 	}
 }
 
-static long GAM_PC_g_lSnapShotCounter;
+static int GAM_PC_g_lSnapShotCounter;
 
 /* 0x00448580 */
 void fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject *p_stSuperObject)
@@ -271,11 +271,11 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 	{
 	case C_ucSOUND_EVENT :
 		{
-			long lChannel, lType, lSemaphore, lPriority;
+			int lChannel, lType, lSemaphore, lPriority;
 
 			if (p_stEvent->uwIsLocalized)
 			{
-				lChannel = (long)fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
+				lChannel = (int)fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
 				if (!lChannel)
 					lChannel = -1;
 			}
@@ -288,7 +288,7 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 			if (lSemaphore != -3)
 				lType = g_lSoundObjectTypeVoice;
 			if (!g_DEMO_AutoPlay)
-				SND_fn_s32SendRequestSemaphoreSound(lSemaphore,(long)p_stSuperObject,lChannel,lType,SoundEvt,lPriority,NULL);
+				SND_fn_s32SendRequestSemaphoreSound(lSemaphore,(int)p_stSuperObject,lChannel,lType,SoundEvt,lPriority,NULL);
 		}
 		break;
 	case C_ucGENERATE_EVENT :
@@ -296,16 +296,16 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 			MS_tdxHandleTo3dData h3dData = M_GetMSHandle(p_stSuperObject,3dData);
 
 			if (h3dData->h_CurrentCineActor && h3dData->h_CurrentCineActor->pCine)
-				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = (long)GAM_fn_p_xGetEventOfEvent(p_stEvent);
+				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = (int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 		}
 		break;
 	case C_ucGENERIC_EVENT :
 		{
-			long lEvent;
+			int lEvent;
 			unsigned char ucTypeOfEvent;
 			HIE_tdstSuperObject *hSupObjTakenObject;
 
-			lEvent=(long)GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			lEvent=(int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 			ucTypeOfEvent=(unsigned char)(lEvent&0xff);
 
 			if ( (ucTypeOfEvent >= C_ucEvent_User0) && (ucTypeOfEvent <= C_ucEvent_User7) )
@@ -314,7 +314,7 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 				hSupObjTakenObject = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
 				if ( hSupObjTakenObject )
 				{
-					unsigned long ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject);
+					unsigned int ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject);
 
 					if(!(ulCustomBits & GAM_C_CustBitNeedModuleMatrices))
 					{
@@ -377,7 +377,7 @@ unsigned char fn_ucGetPriorityOfEvent(tdstEvent *_p_stEvent)
 }
 
 /* 0x004488E0 */
-unsigned long GAM_fn_ulGetBinaryEventIdOfEvent(tdstEvent *_p_stEvent)
+unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(tdstEvent *_p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ulBinaryEventId;
 }

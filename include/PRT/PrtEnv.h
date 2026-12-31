@@ -8,7 +8,7 @@
 
 typedef struct PRT_tdstParticlesEnvironment_
 {
-  unsigned long ulEnvType;
+  unsigned int ulEnvType;
   MTH3D_tdstVector stMinPoint;
   MTH3D_tdstVector stMaxPoint;
   MTH3D_tdstVector stSphereCenter;

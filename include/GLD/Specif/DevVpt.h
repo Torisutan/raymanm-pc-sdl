@@ -19,11 +19,11 @@ typedef struct GLD_stDevice
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
     struct GLD_stViewport           *pstViewports[ C_NB_MAX_VPT_IN_DEV ];
     int                              lWriteInProgress;
-    unsigned long                            a7_dwPCReserved[7];
+    unsigned int                             a7_dwPCReserved[7];
 } GLD_tdstDevice, *GLD_tdpstDevice;
 
 struct GLD_stViewport * GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 
 struct GLD_stDevice * GLD_pGetDevice(GLD_tdhDevice hDev);
 
-long GLD_fn_bInitGLD(void);
+int GLD_fn_bInitGLD(void);

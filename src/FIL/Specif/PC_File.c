@@ -11,12 +11,12 @@
 
 typedef struct {
     char     aucFourCc[4];
-    unsigned long ulPayloadSize;
+    unsigned int ulPayloadSize;
     char     aucType[4];
 } FIL_tdstRiffHeaderScratch;
 typedef struct {
     char     aucFourCc[4];
-    unsigned long ulChunkSize;
+    unsigned int ulChunkSize;
 } FIL_tdstRiffChunkScratch;
 typedef char FIL_RiffScratch_size_check[
     (sizeof(FIL_tdstRiffHeaderScratch) == 0x0C &&
@@ -37,24 +37,24 @@ unsigned char g_ucFILModuleId = 0xFF;
 typedef struct
 {
     unsigned short usType;
-    unsigned long  ulSize;
-    unsigned long  ulReserved;
-    unsigned long  ulOffBits;
+    unsigned int   ulSize;
+    unsigned int   ulReserved;
+    unsigned int   ulOffBits;
 } FIL_tdstPcBmpFileHeader;
 
 typedef struct
 {
-    unsigned long  ulSize;
-    long           lWidth;
-    long           lHeight;
+    unsigned int   ulSize;
+    int            lWidth;
+    int            lHeight;
     unsigned short usPlanes;
     unsigned short usBitCount;
-    unsigned long  ulCompression;
-    unsigned long  ulSizeImage;
-    unsigned long  ulXPelsPerMeter;
-    unsigned long  ulYPelsPerMeter;
-    unsigned long  ulClrUsed;
-    unsigned long  ulClrImportant;
+    unsigned int   ulCompression;
+    unsigned int   ulSizeImage;
+    unsigned int   ulXPelsPerMeter;
+    unsigned int   ulYPelsPerMeter;
+    unsigned int   ulClrUsed;
+    unsigned int   ulClrImportant;
 } FIL_tdstPcBmpInfoHeader;
 
 typedef struct
@@ -70,7 +70,7 @@ char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList)
 {
     FIL_tdxHandleToFileNameListElement hElement, hNextElement;
-    long i;
+    int i;
 
     LST2_M_DynamicForEachMovingElementOf(&_hFileNameList->hFileNameListAnchor, hElement, hNextElement, i)
     {
@@ -187,10 +187,10 @@ unsigned char FIL_fn_bValidatePath(char *_p_szFileName)
 }
 
 /* 0x0044D530 */
-unsigned long FIL_fn_ulGetFileSize(char *szFileName)
+unsigned int FIL_fn_ulGetFileSize(char *szFileName)
 {
     FILE *p_stFile = FIL_fn_p_stOpenFile(szFileName, "rb");
-    long lLength = 0;
+    int lLength = 0;
 
     if (p_stFile) {
         fseek(p_stFile, 0, SEEK_END);
@@ -198,5 +198,5 @@ unsigned long FIL_fn_ulGetFileSize(char *szFileName)
         fclose(p_stFile);
     }
 
-    return (unsigned long)lLength;
+    return (unsigned int)lLength;
 }

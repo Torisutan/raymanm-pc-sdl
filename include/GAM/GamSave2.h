@@ -8,11 +8,11 @@ typedef union SAV2_tduData_
 {
 	unsigned char u8Data;
 	unsigned short u16Data;
-	unsigned long u32Data;
+	unsigned int u32Data;
 	float fFloat;
 	struct MTH3D_tdstVector_ * p_stVector;
-	long p_szString;
-	long p_vArray;
+	int p_szString;
+	int p_vArray;
 } SAV2_tduData;
 
 typedef enum SAV2_tdeDataType_
@@ -31,7 +31,7 @@ typedef struct SAV2_tdstElement_
 	struct SAV2_tdstElement_ * hNextBrotherDyn;
 	struct SAV2_tdstElement_ * hPrevBrotherDyn;
 	struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn * hFatherDyn;
-	long p_szElementName;
+	int p_szElementName;
 	unsigned char ucDataInformation;
 	unsigned char ucNumberOfData;
 	union SAV2_tduData_ uData;
@@ -50,15 +50,15 @@ typedef struct SAV2_MenuOptionHeader_
 typedef struct SAV2_tdstHeader_
 {
 	char szSaveName[12];
-	unsigned long ulDate;
-	unsigned long ulTime;
+	unsigned int ulDate;
+	unsigned int ulTime;
 } SAV2_tdstHeader;
 
 typedef struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn
 {
 	struct SAV2_tdstElement_ * hFirstElementDyn;
 	struct SAV2_tdstElement_ * hLastElementDyn;
-	long lNumberOfElementsDyn;
+	int lNumberOfElementsDyn;
 } LST2_tdstAnchorToSAV2_tdxHandleToElementDyn;
 
 typedef struct SAV2_tdstList_

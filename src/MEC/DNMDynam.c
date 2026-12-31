@@ -8,7 +8,7 @@
 void DNM_fn_vDynamicsInitDefault(DNM_tdstDynamics *_p_stDynamic)
 {
     DNM_tdstReport *p_stReport = NULL;
-    unsigned long   ulEndFlags = 0;
+    unsigned int    ulEndFlags = 0;
 
     memset(&g_stReport, 0, sizeof(DNM_tdstMecReport));
 

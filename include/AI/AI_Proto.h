@@ -25,7 +25,7 @@ ACP_tdxBool fn_bDoReflexPerso(HIE_tdxHandleToSuperObject p_SuperObjPerso);
 void fn_vSecondPassOfMindLoading(AI_tdxHandleToMind p_stMind,ACP_tdxBool _bPersoInFix,enum tdeObjectTreeInit_ _eObjectInit);
 
 void fn_vSimulateMindAllocationFromAnotherMind(AI_tdxHandleToMind p_stMindSrc,AI_tdxHandleToMind p_stMindDst);
-unsigned long fn_ulGetSizeOfMindWithoutAIModel(AI_tdxHandleToMind p_stMind);
+unsigned int fn_ulGetSizeOfMindWithoutAIModel(AI_tdxHandleToMind p_stMind);
 
 void AI_fn_vInsertDsgVarInSAI(AI_tdxHandleToMind p_stMind);
 

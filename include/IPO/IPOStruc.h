@@ -12,7 +12,7 @@ typedef struct IPO_tdstInstanciatedPhysicalObject_
     ACP_tdxHandleToRadiosity       hReceivedLightIntensity;
     ACP_tdxHandleToRadiosity       *a_hRadiosity;
     struct HIE_tdstSuperObject_    *hPortalCamera;
-    unsigned long                  ulLastTransitionID;
+    unsigned int                   ulLastTransitionID;
     float                          fLastRatioUsed;
 } IPO_tdstInstanciatedPhysicalObject;
 

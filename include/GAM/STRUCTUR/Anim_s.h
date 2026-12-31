@@ -32,7 +32,7 @@ typedef struct tdstEventInTable_
 	unsigned char ucPriority;
 	unsigned char ucFirstCall;
 	unsigned char ucPeriod;
-	unsigned long ulBinaryEventId;
+	unsigned int ulBinaryEventId;
 } tdstEventInTable;
 
 typedef struct tdstEvent_
@@ -61,7 +61,7 @@ typedef struct tdstCouple_
 
 typedef struct tdstPLA_Hierarchy_
 {
-	unsigned long ulNbOfCouples;
+	unsigned int ulNbOfCouples;
 	tdstCouple * d_stCouples;
 } tdstPLA_Hierarchy;
 
@@ -73,7 +73,7 @@ typedef struct tdstPLA_DeformationLink_
 
 typedef struct tdstPLA_Deformation_
 {
-	unsigned long ulNbOfDeformationLinks;
+	unsigned int ulNbOfDeformationLinks;
 	tdstPLA_DeformationLink * d_stDeformationLinks;
 } tdstPLA_Deformation;
 

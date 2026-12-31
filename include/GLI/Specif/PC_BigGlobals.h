@@ -18,7 +18,7 @@ typedef struct GLI_tdstAligned2DVector_
     MTH_tdxReal   xX;
     MTH_tdxReal   xY;
     MTH_tdxReal   xOoZ;
-    unsigned long ulPackedColor;
+    unsigned int  ulPackedColor;
 }
 GLI_tdstAligned2DVector;
 

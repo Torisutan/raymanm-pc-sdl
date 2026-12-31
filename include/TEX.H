@@ -52,7 +52,7 @@ typedef struct TEX_tdstPalette_
 extern void              TEX_vSetTextureTilingMode       (struct GLI_tdstTexture_ *p_stTexture, int bTilingX , int bTilingY );
 extern void              TEX_vSetTextureCyclingMode      (struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode );
 
-long GLI_lGetTextureMode();
+int GLI_lGetTextureMode();
 void GLI_xCreateTexture ( struct GLI_tdstTexture_ **h_stTexture );
 void GLI_vComputeTextures( void );
 void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);

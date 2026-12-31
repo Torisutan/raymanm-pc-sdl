@@ -44,7 +44,7 @@ void CPersoPort::fn_vNextLevel(void)
  * have no owner any more, because the scripts have given them up since, and nobody would lead the race */
 void CPersoPort::fn_vRestartLevel(void)
 {
-    for (CNetMap<unsigned long, CSlot *>::iterator oIt = m_oSlots.begin(), oNext = oIt; oIt != m_oSlots.end(); oIt = oNext)
+    for (CNetMap<unsigned int, CSlot *>::iterator oIt = m_oSlots.begin(), oNext = oIt; oIt != m_oSlots.end(); oIt = oNext)
     {
         CPersoSlot       *po_Shared = (CPersoSlot *)(*oIt).second;
         tdstEngineObject *p_stObject = po_Shared->fn_p_stGetObject();
@@ -61,9 +61,9 @@ void CPersoPort::fn_vRestartLevel(void)
 }
 
 /* 0x004A16D0 */
-CPersoSlot *CPersoPort::fn_poGetPersoSlot(unsigned long ulId)
+CPersoSlot *CPersoPort::fn_poGetPersoSlot(unsigned int ulId)
 {
-    CNetMap<unsigned long, CSlot *>::iterator oIt = m_oSlots.find(ulId);
+    CNetMap<unsigned int, CSlot *>::iterator oIt = m_oSlots.find(ulId);
 
     if (oIt == m_oSlots.end())
         return NULL;
@@ -84,7 +84,7 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
         return false;
     if (m_poVars || m_hPerso)
         return false;
-    unsigned long ulType = p_stObject->h_StandardGame->otObjectModelType;
+    unsigned int ulType = p_stObject->h_StandardGame->otObjectModelType;
 
     m_poVars = new CSharedVarList(ulType, !fn_ucIsAnAlwaysObject(p_stObject));
     m_hPerso = hPerso;
@@ -96,12 +96,12 @@ bool CPersoPort::fn_bStartDescription(HIE_tdstSuperObject *hPerso)
             iType = p_stObject->h_Net->cShareRotation ? 3 : 1;
         else
             iType = 2;
-        fn_vAddVar(hPerso, new CMatrixVar((unsigned long)-1, hPerso, iType));
+        fn_vAddVar(hPerso, new CMatrixVar((unsigned int)-1, hPerso, iType));
     }
     if (p_stObject->h_Net->lFlags & 2)
-        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulCustomBits), (unsigned long)-2, 0, 0, 0));
+        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (int *)&p_stObject->h_StandardGame->ulCustomBits), (unsigned int)-2, 0, 0, 0));
     if (p_stObject->h_Net->lFlags & 4)
-        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (long *)&p_stObject->h_StandardGame->ulAICustomBits), (unsigned long)-3, 0, 0, 0));
+        fn_vAddVar(hPerso, new CChangedVar(new CIntegerValue(32, (int *)&p_stObject->h_StandardGame->ulAICustomBits), (unsigned int)-3, 0, 0, 0));
     return true;
 }
 
@@ -199,7 +199,7 @@ void CPersoPort::fn_vInitPerso(HIE_tdstSuperObject *hPerso, bool bAlways)
 }
 
 /* 0x004A1D60 */
-CSlot *CAlwaysSlotFactory::fv_poNewSlot(unsigned long ulType, unsigned long ulId, CBitReader *po_Bits)
+CSlot *CAlwaysSlotFactory::fv_poNewSlot(unsigned int ulType, unsigned int ulId, CBitReader *po_Bits)
 {
     return new CAlwaysSlot(ulType, ulId, po_Bits);
 }

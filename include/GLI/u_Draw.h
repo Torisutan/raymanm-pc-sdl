@@ -8,18 +8,18 @@ struct GLD_tdstViewportAttributes_;
 
 struct MTH3D_tdstVector_;
 
-long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *pPosition,
+int GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *pPosition,
                                struct GLI_tdstMaterial_ *pVisualMaterial,
                                float fscaleX,
                                float fscaleY,
                                struct GLD_tdstViewportAttributes_ *_p_stViewport,
-                               unsigned long AnimTime);
-long GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_ *pPosition,
+                               unsigned int AnimTime);
+int GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_ *pPosition,
                                     struct GLI_tdstMaterial_ *pVisualMaterial,
                                     float fscaleX,
                                     float fscaleY,
                                     struct GLD_tdstViewportAttributes_ *_p_stViewport,
-                                    unsigned long AnimTime,
+                                    unsigned int AnimTime,
                                     struct MTH3D_tdstVector_ *p_stV1,
                                     struct MTH3D_tdstVector_ *p_stV2);
 
@@ -31,7 +31,7 @@ void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition,
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct tdstFogParams_;
-long GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulPriority);
+int GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int ulPriority);
 void GLI_vSetFogParams(struct tdstFogParams_ *p_stFog);
 void GLI_fn_vRefreshFogParams(void);
-long GLI_fn_lBeginWrite(void);
+int GLI_fn_lBeginWrite(void);

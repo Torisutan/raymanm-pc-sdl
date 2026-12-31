@@ -6,6 +6,6 @@ void Mmg_fn_vCreateCriticalSection(void);
 void Mmg_fn_vEnterCriticalSection(void);
 void Mmg_fn_vLeaveCriticalSection(void);
 
-unsigned long Mmg_fn_ulGetCurrentThreadId(void);
+unsigned int Mmg_fn_ulGetCurrentThreadId(void);
 
 #endif

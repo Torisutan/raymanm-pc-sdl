@@ -14,7 +14,7 @@ typedef struct FIL_tdstPNG_
     png_uint_32 width;
     png_uint_32 height;
     unsigned int channels;
-    unsigned long row_bytes;
+    unsigned int row_bytes;
     int bit_depth;
     int color_type;
     double gamma;
@@ -40,7 +40,7 @@ void FIL_fn_vSavePNG(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     FIL_tdstPNG stPng;
     FILE *p_stFile;
-    unsigned long i;
+    unsigned int i;
 
     FIL_fn_bValidatePath(p_szFileName);
     p_stFile = FIL_fn_p_stOpenFile(p_szFileName, "wb");
@@ -58,7 +58,7 @@ void FIL_fn_vSavePNG(char *p_szFileName, FIL_tdstGF *p_stGF)
         stPng.image_data = p_stGF->p_ucBitMap;
         stPng.row_bytes = png_get_rowbytes(stPng.png_ptr, stPng.info_ptr);
         stPng.row_pointers = (unsigned char **)HMU_fn_p_vMalloc(p_stGF->lHeight * sizeof(unsigned char *), 1);
-        for (i = 0; i < (unsigned long)p_stGF->lHeight; i++)
+        for (i = 0; i < (unsigned int)p_stGF->lHeight; i++)
             stPng.row_pointers[i] = stPng.image_data + i * stPng.row_bytes;
         png_write_image(stPng.png_ptr, stPng.row_pointers);
         png_write_end(stPng.png_ptr, stPng.info_ptr);
@@ -75,7 +75,7 @@ void FIL_fn_vLoadPNG(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     char szFileName[260];
     FIL_tdstPNG stPng;
     FIL_tdstMemFile stFile;
-    unsigned long i;
+    unsigned int i;
 
     if (p_szFileName)
     {

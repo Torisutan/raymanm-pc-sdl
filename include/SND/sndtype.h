@@ -5,11 +5,11 @@
 
 #include "SND/sndhandl.h"
 
-typedef long SndReal;
+typedef int SndReal;
 #define C_SNDREAL_1 0x10000
 #define C_SNDREAL_0 0x00000
 
-typedef long SndRealTwin;
+typedef int SndRealTwin;
 
 typedef struct _SND_tdstBlockEvent SND_tdstBlockEvent;
 typedef struct _SndVector SndVector;
@@ -78,7 +78,7 @@ typedef struct _tdstSndBankHead tdstSndBankHead;
 
 #define tdhSndFile				void *
 
-typedef long tdhSndFileAsync;
+typedef int tdhSndFileAsync;
 
 union _SND_tduRefEvt{
 	tdxId				Id;
@@ -97,7 +97,7 @@ struct _SndVector {
 };
 
 struct _MicroLink{
-    long    lId;
+    int     lId;
     SndBool bLinked;
 };
 
@@ -120,8 +120,8 @@ struct _RollOffParam {
 };
 
 struct _SwitchParam {
-	long	lObjectType;
-	long	lObjectId;
+	int	lObjectType;
+	int	lObjectId;
 };
 
 struct _ExtraSoundParam {
@@ -159,16 +159,16 @@ struct _MicroParam{
 	SndVector	dirtan;
 } ;
 
-typedef SndReal (*td_pfn_rRetSoundCoord)(long obj);
-typedef unsigned char (*td_pfn_ucRetSoundMidi)(long obj);
-typedef void (*td_pfn_vRetSoundExtraCoef)(long obj,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol);
-typedef long (*td_pfn_lRetSoundLong)(long obj);
-typedef SND_tdxHandleToSoundInfo (*td_pfn_lRetSoundSwitch)(long obj,long type_switch);
-typedef SndBool (*td_pfn_bRetSoundLink)(long obj,long micro);
-typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
-typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
+typedef SndReal (*td_pfn_rRetSoundCoord)(int obj);
+typedef unsigned char (*td_pfn_ucRetSoundMidi)(int obj);
+typedef void (*td_pfn_vRetSoundExtraCoef)(int obj,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol);
+typedef int (*td_pfn_lRetSoundLong)(int obj);
+typedef SND_tdxHandleToSoundInfo (*td_pfn_lRetSoundSwitch)(int obj,int type_switch);
+typedef SndBool (*td_pfn_bRetSoundLink)(int obj,int micro);
+typedef void (*td_pfn_vCopyString)(int obj,char* str,int size_str);
+typedef SndBool (*td_pfn_bRetRollOffFactor)(int obj,RollOffParam* rolloff);
 struct _stVector;
-typedef SndBool (*td_pfn_bRetSoundVector)(long obj,struct _stVector* p_stVector);
+typedef SndBool (*td_pfn_bRetSoundVector)(int obj,struct _stVector* p_stVector);
 
 struct _tdstAllRetObjectSound{
 	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;

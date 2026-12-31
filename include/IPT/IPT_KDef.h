@@ -182,7 +182,7 @@ struct IPT_tdstConvertValue_
 extern struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[];
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[];
-extern unsigned long IPT_g_ulPadAndJoyButtonFlag[];
+extern unsigned int IPT_g_ulPadAndJoyButtonFlag[];
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyWordValue[];
 
 #endif

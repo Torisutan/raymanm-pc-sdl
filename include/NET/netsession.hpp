@@ -17,8 +17,8 @@ extern "C"
 /* the network objects live in the memory of the network code */
 struct tdstClientNumber
 {
-    tdstClientNumber(unsigned long ulValue) : m_ulValue(ulValue) {}
-    unsigned long m_ulValue;
+    tdstClientNumber(unsigned int ulValue) : m_ulValue(ulValue) {}
+    unsigned int m_ulValue;
 };
 
 class CNetOptions
@@ -71,7 +71,7 @@ public:
     tdNetString m_oHost;
     tdNetString m_oParameters;
     int         m_iPort;
-    unsigned long m_ulTimeHeard;
+    unsigned int m_ulTimeHeard;
 };
 
 struct tdstGameParameter
@@ -123,7 +123,7 @@ public:
     tdstGameParameter *fn_p_stFindParameter(const char *szName);
     tdNetString                           m_oOwnAddress;
     tdNetString                           m_oAddresses;    /* of the settings */
-    unsigned long                         m_ulTimeAsked;
+    unsigned int                          m_ulTimeAsked;
     int                                   m_iPort;
     CNetVector<CLanGame *>    m_oGames;
     tdNetString                           m_oSessionName;
@@ -138,17 +138,17 @@ class CNetNumber
 {
 public:
     CNetNumber(void) : m_ulNumber(0) {}
-    CNetNumber(unsigned long ulFlag);
-    operator unsigned long() const { return m_ulNumber; }
-    unsigned long m_ulNumber;
+    CNetNumber(unsigned int ulFlag);
+    operator unsigned int() const { return m_ulNumber; }
+    unsigned int m_ulNumber;
 };
 
 class CSlotType
 {
 public:
-    CSlotType(unsigned long ulNumber) : m_ulType(ulNumber) {}
-    operator unsigned long() const { return m_ulType; }
-    unsigned long m_ulType;
+    CSlotType(unsigned int ulNumber) : m_ulType(ulNumber) {}
+    operator unsigned int() const { return m_ulType; }
+    unsigned int m_ulType;
 };
 
 struct tdstReliableMessage
@@ -161,7 +161,7 @@ struct tdstReliableMessage
 
 struct tdstUnreliableMessage
 {
-    tdstUnreliableMessage(const CNetNumber &r_oType, class CBitWriter *po_Bits, const CNetNumber &r_oPriority, unsigned long ulLife)
+    tdstUnreliableMessage(const CNetNumber &r_oType, class CBitWriter *po_Bits, const CNetNumber &r_oPriority, unsigned int ulLife)
         : m_oType(r_oType), m_po_Bits(po_Bits), m_oPriority(r_oPriority), m_oLife(ulLife)
     {
     }
@@ -186,14 +186,14 @@ public:
     virtual ~CReliableLink();
     virtual void fv_vSendPacket(class CBitWriter *po_Bits) = 0;
     virtual void fv_vSendGuaranteedPacket(class CBitWriter *po_Bits) = 0;
-    virtual void fv_vReceiveMessage(unsigned long ulType, class CBitReader *po_Bits) = 0;
-    unsigned long fn_ulGetTime(void);
+    virtual void fv_vReceiveMessage(unsigned int ulType, class CBitReader *po_Bits) = 0;
+    unsigned int  fn_ulGetTime(void);
     void          fn_vReset(void);
     void          fn_vSendMessages(void);
     void          fn_vCountSentBits(class CBitWriter *po_Bits);
     void          fn_vRemoveReceived(CMessageNumber oNumber);
     void          fn_vReadPacket(class CBitReader *po_Bits);
-    unsigned long fn_ulGetPing(void);
+    unsigned int  fn_ulGetPing(void);
     double fn_dGetReceiveRate(void);
     double fn_dGetRepeatedPercent(void);
     double fn_dGetSendRate(void);
@@ -201,22 +201,22 @@ public:
     CNetVector<tdstUnreliableMessage>  m_oUnreliable;
     CMessageNumber m_oNbAcknowledged;
     CMessageNumber m_oNbReceived;
-    unsigned long m_ulLastTimeReceived;
-    unsigned long m_ulClockOffset;
-    unsigned long m_ulRoundTrip;
-    unsigned long m_ulSendPeriod;
-    unsigned long m_ulLastSend;
-    unsigned long m_ulPingSum;
-    unsigned long m_ulNbPings;
-    unsigned long m_ulPingStart;
-    unsigned long m_ulNbBitsReceived;
-    unsigned long m_ulNbBitsRepeated;
-    unsigned long m_ulReceiveStart;
+    unsigned int m_ulLastTimeReceived;
+    unsigned int m_ulClockOffset;
+    unsigned int m_ulRoundTrip;
+    unsigned int m_ulSendPeriod;
+    unsigned int m_ulLastSend;
+    unsigned int m_ulPingSum;
+    unsigned int m_ulNbPings;
+    unsigned int m_ulPingStart;
+    unsigned int m_ulNbBitsReceived;
+    unsigned int m_ulNbBitsRepeated;
+    unsigned int  m_ulReceiveStart;
     double        m_dReceiveRate;
-    unsigned long m_ulReceiveLastRead;
-    unsigned long m_ulSendLastRead;
-    unsigned long m_ulNbBitsSent;
-    unsigned long m_ulSendStart;
+    unsigned int  m_ulReceiveLastRead;
+    unsigned int m_ulSendLastRead;
+    unsigned int m_ulNbBitsSent;
+    unsigned int  m_ulSendStart;
     double        m_dSendRate;
 };
 
@@ -236,10 +236,10 @@ public:
     NET_M_NewDelete
     CClient(const char *szName) : m_oName(szName), m_ulClient(0), m_ulPlayer(0) {}
     virtual ~CClient() {}
-    void fn_vSetNumbers(unsigned long ulClient, unsigned long ulPlayer);
+    void fn_vSetNumbers(unsigned int ulClient, unsigned int ulPlayer);
     tdNetString  m_oName;
-    unsigned long m_ulClient;
-    unsigned long m_ulPlayer;
+    unsigned int m_ulClient;
+    unsigned int m_ulPlayer;
 };
 
 class CSession;
@@ -256,12 +256,12 @@ public:
     virtual bool fv_bConnect(void) = 0;
     virtual void fv_vUpdate(void) = 0;
     virtual void fv_vDisconnect(void) = 0;
-    virtual void fv_vRemoveClient(unsigned long ulPlayer) {}
+    virtual void fv_vRemoveClient(unsigned int ulPlayer) {}
     virtual void fv_vSend(class CBitWriter *po_Bits) {}
     virtual void fv_vSendGuaranteed(class CBitWriter *po_Bits) {}
-    virtual void fv_vSendTo(unsigned long ulPlayer, class CBitWriter *po_Bits) {}
-    virtual void fv_vSendGuaranteedTo(unsigned long ulPlayer, class CBitWriter *po_Bits) {}
-    void fn_vReceive(unsigned long ulPlayer, class CBitReader *po_Bits);
+    virtual void fv_vSendTo(unsigned int ulPlayer, class CBitWriter *po_Bits) {}
+    virtual void fv_vSendGuaranteedTo(unsigned int ulPlayer, class CBitWriter *po_Bits) {}
+    void fn_vReceive(unsigned int ulPlayer, class CBitReader *po_Bits);
     void fn_vSetName(const char *szName) { m_oName = szName; }
     CSession *m_poSession;
     tdNetString      m_oName;
@@ -273,37 +273,37 @@ public:
     NET_M_NewDelete
     CSession(CWay *po_Way);
     virtual ~CSession();
-    virtual long fv_lGetRank(unsigned long ulPlayer);
-    virtual CClient *fv_poGetClient(unsigned long ulPlayer);
-    virtual bool fv_bIsConnected(unsigned long ulPlayer);
-    virtual long fv_lGetClientID(void) { return m_ulClientID; }
-    virtual long fv_lGetPlayerID(void);
-    virtual void fv_vSetPlayerID(unsigned long ulPlayer);
-    virtual long fv_lGetPlayerOfClient(unsigned long ulPlayer);
-    virtual long fv_lGetClientOfPlayer(unsigned long ulPlayer);
+    virtual int fv_lGetRank(unsigned int ulPlayer);
+    virtual CClient *fv_poGetClient(unsigned int ulPlayer);
+    virtual bool fv_bIsConnected(unsigned int ulPlayer);
+    virtual int fv_lGetClientID(void) { return m_ulClientID; }
+    virtual int fv_lGetPlayerID(void);
+    virtual void fv_vSetPlayerID(unsigned int ulPlayer);
+    virtual int fv_lGetPlayerOfClient(unsigned int ulPlayer);
+    virtual int fv_lGetClientOfPlayer(unsigned int ulPlayer);
     virtual bool fv_bIsMaster(void) { return m_bMaster; }
-    virtual long fv_lGetPing(void) { return 0; }
+    virtual int fv_lGetPing(void) { return 0; }
     virtual int fv_iConnect(void);
     virtual bool fv_bDisconnect(void);
-    virtual void fv_vUpdate(unsigned long ulTime, bool bSend);
-    virtual long fv_lGetTime(void) = 0;
-    virtual void fv_vAddClient(unsigned long ulPlayer, const char *szName);
-    virtual CClient *fv_poNewClient(unsigned long ulPlayer, const char *szName);
-    virtual void fv_vRemoveClient(unsigned long ulPlayer);
+    virtual void fv_vUpdate(unsigned int ulTime, bool bSend);
+    virtual int fv_lGetTime(void) = 0;
+    virtual void fv_vAddClient(unsigned int ulPlayer, const char *szName);
+    virtual CClient *fv_poNewClient(unsigned int ulPlayer, const char *szName);
+    virtual void fv_vRemoveClient(unsigned int ulPlayer);
     virtual void fv_vConnectionLost(void);
-    virtual void fv_vReceive(unsigned long ulPlayer, class CBitReader *po_Bits) = 0;
-    virtual void fv_vAddAdministrator(unsigned long ulPlayer) {}
-    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer) {}
+    virtual void fv_vReceive(unsigned int ulPlayer, class CBitReader *po_Bits) = 0;
+    virtual void fv_vAddAdministrator(unsigned int ulPlayer) {}
+    virtual void fv_vRemoveAdministrator(unsigned int ulPlayer) {}
     virtual void fv_vDisconnecting(void) {}
     virtual void fv_vClear(void);
-    void fn_vAddNumberedClient(unsigned long ulClient, unsigned long ulPlayer, const char *szName);
+    void fn_vAddNumberedClient(unsigned int ulClient, unsigned int ulPlayer, const char *szName);
     CWay *fn_poGetWay(void) { return m_poWay; }
     int               m_iState;
-    unsigned long     m_ulClientID;
-    unsigned long     m_ulPlayerID;
+    unsigned int      m_ulClientID;
+    unsigned int      m_ulPlayerID;
     bool              m_bMaster;
     CWay *m_poWay;
-    CNetMap<unsigned long, CClient *> m_oClients;
+    CNetMap<unsigned int, CClient *> m_oClients;
 };
 
 class CPort;
@@ -313,29 +313,29 @@ class CClientSession : public CSession, public CReliableLink
 public:
     CClientSession(CWay *po_Way);
     virtual ~CClientSession();
-    virtual long fv_lGetPing(void);
-    virtual void fv_vUpdate(unsigned long ulTime, bool bSend);
-    virtual long fv_lGetTime(void);
-    virtual CClient *fv_poNewClient(unsigned long ulPlayer, const char *szName);
-    virtual void fv_vReceive(unsigned long ulPlayer, class CBitReader *po_Bits);
+    virtual int fv_lGetPing(void);
+    virtual void fv_vUpdate(unsigned int ulTime, bool bSend);
+    virtual int fv_lGetTime(void);
+    virtual CClient *fv_poNewClient(unsigned int ulPlayer, const char *szName);
+    virtual void fv_vReceive(unsigned int ulPlayer, class CBitReader *po_Bits);
     virtual void fv_vConnectionLost(void);
     virtual void fv_vClear(void);
     virtual void fv_vSendPacket(class CBitWriter *po_Bits);
     virtual void fv_vSendGuaranteedPacket(class CBitWriter *po_Bits);
-    virtual void fv_vReceiveMessage(unsigned long ulType, class CBitReader *po_Bits);
-    void fn_vAddPort(unsigned long ulType, CPort *po_Message);
-    CNetMap<unsigned long, CPort *> m_oPorts;
+    virtual void fv_vReceiveMessage(unsigned int ulType, class CBitReader *po_Bits);
+    void fn_vAddPort(unsigned int ulType, CPort *po_Message);
+    CNetMap<unsigned int, CPort *> m_oPorts;
 };
 
 struct tdstSection
 {
-    tdstSection(const CNetNumber &r_oNbBits, unsigned long ulFlags, unsigned long ulPriority)
+    tdstSection(const CNetNumber &r_oNbBits, unsigned int ulFlags, unsigned int ulPriority)
         : m_oNbBits(r_oNbBits), m_ulFlags(ulFlags), m_ulPriority(ulPriority)
     {
     }
     CNetNumber m_oNbBits;
-    unsigned long    m_ulFlags;
-    unsigned long    m_ulPriority;
+    unsigned int     m_ulFlags;
+    unsigned int     m_ulPriority;
 };
 
 class CNetGroups
@@ -343,7 +343,7 @@ class CNetGroups
 public:
     NET_M_NewDelete
     CNetGroups(void);
-    CNetGroups(unsigned long ulFlags) : m_ulFlags(ulFlags) {}
+    CNetGroups(unsigned int ulFlags) : m_ulFlags(ulFlags) {}
     CNetGroups operator&(const CNetGroups &r_oOther) const
     {
         CNetGroups oFlags(m_ulFlags & r_oOther.m_ulFlags);
@@ -357,15 +357,15 @@ public:
         oDefault.m_ulFlags = ~oDefault.m_ulFlags;
         m_ulFlags &= oDefault.m_ulFlags;
     }
-    unsigned long m_ulFlags;
+    unsigned int m_ulFlags;
 };
 
 struct tdstSlotDescription
 {
     NET_M_NewDelete
-    tdstSlotDescription(unsigned long ulKind, CNetGroups oFlags);
-    int fn_iAddSection(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulPriority);
-    unsigned long                            m_ulKind;
+    tdstSlotDescription(unsigned int ulKind, CNetGroups oFlags);
+    int fn_iAddSection(unsigned int ulNbBits, unsigned int ulFlags, unsigned int ulPriority);
+    unsigned int                             m_ulKind;
     CNetGroups                         m_oFlags;
     CNetVector<tdstSection> m_oSections;
 };
@@ -375,13 +375,13 @@ class CSlot
 public:
     NET_M_NewDelete
     CSlot(void);
-    CSlot(unsigned long ulType, unsigned long ulId);
+    CSlot(unsigned int ulType, unsigned int ulId);
     virtual ~CSlot() {}
     virtual void fv_vCreated(void) = 0;
     virtual void fv_vReadSection(CNetNumber oVar, class CBitReader *po_Bits) = 0;
     virtual bool fv_bDelete(bool bByOwner) = 0;
     virtual void fv_vOwnerChanged(void) = 0;
-    virtual void fv_vUpdate(unsigned long ulTime) = 0;
+    virtual void fv_vUpdate(unsigned int ulTime) = 0;
     virtual void fv_vWriteSection(CNetNumber oVar, class CBitWriter *po_Bits) = 0;
     void fn_vDelete(void);
     void fn_vSendDelete(void);
@@ -391,16 +391,16 @@ public:
     void fn_vSendSection(CNetNumber oVar);
     void fn_vTakeOwnership(void);
     void fn_vGiveUpOwnership(void);
-    int  fn_iSetOwner(long lPlayer);
-    void fn_vOwnerReceived(long lPlayer);
+    int  fn_iSetOwner(int lPlayer);
+    void fn_vOwnerReceived(int lPlayer);
     void fn_vUpdateOwner(void);
     tdstSlotDescription *fn_p_stGetDescription(void);
-    unsigned long        m_ulId;
+    unsigned int         m_ulId;
     int                  m_iState;
-    long                 m_lOwner;
+    int                  m_lOwner;
     bool                 m_bDeleteWhenAccepted;
-    unsigned long        m_ulTime;
-    unsigned long        m_ulType;
+    unsigned int         m_ulTime;
+    unsigned int         m_ulType;
     tdstSlotDescription *m_p_stDescription;
     int                  m_iUnread;             /* updates until the scripts have seen what was received last */
     bool                 m_bOwnerWaits;
@@ -410,37 +410,37 @@ class CSharedVarList
 {
 public:
     NET_M_NewDelete
-    CSharedVarList(unsigned long ulType, unsigned long ulKind) : m_oType(ulType), m_p_stDescription(new tdstSlotDescription(ulKind, 0)) {}
-    unsigned long fn_ulGetNbBits(void);
+    CSharedVarList(unsigned int ulType, unsigned int ulKind) : m_oType(ulType), m_p_stDescription(new tdstSlotDescription(ulKind, 0)) {}
+    unsigned int fn_ulGetNbBits(void);
     void fn_vWrite(class CBitWriter *po_Bits);
     void fn_vRead(class CBitReader *po_Bits);
-    void fn_vSendChanged(CSlot *po_Object, unsigned long ulTime);
+    void fn_vSendChanged(CSlot *po_Object, unsigned int ulTime);
     void fn_vSendLastChanges(CSlot *po_Object);
     void fn_vUpdate(void);
     void fn_vAdd(class CSharedVar *po_Var);
-    void fn_vSetSectionOf(unsigned long ulVarId, unsigned long ulIndex) { m_oSectionOf[ulVarId] = ulIndex; }
-    class CSharedVar *fn_poGetVar(unsigned long ulVarId);
+    void fn_vSetSectionOf(unsigned int ulVarId, unsigned int ulIndex) { m_oSectionOf[ulVarId] = ulIndex; }
+    class CSharedVar *fn_poGetVar(unsigned int ulVarId);
     CSlotType                        m_oType;
     std::unique_ptr<tdstSlotDescription>     m_p_stDescription;
     CNetVector<class CSharedVar *>  m_oVars;
-    CNetMap<unsigned long, unsigned long> m_oSectionOf;
+    CNetMap<unsigned int, unsigned int> m_oSectionOf;
 };
 
 class CPersoSlot : public CSlot
 {
 public:
     CPersoSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPerso);
-    CPersoSlot(unsigned long ulType, unsigned long ulId, class CBitReader *po_Bits);
+    CPersoSlot(unsigned int ulType, unsigned int ulId, class CBitReader *po_Bits);
     virtual ~CPersoSlot();
     virtual void fv_vCreated(void) {}
     virtual void fv_vReadSection(CNetNumber oVar, class CBitReader *po_Bits);
     virtual void fv_vOwnerChanged(void) {}
-    virtual void fv_vUpdate(unsigned long ulTime);
+    virtual void fv_vUpdate(unsigned int ulTime);
     virtual void fv_vWriteSection(CNetNumber oVar, class CBitWriter *po_Bits);
     virtual void fv_vAttach(CSharedVarList *po_Vars, struct tdstEngineObject_ *p_stObject);
-    bool                     fn_bWasVarUpdated(long lVarId);
+    bool                     fn_bWasVarUpdated(int lVarId);
     void                     fn_vReadVars(class CBitReader *po_Bits);
-    class CDeadReckoningVar  *fn_poGetDeadReckoning(unsigned long ulVarId);
+    class CDeadReckoningVar  *fn_poGetDeadReckoning(unsigned int ulVarId);
     void                     fn_vRelease(void);
     bool                     fn_bIsDescribed(void) { return m_p_stObject && m_poVars; }
     struct tdstEngineObject_ *fn_p_stGetObject(void);
@@ -453,13 +453,13 @@ struct CAlwaysSlot : public CPersoSlot
 {
 public:
     CAlwaysSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPerso);
-    CAlwaysSlot(unsigned long ulType, unsigned long ulId, class CBitReader *po_Bits);
+    CAlwaysSlot(unsigned int ulType, unsigned int ulId, class CBitReader *po_Bits);
     virtual ~CAlwaysSlot();
     virtual bool fv_bDelete(bool bByOwner);
     virtual void fv_vAttach(CSharedVarList *po_Vars, struct tdstEngineObject_ *p_stObject);
     unsigned char *m_p_ucData;
     unsigned int   m_uiNbBytes;
-    long           m_lAlways;
+    int            m_lAlways;
 };
 
 class CNamedPersoSlot : public CPersoSlot
@@ -478,20 +478,20 @@ class CPort
 {
 public:
     void fn_vSetSession(CClientSession *po_Session) { m_poSession = po_Session; }
-    void fn_vSetPortID(unsigned long ulType) { m_iPortID = ulType; }
+    void fn_vSetPortID(unsigned int ulType) { m_iPortID = ulType; }
     NET_M_NewDelete
     CPort(void) : m_poSession(NULL), m_ulLastUpdate(0), m_ulPeriod(100) {}
-    virtual void fv_vUpdate(unsigned long ulTime) {}
+    virtual void fv_vUpdate(unsigned int ulTime) {}
     virtual void fv_vReceive(class CBitReader *po_Bits) = 0;
     virtual void fv_vReset(void) = 0;
     virtual ~CPort() {}
-    bool fn_bIsTimeToUpdate(unsigned long ulTime);
-    void fn_vSendUnreliable(class CBitWriter *po_Bits, unsigned long ulPriority, unsigned long ulLife);
+    bool fn_bIsTimeToUpdate(unsigned int ulTime);
+    void fn_vSendUnreliable(class CBitWriter *po_Bits, unsigned int ulPriority, unsigned int ulLife);
     void fn_vSendReliable(class CBitWriter *po_Bits);
     int               m_iPortID;
     CClientSession *m_poSession;
-    unsigned long     m_ulLastUpdate;
-    unsigned long     m_ulPeriod;
+    unsigned int      m_ulLastUpdate;
+    unsigned int      m_ulPeriod;
 };
 
 class CSlaveSlotFactory
@@ -499,33 +499,33 @@ class CSlaveSlotFactory
 public:
     NET_M_NewDelete
     virtual ~CSlaveSlotFactory() {}
-    virtual CSlot *fv_poNewSlot(unsigned long ulType, unsigned long ulId, class CBitReader *po_Bits) = 0;
+    virtual CSlot *fv_poNewSlot(unsigned int ulType, unsigned int ulId, class CBitReader *po_Bits) = 0;
 };
 
 class CAlwaysSlotFactory : public CSlaveSlotFactory
 {
 public:
-    virtual CSlot *fv_poNewSlot(unsigned long ulType, unsigned long ulId, class CBitReader *po_Bits);
+    virtual CSlot *fv_poNewSlot(unsigned int ulType, unsigned int ulId, class CBitReader *po_Bits);
 };
 
 class CSlotPort : public CPort
 {
 public:
     CSlotPort(void);
-    virtual void fv_vUpdate(unsigned long ulTime);
+    virtual void fv_vUpdate(unsigned int ulTime);
     virtual void fv_vReceive(class CBitReader *po_Bits);
     virtual void fv_vReset(void);
     virtual ~CSlotPort();
-    void                 fn_vAddSlot(unsigned long ulId, CSlot *po_Object);
+    void                 fn_vAddSlot(unsigned int ulId, CSlot *po_Object);
     CNetNumber     fn_oAddWaitingSlot(CSlot *po_Object);
     void                 fn_vRemoveSlot(CBitNumber<16> oId);
-    CNetMap<unsigned long, CSlot *>::iterator fn_oFindSlot(const CNetNumber &r_oId) { return m_oSlots.find(r_oId.m_ulNumber); }
-    CNetMap<unsigned long, CSlaveSlotFactory *>::iterator fn_oFindFactory(const CNetNumber &r_oId) { return m_oFactories.find(r_oId.m_ulNumber); }
+    CNetMap<unsigned int, CSlot *>::iterator fn_oFindSlot(const CNetNumber &r_oId) { return m_oSlots.find(r_oId.m_ulNumber); }
+    CNetMap<unsigned int, CSlaveSlotFactory *>::iterator fn_oFindFactory(const CNetNumber &r_oId) { return m_oFactories.find(r_oId.m_ulNumber); }
     CNetMap<CNetNumber, CSlot *>::iterator fn_oFindWaitingSlot(const CNetNumber &r_oId) { return m_oWaitingSlots.find(r_oId); }
     void                 fn_vAddFactory(CNetNumber oKind, CSlaveSlotFactory *po_Factory);
     bool                 fn_bIsNewType(CSlotType oType);
     void                 fn_vAddType(CSlotType oType, tdstSlotDescription *p_stType);
-    tdstSlotDescription *fn_p_stGetDescriptionOf(unsigned long ulType);
+    tdstSlotDescription *fn_p_stGetDescriptionOf(unsigned int ulType);
     void                 fn_vReadNewSlot(class CBitReader *po_Bits);
     void                 fn_vReadSlotAccepted(class CBitReader *po_Bits);
     void                 fn_vReadAllSections(class CBitReader *po_Bits);
@@ -533,8 +533,8 @@ public:
     void                 fn_vReadDelete(class CBitReader *po_Bits);
     void                 fn_vReadType(class CBitReader *po_Bits);
     void                 fn_vReadOwner(class CBitReader *po_Bits);
-    CNetMap<unsigned long, CSlot *>    m_oSlots;
-    CNetMap<unsigned long, CSlaveSlotFactory *>    m_oFactories;
+    CNetMap<unsigned int, CSlot *>    m_oSlots;
+    CNetMap<unsigned int, CSlaveSlotFactory *>    m_oFactories;
     CNetMap<CNetNumber, CSlot *>    m_oWaitingSlots;
     CNetMap<CSlotType, tdstSlotDescription *> m_oDescriptions;
     CNetNumber                                m_oLastNumber;
@@ -549,7 +549,7 @@ public:
     void  fn_vCloseLevel(void);
     void  fn_vNextLevel(void);
     void  fn_vRestartLevel(void);
-    CPersoSlot *fn_poGetPersoSlot(unsigned long ulId);
+    CPersoSlot *fn_poGetPersoSlot(unsigned int ulId);
     bool  fn_bStartDescription(HIE_tdstSuperObject *hPerso);
     void  fn_vAddVar(HIE_tdstSuperObject *hPerso, class CSharedVar *po_Var);
     class CSharedVar *fn_poGetVar(HIE_tdstSuperObject *hPerso, unsigned char ucVarId);
@@ -567,7 +567,7 @@ class CTextPort : public CPort
 {
 public:
     CTextPort(void);
-    virtual void fv_vUpdate(unsigned long ulTime) {}
+    virtual void fv_vUpdate(unsigned int ulTime) {}
     virtual void fv_vReset(void) {}
     virtual ~CTextPort();
     virtual void fv_vSendText(char *szText);
@@ -582,7 +582,7 @@ public:
     virtual void fv_vSendText(char *szText);
 };
 
-inline CSharedVar *CSharedVarList::fn_poGetVar(unsigned long ulVarId)
+inline CSharedVar *CSharedVarList::fn_poGetVar(unsigned int ulVarId)
 {
     return m_oVars[m_oSectionOf[ulVarId]];
 }
@@ -595,7 +595,7 @@ extern CClientSession *NET_g_poClientSession;
 
 extern CNetOptions *NET_g_poOptions;
 
-unsigned long NET_fn_ulGetTicks(void);
+unsigned int NET_fn_ulGetTicks(void);
 void NET_fn_vThrowError(const char *szText);
 void NET_fn_vThrowErrorNumber(int iError);
 void NET_fn_vThrowError(const char *szText);

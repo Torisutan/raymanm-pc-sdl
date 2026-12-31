@@ -39,6 +39,6 @@ extern void fn_vSuperObjectSetLastCollidedCharacter(HIE_tdxHandleToSuperObject h
 																HIE_tdxHandleToSuperObject _h_LastCollidedCharacter);
 extern HIE_tdxHandleToSuperObject fn_hSuperObjectGetLastCollidedCharacter(HIE_tdxHandleToSuperObject hCharacter);
 
-extern void fn_vGetScrollSpeedMatCollided(HIE_tdxHandleToSuperObject p_stSuperObj,MTH3D_tdstVector * p_stVector,unsigned long ulObstacleType,long lMultiTextureIndex);
+extern void fn_vGetScrollSpeedMatCollided(HIE_tdxHandleToSuperObject p_stSuperObj,MTH3D_tdstVector * p_stVector,unsigned int ulObstacleType,int lMultiTextureIndex);
 
 #endif

@@ -26,19 +26,19 @@ struct tdstStandardGame_
 	HIE_tdxHandleToSuperObject h_SuperObject;
     unsigned char eInitFlagWhenOutOfZone;
     unsigned char eInitFlagWhenDeadOrTaken;
-	unsigned long ulLastTrame;
-	unsigned long ubf32Capabilities;
+	unsigned int ulLastTrame;
+	unsigned int ubf32Capabilities;
 	unsigned char ucTractionFactor;
 	unsigned char ucHitPoints ;
 	unsigned char ucHitPointsMax ;
 	unsigned char ucHitPointsMaxMax;
-	unsigned long ulCustomBits;
+	unsigned int ulCustomBits;
     unsigned int ulAICustomBits;
 	unsigned char ucPlatFormType;
 	unsigned char ucMiscFlags;
 	unsigned char ucTransparencyZoneMin;
 	unsigned char ucTransparencyZoneMax;
-    unsigned long ulSaveCustomBits;
+    unsigned int ulSaveCustomBits;
     unsigned int ulSaveAICustomBits;
     unsigned char ucSaveHitPoints;
     unsigned char ucSaveHitPointsMax;
@@ -47,7 +47,7 @@ struct tdstStandardGame_
     unsigned char ucImportance;
     unsigned char ucOptional;
     float a_xCustomFloats[2];
-    long a_lCustomLongs[2];
+    int a_lCustomLongs[2];
     MTH3D_tdstVector a_stCustomVectors[2];
 };
 
@@ -91,7 +91,7 @@ typedef struct tdstStandardGame_ * MS_tdxHandleToStandardGame;
 #define C_ucPlatFormType_None                      0
 #define C_ucPlatFormType_StandardPlatForm          1
 
-extern unsigned long fn_ulStdGameSizeOf();
+extern unsigned int fn_ulStdGameSizeOf();
 extern void fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToStandardGame fn_h_StdGameRealAlloc();
 extern void fn_vStdGameFree(struct tdstEngineObject_ *p_stObject);
@@ -124,11 +124,11 @@ void fn_vStandardGameSetPersonalType(MS_tdxHandleToStandardGame h_StdGame,tdObje
     { h_StdGame->otObjectPersonalType=otPersonalType; }
 
 INLINE
-unsigned long fn_ulStandardGameGetLastTrame(MS_tdxHandleToStandardGame h_StdGame)
+unsigned int fn_ulStandardGameGetLastTrame(MS_tdxHandleToStandardGame h_StdGame)
     { return(h_StdGame->ulLastTrame); }
 
 INLINE
-void fn_vStandardGameSetLastTrame(MS_tdxHandleToStandardGame h_StdGame,unsigned long ulLastTrame)
+void fn_vStandardGameSetLastTrame(MS_tdxHandleToStandardGame h_StdGame,unsigned int ulLastTrame)
 { h_StdGame->ulLastTrame=ulLastTrame; }
 
 INLINE
@@ -223,19 +223,19 @@ void fn_ucStandardGameSetPlatFormType(MS_tdxHandleToStandardGame h_StdGame,unsig
     { h_StdGame->ucPlatFormType = _ucPlatFormType; }
 
 INLINE
-void fn_vStandardGameSetCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned long _ubf32Capabilities)
+void fn_vStandardGameSetCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned int _ubf32Capabilities)
     { h_StdGame->ubf32Capabilities = _ubf32Capabilities; }
 
 INLINE
-unsigned long fn_ulStandardGameGetCapabilities(MS_tdxHandleToStandardGame h_StdGame)
+unsigned int fn_ulStandardGameGetCapabilities(MS_tdxHandleToStandardGame h_StdGame)
     { return ( h_StdGame->ubf32Capabilities ); }
 
 INLINE
-void fn_vStandardGameAddCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned long _ubf32Capabilities)
+void fn_vStandardGameAddCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned int _ubf32Capabilities)
     { h_StdGame->ubf32Capabilities |= _ubf32Capabilities; }
 
 INLINE
-void fn_vStandardGameSubCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned long _ubf32Capabilities)
+void fn_vStandardGameSubCapabilities(MS_tdxHandleToStandardGame h_StdGame, unsigned int _ubf32Capabilities)
     { h_StdGame->ubf32Capabilities -= (h_StdGame->ubf32Capabilities & _ubf32Capabilities); }
 
 INLINE
@@ -255,19 +255,19 @@ void fn_vAllSecondPassAreDone(MS_tdxHandleToStandardGame h_StdGame)
     { h_StdGame->ucMiscFlags |= GAM_C_AllSecondPassDone; }
 
 INLINE
-unsigned long fn_ulStandardGameGetCustomBits(MS_tdxHandleToStandardGame _hStdGame)
+unsigned int fn_ulStandardGameGetCustomBits(MS_tdxHandleToStandardGame _hStdGame)
     { return _hStdGame->ulCustomBits; }
 
 INLINE
-void fn_vStandardGameSetCustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned long _ulCustomBits)
+void fn_vStandardGameSetCustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned int _ulCustomBits)
     { _hStdGame->ulCustomBits = _ulCustomBits; }
 
 INLINE
-unsigned long fn_ulStandardGameGetAICustomBits(MS_tdxHandleToStandardGame _hStdGame)
+unsigned int fn_ulStandardGameGetAICustomBits(MS_tdxHandleToStandardGame _hStdGame)
     { return _hStdGame->ulAICustomBits; }
 
 INLINE
-void fn_vStandardGameSetAICustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned long _ulAICustomBits)
+void fn_vStandardGameSetAICustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned int _ulAICustomBits)
     { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
 INLINE
@@ -287,8 +287,8 @@ void fn_vStandardGameSetTransparencyZoneMax(MS_tdxHandleToStandardGame _hStdGame
 	{ _hStdGame->ucTransparencyZoneMax = _ucTransparencyZoneMax; }
 
 extern ACP_tdxBool fn_bStandardGameIsAPlatform (HIE_tdxHandleToSuperObject hSupObj);
-extern unsigned long fn_ulStandardGameGetCustomBitsSO (HIE_tdxHandleToSuperObject hSupObj);
-extern void fn_vStandardGameSetCustomBitsSO(HIE_tdxHandleToSuperObject hSupObj,unsigned long ulCustomBits);
+extern unsigned int fn_ulStandardGameGetCustomBitsSO (HIE_tdxHandleToSuperObject hSupObj);
+extern void fn_vStandardGameSetCustomBitsSO(HIE_tdxHandleToSuperObject hSupObj,unsigned int ulCustomBits);
 
 extern HIE_tdxHandleToSuperObject fn_h_StandardGameGetSuperObject(MS_tdxHandleToStandardGame h_StdGame);
 extern void fn_vStandardGameSetSuperObject(MS_tdxHandleToStandardGame h_StdGame,HIE_tdxHandleToSuperObject h_SuperObject);
@@ -344,12 +344,12 @@ extern void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_ *_p_stObject
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
-float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
-void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue);
-int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
-void fn_vStandardGameSetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, int _lValue);
-void fn_vStandardGameGetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec);
-void fn_vStandardGameSetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec);
+float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, int _lIndex);
+void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, int _lIndex, float _xValue);
+int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, int _lIndex);
+void fn_vStandardGameSetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, int _lIndex, int _lValue);
+void fn_vStandardGameGetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, int _lIndex, struct MTH3D_tdstVector_* _p_stVec);
+void fn_vStandardGameSetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, int _lIndex, struct MTH3D_tdstVector_* _p_stVec);
 unsigned char fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj);
 
 #endif

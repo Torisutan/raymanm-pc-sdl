@@ -30,10 +30,10 @@ public:
     virtual void fv_vReceive(CBitReader *po_Bits);
     virtual void fv_vReset(void);
     void          fn_vSend(tdeMatchMessage_ eMessage);
-    void          fn_vSetValue(unsigned long ulValue);
-    unsigned long fn_ulGetValueOfClient(unsigned long ulClient);
+    void          fn_vSetValue(unsigned int ulValue);
+    unsigned int  fn_ulGetValueOfClient(unsigned int ulClient);
     bool          fn_bWasEveryoneReady(void);
-    CNetMap<unsigned long, unsigned long> m_oValues;    /* by client */
+    CNetMap<unsigned int, unsigned int> m_oValues;      /* by client */
     bool          m_bEveryoneReady;
     bool          m_bResultsReported;
 };
@@ -42,7 +42,7 @@ class CMatchClient : public CClientGroups
 {
 public:
     CMatchClient(void) : m_ulValue(NET_C_ulNoValue), m_bCleared(false) {}
-    unsigned long m_ulValue;
+    unsigned int  m_ulValue;
     bool          m_bCleared;
 };
 
@@ -50,13 +50,13 @@ class CMatchServerPort : public CServerPortOfClients<CMatchClient>
 {
 public:
     CMatchServerPort(CSlotServerPort *po_Slots) : m_poSlots(po_Slots) {}
-    virtual void fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits);
-    virtual void fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber);
-    virtual void fv_vRemoveClient(unsigned long ulPlayer);
-    virtual void fv_vAddAdministrator(unsigned long ulPlayer) {}
-    virtual void fv_vRemoveAdministrator(unsigned long ulPlayer) {}
-    void fn_vSend(unsigned long ulPlayer, tdeMatchMessage_ eMessage);
-    void fn_vSendValue(unsigned long ulPlayer, unsigned long ulClient);
+    virtual void fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits);
+    virtual void fv_vAddClient(unsigned int ulPlayer, unsigned int ulNumber);
+    virtual void fv_vRemoveClient(unsigned int ulPlayer);
+    virtual void fv_vAddAdministrator(unsigned int ulPlayer) {}
+    virtual void fv_vRemoveAdministrator(unsigned int ulPlayer) {}
+    void fn_vSend(unsigned int ulPlayer, tdeMatchMessage_ eMessage);
+    void fn_vSendValue(unsigned int ulPlayer, unsigned int ulClient);
     void fn_vSendNumbers(void);
     void fn_vTestEveryoneReady(void);
     CSlotServerPort *m_poSlots;

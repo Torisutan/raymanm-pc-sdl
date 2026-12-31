@@ -80,7 +80,7 @@ static void fn_vLoadSprite(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct GEO_tdstSprite_ *p_stSprite = (struct GEO_tdstSprite_ *)_p_vObject;
     MNC_tdxAddress xList;
-    long i;
+    int i;
 
     p_stSprite->xNbSprites = (short)MNC_fn_uwRead(_xAddress + 0x00);
     MNC_fn_vLoad(&p_stSprite->d_xSpriteDrawMode, _xAddress + 0x04, &MNC_g_stLoadWords, p_stSprite->xNbSprites);
@@ -209,7 +209,7 @@ static void fn_vLoadGeometricObject(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct GEO_tdstGeometricObject_ *p_stGeometricObject = (struct GEO_tdstGeometricObject_ *)_p_vObject;
     MNC_tdxAddress xTypes, xList;
-    long i;
+    int i;
 
     p_stGeometricObject->xNbPoints = (short)MNC_fn_uwRead(_xAddress + (GAM_g_eEdition == GAM_eRaymanArena ? 0x24 : 0x20));
     MNC_fn_vLoad(&p_stGeometricObject->d_stListOfPoints, _xAddress + 0x00, &MNC_g_stLoadFloats, 3 * p_stGeometricObject->xNbPoints);

@@ -1,6 +1,6 @@
 #pragma once
 
-long GLI_xIsGliInit(void);
+int GLI_xIsGliInit(void);
 
 void GLI_vCloseGli(void);
 
@@ -9,7 +9,7 @@ void GLI_vSignalCurrentMemoryChannel(unsigned char CurrentChannel);
 
 void GLI_xInitGli(void);
 
-long GLI_fn_lGetBrightness(void);
+int GLI_fn_lGetBrightness(void);
 
 extern float GLI_g_xBrightness;
 

@@ -31,7 +31,7 @@ tdstNodeInterpret *fn_p_stORBMenuDestroyProcedure(HIE_tdxHandleToSuperObject hPe
 tdstNodeInterpret *fn_p_stORBMenuAddPageProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
-    long lPage;
+    int lPage;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_AddPage)
     {
@@ -195,7 +195,7 @@ tdstNodeInterpret *fn_p_stORBMenuSetCurrentProcedure(HIE_tdxHandleToSuperObject 
 {
     tdstGetSetParam stValue;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
-    long lIndex;
+    int lIndex;
 
     p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
     lIndex = M_ORB_lNumber(stValue);
@@ -219,7 +219,7 @@ tdstNodeInterpret *fn_p_stORBPageSetDataProcedure(HIE_tdxHandleToSuperObject hPe
 {
     tdstGetSetParam stValue;
     char *szText;
-    long l2, l3, l4, l5;
+    int l2, l3, l4, l5;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Page_SetData)
     {
@@ -293,7 +293,7 @@ tdstNodeInterpret *fn_p_stORBPageUpdateProcedure(HIE_tdxHandleToSuperObject hPer
 tdstNodeInterpret *fn_p_stORBDiscChangePointedButtonStatusProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
-    long l1, l2;
+    int l1, l2;
     unsigned char uc3;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Disc_ChangePointedButtonStatus)
@@ -336,7 +336,7 @@ tdstNodeInterpret *fn_p_stORBMenuButtonModifiersProcedure(HIE_tdxHandleToSuperOb
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_SetButtonModifiers)
     {
-        long l1, l2, l3, l4, l5;
+        int l1, l2, l3, l4, l5;
 
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l1 = stValue.uParam.lValue;
@@ -352,7 +352,7 @@ tdstNodeInterpret *fn_p_stORBMenuButtonModifiersProcedure(HIE_tdxHandleToSuperOb
     }
     else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_SetMPButtonModifiers)
     {
-        long l1, l2, l3, l4, l5, l6;
+        int l1, l2, l3, l4, l5, l6;
 
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l1 = stValue.uParam.lValue;
@@ -375,7 +375,7 @@ tdstNodeInterpret *fn_p_stORBMenuButtonModifiersProcedure(HIE_tdxHandleToSuperOb
 tdstNodeInterpret *fn_p_stORBOrbitSetDataProcedure(HIE_tdxHandleToSuperObject hPerso, tdstNodeInterpret *p_stTree)
 {
     tdstGetSetParam stValue;
-    long l1;
+    int l1;
     double x2;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Orbit_SetData)
@@ -416,7 +416,7 @@ tdstNodeInterpret *fn_p_stORBDiscSetDataProcedure(HIE_tdxHandleToSuperObject hPe
 HIE_tdxHandleToSuperObject fn_hORBAllocateAlways(HIE_tdxHandleToSuperObject hPerso, struct tdstEngineObject_ *p_stModel)
 {
     MAT_tdstTransformation stTransform;
-    long lModelType;
+    int lModelType;
 
     if (p_stModel != NULL && fn_ucIsAnAlwaysModel(p_stModel))
     {
@@ -434,7 +434,7 @@ tdstNodeInterpret *fn_p_stORBButtonSetDataProcedure(HIE_tdxHandleToSuperObject h
     double l4;
     char *szText1;
     char *szText2;
-    long l3;
+    int l3;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Button_SetData)
     {
@@ -457,7 +457,7 @@ tdstNodeInterpret *fn_p_stORBDiscSetCenterButtonDataProcedure(HIE_tdxHandleToSup
 {
     tdstGetSetParam stValue;
     double l8;
-    long l1, l4, l5, l6, l7;
+    int l1, l4, l5, l6, l7;
     char *szText1;
     char *szText2;
 
@@ -490,7 +490,7 @@ tdstNodeInterpret *fn_p_stORBButtonSetIconDataProcedure(HIE_tdxHandleToSuperObje
 {
     tdstGetSetParam stValue;
     double l3, x4;
-    long l1, l2;
+    int l1, l2;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Button_SetIconData)
     {
@@ -514,7 +514,7 @@ tdstNodeInterpret *fn_p_stORBButtonSetAddButtonSetDataProcedure(HIE_tdxHandleToS
     double l4;
     char *szText1;
     char *szText2;
-    long l3;
+    int l3;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) != eProc_ORB_ButtonSet_AddButton_SetData)
         return p_stTree;
@@ -549,7 +549,7 @@ tdstNodeInterpret *fn_p_stORBDiscGenerateSeparatorsProcedure(HIE_tdxHandleToSupe
 {
     tdstGetSetParam stValue;
     struct tdstEngineObject_ *p_stModel;
-    long i;
+    int i;
     tdstNodeInterpret *p_stNext;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Disc_GenerateSeparators)

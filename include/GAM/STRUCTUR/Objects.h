@@ -68,7 +68,7 @@ typedef struct tdstEngineObject_
 } tdstEngineObject;
 
 typedef void (tdfn_vCopyCloneMSFunction)(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
-typedef unsigned long (tdfn_ulSizeofHandleFunction)();
+typedef unsigned int (tdfn_ulSizeofHandleFunction)();
 typedef void (tdfn_vAllocHandleFunction)(struct tdstEngineObject_ *p_stObject);
 enum tdeObjectTreeInit_;
 typedef void (tdfn_vInitHandleFunction)(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);

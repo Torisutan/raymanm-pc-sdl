@@ -10,11 +10,11 @@ typedef struct tdstActionParam_
   tduGetSetParam a_uParam[C_MAX_NB_PARAM];
 } tdstActionParam;
 
-long fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso);
+int fn_lGetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso);
 
 MTH3D_tdstVector *fn_p_stGetActionParamp_stVertex(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso);
 
-void fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, long lValue);
+void fn_vSetActionParamlValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, int lValue);
 
 void fn_vSetActionParamxValue(unsigned char ucN, HIE_tdstSuperObject *p_SuperObjPerso, float xValue);
 

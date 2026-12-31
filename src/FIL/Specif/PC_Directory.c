@@ -58,7 +58,7 @@ FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned char 
     return hFileNameList;
 }
 
-unsigned long FIL_fn_ulGetNumberOfFiles(FIL_tdstFileNameList *hFileNameList)
+unsigned int FIL_fn_ulGetNumberOfFiles(FIL_tdstFileNameList *hFileNameList)
 {
     return hFileNameList->hFileNameListAnchor.lNumberOfElementsDyn;
 }

@@ -4,9 +4,9 @@
 extern unsigned short g_DEMO_KeybTest;
 
 /* 0x00447630 */
-void fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels)
+void fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned int ulNumberOfChannels)
 {
-    unsigned long ulI;
+    unsigned int ulI;
 
     *p_hChannelArray = (CHN_tdxHandleToChannelArray)TMP_M_p_Malloc(sizeof(tdstAChannel) * ulNumberOfChannels);
     for (ulI = 0; ulI < ulNumberOfChannels; ulI++)
@@ -36,7 +36,7 @@ void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
 /* 0x004476B0 */
 void fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled)
 {
-    unsigned long ulNbChannels ;
+    unsigned int ulNbChannels ;
     MS_tdxHandleTo3dData hCurrent3dData = _hActor->h_3dData;
     CHN_tdxHandleToChannelArray hChannelArray = fn_h3dDataGetChannelSOList(hCurrent3dData);
 
@@ -54,7 +54,7 @@ void fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short 
     else
     {
         tdstAChannel *p_stChannel ;
-        unsigned long ulI ;
+        unsigned int ulI ;
         for ( ulI = 0 , p_stChannel = hChannelArray ; ulI < ulNbChannels ; ulI ++ , p_stChannel ++ )
         {
             p_stChannel->bControlledChannel = _bControlled;
@@ -83,7 +83,7 @@ void fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel
     MS_tdxHandleTo3dData h_3dData = M_GetMSHandle(_hPerso, 3dData);
     tdstAChannel *p_stChannel;
     HIE_tdstSuperObject *hModule;
-    unsigned long ulNbChannels;
+    unsigned int ulNbChannels;
     CHN_tdxHandleToChannelArray hChannelArray = fn_h3dDataGetChannelSOList(h_3dData);
 
     if (hChannelArray == NULL)
@@ -102,7 +102,7 @@ void fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel
     }
     else
     {
-        unsigned long ulI;
+        unsigned int ulI;
         for (ulI = 0, p_stChannel = hChannelArray; ulI < ulNbChannels; ulI++, p_stChannel++)
         {
             p_stChannel = &hChannelArray[ulI];

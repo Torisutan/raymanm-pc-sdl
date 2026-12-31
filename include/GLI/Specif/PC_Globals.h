@@ -18,17 +18,17 @@ typedef struct GLI_PC_stProgressUi
     unsigned char       ucBitsPerPixel;
     struct GLI_tdstSurface_ *p_stSurface;            /* +0x20c RM: a picture in place of the buffer */
     unsigned char      *p_ucBuffer;
-    long                lBufferDimC;
-    long                lBufferDim8;
+    int                 lBufferDimC;
+    int                 lBufferDim8;
     unsigned char       ucProgressBarEnabled;
-    unsigned long       ulProgressBarDivisor;
-    unsigned long       ulProgressBarAccum;
-    unsigned long       ulProgressBarLastPos;
-    unsigned long       ulProgressBarCurPos;
-    unsigned long       ulBarXStart;
-    unsigned long       ulBarYStart;
-    unsigned long       ulBarXEnd;
-    unsigned long       ulBarYEnd;
+    unsigned int        ulProgressBarDivisor;
+    unsigned int        ulProgressBarAccum;
+    unsigned int        ulProgressBarLastPos;
+    unsigned int        ulProgressBarCurPos;
+    unsigned int        ulBarXStart;
+    unsigned int        ulBarYStart;
+    unsigned int        ulBarXEnd;
+    unsigned int        ulBarYEnd;
     float               a_xBorderBlend[4];
     float               a_xBackgroundBlend[4];
     float               a_xCornerBlend[4][4];
@@ -36,16 +36,16 @@ typedef struct GLI_PC_stProgressUi
 
 extern void *GLI_gs_p_ConvertBufferMipMapping;
 
-extern unsigned long GLI_g_ulNumberOfLoadedTexture;
+extern unsigned int GLI_g_ulNumberOfLoadedTexture;
 
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+extern unsigned int GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
 extern struct GLI_tdstInternalGlobalValuesFor3dEngine_ *GLI_BIG_GLOBALS;
 
-extern unsigned long GLI_gsCurrentMemoryChannel;
+extern unsigned int GLI_gsCurrentMemoryChannel;
 
 extern unsigned char VIG_g_bExtendedVignettesEnabled;
 

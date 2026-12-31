@@ -137,7 +137,7 @@ tdstNodeInterpret *fn_p_stStopMorph(
 
 /* 0x004FF9A0 */
 tdstNodeInterpret *fn_p_stIsMorphing(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, int *p_lValue)
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
     HIE_tdstSuperObject *hNewSuperObjPerso;
@@ -147,7 +147,7 @@ tdstNodeInterpret *fn_p_stIsMorphing(
         fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
 
     M_EvalNextParameter(&stValue);
-    *p_lValue = (long)MOR_fn_bIsChannelMorphed(
+    *p_lValue = (int)MOR_fn_bIsChannelMorphed(
                            p_SuperObjPerso, M_GetSetParam_lValue(&stValue));
 
     return p_stTree;
@@ -160,7 +160,7 @@ tdstNodeInterpret *fn_p_stMorphing(
     enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
     tdstGetSetParam       stValue[4];
     HIE_tdstSuperObject  *hNewSuperObjPerso;
-    long                  xStartIndexInObjectTable, xChannelIndex;
+    int                   xStartIndexInObjectTable, xChannelIndex;
     ACP_tdxIndex          xEndIndexInObjectTable;
     MTH_tdxReal           xRatio;
 

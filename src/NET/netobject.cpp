@@ -7,7 +7,7 @@ CSlot::CSlot(void)
 }
 
 /* 0x00545130 */
-CSlot::CSlot(unsigned long ulType, unsigned long ulId)
+CSlot::CSlot(unsigned int ulType, unsigned int ulId)
     : m_ulId(ulId), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(0), m_ulType(ulType), m_p_stDescription(NULL), m_iUnread(0), m_bOwnerWaits(false)
 {
 }
@@ -34,7 +34,7 @@ void CSlot::fn_vDelete(void)
 void CSlot::fn_vSendDelete(void)
 {
     CBitWriter *po_Bits = new CBitWriter(19);
-    unsigned long     ulId = m_ulId;
+    unsigned int      ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 4, 3);
     NET_fn_vWriteBits(po_Bits, ulId, 16);
@@ -49,7 +49,7 @@ void CSlot::fn_vCreateNamed(CNetNumber oType, CNetNumber oMode, CNetGroups &r_oF
 
     CNetNumber  oRank = NET_g_poSlotPort->fn_oAddWaitingSlot(this);
     CBitWriter *po_Bits = new CBitWriter(strlen(szName) * 8 + 91);
-    unsigned long     ulTime = m_ulTime;
+    unsigned int      ulTime = m_ulTime;
 
     NET_fn_vWriteBits(po_Bits, 2, 3);
     NET_fn_vWriteLong(po_Bits, ulTime);
@@ -69,8 +69,8 @@ void CSlot::fn_vCreate(CNetNumber oType, CNetNumber oMode, CNetGroups &r_oFlags,
 
     CNetNumber  oRank = NET_g_poSlotPort->fn_oAddWaitingSlot(this);
     CBitWriter *po_Bits = new CBitWriter(385);
-    unsigned long     ulNbBits = NET_fn_uiGetNbBits(po_Data);
-    unsigned long     ulTime = m_ulTime;
+    unsigned int      ulNbBits = NET_fn_uiGetNbBits(po_Data);
+    unsigned int      ulTime = m_ulTime;
 
     NET_fn_vWriteBits(po_Bits, 1, 3);
     NET_fn_vWriteLong(po_Bits, ulTime);
@@ -96,7 +96,7 @@ void CSlot::fn_vWriteAllSections(CBitWriter *po_Bits)
 void CSlot::fn_vSendSection(CNetNumber oVar)
 {
     CBitWriter *po_Bits = new CBitWriter(280);
-    unsigned long     ulId = m_ulId;
+    unsigned int      ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 3, 3);
     NET_fn_vWriteBits(po_Bits, ulId, 16);
@@ -115,7 +115,7 @@ void CSlot::fn_vSendSection(CNetNumber oVar)
 void CSlot::fn_vTakeOwnership(void)
 {
     CBitWriter *po_Bits = new CBitWriter(20);
-    unsigned long     ulId = m_ulId;
+    unsigned int      ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 5, 3);
     NET_fn_vWriteBits(po_Bits, ulId, 16);
@@ -127,7 +127,7 @@ void CSlot::fn_vTakeOwnership(void)
 void CSlot::fn_vGiveUpOwnership(void)
 {
     CBitWriter *po_Bits = new CBitWriter(21);
-    unsigned long     ulId = m_ulId;
+    unsigned int      ulId = m_ulId;
 
     NET_fn_vWriteBits(po_Bits, 5, 3);
     NET_fn_vWriteBits(po_Bits, ulId, 16);
@@ -138,7 +138,7 @@ void CSlot::fn_vGiveUpOwnership(void)
 }
 
 /* 0x00545700 */
-int CSlot::fn_iSetOwner(long lPlayer)
+int CSlot::fn_iSetOwner(int lPlayer)
 {
     m_lOwner = lPlayer;
     if (lPlayer == 0)
@@ -147,7 +147,7 @@ int CSlot::fn_iSetOwner(long lPlayer)
 }
 
 /* what came just before is not read yet by the scripts, and an owner writes over it at once: the object is ours one update later */
-void CSlot::fn_vOwnerReceived(long lPlayer)
+void CSlot::fn_vOwnerReceived(int lPlayer)
 {
     m_bOwnerWaits = m_iUnread != 0 && lPlayer == NET_g_poSlotPort->m_poSession->fv_lGetClientID();
     if (m_bOwnerWaits)

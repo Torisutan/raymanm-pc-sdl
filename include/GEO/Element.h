@@ -79,7 +79,7 @@ typedef struct GEO_tdstElementIndexedTriangles_
   ACP_tdxIndex					xNbStripIndices;
   ACP_tdxIndex					xNbListIndices;
   ACP_tdxIndex					*a2_d_xOptimizedFaceIndex[2];
-  unsigned long					ulLayerMode;
+  unsigned int					ulLayerMode;
 } GEO_tdstElementIndexedTriangles ;
 
 typedef struct GEO_tdstFaceMapTriangle_
@@ -202,7 +202,7 @@ typedef struct GEO_tdstElementCones_
         GEO_tdstIndexedCone	*d_stListOfCones;
         ACP_tdxIndex        xNbCones;
 		ACP_tdxIndex		xIndexOfParallelBox;
-        long                lPcTail;
+        int                 lPcTail;
 } GEO_tdstElementCones;
 
 void GEO_vCreateElementIndexedTriangles(
@@ -293,5 +293,5 @@ void GEO_vSetGameMaterialOfIndexedCone(
 
 GEO_tdstElementSpheres *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages);
-long GEO_lGetIndexedTrianglesNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
+int GEO_lGetIndexedTrianglesNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
 GEO_tdstElementAlignedBoxes *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);

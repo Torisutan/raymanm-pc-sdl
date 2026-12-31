@@ -48,7 +48,7 @@ void CControlPort::fn_vSetGroups(const CNetGroups &r_oFlags)
 }
 
 /* 0x0054D020 */
-void CControlPort::fv_vUpdate(unsigned long ulTime)
+void CControlPort::fv_vUpdate(unsigned int ulTime)
 {
     if (m_bConnected)
     {
@@ -60,9 +60,9 @@ void CControlPort::fv_vUpdate(unsigned long ulTime)
 }
 
 /* 1 to 4, or 0 for who came when all were given */
-static long fn_lReadPlayerNumber(CBitReader *po_Bits)
+static int fn_lReadPlayerNumber(CBitReader *po_Bits)
 {
-    unsigned long ulNumber = NET_fn_lReadLong(po_Bits);
+    unsigned int ulNumber = NET_fn_lReadLong(po_Bits);
 
     if (ulNumber > 4)
         NET_fn_vThrowError("Invalid player number received");
@@ -85,9 +85,9 @@ void CControlPort::fv_vReceive(CBitReader *po_Bits)
         break;
     case 3:
         {
-            long lPlayer = NET_g_poClientSession->fv_lGetClientID();
-            long lOther = NET_fn_lReadLong(po_Bits);
-            long lNumber = fn_lReadPlayerNumber(po_Bits);
+            int lPlayer = NET_g_poClientSession->fv_lGetClientID();
+            int lOther = NET_fn_lReadLong(po_Bits);
+            int lNumber = fn_lReadPlayerNumber(po_Bits);
 
             if (lPlayer != lOther)
             {
@@ -99,7 +99,7 @@ void CControlPort::fv_vReceive(CBitReader *po_Bits)
                         po_Player->fn_vSetNumbers(lOther, lNumber);
                 }
 
-                long        lOwn = NET_g_poClientSession->fv_lGetPlayerID();
+                int         lOwn = NET_g_poClientSession->fv_lGetPlayerID();
                 CClientSession *po_Session = m_poSession;
                 CWay *po_Way = po_Session->m_poWay;
                 const char *szName = po_Way->m_oName.c_str();
@@ -119,8 +119,8 @@ void CControlPort::fv_vReceive(CBitReader *po_Bits)
     case 4:
         {
             char a256_cName[256];
-            long lPlayer = NET_fn_lReadLong(po_Bits);
-            long lNumber = fn_lReadPlayerNumber(po_Bits);
+            int lPlayer = NET_fn_lReadLong(po_Bits);
+            int lNumber = fn_lReadPlayerNumber(po_Bits);
 
             NET_fn_vReadLongText(po_Bits, a256_cName, sizeof(a256_cName));
             if (lPlayer != 0xFF)

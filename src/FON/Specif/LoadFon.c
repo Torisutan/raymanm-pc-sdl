@@ -26,7 +26,7 @@ static void fn_vLoadLanguage(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct stLanguage_ *p_stLanguage = (struct stLanguage_ *)_p_vObject;
     MNC_tdxAddress xTexts;
-    long i;
+    int i;
 
     p_stLanguage->uwNumberOfTexts = MNC_fn_uwRead(_xAddress + 0x06);
     xTexts = MNC_fn_xLoadPointers(&p_stLanguage->d_pTextsArray, _xAddress + 0x00, p_stLanguage->uwNumberOfTexts);

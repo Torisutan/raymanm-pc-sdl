@@ -18,6 +18,6 @@ extern POS_tdstCompletePosition *g_p_stCurrentInCamCoordsMatrix;
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
                                  HIE_tdxHandleToSuperObject   _hSprObj ,
-                                 long _lDrawMask);
+                                 int _lDrawMask);
 
 #endif

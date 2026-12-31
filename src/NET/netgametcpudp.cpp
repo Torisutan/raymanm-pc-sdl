@@ -171,7 +171,7 @@ bool clConnectSocket::fn_bSendByTCP(clMessage *po_Message)
 }
 
 /* 0x0056E450 */
-bool clConnectSocket::fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerTime, unsigned long ulAddress, unsigned short uwPort)
+bool clConnectSocket::fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerTime, unsigned int ulAddress, unsigned short uwPort)
 {
     clGameMessage *po_Game;
     clGameMessage *po_New;
@@ -226,7 +226,7 @@ clMessage *clConnectSocket::fn_poReceiveByTCP(unsigned char *p_ucKind)
 }
 
 /* 0x0056E5C0 */
-clMessage *clConnectSocket::fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime, unsigned long *p_ulAddress, unsigned short *p_uwPort)
+clMessage *clConnectSocket::fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime, unsigned int *p_ulAddress, unsigned short *p_uwPort)
 {
     clMessage *po_Message;
     char      *p_cData;

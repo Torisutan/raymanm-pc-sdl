@@ -11,8 +11,8 @@ typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
 
 #include "TMR/Timer.h"
 
-unsigned long a3_ulTimerFrequency[3];
-unsigned long a3_ulEventFrequency[3];
+unsigned int a3_ulTimerFrequency[3];
+unsigned int a3_ulEventFrequency[3];
 
 tdstTimer   a_stTimerTab[C_uwTimerMaxCount];
 short       wTimerCount = 0;
@@ -22,7 +22,7 @@ short       TMR_g_wErmOK = 0;
 /* 0x0053E570 */
 void fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
-    unsigned long ulTmpValue;
+    unsigned int ulTmpValue;
 
     ulTmpValue = stOp1->m_ulLowPart + stOp2->m_ulLowPart;
     if ( ulTmpValue < stOp1->m_ulLowPart )
@@ -352,7 +352,7 @@ short TMR_fn_wResetTimer( short wTimerHandle )
 }
 
 /* 0x0053EDB0 */
-short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
+short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned int *p_ulFrequency )
 {
     if ( TimerLibOk == 0 )
     {
@@ -374,7 +374,7 @@ short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequen
 }
 
 /* 0x0053EE60 */
-short TMR_fn_wWait( unsigned long ulTimeToWait )
+short TMR_fn_wWait( unsigned int ulTimeToWait )
 {
     if ( TimerLibOk == 0 )
     {
@@ -386,15 +386,15 @@ short TMR_fn_wWait( unsigned long ulTimeToWait )
 }
 
 /* 0x0053F140 */
-unsigned long fn_ulTimerEventTickPerSecond(short channel)
+unsigned int fn_ulTimerEventTickPerSecond(short channel)
 {
     return channel == 0 ? 1000 : 0;
 }
 
 /* 0x0053F1B0 */
-void fn_vTimerWait(unsigned long ulTicksToWait)
+void fn_vTimerWait(unsigned int ulTicksToWait)
 {
-    unsigned long ulStart = TMR_fn_ulGetTicks();
+    unsigned int ulStart = TMR_fn_ulGetTicks();
 
     while (TMR_fn_ulGetTicks() - ulStart < ulTicksToWait)
         ;

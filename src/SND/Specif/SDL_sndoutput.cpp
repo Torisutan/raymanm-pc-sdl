@@ -3,7 +3,7 @@
 
 using namespace usnd;
 
-static const long gs_a_fAttenuationOfVolume[128] =
+static const int gs_a_fAttenuationOfVolume[128] =
 {
     -10000, -4216, -3632, -3284, -3035, -2841, -2682, -2547, -2431, -2327, -2235, -2152,
     -2075, -2005, -1940, -1880, -1823, -1770, -1720, -1672, -1627, -1584, -1543, -1504,
@@ -17,7 +17,7 @@ static const long gs_a_fAttenuationOfVolume[128] =
     -143, -135, -127, -119, -111, -103, -95, -87, -80, -72, -65, -57,
     -50, -43, -35, -28, -21, -14, -7, 0
 };
-static const long gs_a_fAttenuationOfPan[129] =
+static const int gs_a_fAttenuationOfPan[129] =
 {
     -9999, -8801, -7414, -6603, -6027, -5580, -5214, -4904, -4636, -4398, -4186, -3993,
     -3817, -3654, -3503, -3362, -3230, -3105, -2987, -2875, -2769, -2667, -2569, -2476,
@@ -43,8 +43,8 @@ struct usnd::tdstSoundBuffer
     bool             m_bLoop;
     bool             m_bPlaying;
     bool             m_bEnd;                /* the last sample is on its way */
-    long             m_lVolume;
-    long             m_lPan;                /* the same, > 0: so much less on the left */
+    int              m_lVolume;
+    int              m_lPan;                /* the same, > 0: so much less on the left */
     float            m_fRatio;              /* the speed */
     std::atomic<int> *m_p_iNbHalves;
     SDL_AudioStream *m_p_stStream;          /* only from the start to the stop */
@@ -53,7 +53,7 @@ struct usnd::tdstSoundBuffer
 static SDL_AudioDeviceID gs_uiDevice = 0;
 static SDL_Thread       *gs_p_stThread = NULL;
 
-static float fn_fGetGain(long lHundredths)
+static float fn_fGetGain(int lHundredths)
 {
     return SDL_powf(10.0f, (double)lHundredths / 2000.0f);
 }
@@ -119,13 +119,13 @@ static void SDLCALL fn_vGiveSamples(void *pv_User, SDL_AudioStream *p_stStream, 
 }
 
 /* 0x0046E4A0 */
-static long fn_fGetVolumeFactor(float f_Volume)
+static int fn_fGetVolumeFactor(float f_Volume)
 {
     return gs_a_fAttenuationOfVolume[SDL_clamp(-(int)((double)f_Volume * -127.0f), 0, 127)];
 }
 
 /* 0x0046E4C0 */
-static long fn_fGetPanFactor(float f_Pan)
+static int fn_fGetPanFactor(float f_Pan)
 {
     return gs_a_fAttenuationOfPan[SDL_clamp(-(int)((double)f_Pan * -128.0f), 0, 128)];
 }

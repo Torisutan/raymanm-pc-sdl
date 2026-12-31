@@ -81,10 +81,10 @@
 
 typedef struct DNM_stDynamicsBaseBlock
 {
-	long m_lObjectType;
+	int m_lObjectType;
 	void *m_pCurrentIdCard;
-	unsigned long	ulFlags;
-	unsigned long	ulEndFlags;
+	unsigned int	ulFlags;
+	unsigned int	ulEndFlags;
 	MTH_tdxReal m_xGravity;
 	MTH_tdxReal m_xSlopeLimit;
 	MTH_tdxReal m_xCosSlope;

@@ -22,7 +22,7 @@ extern HIE_tdxHandleToSuperObject HIE_fn_hGetElementFormFixViewport ( ACP_tdxInd
 
 extern void  HIE_fn_SO_vSetSuperimposedFlag (HIE_tdxHandleToSuperObject _hSO) ;
 extern void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdxHandleToSuperObject _hSO) ;
-extern void HIE_fn_SO_SwitchSuperImposedTab (long lParam) ;
+extern void HIE_fn_SO_SwitchSuperImposedTab (int lParam) ;
 #ifndef D_THROW_MGT
 #endif
 

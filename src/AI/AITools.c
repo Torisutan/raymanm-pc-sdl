@@ -209,7 +209,7 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stPara
 
 	if (ucIsThereFloat)
 	{
-		long lValue;
+		int lValue;
 
 		if (((double)M_GetSetParam_xValue(p_stParam) < MTH_C_MAX_LONG) &&
 			((double)M_GetSetParam_xValue(p_stParam) > (-MTH_C_MAX_LONG)))

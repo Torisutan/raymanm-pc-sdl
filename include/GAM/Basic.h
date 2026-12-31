@@ -22,7 +22,7 @@ M_BeginDeclareEnumerate(tdeEngineDisplayMode)
  edmDisplayModeWired                = 0x00000005,
  edmDisplayModeChromed              = 0x00000006,
  edmNumberOfDisplayMode
-M_EndDeclareEnumerate(tdeEngineDisplayMode,unsigned long)
+M_EndDeclareEnumerate(tdeEngineDisplayMode,unsigned int)
 
 typedef struct tdstPreferences_
 {
@@ -48,28 +48,28 @@ extern char *fn_p_szGetNextLevelName(void);
 extern void fn_vFreeNextLevelName(void);
 extern unsigned char fn_bIsNextLevelNameValid(void);
 
-extern long fn_lGetSubMapNumber(void);
+extern int fn_lGetSubMapNumber(void);
 
-long fn_lAToI(char *szString);
+int fn_lAToI(char *szString);
 
 extern void fn_vSetDisplayFlag(tdeEngineDisplayMode ulFlag,unsigned char ucValue);
-extern void fn_vSetGLIDisplayFlag(unsigned long *p_DisplayMode,tdeEngineDisplayMode ulFlag,unsigned char ucValue);
+extern void fn_vSetGLIDisplayFlag(unsigned int *p_DisplayMode,tdeEngineDisplayMode ulFlag,unsigned char ucValue);
 
 extern void fn_vChangeViewPortPercent
 (
 	unsigned char	_ucVPIndex,
-	unsigned long	_ulMode,
-	unsigned long	_ulWhat,
-	unsigned long	_ulWidth,
-	unsigned long	_ulHeight,
-	unsigned long	_ulClipTop,
-	unsigned long	_ulClipLeft,
-	unsigned long	_ulClipBottom,
-	unsigned long	_ulClipRight,
+	unsigned int	_ulMode,
+	unsigned int	_ulWhat,
+	unsigned int	_ulWidth,
+	unsigned int	_ulHeight,
+	unsigned int	_ulClipTop,
+	unsigned int	_ulClipLeft,
+	unsigned int	_ulClipBottom,
+	unsigned int	_ulClipRight,
 	int				_iPosX,
 	int				_iPosY
 );
-extern void fn_vChangeViewportRatio ( unsigned char _ucVPIndex, unsigned long ulMode, MTH_tdxReal xRatio) ;
+extern void fn_vChangeViewportRatio ( unsigned char _ucVPIndex, unsigned int ulMode, MTH_tdxReal xRatio) ;
 
 extern void GAM_fn_vActualizeAllGameViewportSize(void);
 extern void GAM_fn_vCreateGameDeviceAndViewPorts(void);
@@ -94,7 +94,7 @@ extern unsigned char fn_bIsEngineInPause(void);
 #endif
 
 struct MTH3D_tdstVector_;
-unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMemoryAddress, unsigned char ucType, long NumeroVp, struct MTH3D_tdstVector_ *p_stVect1, struct MTH3D_tdstVector_ *p_stVect2);
+unsigned char GAM_fn_bLoadBitmapForAGO(int NumeroBitmap, char *p_ucFilenameOrMemoryAddress, unsigned char ucType, int NumeroVp, struct MTH3D_tdstVector_ *p_stVect1, struct MTH3D_tdstVector_ *p_stVect2);
 void GAM_fn_vGetRandomMapAndDemoName(char **pp_cMapName, char **pp_cDemoName);
 void GAM_fn_vSetLoadingLevel(char *_szLevelTag);
 

@@ -8,7 +8,7 @@
 #include "GAM/ZeMem.h"
 #include <string.h>
 
-unsigned long fn_ulMSWaySizeOf()
+unsigned int fn_ulMSWaySizeOf()
 {
   return(sizeof(struct tdstMSWay_));
 }
@@ -127,7 +127,7 @@ void MSWay_fn_vSetPath(MS_tdxHandleToMSWay hWay, WP_tdHandleOfGraph hPath, char 
 }
 
 /* 0x00444150 */
-long MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
+int MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
 {
   if ( hWay && hWay->m_hPath )
     return (LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode)) ;
@@ -135,7 +135,7 @@ long MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
 }
 
 /* 0x00444170 */
-long MSWay_fn_lGetCurrentIndexInPath (MS_tdxHandleToMSWay hWay)
+int MSWay_fn_lGetCurrentIndexInPath (MS_tdxHandleToMSWay hWay)
 {
   if (hWay && hWay->m_hPath)
     return (hWay->m_lIndex) ;
@@ -143,7 +143,7 @@ long MSWay_fn_lGetCurrentIndexInPath (MS_tdxHandleToMSWay hWay)
 }
 
 /* 0x00444190 */
-long MSWay_fn_lGetLastIndexInPath (MS_tdxHandleToMSWay hWay)
+int MSWay_fn_lGetLastIndexInPath (MS_tdxHandleToMSWay hWay)
 {
   if ( hWay && hWay->m_hPath )
     return (LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode)-1) ;
@@ -151,7 +151,7 @@ long MSWay_fn_lGetLastIndexInPath (MS_tdxHandleToMSWay hWay)
 }
 
 /* 0x004441B0 */
-long MSWay_fn_lGetFirstIndexInPath (MS_tdxHandleToMSWay hWay)
+int MSWay_fn_lGetFirstIndexInPath (MS_tdxHandleToMSWay hWay)
 {
   if ( hWay && hWay->m_hPath )
     return (0) ;
@@ -159,9 +159,9 @@ long MSWay_fn_lGetFirstIndexInPath (MS_tdxHandleToMSWay hWay)
 }
 
 /* 0x004441D0 */
-long MSWay_fn_lSetCurrentIndexInPath (MS_tdxHandleToMSWay hWay, long _lIndex)
+int MSWay_fn_lSetCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int _lIndex)
 {
-  long lNbOfElts;
+  int lNbOfElts;
   if ( hWay != NULL && hWay->m_hPath )
   {
     lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
@@ -181,9 +181,9 @@ long MSWay_fn_lSetCurrentIndexInPath (MS_tdxHandleToMSWay hWay, long _lIndex)
 }
 
 /* 0x00444210 */
-long MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ *_hWayPoint)
+int MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ *_hWayPoint)
 {
-  long lNbOfElts;
+  int lNbOfElts;
   int iIndex;
   WP_tdhGraphNode hElement;
 
@@ -194,16 +194,16 @@ long MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoin
     LST2_M_DynamicForEachElementOf(&_hWay->m_hPath->m_hListOfNode, hElement, iIndex)
     {
       if (_hWayPoint == hElement->m_hWayPoint)
-        return ((long)(lNbOfElts - iIndex - 1) );
+        return ((int)(lNbOfElts - iIndex - 1) );
     }
   }
   return(-1);
 }
 
 /* 0x00444250 */
-long MSWay_fn_lIncrementCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int iStep)
+int MSWay_fn_lIncrementCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int iStep)
 {
-  long lNbOfElts;
+  int lNbOfElts;
 
   if (hWay == NULL)
     return (-1);
@@ -263,11 +263,11 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
 }
 
 /* 0x004442F0 */
-unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
+unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
 {
   WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
-  unsigned long ulNewCaps ;
-  long lNbOfElts;
+  unsigned int ulNewCaps ;
+  int lNbOfElts;
 
   if ( hWay && hWay->m_hPath != NULL)
   {
@@ -293,10 +293,10 @@ unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay,
 }
 
 /* 0x00444370 */
-long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, unsigned long ulNewCaps, long lValue)
+int MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, unsigned int ulNewCaps, int lValue)
 {
   WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
-  long lNbOfElts;
+  int lNbOfElts;
 
   if ( hWay && hWay->m_hPath != NULL)
   {
@@ -320,11 +320,11 @@ long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iI
 }
 
 /* 0x004443F0 */
-long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
+int MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
 {
   WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
-  long lValue ;
-  long lNbOfElts;
+  int lValue ;
+  int lNbOfElts;
 
   if ( hWay && hWay->m_hPath != NULL)
   {
@@ -350,10 +350,10 @@ long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIn
 }
 
 /* 0x00444470 */
-long MSWay_fn_lChangeWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, long lWeight)
+int MSWay_fn_lChangeWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, int lWeight)
 {
   WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
-  long lNbOfElts;
+  int lNbOfElts;
 
   if ( hWay && hWay->m_hPath != NULL)
   {

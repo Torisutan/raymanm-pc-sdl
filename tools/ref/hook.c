@@ -240,7 +240,7 @@ static void fn_vShot(IDirect3DDevice8 *p_stDevice)
             stInfo.biHeight = -(LONG)stDesc.Height;
             stInfo.biPlanes = 1;
             stInfo.biBitCount = 32;
-            wsprintfA(szName, "shot%05lu.bmp", REGRESS_fn_ulFrame());
+            wsprintfA(szName, "shot%05u.bmp", REGRESS_fn_ulFrame());
             if ((p_stFile = fopen(szName, "wb")) != NULL)
             {
                 fwrite(&stFile, sizeof(stFile), 1, p_stFile);
@@ -560,7 +560,7 @@ static void fn_vPacket(const char *szWhat, const struct sockaddr *p_stAddress, c
 
     if (sz == NULL || !REGRESS_fn_bActive() || (s_p_stFile == NULL && (s_p_stFile = fopen(sz, "wt")) == NULL))
         return;
-    fprintf(s_p_stFile, "%lu %s ", REGRESS_fn_ulFrame(), szWhat);
+    fprintf(s_p_stFile, "%u %s ", REGRESS_fn_ulFrame(), szWhat);
     if (p_st != NULL)
         fprintf(s_p_stFile, "%d.%d.%d.%d:%d", p_st->sin_addr.s_net, p_st->sin_addr.s_host, p_st->sin_addr.s_lh, p_st->sin_addr.s_impno,
                 ((unsigned char *)&p_st->sin_port)[0] << 8 | ((unsigned char *)&p_st->sin_port)[1]);

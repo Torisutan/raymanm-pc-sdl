@@ -103,7 +103,7 @@ unsigned char SAV2_fn_ucIsToSave(SAV2_tdstElement *p_stElement)
 /* 0x004409D0 */
 void SAV2_fn_vFreeAnElement(SAV2_tdstElement* p_stElement)
 {
-    unsigned long ulIndex;
+    unsigned int ulIndex;
 
     if (p_stElement->hNextBrotherDyn != NULL)
         p_stElement->hNextBrotherDyn->hPrevBrotherDyn = p_stElement->hPrevBrotherDyn;
@@ -152,7 +152,7 @@ SAV2_tdstElement *SAV2_fn_p_stCreateElement(char *p_szElementName, unsigned char
     SAV2_tdstElement *p_stElement;
 
     p_stElement = (SAV2_tdstElement *)SAV2_fn_p_vMalloc(sizeof(SAV2_tdstElement));
-    p_stElement->p_szElementName = (long)SAV2_fn_p_vMalloc(strlen(p_szElementName) + 1);
+    p_stElement->p_szElementName = (int)SAV2_fn_p_vMalloc(strlen(p_szElementName) + 1);
     strcpy((char *)p_stElement->p_szElementName, p_szElementName);
     p_stElement->uData.p_vArray = 0;
     SAV2_fn_vSetDataInformation(p_stElement, bStatic, bSave, ucType);
@@ -222,7 +222,7 @@ void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNu
     p_stElement = SAV2_fn_p_stCreateElement(p_szElementName, bStatic, bSave, ucType);
     p_stElement->ucNumberOfData = (unsigned char)ulNumberOfElement;
     if (ulNumberOfElement != 1)
-        p_stElement->uData.p_vArray = (long)SAV2_fn_p_vMalloc(SAV2_g_ulSizeByType[ucType] * ulNumberOfElement);
+        p_stElement->uData.p_vArray = (int)SAV2_fn_p_vMalloc(SAV2_g_ulSizeByType[ucType] * ulNumberOfElement);
 
     if (p_stElement->hNextBrotherDyn != NULL)
         p_stElement->hNextBrotherDyn->hPrevBrotherDyn = p_stElement->hPrevBrotherDyn;
@@ -470,7 +470,7 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
                     p_stParamAI->eType = E_vt_0To65535;
                     return;
                 case SAV2_eU32:
-                    p_stParamAI->uParam.ulValue = ((unsigned long *)p_stElement->uData.p_vArray)[ulElementNumber];
+                    p_stParamAI->uParam.ulValue = ((unsigned int *)p_stElement->uData.p_vArray)[ulElementNumber];
                     p_stParamAI->eType = E_vt_Integer;
                     return;
                 case SAV2_eFloat:
@@ -702,7 +702,7 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
                     break;
                 case SAV2_eString:
                     fread(&ucElementNumber, 1, 1, hFile);
-                    p_stElement->uData.p_szString = (long)SAV2_fn_p_vMalloc(ucElementNumber);
+                    p_stElement->uData.p_szString = (int)SAV2_fn_p_vMalloc(ucElementNumber);
                     fread((char*)p_stElement->uData.p_szString, ucElementNumber, 1, hFile);
                     break;
                 }
@@ -781,7 +781,7 @@ unsigned char SAV2_fn_bActualizeExistingSave(void)
 {
     char szPath[260];
     FIL_tdxHandleToFileNameListElement hElement;
-    long i;
+    int i;
 
     if (SAV2_g_hExistSaveOnDisk != NULL)
         FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
@@ -810,7 +810,7 @@ unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
 char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)
 {
     FIL_tdxHandleToFileNameListElement hElement;
-    unsigned long i;
+    unsigned int i;
 
     if (ucNumber < SAV2_fn_ucGetNumberOfExistingSave())
     {

@@ -18,7 +18,7 @@ struct stPadOutput_
 	MTH_tdxReal xAnalogForce;
 	MTH_tdxReal xTrueAnalogForce;
 	MTH_tdxReal xRotationAngle;
-	long lDirectionSector;
+	int lDirectionSector;
 };
 extern struct stPadOutput_ g_stPadOutput;
 

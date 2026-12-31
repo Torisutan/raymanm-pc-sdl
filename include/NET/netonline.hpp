@@ -35,7 +35,7 @@ public:
     virtual bool fv_bGetEvent(int *p_iType, int *p_iValue, tdNetString *p_oText);
     void fn_vAddEvent(tdstOnlineEvent *p_stEvent);
     static COnlineService *fn_poGet(void) { return (COnlineService *)NET_g_poService; }
-    void fn_vDeleteSession(CNetMap<long, tdstOnlineSession *>::iterator oIt)
+    void fn_vDeleteSession(CNetMap<int, tdstOnlineSession *>::iterator oIt)
     {
         tdstOnlineSession *p_stSession = (*oIt).second;
 
@@ -53,7 +53,7 @@ public:
     tdNetString                             m_oName;
     tdNetString                             m_oPassword;
     CNetVector<tdstOnlineSession *>   m_oSessions;
-    CNetMap<long, tdstOnlineSession *> m_oById;
+    CNetMap<int, tdstOnlineSession *> m_oById;
     CNetQueue<tdstOnlineEvent *>    m_oEvents;
     bool                                    m_bChanged;
     bool                                    m_bConnected;

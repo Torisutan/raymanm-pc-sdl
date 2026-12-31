@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x00552FD0 */
-CORBOrbit::CORBOrbit(long lId, long lPage)
+CORBOrbit::CORBOrbit(int lId, int lPage)
 {
     m_lId = lId;
     m_lPage = lPage;
@@ -20,7 +20,7 @@ CORBOrbit::~CORBOrbit()
 }
 
 /* 0x00553140 */
-CORBDisc *CORBOrbit::fn_poAddDisc(long lId)
+CORBDisc *CORBOrbit::fn_poAddDisc(int lId)
 {
     CUnknownList<CORBDisc *>::iterator oEnd = m_oDiscs.end();
     CUnknownList<CORBDisc *>::iterator oIt = std::find_if(m_oDiscs.begin(), oEnd, CORBSameId(lId));
@@ -37,7 +37,7 @@ CORBDisc *CORBOrbit::fn_poAddDisc(long lId)
 }
 
 /* 0x00553250 */
-bool CORBOrbit::fn_bRemoveDisc(long lId)
+bool CORBOrbit::fn_bRemoveDisc(int lId)
 {
     CUnknownList<CORBDisc *>::iterator oEnd = m_oDiscs.end();
     CUnknownList<CORBDisc *>::iterator oIt = std::find_if(m_oDiscs.begin(), oEnd, CORBSameId(lId));

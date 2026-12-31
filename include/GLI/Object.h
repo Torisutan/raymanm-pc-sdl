@@ -17,7 +17,7 @@ extern ACP_tdxBool GLI_vAdjustCameraToMirror(
 						   GEO_tdxHandleToMatrix	hGlobalMatrixOfCamera,
 						   struct GLI_tdstCamera_ *pstCamera,
 						   GLD_tdstViewportAttributes *p_stVpt,
-						   long lDrawModeMask);
+						   int lDrawModeMask);
 extern struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject;
 extern void                            *GLI_gp_stMenuBackgroundElement;
 
@@ -37,7 +37,7 @@ void GLI_vDraw2DSpriteWithPercent(
 void GLI_xSendObjectToViewportWithLights(
     GLD_tdstViewportAttributes        *p_stVpt,
     struct GEO_tdstGeometricObject_   *p_stObj,
-    long                               lDrawModeMask);
+    int                                lDrawModeMask);
 
 void
     GLI_vDraw2DSprite ( GLD_tdstViewportAttributes *p_stVpt ,
@@ -49,7 +49,7 @@ void
 
 extern void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
                                 GEO_tdstColor *Tab_stColor,
-                                long bShadows);
+                                int bShadows);
 
 extern char g_GLI_bForceAAAColor;
 

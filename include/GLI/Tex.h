@@ -5,7 +5,7 @@
 struct GLI_tdstTexture_;
 struct GLI_tdstTexture_ *GLI_fn_p_stCreateRenderingTexture(unsigned short uwHeight, unsigned short uwWidth);
 void GLI_fn_vFreeRenderingTexture(struct GLI_tdstTexture_ *p_stTexture);
-long GLI_fn_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *pBuffer);
+int GLI_fn_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *pBuffer);
 void GLI_DRV_vUnLoadTextures(void);
 struct GLI_tdstTexture_ *GLI_fn_p_stFindTexture(const char *szFileName); /* among those of the level; NULL: none */
 int TEX_fn_lGetTextureCaps(struct GLI_tdstTexture_ *p_stTexture);

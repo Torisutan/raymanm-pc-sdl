@@ -7,7 +7,7 @@
 /* 0x00407700 */
 signed short IPT_fn_swConvertAZERTYtoQWERTY(signed short _swKeyValue)
 {
-    long i;
+    int i;
 
     for (i = 0; IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != -1 && IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != _swKeyValue; i++);
     if (IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != -1)
@@ -19,7 +19,7 @@ signed short IPT_fn_swConvertAZERTYtoQWERTY(signed short _swKeyValue)
 char *IPT_fn_szGetKeyName(signed short _swKeyValue, IPT_tdxHandleToScriptValue _hScriptValue)
 {
     char *szName = NULL;
-    long  i;
+    int   i;
 
     for (i = 0; _hScriptValue[i].swKeyValue != -1 && _hScriptValue[i].swKeyValue != _swKeyValue; i++);
     if (_hScriptValue[i].swKeyValue == -1)
@@ -35,7 +35,7 @@ char *IPT_fn_szGetKeyName(signed short _swKeyValue, IPT_tdxHandleToScriptValue _
 char *IPT_fn_p_szGetKeyPointerOfName(char *_szKeyName, IPT_tdxHandleToScriptValue _hScriptValue)
 {
     char *szName = NULL;
-    long i;
+    int i;
 
     for (i = 0; _hScriptValue[i].swKeyValue != -1 && strcmp(_szKeyName, _hScriptValue[i].zsKeyName); i++);
     if (_hScriptValue[i].swKeyValue != -1)
@@ -47,7 +47,7 @@ char *IPT_fn_p_szGetKeyPointerOfName(char *_szKeyName, IPT_tdxHandleToScriptValu
 IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandle(char *_szKeyActionName)
 {
     IPT_tdxHandleToEntryElement hEntryElement = NULL;
-    unsigned long               i;
+    unsigned int                i;
 
     for (i = 0; hEntryElement == NULL && i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
         if (IPT_g_hInputStructure.d_stEntryElementArray[i].p_szActionName != NULL
@@ -59,7 +59,7 @@ IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandle(char *_szKeyActionName)
 /* 0x00407740 */
 signed short IPT_fn_swGetKeyValue(char *_szKeyName, IPT_tdxHandleToScriptValue _hScriptValue)
 {
-    long i;
+    int i;
     signed short swReturn = -1;
 
     for (i = 0; _hScriptValue[i].swKeyValue != -1 && strcmp(_szKeyName, _hScriptValue[i].zsKeyName); i++);

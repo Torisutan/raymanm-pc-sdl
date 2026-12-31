@@ -127,12 +127,12 @@ LST2_M_AnchorTo(n, TypeElement)
 LST2_M_ArrayAnchorTo(n, TypeElement)										\
 {																\
 TypeElement hFirstElement##n;									\
-long lNumberOfElements##n;										\
+int lNumberOfElements##n;										\
 }
 
 #define LST2_M_ArrayParentDeclaration(n, TypeElement)		\
 TypeElement hFirstElement##n;								\
-long lNumberOfElements##n;
+int lNumberOfElements##n;
 
 #define LST2_M_ArrayAnchorDeclaration(n, TypeElement)		\
 LST2_M_ArrayAnchorTo(n, TypeElement)
@@ -193,13 +193,13 @@ LST2_M_AnchorTo(n, TypeElement)										\
 {																\
 	TypeElement hFirstElement##n;								\
 	TypeElement hLastElement##n;								\
-	long lNumberOfElements##n;									\
+	int lNumberOfElements##n;									\
 }
 
 #define LST2_M_DoubleLinkParentDeclaration(n, TypeElement)							\
 	TypeElement hFirstElement##n;								\
 	TypeElement hLastElement##n;								\
-	long lNumberOfElements##n;
+	int lNumberOfElements##n;
 
 #define LST2_M_DoubleLinkAnchorDeclaration(n, TypeElement)		\
 LST2_M_AnchorTo(n, TypeElement)
@@ -399,13 +399,13 @@ LST2_M_AnchorTo(n, TypeElement)										\
 {																\
 	TypeElement hFirstElement##n;								\
 	TypeElement hLastElement##n;								\
-	long lNumberOfElements##n;									\
+	int lNumberOfElements##n;									\
 }
 
 #define LST2_M_SingleLinkParentDeclaration(n, TypeElement)                          \
 	TypeElement hFirstElement##n;								\
 	TypeElement hLastElement##n;								\
-	long lNumberOfElements##n;
+	int lNumberOfElements##n;
 
 #define LST2_M_SingleLinkAnchorDeclaration(n, TypeElement)      \
 LST2_M_AnchorTo(n, TypeElement)

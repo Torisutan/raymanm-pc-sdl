@@ -178,9 +178,9 @@ static unsigned int fn_uiRandom(void)
 }
 
 /* a float with an exponent of lMin to lMax - 1, now and then 0 or 1 */
-static unsigned int fn_uiFloat(long lMin, long lMax, int bSign)
+static unsigned int fn_uiFloat(int lMin, int lMax, int bSign)
 {
-    unsigned int uiBits = (unsigned int)(127 + lMin + (long)((fn_uiRandom() >> 4) % (unsigned int)(lMax - lMin))) << 23;
+    unsigned int uiBits = (unsigned int)(127 + lMin + (int)((fn_uiRandom() >> 4) % (unsigned int)(lMax - lMin))) << 23;
     unsigned int uiKind = (fn_uiRandom() >> 5) & 63;
 
     uiBits |= fn_uiRandom() & 0x7FFFFF;
@@ -204,7 +204,7 @@ static void fn_vRotation(unsigned int *p_ui)
 
     for (i = 0; i < 9; i++)
     {
-        long l = p_c[i];
+        int l = p_c[i];
         p_ui[i / 3 * 4 + i % 3] = l < 0 ? a_uiThird[-l] | 0x80000000 : a_uiThird[l];
     }
 }
@@ -258,12 +258,12 @@ static unsigned int fn_uiSum(unsigned int uiSum, unsigned int uiWord)
 }
 
 /* runs one record; a double result goes into the last words but one, a whole number or a float into the last */
-static unsigned int fn_uiRun(int iForm, long lRecord, int bPrint)
+static unsigned int fn_uiRun(int iForm, int lRecord, int bPrint)
 {
     unsigned int *p_ui = (unsigned int *)v, uiSum = 2166136261U, a2_ui[2];
     double d = 0.0;
     F f = 0.0f;
-    long l = 0;
+    int l = 0;
     int i, k = 0;
 
     uiSeed = ((unsigned int)(iForm + 1) * 7919U + (unsigned int)lRecord * 104729U) & 0xFFFFFFFFU;
@@ -284,7 +284,7 @@ static unsigned int fn_uiRun(int iForm, long lRecord, int bPrint)
     uiSum = fn_uiSum(uiSum, (unsigned int)(unsigned int)i);
     if (bPrint)
     {
-        printf("after, returns %08x%08x %ld %08x\n", a2_ui[1], a2_ui[0], l, i);
+        printf("after, returns %08x%08x %d %08x\n", a2_ui[1], a2_ui[0], l, i);
         for (i = 0; i < 64; i++)
             printf("%08x%s", p_ui[i], i % 8 == 7 ? "\n" : " ");
     }
@@ -304,7 +304,7 @@ static void fn_vTable(const char *szName, const F *p_x, int iNb)
 int main(int argc, char **argv)
 {
     int i;
-    long l;
+    int l;
 
     MTH_fn_vInit();
     fn_v_InitSinTab();

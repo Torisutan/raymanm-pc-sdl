@@ -4,7 +4,7 @@
 extern char *NET_g_szLocalAddress;
 
 /* 0x005542A0 */
-bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask)
+bool NET_fn_bGetNetwork(unsigned int *p_ulAddress, unsigned int *p_ulMask)
 {
     tdstNetwork stNetwork;
 

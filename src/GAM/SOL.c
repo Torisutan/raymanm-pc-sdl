@@ -43,13 +43,13 @@ unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _
 /* 0x00448FC0 */
 void GAM_fn_vReAllocSOL(tdstSuperObjectLinks* _hSOL, unsigned int Increment)
 {
-    unsigned long* p_ulNbLinkedObjects;
+    unsigned int* p_ulNbLinkedObjects;
     void** NewLinkedObj;
     tdeSOL_ObjType* eTypeOfNewLinkedObj;
     tdeSOL_ObjPersistence* ePersistenceOfNewLinkedObj;
     MAT_tdstTransformation* POS_NewInitOfLinkedObj;
     unsigned int ul;
-    unsigned long* p_ulNbLinksAllocated;
+    unsigned int* p_ulNbLinksAllocated;
     p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
     p_ulNbLinksAllocated = &_hSOL->ulNbLinksAllocated;
     NewLinkedObj = (void**)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(void*), 0);
@@ -88,7 +88,7 @@ unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks* _hSOL, void* _
 /* 0x00449130 */
 void GAM_fn_vAddObjetToSOLinks(tdstSuperObjectLinks* _hSOL, void* _pLinkedObj, tdeSOL_ObjType _eType, MAT_tdstTransformation* p_MatrixInit, tdeSOL_ObjPersistence _ePersistence)
 {
-    unsigned long* p_ulNbLinkedObjects;
+    unsigned int* p_ulNbLinkedObjects;
 
     p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
     if (GAM_AlreadyReferencedInSOLinks(_hSOL, _pLinkedObj))
@@ -117,7 +117,7 @@ void GAM_fn_vAddObjetToSOLinks(tdstSuperObjectLinks* _hSOL, void* _pLinkedObj, t
 void GAM_fn_vDeleteObjetFromSOLinks(tdstSuperObjectLinks* _hSOL, unsigned int ulPos)
 {
     unsigned int ul;
-    unsigned long* p_ulNbLinkedObjects;
+    unsigned int* p_ulNbLinkedObjects;
     p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
     if (ulPos) {
         for (ul = ulPos; ul < *p_ulNbLinkedObjects; ul++) {
@@ -462,7 +462,7 @@ void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL)
     MTH3D_tdstVector stI;
     MTH3D_tdstVector stJ;
     MTH3D_tdstVector stK;
-    unsigned long ul;
+    unsigned int ul;
     HIE_tdstSuperObject* hSuperObj;
 
     MAT_fn_vGetRotationVectors(&_hSOL->POS_SPO_Init, &stI, &stJ, &stK);
@@ -490,7 +490,7 @@ void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL)
 /* 0x00449C50 */
 void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p_stTranslation)
 {
-    unsigned long ul;
+    unsigned int ul;
     HIE_tdstSuperObject* hCharacter;
 
     fn_v_TranslateOneSpoImmediateTeleportation(_hSOL->h_SPORef, _p_stTranslation);
@@ -518,7 +518,7 @@ void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p
 /* 0x00449CD0 */
 void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL)
 {
-    unsigned long ul;
+    unsigned int ul;
     HIE_tdstSuperObject* hSuperObj;
     MTH3D_tdstVector stPosition;
     MTH3D_tdstVector *p_stTrans;

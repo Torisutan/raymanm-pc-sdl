@@ -14,7 +14,7 @@ void VID_fn_vFirstInit(void)
 }
 
 /* 0x00541110 */
-void VID_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume)
+void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume)
 {
     VIDSPE_fn_vSetVideoSoundVolume(ulVideoSoundVolume);
 }
@@ -58,7 +58,7 @@ void VID_fn_vPlayVideoNow(void)
 }
 
 /* 0x005411D0 */
-void VID_fn_vPlayVideoFile(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
+void VID_fn_vPlayVideoFile(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, int lVolume)
 {
     VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt = bCanBeInterrupt;
     VID_g_stGeneralVideos.stNextVideoToPlay.bLoop = bLoop;

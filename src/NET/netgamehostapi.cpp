@@ -72,7 +72,7 @@ bool NET_fn_bModuleGetPlayer(int iPlayer, char *szName, unsigned short *p_uwId)
 }
 
 /* 0x0055BB10 */
-bool NET_fn_bModuleRemovePlayer(unsigned long ulPlayer)
+bool NET_fn_bModuleRemovePlayer(unsigned int ulPlayer)
 {
     if (NET_g_poGameModule == NULL)
         return false;
@@ -80,7 +80,7 @@ bool NET_fn_bModuleRemovePlayer(unsigned long ulPlayer)
 }
 
 /* 0x0055BB40 */
-bool NET_fn_bModuleSendToPlayer(int iChannel, unsigned long ulPlayer, unsigned char ucMode, const unsigned char *p_ucData, unsigned long ulNbBytes)
+bool NET_fn_bModuleSendToPlayer(int iChannel, unsigned int ulPlayer, unsigned char ucMode, const unsigned char *p_ucData, unsigned int ulNbBytes)
 {
     if (NET_g_poGameModule == NULL)
         return false;
@@ -90,7 +90,7 @@ bool NET_fn_bModuleSendToPlayer(int iChannel, unsigned long ulPlayer, unsigned c
 }
 
 /* 0x0055BBA0 */
-unsigned char *NET_fn_p_ucModuleGetMessage(unsigned short *p_uwPlayer, unsigned char *p_ucType, unsigned long *p_ulNbBytes)
+unsigned char *NET_fn_p_ucModuleGetMessage(unsigned short *p_uwPlayer, unsigned char *p_ucType, unsigned int *p_ulNbBytes)
 {
     if (NET_g_poGameModule == NULL)
         return NULL;

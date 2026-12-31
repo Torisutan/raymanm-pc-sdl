@@ -29,32 +29,32 @@ typedef MTH_tdxReal GLD_tdxValue;
 
 typedef struct GLD_tdstViewportAttributes_
 {
-    unsigned long dwInitialHeight;
-    unsigned long dwInitialWidth;
-    unsigned long dwHeight;
-    unsigned long dwWidth;
-    unsigned long dwTopInPix;
-    unsigned long dwBottomInPix;
-    unsigned long dwLeftInPix;
-    unsigned long dwRightInPix;
-    unsigned long dwTopInPixForClip;
-    unsigned long dwBottomInPixForClip;
-    unsigned long dwLeftInPixForClip;
-    unsigned long dwRightInPixForClip;
-    unsigned long dwWidthInPercent;
-    unsigned long dwHeightInPercent;
-    unsigned long dwClipTopInPix;
-    unsigned long dwClipBottomInPix;
-    unsigned long dwClipLeftInPix;
-    unsigned long dwClipRightInPix;
-    unsigned long dwClipTopInPerMille;
-    unsigned long dwClipBottomInPerMille;
-    unsigned long dwClipLeftInPerMille;
-    unsigned long dwClipRightInPerMille;
+    unsigned int dwInitialHeight;
+    unsigned int dwInitialWidth;
+    unsigned int dwHeight;
+    unsigned int dwWidth;
+    unsigned int dwTopInPix;
+    unsigned int dwBottomInPix;
+    unsigned int dwLeftInPix;
+    unsigned int dwRightInPix;
+    unsigned int dwTopInPixForClip;
+    unsigned int dwBottomInPixForClip;
+    unsigned int dwLeftInPixForClip;
+    unsigned int dwRightInPixForClip;
+    unsigned int dwWidthInPercent;
+    unsigned int dwHeightInPercent;
+    unsigned int dwClipTopInPix;
+    unsigned int dwClipBottomInPix;
+    unsigned int dwClipLeftInPix;
+    unsigned int dwClipRightInPix;
+    unsigned int dwClipTopInPerMille;
+    unsigned int dwClipBottomInPerMille;
+    unsigned int dwClipLeftInPerMille;
+    unsigned int  dwClipRightInPerMille;
     int           iOffsetPosX;
     int           iOffsetPosY;
     char         *p_cVirtualScreen;
-    long          lPitch;
+    int           lPitch;
     void         *p_vSpecificToXD;
     short         hDevice;
     short         hViewport;
@@ -62,19 +62,19 @@ typedef struct GLD_tdstViewportAttributes_
 
 typedef struct GLD_tdstDeviceAttributes_
 {
-    unsigned long           dwHeight;
-    unsigned long           dwWidth;
+    unsigned int            dwHeight;
+    unsigned int            dwWidth;
 
     GLD_tdxValue    xInvPixelDimensionX ;
     GLD_tdxValue    xInvPixelDimensionY ;
 
     char            *p_cVirtualScreen;
-    long            lPitch;
+    int             lPitch;
     short           *p_sZBuffer;
 
-    unsigned long           dwFullScreenModeX;
-    unsigned long           dwFullScreenModeY;
-    unsigned long           dwFullScreenModeBpp;
+    unsigned int            dwFullScreenModeX;
+    unsigned int            dwFullScreenModeY;
+    unsigned int            dwFullScreenModeBpp;
 
     int            bFullScreen;
     unsigned int    uiTypeDriver;

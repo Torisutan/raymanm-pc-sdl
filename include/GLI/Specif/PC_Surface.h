@@ -5,13 +5,13 @@
 
 struct GLI_tdstTexture_;
 void GLI_fn_vCreateBlitTexture(void);
-void GLI_fn_vGetBlitTexture(void **_pp_vTexture, unsigned long ulWidth, unsigned long ulHeight);
-void GLI_fn_vDrawBlitTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom);
+void GLI_fn_vGetBlitTexture(void **_pp_vTexture, unsigned int ulWidth, unsigned int ulHeight);
+void GLI_fn_vDrawBlitTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulLeft, unsigned int ulTop, unsigned int ulRight, unsigned int ulBottom);
 void GLI_fn_vBeginRenderingToTexture(void);
 void GLI_fn_vEndRenderingToTexture(void);
 struct GLI_tdstTexture_ *GLI_fn_p_stGetRenderingTexture(void);
-void GLI_fn_vConvert24bTo32b(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
-int GLI_fn_bSnapShotOfViewport(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
+void GLI_fn_vConvert24bTo32b(unsigned char *p_ucDst, unsigned char *p_ucSrc, int lWidth, int lHeight);
+int GLI_fn_bSnapShotOfViewport(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer);
 void GLI_fn_vReleaseBlitTexture(void);
 void GLI_fn_vReleaseRenderingTexture(void);
 

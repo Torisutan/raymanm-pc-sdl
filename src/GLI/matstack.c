@@ -2,7 +2,7 @@
 #include "POS/PosProto.h"
 
 POS_tdstCompletePosition g_aDEF_stMatrixStack [ GLI_C_lMaxMatrixInStack ] ;
-long                     g_lNbMatrixInStack ;
+int                      g_lNbMatrixInStack ;
 POS_tdstCompletePosition *g_p_stCurrentMatrix;
 
 /* 0x00424C00 */

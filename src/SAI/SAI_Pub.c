@@ -4,7 +4,7 @@
 /* 0x0053BC40 */
 unsigned char SAI_fn_bInsertBoolInTable(void *_p_vValue, unsigned char ucMask, SAI_tdeFlags _eFlags)
 {
-    return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, (unsigned long)ucMask, SAI_eType1, _eFlags);
+    return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, (unsigned int)ucMask, SAI_eType1, _eFlags);
 }
 
 /* 0x0053BC70 */
@@ -83,7 +83,7 @@ void *SAI_fn_p_vGetTableValuePointerOf(void *_p_vValue, SAI_tdeFlags _eFlags)
 }
 
 /* 0x0053BDA0 */
-unsigned char SAI_fn_bInsertArrayInTable(void *_p_vValue, unsigned long _ulSize, SAI_tdeFlags _eFlags)
+unsigned char SAI_fn_bInsertArrayInTable(void *_p_vValue, unsigned int _ulSize, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, _ulSize, SAI_eTypeXX, _eFlags);
 }

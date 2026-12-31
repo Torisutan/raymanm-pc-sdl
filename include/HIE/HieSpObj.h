@@ -26,15 +26,15 @@ typedef union HIE_tduLinkedObject_
 
 typedef struct HIE_tdstSuperObject_
 {
-	unsigned long 								ulTypeOfLinkedObject;
+	unsigned int 								ulTypeOfLinkedObject;
 	HIE_tduLinkedObject							hLinkedObject;
 	LST2_M_DynamicParentDeclaration(struct HIE_tdstSuperObject_*)
 	LST2_M_DynamicChildDeclaration(struct HIE_tdstSuperObject_*, struct HIE_tdstSuperObject_*)
 	GEO_tdxHandleToMatrix						hLocalMatrix;
 	GEO_tdxHandleToMatrix						hGlobalMatrix;
-	long										lLastComputeFrame;
-	long										lDrawModeMask;
-	unsigned long								ulFlags;
+	int										lLastComputeFrame;
+	int										lDrawModeMask;
+	unsigned int								ulFlags;
 
     void *hVisualBoundingVolume;
     void *hCollideBoundingVolume;
@@ -54,14 +54,14 @@ typedef struct HIE_tdstSuperObject_
 #undef __HIE_EXTERN
 #define __HIE_EXTERN extern
 
-__HIE_EXTERN long HIE_gs_lCurrentFrame ;
+__HIE_EXTERN int HIE_gs_lCurrentFrame ;
 
-static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
+static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, int _lIndex)
 {
 	return _hTab+_lIndex;
 }
 
-static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tdstSuperObject_ *_hTab, struct HIE_tdstSuperObject_ *_hElement)
+static __inline int HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tdstSuperObject_ *_hTab, struct HIE_tdstSuperObject_ *_hElement)
 {
 	return _hElement-_hTab;
 }
@@ -91,7 +91,7 @@ static __inline void HIE_fn_vSuperObjectAddHead(struct HIE_tdstSuperObject_ *_hN
 	HIE_M_vAddHead(_hNewFather, _hSprObj);
 }
 
-static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline unsigned int HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperObject_ *_hSprObj)
 {
     return HIE_M_xGetSuperObjectMember(_hSprObj,ulTypeOfLinkedObject);
 }
@@ -111,22 +111,22 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(struct HIE_td
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
 }
 
-static __inline long HIE_fn_lGetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline int HIE_fn_lGetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj, lDrawModeMask);
 }
 
-static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj, long _lDrawMask)
+static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj, int _lDrawMask)
 {
 	HIE_M_vSetSuperObjectMember(_hSprObj,lDrawModeMask, _lDrawMask);
 }
 
-static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
+static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned int _ulFlags )
 {
 	_hSO->ulFlags = _ulFlags;
 }
 
-static __inline unsigned long HIE_fn_SO_ulGetFlags( struct HIE_tdstSuperObject_ *_hSO )
+static __inline unsigned int HIE_fn_SO_ulGetFlags( struct HIE_tdstSuperObject_ *_hSO )
 {
 	return _hSO->ulFlags;
 }
@@ -168,7 +168,7 @@ static __inline unsigned char HIE_fn_bGetSuperObjectExcluLight(struct HIE_tdstSu
 
 static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(struct HIE_tdstSuperObject_ *_hSprObj)
 {
-	long lFrame;
+	int lFrame;
 
 	lFrame = HIE_M_xGetSuperObjectMember(_hSprObj,lLastComputeFrame);
 	return (ACP_tdxBool) (lFrame == HIE_gs_lCurrentFrame || lFrame == HIE_C_lCounterNotValid);

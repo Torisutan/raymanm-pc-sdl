@@ -39,7 +39,7 @@ CReliableLink::~CReliableLink()
 }
 
 /* 0x00541D90 */
-unsigned long CReliableLink::fn_ulGetTime(void)
+unsigned int CReliableLink::fn_ulGetTime(void)
 {
     return NET_fn_ulGetTicks() + m_ulClockOffset;
 }
@@ -95,7 +95,7 @@ inline void CReliableLink::fn_vCountSentBits(CBitWriter *po_Bits)
 /* 0x00541EA0 */
 void CReliableLink::fn_vSendMessages(void)
 {
-    unsigned long ulTime = NET_fn_ulGetTicks();
+    unsigned int ulTime = NET_fn_ulGetTicks();
 
     if (ulTime == m_ulLastSend)
         return;
@@ -108,16 +108,16 @@ void CReliableLink::fn_vSendMessages(void)
     m_ulLastSend = ulTime;
     {
         std::unique_ptr<CBitWriter> oBits;
-        unsigned long                    ulNbMessages = 0;
-        unsigned long                    ulNbBits = 0;
+        unsigned int                     ulNbMessages = 0;
+        unsigned int                     ulNbBits = 0;
 
         if (!m_oReliable.empty())
         {
             oBits.reset(new CBitWriter(NET_C_ulMaxPacketBits));
             for (CNetVector<tdstReliableMessage>::iterator oIt = m_oReliable.begin(); oIt != m_oReliable.end(); ++oIt)
             {
-                unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
-                unsigned long ulNew = ulNbBits + ulSize;
+                unsigned int ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
+                unsigned int ulNew = ulNbBits + ulSize;
 
                 if (ulNew > NET_C_ulMaxPacketBits)
                     break;
@@ -138,8 +138,8 @@ void CReliableLink::fn_vSendMessages(void)
 
             for (; oIt != m_oUnreliable.end(); ++oIt)
             {
-                unsigned long ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
-                unsigned long ulNew = ulNbBits + ulSize;
+                unsigned int ulSize = NET_fn_uiGetNbBits((*oIt).m_po_Bits) + 4;
+                unsigned int ulNew = ulNbBits + ulSize;
 
                 if (ulNew > NET_C_ulMaxPacketBits)
                     break;
@@ -188,7 +188,7 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
         m_ulReceiveStart = NET_fn_ulGetTicks();
     m_ulNbBitsReceived += NET_fn_iGetNbBitsLeft(po_Bits);
 
-    unsigned long ulTime = po_Bits->fn_ulRead(32);
+    unsigned int ulTime = po_Bits->fn_ulRead(32);
 
     if (ulTime <= m_ulLastTimeReceived)
     {
@@ -199,8 +199,8 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
     }
     m_ulLastTimeReceived = ulTime;
 
-    unsigned long ulSent = po_Bits->fn_ulRead(32);
-    unsigned long ulNow = NET_fn_ulGetTicks();
+    unsigned int ulSent = po_Bits->fn_ulRead(32);
+    unsigned int ulNow = NET_fn_ulGetTicks();
 
     m_ulRoundTrip = ulNow - ulSent;
     m_ulClockOffset = m_ulLastTimeReceived - (ulNow + ulSent) / 2;
@@ -212,8 +212,8 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
 
     fn_vRemoveReceived(NET_fn_ulReadBits(po_Bits, 24));
 
-    unsigned long ulFirst = NET_fn_ulReadBits(po_Bits, 24);
-    unsigned long ulNbMessages = NET_fn_ulReadPieces(po_Bits, 6);
+    unsigned int ulFirst = NET_fn_ulReadBits(po_Bits, 24);
+    unsigned int ulNbMessages = NET_fn_ulReadPieces(po_Bits, 6);
 
     if (ulFirst + ulNbMessages < m_oNbReceived)
         NET_fn_vThrowError("Inconsistency in received message ID field");
@@ -223,23 +223,23 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
     ulNbMessages -= iNbOld;
     while (iNbOld--)
     {
-        unsigned long ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
+        unsigned int ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
 
-        if (ulNbBits > (unsigned long)po_Bits->m_iNbBits || ulNbBits < 4)
+        if (ulNbBits > (unsigned int)po_Bits->m_iNbBits || ulNbBits < 4)
             NET_fn_vThrowError("Message longer than its packet");
         NET_fn_vSkipBits(po_Bits, ulNbBits);
         m_ulNbBitsRepeated += ulNbBits;
     }
     for (; ulNbMessages; ulNbMessages--)
     {
-        unsigned long ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
+        unsigned int  ulNbBits = NET_fn_ulReadPieces(po_Bits, 8);
         CBitReader    oNext = *po_Bits;
 
-        if (ulNbBits > (unsigned long)po_Bits->m_iNbBits || ulNbBits < 4)
+        if (ulNbBits > (unsigned int)po_Bits->m_iNbBits || ulNbBits < 4)
             NET_fn_vThrowError("Message longer than its packet");
         NET_fn_vSkipBits(&oNext, ulNbBits);
 
-        unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
+        unsigned int ulType = NET_fn_ulReadBits(po_Bits, 4);
 
         fv_vReceiveMessage(ulType, po_Bits);
         *po_Bits = oNext;       /* also if the message was not read to its end */
@@ -247,7 +247,7 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
     }
     while (true)
     {
-        unsigned long ulType = NET_fn_ulReadBits(po_Bits, 4);
+        unsigned int ulType = NET_fn_ulReadBits(po_Bits, 4);
 
         if (!po_Bits->m_iNbBits || !ulType)
             break;
@@ -256,14 +256,14 @@ void CReliableLink::fn_vReadPacket(CBitReader *po_Bits)
 }
 
 /* 0x00542600 */
-unsigned long CBitReader::fn_ulRead(unsigned int uiNbBits)
+unsigned int CBitReader::fn_ulRead(unsigned int uiNbBits)
 {
     if (uiNbBits > 24)
         return NET_fn_lReadLong(this);
     return NET_fn_ulReadBits(this, uiNbBits);
 }
 
-inline unsigned long fn_ulGetAverage(unsigned long ulSum, unsigned long ulNb)
+inline unsigned int fn_ulGetAverage(unsigned int ulSum, unsigned int ulNb)
 {
     if (ulNb == 0)
         return 0;
@@ -271,12 +271,12 @@ inline unsigned long fn_ulGetAverage(unsigned long ulSum, unsigned long ulNb)
 }
 
 /* 0x00542630 */
-unsigned long CReliableLink::fn_ulGetPing(void)
+unsigned int CReliableLink::fn_ulGetPing(void)
 {
     if (!m_ulPingStart)
         m_ulPingStart = NET_fn_ulGetTicks();
 
-    unsigned long ulTime = NET_fn_ulGetTicks();
+    unsigned int ulTime = NET_fn_ulGetTicks();
 
     if (abs((int)(ulTime - m_ulPingStart)) > 10000)
     {
@@ -288,7 +288,7 @@ unsigned long CReliableLink::fn_ulGetPing(void)
 }
 
 /* 0x005426A0 */
-unsigned long NET_fn_ulGetTicks(void)
+unsigned int NET_fn_ulGetTicks(void)
 {
     return TMR_fn_ulGetNetTicks();
 }
@@ -299,7 +299,7 @@ double CReliableLink::fn_dGetReceiveRate(void)
     if (!m_ulReceiveLastRead)
         m_ulReceiveLastRead = NET_fn_ulGetTicks();
 
-    unsigned long ulTime = NET_fn_ulGetTicks();
+    unsigned int ulTime = NET_fn_ulGetTicks();
 
     if (ulTime != m_ulReceiveStart && ulTime - m_ulReceiveLastRead > 300)
     {
@@ -334,7 +334,7 @@ double CReliableLink::fn_dGetSendRate(void)
     if (!m_ulSendLastRead)
         m_ulSendLastRead = NET_fn_ulGetTicks();
 
-    unsigned long ulTime = NET_fn_ulGetTicks();
+    unsigned int ulTime = NET_fn_ulGetTicks();
 
     if (ulTime != m_ulSendStart && ulTime - m_ulSendLastRead > 300)
     {

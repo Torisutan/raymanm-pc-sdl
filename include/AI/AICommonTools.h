@@ -12,7 +12,7 @@ int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso);
 float fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV);
 float fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV);
 void fn_RotateVectorByAngle(struct MTH3D_tdstVector_* vector1, float xAngle, struct MTH3D_tdstVector_* vector2);
-void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned int ulMode);
 int fn_bIsValidObject(struct HIE_tdstSuperObject_ *pPerso);
 
 #endif

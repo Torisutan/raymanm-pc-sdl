@@ -55,7 +55,7 @@ extern void fn_v_InitInterpol( void );
 struct tdstA3dGENERAL_ForTransitions_;
 void fn_vInitStorageBanks(void);
 void fn_vChangeStorageBank(unsigned char ucBank);
-void fn_vSetMaxOfStorageBank(long lBank, unsigned short uwType, unsigned long ulNumber);
+void fn_vSetMaxOfStorageBank(int lBank, unsigned short uwType, unsigned int ulNumber);
 void fn_vLockStorageBanks(void);
 struct tdstA3dGENERAL_ForTransitions_ *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_uwIndex);
 void fn_vReleaseMergeA3dGeneral(unsigned short _uwIndex);

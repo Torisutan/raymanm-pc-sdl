@@ -52,7 +52,7 @@ void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
 }
 
 /* 0x0053DEA0 */
-void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)
+void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, int _lCullingResult)
 {
     SECT_tdxHandleOfElementLstDNMLights hElement;
     SECT_tdxHandleOfElementLstDNMLights hPrev = NULL;
@@ -140,15 +140,15 @@ void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HI
 }
 
 /* 0x0053E030 */
-long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
-                                        HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask)
+int SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
+                                        HIE_tdstSuperObject *_hSprObjSector, int _lDrawMask)
 {
 	SECT_tdxHandleOfSectorObject			hSectorObject;
 	MTH3D_tdstVector						*p_stBdvMinPoint;
 	MTH3D_tdstVector						*p_stBdvMaxPoint;
 	MTH3D_tdstVector						*p_stBorderMinPoint;
 	MTH3D_tdstVector						*p_stBorderMaxPoint;
-	long									lCullingResult = GEO_C_lCullingOut;
+	int									lCullingResult = GEO_C_lCullingOut;
 	MTH3D_tdstVector						stDeltaMin, stDeltaMax;
 
 	hSectorObject =(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
@@ -173,7 +173,7 @@ long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionO
 			if (!(MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMin), SCT_PC_C_xBorderEpsilon) &&
 				  MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMax), SCT_PC_C_xBorderEpsilon)))
 			{
-				long lMinInOut, lMaxInOut;
+				int lMinInOut, lMaxInOut;
 				lMinInOut = (MTH_M_bLessZero(stDeltaMin.xX) ? 1 : -1) + (MTH_M_bLessZero(stDeltaMin.xY) ? 1 : -1) + (MTH_M_bLessZero(stDeltaMin.xZ) ? 1 : -1);
 				if ( (lMinInOut == -3) || (lMinInOut == 3) )
 				{
@@ -209,14 +209,14 @@ long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionO
 }
 
 /* 0x0053E320 */
-void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask, long _lCullingResult)
+void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector, int _lDrawMask, int _lCullingResult)
 {
     short xI, xNbLights;
     SECT_tdstSector *hSectorObject = (SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
     struct SECT_tdstListOfSOCharacters_ *hCharacter;
     HIE_tdstSuperObject *hCharacterSO;
-    long lDrawmaskOfCharacter;
-    unsigned long ulCustomBits;
+    int lDrawmaskOfCharacter;
+    unsigned int ulCustomBits;
 
     if ((_lCullingResult != 0) || g_bInGameMenu)
     {
@@ -251,18 +251,18 @@ void SCT_fn_vSendSectorWhereIAmToViewport(
 MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
 struct GLD_tdstViewportAttributes_ *_p_stVpt,
 HIE_tdstSuperObject *   _hSprObjSector ,
-long _lDrawMask
+int _lDrawMask
 )
 {
     ACP_tdxIndex									xI;
     SECT_tdxHandleOfSectorObject					hSectorObject;
     SECT_tdxHandleOfElementLstGraphicInteraction	hGraphicInteractionChild;
-    long											*a_lCullingResultArray;
+    int											*a_lCullingResultArray;
 
     hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 
     GLI_vSetModifierIntensity(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
-    a_lCullingResultArray = alloca(sizeof(long) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
+    a_lCullingResultArray = alloca(sizeof(int) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
 
     SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(_p_stVpt, _hSprObjSector);
     HIE_fn_bInitCameraMatrixStack(_p_stVpt);

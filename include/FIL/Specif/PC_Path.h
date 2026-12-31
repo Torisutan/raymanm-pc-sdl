@@ -20,7 +20,7 @@ void FIL_fn_vInitUserFolder(const char *szGame);
 char *FIL_fn_szGetUserFolder(void);
 
 /* a value of a settings file ("[section]", "key=value"); without the key szValue stays as it is */
-void FIL_fn_vReadIniString(const char *szFile, const char *szSection, const char *szKey, char *szValue, long lSize);
+void FIL_fn_vReadIniString(const char *szFile, const char *szSection, const char *szKey, char *szValue, int lSize);
 void FIL_fn_vWriteIniString(const char *szFile, const char *szSection, const char *szKey, const char *szValue);
 
 #ifdef __cplusplus

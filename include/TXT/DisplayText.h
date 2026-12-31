@@ -39,11 +39,11 @@ typedef struct _JFFTXT_
 	char *pString;
 	float a3_Pos[3];
 	float xTempSize;
-	unsigned long ulColor;
+	unsigned int ulColor;
 	unsigned char ucTransparency;
 	unsigned char bFrozenDisplay;
 	unsigned char bOther;
-	long EffectParameter;
+	int EffectParameter;
 	unsigned char ucForcedColor;
 	unsigned char DestinationViewport;
 	unsigned char ucDrawThisStringDuringPauseGame;
@@ -56,7 +56,7 @@ extern _tdstFont g_ListOfFonts[50];
 extern _tdstBitmapFont g_TabBitmapFont[50];
 extern unsigned char g_NbFont;
 extern unsigned char g_ucNbFontBitmap;
-extern unsigned long TXT_g_ulDefaultColor;
+extern unsigned int TXT_g_ulDefaultColor;
 
 void TXT_GetBoundingBox(int Index, int *x1, int *y1, int *x2, int *y2);
 

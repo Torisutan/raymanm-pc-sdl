@@ -58,7 +58,7 @@ extern float IPT_KW_a_xCorrectionTable[46];
 typedef struct IPT_tdstJoystickState_
 {
 	short sStatus;
-	unsigned long ulButtons;
+	unsigned int ulButtons;
 	short sDirections;
 	float xAxe[6];
 } IPT_tdstJoystickState;

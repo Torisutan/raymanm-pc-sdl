@@ -43,7 +43,7 @@ typedef struct COL_tdstCollisionCase_
     void            *hDynamicMaterial;
     void            *hStaticMaterial;
     void            *p_vParameter1;
-    long             sParameter2;
+    int              sParameter2;
     ACP_tdxIndex     xDynamicGeomEntity;
     ACP_tdxIndex     xStaticGeomEntity;
     MTH3D_tdstVector stTranslation;
@@ -127,7 +127,7 @@ typedef struct COL_tdstGVForCollision_
 extern COL_tdstCollisionCase COL_g_stCollisionCase [COL_C_xMaxNumberOfCollisions];
 
 extern COL_tdstGVForCollision COL_g_stGVForCol;
-extern long COL_g_lNbElementsInTable;
+extern int COL_g_lNbElementsInTable;
 
 void COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
                                                MTH3D_tdstVector *_p_stTranslation,

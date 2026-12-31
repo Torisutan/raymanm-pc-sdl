@@ -150,7 +150,7 @@ static void fn_vLoadFileKeyFrame(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadMorphData(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct stMorphData *p_stMorphData = (struct stMorphData *)_p_vObject;
-    long i;
+    int i;
 
     p_stMorphData->uwChannelNumber = MNC_fn_uwRead(_xAddress + 0x00);
     p_stMorphData->uwFrameNumber = MNC_fn_uwRead(_xAddress + 0x02);
@@ -188,7 +188,7 @@ static void fn_vLoadStackInfos(void *_p_vObject, MNC_tdxAddress _xAddress)
 static const struct
 {
     const MNC_tdstLoader *p_stLoader;
-    long lNumber;
+    int lNumber;
     void **p_p_vBank;
 } gs_a_stBank[13] =
 {

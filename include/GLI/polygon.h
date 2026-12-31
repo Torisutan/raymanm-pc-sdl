@@ -12,9 +12,9 @@ extern "C" {
 
 typedef struct GLI_tdstIndexedTriangle_
 {
-  long lA ;
-  long lB ;
-  long lC ;
+  int lA ;
+  int lB ;
+  int lC ;
 }
   GLI_tdstIndexedTriangle ;
 
@@ -43,14 +43,14 @@ typedef struct GLI_tdstTriangle_
 
 typedef struct GLI_tdstPolygLine_
 {
-  long lNbVertex ;
+  int lNbVertex ;
   MTH3D_tdstVector aDEF_stVertex[C_MaxVertexInPolygLine] ;
 }
   GLI_tdstPolygLine ;
 
 typedef struct GLI_tdst2DPolygLine_
 {
-  long lNb2DVertex ;
+  int lNb2DVertex ;
   GLI_tdst2DVertex aDEF_st2DVertex[C_MaxVertexInPolygLine] ;
 }
   GLI_tdst2DPolygLine ;

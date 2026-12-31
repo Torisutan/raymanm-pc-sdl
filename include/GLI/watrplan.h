@@ -28,7 +28,7 @@ extern void GLI_fn_SinusEffect_vSetFlag( char _cFlag );
 extern char GLI_fn_SinusEffect_vGetFlag( void );
 extern void GLI_fn_SinusEffect_vSetState( char _cState );
 extern char GLI_fn_SinusEffect_vGetState( void );
-extern void GLI_fn_SinusEffect_vSetFreq( long _lXFreq, long _lYFreq, long _lZFreq );
+extern void GLI_fn_SinusEffect_vSetFreq( int _lXFreq, int _lYFreq, int _lZFreq );
 extern void GLI_fn_SinusEffect_vSetAmplitude( MTH3D_tdstVector *_p_stAmpVector );
 
 extern void GLI_vSetSinusEffectOnRLIAmp ( MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue ) ;
@@ -36,7 +36,7 @@ extern void GLI_vSetSinusEffectOnRLIBase ( MTH_tdxReal xRed, MTH_tdxReal xGreen,
 extern void GLI_vSetSinEffetBase (MTH_tdxReal xBase) ;
 extern void GLI_vSaveSinusContext ( void ) ;
 extern void GLI_vRestoreSinusContext ( void ) ;
-void GLI_vUpdateEffectData( unsigned long _ulDeltaT );
+void GLI_vUpdateEffectData( unsigned int _ulDeltaT );
 
 void GLI_vSinusEffetOn3DVertex(float *p_xPoint);
 

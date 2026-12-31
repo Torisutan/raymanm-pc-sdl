@@ -5,8 +5,8 @@ extern unsigned char g_ucTableOfActiveLightsForChar[];
 
 typedef struct GLI_tdstZBufferForLight_
 {
-	long lSizeX;
-	long lSizeY;
+	int lSizeX;
+	int lSizeY;
 
 	MTH_tdxReal xCoefX;
 	MTH_tdxReal xCoefY;

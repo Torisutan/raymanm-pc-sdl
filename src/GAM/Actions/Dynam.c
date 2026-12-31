@@ -13,7 +13,7 @@
 #include <stddef.h>
 #include <string.h>
 
-unsigned long fn_ulDynamSizeOf()
+unsigned int fn_ulDynamSizeOf()
 {
 	return(sizeof(struct tdstDynam_));
 }

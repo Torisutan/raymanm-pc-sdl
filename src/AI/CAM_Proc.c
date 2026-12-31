@@ -74,8 +74,8 @@ void CAM_fn_vChangeARealParameter
 	MTH_tdxReal					*_p_xCurrentValue,
 	MTH_tdxReal					*_p_xVisibilityValue,
 	MTH_tdxReal					*_p_xWorkValue,
-	long						_lTypeOfChange,
-	long						_lChangingMode,
+	int						_lTypeOfChange,
+	int						_lChangingMode,
 	MTH_tdxReal					_xValue
 )
 {
@@ -116,7 +116,7 @@ void CAM_fn_vChangeARealParameter
 void CAM_fn_vActivateCamera
 (
 	MS_tdxHandleToCineinfo	_hCineInfo,
-	long					_lTypeOfChange,
+	int					_lTypeOfChange,
 	ACP_tdxBool				_bActive
 )
 {
@@ -165,8 +165,8 @@ void CAM_fn_vChangeAVectorParameter
 	MTH3D_tdstVector			*_p_stCurrentValue,
 	MTH3D_tdstVector			*_p_stVisibilityValue,
 	MTH3D_tdstVector			*_p_stWorkValue,
-	long						_lTypeOfChange,
-	long						_lChangingMode,
+	int						_lTypeOfChange,
+	int						_lChangingMode,
 	MTH3D_tdstVector			*_p_stValue
 )
 {
@@ -215,8 +215,8 @@ tdstNodeInterpret *CAM_fn_p_stChangeVectorParameter(
 {
     MS_tdxHandleToCineinfo  hCineInfo;
     HIE_tdstSuperObject    *hCamera;
-    long                    lChangingMode;
-    long                    lTypeOfChange;
+    int                     lChangingMode;
+    int                     lTypeOfChange;
     tdstGetSetParam      stValue;
     MTH3D_tdstVector       *p_stValue;
     MTH3D_tdstVector       *p_stInitialValue;
@@ -278,8 +278,8 @@ tdstNodeInterpret *CAM_fn_p_stChangeRealParameter(
     MS_tdxHandleToCineinfo  hCineInfo;
     HIE_tdstSuperObject    *hCamera;
     double                  xValue;
-    long                    lChangingMode;
-    long                    lTypeOfChange;
+    int                     lChangingMode;
+    int                     lTypeOfChange;
     tdstGetSetParam      stValue;
     MTH_tdxReal            *p_xInitialValue=NULL;
     MTH_tdxReal            *p_xCurrentValue=NULL;
@@ -449,8 +449,8 @@ tdstNodeInterpret *CAM_fn_p_stChangeTgtPerso(
     HIE_tdstSuperObject            *hCamera;
     HIE_tdstSuperObject            *hNewSuperObjectTargeted;
     HIE_tdstSuperObject            *hOldSuperObjectTargeted;
-    long                            lChangingMode;
-    long                            lTypeOfChange;
+    int                             lChangingMode;
+    int                             lTypeOfChange;
     tdstGetSetParam              stValue;
     enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -513,8 +513,8 @@ tdstNodeInterpret *CAM_fn_p_stChangeSecondTgtPerso(
     HIE_tdstSuperObject            *hCamera;
     HIE_tdstSuperObject            *hNewSuperObjectTargeted;
     double                          xRatio;
-    long                            lChangingMode;
-    long                            lTypeOfChange;
+    int                             lChangingMode;
+    int                             lTypeOfChange;
     tdstGetSetParam              stValue;
     enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -583,8 +583,8 @@ tdstNodeInterpret *CAM_fn_p_stChangeChannel(
     HIE_tdstSuperObject            *hCamera;
     MS_tdxHandleToCineinfo          hCineInfo;
     MS_tdxHandleToInternalCineinfo  hCineInfoCurrent;
-    long                            lChangingMode;
-    long                            lTypeOfChange;
+    int                             lChangingMode;
+    int                             lTypeOfChange;
     char                            cChannelNumber;
     tdstGetSetParam              stValue;
     enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -635,7 +635,7 @@ tdstNodeInterpret *CAM_fn_p_stChangeChannel(
     return p_stTree;
 }
 
-void CAM_fn_vActivateCamera ( MS_tdxHandleToCineinfo _hCineInfo, long _lTypeOfChange, ACP_tdxBool _bActive );
+void CAM_fn_vActivateCamera ( MS_tdxHandleToCineinfo _hCineInfo, int _lTypeOfChange, ACP_tdxBool _bActive );
 
 /* 0x004E91C0 */
 tdstNodeInterpret *CAM_fn_p_stActivate(
@@ -645,8 +645,8 @@ tdstNodeInterpret *CAM_fn_p_stActivate(
     HIE_tdstSuperObject    *hCamera;
     tdstGetSetParam      stValue;
     ACP_tdxBool             bActive;
-    long                    lTypeOfChange;
-    long                    lValue;
+    int                     lTypeOfChange;
+    int                     lValue;
     enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -727,8 +727,8 @@ tdstNodeInterpret *CAM_fn_p_stSetIAFlags(
 {
     MS_tdxHandleToCineinfo  hCineInfo;
     HIE_tdstSuperObject    *hCamera;
-    long                    lChangingMode;
-    long                    lTypeOfChange;
+    int                     lChangingMode;
+    int                     lTypeOfChange;
     tdstGetSetParam      stValue;
     unsigned short          uwFlag = 0;
     enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -860,8 +860,8 @@ tdstNodeInterpret *CAM_fn_p_stSetDNMFlags(HIE_tdstSuperObject *p_SuperObjPerso, 
 {
     MS_tdxHandleToCineinfo			hCineInfo;
 	HIE_tdstSuperObject				*hCamera;
-	long							lChangingMode;
-	long							lTypeOfChange;
+	int							lChangingMode;
+	int							lTypeOfChange;
 	tdstGetSetParam				stValue;
 	unsigned short					uwFlag = 0;
     enum tdeProcedureId_			eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
@@ -994,7 +994,7 @@ tdstNodeInterpret *CAM_fn_p_stShowInfo(
 {
     MS_tdxHandleToCineinfo  hCineInfo;
     HIE_tdstSuperObject    *hCamera;
-    long                    lMode;
+    int                     lMode;
     tdstGetSetParam      stValue;
     enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -1019,7 +1019,7 @@ tdstNodeInterpret *CAM_fn_p_stChangeConstants(HIE_tdstSuperObject *p_SuperObjPer
 {
     MS_tdxHandleToCineinfo		hCineInfo;
 	HIE_tdstSuperObject			*hCamera;
-	long				lMode;
+	int				lMode;
 	double          xVal;
 	tdstGetSetParam			stValue;
     enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -1117,8 +1117,8 @@ tdstNodeInterpret *CAM_fn_p_stSetForce(
 {
     MS_tdxHandleToCineinfo          hCineInfo;
     HIE_tdstSuperObject             *hCamera;
-    long                            lChangingMode;
-    long                            lTypeOfChange;
+    int                             lChangingMode;
+    int                             lTypeOfChange;
     tdstGetSetParam              stValue;
     unsigned short                  uwFlag = 0;
     enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -1290,8 +1290,8 @@ tdstNodeInterpret *CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjP
 	HIE_tdstSuperObject			*hCamera;
     MS_tdxHandleToCineinfo		hCineinfo;
  	CAM_tdstUpdateCamera		stStruct;
-	long						lCurrentIndex;
-	long						lNbWp;
+	int						lCurrentIndex;
+	int						lNbWp;
 	WP_tdhWayPoint				hWayPoint;
 	WP_tdhWayPoint				hNextWayPoint =  NULL;
 	WP_tdhWayPoint				hPreviousWayPoint = NULL;
@@ -1313,7 +1313,7 @@ tdstNodeInterpret *CAM_fn_p_stForceMovingOnRail(HIE_tdstSuperObject *p_SuperObjP
 	ACP_tdxBool					bWantedPositionIsAlreadyComputed = FALSE;
 	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
-	static long					lSens = 1;
+	static int					lSens = 1;
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
 

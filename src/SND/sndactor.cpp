@@ -32,14 +32,14 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
             if (strcmp(szValue, gs_szNone))
             {
                 sscanf(szValue, "%f", &f_Value);
-                stRollOff.rDistSatur = (long)((double)f_Value * 65536.0f);
+                stRollOff.rDistSatur = (int)((double)f_Value * 65536.0f);
             }
             strcpy(szValue, gs_szNone);
             FIL_fn_vReadIniString(szPath, "Options", "SXD_DIST_BACK", szValue, 0x3FF);
             if (strcmp(szValue, gs_szNone))
             {
                 sscanf(szValue, "%f", &f_Value);
-                stRollOff.rDistBackGround = (long)((double)f_Value * 65536.0f);
+                stRollOff.rDistBackGround = (int)((double)f_Value * 65536.0f);
             }
         }
         CLinkTypeActorCont &ro_Cont = CLinkTypeActorCont::mfn_roGetInstance();
@@ -50,7 +50,7 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
 }
 
 /* 0x0045FEC0 */
-extern "C" long SND_fn_iDesInitSound(void)
+extern "C" int SND_fn_iDesInitSound(void)
 {
     fn_vDesInitSoundOutput();
     return 3;
@@ -71,7 +71,7 @@ extern "C" void SND_fn_vSetDefaultRollOff(RollOffParam *rolloff)
 }
 
 /* 0x0045FF10 */
-extern "C" long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *pst_IActor, long s32_VolId)
+extern "C" int SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *pst_IActor, int s32_VolId)
 {
     return CLinkTypeActorCont::mfn_roGetInstance().mfn_s32AddActorType(s32_VolId, pst_IActor);
 }
@@ -102,7 +102,7 @@ void SND_fn_vScanActor(void)
 }
 
 /* 0x00460020 */
-extern "C" void SND_fn_vKillObjectSound2(long s32_ObjectId, long s32_TypeId)
+extern "C" void SND_fn_vKillObjectSound2(int s32_ObjectId, int s32_TypeId)
 {
     CLinkTypeActor *poType;
 
@@ -112,19 +112,19 @@ extern "C" void SND_fn_vKillObjectSound2(long s32_ObjectId, long s32_TypeId)
 }
 
 /* 0x00460050 */
-extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId)
+extern "C" void SND_fn_vKillAllObjectTypeSound(int s32_TypeId)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(1, s32_TypeId);
 }
 
 /* 0x00460070 */
-extern "C" void SND_fn_vPauseAllObjectTypeSound(long s32_TypeId)
+extern "C" void SND_fn_vPauseAllObjectTypeSound(int s32_TypeId)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(2, s32_TypeId);
 }
 
 /* 0x00460090 */
-extern "C" void SND_fn_vResumeAllObjectTypeSound(long s32_TypeId)
+extern "C" void SND_fn_vResumeAllObjectTypeSound(int s32_TypeId)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(3, s32_TypeId);
 }
@@ -141,12 +141,12 @@ extern "C" void SND_fn_vResumeSound(void)
     SND_fn_vResumeAllObjectTypeSound(-2);
 }
 
-extern const long g_c_lNbSynchroDelays;
+extern const int g_c_lNbSynchroDelays;
 
 /* 0x004600D0 */
 extern "C" void SND_fn_vKillAllObjectSound(void)
 {
-    long i;
+    int i;
 
     SND_fn_vSynchroSound();
     SND_fn_vPauseSound();

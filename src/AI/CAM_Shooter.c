@@ -24,7 +24,7 @@ CAM_Shooter_CV stCamShooter_CV;
 struct CAM_Shooter_ a_stCamShooter[4];
 
 /* Rayman Arena, set by its command 640 */
-static long  gs_lFastCamera = 0;
+static int   gs_lFastCamera = 0;
 static float gs_xAlignDelay = 2000.0f;
 static MTH3D_tdstVector gs_stNoSpeed = { 0.0f, 0.0f, 0.0f };   /* of a target without dynamics */
 
@@ -79,7 +79,7 @@ tdstNodeInterpret* fn_p_BackMode(HIE_tdstSuperObject* hCamera, tdstNodeInterpret
 
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    M_Full_GetSetParam_Integer(p_stValue, (long)fn_BackMode(pcs));
+    M_Full_GetSetParam_Integer(p_stValue, (int)fn_BackMode(pcs));
     return p_stTree;
 }
 
@@ -90,7 +90,7 @@ tdstNodeInterpret* fn_p_MarioMode(HIE_tdstSuperObject* hCamera, tdstNodeInterpre
 
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    M_Full_GetSetParam_Integer(p_stValue, (long)fn_MarioMode(pcs));
+    M_Full_GetSetParam_Integer(p_stValue, (int)fn_MarioMode(pcs));
     return p_stTree;
 }
 
@@ -101,7 +101,7 @@ tdstNodeInterpret* fn_p_StrafeLockMode(HIE_tdstSuperObject* hCamera, tdstNodeInt
 
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
-    M_Full_GetSetParam_Integer(p_stValue, (long)fn_StrafeLockMode(pcs));
+    M_Full_GetSetParam_Integer(p_stValue, (int)fn_StrafeLockMode(pcs));
     return p_stTree;
 }
 
@@ -365,7 +365,7 @@ tdstNodeInterpret* fn_p_SetMainActorSkin(HIE_tdstSuperObject* p_SuperObjPerso, t
     tdstGetSetParam stValue;
     HIE_tdstSuperObject* pSkin;
     struct CAM_Shooter_* pcs;
-    long lIndex;
+    int lIndex;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     pSkin = fn_h_StandardGameGetSuperObject(stValue.uParam.p_stEngObjValue->h_StandardGame);
@@ -1754,7 +1754,7 @@ void fn_MarioMode_CheckCollision(struct CAM_Shooter_* pcs)
     fn_GetPersoHorizon(&vHorizon, pcs->pCamera);
     if (!pcs->bObstacleCollision && bOk)
     {
-        pcs->iIndexSector = (long)((double)fn_xAngleVectorVertical(&vDir, &vHorizon) * 0.63661975f);
+        pcs->iIndexSector = (int)((double)fn_xAngleVectorVertical(&vDir, &vHorizon) * 0.63661975f);
         xAngle = (double)pcs->iIndexSector * 1.5707964f;
         MTH3D_M_vCopyVector(&pcs->vCheckCollisionShift, &vHorizon);
         MTH3D_M_vCopyVector(&pcs->vCheckCollisionShift1, &vHorizon);

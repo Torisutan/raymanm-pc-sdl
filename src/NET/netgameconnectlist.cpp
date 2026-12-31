@@ -116,7 +116,7 @@ clMessage *clConnectList::fn_poReceiveByTCP(int *p_iId)
 /* 0x0056D7A0 */
 clMessage *clConnectList::fn_poReceiveByUDP(int *p_iId)
 {
-    unsigned long  ulAddress = 0;
+    unsigned int   ulAddress = 0;
     unsigned short uwPort = 0;
     int            iPeerTime;
     int            iOwnTime;
@@ -176,7 +176,7 @@ bool clConnectList::fn_bSendGameMessage(int iId, clGameMessage *po_Message)
 }
 
 /* 0x0056D8F0 */
-clConnectElem *clConnectList::fn_poFind(unsigned long ulAddress, unsigned short uwPort)
+clConnectElem *clConnectList::fn_poFind(unsigned int ulAddress, unsigned short uwPort)
 {
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {

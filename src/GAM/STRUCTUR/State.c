@@ -46,7 +46,7 @@ tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState  h
 }
 
 /* 0x00447FE0 */
-long fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
+int fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {
   struct tdstProhibit_ *p_stProhibit;
 	int i,max;
@@ -74,7 +74,7 @@ long fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_Tar
 tdxHandleToState fn_h_TmpStateAlloc(void)
 {
     tdxHandleToState h_State;
-    unsigned long ulSize;
+    unsigned int ulSize;
 
     ulSize = fn_ulStateSizeOf();
     h_State = (tdxHandleToState)HMU_fn_p_vMalloc(ulSize, 1);

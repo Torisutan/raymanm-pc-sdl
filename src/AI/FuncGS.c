@@ -7,8 +7,8 @@
 #include "SND/snd3d.h"
 #include <stdlib.h>
 
-extern long fn_lNetGetNothing(HIE_tdstSuperObject *hPerso);
-extern long g_lSoundObjectTypeAnim, g_lSoundObjectTypeVoice, g_lSoundObjectTypeMenu, g_lSoundObjectTypeMusic, g_lSoundObjectTypeAmbiance;
+extern int fn_lNetGetNothing(HIE_tdstSuperObject *hPerso);
+extern int g_lSoundObjectTypeAnim, g_lSoundObjectTypeVoice, g_lSoundObjectTypeMenu, g_lSoundObjectTypeMusic, g_lSoundObjectTypeAmbiance;
 
 /* 0x00500830 */
 tdstNodeInterpret *fn_p_stNetSessionFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -112,7 +112,7 @@ tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
 
 	if (eFuncId == eFunc_NetCreateGame)
 	{
-		long hText1, hText2;
+		int hText1, hText2;
 
 		M_EvalNextParameter(&stParam);
 		hText1 = M_GetSetParam_lValue(&stParam);
@@ -131,7 +131,7 @@ tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
 	if (eFuncId == eFunc_NetGetGameParameter)
 	{
 		static char szText[256]; /* read after the return */
-		long l1;
+		int l1;
 
 		M_EvalNextParameter(&stParam);
 		l1 = M_GetSetParam_lValue(&stParam);
@@ -149,7 +149,7 @@ tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
 	if (eFuncId == eFunc_NetGetGameParameterNumber) /* Rayman Arena, 0x00520950 */
 	{
 		char szText[256];
-		long l1;
+		int l1;
 
 		M_EvalNextParameter(&stParam);
 		l1 = M_GetSetParam_lValue(&stParam);
@@ -172,7 +172,7 @@ tdstNodeInterpret *fn_p_stNetLanFunction(HIE_tdstSuperObject *p_SuperObjPerso, t
 /* 0x005005C0 */
 tdstNodeInterpret *fn_p_stSNDGetSoundHandleStateFunction(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
-	long lType;
+	int lType;
 	tdstGetSetParam stParam;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
@@ -198,7 +198,7 @@ tdstNodeInterpret *fn_p_stSNDGetSoundHandleStateFunction(HIE_tdstSuperObject *p_
 		break;
 	}
 	M_EvalNextParameter(&stParam);
-	M_Full_GetSetParam_Integer(p_stValue, SND_fn_s32GetSoundHandleState((long)p_SuperObjPerso, lType, M_GetSetParam_lValue(&stParam)));
+	M_Full_GetSetParam_Integer(p_stValue, SND_fn_s32GetSoundHandleState((int)p_SuperObjPerso, lType, M_GetSetParam_lValue(&stParam)));
 	return p_stTree;
 }
 
@@ -223,7 +223,7 @@ tdstNodeInterpret *fn_p_stNetPersoFunction(HIE_tdstSuperObject *p_SuperObjPerso,
 	case eFunc_ActGetAlwaysGenerator:
 		{
 			HIE_tdstSuperObject *hGenerator;
-			long lIndex;
+			int lIndex;
 
 			lIndex = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType - C_AlwaysObjectType;
 			hGenerator = lIndex >= 0 ? g_stAlways.d_hAlwaysGenerator[lIndex] : NULL;
@@ -250,7 +250,7 @@ tdstNodeInterpret *fn_p_stACTGetStateNumberFunction(HIE_tdstSuperObject *p_Super
 
 	if (eFuncId == eFunc_ACT_GetStateNumber)
 	{
-		long lNumber = 0;
+		int lNumber = 0;
 		MS_tdxHandleTo3dData h_3dData = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
 		tdxHandleToState hCurrentState = h_3dData->h_CurrentState;
 		tdxHandleToState hState = LST2_M_StaticGetFirstElement(&h_3dData->h_Family->hForStateArray);
@@ -269,7 +269,7 @@ tdstNodeInterpret *fn_p_stACTGetStateNumberFunction(HIE_tdstSuperObject *p_Super
 }
 
 /* 0x0040FB40 */
-long fn_lNetGetNothing(HIE_tdstSuperObject *hPerso)
+int fn_lNetGetNothing(HIE_tdstSuperObject *hPerso)
 {
     return 0;
 }

@@ -349,7 +349,7 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
 {
     char szForErrorString[200];
     tdstNodeInterpret *p_stTempTree;
-    long lValue;
+    int lValue;
 
     M_EvalNextParameter(p_stValue);
     lValue = M_ReturnParam_lValue(p_stValue);
@@ -376,7 +376,7 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
     }
     else
     {
-        long i;
+        int i;
         p_stTempTree = p_stTree;
         for (i = 0; i < lValue; i++)
         {

@@ -36,7 +36,7 @@ void CReceivedMovement::fn_vSetUsed(void)
 }
 
 /* 0x004A3590 */
-void CReceivedMovement::fn_vSet(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned long ulTimeSent, unsigned long ulTimeReceived)
+void CReceivedMovement::fn_vSet(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned int ulTimeSent, unsigned int ulTimeReceived)
 {
     fn_vCopyVector(m_oPosition, oPosition.m_p_stVector);
     fn_vCopyVector(m_oSpeed, oSpeed.m_p_stVector);
@@ -64,7 +64,7 @@ void CDeadReckoning::fn_vGet(CVectorPointer oPosition, CVectorPointer oDirection
 }
 
 /* 0x004A36E0 */
-void CDeadReckoning::fn_vReceive(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned long ulTimeSent, unsigned long ulTimeReceived)
+void CDeadReckoning::fn_vReceive(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned int ulTimeSent, unsigned int ulTimeReceived)
 {
     m_oReceived.fn_vSet(oPosition, oSpeed, oDirection, ulTimeSent, ulTimeReceived);
     fn_vAdvanceReceived();
@@ -84,7 +84,7 @@ void CDeadReckoning::fn_vAdvanceReceived(void)
 }
 
 /* 0x004A3770 */
-void CDeadReckoning::fn_vUpdate(unsigned long ulTime)
+void CDeadReckoning::fn_vUpdate(unsigned int ulTime)
 {
     switch (m_iType)
     {
@@ -104,7 +104,7 @@ void CDeadReckoning::fn_vUpdate(unsigned long ulTime)
 }
 
 /* 0x004A37B0 */
-void CDeadReckoning::fn_vUpdateAsReceived(unsigned long ulTime)
+void CDeadReckoning::fn_vUpdateAsReceived(unsigned int ulTime)
 {
     if (m_oReceived.fn_iIsNew())
     {
@@ -115,7 +115,7 @@ void CDeadReckoning::fn_vUpdateAsReceived(unsigned long ulTime)
 }
 
 /* 0x004A3810 */
-void CDeadReckoning::fn_vUpdateLinear(unsigned long ulTime)
+void CDeadReckoning::fn_vUpdateLinear(unsigned int ulTime)
 {
     if (m_oReceived.fn_iIsNew())
     {
@@ -133,10 +133,10 @@ void CDeadReckoning::fn_vUpdateLinear(unsigned long ulTime)
     }
 }
 
-void CDeadReckoning::fn_vStay(unsigned long ulTime)
+void CDeadReckoning::fn_vStay(unsigned int ulTime)
 {
 }
 
-void CDeadReckoning::fn_vUpdateType3(unsigned long ulTime)
+void CDeadReckoning::fn_vUpdateType3(unsigned int ulTime)
 {
 }

@@ -56,15 +56,15 @@
 #include <stdio.h>
 #include <string.h>
 
-long GAM_g_lNbLoadedLevels;
+int GAM_g_lNbLoadedLevels;
 extern char g_szTrueExePath[];
 extern char VIG_g_szBankOfLanguage[];
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
-extern long g_AlphabetCharacterPointer;
+extern int g_AlphabetCharacterPointer;
 extern unsigned char GLI_g_bSaveFog;
 extern unsigned char g_bInGameMenu;
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
-extern long AGO_g_iIndexOfClippedSprite;
+extern int AGO_g_iIndexOfClippedSprite;
 extern char GLI_cGlobalFogIsOn;
 extern float *GLI_g_d_xNoise;
 extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
@@ -315,7 +315,7 @@ void fn_vReloadLevel(void)
 /* 0x0042C9E0 */
 void fn_vInitLevelLoop(void)
 {
-    unsigned long i;
+    unsigned int i;
     char szLanguage[260];
     char *sz;
     int j;

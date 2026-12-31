@@ -4,16 +4,16 @@
 #include "NET/netsession.h"
 #include <SDL3/SDL_stdinc.h>
 
-extern "C" long NET_fn_lGetClientOfPlayer(long lPlayer);
-extern "C" long NET_fn_lOpenSession(void);
+extern "C" int NET_fn_lGetClientOfPlayer(int lPlayer);
+extern "C" int NET_fn_lOpenSession(void);
 
 #define M_poGetShared(hPerso) ((CPersoSlot *)((hPerso)->hLinkedObject.p_stCharacter->h_Net->p_vSharedSlot))
 
 CSession *NET_g_poSession = NULL;
-unsigned long NET_g_ulFramesToSkip;
+unsigned int NET_g_ulFramesToSkip;
 
 /* 0x0049B380 */
-extern "C" void NET_fn_vSetMode(long lMode)
+extern "C" void NET_fn_vSetMode(int lMode)
 {
     NET_fn_poGetOptions()->fn_vSetMode(lMode);
 }
@@ -35,7 +35,7 @@ extern "C" void NET_fn_vSearchGames(char *szText)
 }
 
 /* 0x0049B430 */
-extern "C" long NET_fn_lGetNumberOfGames(void)
+extern "C" int NET_fn_lGetNumberOfGames(void)
 {
     return ((CLanService *)NET_g_poService)->m_oGames.size();
 }
@@ -53,9 +53,9 @@ extern "C" void NET_fn_vSetPlayerName(char *szText)
 }
 
 /* 0x0049B470 */
-extern "C" long NET_fn_lJoinGame(long lGame)
+extern "C" int NET_fn_lJoinGame(int lGame)
 {
-    if (NET_fn_lGetMode() == 3 && lGame < (long)((CLanService *)NET_g_poService)->m_oGames.size())
+    if (NET_fn_lGetMode() == 3 && lGame < (int)((CLanService *)NET_g_poService)->m_oGames.size())
     {
         CLanGame *po_Game = ((CLanService *)NET_g_poService)->m_oGames[lGame];
 
@@ -74,7 +74,7 @@ extern "C" long NET_fn_lJoinGame(long lGame)
 }
 
 /* 0x0049B500 */
-extern "C" long NET_fn_lCreateGame(char *szText1, char *szText2, long lNbPlayers)
+extern "C" int NET_fn_lCreateGame(char *szText1, char *szText2, int lNbPlayers)
 {
     if (NET_fn_lGetMode() == 3)
     {
@@ -94,7 +94,7 @@ extern "C" long NET_fn_lCreateGame(char *szText1, char *szText2, long lNbPlayers
 }
 
 /* 0x0049B590 */
-extern "C" long NET_fn_lStopAnnouncingGame(void)
+extern "C" int NET_fn_lStopAnnouncingGame(void)
 {
     if (NET_fn_lGetMode() == 3)
         return ((CLanService *)NET_g_poService)->fn_iStopAnnouncing();
@@ -109,11 +109,11 @@ extern "C" void NET_fn_vSetGameParameter(char *szText1, char *szText2)
 }
 
 /* 0x0049B5D0 */
-extern "C" long NET_fn_lGetGameParameter(long lGame, char *szName, char *szValue)
+extern "C" int NET_fn_lGetGameParameter(int lGame, char *szName, char *szValue)
 {
     CLanGame oOwnGame;
 
-    if (NET_fn_lGetMode() == 3 && lGame < (long)((CLanService *)NET_g_poService)->m_oGames.size())
+    if (NET_fn_lGetMode() == 3 && lGame < (int)((CLanService *)NET_g_poService)->m_oGames.size())
     {
         CLanGame *po_Game = &oOwnGame;
 
@@ -136,7 +136,7 @@ extern "C" long NET_fn_lGetGameParameter(long lGame, char *szName, char *szValue
 }
 
 /* 0x0049B660 */
-extern "C" long NET_fn_lGetMode(void)
+extern "C" int NET_fn_lGetMode(void)
 {
     if (NET_fn_poGetOptions())
         return NET_fn_poGetOptions()->fn_iGetMode();
@@ -144,7 +144,7 @@ extern "C" long NET_fn_lGetMode(void)
 }
 
 /* 0x0049B680 */
-extern "C" long NET_fn_lOpenSession(void)
+extern "C" int NET_fn_lOpenSession(void)
 {
     return NET_fn_poGetOptions()->fn_bOpenSession();
 }
@@ -152,7 +152,7 @@ extern "C" long NET_fn_lOpenSession(void)
 /* 0x0049B6A0 */
 extern "C" void NET_fn_vUpdate(void)
 {
-    unsigned long ulTime = NET_fn_ulGetTicks();
+    unsigned int ulTime = NET_fn_ulGetTicks();
 
     if (NET_g_poService)
     {
@@ -180,7 +180,7 @@ extern "C" void NET_fn_vCloseSession(void)
 }
 
 /* Rayman Arena, 0x004B4410: whether all players are ready for the next level, told once; without a session always */
-extern "C" long NET_fn_bIsEveryoneReady(void)
+extern "C" int NET_fn_bIsEveryoneReady(void)
 {
     if (NET_g_poMatchPort == NULL)
         return 1;
@@ -201,7 +201,7 @@ extern "C" void NET_fn_vRestartLevel(void)
 }
 
 /* Rayman Arena, 0x004B4490 */
-extern "C" long NET_fn_bIsTimeKnown(void)
+extern "C" int NET_fn_bIsTimeKnown(void)
 {
     return NET_fn_lGetSessionState() == 3;
 }
@@ -213,16 +213,16 @@ extern "C" void NET_fn_vUsePlayerValues(void)
 }
 
 /* Rayman Arena, 0x004B1430: Arena keeps the speed of the line in the upper four bits, which only its online service needs */
-extern "C" void NET_fn_vSetPlayerValue(long lValue)
+extern "C" void NET_fn_vSetPlayerValue(int lValue)
 {
     if (NET_g_poMatchPort)
         NET_g_poMatchPort->fn_vSetValue(lValue & 0x0FFFFFFF);
 }
 
 /* Rayman Arena, 0x004B4380 */
-extern "C" long NET_fn_lGetPlayerValue(long lPlayer)
+extern "C" int NET_fn_lGetPlayerValue(int lPlayer)
 {
-    long lClient = NET_fn_lGetClientOfPlayer((unsigned char)lPlayer);
+    int lClient = NET_fn_lGetClientOfPlayer((unsigned char)lPlayer);
 
     if (!NET_g_poMatchPort || !lClient)
         return 0;
@@ -230,7 +230,7 @@ extern "C" long NET_fn_lGetPlayerValue(long lPlayer)
 }
 
 /* Rayman Arena, 0x005206EC */
-extern "C" long NET_fn_lGetNumberOfPlayers(void)
+extern "C" int NET_fn_lGetNumberOfPlayers(void)
 {
     if (!NET_g_poSession)
         return 0;
@@ -252,7 +252,7 @@ extern "C" void NET_fn_vReportResults(void)
 }
 
 /* Rayman Arena, 0x004B4580: 0 no answer yet, 1 not accepted; without the service nothing else is ever answered */
-extern "C" long NET_fn_lGetResultsState(void)
+extern "C" int NET_fn_lGetResultsState(void)
 {
     if (NET_g_poMatchPort == NULL || !NET_g_poMatchPort->m_bResultsReported)
         return 0;
@@ -261,7 +261,7 @@ extern "C" long NET_fn_lGetResultsState(void)
 }
 
 /* 0x0049B710 */
-extern "C" long NET_fn_lGetClientID(void)
+extern "C" int NET_fn_lGetClientID(void)
 {
     if (NET_g_poSession)
         return NET_g_poSession->fv_lGetClientID();
@@ -269,7 +269,7 @@ extern "C" long NET_fn_lGetClientID(void)
 }
 
 /* 0x0049B730 */
-extern "C" long NET_fn_lGetPlayerID(void)
+extern "C" int NET_fn_lGetPlayerID(void)
 {
     if (!NET_g_poSession)
         return 0;
@@ -277,7 +277,7 @@ extern "C" long NET_fn_lGetPlayerID(void)
 }
 
 /* 0x0049B750 */
-extern "C" long NET_fn_lNeedDataDescription(HIE_tdstSuperObject *hPerso)
+extern "C" int NET_fn_lNeedDataDescription(HIE_tdstSuperObject *hPerso)
 {
     if (NET_g_poSession && NET_g_poPersoPort)
         return NET_g_poPersoPort->fn_bStartDescription(hPerso);
@@ -312,7 +312,7 @@ extern "C" void *NET_fn_p_vNewDeadReckoning(unsigned char ucVarId, MTH3D_tdstVec
 }
 
 /* 0x0049B840 */
-extern "C" void NET_fn_vSetDeadReckoningType(HIE_tdstSuperObject *hPerso, unsigned char ucVarId, long lValue)
+extern "C" void NET_fn_vSetDeadReckoningType(HIE_tdstSuperObject *hPerso, unsigned char ucVarId, int lValue)
 {
     if (hPerso)
     {
@@ -329,7 +329,7 @@ extern "C" void NET_fn_vSetDeadReckoningType(HIE_tdstSuperObject *hPerso, unsign
 }
 
 /* 0x0049C7F0 */
-extern "C" long NET_fn_lGetPersoRole(HIE_tdstSuperObject *hPerso)
+extern "C" int NET_fn_lGetPersoRole(HIE_tdstSuperObject *hPerso)
 {
     if (!NET_g_poSession || !NET_g_poPersoPort)
         return 1;
@@ -348,7 +348,7 @@ extern "C" long NET_fn_lGetPersoRole(HIE_tdstSuperObject *hPerso)
 }
 
 /* 0x0049C820 */
-extern "C" void NET_fn_vDeleteAlways(CAlwaysSlot *po_Shared, unsigned long ulRank)
+extern "C" void NET_fn_vDeleteAlways(CAlwaysSlot *po_Shared, unsigned int ulRank)
 {
     if (po_Shared)
     {
@@ -358,7 +358,7 @@ extern "C" void NET_fn_vDeleteAlways(CAlwaysSlot *po_Shared, unsigned long ulRan
 }
 
 /* 0x0049C840 */
-extern "C" long NET_fn_lWasUpdated(HIE_tdstSuperObject *hPerso)
+extern "C" int NET_fn_lWasUpdated(HIE_tdstSuperObject *hPerso)
 {
     CPersoSlot *po_Shared = M_poGetShared(hPerso);
 
@@ -373,7 +373,7 @@ extern "C" long NET_fn_lWasUpdated(HIE_tdstSuperObject *hPerso)
 }
 
 /* 0x0049C870 */
-extern "C" long NET_fn_lWasVarUpdated(HIE_tdstSuperObject *hPerso, long lVarId)
+extern "C" int NET_fn_lWasVarUpdated(HIE_tdstSuperObject *hPerso, int lVarId)
 {
     CPersoSlot *po_Shared = M_poGetShared(hPerso);
 
@@ -401,7 +401,7 @@ extern "C" void NET_fn_vGiveUpOwnership(HIE_tdstSuperObject *hPerso)
 }
 
 /* 0x0049C8E0 */
-extern "C" long NET_fn_lGetCreationTime(HIE_tdstSuperObject *hPerso)
+extern "C" int NET_fn_lGetCreationTime(HIE_tdstSuperObject *hPerso)
 {
     CPersoSlot *po_Shared = M_poGetShared(hPerso);
 
@@ -411,7 +411,7 @@ extern "C" long NET_fn_lGetCreationTime(HIE_tdstSuperObject *hPerso)
 }
 
 /* 0x0049C900 */
-extern "C" long NET_fn_lGetCurrentTime(void)
+extern "C" int NET_fn_lGetCurrentTime(void)
 {
     if (NET_g_poSession)
         return NET_g_poSession->fv_lGetTime();
@@ -427,14 +427,14 @@ extern "C" void NET_fn_vSendChatText(char *szText)
 }
 
 /* 0x0049C940 */
-extern "C" void NET_fn_vInitPerso(HIE_tdstSuperObject *hPerso, long bAlways)
+extern "C" void NET_fn_vInitPerso(HIE_tdstSuperObject *hPerso, int bAlways)
 {
     if (NET_g_poSession && NET_g_poPersoPort)
         NET_g_poPersoPort->fn_vInitPerso(hPerso, bAlways != 0);
 }
 
 /* 0x0049C970 */
-extern "C" long NET_fn_lGetSessionState(void)
+extern "C" int NET_fn_lGetSessionState(void)
 {
     if (NET_g_poSession)
         return NET_g_poSession->m_iState;
@@ -442,7 +442,7 @@ extern "C" long NET_fn_lGetSessionState(void)
 }
 
 /* 0x0049C980 */
-extern "C" long NET_fn_lGetAveragePing(void)
+extern "C" int NET_fn_lGetAveragePing(void)
 {
     if (NET_g_poSession)
         return NET_g_poSession->fv_lGetPing();
@@ -452,7 +452,7 @@ extern "C" long NET_fn_lGetAveragePing(void)
 /* 0x0049C9A0 */
 extern "C" char NET_fn_cIsPlayerConnected(unsigned char ucPlayer)
 {
-    long lPlayer = NET_fn_lGetClientOfPlayer(ucPlayer);
+    int lPlayer = NET_fn_lGetClientOfPlayer(ucPlayer);
 
     if (!lPlayer)
         return 0;
@@ -462,7 +462,7 @@ extern "C" char NET_fn_cIsPlayerConnected(unsigned char ucPlayer)
 }
 
 /* 0x0049C9F0 */
-extern "C" long NET_fn_lGetClientOfPlayer(long lPlayer)
+extern "C" int NET_fn_lGetClientOfPlayer(int lPlayer)
 {
     if (!NET_g_poSession)
         return 0;
@@ -477,7 +477,7 @@ extern "C" char *NET_fn_szGetPlayerName(unsigned char ucPlayer)
     if (!NET_g_poSession)
         return "< Unknown >";
 
-    long lPlayer = NET_fn_lGetClientOfPlayer(ucPlayer);
+    int lPlayer = NET_fn_lGetClientOfPlayer(ucPlayer);
 
     if (!lPlayer)
         return "< Unknown >";
@@ -495,7 +495,7 @@ extern "C" char *NET_fn_szGetPlayerName(unsigned char ucPlayer)
 }
 
 /* 0x0049CAB0 */
-extern "C" long NET_fn_lGetMaxPlayers(void)
+extern "C" int NET_fn_lGetMaxPlayers(void)
 {
     if (NET_fn_poGetOptions())
         return NET_fn_poGetOptions()->fn_cGetMaxPlayers();

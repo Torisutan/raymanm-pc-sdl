@@ -2,36 +2,36 @@
 #include "NET/netplayers.hpp"
 
 /* 0x0054DA70 */
-void CClient::fn_vSetNumbers(unsigned long ulClient, unsigned long ulPlayer)
+void CClient::fn_vSetNumbers(unsigned int ulClient, unsigned int ulPlayer)
 {
     m_ulClient = ulClient;
     m_ulPlayer = ulPlayer;
 }
 
 /* 0x0054DA90 */
-void CSession::fv_vAddClient(unsigned long ulPlayer, const char *szName)
+void CSession::fv_vAddClient(unsigned int ulPlayer, const char *szName)
 {
     CClient *po_Player = fv_poNewClient(ulPlayer, szName);
 
-    if (!m_oClients.insert(std::pair<const unsigned long, CClient *>(ulPlayer, po_Player)).second)
+    if (!m_oClients.insert(std::pair<const unsigned int, CClient *>(ulPlayer, po_Player)).second)
         delete po_Player;
 }
 
 /* 0x0054DBD0 */
-CClient *CSession::fv_poNewClient(unsigned long ulPlayer, const char *szName)
+CClient *CSession::fv_poNewClient(unsigned int ulPlayer, const char *szName)
 {
     return new CClient(szName);
 }
 
 /* 0x0054DCB0 */
-long CSession::fv_lGetRank(unsigned long ulPlayer)
+int CSession::fv_lGetRank(unsigned int ulPlayer)
 {
-    CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
+    CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
 
     if (oIt == m_oClients.end())
         NET_fn_vThrowError("Client invalid or disconnected");
-    CNetMap<unsigned long, CClient *>::iterator oFirst = m_oClients.begin();
-    long lNb = 0;
+    CNetMap<unsigned int, CClient *>::iterator oFirst = m_oClients.begin();
+    int lNb = 0;
 
     while (oFirst != oIt)
     {
@@ -42,9 +42,9 @@ long CSession::fv_lGetRank(unsigned long ulPlayer)
 }
 
 /* 0x0054DD10 */
-bool CSession::fv_bIsConnected(unsigned long ulPlayer)
+bool CSession::fv_bIsConnected(unsigned int ulPlayer)
 {
-    CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
+    CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
 
     if (oIt == m_oClients.end())
         return false;
@@ -52,9 +52,9 @@ bool CSession::fv_bIsConnected(unsigned long ulPlayer)
 }
 
 /* 0x0054DD50 */
-CClient *CSession::fv_poGetClient(unsigned long ulPlayer)
+CClient *CSession::fv_poGetClient(unsigned int ulPlayer)
 {
-    CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
+    CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
 
     if (oIt == m_oClients.end())
         NET_fn_vThrowError("Client invalid or disconnected");
@@ -62,22 +62,22 @@ CClient *CSession::fv_poGetClient(unsigned long ulPlayer)
 }
 
 /* 0x0054DDA0 */
-long CSession::fv_lGetPlayerID(void)
+int CSession::fv_lGetPlayerID(void)
 {
     return m_ulPlayerID;
 }
 
-void CSession::fv_vSetPlayerID(unsigned long ulPlayer)
+void CSession::fv_vSetPlayerID(unsigned int ulPlayer)
 {
     m_ulPlayerID = ulPlayer;
 }
 
 /* 0x0054DDB0 */
-long CSession::fv_lGetPlayerOfClient(unsigned long ulPlayer)
+int CSession::fv_lGetPlayerOfClient(unsigned int ulPlayer)
 {
     if (ulPlayer != 0xFF)
     {
-        for (CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
+        for (CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
         {
             if ((*oIt).first == ulPlayer)
                 return (*oIt).second->m_ulPlayer;
@@ -88,9 +88,9 @@ long CSession::fv_lGetPlayerOfClient(unsigned long ulPlayer)
 }
 
 /* 0x0054DE10 */
-long CSession::fv_lGetClientOfPlayer(unsigned long ulPlayer)
+int CSession::fv_lGetClientOfPlayer(unsigned int ulPlayer)
 {
-    for (CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
+    for (CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
     {
         if ((*oIt).second->m_ulPlayer == ulPlayer)
             return (*oIt).first;
@@ -99,9 +99,9 @@ long CSession::fv_lGetClientOfPlayer(unsigned long ulPlayer)
 }
 
 /* 0x0054DE60 */
-void CSession::fv_vRemoveClient(unsigned long ulPlayer)
+void CSession::fv_vRemoveClient(unsigned int ulPlayer)
 {
-    CNetMap<unsigned long, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
+    CNetMap<unsigned int, CClient *>::iterator oIt = m_oClients.find(ulPlayer);
 
     if (oIt != m_oClients.end())
     {
@@ -129,12 +129,12 @@ CSession::~CSession()
 }
 
 /* 0x0054E150 */
-void CSession::fn_vAddNumberedClient(unsigned long ulClient, unsigned long ulPlayer, const char *szName)
+void CSession::fn_vAddNumberedClient(unsigned int ulClient, unsigned int ulPlayer, const char *szName)
 {
     CClient *po_Player = fv_poNewClient(ulClient, szName);
 
     po_Player->fn_vSetNumbers(ulClient, ulPlayer);
-    if (!m_oClients.insert(std::pair<const unsigned long, CClient *>(ulClient, po_Player)).second)
+    if (!m_oClients.insert(std::pair<const unsigned int, CClient *>(ulClient, po_Player)).second)
         delete po_Player;
 }
 
@@ -191,13 +191,13 @@ void CSession::fv_vClear(void)
 }
 
 /* 0x0054E480 */
-void CSession::fv_vUpdate(unsigned long ulTime, bool bSend)
+void CSession::fv_vUpdate(unsigned int ulTime, bool bSend)
 {
     m_poWay->fv_vUpdate();
 }
 
 /* 0x0054E4A0 */
-void CWay::fn_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
+void CWay::fn_vReceive(unsigned int ulPlayer, CBitReader *po_Bits)
 {
     try
     {

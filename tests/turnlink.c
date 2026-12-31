@@ -92,7 +92,7 @@ int main(int argc, char **argv)
     SDL_AtomicInt *p_stInTurn;
     tdhSocket      hSocket;
     int            iOwn, iOther, bThere = 1;
-    unsigned long  ulWait;
+    unsigned int   ulWait;
 
     if (argc < 4)
         fn_vFail("GROUP INSTANCE PORT [ADDRESS]");

@@ -66,7 +66,7 @@ static void fn_vLoadAnimatedTextureNode(void *_p_vObject, MNC_tdxAddress _xAddre
 static void fn_vLoadMaterial(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct GLI_tdstMaterial_ *p_stMaterial = (struct GLI_tdstMaterial_ *)_p_vObject;
-    long i;
+    int i;
 
     p_stMaterial->ulMaterialType = MNC_fn_ulRead(_xAddress + 0x00);
     MNC_fn_vReadFloats(&p_stMaterial->stAmbient, _xAddress + 0x04, 4);
@@ -197,7 +197,7 @@ static void fn_vLoadVisualSet(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct GEO_tdstVisualSet_ *p_stVisualSet = (struct GEO_tdstVisualSet_ *)_p_vObject;
     MNC_tdxAddress xList;
-    long i;
+    int i;
 
     p_stVisualSet->xLastDistance = MNC_fn_xRead(_xAddress + 0x00);
     p_stVisualSet->xNbLodDefinitions = (short)MNC_fn_uwRead(_xAddress + 0x04);

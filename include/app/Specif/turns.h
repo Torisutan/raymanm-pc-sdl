@@ -7,9 +7,9 @@
 #define REGRESS_C_iMaxNet   4
 
 /* a turn for each instance of the group, and a number all of them share, 0 at first. NULL: failed */
-SDL_AtomicInt *REGRESS_fn_p_stOpenTurns(unsigned long ulGroup, int iNbNet);
+SDL_AtomicInt *REGRESS_fn_p_stOpenTurns(unsigned int ulGroup, int iNbNet);
 void REGRESS_fn_vGiveTurn(int iNet);
-int  REGRESS_fn_bWaitTurn(int iNet, unsigned long ulMilliseconds);
+int  REGRESS_fn_bWaitTurn(int iNet, unsigned int ulMilliseconds);
 /* the program ends at once, without a goodbye to the other instances */
 void REGRESS_fn_vDie(void);
 

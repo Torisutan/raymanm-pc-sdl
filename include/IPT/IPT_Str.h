@@ -30,7 +30,7 @@ union tdu_KeyWordElementUnion_
  signed short swKey;
  signed short swKeyWord;
  IPT_tdxHandleToEntryElement hEntryElement;
- unsigned long ulNumberOfSequence;
+ unsigned int ulNumberOfSequence;
 };
 
 typedef struct IPT_tdstKeyWordElement_
@@ -45,12 +45,12 @@ typedef struct IPT_tdstKeyWordElement_
 
 typedef struct IPT_tdstEntryElement_
 {
- unsigned long ulNumberOfKeyWordElement;
+ unsigned int ulNumberOfKeyWordElement;
  struct IPT_tdstKeyWordElement_ *d_stKeyWordElementArray;
 
  char *p_szActionName;
  char *p_szEntryName;
- signed long lState;
+ signed int lState;
  MTH_tdxReal	xAnalogicValue;
  unsigned char bIsActivate;
  unsigned char pc_bSaveInOptions;
@@ -64,7 +64,7 @@ typedef struct IPT_tdstPadReadingOutput_
  MTH_tdxReal xAnalogForce;
  MTH_tdxReal xTrueAnalogForce;
  MTH_tdxReal xRotationAngle;
- long lSector;
+ int lSector;
 } IPT_tdstPadReadingOutput;
 
 #define IPT_C_NumberOfPadAndJoyCounter 76
@@ -90,8 +90,8 @@ typedef struct IPT_tdstDevice_
  struct IPT_tdstEntryElement_ *hKeyRight;
  struct IPT_tdstEntryElement_ *hKeySpeedUp;
  unsigned char bCancelKeyboardInertia;
- long hJoystickButtons[16];
- long hKeyButtons[16];
+ int hJoystickButtons[16];
+ int hKeyButtons[16];
  IPT_tdstPadReadingOutput stPadReadingOutput;
 } IPT_tdstDevice;
 
@@ -112,9 +112,9 @@ typedef struct IPT_tdstInput_
  unsigned char p_ucKeyboardCounter[256];
  unsigned char ucKeyboardType;
  unsigned char p_ucMouseButtonsCounter[9];
- unsigned long ulNumberOfEntryElement;
+ unsigned int ulNumberOfEntryElement;
  struct IPT_tdstEntryElement_ *d_stEntryElementArray;
- unsigned long ulNumberOfCommandElement;
+ unsigned int ulNumberOfCommandElement;
  struct IPT_tdstCommandElement_ *d_stCommandElementArray;
  short sEventHistoricSize;
  IPT_tdxHandleToHistoricElement hEventHistoric;
@@ -123,7 +123,7 @@ typedef struct IPT_tdstInput_
  char szInternLineCommand[78];
  char szSearchedLineCommand[78];
  char szLastLineCommand[10][78];
- long lIndexInHistoricCommand;
+ int lIndexInHistoricCommand;
  struct IPT_tdstCommandElement_ *hSearchedCommand;
  struct IPT_tdstEntryElement_ *hSwapCommandMode;
  struct IPT_tdstEntryElement_ *hClearCommandMode;

@@ -11,7 +11,7 @@ void NET_fn_vThrowErrorNumber(int iError)
 }
 
 /* 0x00548520 */
-CClientWay::CClientWay(const char *szAddress, unsigned long ulPort, const char *szName) : m_ulAdmin(0), m_ulPort(ulPort)
+CClientWay::CClientWay(const char *szAddress, unsigned int ulPort, const char *szName) : m_ulAdmin(0), m_ulPort(ulPort)
 {
     gs_poClientWay = this;
     m_oAddress = szAddress;
@@ -116,7 +116,7 @@ void CClientWay::fv_vConnectionLost(void)
 }
 
 /* 0x005489F0 */
-void CClientWay::fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
+void CClientWay::fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucData, unsigned int ulNbBytes)
 {
     CBitReader oBits(p_ucData, ulNbBytes);
 

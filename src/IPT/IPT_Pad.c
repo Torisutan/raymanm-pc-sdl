@@ -7,7 +7,7 @@
 unsigned char IPT_fn_ucGetFirstValidJoystick(void)
 {
     unsigned char ucReturn = 0xff;
-    unsigned long i;
+    unsigned int i;
 
     for (i = IPT_E_Pad00DeviceEvent; i <= IPT_E_Pad15DeviceEvent && ucReturn == 0xff; i++)
         if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == IPT_C_ActivateDevice)
@@ -114,7 +114,7 @@ void IPT_fn_vSetCenterForPadNumber(unsigned char ucPadNumber, signed char cJoyst
 }
 
 /* 0x00521410 */
-void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector, short wHorizontalAxis, short wVerticalAxis, float xAnalogForce, float xTrueAnalogForce, float xRotationAngle, long lSector)
+void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector, short wHorizontalAxis, short wVerticalAxis, float xAnalogForce, float xTrueAnalogForce, float xRotationAngle, int lSector)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector = *p_stGlobalVector;
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis = wHorizontalAxis;
@@ -126,7 +126,7 @@ void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, MTH3D_tdst
 }
 
 /* 0x00521490 */
-void IPT_fn_vGetAllOutputValueForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector *p_stGlobalVector, short *p_wHorizontalAxis, short *p_wVerticalAxis, float *p_xAnalogForce, float *p_xTrueAnalogForce, float *p_xRotationAngle, long *p_lSector)
+void IPT_fn_vGetAllOutputValueForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector *p_stGlobalVector, short *p_wHorizontalAxis, short *p_wVerticalAxis, float *p_xAnalogForce, float *p_xTrueAnalogForce, float *p_xRotationAngle, int *p_lSector)
 {
     *p_stGlobalVector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector;
     *p_wHorizontalAxis = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis;

@@ -6,10 +6,10 @@
 #define  fn_wTimerReleaseEvents()
 
 void            fn_vTimerGetCounter( short, stTimerCount *);
-unsigned long   fn_ulTimerTickPerSecond(short);
+unsigned int    fn_ulTimerTickPerSecond(short);
 
-unsigned long fn_ulTimerEventTickPerSecond(short);
+unsigned int fn_ulTimerEventTickPerSecond(short);
 
-void fn_vTimerWait(unsigned long);
+void fn_vTimerWait(unsigned int);
 
 #endif

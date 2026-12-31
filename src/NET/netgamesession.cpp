@@ -115,8 +115,8 @@ bool clOnlineSession::fn_bArenaRemovedEvent(void)
 /* 0x004A6D90 */
 bool clOnlineSession::fn_bSendNetwork(int iId)
 {
-    unsigned long ulMask = 0;
-    unsigned long ulAddress = 0;
+    unsigned int ulMask = 0;
+    unsigned int  ulAddress = 0;
     clDataList    oList;
 
     NET_fn_bGetNetwork(&ulAddress, &ulMask);

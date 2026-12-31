@@ -5,10 +5,10 @@
 
 struct FIL_tdstFileInConcatFile_;
 
-long fn_lCheckForFileinAVI(FILE *pFile,
+int fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension);
 
-unsigned long FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile);
+unsigned int FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile);
 
 #endif

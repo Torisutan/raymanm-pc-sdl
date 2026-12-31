@@ -51,7 +51,7 @@ void GLI_fn_vGetPixelFormatOfSurface(GLI_tdstSurface *p_stSurface, GLD_tdstPixel
 }
 
 /* 0x004241C0 */
-void GLI_fn_vBlitSurfaceForBlitInBackBuffer(GLI_tdstSurface *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
+void GLI_fn_vBlitSurfaceForBlitInBackBuffer(GLI_tdstSurface *p_stSurface, int lWidth, int lHeight, int lLeft, int lTop, int lRight, int lBottom, int lParam)
 {
     GLI_fn_vBlitToTarget(p_stSurface, lLeft, lTop, lRight - lLeft, lBottom - lTop);
 }
@@ -88,14 +88,14 @@ void GLI_fn_vCreateBlitTexture(void)
 
 /* the texture for a video; NULL when it is too large */
 /* 0x004243D0 */
-void GLI_fn_vGetBlitTexture(void **_pp_vTexture, unsigned long ulWidth, unsigned long ulHeight)
+void GLI_fn_vGetBlitTexture(void **_pp_vTexture, unsigned int ulWidth, unsigned int ulHeight)
 {
     if (ulWidth <= 512 && ulHeight <= 512)
         *_pp_vTexture = GLI_g_p_stBlitTexture->p_stSpecParam;
 }
 
 /* 0x004245A0 */
-void GLI_fn_vDrawBlitTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom)
+void GLI_fn_vDrawBlitTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulLeft, unsigned int ulTop, unsigned int ulRight, unsigned int ulBottom)
 {
     GLD_tdstViewportAttributes stViewAttrib;
 
@@ -134,9 +134,9 @@ GLI_tdstTexture *GLI_fn_p_stGetRenderingTexture(void)
 }
 
 /* 0x00424AA0 */
-void GLI_fn_vConvert24bTo32b(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight)
+void GLI_fn_vConvert24bTo32b(unsigned char *p_ucDst, unsigned char *p_ucSrc, int lWidth, int lHeight)
 {
-    long lNbPixels;
+    int lNbPixels;
 
     for (lNbPixels = lWidth * lHeight; lNbPixels > 0; lNbPixels--)
     {
@@ -148,7 +148,7 @@ void GLI_fn_vConvert24bTo32b(unsigned char *p_ucDst, unsigned char *p_ucSrc, lon
 }
 
 /* 0x00424B50 */
-int GLI_fn_bSnapShotOfViewport(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+int GLI_fn_bSnapShotOfViewport(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer)
 {
     return GLI_fn_bGetPictureOfScreen(ulWidth, ulHeight, p_ucBuffer);
 }
@@ -180,7 +180,7 @@ void GLI_fn_vReleaseRenderingTexture(void)
 }
 
 /* 0x00423F90 */
-unsigned char GLI_fn_ucCreateSurfaceForBlit(GLI_tdstSurface **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted)
+unsigned char GLI_fn_ucCreateSurfaceForBlit(GLI_tdstSurface **pp_stSurface, int lWidth, int lHeight, unsigned char ucBitsPerPixelWanted)
 {
     unsigned char ucBitsPerPixel = ucBitsPerPixelWanted == 16 ? 16 : 32;
 

@@ -4,8 +4,8 @@
 #include "HIE/HieSpObj.h"
 #include "AI/StrIntel.h"
 
-extern long AI_PAD_lCurYValue;
+extern int AI_PAD_lCurYValue;
 
-extern long AI_PAD_lCurXValue;
+extern int AI_PAD_lCurXValue;
 
 #endif

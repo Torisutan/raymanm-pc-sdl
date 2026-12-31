@@ -7,7 +7,7 @@
 class CClientWay : public CWay
 {
 public:
-    CClientWay(const char *szAddress, unsigned long ulPort, const char *szName);
+    CClientWay(const char *szAddress, unsigned int ulPort, const char *szName);
     virtual ~CClientWay();
     virtual void fv_vOpen(CSession *po_Session);
     virtual void fv_vClose(void);
@@ -21,10 +21,10 @@ public:
     virtual void fv_vClientJoined(unsigned short uwPlayer, const char *szName);
     virtual void fv_vClientLeft(unsigned short uwPlayer);
     virtual void fv_vConnectionLost(void);
-    virtual void fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes);
-    unsigned long m_ulAdmin;
+    virtual void fv_vDataReceived(unsigned short uwPlayer, unsigned char *p_ucData, unsigned int ulNbBytes);
+    unsigned int  m_ulAdmin;
     tdNetString   m_oAddress;
-    unsigned long m_ulPort;
+    unsigned int  m_ulPort;
 };
 
 #endif

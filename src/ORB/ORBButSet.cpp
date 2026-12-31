@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x00553C10 */
-CORBButtonSet::CORBButtonSet(long lId, long lDisc)
+CORBButtonSet::CORBButtonSet(int lId, int lDisc)
 {
     m_lId = lId;
     m_lDisc = lDisc;
@@ -20,7 +20,7 @@ CORBButtonSet::~CORBButtonSet()
 }
 
 /* 0x00553D90 */
-CORBButton *CORBButtonSet::fn_poAddButton(long lId)
+CORBButton *CORBButtonSet::fn_poAddButton(int lId)
 {
     CUnknownList<CORBButton *>::iterator oEnd = m_oButtons.end();
     CUnknownList<CORBButton *>::iterator oIt = std::find_if(m_oButtons.begin(), oEnd, CORBSameId(lId));
@@ -37,7 +37,7 @@ CORBButton *CORBButtonSet::fn_poAddButton(long lId)
 }
 
 /* 0x00553EA0 */
-bool CORBButtonSet::fn_bRemoveButton(long lId)
+bool CORBButtonSet::fn_bRemoveButton(int lId)
 {
     CUnknownList<CORBButton *>::iterator oEnd = m_oButtons.end();
     CUnknownList<CORBButton *>::iterator oIt = std::find_if(m_oButtons.begin(), oEnd, CORBSameId(lId));

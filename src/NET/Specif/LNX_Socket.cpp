@@ -29,7 +29,7 @@ int NET_fn_iCloseSocket(NET_tdhSocket hSocket)
     return close(hSocket);
 }
 
-int NET_fn_iControlSocket(NET_tdhSocket hSocket, long lCommand, unsigned long *p_ulValue)
+int NET_fn_iControlSocket(NET_tdhSocket hSocket, int lCommand, unsigned int *p_ulValue)
 {
     int iValue = (int)*p_ulValue;
     int iResult = ioctl(hSocket, lCommand, &iValue);
@@ -74,12 +74,12 @@ int NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax)
     return iNb;
 }
 
-int NET_fn_iPing(unsigned long ulAddress, unsigned long ulTimeout)
+int NET_fn_iPing(unsigned int ulAddress, unsigned int ulTimeout)
 {
     struct sockaddr_in stAddress;
     struct icmphdr     stEcho;
     struct pollfd      stPoll;
-    unsigned long      ulStart;
+    unsigned int       ulStart;
     int                iResult = -2;
 
     stPoll.fd = socket(AF_INET, SOCK_DGRAM, IPPROTO_ICMP);

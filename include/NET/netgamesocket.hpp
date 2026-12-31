@@ -24,7 +24,7 @@ public:
     virtual bool fv_bGetLocal(tString &r_oAddress, unsigned short *p_uwPort);
     virtual bool fv_bGetOption(int iLevel, int iName, char *p_cValue, int *p_iSize);
     virtual bool fv_bSetOption(int iLevel, int iName, const char *p_cValue, int iSize);
-    virtual bool fv_bControl(long lCommand, unsigned long *p_ulValue);
+    virtual bool fv_bControl(int lCommand, unsigned int *p_ulValue);
     virtual bool fv_bClose(void);
     virtual int  fv_iGetError(void) { return m_iError; }
     bool fn_bSetSocket(NET_tdhSocket hSocket);
@@ -45,8 +45,8 @@ public:
     bool  fn_bConnect(const char *szAddress, unsigned short uwPort);
     bool  fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort, const char *szOwnAddress);
     bool  fn_bClose(void);
-    bool  fn_bSend(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort);
-    char *fn_p_cReceive(unsigned long *p_ulAddress, unsigned short *p_uwPort, int *p_iSize);
+    bool  fn_bSend(const char *p_cData, int iSize, unsigned int ulAddress, unsigned short uwPort);
+    char *fn_p_cReceive(unsigned int *p_ulAddress, unsigned short *p_uwPort, int *p_iSize);
     clInternetSocket   m_oSocket;
     int                m_iState;
     struct sockaddr_in m_stRemote;
@@ -176,9 +176,9 @@ public:
     clTCPClient *fn_poAccept(void);
     bool fn_bClose(void);
     bool fn_bSendByTCP(clMessage *po_Message);
-    bool fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerTime, unsigned long ulAddress, unsigned short uwPort);
+    bool fn_bSendByUDP(clMessage *po_Message, int iTime, int iPeerTime, unsigned int ulAddress, unsigned short uwPort);
     clMessage *fn_poReceiveByTCP(unsigned char *p_ucKind);
-    clMessage *fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime, unsigned long *p_ulAddress, unsigned short *p_uwPort);
+    clMessage *fn_poReceiveByUDP(int *p_iPeerTime, int *p_iOwnTime, unsigned int *p_ulAddress, unsigned short *p_uwPort);
     bool fn_bUpdate(void);
     bool fn_bReadMessages(void);
     bool fn_bWriteMessages(void);
@@ -211,7 +211,7 @@ public:
     clMessage *fn_poReceiveByUDP(int *p_iId);
     clMessage *fn_poReceive(int *p_iId, unsigned char *p_ucWay);
     bool fn_bSendGameMessage(int iId, clGameMessage *po_Message);
-    clConnectElem *fn_poFind(unsigned long ulAddress, unsigned short uwPort);
+    clConnectElem *fn_poFind(unsigned int ulAddress, unsigned short uwPort);
     clConnectSocket *m_poSocket;
     int               m_iKeepAliveTime;
     unsigned char     m_ucSender;

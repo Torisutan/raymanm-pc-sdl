@@ -26,19 +26,19 @@ typedef struct FIL_tdstFileNameList_
 typedef struct FIL_tdstConcatFileElement_
 {
     char *p_szFileName;
-    long lPathNumber;
-    long lOffset;
-    unsigned long ulFileLength;
-    unsigned long ulXorCode;
-    unsigned long ulCheckSum;
+    int lPathNumber;
+    int lOffset;
+    unsigned int ulFileLength;
+    unsigned int ulXorCode;
+    unsigned int ulCheckSum;
 } FIL_tdstConcatFileElement;
 
 typedef struct FIL_tdstConcatFile_
 {
     FILE *p_stFile;
 
-    unsigned long ulNumberOfPath;
-    unsigned long ulNumberOfFile;
+    unsigned int ulNumberOfPath;
+    unsigned int ulNumberOfFile;
     unsigned char bUseXorCode;
     unsigned char bUseCheckSum;
 
@@ -54,24 +54,24 @@ typedef struct FIL_tdstFileInConcatFile_
     unsigned char bUseConcatFile;
     FILE *p_stFile;
 
-    unsigned long ulFileLength;
-    unsigned long ulFileActualSeek;
-    unsigned long ulFileEndSeek;
-    unsigned long ulFileXorCode;
-    unsigned long ulFileCheckSum;
+    unsigned int ulFileLength;
+    unsigned int ulFileActualSeek;
+    unsigned int ulFileEndSeek;
+    unsigned int ulFileXorCode;
+    unsigned int ulFileCheckSum;
 
-    unsigned long ulCacheSeek;
-    unsigned long ulCacheSize;
-    unsigned long ulCacheCheckSum;
+    unsigned int ulCacheSeek;
+    unsigned int ulCacheSize;
+    unsigned int ulCacheCheckSum;
     unsigned char *p_ucCache;
 } FIL_tdstFileInConcatFile;
 
 typedef struct FIL_tdstFileHeader_
 {
-    unsigned long	ulWidth;
-    unsigned long	ulHeight;
-    unsigned long	ulImageSize;
-    long			lChromakeyIndex;
+    unsigned int	ulWidth;
+    unsigned int	ulHeight;
+    unsigned int	ulImageSize;
+    int			lChromakeyIndex;
     unsigned short	uwNbColorInPalette;
     unsigned char	ucBpcInPalette;
     unsigned char	ucBpp;
@@ -87,9 +87,9 @@ typedef struct FIL_tdstFileHeader_
 
 typedef struct FIL_tdstRealGFFileHeader_
 {
-    unsigned long ulFormat;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
+    unsigned int ulFormat;
+    unsigned int ulWidth;
+    unsigned int ulHeight;
     unsigned char ucBpp;
     unsigned char ucRLECode;
 } FIL_tdstRealGFFileHeader;
@@ -101,30 +101,30 @@ typedef struct FIL_tdstGF_
  unsigned char *p_ucBitMap;
  unsigned char  ucNbLevels;
  unsigned char  ucBytesPerPixel;
- long           lWidth;
- long           lHeight;
- long           lFormat;
+ int            lWidth;
+ int            lHeight;
+ int            lFormat;
 } FIL_tdstGF;
 
 void FIL_fn_vFirstInit(void);
 
-unsigned long FIL_fn_ulGetFileSize(char *_szFileName);
+unsigned int FIL_fn_ulGetFileSize(char *_szFileName);
 FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned char bFolders);
 void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList);
 void FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement);
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
 unsigned char FIL_fn_bValidatePath(char *_p_szFileName);
 
-FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles);
+FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned int ulNumberOfPath,unsigned int ulNumberOfFiles);
 void fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile);
-unsigned char FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,unsigned long ulPathNumber,char *p_szPathName);
-unsigned char FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,unsigned long ulFileNumber,char *p_szFileName);
-void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,FIL_tdxHandleToConcatFile hConcatFile,unsigned long ulIndex);
+unsigned char FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,unsigned int ulPathNumber,char *p_szPathName);
+unsigned char FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,unsigned int ulFileNumber,char *p_szFileName);
+void FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,FIL_tdxHandleToConcatFile hConcatFile,unsigned int ulIndex);
 FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename);
 void FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile);
 FIL_tdxHandleToFileInConcatFile FIL_fn_hOpenFileInConcatFile(FIL_tdxHandleToConcatFile hConcatFile,char *p_szPath,char *p_szFilename);
 void FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile);
-long FIL_fn_lReadFileInConcatFile(void *p_vBuffer,long lSize,long lNumber,FIL_tdxHandleToFileInConcatFile hHandleToFile);
+int FIL_fn_lReadFileInConcatFile(void *p_vBuffer,int lSize,int lNumber,FIL_tdxHandleToFileInConcatFile hHandleToFile);
 
 void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *_p_stGF);
 

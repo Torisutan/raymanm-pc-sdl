@@ -19,7 +19,7 @@ static char *gs_szNoCommand = "";
 /* 0x00406820 */
 void IPT_fn_vClearCommandLines(void)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < IPT_C_lCommandLineHistoric; i++)
         IPT_g_hInputStructure.szLastLineCommand[i][0] = 0;
@@ -109,10 +109,10 @@ char *IPT_fn_szCommandLineAllParameters(void)
 }
 
 /* 0x004069D0 */
-char *IPT_fn_szCommandLineAllParametersFrom(unsigned long ulParameter)
+char *IPT_fn_szCommandLineAllParametersFrom(unsigned int ulParameter)
 {
     char         *szParameters = gs_szCommandLineAllParameters;
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < ulParameter; i++)
         szParameters = strchr(szParameters, ' ') + 1;
@@ -120,7 +120,7 @@ char *IPT_fn_szCommandLineAllParametersFrom(unsigned long ulParameter)
 }
 
 /* 0x00406A00 */
-char *IPT_fn_szCommandLineParameter(long lParameter)
+char *IPT_fn_szCommandLineParameter(int lParameter)
 {
     return gs_a_szCommandLineParameter[lParameter];
 }
@@ -134,14 +134,14 @@ unsigned char IPT_fn_ucCommandLineNumberOfParameters(void)
 /* 0x00406A30 */
 void IPT_fn_vCleanString(char *szString)
 {
-    long i;
+    int i;
 
     SDL_strupr(szString);
     while (szString[0] == ' ')
         strcpy(szString, szString + 1);
     while (szString[strlen(szString) - 1] == ' ')
         szString[strlen(szString) - 1] = 0;
-    for (i = 0; i < (long)strlen(szString) - 1; i++)
+    for (i = 0; i < (int)strlen(szString) - 1; i++)
         if (szString[i] == ' ' && szString[i + 1] == ' ')
         {
             strcpy(&szString[i], &szString[i + 1]);
@@ -153,7 +153,7 @@ void IPT_fn_vCleanString(char *szString)
 char IPT_fn_cSearchCommandInCommandList(void)
 {
     char          cReturn = -1;
-    unsigned long i;
+    unsigned int  i;
 
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
         if (strcmp(IPT_fn_szCommandLineAction(), IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommand) == 0)
@@ -176,7 +176,7 @@ void IPT_fn_vSearchValidCommandByLetters(void)
     struct IPT_tdstCommandElement_ *hCommand;
     unsigned char bBegin = 0;
     unsigned char bFound = 0;
-    unsigned long i;
+    unsigned int i;
 
     if (IPT_g_hInputStructure.hSearchedCommand == NULL)
     {
@@ -203,13 +203,13 @@ void IPT_fn_vSearchValidCommandByLetters(void)
 }
 
 /* 0x00406DE0 */
-unsigned long IPT_fn_ulGetNumberOfCommand(void)
+unsigned int IPT_fn_ulGetNumberOfCommand(void)
 {
     return IPT_g_hInputStructure.ulNumberOfCommandElement;
 }
 
 /* 0x00406DF0 */
-void IPT_fn_vGetCommandeSyntaxe(unsigned long ulCommand, char **p_szCommand, long *p_lParamMin, long *p_lParamMax, char **p_szHelpLine)
+void IPT_fn_vGetCommandeSyntaxe(unsigned int ulCommand, char **p_szCommand, int *p_lParamMin, int *p_lParamMax, char **p_szHelpLine)
 {
     IPT_tdstCommandElement *hCommand = &IPT_g_hInputStructure.d_stCommandElementArray[ulCommand];
 
@@ -222,7 +222,7 @@ void IPT_fn_vGetCommandeSyntaxe(unsigned long ulCommand, char **p_szCommand, lon
 /* 0x004067E0 */
 void IPT_fn_vInitCommandLines(void)
 {
-    unsigned long i;
+    unsigned int i;
 
     IPT_g_hInputStructure.szLineCommand[0] = 0;
     IPT_g_hInputStructure.szInternLineCommand[0] = 0;
@@ -289,7 +289,7 @@ char *IPT_fn_szFindNextCommandInHistoric(void)
 /* 0x00406C80 */
 void IPT_fn_vAddCommandLineInHistoric(char *szCommand)
 {
-    unsigned long i;
+    unsigned int i;
 
     IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
     for (i = IPT_C_lCommandLineHistoric - 2; i >= 1; i--)
@@ -304,7 +304,7 @@ char IPT_fn_cReadCommand(void)
     INO_tdstKeyboardState *p_stState;
     char                  cReturn = 0;
     char                  cKey;
-    unsigned long         i;
+    unsigned int          i;
 
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice && INO_M_wReadDevice(hDevice))
     {

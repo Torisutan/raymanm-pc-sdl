@@ -9,7 +9,7 @@
 #define C_TypeOfAction			struct tdstState_ *
 #define C_SizeOfAction			(sizeof(C_TypeOfAction))
 
-#define C_TypeOfText			long
+#define C_TypeOfText			int
 #define C_SizeOfText			(sizeof(C_TypeOfText))
 
 #define C_TypeOfBoolean			char
@@ -27,10 +27,10 @@
 #define C_TypeOf0To65535		unsigned short
 #define C_SizeOf0To65535		(sizeof (C_TypeOf0To65535))
 
-#define C_TypeOfInteger			long
+#define C_TypeOfInteger			int
 #define C_SizeOfInteger			(sizeof (C_TypeOfInteger))
 
-#define C_TypeOfPositiveInteger	unsigned long
+#define C_TypeOfPositiveInteger	unsigned int
 #define C_SizeOfPositiveInteger	(sizeof (C_TypeOfInteger))
 
 #define C_TypeOfFloat			MTH_tdxReal
@@ -57,7 +57,7 @@
 #define C_TypeOfGameMaterial	struct GMT_tdstGameMaterial_ *
 #define C_SizeOfGameMaterial	(sizeof(C_TypeOfGameMaterial))
 
-#define C_TypeOfCaps		unsigned long
+#define C_TypeOfCaps		unsigned int
 #define C_SizeOfCaps		(sizeof (C_TypeOfCaps))
 
 #define C_TypeOfGraph		struct WP_tdstGraph_ *
@@ -67,9 +67,9 @@
 
 typedef struct tdstDsgVarInfo_
 {
-    unsigned long ulOffsetInDsgMem;
+    unsigned int ulOffsetInDsgMem;
     tdeDsgVarTypeId eDsgVarTypeId;
-    unsigned long eSaveType;
+    unsigned int eSaveType;
     tdeObjectTreeInit eInitType;
 } tdstDsgVarInfo;
 
@@ -77,7 +77,7 @@ typedef struct tdstDsgVar_
 {
   char *p_cDsgMemDefaultInit;
   tdstDsgVarInfo *p_stDsgVarInfo;
-  unsigned long ulSize;
+  unsigned int ulSize;
   unsigned char ucNbDsgVar;
 } tdstDsgVar;
 
@@ -115,7 +115,7 @@ typedef struct tdstDsgMem_
 struct AI_tdstMind_;
 struct tdstGetSetParam_;
 
-unsigned long fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
+unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
 
 unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct tdstGetSetParam_ *p_stGetSetParam);
 unsigned char fn_ucGetDsgVar(unsigned char ucId,unsigned char ucIndex,struct AI_tdstMind_ *p_stPerso,struct tdstGetSetParam_ *p_stGetSetParam);

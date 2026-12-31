@@ -7,7 +7,7 @@ extern void *GAM_PC_g_pvGliLoadExit;
 
 typedef struct GAM_PC_tdstMapLinkPos_
 {
-    long                                 lSubMapNumber;
+    int                                  lSubMapNumber;
     struct MAT_tdstTransformation_    *p_stPosition;
     struct GAM_PC_tdstMapLinkPos_       *p_stNext;
 } GAM_PC_tdstMapLinkPos;

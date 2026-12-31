@@ -47,10 +47,10 @@ typedef struct AI_tdstMind_
 	ACP_tdxBool              bDoingIntel;
 
 #ifndef D_THROW_CFAST_AI
-	long						CFast_lCmpMetaAction ;
-	long						CFast_lRfxMetaAction ;
-	long						CFast_lCmpMetaActionForMacro ;
-	long						CFast_lRfxMetaActionForMacro ;
+	int						CFast_lCmpMetaAction ;
+	int						CFast_lRfxMetaAction ;
+	int						CFast_lCmpMetaActionForMacro ;
+	int						CFast_lRfxMetaActionForMacro ;
 #endif
 } AI_tdstMind;
 

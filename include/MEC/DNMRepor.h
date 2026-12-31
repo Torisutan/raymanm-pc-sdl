@@ -10,8 +10,8 @@
 
   typedef struct DNM_stReport
   {
-    unsigned long m_ulPrevSurfaceState;
-    unsigned long m_ulCurrSurfaceState;
+    unsigned int m_ulPrevSurfaceState;
+    unsigned int m_ulCurrSurfaceState;
 
     DNM_tdstObstacle m_stObstacle;
     DNM_tdstObstacle m_stGround;
@@ -30,7 +30,7 @@
 
   typedef struct DNM_stMecReport
   {
-    unsigned long m_ulCurrSurfaceState;
+    unsigned int m_ulCurrSurfaceState;
 
     DNM_tdstMecObstacle m_stObstacle;
     DNM_tdstMecObstacle m_stGround;

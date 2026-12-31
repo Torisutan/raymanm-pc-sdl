@@ -4,7 +4,7 @@
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 #include "GAM/Edition.h"
 
-unsigned long ulFreePlaceInMergeStack = 0;
+unsigned int ulFreePlaceInMergeStack = 0;
 tdstA3dGENERAL_ForTransitions a32_stA3dGENERALTransitionArray[32];
 tdstStackInfos g_tdstStackInfos[100][13];
 void *g_ax_pA3dGENERAL[100];
@@ -38,7 +38,7 @@ tdstPLA_DeformationLink *gp_stDeformations;
 /* 0x00437E60 */
 void fn_vInitStorageBanks(void)
 {
-    long i, j;
+    int i, j;
 
     for (i = 0; i < 100; i++)
     {
@@ -79,7 +79,7 @@ void fn_v_InitInterpol(void)
 }
 
 /* 0x00437F60 */
-void fn_vSetMaxOfStorageBank(long lBank, unsigned short uwType, unsigned long ulNumber)
+void fn_vSetMaxOfStorageBank(int lBank, unsigned short uwType, unsigned int ulNumber)
 {
     if (g_tdstStackInfos[lBank][uwType].ulMaxPos == 0)
         g_tdstStackInfos[lBank][uwType].ulMaxPos = ulNumber;
@@ -88,7 +88,7 @@ void fn_vSetMaxOfStorageBank(long lBank, unsigned short uwType, unsigned long ul
 /* 0x00437F90 */
 void fn_vLockStorageBanks(void)
 {
-    unsigned long i;
+    unsigned int i;
     unsigned short j;
 
     for (i = 1; i < 100; i++)
@@ -100,7 +100,7 @@ void fn_vLockStorageBanks(void)
 /* 0x00437FC0 */
 tdstA3dGENERAL_ForTransitions *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_uwIndex)
 {
-    unsigned long ulTest;
+    unsigned int ulTest;
     int i;
 
     ulTest = 1;

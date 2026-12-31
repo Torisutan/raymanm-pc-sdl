@@ -6,8 +6,8 @@
 GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[HIE_C_lMaxMatrixInStack];
 
 GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix;
-long HIE_g_lNbMatrixInStack = 0;
-long HIE_g_lNbMatrixInCameraStack;
+int HIE_g_lNbMatrixInStack = 0;
+int HIE_g_lNbMatrixInCameraStack;
 
 /* 0x00408E20 */
 void HIE_fn_vCreateMatrixStack(void)

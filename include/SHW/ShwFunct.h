@@ -14,7 +14,7 @@ extern "C" {
 extern void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             HIE_tdxHandleToSuperObject hHandleOfCharacter,
             HIE_tdxHandleToSuperObject _hSprObjSector,
-            long SectorDrawmask
+            int SectorDrawmask
             );
 
 extern void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice, int bMustAlloc);

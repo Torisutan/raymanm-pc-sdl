@@ -28,7 +28,7 @@ extern "C"
 #define C_lFeetCollisionIsOn        8
 #define C_lHeadCollisionIsOn        16
 
-extern long COL_lHaveITakeSThgIntoTheMug (DNM_tdstMecObstacle           _p_stResultObstacle [] ,
+extern int COL_lHaveITakeSThgIntoTheMug (DNM_tdstMecObstacle           _p_stResultObstacle [] ,
                                                      HIE_tdxHandleToSuperObject _p_stSupObj,
 	                                                 POS_tdstCompletePosition * _p_stStartPosition,
 	                                                 POS_tdstCompletePosition * _p_stEndPosition);

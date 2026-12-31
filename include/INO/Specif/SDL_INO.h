@@ -10,7 +10,7 @@
 #define INO_PC_C_lAxisRange              32767
 
 typedef struct INO_stForceFeedBack_ {
-    unsigned long m_ulInUseUntil;           /* 0 = free, 0xFFFFFFFF = no end */
+    unsigned int  m_ulInUseUntil;           /* 0 = free, 0xFFFFFFFF = no end */
     float         m_xFadeInStartValue;
     float         m_xFadeInTime;
     float         m_xConstantValue;
@@ -26,8 +26,8 @@ typedef struct INO_PC_tdstDeviceSlot_ {
     INO_stForceFeedBack  m_stForceFeedBack[INO_PC_C_cNbMaxEffect];
     INO_stForceFeedBack  m_stForceFeedBackPrecreated[INO_PC_C_cNbMaxPrecreatedEffect];
     INO_stForceFeedBack *p_stRunningFFB;    /* one at a time (DIES_SOLO) */
-    unsigned long        ulStartTime;       /* of the running one */
-    unsigned long        ulElapsedTime;
+    unsigned int         ulStartTime;       /* of the running one */
+    unsigned int         ulElapsedTime;
 } INO_PC_tdstDeviceSlot;
 
 extern INO_PC_tdstDeviceSlot INO_PC_g_a_stSlot[INO_C_wNbMaxDevice];

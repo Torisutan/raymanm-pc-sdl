@@ -82,10 +82,10 @@ static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xA
 }
 
 /* a list of faces is their number, then for each the index of its element and its own, one byte below 0x80, else two */
-static long fn_lSizeOfFaceIndexList(MNC_tdxAddress xList)
+static int fn_lSizeOfFaceIndexList(MNC_tdxAddress xList)
 {
-    long lNbIndices = 2 * MNC_fn_uwRead(xList);
-    long lSize = 2;
+    int lNbIndices = 2 * MNC_fn_uwRead(xList);
+    int lSize = 2;
 
     for (; lNbIndices > 0; lNbIndices--)
         lSize += MNC_fn_ucRead(xList + lSize) & 0x80 ? 2 : 1;
@@ -97,7 +97,7 @@ static void fn_vLoadOctreeNode(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct COL_tdstOctreeNode_ *p_stOctreeNode = (struct COL_tdstOctreeNode_ *)_p_vObject;
     MNC_tdxAddress xList;
-    long i;
+    int i;
 
     MNC_fn_vReadFloats(&p_stOctreeNode->stMinPart, _xAddress + 0x00, 3);
     MNC_fn_vReadFloats(&p_stOctreeNode->stMaxPart, _xAddress + 0x0C, 3);
@@ -126,7 +126,7 @@ static void fn_vLoadCollideObject(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct COL_tdstCollideObject_ *p_stCollideObject = (struct COL_tdstCollideObject_ *)_p_vObject;
     MNC_tdxAddress xTypes, xList;
-    long i;
+    int i;
 
     p_stCollideObject->xNbPoints = (short)MNC_fn_uwRead(_xAddress + 0x00);
     p_stCollideObject->xNbElements = (short)MNC_fn_uwRead(_xAddress + 0x02);

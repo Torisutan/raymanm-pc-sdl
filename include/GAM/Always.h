@@ -26,7 +26,7 @@ typedef struct tdstAlwaysModelList_
 
 typedef struct tdstAlways_
 {
-	unsigned long				ulMaxNumberOfAlways;
+	unsigned int				ulMaxNumberOfAlways;
 	LST2_M_DynamicAnchorDeclaration(ALW_tdxHandleToModelList) ALW_h_LstAlwaysModel;
  	HIE_tdxHandleToSuperObject	d_stAlwaysSuperObject;
 	struct tdstEngineObject_	*d_stAlwaysEngineObjectInit;
@@ -55,7 +55,7 @@ void fn_vKillAllAlways();
 void fn_vKillAllAlwaysInNonActiveSectors(void);
 
 extern unsigned char fn_ucIsAlwaysGeneratedByMe( HIE_tdxHandleToSuperObject _hAlways, HIE_tdxHandleToSuperObject _hGenerator );
-extern unsigned long fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdxHandleToSuperObject	_hGenerator);
+extern unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdxHandleToSuperObject	_hGenerator);
 
 void fn_vClearUnusedAlwaysInDemoMode();
 extern tdstAlways g_stAlways;

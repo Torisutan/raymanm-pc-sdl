@@ -6,14 +6,14 @@
 /* a network of this computer; both in network order */
 struct tdstNetwork
 {
-    unsigned long m_ulAddress;
-    unsigned long m_ulMask;
+    unsigned int m_ulAddress;
+    unsigned int m_ulMask;
 };
 
 #define NET_C_iMaxNetworks 16
 
 int  NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax);  /* those in use, without the computer itself */
-bool NET_fn_bGetNetwork(unsigned long *p_ulAddress, unsigned long *p_ulMask);
+bool NET_fn_bGetNetwork(unsigned int *p_ulAddress, unsigned int *p_ulMask);
 void NET_fn_vGetOwnAddress(char *p_cAddress);
 void NET_fn_vGetAddressFor(const char *szPeer, char *p_cAddress);
 

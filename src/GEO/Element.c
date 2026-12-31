@@ -36,7 +36,7 @@ void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(
 }
 
 /* 0x0050CD80 */
-long GEO_lGetIndexedTrianglesNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement)
+int GEO_lGetIndexedTrianglesNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement)
 {
     GEO_tdstElementIndexedTriangles *p =
         (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement];

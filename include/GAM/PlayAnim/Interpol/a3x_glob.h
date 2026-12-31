@@ -21,8 +21,8 @@
 #define	lOne		32767
 #define	lOneSubEps	32766
 
-#define	lDecSin		3L
-#define	lNbSin		8192L
+#define	lDecSin		3
+#define	lNbSin		8192
 #define	lNbSinDiv2	(lNbSin >> 1)
 #define	lNbSinDiv4	(lNbSin >> 2)
 #define	lNbSin34	(lNbSinDiv4 * 3)
@@ -47,17 +47,17 @@
 typedef SEB_xReal		tdxMatrix33[3][3];
 typedef SEB_xReal		tdxVector3[3];
 typedef SEB_xReal		tdxQuater4[4];
-typedef unsigned long	tdxULongVector3[3];
+typedef unsigned int	tdxULongVector3[3];
 typedef signed short	tdxSShortQuater4[4];
 
 typedef char			tdFileName[256];
 
 typedef struct	tdstStackInfos_ {
-	unsigned long	ulPosAlloc;
-	unsigned long	ulStackPos;
-	unsigned long	ulMaxPos;
-	unsigned long	ulResetPos;
-	unsigned long	ulFamilyPos;
+	unsigned int	ulPosAlloc;
+	unsigned int	ulStackPos;
+	unsigned int	ulMaxPos;
+	unsigned int	ulResetPos;
+	unsigned int	ulFamilyPos;
 }	tdstStackInfos;
 
 typedef struct	tdstCuttedAnim_ {
@@ -108,13 +108,13 @@ typedef struct	tdstFileOnlyFrame_ {
 }	tdstFileOnlyFrame;
 
 typedef struct	tdstBinOnlyFrame_ {
-	signed long		slNumOfAngularSpeedQuat;
-	signed long		slNumOfSpeedVector;
+	signed int		slNumOfAngularSpeedQuat;
+	signed int		slNumOfSpeedVector;
 
 	unsigned short	uwHierarchyNbCouples;
 	unsigned short	uwNumOfSavedFrame;
 
-	signed long		slNumOfHierarchyCouples;
+	signed int		slNumOfHierarchyCouples;
 
 	tdxQuater4		tdxAngularSpeedQuat;
 	tdxVector3		tdxSpeedVector;
@@ -143,9 +143,9 @@ typedef struct	tdstFileChannel_ {
 typedef struct	tdstBinChannel_ {
 	unsigned short	uwNumberOfKeys;
 	unsigned short	uwChannelNumber;
-	signed long		slNumOfLocalPivotPos;
+	signed int		slNumOfLocalPivotPos;
 
-	signed long		slNumOfFrames;
+	signed int		slNumOfFrames;
 
 	unsigned short	uwUsedChannel;
 	unsigned short	uwGenerateChannel;
@@ -159,13 +159,13 @@ typedef struct	tdstChannel_ {
 	unsigned short	uwNumOfLocalPivotPos;
 
 	unsigned short	uwNumOfFirstFrame;
-	unsigned long	ulNumOfFirstFrameKF;
+	unsigned int	ulNumOfFirstFrameKF;
 	unsigned short	uwNumOfFirstKeyFrame;
 	unsigned short	uwAlign;
 }	tdstChannel;
 
 typedef struct	tdstFrameKF_ {
-	unsigned long	ulNumOfKeyFrame;
+	unsigned int	ulNumOfKeyFrame;
 }	tdstFrameKF;
 
 typedef struct	tdstFileFrame_ {
@@ -190,12 +190,12 @@ typedef struct	tdstBinFrame_ {
 	unsigned short	uwAttribute;
 	unsigned short	uwChildrenInHierarchy;
 
-	signed long		slNumOfNTTO;
+	signed int		slNumOfNTTO;
 
-	signed long		slNumOfQuatOri;
-	signed long		slNumOfQuatSca;
-	signed long		slNumOfScaleValues;
-	signed long		slNumOfPosition;
+	signed int		slNumOfQuatOri;
+	signed int		slNumOfQuatSca;
+	signed int		slNumOfScaleValues;
+	signed int		slNumOfPosition;
 }	tdstBinFrame;
 
 typedef struct	tdstFrame_ {
@@ -292,25 +292,25 @@ typedef struct	tdstBinA3dAnimationGENERAL_ {
 	unsigned short	uwFlags;
 	unsigned short	uwFakeAnimSpeed;
 
-	signed long		slNumOfAnimationTranslationOffset;
-	signed long		slNumOfAnimationRotationOffset;
-	signed long		slNumOfPositions;
+	signed int		slNumOfAnimationTranslationOffset;
+	signed int		slNumOfAnimationRotationOffset;
+	signed int		slNumOfPositions;
 
-	signed long		slNumOfSavedVectors;
-	signed long		slNumOfSavedQuaternions;
-	signed long		slNumOfHierarchies;
-	signed long		slNumOfSavedNTTO;
-	signed long		slNumOfOnlyFrames;
-	signed long		slNumOfChannels;
-	signed long		slNumOfEvents;
-	signed long		slNumOfMorphData;
+	signed int		slNumOfSavedVectors;
+	signed int		slNumOfSavedQuaternions;
+	signed int		slNumOfHierarchies;
+	signed int		slNumOfSavedNTTO;
+	signed int		slNumOfOnlyFrames;
+	signed int		slNumOfChannels;
+	signed int		slNumOfEvents;
+	signed int		slNumOfMorphData;
 
-	signed long		slNumOfFramesNTTO;
+	signed int		slNumOfFramesNTTO;
 
 	unsigned short	uwNumberOfVectors;
 	unsigned short	uwNumberOfQuaternions;
-	signed long		slNumOfVectors;
-	signed long		slNumOfQuaternions;
+	signed int		slNumOfVectors;
+	signed int		slNumOfQuaternions;
 
 	tdxVector3		uwAnimationTranslationOffset;
 	tdxQuater4		uwAnimationRotationOffset;
@@ -328,7 +328,7 @@ typedef struct	tdstA3dGENERAL_ {
 
 	unsigned short	uwNumberOfChannels;
 	unsigned short	uwNumberOfFrames;
-	unsigned long	ulNumberOfKeyFrames;
+	unsigned int	ulNumberOfKeyFrames;
 	unsigned short	uwNumberOfEvents;
 	unsigned short	uwNumOfFirstPosition;
 

@@ -148,7 +148,7 @@ unsigned char SAI_fn_bFreeAnElementFromList(
 /* 0x0053C020 */
 unsigned char SAI_fn_bInsertAnElementInList(
     struct SAI_tdstInternalStructure_ *p_stInternalStructure,
-    void *p_stData, unsigned long ulSizeOfData,
+    void *p_stData, unsigned int ulSizeOfData,
     SAI_tdeFlags eTypeOfData, SAI_tdeFlags eUserFlags)
 {
     unsigned char bReturn = SAI_TRUE;
@@ -193,7 +193,7 @@ unsigned char SAI_fn_bInsertAnElementInList(
         break;
      case SAI_eType32:
         hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType32);
-        hListEntry->uData.ulLongData = *(unsigned long *)p_stData;   
+        hListEntry->uData.ulLongData = *(unsigned int *)p_stData;   
         break;
      case SAI_eType64:
         hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType64);
@@ -206,10 +206,10 @@ unsigned char SAI_fn_bInsertAnElementInList(
             Mmg_fn_vWhereIs(*(void **)p_stData, &uwBlocId, &p_vBeginBloc);   
             hListEntry->uData.stPointerData.uwBlocAndModuleID = uwBlocId;
             if (uwBlocId == 0xffff) 
-                hListEntry->uData.stPointerData.p_vPointer = (void *)*(long *)p_stData;   
+                hListEntry->uData.stPointerData.p_vPointer = (void *)*(int *)p_stData;   
             else
                 hListEntry->uData.stPointerData.p_vPointer =
-                    (void *)((*(long *)p_stData) - (long)p_vBeginBloc);   
+                    (void *)((*(int *)p_stData) - (int)p_vBeginBloc);   
         }
         else
         {

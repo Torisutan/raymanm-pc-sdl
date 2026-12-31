@@ -15,7 +15,7 @@ extern POS_tdstCompletePosition *g_p_stCurrentMatrix ;
 
 extern POS_tdstCompletePosition g_aDEF_stMatrixStack [ GLI_C_lMaxMatrixInStack ] ;
 
-extern long g_lNbMatrixInStack ;
+extern int g_lNbMatrixInStack ;
 
 extern void
 GLI_xInitMatrixStack ( void ) ;

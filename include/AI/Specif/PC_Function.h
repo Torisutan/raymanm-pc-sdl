@@ -12,6 +12,6 @@ extern char AI_PC_szSlotDateBuf[16];
 
 extern char AI_PC_szSlotNameBuf[8];
 
-extern unsigned long g_bReInitAllDynamicActors;
+extern unsigned int g_bReInitAllDynamicActors;
 
 #endif

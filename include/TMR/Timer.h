@@ -33,7 +33,7 @@ typedef struct _tdstTimer
 
     stTimerCount    m_stTimerCount_TotalValue;
 
-    unsigned long   m_ulEventId;
+    unsigned int    m_ulEventId;
 
     td_p_fn_vTimerEventCallback  m_p_fn_vEventCallback;
 
@@ -104,27 +104,27 @@ short TMR_fn_wPauseTimer( short wTimerHandle );
 short TMR_fn_wDestroyTimer( short wTimerHandle );
 
 
-short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
+short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned int *p_ulFrequency );
 
 
-short TMR_fn_wWait( unsigned long ulTimeToWait );
+short TMR_fn_wWait( unsigned int ulTimeToWait );
 
 
-short TMR_fn_ulGetWaitTickPerSecond(unsigned long *p_ulWaitFrequency);
+short TMR_fn_ulGetWaitTickPerSecond(unsigned int *p_ulWaitFrequency);
 
 
 short TMR_fn_wCreateEvent(
-                                             unsigned long ulPeriod,
+                                             unsigned int ulPeriod,
 							                 td_p_fn_vTimerEventCallback p_fn_vEventCallback,
 							                 short wTimerType,
-							                 unsigned long ulTimerEventType
+							                 unsigned int ulTimerEventType
 							                );
 
 
-unsigned long TMR_fn_ulFrameCycleNumber( void );
+unsigned int TMR_fn_ulFrameCycleNumber( void );
 
 
-unsigned long TMR_fn_ulMonitorFrequency( void );
+unsigned int TMR_fn_ulMonitorFrequency( void );
 
 }
 
@@ -142,16 +142,16 @@ extern short TMR_fn_wResetTimer( short wTimerHandle );
 extern short TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue );
 extern short TMR_fn_wDestroyTimer( short wTimerHandle );
 extern short TMR_fn_wPauseTimer( short wTimerHandle );
-extern short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
-extern short TMR_fn_wWait( unsigned long ulTimeToWait );
-extern short TMR_fn_ulGetWaitTickPerSecond(unsigned long *p_ulWaitFrequency);
-extern short TMR_fn_wCreateEvent( unsigned long ulPeriod,
+extern short TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned int *p_ulFrequency );
+extern short TMR_fn_wWait( unsigned int ulTimeToWait );
+extern short TMR_fn_ulGetWaitTickPerSecond(unsigned int *p_ulWaitFrequency);
+extern short TMR_fn_wCreateEvent( unsigned int ulPeriod,
 							                           td_p_fn_vTimerEventCallback p_fn_vEventCallback,
 							                           short wTimerType,
-							                           unsigned long ulTimerEventType
+							                           unsigned int ulTimerEventType
 							                         );
-extern unsigned long TMR_fn_ulFrameCycleNumber( void );
-extern unsigned long TMR_fn_ulMonitorFrequency( void );
+extern unsigned int TMR_fn_ulFrameCycleNumber( void );
+extern unsigned int TMR_fn_ulMonitorFrequency( void );
 
 #endif
 

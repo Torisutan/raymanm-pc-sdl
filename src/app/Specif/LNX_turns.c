@@ -12,7 +12,7 @@
 
 static sem_t *gs_a_p_stTurn[REGRESS_C_iMaxNet];
 
-SDL_AtomicInt *REGRESS_fn_p_stOpenTurns(unsigned long ulGroup, int iNbNet)
+SDL_AtomicInt *REGRESS_fn_p_stOpenTurns(unsigned int ulGroup, int iNbNet)
 {
     char  szName[40];
     void *p_vShared;
@@ -20,12 +20,12 @@ SDL_AtomicInt *REGRESS_fn_p_stOpenTurns(unsigned long ulGroup, int iNbNet)
 
     for (i = 0; i < iNbNet; i++)
     {
-        sprintf(szName, "/RM_REGRESS_%lu_%d", ulGroup, i);
+        sprintf(szName, "/RM_REGRESS_%u_%d", ulGroup, i);
         gs_a_p_stTurn[i] = sem_open(szName, O_CREAT, 0600, 0);
         if (gs_a_p_stTurn[i] == SEM_FAILED)
             return NULL;
     }
-    sprintf(szName, "/RM_REGRESS_%lu_M", ulGroup);
+    sprintf(szName, "/RM_REGRESS_%u_M", ulGroup);
     iFile = shm_open(szName, O_CREAT | O_RDWR, 0600);
     if (iFile < 0 || ftruncate(iFile, sizeof(SDL_AtomicInt)) != 0)
         return NULL;
@@ -39,7 +39,7 @@ void REGRESS_fn_vGiveTurn(int iNet)
     sem_post(gs_a_p_stTurn[iNet]);
 }
 
-int REGRESS_fn_bWaitTurn(int iNet, unsigned long ulMilliseconds)
+int REGRESS_fn_bWaitTurn(int iNet, unsigned int ulMilliseconds)
 {
     struct timespec stEnd;
 

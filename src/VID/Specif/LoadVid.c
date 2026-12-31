@@ -13,14 +13,14 @@ static void fn_vLoadGeneral(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct VID_tdstGeneral_ *p_stGeneral = (struct VID_tdstGeneral_ *)_p_vObject;
     MNC_tdxAddress xLanguages;
-    long i;
+    int i;
 
     p_stGeneral->ulTrueNumberOfVideos = MNC_fn_ulRead(_xAddress + 0x00);
     p_stGeneral->ulNumberOfVideos = MNC_fn_ulRead(_xAddress + 0x04);
     p_stGeneral->ulNumberOfLanguages = MNC_fn_ulRead(_xAddress + 0x08);
     MNC_fn_vLoad(&p_stGeneral->p_stVideos, _xAddress + 0x0C, &gs_stLoadVideoDescription, p_stGeneral->ulNumberOfVideos);
     xLanguages = MNC_fn_xLoadPointers(&p_stGeneral->a_stVideoLanguages, _xAddress + 0x10, p_stGeneral->ulNumberOfLanguages);
-    for (i = 0; xLanguages != 0 && i < (long)p_stGeneral->ulNumberOfLanguages; i++)
+    for (i = 0; xLanguages != 0 && i < (int)p_stGeneral->ulNumberOfLanguages; i++)
         MNC_fn_vLoadString((char **)p_stGeneral->a_stVideoLanguages + i, xLanguages + 4 * i);
     p_stGeneral->stNextVideoToPlay.ucVideoNumber = MNC_fn_ucRead(_xAddress + 0x14);
     p_stGeneral->stNextVideoToPlay.bCanBeInterrupt = MNC_fn_ucRead(_xAddress + 0x15);

@@ -16,6 +16,6 @@ void fn_vSaveEngineClock();
 void fn_vLoadEngineClock();
 void fn_vInitFrameLenght(void);
 
-unsigned long fn_ulDetermineUsefulDT(void);
+unsigned int fn_ulDetermineUsefulDT(void);
 
 #endif

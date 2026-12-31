@@ -28,13 +28,13 @@ extern "C"
 typedef std::vector<unsigned char> tdBytes;
 
 static int                                  gs_iErrors;
-static unsigned long                        gs_ulPacket;    /* line of the recording */
-static std::map<std::string, unsigned long> gs_oCounts;     /* what was checked */
+static unsigned int                         gs_ulPacket;    /* line of the recording */
+static std::map<std::string, unsigned int> gs_oCounts;      /* what was checked */
 
-static void fn_vError(const char *szWhat, long l1 = 0, long l2 = 0)
+static void fn_vError(const char *szWhat, int l1 = 0, int l2 = 0)
 {
     if (gs_iErrors++ < 20)
-        printf("ERROR line %lu: %s (%ld, %ld)\n", gs_ulPacket, szWhat, l1, l2);
+        printf("ERROR line %u: %s (%d, %d)\n", gs_ulPacket, szWhat, l1, l2);
 }
 
 #define M_CHECK(bCondition, l1, l2) do { if (!(bCondition)) fn_vError(#bCondition, l1, l2); } while (0)
@@ -49,15 +49,15 @@ static void fn_vCount(const char *szFormat, int i1 = 0, int i2 = 0)
 
 /* ---- the bit buffers ---- */
 
-static unsigned long gs_ulRandom = 1;
+static unsigned int gs_ulRandom = 1;
 
-static unsigned long fn_ulRandom(void)
+static unsigned int fn_ulRandom(void)
 {
     gs_ulRandom = gs_ulRandom * 1664525 + 1013904223;
     return gs_ulRandom >> 8 ^ gs_ulRandom << 16;
 }
 
-static unsigned long fn_ulMask(unsigned int uiNbBits) { return 0xFFFFFFFF >> (32 - uiNbBits); }
+static unsigned int fn_ulMask(unsigned int uiNbBits) { return 0xFFFFFFFF >> (32 - uiNbBits); }
 
 static tdBytes fn_oBytes(CBitWriter *po_Bits)
 {
@@ -73,10 +73,10 @@ static void fn_vTestNumbers(void)
         for (int i = 0; i < 2000; i++)
         {
             CBitWriter oWrite(64);
-            unsigned long    ulValue = fn_ulRandom();
+            unsigned int     ulValue = fn_ulRandom();
             unsigned int     uiNb = 1 + fn_ulRandom() % 24;
-            unsigned long    ulBefore = uiBefore ? fn_ulRandom() & fn_ulMask(uiBefore) : 0;
-            float            fValue = (long)(ulValue << 12) / 4096 / 64.0f;     /* 14:6 */
+            unsigned int     ulBefore = uiBefore ? fn_ulRandom() & fn_ulMask(uiBefore) : 0;
+            float            fValue = (int)(ulValue << 12) / 4096 / 64.0f;      /* 14:6 */
 
             if (uiBefore)
                 NET_fn_vWriteBits(&oWrite, ulBefore, uiBefore);
@@ -97,8 +97,8 @@ static void fn_vTestNumbers(void)
             if (uiBefore)
                 M_CHECK(NET_fn_ulReadBits(&oRead, uiBefore) == ulBefore, uiBefore, i);
             M_CHECK(NET_fn_ulReadBits(&oRead, uiNb) == (ulValue & fn_ulMask(uiNb)), uiNb, uiBefore);
-            M_CHECK(NET_fn_lReadSigned(&oRead, uiNb) == (long)(ulValue << (32 - uiNb)) >> (32 - uiNb), uiNb, uiBefore);
-            M_CHECK((unsigned long)NET_fn_lReadLong(&oRead) == ulValue, uiBefore, i);
+            M_CHECK(NET_fn_lReadSigned(&oRead, uiNb) == (int)(ulValue << (32 - uiNb)) >> (32 - uiNb), uiNb, uiBefore);
+            M_CHECK((unsigned int)NET_fn_lReadLong(&oRead) == ulValue, uiBefore, i);
             M_CHECK(NET_fn_ulReadPieces(&oRead, 5) == ulValue, uiBefore, i);
             M_CHECK(NET_fn_ulReadLongPieces(&oRead, 8) == ulValue, uiBefore, i);
             M_CHECK((float)NET_fn_dReadReal(&oRead, 14, 6) == fValue, uiBefore, i);
@@ -251,7 +251,7 @@ static void fn_vTestConfig(void)
     char        szFile[40], szText[16];
     FILE       *p_stFile;
 
-    sprintf(szFile, "nettest%lx.ini", (unsigned long)SDL_GetPerformanceCounter());
+    sprintf(szFile, "nettest%x.ini", (unsigned int)SDL_GetPerformanceCounter());
     p_stFile = fopen(szFile, "w");
     fprintf(p_stFile, "Lost=1\n[First]\nEmpty=\n=\nNumber=12 \nLong=%s\n%s=5\n[%s]\nNumber=3\n[Open\n", oLong.c_str(), oLong.c_str(), oLong.c_str());
     fclose(p_stFile);
@@ -399,21 +399,21 @@ class tdSession : public CClientSession
 {
 public:
     tdSession(void) : CClientSession(new tdWay), m_ulNow(0) {}
-    virtual long fv_lGetTime(void) { return m_ulNow; }
-    unsigned long m_ulNow;
+    virtual int fv_lGetTime(void) { return m_ulNow; }
+    unsigned int m_ulNow;
 };
 
 static tdSession *gs_poSession;
 
 /* reads a variable's bits with the class that has this size and writes them again; a type's description says only the size */
-static void fn_vVariable(CBitReader *po_Bits, unsigned long ulNbBits, CBitWriter *po_New)
+static void fn_vVariable(CBitReader *po_Bits, unsigned int ulNbBits, CBitWriter *po_New)
 {
     MTH3D_tdstVector  stVector = { 0, 0, 0 };
     MTH3D_tdstVector  stSpeed = { 0, 0, 0 };
     MTH3D_tdstVector  stThird = { 0, 0, 0 };
     CVarValue *po_Value = NULL;
     float             fValue = 0;
-    long              lValue = 0;
+    int               lValue = 0;
     char              cValue = 0;
 
     fn_vCount("variable of %d bits", ulNbBits);
@@ -422,7 +422,7 @@ static void fn_vVariable(CBitReader *po_Bits, unsigned long ulNbBits, CBitWriter
     case 200:
         {
             CDeadReckoningVar oReckon(0, &stVector, &stSpeed, &stThird);
-            unsigned long    ulTime;
+            unsigned int     ulTime;
 
             {
                 CBitReader oTime = *po_Bits;
@@ -439,7 +439,7 @@ static void fn_vVariable(CBitReader *po_Bits, unsigned long ulNbBits, CBitWriter
         }
     case 1:
         {
-            CBooleanVar oFlag(0, 0ul, &cValue);
+            CBooleanVar oFlag(0, 0U, &cValue);
 
             oFlag.fv_vRead(po_Bits);
             oFlag.fv_vWrite(po_New);
@@ -483,12 +483,12 @@ static void fn_vVariable(CBitReader *po_Bits, unsigned long ulNbBits, CBitWriter
 /* what both sides know: it comes from the recording itself */
 struct tdstKnown
 {
-    std::map<unsigned long, tdstServerSlotDescription *> m_oTypes;
-    std::map<unsigned long, tdstServerSlotDescription *> m_oLocals;       /* by the client's number */
-    std::map<unsigned long, tdstServerSlotDescription *> m_oSlots;        /* by the host's number */
+    std::map<unsigned int, tdstServerSlotDescription *> m_oTypes;
+    std::map<unsigned int, tdstServerSlotDescription *> m_oLocals;        /* by the client's number */
+    std::map<unsigned int, tdstServerSlotDescription *> m_oSlots;         /* by the host's number */
 };
 
-static tdstServerSlotDescription *fn_p_stFind(std::map<unsigned long, tdstServerSlotDescription *> &r_oMap, unsigned long ulNumber, const char *szWhat)
+static tdstServerSlotDescription *fn_p_stFind(std::map<unsigned int, tdstServerSlotDescription *> &r_oMap, unsigned int ulNumber, const char *szWhat)
 {
     if (!r_oMap.count(ulNumber))
     {
@@ -505,15 +505,15 @@ public:
     tdConnection(tdstKnown *p_stKnown, bool bToServer) : m_p_stKnown(p_stKnown), m_bToServer(bToServer), m_ulNbReliable(0) {}
     virtual void fv_vSendPacket(CBitWriter *po_Bits) { m_oWritten.assign(po_Bits->m_oData.begin(), po_Bits->m_oData.end()); }
     virtual void fv_vSendGuaranteedPacket(CBitWriter *po_Bits) {}
-    virtual void fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits);
-    CBitWriter *fn_po_ToServer(CBitReader *po_Bits, unsigned long ulKind);
-    CBitWriter *fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKind);
-    CBitWriter *fn_po_Players(CBitReader *po_Bits, unsigned long ulKind);
+    virtual void fv_vReceiveMessage(unsigned int ulType, CBitReader *po_Bits);
+    CBitWriter *fn_po_ToServer(CBitReader *po_Bits, unsigned int ulKind);
+    CBitWriter *fn_po_ToClient(CBitReader *po_Bits, unsigned int ulKind);
+    CBitWriter *fn_po_Players(CBitReader *po_Bits, unsigned int ulKind);
     void fn_vPerso(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New);
     void fn_vVariables(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New);
     tdstKnown    *m_p_stKnown;
     bool          m_bToServer;
-    unsigned long m_ulNbReliable;       /* that still come */
+    unsigned int  m_ulNbReliable;       /* that still come */
     tdBytes       m_oWritten;
 };
 
@@ -528,7 +528,7 @@ void tdConnection::fn_vVariables(CBitReader *po_Bits, tdstServerSlotDescription 
 void tdConnection::fn_vPerso(CBitReader *po_Bits, tdstServerSlotDescription *p_stType, CBitWriter *po_New)
 {
     MAT_tdstTransformation stMatrix;
-    unsigned long          ulNbBits;
+    unsigned int           ulNbBits;
 
     NET_fn_poWriteMatrix(po_New, *(NET_fn_poReadMatrix(po_Bits, stMatrix), &stMatrix));
     NET_fn_vWriteBits(po_New, NET_fn_ulReadBits(po_Bits, 1), 1);
@@ -544,10 +544,10 @@ static void fn_vCopy(CBitReader *po_Bits, CBitWriter *po_New, unsigned int uiNbB
     po_New->fn_vWrite(po_Bits->fn_ulRead(uiNbBits), uiNbBits);
 }
 
-CBitWriter *tdConnection::fn_po_Players(CBitReader *po_Bits, unsigned long ulKind)
+CBitWriter *tdConnection::fn_po_Players(CBitReader *po_Bits, unsigned int ulKind)
 {
     CBitWriter *po_New = new CBitWriter(64);
-    unsigned long     ulLength;
+    unsigned int      ulLength;
 
     po_New->fn_vWrite(ulKind, 3);
     switch (ulKind)
@@ -592,11 +592,11 @@ CBitWriter *tdConnection::fn_po_Players(CBitReader *po_Bits, unsigned long ulKin
     return po_New;
 }
 
-CBitWriter *tdConnection::fn_po_ToServer(CBitReader *po_Bits, unsigned long ulKind)
+CBitWriter *tdConnection::fn_po_ToServer(CBitReader *po_Bits, unsigned int ulKind)
 {
     CBitWriter    *po_New = new CBitWriter(64);
     tdstServerSlotDescription *p_stType;
-    unsigned long        ulNumber, ulLocal, ulNb, ulBit;
+    unsigned int         ulNumber, ulLocal, ulNb, ulBit;
     char                 a256_cName[256];
 
     po_New->fn_vWrite(ulKind, 3);
@@ -612,9 +612,9 @@ CBitWriter *tdConnection::fn_po_ToServer(CBitReader *po_Bits, unsigned long ulKi
         NET_fn_vWriteBits(po_New, p_stType->m_ulKind, 8);
         for (ulBit = 0; ulNb--;)
         {
-            unsigned long ulNbBits = NET_fn_ulReadLongPieces(po_Bits, 6);
-            unsigned long ulFlags = NET_fn_ulReadBits(po_Bits, 8);
-            unsigned long ulPriority = NET_fn_ulReadBits(po_Bits, 2);
+            unsigned int ulNbBits = NET_fn_ulReadLongPieces(po_Bits, 6);
+            unsigned int ulFlags = NET_fn_ulReadBits(po_Bits, 8);
+            unsigned int ulPriority = NET_fn_ulReadBits(po_Bits, 2);
 
             p_stType->fn_vAddSection(ulBit, ulFlags, ulPriority);
             ulBit += ulNbBits;
@@ -677,10 +677,10 @@ CBitWriter *tdConnection::fn_po_ToServer(CBitReader *po_Bits, unsigned long ulKi
 }
 
 /* these are written by the game's own functions */
-CBitWriter *tdConnection::fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKind)
+CBitWriter *tdConnection::fn_po_ToClient(CBitReader *po_Bits, unsigned int ulKind)
 {
     tdstServerSlot oObject;
-    unsigned long       ulNumber, ulLocal, ulSection;
+    unsigned int        ulNumber, ulLocal, ulSection;
     CBitWriter    oBits(512);
     tdBytes             oData;
     CBitWriter   *po_New;
@@ -692,8 +692,8 @@ CBitWriter *tdConnection::fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKi
     {
     case 1:
         {
-            unsigned long ulKindOfType = NET_fn_ulReadBits(po_Bits, 8);
-            unsigned long ulFactory = NET_fn_ulReadBits(po_Bits, 8);
+            unsigned int ulKindOfType = NET_fn_ulReadBits(po_Bits, 8);
+            unsigned int ulFactory = NET_fn_ulReadBits(po_Bits, 8);
 
             oObject.m_p_stDescription = m_p_stKnown->m_oSlots[ulNumber] = fn_p_stFind(m_p_stKnown->m_oTypes, ulKindOfType, "object of an unknown type");
             M_CHECK(ulFactory == oObject.m_p_stDescription->m_ulKind, ulFactory, oObject.m_p_stDescription->m_ulKind);
@@ -726,8 +726,8 @@ CBitWriter *tdConnection::fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKi
         }
         M_CHECK(ulSection + 1 < oObject.m_p_stDescription->m_oSections.size(), ulSection, oObject.m_p_stDescription->m_oSections.size());
         {
-            unsigned long ulFirst = oObject.m_p_stDescription->m_oSections[ulSection].m_ulFirstBit;
-            unsigned long ulNbBits = oObject.m_p_stDescription->m_oSections[ulSection + 1].m_ulFirstBit - ulFirst;
+            unsigned int ulFirst = oObject.m_p_stDescription->m_oSections[ulSection].m_ulFirstBit;
+            unsigned int ulNbBits = oObject.m_p_stDescription->m_oSections[ulSection + 1].m_ulFirstBit - ulFirst;
 
             fn_vVariable(po_Bits, ulNbBits, &oBits);
             oData = fn_oBytes(&oBits);
@@ -755,11 +755,11 @@ CBitWriter *tdConnection::fn_po_ToClient(CBitReader *po_Bits, unsigned long ulKi
     return po_New;
 }
 
-void tdConnection::fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits)
+void tdConnection::fv_vReceiveMessage(unsigned int ulType, CBitReader *po_Bits)
 {
     CBitWriter *po_New;
     bool              bReliable = m_ulNbReliable != 0;
-    unsigned long     ulKind = 0;
+    unsigned int      ulKind = 0;
 
     if (ulType == 1 || ulType == 2)
         ulKind = NET_fn_ulReadBits(po_Bits, 3);
@@ -790,7 +790,7 @@ void tdConnection::fv_vReceiveMessage(unsigned long ulType, CBitReader *po_Bits)
         fn_vAddMessage(tdstReliableMessage(ulType, po_New));
     }
     else
-        fn_vAddMessage(tdstUnreliableMessage(ulType, po_New, 0ul, 0));
+        fn_vAddMessage(tdstUnreliableMessage(ulType, po_New, 0U, 0));
 }
 
 static void fn_vCompare(const tdBytes &r_oOld, const tdBytes &r_oNew, unsigned int uiFirst, const char *szWhat)
@@ -824,9 +824,9 @@ static void fn_vSessionPacket(tdBytes oData, bool bToServer, tdstKnown *p_stKnow
     NET_fn_vSkipBits(&oHead, 32);
     oConnection.m_ulLastSend = 0xFFFFFFFF;         /* no packet was sent at this time yet */
 
-    unsigned long ulLastTime = NET_fn_lReadLong(&oHead);
-    unsigned long ulReceived = NET_fn_ulReadBits(&oHead, 24);
-    unsigned long ulFirst = NET_fn_ulReadBits(&oHead, 24);
+    unsigned int ulLastTime = NET_fn_lReadLong(&oHead);
+    unsigned int ulReceived = NET_fn_ulReadBits(&oHead, 24);
+    unsigned int ulFirst = NET_fn_ulReadBits(&oHead, 24);
 
     oConnection.m_ulNbReliable = NET_fn_ulReadPieces(&oHead, 6);
     oConnection.m_oNbReceived = ulFirst;             /* all messages before this packet's are there: it reads each one */
@@ -855,13 +855,13 @@ static void fn_vSessionPacket(tdBytes oData, bool bToServer, tdstKnown *p_stKnow
 }
 
 /* what no recording has: packets written here bit by bit, after docs/NETWORK.md, with values by chance */
-static void fn_vRandom(CBitWriter *po_Bits, unsigned long ulNbBits)
+static void fn_vRandom(CBitWriter *po_Bits, unsigned int ulNbBits)
 {
     while (ulNbBits--)
         NET_fn_vWriteBits(po_Bits, fn_ulRandom() & 1, 1);
 }
 
-static void fn_vHead(CBitWriter *po_Bits, unsigned long ulNbReliable)
+static void fn_vHead(CBitWriter *po_Bits, unsigned int ulNbReliable)
 {
     fn_vRandom(po_Bits, 31);                /* times: not 0, which would not be read */
     NET_fn_vWriteBits(po_Bits, 1, 1);
@@ -870,7 +870,7 @@ static void fn_vHead(CBitWriter *po_Bits, unsigned long ulNbReliable)
     NET_fn_vWritePieces(po_Bits, ulNbReliable, 6);
 }
 
-static void fn_vReliable(CBitWriter *po_Bits, unsigned long ulType, CBitWriter *po_Message)
+static void fn_vReliable(CBitWriter *po_Bits, unsigned int ulType, CBitWriter *po_Message)
 {
     NET_fn_vWritePieces(po_Bits, NET_fn_uiGetNbBits(po_Message) + 4, 8);
     NET_fn_vWriteBits(po_Bits, ulType, 4);
@@ -878,9 +878,9 @@ static void fn_vReliable(CBitWriter *po_Bits, unsigned long ulType, CBitWriter *
 }
 
 /* place and generator of an always object */
-static void fn_vRandomPerso(CBitWriter *po_Bits, unsigned long ulMatrix, unsigned long ulNbBits)
+static void fn_vRandomPerso(CBitWriter *po_Bits, unsigned int ulMatrix, unsigned int ulNbBits)
 {
-    unsigned long ulPlace = 320;
+    unsigned int ulPlace = 320;
 
     if (ulMatrix == MAT_eTransform_Uninitialized || ulMatrix == MAT_eTransform_Identity)
         ulPlace = 0;
@@ -898,8 +898,8 @@ static void fn_vRandomPerso(CBitWriter *po_Bits, unsigned long ulMatrix, unsigne
 static void fn_vTestMessages(void)
 {
     static const unsigned char s_a_ucNbBits[] = { 1, 1, 16, 1, 5, 48, 200, 1, 60, 42, 20, 14, 8, 32, 1, 3 };
-    const unsigned long        ulNb = sizeof(s_a_ucNbBits);
-    unsigned long              ulTotal = 0, ulMatrix, i;
+    const unsigned int         ulNb = sizeof(s_a_ucNbBits);
+    unsigned int               ulTotal = 0, ulMatrix, i;
     tdstKnown                  stKnown;
 
     for (i = 0; i < ulNb; i++)
@@ -1343,8 +1343,8 @@ static void fn_vTestOnline(void)
 static int fn_iLan(bool bHost)
 {
     char          a256_c[256];
-    unsigned long ulEnd = NET_fn_ulGetTicks() + (bHost ? 10000 : 5000);
-    long          lNbGames, lGame, lJoined = 0;
+    unsigned int  ulEnd = NET_fn_ulGetTicks() + (bHost ? 10000 : 5000);
+    int           lNbGames, lGame, lJoined = 0;
 
     FIL_fn_vInitUserFolder("RaymanM");
     NET_fn_vSetMode(3);
@@ -1363,16 +1363,16 @@ static int fn_iLan(bool bHost)
         if (!bHost && !lJoined && NET_fn_ulGetTicks() + 2000 > ulEnd)
         {
             lNbGames = NET_fn_lGetNumberOfGames();
-            printf("%ld games:", lNbGames);
+            printf("%d games:", lNbGames);
             for (lGame = 0; lGame < lNbGames; lGame++)
                 printf(" %s", NET_fn_lGetGameParameter(lGame, (char *)"IP", a256_c) ? a256_c : "?");
             lJoined = NET_fn_lJoinGame(0);
-            printf(", joined: %ld", lJoined);
+            printf(", joined: %d", lJoined);
             if (!lJoined)
                 break;
         }
     }
-    printf("%s%ld players\n", bHost ? "host: " : ", ", NET_fn_lGetNumberOfPlayers());
+    printf("%s%d players\n", bHost ? "host: " : ", ", NET_fn_lGetNumberOfPlayers());
     fflush(stdout);
     return NET_fn_lGetNumberOfPlayers() == 2 ? 0 : 1;
 }
@@ -1461,7 +1461,7 @@ int main(int argc, char **argv)
     }
     M_CHECK(a2_oStream[0].empty() && a2_oStream[1].empty(), a2_oStream[0].size(), a2_oStream[1].size());
     for (auto &r_oCount : gs_oCounts)
-        printf("%8lu %s\n", r_oCount.second, r_oCount.first.c_str());
+        printf("%8u %s\n", r_oCount.second, r_oCount.first.c_str());
     printf("%d errors\n", gs_iErrors);
     fflush(stdout);
     /* without the destructors: the game's global objects expect a game that has run */

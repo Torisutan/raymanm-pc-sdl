@@ -54,7 +54,7 @@ size_t FIL_fn_ulWriteMemFile(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL
 }
 
 /* 0x0044DBD0 */
-void FIL_fn_vSeekMemFile(FIL_tdstMemFile *p_stFile, long lOffset)
+void FIL_fn_vSeekMemFile(FIL_tdstMemFile *p_stFile, int lOffset)
 {
     if (!p_stFile->bInMemory)
         fseek((FILE *)p_stFile->p_vCurrent, lOffset, SEEK_SET);

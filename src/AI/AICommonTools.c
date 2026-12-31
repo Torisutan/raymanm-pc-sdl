@@ -9,8 +9,8 @@
 MTH3D_tdstVector vVectorZ = { 0.0f, 0.0f, 1.0f };
 extern MTH3D_tdstVector g_stCollideParameterPoint;
 extern MTH3D_tdstVector g_stCollideParameterVector;
-extern unsigned long g_ulMode;
-extern unsigned long g_ulCollideTimeCounter;
+extern unsigned int g_ulMode;
+extern unsigned int g_ulCollideTimeCounter;
 extern HIE_tdstSuperObject* g_hSuperObjectHit;
 extern GMT_tdxHandleToCollideMaterial g_hColMatHit;
 
@@ -168,7 +168,7 @@ void fn_RotateVectorByAngle(MTH3D_tdstVector* vector1, float xAngle, MTH3D_tdstV
 }
 
 /* 0x00506C50 */
-void fn_CollisionRayCast(HIE_tdstSuperObject* hSender, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode)
+void fn_CollisionRayCast(HIE_tdstSuperObject* hSender, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned int ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
     MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);

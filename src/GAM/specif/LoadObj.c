@@ -171,7 +171,7 @@ static void fn_vLoad3dData(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadStandardGame(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstStandardGame_ *p_stStandardGame = (struct tdstStandardGame_ *)_p_vObject;
-    long i;
+    int i;
 
     p_stStandardGame->otObjectFamilyType = MNC_fn_lRead(_xAddress + 0x00);
     p_stStandardGame->otObjectModelType = MNC_fn_lRead(_xAddress + 0x04);
@@ -233,7 +233,7 @@ static void fn_vLoadBrain(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadCineinfo(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstCineinfo_ *p_stCineinfo = (struct tdstCineinfo_ *)_p_vObject;
-    long i;
+    int i;
 
     /* never in the files: a10_stTransparentSuperObjectForCamera[i].hSuperObject */
     MNC_fn_vLoad(&p_stCineinfo->hInit, _xAddress + 0x00, &gs_stLoadInternalCineinfo, 1);
@@ -278,7 +278,7 @@ static void fn_vLoadCineinfo(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadCollSet(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstCollSet_ *p_stCollSet = (struct tdstCollSet_ *)_p_vObject;
-    long i;
+    int i;
 
     MNC_fn_vLoad(&p_stCollSet->hZddList, _xAddress + 0x00, &gs_stLoadZdxList, 1);
     MNC_fn_vLoad(&p_stCollSet->hZdeList, _xAddress + 0x04, &gs_stLoadZdxList, 1);
@@ -390,7 +390,7 @@ static void fn_vLoadMSSound(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadMSNet(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstMSNet_ *p_stMSNet = (struct tdstMSNet_ *)_p_vObject;
-    long i, j;
+    int i, j;
 
     /* never in the files: p_vSharedSlot */
     p_stMSNet->lFlags = MNC_fn_lRead(_xAddress + 0x00);

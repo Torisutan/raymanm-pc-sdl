@@ -32,8 +32,8 @@ extern IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandleForOptions(char *
 extern char *IPT_fn_szGetEntryActionName(IPT_tdxHandleToEntryElement hKeyActionHandle);
 extern unsigned char IPT_fn_bIsAValidEntryActionHandle(IPT_tdxHandleToEntryElement hKeyActionHandle);
 
-extern unsigned long IPT_fn_ulNumberOfEntryAction(void);
-extern char *IPT_fn_szEntryActionNumber(unsigned long _ulEntryAction);
+extern unsigned int IPT_fn_ulNumberOfEntryAction(void);
+extern char *IPT_fn_szEntryActionNumber(unsigned int _ulEntryAction);
 
 extern void IPT_fn_vActivateAllEntryElements ( void ) ;
 extern void IPT_fn_vActivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement);
@@ -60,7 +60,7 @@ extern IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandle(char *_szKeyActi
 ACP_tdxBool IPT_fn_bAKeyJustPressed();
 ACP_tdxBool IPT_fn_bAButtonPadJustPressed();
 
-void *IPT_fn_p_vAlloc(unsigned long lSize);
+void *IPT_fn_p_vAlloc(unsigned int lSize);
 
 #if defined (__cplusplus)
 }
@@ -74,26 +74,26 @@ unsigned char IPT_fn_bIsEnabled(void);
 struct IPT_tdstEntryElement_;
 void IPT_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime);
 void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_ *_hElement);
-void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_ *_hElement, unsigned long _ulValue);
+void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_ *_hElement, unsigned int _ulValue);
 
 void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
-void IPT_fn_vInitDevices(void *_p_vWindow, long lParam);
+void IPT_fn_vInitDevices(void *_p_vWindow, int lParam);
 void IPT_fn_vAddPads(void);
 void IPT_fn_vEnableInput(unsigned char bEnable);
-unsigned long IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement);
+unsigned int IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement);
 unsigned char IPT_fn_ucScanForAnASCIIKey(void);
 unsigned char IPT_fn_ucGetLastKeyPressedForChat(void);
 signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
 void IPT_fn_vDeletePreCreatedConstantFFBEffect(unsigned char ucPadNumber, signed char cEffectNumber);
 void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(unsigned char ucPadNumber);
-void IPT_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
-void IPT_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
-signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
-void IPT_fn_vStopFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
-void IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned long ulCurrentTime, unsigned char ucPadNumber);
-void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime);
-signed char IPT_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
-void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime);
-void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime);
+void IPT_fn_vStartPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
+void IPT_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
+signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
+void IPT_fn_vStopFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
+void IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned int ulCurrentTime, unsigned char ucPadNumber);
+void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime);
+signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
+void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime);
+void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime);
 
 #endif

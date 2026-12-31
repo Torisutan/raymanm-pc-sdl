@@ -17,7 +17,7 @@ tdstFogParams	GLI_g_stSaveFog;
 #include <string.h>
 
 struct GLI_tdstLight_ *gs_aDEF_p_CurrentListOfLight[C_lMaxLightInViewport];
-long gs_CurrentNumberOfLightInViewport;
+int gs_CurrentNumberOfLightInViewport;
 
 unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
 
@@ -93,7 +93,7 @@ void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
 }
 
 /* 0x00416B60 */
-void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop)
+void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned int lNbLightsToPop)
 {
     gs_CurrentNumberOfLightInViewport -= lNbLightsToPop;
     if (gs_CurrentNumberOfLightInViewport < 0)
@@ -109,7 +109,7 @@ void GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt
 }
 
 /* 0x00416BC0 */
-void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
+void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, int lTypeOfThis)
 {
     *h_stLight = (struct GLI_tdstLight_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstLight_), 0);
     if (*h_stLight != NULL)
@@ -141,13 +141,13 @@ void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *
 }
 
 /* 0x00416E60 */
-void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff)
+void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, int lOnOff)
 {
     p_stLight->b_lOnOff = (lOnOff != 0);
 }
 
 /* 0x00416E70 */
-void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, long *pb_lOnOff)
+void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, int *pb_lOnOff)
 {
     *pb_lOnOff = (p_stLight->b_lOnOff != 0);
 }
@@ -173,7 +173,7 @@ void GLI_xSetLightMatrix(struct GLI_tdstLight_ *p_stLight, struct MAT_tdstTransf
 /* 0x00416B90 */
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
 {
-    long i;
+    int i;
 
     for (i = 0; i < gs_CurrentNumberOfLightInViewport; i++)
     {
@@ -305,7 +305,7 @@ MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
 }
 
 /* 0x00417010 */
-void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, long lNewType)
+void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, int lNewType)
 {
     p_stLight->lTypeOfLight = (unsigned short)lNewType;
 }

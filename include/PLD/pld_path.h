@@ -2,6 +2,6 @@
 #ifndef PLD_PLD_PATH_H
 #define PLD_PLD_PATH_H
 
-char *PLD_szLocationFromAreaId(long lType, char *szName);
+char *PLD_szLocationFromAreaId(int lType, char *szName);
 
 #endif

@@ -3,11 +3,11 @@
 #include "GLI/GLI_BigGlobals.h"
 #include <math.h>
 
-long				a3_lSinEffectFreqSaved[3];
+int				a3_lSinEffectFreqSaved[3];
 MTH3D_tdstVector	stSinEffectAmpSaved;
 char				g_cSinusEffectStateSaved;
 char				g_cSinusEffectFlagSaved;
-long  a3_lSinEffectFreq[3];
+int   a3_lSinEffectFreq[3];
 MTH3D_tdstVector stSinEffectAmp;
 
 char g_cSinusEffectState;
@@ -20,8 +20,8 @@ MTH_tdxReal			a3_xSinEffectBaseSaved[3];
 MTH_tdxReal			a3_xSinEffectBase[3];
 MTH3D_tdstVector	stSinEffectVector;
 MTH3D_tdstVector	stSinEffectVectorSaved;
-long				xSinusEffectDepthStart;
-long				xSinusEffectDepthStartSaved;
+int				xSinusEffectDepthStart;
+int				xSinusEffectDepthStartSaved;
 
 MTH_tdxReal gs_xFactor;
 
@@ -32,12 +32,12 @@ static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef2 = 2.0f;
 static MTH_tdxReal   GLI_PC_s_xWaterUnusedCoef3 = -1.0f;
 MTH_tdxReal          GLI_gsfWaterPlaneFogStart = 2.0f;
 static unsigned char GLI_PC_s_bCosTableNotInit = 1;
-static long gs_lXBase;
-static long gs_lYBase;
+static int gs_lXBase;
+static int gs_lYBase;
 
 GLI_tdstColor GLI_gsfWaterPlaneFogColor;
 
-long          bWaterPlaneState;
+int           bWaterPlaneState;
 
 MTH3D_tdstVector stWaterPlaneNormale;
 
@@ -78,7 +78,7 @@ char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
 }
 
 /* 0x00415E30 */
-void GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq)
+void GLI_fn_SinusEffect_vSetFreq(int _lXFreq, int _lYFreq, int _lZFreq)
 {
     a3_lSinEffectFreq[0] = _lXFreq;
     a3_lSinEffectFreq[1] = _lYFreq;
@@ -168,7 +168,7 @@ void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
 }
 
 /* 0x004160A0 */
-void GLI_vUpdateEffectData(unsigned long _ulDeltaT)
+void GLI_vUpdateEffectData(unsigned int _ulDeltaT)
 {
     double xFactor;
 
@@ -194,11 +194,11 @@ void GLI_vSinusEffetOn3DVertex(float *p_xPoint)
     else
         xBase = GLI_PC_g_xFloatToIntMagic;
     xIndex = a3_xSinEffectBase[0] + ((double)p_xPoint[1] * g_xSinusSizeMuly + (float)(p_xPoint[2] * g_xSinusSizeMulz)) + xBase;
-    xNewX = p_xPoint[0] + (double)stSinEffectAmp.xX * a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f];
+    xNewX = p_xPoint[0] + (double)stSinEffectAmp.xX * a64_fSinTable[(*(unsigned int *)&xIndex) & 0x3f];
     xIndex = a3_xSinEffectBase[1] + ((float)(p_xPoint[2] * g_xSinusSizeMulz) + (double)p_xPoint[0] * g_xSinusSizeMulx) + xBase;
-    xNewY = p_xPoint[1] + (double)stSinEffectAmp.xY * a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f];
+    xNewY = p_xPoint[1] + (double)stSinEffectAmp.xY * a64_fSinTable[(*(unsigned int *)&xIndex) & 0x3f];
     xIndex = a3_xSinEffectBase[2] + ((float)(p_xPoint[1] * g_xSinusSizeMuly) + (double)p_xPoint[0] * g_xSinusSizeMulx) + xBase;
-    xNewZ = p_xPoint[2] + (double)stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f];
+    xNewZ = p_xPoint[2] + (double)stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned int *)&xIndex) & 0x3f];
     p_xPoint[0] = xNewX;
     p_xPoint[1] = xNewY;
     p_xPoint[2] = xNewZ;
@@ -207,7 +207,7 @@ void GLI_vSinusEffetOn3DVertex(float *p_xPoint)
 /* 0x00416220 */
 void GLI_vInitWaterplaneModule(void)
 {
-    long lCounter;
+    int lCounter;
 
     GLI_PC_g_xFloatToIntMagic = (double)(pow(2.0, 23.0) * 3.0);
     if (GLI_PC_s_bCosTableNotInit)

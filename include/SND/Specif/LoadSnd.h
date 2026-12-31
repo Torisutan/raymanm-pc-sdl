@@ -8,6 +8,6 @@
 extern const MNC_tdstLoader SND_g_stLoadBlockEvent;
 
 /* the events in the places of their numbers, when the banks of the area are loaded */
-void SND_fn_vFindBlockEvents(long _lAreaId);
+void SND_fn_vFindBlockEvents(int _lAreaId);
 
 #endif

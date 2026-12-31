@@ -48,7 +48,7 @@ void fnRandomPad(void)
 void fnIncDeltaTime(void)
 {
 	stTimerCount stRealTimeCountTmp;
-	unsigned long ulDeltaTime;
+	unsigned int ulDeltaTime;
 
 		TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle,&stRealTimeCountTmp);
 
@@ -96,7 +96,7 @@ unsigned char g_ucDebugCamera = 0;
 void fn_vTestCheatOfMirror(void)
 {
     tdxHandleToNodeCamera p_stNode;
-    long i;
+    int i;
     unsigned char ucKey;
     HIE_tdxHandleToSuperObject hCamera;
     struct tdstCineinfo_ *hCineinfo;

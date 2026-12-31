@@ -4,17 +4,17 @@
 #include "app/regress.h"
 
 /* milliseconds since the start */
-unsigned long TMR_fn_ulGetTicks(void)
+unsigned int TMR_fn_ulGetTicks(void)
 {
     if (REGRESS_fn_bActive())
         return REGRESS_fn_ulClock(REGRESS_fn_bEngine());
-    return (unsigned long)SDL_GetTicks();
+    return (unsigned int)SDL_GetTicks();
 }
 
 /* the same for the network, whose calls do not count in a test run: a session keeps its time while a level loads */
-unsigned long TMR_fn_ulGetNetTicks(void)
+unsigned int TMR_fn_ulGetNetTicks(void)
 {
-    return REGRESS_fn_bActive() ? REGRESS_fn_ulClock(0) : (unsigned long)SDL_GetTicks();
+    return REGRESS_fn_bActive() ? REGRESS_fn_ulClock(0) : (unsigned int)SDL_GetTicks();
 }
 
 /* date and time of day at this place */
@@ -35,13 +35,13 @@ void TMR_fn_vGetLocalTime(TMR_tdstDateTime *_p_stTime)
 }
 
 /* 0x0053F0F0 */
-unsigned long fn_ulTimerTickPerSecond(short xType)
+unsigned int fn_ulTimerTickPerSecond(short xType)
 {
     switch (xType)
     {
     case 2:
     case 1:
-        return REGRESS_fn_bActive() ? 1000000 : (unsigned long)SDL_GetPerformanceFrequency();
+        return REGRESS_fn_bActive() ? 1000000 : (unsigned int)SDL_GetPerformanceFrequency();
     case 0:
         return 1000;
     }
@@ -65,6 +65,6 @@ void fn_vTimerGetCounter(short i_TypeOfCount, stTimerCount *p_stTarget)
     default:
         return;
     }
-    p_stTarget->m_ulLowPart = (unsigned long)(ullCounter & 0xFFFFFFFF);
-    p_stTarget->m_ulHighPart = (unsigned long)(ullCounter >> 32);
+    p_stTarget->m_ulLowPart = (unsigned int)(ullCounter & 0xFFFFFFFF);
+    p_stTarget->m_ulHighPart = (unsigned int)(ullCounter >> 32);
 }

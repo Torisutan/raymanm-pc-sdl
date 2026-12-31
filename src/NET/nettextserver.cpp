@@ -6,7 +6,7 @@ CTextServerPort::CTextServerPort(void)
 }
 
 /* 0x00548B90 */
-void CTextServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
+void CTextServerPort::fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits)
 {
     char szText[256];
 

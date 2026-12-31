@@ -84,7 +84,7 @@ ACP_tdxBool POS_M_b_lIsValid(POS_tdxHandleToPosition _hPosition)
 }
 
 static __inline
-unsigned long POS_fn_ulGetType(POS_tdxHandleToPosition _hMatrix)
+unsigned int POS_fn_ulGetType(POS_tdxHandleToPosition _hMatrix)
 {
 	return (_hMatrix -> eType);
 }

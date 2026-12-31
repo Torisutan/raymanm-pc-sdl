@@ -31,21 +31,21 @@ RND_tdxHandleToRandomIndex RND_fn_hReserveANewHandleIndex(void)
 }
 
 /* 0x0053BB30 */
-void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, long _lNewSeed)
+void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, int _lNewSeed)
 {
-    unsigned long ulValue;
+    unsigned int ulValue;
 
     if (_lNewSeed < 0)
         ulValue = 0;
     else
-        ulValue = (unsigned long)_lNewSeed % RND_g_stRandomStructure.ulSizeOfTable;
+        ulValue = (unsigned int)_lNewSeed % RND_g_stRandomStructure.ulSizeOfTable;
     RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = ulValue;
 }
 
 /* 0x0053BB60 */
-unsigned long RND_fn_ulGetUnsignedLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, unsigned long _ulMin, unsigned long _ulMax)
+unsigned int RND_fn_ulGetUnsignedLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, unsigned int _ulMin, unsigned int _ulMax)
 {
-    unsigned long ulValue = _ulMin + ((_ulMax + 1 - _ulMin) * RND_g_stRandomStructure.p_ulTable[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]) / (RND_g_stRandomStructure.ulMaxValueInTable + 1);
+    unsigned int ulValue = _ulMin + ((_ulMax + 1 - _ulMin) * RND_g_stRandomStructure.p_ulTable[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]) / (RND_g_stRandomStructure.ulMaxValueInTable + 1);
 
     RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]++; RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] += RND_BaseSeed % 255; if (RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] >= RND_g_stRandomStructure.ulSizeOfTable) RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = 0;
 
@@ -61,9 +61,9 @@ double RND_fn_xGetRealRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, MTH_
     return xValue;
 }
 
-long RND_fn_lGetLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, long _lMin, long _lMax)
+int RND_fn_lGetLongRandomValue(RND_tdxHandleToRandomIndex _lIndexNumber, int _lMin, int _lMax)
 {
-    long lValue = _lMin + ((_lMax + 1 - _lMin) * (long)RND_g_stRandomStructure.p_ulTable[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]) / (RND_g_stRandomStructure.ulMaxValueInTable + 1);
+    int lValue = _lMin + ((_lMax + 1 - _lMin) * (int)RND_g_stRandomStructure.p_ulTable[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]) / (RND_g_stRandomStructure.ulMaxValueInTable + 1);
 
     RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]++; RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] += RND_BaseSeed % 255; if (RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] >= RND_g_stRandomStructure.ulSizeOfTable) RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = 0;
 

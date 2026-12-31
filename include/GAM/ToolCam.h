@@ -23,9 +23,9 @@ typedef struct tdstNodeCamera_
 
 void CAM_fn_vCameraManagement(void);
 
-void CAM_fn_vActualizeAViewport(long _lViewport);
+void CAM_fn_vActualizeAViewport(int _lViewport);
 
-void		CAM_fn_vAssignCameraToAViewport(long, HIE_tdxHandleToSuperObject);
+void		CAM_fn_vAssignCameraToAViewport(int, HIE_tdxHandleToSuperObject);
 void		CAM_vDisplayInfo(void);
 
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj);
@@ -33,8 +33,8 @@ ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj);
 void CAM_fn_vInitCameras(void);
 void		CAM_fn_vReInitCameras(void);
 
-HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(long _lViewportNumber);
+HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(int _lViewportNumber);
 
-HIE_tdxHandleToSuperObject fn_hGetDebugCamera(long index);
+HIE_tdxHandleToSuperObject fn_hGetDebugCamera(int index);
 
 #endif

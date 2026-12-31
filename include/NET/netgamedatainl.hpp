@@ -36,7 +36,7 @@ inline clDataBin::~clDataBin()
 
 inline void clDataLong::fv_vPrint(void)
 {
-    printf(" L%ld ", m_lValue);
+    printf(" L%d ", m_lValue);
 }
 
 inline void clDataLong::fv_vPrintShort(std::ostream &r_oStream) const

@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x005533E0 */
-CORBDisc::CORBDisc(long lId, long lOrbit)
+CORBDisc::CORBDisc(int lId, int lOrbit)
 {
     m_lId = lId;
     m_lOrbit = lOrbit;
@@ -24,7 +24,7 @@ CORBDisc::~CORBDisc()
 }
 
 /* 0x00553590 */
-CORBButtonSet *CORBDisc::fn_poAddButtonSet(long lId)
+CORBButtonSet *CORBDisc::fn_poAddButtonSet(int lId)
 {
     CUnknownList<CORBButtonSet *>::iterator oEnd = m_oButtonSets.end();
     CUnknownList<CORBButtonSet *>::iterator oIt = std::find_if(m_oButtonSets.begin(), oEnd, CORBSameId(lId));
@@ -41,7 +41,7 @@ CORBButtonSet *CORBDisc::fn_poAddButtonSet(long lId)
 }
 
 /* 0x005536A0 */
-bool CORBDisc::fn_bRemoveButtonSet(long lId)
+bool CORBDisc::fn_bRemoveButtonSet(int lId)
 {
     CUnknownList<CORBButtonSet *>::iterator oEnd = m_oButtonSets.end();
     CUnknownList<CORBButtonSet *>::iterator oIt = std::find_if(m_oButtonSets.begin(), oEnd, CORBSameId(lId));
@@ -114,11 +114,11 @@ void CORBDisc::fn_vUpdate(void)
     double                                     xSum = 0.0f;
     float                                      xScale;
     double                                     xButton;
-    long                                       lButton;
-    long                                       l = 0;
-    long                                       lFirst = 0;
-    long                                       lPoint = 1;
-    long                                       lIcon = 4;
+    int                                        lButton;
+    int                                        l = 0;
+    int                                        lFirst = 0;
+    int                                        lPoint = 1;
+    int                                        lIcon = 4;
 
     for (oSet = m_oButtonSets.begin(); oSet != m_oButtonSets.end(); ++oSet)
     {
@@ -134,7 +134,7 @@ void CORBDisc::fn_vUpdate(void)
             (*oIt)->m_xStartAngle = xAngle;
             xButton = (double)xScale * (*oIt)->m_xWeight;
             (*oIt)->m_xAngle = xButton;
-            lButton = (long)(xButton * (float)(26.0f / (2.0 * MTH_C_Pi)));
+            lButton = (int)(xButton * (float)(26.0f / (2.0 * MTH_C_Pi)));
             xAngle += xButton;
             (*oIt)->m_lNbParts = lButton;
             l += lButton;

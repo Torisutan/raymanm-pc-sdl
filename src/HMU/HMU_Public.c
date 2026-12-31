@@ -27,7 +27,7 @@ void HMU_fn_vFirstInit(void)
 }
 
 /* 0x004034D0 */
-void HMU_fn_vInitNormalFixMemory(unsigned long _ulNormalMemSize)
+void HMU_fn_vInitNormalFixMemory(unsigned int _ulNormalMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
@@ -40,7 +40,7 @@ void HMU_fn_vInitNormalFixMemory(unsigned long _ulNormalMemSize)
 }
 
 /* 0x00403520 */
-void HMU_fn_vInitTempFixMemory(unsigned long _ulTempMemSize)
+void HMU_fn_vInitTempFixMemory(unsigned int _ulTempMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
@@ -53,7 +53,7 @@ void HMU_fn_vInitTempFixMemory(unsigned long _ulTempMemSize)
 }
 
 /* 0x00403570 */
-void HMU_fn_vInitNormalLevelMemory(unsigned long _ulNormalMemSize)
+void HMU_fn_vInitNormalLevelMemory(unsigned int _ulNormalMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
@@ -66,7 +66,7 @@ void HMU_fn_vInitNormalLevelMemory(unsigned long _ulNormalMemSize)
 }
 
 /* 0x004035C0 */
-void HMU_fn_vInitTempLevelMemory(unsigned long _ulTempMemSize)
+void HMU_fn_vInitTempLevelMemory(unsigned int _ulTempMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
@@ -163,7 +163,7 @@ unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void)
 }
 
 /* 0x00403740 */
-void HMU_fn_vInitBinaryMemory(unsigned long _ulNormalMemSize)
+void HMU_fn_vInitBinaryMemory(unsigned int _ulNormalMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 

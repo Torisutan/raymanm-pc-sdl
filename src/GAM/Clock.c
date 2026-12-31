@@ -10,7 +10,7 @@
 void fn_vFirstInitEngineClock(void)
 {
 
-    unsigned long ulTimerFreq;
+    unsigned int ulTimerFreq;
 
     TMR_fn_wInitLibrary();
     g_stEngineStructure.stEngineTimer.sTimerHandle = TMR_fn_wCreateTimer(1);
@@ -28,19 +28,19 @@ void fn_vInitFrameLenght(void)
 }
 
 float GAM_g_a_xMat[5];          /* 0x0085AEC0 */
-unsigned long GAM_g_ulMatc = 0;     /* 0x00626304 */
-unsigned long GAM_g_ulMai = 0;      /* 0x00626308 */
+unsigned int GAM_g_ulMatc = 0;      /* 0x00626304 */
+unsigned int GAM_g_ulMai = 0;       /* 0x00626308 */
 
 /* 0x00437B00 */
-unsigned long fn_ulDetermineUsefulDT(void)
+unsigned int fn_ulDetermineUsefulDT(void)
 {
     double xAverage;
-    unsigned long i;
+    unsigned int i;
     double xFrameLengthInMs;
-    long lResult;
+    int lResult;
 
     xFrameLengthInMs = 1000.0 * g_stEngineStructure.stEngineTimer.xFrameLength;
-    lResult = (long)g_stEngineStructure.stEngineTimer.ulDeltaTimerCount;
+    lResult = (int)g_stEngineStructure.stEngineTimer.ulDeltaTimerCount;
     if ((double)lResult < xFrameLengthInMs)
         lResult = MTH_M_xRealToLong(xFrameLengthInMs);
     else if (lResult > MTH_M_xRealToLong(8.0f * xFrameLengthInMs))
@@ -66,14 +66,14 @@ unsigned long fn_ulDetermineUsefulDT(void)
             xAverage += GAM_g_a_xMat[i];
         xAverage /= (double)(GAM_g_ulMatc + 1);
     }
-    return (unsigned long)xAverage;
+    return (unsigned int)xAverage;
 }
 
 /* 0x00437BF0 */
 void fn_vStartEngineClock(void)
 {
     stTimerCount stCurrent;
-    unsigned long i;
+    unsigned int i;
 
     TMR_fn_wResetTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
     TMR_fn_wStartTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
@@ -99,10 +99,10 @@ void fn_vStopEngineClock(void)
 /* 0x00437C80 */
 void fn_vActualizeEngineClock(void)
 {
-    static unsigned long s_ulTimeRemainder;
-    unsigned long i;
+    static unsigned int s_ulTimeRemainder;
+    unsigned int i;
     struct _stTimerCount stCurrentTimerCount;
-    unsigned long ulDeltaTime;
+    unsigned int ulDeltaTime;
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber++;
 
@@ -149,7 +149,7 @@ void fn_vActualizeEngineClock(void)
 void fn_vSaveEngineClock(void)
 {
     stTimerCount stCurrent;
-    unsigned long ulDelta;
+    unsigned int ulDelta;
 
     TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stCurrent);
     if ( stCurrent.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart )

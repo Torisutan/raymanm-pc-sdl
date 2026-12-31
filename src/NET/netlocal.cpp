@@ -15,7 +15,7 @@ CHostSession::CHostSession(CWay *po_Way) : CServerSession(po_Way), m_oSession(ne
 }
 
 /* 0x0054CB80 */
-long CServerSession::fv_lGetTime(void)
+int CServerSession::fv_lGetTime(void)
 {
     return NET_fn_ulGetTicks();
 }
@@ -26,63 +26,63 @@ CHostSession::~CHostSession()
 }
 
 /* 0x0054CC30 */
-void CHostSession::fv_vAddClient(unsigned long ulPlayer, const char *szName)
+void CHostSession::fv_vAddClient(unsigned int ulPlayer, const char *szName)
 {
     CServerSession::fv_vAddClient(ulPlayer, szName);
     m_oSession.fv_vAddClient(ulPlayer, szName);
 }
 
-void CHostSession::fv_vRemoveClient(unsigned long ulPlayer)
+void CHostSession::fv_vRemoveClient(unsigned int ulPlayer)
 {
     CServerSession::fv_vRemoveClient(ulPlayer);
     m_oSession.fv_vRemoveClient(ulPlayer);
 }
 
 /* 0x0054CC60 */
-long CHostSession::fv_lGetRank(unsigned long ulPlayer)
+int CHostSession::fv_lGetRank(unsigned int ulPlayer)
 {
     return m_oSession.fv_lGetRank(ulPlayer);
 }
 
 /* 0x0054CC70 */
-CClient *CHostSession::fv_poGetClient(unsigned long ulPlayer)
+CClient *CHostSession::fv_poGetClient(unsigned int ulPlayer)
 {
     return m_oSession.fv_poGetClient(ulPlayer);
 }
 
 /* 0x0054CC80 */
-bool CHostSession::fv_bIsConnected(unsigned long ulPlayer)
+bool CHostSession::fv_bIsConnected(unsigned int ulPlayer)
 {
     return m_oSession.fv_bIsConnected(ulPlayer);
 }
 
 /* 0x0054CC90 */
-long CHostSession::fv_lGetClientID(void)
+int CHostSession::fv_lGetClientID(void)
 {
     return m_oSession.fv_lGetClientID();
 }
 
 /* 0x0054CCA0 */
-long CHostSession::fv_lGetPlayerID(void)
+int CHostSession::fv_lGetPlayerID(void)
 {
     return m_oSession.fv_lGetPlayerID();
 }
 
 /* 0x0054CCB0 */
-void CHostSession::fv_vSetPlayerID(unsigned long ulPlayer)
+void CHostSession::fv_vSetPlayerID(unsigned int ulPlayer)
 {
     CServerSession::fv_vSetPlayerID(ulPlayer);
     m_oSession.fv_vSetPlayerID(ulPlayer);
 }
 
 /* 0x0054CCD0 */
-long CHostSession::fv_lGetPlayerOfClient(unsigned long ulPlayer)
+int CHostSession::fv_lGetPlayerOfClient(unsigned int ulPlayer)
 {
     return m_oSession.fv_lGetPlayerOfClient(ulPlayer);
 }
 
 /* 0x0054CCE0 */
-long CHostSession::fv_lGetClientOfPlayer(unsigned long ulPlayer)
+int CHostSession::fv_lGetClientOfPlayer(unsigned int ulPlayer)
 {
     return m_oSession.fv_lGetClientOfPlayer(ulPlayer);
 }
@@ -94,7 +94,7 @@ bool CHostSession::fv_bIsMaster(void)
 }
 
 /* 0x0054CD00 */
-long CHostSession::fv_lGetPing(void)
+int CHostSession::fv_lGetPing(void)
 {
     return m_oSession.m_ulRoundTrip;
 }
@@ -119,7 +119,7 @@ bool CHostSession::fv_bDisconnect(void)
 }
 
 /* 0x0054CD80 */
-void CHostSession::fv_vUpdate(unsigned long ulTime, bool bSend)
+void CHostSession::fv_vUpdate(unsigned int ulTime, bool bSend)
 {
     CServerSession::fv_vUpdate(ulTime, bSend);
     m_oWay.fv_vUpdate();
@@ -127,14 +127,14 @@ void CHostSession::fv_vUpdate(unsigned long ulTime, bool bSend)
 }
 
 /* 0x0054CDC0 */
-void CHostSession::fn_vAddPorts(unsigned long ulType, CServerPort *po_Handler, CPort *po_Message)
+void CHostSession::fn_vAddPorts(unsigned int ulType, CServerPort *po_Handler, CPort *po_Message)
 {
     fn_vAddServerPort(ulType, po_Handler);
     m_oSession.fn_vAddPort(ulType, po_Message);
 }
 
 /* 0x0054CDF0 */
-CClient *CHostSession::fv_poNewClient(unsigned long ulPlayer, const char *szName)
+CClient *CHostSession::fv_poNewClient(unsigned int ulPlayer, const char *szName)
 {
     return new CServerClient(ulPlayer, szName, this, ulPlayer != gs_stLocalClient.m_ulValue ? m_poWay : &m_oWay);
 }

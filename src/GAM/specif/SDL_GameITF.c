@@ -40,7 +40,7 @@ static SDL_Window   *gs_p_stWindow = NULL;
 static char          gs_szCmdLine[256];
 static int           gs_bExit = 0;              /* the window was closed */
 static int           gs_bPaused = 0;            /* the window has lost the focus */
-static unsigned long gs_ulTimeOfReturn = 0;     /* when it got the focus back */
+static unsigned int  gs_ulTimeOfReturn = 0;     /* when it got the focus back */
 static unsigned char gs_bMouseBelongsToGame = 0;          /* 0x005C0044: the mouse belongs to the game (name not known) */
 
 /* 0x00401000 */
@@ -109,7 +109,7 @@ void fn_uiEngineMainLoop(void)
 }
 
 /* 0x00401370 */
-GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue)
+GLD_tdhDevice fn_hGetGLDDevice(unsigned int _ulValue)
 {
     return g_hDeviceHandle;
 }

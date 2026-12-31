@@ -19,7 +19,7 @@
 #include "GAM/ErrGame.h"
 
 /* 0x004444E0 */
-unsigned long fn_ulCollSetSizeOf()
+unsigned int fn_ulCollSetSizeOf()
 {
     return sizeof(tdstCollSet);
 }
@@ -399,8 +399,8 @@ void fn_vCorrectAllActivationLists(struct tdstEngineObject_ *_p_stObject)
 
 	if (hCollSet)
 	{
-		long bWarningZdd = 0, bWarningZde = 0, bWarningZdm = 0, bWarningZdr = 0;
-		long lNumberOfState = LST2_M_StaticGetNumberOfElements(&_p_stObject->h_3dData->h_Family->hForStateArray);
+		int bWarningZdd = 0, bWarningZde = 0, bWarningZdm = 0, bWarningZdr = 0;
+		int lNumberOfState = LST2_M_StaticGetNumberOfElements(&_p_stObject->h_3dData->h_Family->hForStateArray);
 
 		if (hCollSet->hZddActivationList)
 			bWarningZdd = fn_bHadToCorrectActivationList(hCollSet->hZddActivationList, lNumberOfState);
@@ -460,7 +460,7 @@ ZDX_tdxHandleToZoneSetList fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType
 }
 
 /* 0x00444D10 */
-unsigned long CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet)
+unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet)
 {
     switch (_ucZoneType)
     {
@@ -477,7 +477,7 @@ unsigned long CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZone
 }
 
 /* 0x00444D60 */
-void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char ucZoneType, MS_tdxHandleToCollSet hCollSet, unsigned long ulFB)
+void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char ucZoneType, MS_tdxHandleToCollSet hCollSet, unsigned int ulFB)
 {
    switch( ucZoneType )
    {
@@ -501,18 +501,18 @@ void CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, MS_tdxHandleTo
                                                 short wIndex, tdeCollSetPrivilegedActivation ePrivilege)
 {
     short         wDecal = (short)(wIndex << 1);
-    unsigned long ulFB   = CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType, hCollSet);
+    unsigned int  ulFB   = CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType, hCollSet);
     switch (ePrivilege) {
     case 0:
-        ulFB &= ~((unsigned long)(3 << wDecal));
+        ulFB &= ~((unsigned int)(3 << wDecal));
         break;
     case 1:
-        ulFB &= ~((unsigned long)(3 << wDecal));
-        ulFB |= (unsigned long)(1 << wDecal);
+        ulFB &= ~((unsigned int)(3 << wDecal));
+        ulFB |= (unsigned int)(1 << wDecal);
         break;
     case 2:
-        ulFB &= ~((unsigned long)(3 << wDecal));
-        ulFB |= (unsigned long)(2 << wDecal);
+        ulFB &= ~((unsigned int)(3 << wDecal));
+        ulFB |= (unsigned int)(2 << wDecal);
         break;
     }
     CS_fn_vSetPrivilegedActivationZoneInCollSet(ucZoneType, hCollSet, ulFB);
@@ -522,7 +522,7 @@ void CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, MS_tdxHandleTo
 tdeCollSetPrivilegedActivation CS_fn_eGetPrivilegedActivationZone(unsigned char ucZoneType, MS_tdxHandleToCollSet hCollSet,
                                                          short wIndex)
 {
-    unsigned long ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType, hCollSet);
+    unsigned int  ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType, hCollSet);
     short         wDecal;
     unsigned char ucFlags;
     if (ulFB == 0)

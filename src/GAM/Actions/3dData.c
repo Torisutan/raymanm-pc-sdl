@@ -28,7 +28,7 @@ void fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 /* 0x00436520 */
-unsigned long fn_ul3dDataSizeOf(void)
+unsigned int fn_ul3dDataSizeOf(void)
 {
 	return(sizeof(struct tdst3dData_));
 }
@@ -128,7 +128,7 @@ void fn_v3dDataCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
 void fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
 {
     tdxHandleToSubAnimInUse hThisSubAnim, hNextSubAnim;
-    long i;
+    int i;
 
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -152,7 +152,7 @@ void fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
 void fn_v3dDataDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     tdxHandleToSubAnimInUse hThisSubAnim, hNextSubAnim;
-    long i;
+    int i;
 
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -180,7 +180,7 @@ void fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit
 {
     tdxHandleToObjectsTablesList hOTLE;
     tdxHandleToSubAnimInUse hThisSubAnim, hNextSubAnim;
-    long i;
+    int i;
 
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -299,11 +299,11 @@ void fn_v3dDataSetFrameRate(tdst3dData* h_3dData, unsigned char ucFrameRate)
 }
 
 /* 0x00436690 */
-void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned long _ulFactor100)
+void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned int _ulFactor100)
 {
-    unsigned long ulNbFrames;
+    unsigned int ulNbFrames;
     unsigned char ucFrameRate =
-        (unsigned char)(fn_scGetSpeedInState(fn_h3dDataGetCurrentState(_h3dData)) * _ulFactor100 / 100L);
+        (unsigned char)(fn_scGetSpeedInState(fn_h3dDataGetCurrentState(_h3dData)) * _ulFactor100 / 100);
 
     if (ucFrameRate > 1)
     {
@@ -432,16 +432,16 @@ void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
 }
 
 /* 0x00436A60 */
-void fn_vRemoveSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim)
+void fn_vRemoveSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned int ulNumberOfSubAnim)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
 	tdxHandleToSubAnim hSubAnimInFamily;
 	tdxHandleToSubAnimInUse hSubAnimInUse, hNextSubAnimInUse;
-	long i;
+	int i;
 
-	if (ulNumberOfSubAnim >= (unsigned long)LST2_M_StaticGetNumberOfElements(&h3dData->h_Family->hForSubAnimArray))
+	if (ulNumberOfSubAnim >= (unsigned int)LST2_M_StaticGetNumberOfElements(&h3dData->h_Family->hForSubAnimArray))
 		return;
-	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachMovingElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, hNextSubAnimInUse, i)
 	{
 		if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
@@ -455,14 +455,14 @@ void fn_vRemoveSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNu
 }
 
 /* 0x00436BB0 */
-long fn_bTestCustomBitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned long ulBitNumber)
+int fn_bTestCustomBitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned int ulNumberOfSubAnim, unsigned int ulBitNumber)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
 	tdxHandleToSubAnim hSubAnimInFamily;
 	tdxHandleToSubAnimInUse hSubAnimInUse, hNextSubAnimInUse;
-	long i;
+	int i;
 
-	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachMovingElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, hNextSubAnimInUse, i)
 	{
 		if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
@@ -472,16 +472,16 @@ long fn_bTestCustomBitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ul
 }
 
 /* 0x00436C10 */
-long fn_bTestSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim)
+int fn_bTestSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned int ulNumberOfSubAnim)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
 	tdxHandleToSubAnim hSubAnimInFamily;
 	tdxHandleToSubAnimInUse hSubAnimInUse;
-	long i;
+	int i;
 
-	if (ulNumberOfSubAnim >= (unsigned long)LST2_M_StaticGetNumberOfElements(&h3dData->h_Family->hForSubAnimArray))
+	if (ulNumberOfSubAnim >= (unsigned int)LST2_M_StaticGetNumberOfElements(&h3dData->h_Family->hForSubAnimArray))
 		return FALSE;
-	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, i)
 	{
 		if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
@@ -491,14 +491,14 @@ long fn_bTestSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfS
 }
 
 /* 0x00436C50 */
-void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim)
+void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject *_hCharacter, unsigned int ulNumberOfSubAnim)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
 	tdxHandleToSubAnim hSubAnimInFamily;
 	tdxHandleToSubAnimInUse hSubAnimInUse;
-	long i;
+	int i;
 
-	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, i)
 	{
 		if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
@@ -510,22 +510,22 @@ void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject *_hCharacter, unsigned long u
 }
 
 /* 0x00436C90 */
-long fn_bSubAnimRunning(HIE_tdstSuperObject *_hCharacter)
+int fn_bSubAnimRunning(HIE_tdstSuperObject *_hCharacter)
 {
 	return LST2_M_DynamicGetNumberOfElements(&M_GetMSHandle(_hCharacter, 3dData)->hForSubAnimInUseArray) > 0;
 }
 
 /* 0x00436950 */
-void fn_vAddSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned char bStop, unsigned long ulLoop)
+void fn_vAddSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned int ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
 	tdxHandleToSubAnim hSubAnimInFamily;
 	tdxHandleToSubAnimInUse hSubAnimInUse, hNewSubAnimInUse;
-	long i;
+	int i;
 
 	if (fn_bTestSubAnim(_hCharacter, ulNumberOfSubAnim) == TRUE)
 	{
-		LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+		LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 		LST2_M_DynamicForEachElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, i)
 		{
 			if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
@@ -541,7 +541,7 @@ void fn_vAddSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumbe
 	}
 	else
 	{
-		LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+		LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 		if (hSubAnimInFamily)
 		{
 			hNewSubAnimInUse = (tdxHandleToSubAnimInUse)M_p_GameMallocInTempHLM(sizeof(tdstSubAnimInUse));
@@ -559,14 +559,14 @@ void fn_vAddSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumbe
 }
 
 /* 0x00436B40 */
-void fn_vSetCustombitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned long ulBitNumber, long bValue)
+void fn_vSetCustombitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned int ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
 	tdxHandleToSubAnim hSubAnimInFamily;
 	tdxHandleToSubAnimInUse hSubAnimInUse, hNextSubAnimInUse;
-	long i;
+	int i;
 
-	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (long)ulNumberOfSubAnim, i);
+	LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForSubAnimArray, hSubAnimInFamily, (int)ulNumberOfSubAnim, i);
 	LST2_M_DynamicForEachMovingElementOf(&h3dData->hForSubAnimInUseArray, hSubAnimInUse, hNextSubAnimInUse, i)
 	{
 		if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)

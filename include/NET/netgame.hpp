@@ -261,7 +261,7 @@ public:
     virtual void fv_vPrintShort(std::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
-    long          m_lValue;
+    int           m_lValue;
 };
 
 class clDataList : public clData, public clPointerList<clData *>
@@ -606,7 +606,7 @@ public:
     int                            m_iPeerTime;
     int                            m_iPeerTimeReceived;
     char                           m_a132_cAddress[132];
-    unsigned long                  m_ulAddress;
+    unsigned int                   m_ulAddress;
     int                            m_iPort;
     int                            m_iId;
 };
@@ -719,7 +719,7 @@ struct clArena
     unsigned char            m_ucState;
     ExtAlloc::list<int>      m_oJoined;
     ExtAlloc::set<int>       m_oGroups;
-    long                     m_lEmptyTime;
+    int                      m_lEmptyTime;
 };
 
 class CServerPingEx : public virtual ExtAlloc::OverrideAllocOperators
@@ -730,7 +730,7 @@ public:
     void fn_vStart(const char *szAddress, int *p_iResult);
     void fn_vStop(void);
     int          *m_p_iResult;
-    unsigned long m_ulAddress;
+    unsigned int  m_ulAddress;
     std::thread   m_oThread;
 };
 

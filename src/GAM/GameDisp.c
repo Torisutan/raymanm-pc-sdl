@@ -14,7 +14,7 @@
 #include "SCT/SectExt.h"
 #include "SHW/ShwFunct.h"
 
-extern unsigned long SCT_g_ulDisplayingAgos;   /* 0x0076619C */
+extern unsigned int SCT_g_ulDisplayingAgos;    /* 0x0076619C */
 
 extern unsigned char g_ucDebugCamera;
 

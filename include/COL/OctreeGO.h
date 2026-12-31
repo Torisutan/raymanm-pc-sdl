@@ -33,9 +33,9 @@ typedef struct COL_tdstOctree_
 }
 COL_tdstOctree, *COL_tdpstOctree;
 
-extern long COL_g_lFacesTagCounter;
+extern int COL_g_lFacesTagCounter;
 
-extern long *COL_g_d_lTaggedFacesTable;
+extern int *COL_g_d_lTaggedFacesTable;
 
 void COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNodeToBeExplored,
                                                    MTH3D_tdstVector    *p_stMinSituation,

@@ -3,7 +3,7 @@
 
 #include "SPO/HieHand.h"
 
-    #define M_DEFINE_CONDITION(a,b,english,c,dddd,e,f)  struct tdstNodeInterpret_ * dddd(HIE_tdxHandleToSuperObject, struct tdstNodeInterpret_ *, long *);
+    #define M_DEFINE_CONDITION(a,b,english,c,dddd,e,f)  struct tdstNodeInterpret_ * dddd(HIE_tdxHandleToSuperObject, struct tdstNodeInterpret_ *, int *);
     #include "AI/DefCond.h"
     #undef M_DEFINE_CONDITION
 

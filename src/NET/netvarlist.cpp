@@ -2,9 +2,9 @@
 #include <stdlib.h>
 
 /* 0x004A1F30 */
-unsigned long CSharedVarList::fn_ulGetNbBits(void)
+unsigned int CSharedVarList::fn_ulGetNbBits(void)
 {
-    unsigned long ulNbBits = 0;
+    unsigned int ulNbBits = 0;
 
     for (CSharedVar **p_poVar = m_oVars.data(), **p_poEnd = p_poVar + m_oVars.size(); p_poVar != p_poEnd; ++p_poVar)
         ulNbBits += (*p_poVar)->fv_iGetNbBits();
@@ -31,7 +31,7 @@ void CSharedVarList::fn_vRead(CBitReader *po_Bits)
 }
 
 /* 0x004A1FC0 */
-void CSharedVarList::fn_vSendChanged(CSlot *po_Object, unsigned long ulTime)
+void CSharedVarList::fn_vSendChanged(CSlot *po_Object, unsigned int ulTime)
 {
     for (CSharedVar **p_poVar = m_oVars.data(); p_poVar != m_oVars.data() + m_oVars.size(); ++p_poVar)
     {
@@ -67,7 +67,7 @@ void CSharedVarList::fn_vUpdate(void)
 void CSharedVarList::fn_vAdd(CSharedVar *po_Var)
 {
     tdstSlotDescription *p_stType = m_p_stDescription.get();
-    unsigned long        ulIndex = p_stType->fn_iAddSection(po_Var->fv_iGetNbBits(), po_Var->m_oFlag.m_ulNumber, po_Var->m_iPriority);
+    unsigned int         ulIndex = p_stType->fn_iAddSection(po_Var->fv_iGetNbBits(), po_Var->m_oFlag.m_ulNumber, po_Var->m_iPriority);
 
     po_Var->m_iSection = ulIndex;
     fn_vSetSectionOf(po_Var->m_ulVarId, ulIndex);

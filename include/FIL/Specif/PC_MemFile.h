@@ -14,6 +14,6 @@ void FIL_fn_vOpenMemFile(FIL_tdstMemFile *p_stFile, char *p_cNameOrData, char *s
 void FIL_fn_vCloseMemFile(FIL_tdstMemFile *p_stFile);
 size_t FIL_fn_ulReadMemFile(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemFile *p_stFile);
 size_t FIL_fn_ulWriteMemFile(void *p_vBuffer, size_t ulSize, size_t ulCount, FIL_tdstMemFile *p_stFile);
-void FIL_fn_vSeekMemFile(FIL_tdstMemFile *p_stFile, long lOffset);
+void FIL_fn_vSeekMemFile(FIL_tdstMemFile *p_stFile, int lOffset);
 
 #endif

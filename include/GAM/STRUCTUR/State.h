@@ -64,7 +64,7 @@ unsigned char    fn_ucGetLinkingTypeInTransition(tdxHandleToTransition h_Transit
 tdxHandleToState fn_hGetNextStateInState(tdxHandleToState h_State);
 tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(
     tdxHandleToState h_State, tdxHandleToState h_TargetState);
-long             fn_hIfExistProhibitedState(
+int              fn_hIfExistProhibitedState(
     tdxHandleToState h_State, tdxHandleToState h_TargetState);
 extern struct tdstAnim3d_* fn_p_stGetAnimInState(tdxHandleToState h_State);
 

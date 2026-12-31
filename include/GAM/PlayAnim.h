@@ -16,7 +16,7 @@ extern "C" {
 
 #include "GAM/ia_dnm.h"
 
-ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleToState h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned long ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter);
+ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleToState h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter);
 
 ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObject,
                                                      ACP_tdxBool bNoDisplay,

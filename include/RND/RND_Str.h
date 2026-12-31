@@ -14,12 +14,12 @@
 #if defined(D_RND_Input_StructureDefine)
 struct RND_tdstRandom_
 {
- unsigned long ulSizeOfTable;
- unsigned long a_ulIndex[RND_C_MaxIndex];
+ unsigned int ulSizeOfTable;
+ unsigned int a_ulIndex[RND_C_MaxIndex];
  RND_tdxHandleToRandomIndex hLastUsedIndex;
- unsigned long ulMaxValueInTable;
+ unsigned int ulMaxValueInTable;
  MTH_tdxReal xInverseMaxValueInTable;
- unsigned long *p_ulTable;
+ unsigned int *p_ulTable;
 };
 #endif
 

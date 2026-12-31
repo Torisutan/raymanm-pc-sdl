@@ -44,7 +44,7 @@ void fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter)
 {
     ACP_tdxBool bSectorChange = TRUE;
     MS_tdxHandleTo3dData h_Current3dData;
-    unsigned long ulCurrentBits;
+    unsigned int ulCurrentBits;
     ACP_tdxBool bNoDisplay;
     struct tdstAnim3d_ *p_stCurrentAnim;
     struct tdstState_ *p_stCurrentState;
@@ -441,7 +441,7 @@ void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)
 void fn_vDestructAllFatherSonLinks(void)
 {
 	HIE_tdxHandleToSuperObject hChild,hNextChild,hMainCharacter;
-	long xI;
+	int xI;
 
 	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
 	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
@@ -458,9 +458,9 @@ void fn_vDestructAllFatherSonLinks(void)
 }
 
 /* 0x0043E0A0 */
-long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
+int GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
 {
-	long lNbPerso=0;
+	int lNbPerso=0;
 	SECT_tdxHandleOfElementLstCharacter hCharacterList;
 	int i;
 
@@ -473,11 +473,11 @@ long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
 }
 
 /* 0x0043E0D0 */
-long GAM_fn_lGetNbPersoActive()
+int GAM_fn_lGetNbPersoActive()
 {
     HIE_tdstSuperObject *hActiveSector;
     SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
-    long lNbPerso;
+    int lNbPerso;
     int i;
 
     hActiveSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo));
@@ -506,7 +506,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
     HIE_tdstSuperObject *hNextCharacter;
     HIE_tdstSuperObject *hChildSector;
     SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
-    long                 i;
+    int                  i;
     char                 cCounter;
 
     for (hCharacter = gp_stDynamicWorld->hFirstElementDyn,
@@ -563,13 +563,13 @@ void fn_vDesinitInactivePerso(void)
 					{
 						PLA_fn_vDesInitAllChildOfCharacter(hChild,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
 						M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
-						SND_fn_vKillObjectSound2((long)hChild,g_lSoundObjectTypeAnim);
+						SND_fn_vKillObjectSound2((int)hChild,g_lSoundObjectTypeAnim);
 					}
 				}
 			}
 			PLA_fn_vDesInitAllChildOfCharacter(hCharacter,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter));
 			M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter));
-			SND_fn_vKillObjectSound2((long)hCharacter,g_lSoundObjectTypeAnim);
+			SND_fn_vKillObjectSound2((int)hCharacter,g_lSoundObjectTypeAnim);
 		}
 	}
 }
@@ -666,7 +666,7 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
 void GAM_fn_vDeactivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO)
 {
     SECT_tdxHandleOfElementLstActivityInteraction hNode;
-    long i;
+    int i;
 
     SECT_fn_cSetWantedActivity(hSectorSO, 0);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
@@ -677,7 +677,7 @@ void GAM_fn_vDeactivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO)
 void GAM_fn_vActivateSectorAndNeighbours(HIE_tdstSuperObject* hSectorSO)
 {
     SECT_tdxHandleOfElementLstActivityInteraction hNode;
-    long i;
+    int i;
 
     SECT_fn_cSetWantedActivity(hSectorSO, 1);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)

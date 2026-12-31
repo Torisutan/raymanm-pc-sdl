@@ -7,7 +7,7 @@
 MTH_tdxReal VoidReal;
 ACP_tdxHandleOfObject GeoHandle;
 
-unsigned long g_ulSpoMask = 0;
+unsigned int g_ulSpoMask = 0;
 
 #include "GAM/ZdxStuff.h"
 
@@ -63,7 +63,7 @@ short HIE_bIntersectSegmentWithSuperObject(
 }
 
 /* 0x00409660 */
-char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, char cTypeOfSearch, long *a_lHandleOnResult, short *p_NbOfObjectsFound)
+char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, char cTypeOfSearch, int *a_lHandleOnResult, short *p_NbOfObjectsFound)
 {
     static void *hBoundingSphere;
     static void *hParallelBox;
@@ -74,11 +74,11 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
     static MTH3D_tdstVector stMinPoint;
     static MTH3D_tdstVector stMaxPoint;
     static unsigned char bIntersect;
-    static long lType;
+    static int lType;
     static MTH3D_tdstVector stVertexALocal, stVectAB;
     static MAT_tdstTransformation stInvMatrix;
     HIE_tdstSuperObject *hChild;
-    long a_lTempHandleOnResult[50];
+    int a_lTempHandleOnResult[50];
 
     *p_NbOfObjectsFound = 0;
     hBoundingSphere = NULL;
@@ -151,13 +151,13 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
             {
                 if (cTypeOfSearch == 0)
                 {
-                    *a_lHandleOnResult = (long)hSentGeometricObject;
+                    *a_lHandleOnResult = (int)hSentGeometricObject;
                     *p_NbOfObjectsFound = 1;
                     return 1;
                 }
                 else if (*p_NbOfObjectsFound < 50)
                 {
-                    a_lHandleOnResult[*p_NbOfObjectsFound] = (long)hSentGeometricObject;
+                    a_lHandleOnResult[*p_NbOfObjectsFound] = (int)hSentGeometricObject;
                     (*p_NbOfObjectsFound)++;
                 }
             }
@@ -165,7 +165,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
             {
                 if (cTypeOfSearch == 0)
                 {
-                    *a_lHandleOnResult = (long)hSentCollideObject;
+                    *a_lHandleOnResult = (int)hSentCollideObject;
                     *p_NbOfObjectsFound = 1;
                     return 2;
                 }
@@ -220,7 +220,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj)
 {
     short NumberOfObjectsFound = 0;
-    long lResult;
+    int lResult;
 
     return (ACP_tdxBool)(HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) != 0);
 }
@@ -235,7 +235,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector* p_stVer
     static MTH3D_tdstVector stMaxPoint;
     static unsigned char bBoxBoundingVolume;
     static unsigned char bIntersect;
-    static long lType;
+    static int lType;
     static MTH3D_tdstVector stVertexALocal;
     static MTH3D_tdstVector stVectAB;
     static MAT_tdstTransformation stInvMatrix;
@@ -243,7 +243,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(MTH3D_tdstVector* p_stVer
     void* hCollSet;
     MTH3D_tdstVector* p_stMaxPoint;
     MTH3D_tdstVector* p_stMinPoint;
-    unsigned long ulSpoFlags;
+    unsigned int ulSpoFlags;
     HIE_tdstSuperObject* hChild;
 
     ulSpoFlags = _hSprObj->ulFlags;

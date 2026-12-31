@@ -114,7 +114,7 @@ CBitWriter *NET_fn_poWritePerso(CBitWriter *po_Bits, HIE_tdxHandleToSuperObject 
     }
 
     tdstEngineObject *p_stObject = hSuperObject->hLinkedObject.p_stCharacter;
-    long              lId = p_stObject->h_StandardGame->otObjectPersonalType;
+    int               lId = p_stObject->h_StandardGame->otObjectPersonalType;
 
     if (lId < 0x10000)
     {
@@ -138,7 +138,7 @@ CBitWriter *NET_fn_poWritePerso(CBitWriter *po_Bits, HIE_tdxHandleToSuperObject 
 CBitReader *NET_fn_poReadPerso(CBitReader *po_Bits, HIE_tdxHandleToSuperObject *p_hSuperObject)
 {
     bool          bPersonalType = NET_fn_ulReadBits(po_Bits, 1) != 0;
-    unsigned long ulId = NET_fn_ulReadBits(po_Bits, 16);
+    unsigned int  ulId = NET_fn_ulReadBits(po_Bits, 16);
 
     tdstEngineObject *p_stObject = NULL;
 
@@ -162,7 +162,7 @@ CPersoSlot::CPersoSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPers
 }
 
 /* 0x004A2CA0 */
-CPersoSlot::CPersoSlot(unsigned long ulType, unsigned long ulId, CBitReader *po_Bits)
+CPersoSlot::CPersoSlot(unsigned int ulType, unsigned int ulId, CBitReader *po_Bits)
     : CSlot(ulType, ulId), m_poVars(NULL), m_p_stObject(NULL), m_bUpdated(false)
 {
 }
@@ -198,7 +198,7 @@ void CPersoSlot::fv_vReadSection(CNetNumber oVar, CBitReader *po_Bits)
 }
 
 /* 0x004A2D50 */
-bool CPersoSlot::fn_bWasVarUpdated(long lVarId)
+bool CPersoSlot::fn_bWasVarUpdated(int lVarId)
 {
     return m_poVars->fn_poGetVar(lVarId)->fn_bWasUpdated();
 }
@@ -212,7 +212,7 @@ void CPersoSlot::fn_vReadVars(CBitReader *po_Bits)
 }
 
 /* 0x004A2E40 */
-void CPersoSlot::fv_vUpdate(unsigned long ulTime)
+void CPersoSlot::fv_vUpdate(unsigned int ulTime)
 {
     if (m_poVars)
     {
@@ -230,7 +230,7 @@ void CPersoSlot::fv_vWriteSection(CNetNumber oVar, CBitWriter *po_Bits)
 }
 
 /* 0x004A2E90 */
-CDeadReckoningVar *CPersoSlot::fn_poGetDeadReckoning(unsigned long ulVarId)
+CDeadReckoningVar *CPersoSlot::fn_poGetDeadReckoning(unsigned int ulVarId)
 {
     return (CDeadReckoningVar *)m_poVars->fn_poGetVar(ulVarId);
 }
@@ -272,7 +272,7 @@ CAlwaysSlot::CAlwaysSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPe
 
     HIE_tdxHandleToSuperObject hGenerator = (HIE_tdxHandleToSuperObject)g_stAlways.d_hAlwaysGenerator[m_lAlways];
     CBitWriter           oBits(512);
-    unsigned long              ulNbBits = po_Vars->fn_ulGetNbBits();
+    unsigned int               ulNbBits = po_Vars->fn_ulGetNbBits();
     MAT_tdstTransformation    *p_stMatrix = hPerso->hLocalMatrix;
     CBitWriter          *po_Bits = NET_fn_poWritePerso(NET_fn_poWriteMatrix(&oBits, *p_stMatrix), hGenerator);
 
@@ -290,14 +290,14 @@ CAlwaysSlot::CAlwaysSlot(CSharedVarList *po_Vars, HIE_tdxHandleToSuperObject hPe
 
 /* 0x004A30F0 */
 /* without a generator, a model or a free place there is no object, and the slot only takes what comes for it */
-CAlwaysSlot::CAlwaysSlot(unsigned long ulType, unsigned long ulId, CBitReader *po_Bits)
+CAlwaysSlot::CAlwaysSlot(unsigned int ulType, unsigned int ulId, CBitReader *po_Bits)
     : CPersoSlot(ulType, ulId, po_Bits), m_p_ucData(NULL), m_uiNbBytes(0)
 {
     MAT_tdstTransformation    stMatrix;
     HIE_tdxHandleToSuperObject hGenerator;
-    unsigned long              ulNbBits = NET_fn_ulReadPieces(NET_fn_poReadPerso(NET_fn_poReadMatrix(po_Bits, stMatrix), &hGenerator), 6);
+    unsigned int               ulNbBits = NET_fn_ulReadPieces(NET_fn_poReadPerso(NET_fn_poReadMatrix(po_Bits, stMatrix), &hGenerator), 6);
 
-    if (ulNbBits > (unsigned long)po_Bits->m_iNbBits)
+    if (ulNbBits > (unsigned int)po_Bits->m_iNbBits)
         NET_fn_vThrowError("Variables longer than their message");
     m_lAlways = -1;
     if (hGenerator == NULL)

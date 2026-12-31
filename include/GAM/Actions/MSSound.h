@@ -15,7 +15,7 @@ typedef struct tdstMSSound_ * MS_tdxHandleToMSSound;
 
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern unsigned long fn_ulMSSoundSizeOf();
+extern unsigned int fn_ulMSSoundSizeOf();
 extern void fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToMSSound fn_h_MSSoundRealAlloc();
 extern void fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject);

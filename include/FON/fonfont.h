@@ -26,7 +26,7 @@ typedef struct stLanguage_
 
 typedef struct FON_tdstGeneral_
 {
-  unsigned long ulElapsedTime;
+  unsigned int ulElapsedTime;
   RND_tdxHandleToRandomIndex hRandomHandle;
 
   unsigned short uwNumberOfLanguages;

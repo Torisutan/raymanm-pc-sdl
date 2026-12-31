@@ -122,7 +122,7 @@ void fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
 }
 
 /* 0x00445130 */
-unsigned long fn_ulMSSoundSizeOf()
+unsigned int fn_ulMSSoundSizeOf()
 {
     return(sizeof(struct tdstMSSound_));
 }

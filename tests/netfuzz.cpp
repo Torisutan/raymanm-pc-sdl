@@ -101,7 +101,7 @@ static tdBytes fn_oDamage(tdBytes oData, const std::vector<tdBytes> &r_oAll)
 /* a head that the link goes on with: a new time, and the messages begin where it stands */
 static void fn_vRepairHead(tdBytes &r_oData, CReliableLink *po_Link)
 {
-    unsigned long a4_ul[4] = { po_Link->m_ulLastTimeReceived + 1 + fn_uiRandom(20), fn_uiRandom(), fn_uiRandom(50), po_Link->m_oNbReceived };
+    unsigned int  a4_ul[4] = { po_Link->m_ulLastTimeReceived + 1 + fn_uiRandom(20), fn_uiRandom(), fn_uiRandom(50), po_Link->m_oNbReceived };
     int           iPos = 0;
 
     if (fn_uiRandom(16) == 0)
@@ -125,7 +125,7 @@ static tdBytes fn_oMakeSession(void)
     while (iNb-- > 0)
     {
         CBitWriter    oMessage(0x800);
-        unsigned long ulChannel = fn_uiRandom(2) ? 2 : 1 + fn_uiRandom(4);
+        unsigned int  ulChannel = fn_uiRandom(2) ? 2 : 1 + fn_uiRandom(4);
 
         NET_fn_vWriteBits(&oMessage, ulChannel, 4);
         NET_fn_vWriteBits(&oMessage, fn_uiRandom(8), 3);
@@ -137,11 +137,11 @@ static tdBytes fn_oMakeSession(void)
             NET_fn_vWriteBits(&oMessage, (fn_uiRandom(4) ? fn_uiRandom(20) : fn_uiRandom()) & ((1u << iNbBits) - 1), iNbBits);
         }
 
-        unsigned long ulNbBits = NET_fn_uiGetNbBits(&oMessage);
+        unsigned int ulNbBits = NET_fn_uiGetNbBits(&oMessage);
         unsigned char *p_ucData = NET_fn_p_ucGetData(&oMessage);
 
         NET_fn_vWritePieces(&oBits, ulNbBits, 8);
-        for (unsigned long ulBit = 0; ulBit < ulNbBits; ulBit++)
+        for (unsigned int ulBit = 0; ulBit < ulNbBits; ulBit++)
             NET_fn_vWriteBits(&oBits, p_ucData[ulBit >> 3] >> (7 - (ulBit & 7)) & 1, 1);
     }
 
@@ -174,17 +174,17 @@ static void fn_vServer(void)
 {
     CServerSession  *po_Session = new CServerSession(new tdWay);
     CSlotServerPort *po_Slots = new CSlotServerPort;
-    unsigned long    ulTime = 1000;
+    unsigned int     ulTime = 1000;
 
     po_Session->fn_vAddServerPort(1, new CControlServerPort);
     po_Session->fn_vAddServerPort(2, po_Slots);
     po_Session->fn_vAddServerPort(3, new CTextServerPort);
     po_Session->fn_vAddServerPort(NET_C_ulMatchPort, new CMatchServerPort(po_Slots));
-    for (unsigned long ulPlayer = 1; ulPlayer <= 3; ulPlayer++)
+    for (unsigned int ulPlayer = 1; ulPlayer <= 3; ulPlayer++)
         po_Session->fv_vAddClient(ulPlayer, "Player");
     for (int i = 0; i < 2000; i++)
     {
-        unsigned long ulPlayer = 1 + fn_uiRandom(3);
+        unsigned int ulPlayer = 1 + fn_uiRandom(3);
 
         if (fn_uiRandom(200) == 0)
         {
@@ -209,16 +209,16 @@ static void fn_vServer(void)
 class tdSlot : public CPersoSlot
 {
 public:
-    tdSlot(unsigned long ulId) : CPersoSlot(9, ulId, NULL) {}
+    tdSlot(unsigned int ulId) : CPersoSlot(9, ulId, NULL) {}
     virtual bool fv_bDelete(bool bByOwner) { return true; }
 };
 
 /* an object with a variable of each kind: the game's scripts would describe them */
-static CPersoSlot *fn_poNewSlot(unsigned long ulId)
+static CPersoSlot *fn_poNewSlot(unsigned int ulId)
 {
     static MTH3D_tdstVector           s_a4_stVector[4];
     static float                      s_fValue;
-    static long                       s_lValue;
+    static int                        s_lValue;
     static char                       s_cValue;
     static HIE_tdxHandleToSuperObject s_hPerso;
     static CSharedVarList            *s_poVars;
@@ -227,12 +227,12 @@ static CPersoSlot *fn_poNewSlot(unsigned long ulId)
     if (s_poVars == NULL)
     {
         s_poVars = new CSharedVarList(9, 0);
-        s_poVars->fn_vAdd(new CBooleanVar(0, 0ul, &s_cValue));
-        s_poVars->fn_vAdd(new CPersoVar(1, 0ul, &s_hPerso));
+        s_poVars->fn_vAdd(new CBooleanVar(0, 0U, &s_cValue));
+        s_poVars->fn_vAdd(new CPersoVar(1, 0U, &s_hPerso));
         s_poVars->fn_vAdd(new CDeadReckoningVar(2, &s_a4_stVector[0], &s_a4_stVector[1], &s_a4_stVector[2]));
-        s_poVars->fn_vAdd(new CChangedVar(new CVectorValue(14, 6, 14, 6, 14, 6, &s_a4_stVector[3]), 3, 0ul, 0, 0));
-        s_poVars->fn_vAdd(new CChangedVar(new CRealValue(14, 6, &s_fValue), 4, 0ul, 0, 0));
-        s_poVars->fn_vAdd(new CChangedVar(new CIntegerValue(32, &s_lValue), 5, 0ul, 0, 0));
+        s_poVars->fn_vAdd(new CChangedVar(new CVectorValue(14, 6, 14, 6, 14, 6, &s_a4_stVector[3]), 3, 0U, 0, 0));
+        s_poVars->fn_vAdd(new CChangedVar(new CRealValue(14, 6, &s_fValue), 4, 0U, 0, 0));
+        s_poVars->fn_vAdd(new CChangedVar(new CIntegerValue(32, &s_lValue), 5, 0U, 0, 0));
     }
     po_Slot->m_poVars = s_poVars;
     return po_Slot;
@@ -245,7 +245,7 @@ static void fn_vClient(void)
     static HIE_tdstSuperObject  s_stWorld;
     CClientSession             *po_Session = new CClientSession(new tdWay);
     CPersoPort                 *po_Persos = new CPersoPort;
-    unsigned long               ulTime = 1000;
+    unsigned int                ulTime = 1000;
 
     /* the world is the only actor */
     s_stWorld.ulTypeOfLinkedObject = HIE_C_ulActor;
@@ -263,7 +263,7 @@ static void fn_vClient(void)
     po_Session->fv_vAddClient(1, "Other");
     for (int i = 0; i < 2000; i++)
     {
-        unsigned long ulId = fn_uiRandom(20);
+        unsigned int  ulId = fn_uiRandom(20);
         tdBytes       oData = fn_oNextSession(false, po_Session);
 
         /* the objects of the level, and those the server has not numbered yet */
@@ -276,7 +276,7 @@ static void fn_vClient(void)
             po_Slot->m_iState = fn_uiRandom(4) ? 0 : 4;
             po_Persos->fn_oAddWaitingSlot(po_Slot);
         }
-        s_stGame.otObjectPersonalType = fn_uiRandom(4) ? (long)fn_uiRandom(64) : 0;
+        s_stGame.otObjectPersonalType = fn_uiRandom(4) ? (int)fn_uiRandom(64) : 0;
 
         CBitReader oBits(oData.data(), oData.size());
 
@@ -614,7 +614,7 @@ static void fn_vHost(void)
                     oData = fn_uiRandom(3) ? fn_oDamage(fn_oPick(gs_a2_oSession[1]), gs_a2_oSession[1]) : fn_oMakeSession();
                     if (!po_Server->m_oClients.empty())
                     {
-                        CNetMap<unsigned long, CClient *>::iterator oIt = po_Server->m_oClients.begin();
+                        CNetMap<unsigned int, CClient *>::iterator oIt = po_Server->m_oClients.begin();
 
                         if ((*oIt).first != 255)
                             fn_vRepairHead(oData, (CServerClient *)(*oIt).second);
@@ -786,7 +786,7 @@ int main(int argc, char **argv)
         { "guest", fn_vGuest }
     };
     const int     iNbParts = sizeof(s_a_stParts) / sizeof(s_a_stParts[0]);
-    unsigned long a_ulTimes[iNbParts] = { 0 };
+    unsigned int  a_ulTimes[iNbParts] = { 0 };
     Uint64        ullEnd;
 
     if (argc < 3)
@@ -807,13 +807,13 @@ int main(int argc, char **argv)
         {
             if (argc > 3 && strcmp(argv[3], s_a_stParts[i].szName) != 0)
                 continue;
-            fprintf(stderr, "%s %lu\n", s_a_stParts[i].szName, a_ulTimes[i]);       /* the last line names the part that crashed */
+            fprintf(stderr, "%s %u\n", s_a_stParts[i].szName, a_ulTimes[i]);        /* the last line names the part that crashed */
             s_a_stParts[i].pfn();
             a_ulTimes[i]++;
         }
     } while (SDL_GetTicks() < ullEnd);
     for (int i = 0; i < iNbParts; i++)
-        printf("%8lu rounds: %s\n", a_ulTimes[i], s_a_stParts[i].szName);
+        printf("%8u rounds: %s\n", a_ulTimes[i], s_a_stParts[i].szName);
     printf("0 errors\n");
     fflush(stdout);
     /* without the destructors: the game's global objects expect a game that has run */

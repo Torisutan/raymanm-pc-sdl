@@ -27,7 +27,7 @@ typedef struct tdstPointerData_
 typedef struct tdstArrayData_
 {
  unsigned char *p_ucPointer;
- unsigned long ulArraySize;
+ unsigned int ulArraySize;
 } tdstArrayData;
 
 typedef struct tdstBooleanData_
@@ -40,7 +40,7 @@ union SAI_tduData_
 {
  unsigned char           ucCharData;
  unsigned short          uwShortData;
- unsigned long           ulLongData;
+ unsigned int            ulLongData;
  tdLong64                i64Long64Data;
  struct tdstPointerData_ stPointerData;
  struct tdstArrayData_   stArrayData;

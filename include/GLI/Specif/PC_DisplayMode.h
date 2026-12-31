@@ -4,29 +4,29 @@
 typedef struct GLI_tdstDisplayMode_
 {
     unsigned char bFullScreen;
-    long          lWidth;
-    long          lHeight;
-    long          lBitsPerPixel;
+    int           lWidth;
+    int           lHeight;
+    int           lBitsPerPixel;
 } GLI_tdstDisplayMode;
 
 extern GLI_tdstDisplayMode GLI_g_stRequestedDisplayMode;
 extern GLI_tdstDisplayMode GLI_g_stDisplayMode;
 
-extern unsigned long GLI_gs_lNumberOfDisplayModes;
+extern unsigned int GLI_gs_lNumberOfDisplayModes;
 
-long GLI_fn_lDisplayModeBPP(void);
+int GLI_fn_lDisplayModeBPP(void);
 
-long          GLI_lIsDisplayModeAvailable(long lSlot);
-long          GLI_fn_lGetNumberOfDisplayModes(void);
-long          GLI_fn_lGetDisplayModeDescription(long lMode, char *szName);
+int           GLI_lIsDisplayModeAvailable(int lSlot);
+int           GLI_fn_lGetNumberOfDisplayModes(void);
+int           GLI_fn_lGetDisplayModeDescription(int lMode, char *szName);
 
-long GLI_fn_lDisplayModeHeight(void);
-long GLI_fn_lDisplayModeWidth(void);
-long GLI_fn_lIsFullScreenMode(void);
+int GLI_fn_lDisplayModeHeight(void);
+int GLI_fn_lDisplayModeWidth(void);
+int GLI_fn_lIsFullScreenMode(void);
 
-void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame);
+void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 void GLI_fn_vDoInstantFadeIn(void);
-void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame);
-void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame);
+void GLI_fn_vDoCompleteFadeOut(unsigned int ulNumberOfFrame);
+void GLI_fn_vDoCompleteFadeIn(unsigned int ulNumberOfFrame);
 
 #endif

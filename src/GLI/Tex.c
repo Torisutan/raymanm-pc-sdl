@@ -8,7 +8,7 @@
 #include "FIL/Specif/PC_PicGF.h"
 #include "GLI/Tex.h"
 
-long g_lTextureMode = 6;
+int g_lTextureMode = 6;
 
 #include "GLI/Specif/Render.h"
 #include "GAM/Edition.h"
@@ -16,10 +16,10 @@ long g_lTextureMode = 6;
 #define GLI_HALF_SUM_MASK_32 0x7f7f7f7fu
 
 void                 *GLI_gs_p_ConvertBufferMipMapping;
-unsigned long         GLI_g_ulNumberOfLoadedTexture;
+unsigned int          GLI_g_ulNumberOfLoadedTexture;
 struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-unsigned long         GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-unsigned long         GLI_gsCurrentMemoryChannel;
+unsigned int          GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+unsigned int          GLI_gsCurrentMemoryChannel;
 
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
 
@@ -45,7 +45,7 @@ void GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 }
 
 /* 0x0040E9F0 */
-long GLI_lGetTextureMode(void)
+int GLI_lGetTextureMode(void)
 {
     return g_lTextureMode;
 }
@@ -64,7 +64,7 @@ void GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
 }
 
 /* 0x0040EA30 */
-long GLI_lGetLog2n(long lSize)
+int GLI_lGetLog2n(int lSize)
 {
     if (lSize > 0x2000)
         return 13;
@@ -103,11 +103,11 @@ long GLI_lGetLog2n(long lSize)
     }                                                                       \
     else (Dst) = (ulB);
 
-#define GLI_PC_C_ulColorMask  0x00ffffffUL
-#define GLI_PC_C_ulAlphaMask  0xff000000UL
-#define GLI_PC_C_ulRedMask    0x00ff0000UL
-#define GLI_PC_C_ulGreenMask  0x0000ff00UL
-#define GLI_PC_C_ulBlueMask   0x000000ffUL
+#define GLI_PC_C_ulColorMask  0x00ffffffU
+#define GLI_PC_C_ulAlphaMask  0xff000000U
+#define GLI_PC_C_ulRedMask    0x00ff0000U
+#define GLI_PC_C_ulGreenMask  0x0000ff00U
+#define GLI_PC_C_ulBlueMask   0x000000ffU
 
 #define GLI_PC_M_AddNeighbourColor(_ulPixel)                                    \
     if ((_ulPixel) & GLI_PC_C_ulAlphaMask)                                      \
@@ -117,7 +117,7 @@ long GLI_lGetLog2n(long lSize)
         xB += (double)((_ulPixel) & GLI_PC_C_ulBlueMask) * (float)(1.0f / 9.0f);                 \
     }
 
-#define GLI_PC_C_ulEvenChannelMask  0xfefefefeUL
+#define GLI_PC_C_ulEvenChannelMask  0xfefefefeU
 
 #define GLI_PC_M_MixNeighbourColor(_ulPixel)                                    \
     if ((_ulPixel) & GLI_PC_C_ulAlphaMask)                                      \
@@ -126,7 +126,7 @@ long GLI_lGetLog2n(long lSize)
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "TEX.H"
 
-long GLI_gs_lConvertBufferMipMappingSizeInBytes;
+int GLI_gs_lConvertBufferMipMappingSizeInBytes;
 
 #include "GLI/mater_st.h"
 #include "ERM/CpaError.h"
@@ -175,14 +175,14 @@ void GLI_fn_vFreeRenderingTexture(GLI_tdstTexture *p_stTexture)
 }
 
 /* 0x0040EC40 */
-long GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
+int GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
 {
     FIL_tdstGF stGF, stSmall;
     char szPath[260];
     unsigned char *p_ucBuffer = (unsigned char *)pBuffer;
-    unsigned long ulSize;
-    long lLod, lFormat;
-    unsigned long lWidth, lHeight;
+    unsigned int ulSize;
+    int lLod, lFormat;
+    unsigned int lWidth, lHeight;
 
     if (p_stTexture->ulTextureCaps & 0x20000)
     {
@@ -208,9 +208,9 @@ long GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, voi
             for (lLod = 1; lLod < p_stTexture->lNumberOfLod; lLod++)
             {
                 if (lWidth != 1)
-                    lWidth = (unsigned long)lWidth >> 1;
+                    lWidth = (unsigned int)lWidth >> 1;
                 if (lHeight != 1)
-                    lHeight = (unsigned long)lHeight >> 1;
+                    lHeight = (unsigned int)lHeight >> 1;
                 if (p_stTexture->ulTextureCaps & 0x100)
                     FIL_fn_vHalvePicture(&stSmall, &stGF, 0x613);
                 else
@@ -230,9 +230,9 @@ long GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, voi
         p_stTexture->uwHeight = p_stTexture->uwWidth;
         if (stGF.lFormat == 0x378 || stGF.lFormat == 0x22B8)
         {
-            unsigned long *p_ulFirst = (unsigned long *)pBuffer;
-            unsigned long *p_ulDst = p_ulFirst + p_stTexture->uwRealWidth;
-            unsigned long x, y, ulValue, ulWidth = p_stTexture->uwRealWidth;
+            unsigned int *p_ulFirst = (unsigned int *)pBuffer;
+            unsigned int *p_ulDst = p_ulFirst + p_stTexture->uwRealWidth;
+            unsigned int x, y, ulValue, ulWidth = p_stTexture->uwRealWidth;
 
             for (y = 1; y < ulWidth; y++)
             {
@@ -257,7 +257,7 @@ long GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, voi
         p_stTexture->ulTextureCaps |= 0x100;
         break;
     case 0x760: /* 1888, only Rayman Arena has it: 32 bits, of which the alpha is on or off */
-        p_stTexture->ulTextureCaps = (p_stTexture->ulTextureCaps & ~8UL) | 0x100;
+        p_stTexture->ulTextureCaps = (p_stTexture->ulTextureCaps & ~8U) | 0x100;
         break;
     }
     lFormat = stGF.lFormat;
@@ -266,9 +266,9 @@ long GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, voi
 }
 
 /* 0x0040EF40 */
-long GLI_fn_lLoadTextureInBuffer(GLI_tdstTexture *p_stTexture, void *pBuffer, unsigned long ulUnused)
+int GLI_fn_lLoadTextureInBuffer(GLI_tdstTexture *p_stTexture, void *pBuffer, unsigned int ulUnused)
 {
-    long lSize;
+    int lSize;
 
     if (p_stTexture)
     {
@@ -288,8 +288,8 @@ void GLI_vRealyComputeLod(GLI_tdstTexture *p_stTexture)
 {
     if ((p_stTexture->uwHeight > 1) && (p_stTexture->uwWidth > 1))
     {
-        long lLodH = GLI_lGetLog2n(p_stTexture->uwHeight);
-        long lLodW = GLI_lGetLog2n(p_stTexture->uwWidth);
+        int lLodH = GLI_lGetLog2n(p_stTexture->uwHeight);
+        int lLodW = GLI_lGetLog2n(p_stTexture->uwWidth);
 
         if (lLodH > lLodW)
             p_stTexture->lNumberOfLod = GLI_lGetLog2n(p_stTexture->uwHeight) + 1;
@@ -301,7 +301,7 @@ void GLI_vRealyComputeLod(GLI_tdstTexture *p_stTexture)
 /* 0x0040EFD0 */
 void TEX_fn_vComputeLODForAllTextures(void)
 {
-    long lIdx;
+    int lIdx;
 
     lIdx = 0;
     do {
@@ -313,7 +313,7 @@ void TEX_fn_vComputeLODForAllTextures(void)
     } while (lIdx < 1024);
 }
 
-extern void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload);
+extern void GLI_DRV_vDownLoadTextures(int lNumber, int lTextureMode, int bReload);
 
 /* 0x0040F010 */
 void GLI_vComputeTextures(void)
@@ -360,11 +360,11 @@ void GLI_vReloadTextures(void)
 }
 
 /* 0x0040F1F0 */
-void GLI_fn_vTextureError(GLI_tdstTexture *p_stTexture, long lError, char *szText)
+void GLI_fn_vTextureError(GLI_tdstTexture *p_stTexture, int lError, char *szText)
 {
     char szMessage[128];
 
-    sprintf(szMessage, "texture.c :%s : %lX -> ", szText, lError);
+    sprintf(szMessage, "texture.c :%s : %X -> ", szText, lError);
     if (p_stTexture)
         Erm_fn_v_PrintErrMsg(szMessage, p_stTexture->szFileName);
     else
@@ -376,7 +376,7 @@ static void GLI_fn_vSetAlphaTestOfMaterials(void)
 {
     struct GLI_tdstMaterial_ *p_stMaterial;
     GLI_tdstTexture *p_stTexture;
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < GLI_g_ulNumberOfVisualMaterials; i++)
     {
@@ -391,11 +391,11 @@ static void GLI_fn_vSetAlphaTestOfMaterials(void)
 
 /* loads all textures of the table and gives them to the card */
 /* 0x0040F250 */
-void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload)
+void GLI_DRV_vDownLoadTextures(int lNumber, int lTextureMode, int bReload)
 {
     GLI_tdstTexture *p_stTexture;
     GLI_tdePixel ePixel;
-    long i;
+    int i;
 
     for (i = 0; i < 1024; i++)
     {
@@ -433,7 +433,7 @@ void GLI_DRV_vDownLoadTextures(long lNumber, long lTextureMode, int bReload)
 void GLI_DRV_vUnLoadTextures(void)
 {
     GLI_tdstTexture *p_stTexture;
-    long i;
+    int i;
 
     for (i = 0; i < 1024; i++)
     {
@@ -462,7 +462,7 @@ void TEX_fn_vSetTextureCaps(GLI_tdstTexture *p_stTexture, int _lTextureCaps)
 
 GLI_tdstTexture *GLI_fn_p_stFindTexture(const char *szFileName)
 {
-    long i;
+    int i;
 
     for (i = 0; i < 1024; i++)
     {

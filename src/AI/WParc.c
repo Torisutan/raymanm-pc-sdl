@@ -31,7 +31,7 @@ void WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList)
 
 /* 0x004EDA50 */
 void WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
-                              long lWeight, unsigned long ulCapability)
+                              int lWeight, unsigned int ulCapability)
 {
     WP_tdHandleOfArc hNewArc;
     char bOK = 0;
@@ -60,9 +60,9 @@ void WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
 }
 
 /* 0x004EDB30 */
-long WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
+int WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
                                              WP_tdhGraphNode hNode,
-                                             unsigned long ulCapability, long lValue)
+                                             unsigned int ulCapability, int lValue)
 {
     WP_tdHandleOfArc hElement;
     int i;
@@ -94,7 +94,7 @@ long WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
 }
 
 /* 0x004EDBC0 */
-long WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned long* p_ulCapability)
+int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned int* p_ulCapability)
 {
     struct WP_tdstArc_* hElement;
 
@@ -113,7 +113,7 @@ long WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraph
 }
 
 /* 0x004EDC00 */
-long WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long lWeight)
+int WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int lWeight)
 {
     struct WP_tdstArc_* hElement;
     if (hListOfArc && hNode) {
@@ -132,7 +132,7 @@ long WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNod
 }
 
 /* 0x004EDC30 */
-long WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long* p_lWeight)
+int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int* p_lWeight)
 {
     struct WP_tdstArc_* hElement;
     if (hListOfArc && hNode) {
@@ -151,8 +151,8 @@ long WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode h
 }
 
 /* 0x004EDC70 */
-WP_tdHandleOfArc WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight,
-                                         unsigned long ulCapability)
+WP_tdHandleOfArc WPARC_CreateArc(WP_tdhGraphNode hNode, int lWeight,
+                                         unsigned int ulCapability)
 {
     WP_tdHandleOfArc hNewArc;
 

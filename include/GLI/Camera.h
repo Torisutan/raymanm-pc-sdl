@@ -6,7 +6,7 @@
 
 typedef struct GLI_tdstCamera_
 {
-    long                     lCameraMode;
+    int                      lCameraMode;
     MAT_tdstTransformation   stMatrix;
     MTH_tdxReal              xAlphaX;
     MTH_tdxReal              xAlphaY;
@@ -45,7 +45,7 @@ void GLI_xSetCameraRatio(struct GLI_tdstCamera_ *p_stCam, float xRatio);
 void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_ *p_stCam, unsigned char _bMirrorMode);
 void GLI_xSetCameraNearFar(struct GLI_tdstCamera_ *p_stCam, float xNear_unused, float xFar);
 
-void GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode);
+void GLI_xCreateCamera(GLI_tdstCamera **h_stCam, int lCameraMode);
 
 void GLI_xSetViewportCamera ( GLD_tdhDevice, GLD_tdhViewport,
                          struct GLI_tdstCamera_ * ) ;

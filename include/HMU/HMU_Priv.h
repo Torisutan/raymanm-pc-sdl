@@ -24,7 +24,7 @@ typedef struct HMU_tdstMemoryStructure_
 	e_ucHMUStaticBlocks	m_eActualTempMemoryBlock;
 	unsigned char		bUseDynamicMemory[E_ucHMUMaxBlocksNb];
 	unsigned char		bIsInitialized[E_ucHMUMaxBlocksNb];
-	unsigned long		u32NumberOfAllocation[E_ucHMUMaxBlocksNb];
+	unsigned int		u32NumberOfAllocation[E_ucHMUMaxBlocksNb];
 } HMU_tdstMemoryStructure;
 
 extern unsigned char g_ucHMUModuleId;

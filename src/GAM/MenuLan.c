@@ -114,7 +114,7 @@ typedef enum tdeLanLine_
 typedef struct tdstLanLine_
 {
     tdeLanLine eLine;
-    long       lGame;
+    int        lGame;
     char       a80_cText[80];
     char       a100_cShown[100];    /* with the colour in front */
 } tdstLanLine;
@@ -122,13 +122,13 @@ typedef struct tdstLanLine_
 typedef struct tdstLanLevel_
 {
     char *szName;
-    long  lNumber;      /* in the front end */
-    long  lText;
+    int   lNumber;      /* in the front end */
+    int   lText;
 } tdstLanLevel;
 
 typedef struct tdstLanCharacter_
 {
-    long          lText;
+    int           lText;
     unsigned char bCostumes;
 } tdstLanCharacter;
 
@@ -149,9 +149,9 @@ static tdeLanPage  gs_ePage;
 static tdstLanLine gs_a_stLine[C_iMaxLines];
 static int         gs_iNbLines, gs_iLine;
 static char       *gs_szTyped;                  /* the text the keys go to, NULL: none */
-static long        gs_lTypedSize;
+static int         gs_lTypedSize;
 static char        gs_a17_cPlayer[17], gs_a17_cGame[17], gs_a40_cAddress[40];
-static long        gs_lNbPlayers = 2, gs_lNbLaps = 3;
+static int         gs_lNbPlayers = 2, gs_lNbLaps = 3;
 static unsigned char gs_bRace;                          /* a race was started from here and the front end is not back yet */
 static int         gs_iLevel, gs_iCharacter;
 static float       gs_xPointerY;
@@ -162,7 +162,7 @@ static tdstEngineObject *fn_p_stFindActor(const char *szName)
     HIE_tdxHandleToSuperObject hChild;
     tdstEngineObject          *p_stActor;
     char                      *szActor;
-    long                       i;
+    int                        i;
 
     HIE_M_ForEachChildOf(gp_stDynamicWorld, hChild, i)
     {
@@ -184,7 +184,7 @@ static double fn_xGetVariable(tdstEngineObject *p_stActor, unsigned char ucVaria
     return stValue.eType == E_vt_Float ? stValue.uParam.xValue : (double)stValue.uParam.lValue;
 }
 
-static void fn_vSetElement(tdstEngineObject *p_stActor, unsigned char ucVariable, int iIndex, long lValue)
+static void fn_vSetElement(tdstEngineObject *p_stActor, unsigned char ucVariable, int iIndex, int lValue)
 {
     tdstGetSetParam stValue;
 
@@ -193,12 +193,12 @@ static void fn_vSetElement(tdstEngineObject *p_stActor, unsigned char ucVariable
     fn_ucSetDsgVar(ucVariable, (unsigned char)iIndex, p_stActor->h_Brain->p_stMind, &stValue);
 }
 
-static void fn_vSetVariable(tdstEngineObject *p_stActor, unsigned char ucVariable, long lValue)
+static void fn_vSetVariable(tdstEngineObject *p_stActor, unsigned char ucVariable, int lValue)
 {
     fn_vSetElement(p_stActor, ucVariable, 0, lValue);
 }
 
-static void fn_vPlaySound(long lEvent)
+static void fn_vPlaySound(int lEvent)
 {
     SND_tduRefEvt uEvent;
 
@@ -247,7 +247,7 @@ void GAM_fn_vAddLanButton(void)
 
 /* ---- lines ---- */
 
-static void fn_vAddLine(tdeLanLine eLine, long lGame, const char *szFormat, const char *szText)
+static void fn_vAddLine(tdeLanLine eLine, int lGame, const char *szFormat, const char *szText)
 {
     tdstLanLine *p_stLine;
 
@@ -268,7 +268,7 @@ static void fn_vAddField(tdeLanLine eLine, const char *szFormat, char *szText)
 }
 
 /* the level of a game found; -1: none that is known here */
-static int fn_iFindLevel(long lGame)
+static int fn_iFindLevel(int lGame)
 {
     char a256_cLevel[256];
     int  i;
@@ -297,7 +297,7 @@ static void fn_vRemoveCodes(char *szText)
 static void fn_vMakeLines(void)
 {
     char a256_cName[256], a256_cNb[256], a256_cMax[256], a80_cText[80];
-    long i, lNbGames;
+    int  i, lNbGames;
     int  iLevel;
 
     gs_iNbLines = 0;
@@ -326,16 +326,16 @@ static void fn_vMakeLines(void)
         break;
     case E_lp_Create:
         fn_vAddField(E_ll_GameName, "Game name: %s", gs_a17_cGame);
-        SDL_snprintf(a80_cText, sizeof(a80_cText), "%ld", gs_lNbPlayers);
+        SDL_snprintf(a80_cText, sizeof(a80_cText), "%d", gs_lNbPlayers);
         fn_vAddLine(E_ll_NbPlayers, 0, "Players: %s", a80_cText);
         fn_vAddLine(E_ll_Level, 0, "Level: %s", FON_fn_szGetTextPointerForHandle(gs_a_stLevel[gs_iLevel].lText));
-        SDL_snprintf(a80_cText, sizeof(a80_cText), "%ld", gs_lNbLaps);
+        SDL_snprintf(a80_cText, sizeof(a80_cText), "%d", gs_lNbLaps);
         fn_vAddLine(E_ll_NbLaps, 0, "Laps: %s", a80_cText);
         fn_vAddLine(E_ll_Create, 0, "%s", "Create game");
         break;
     case E_lp_Wait:
         fn_vAddLine(E_ll_Text, 0, "%s", "Waiting for other players");
-        SDL_snprintf(a80_cText, sizeof(a80_cText), "%ld/%ld", NET_fn_lGetNumberOfPlayers(), gs_lNbPlayers);
+        SDL_snprintf(a80_cText, sizeof(a80_cText), "%d/%d", NET_fn_lGetNumberOfPlayers(), gs_lNbPlayers);
         fn_vAddLine(E_ll_Text, 0, "Players: %s", a80_cText);
         fn_vAddLine(E_ll_Text, 0, "Level: %s", FON_fn_szGetTextPointerForHandle(gs_a_stLevel[gs_iLevel].lText));
         break;
@@ -462,7 +462,7 @@ static void fn_vBack(void)
     }
 }
 
-static void fn_vType(char *szText, long lSize)
+static void fn_vType(char *szText, int lSize)
 {
     gs_szTyped = szText;
     gs_lTypedSize = lSize;
@@ -478,7 +478,7 @@ static void fn_vWait(void)
 /* When everybody is there and has told the character, each machine starts the race; there they wait for each other */
 static void fn_vStartRace(void)
 {
-    long a4_lCharacter[C_lMaxPlayers];
+    int  a4_lCharacter[C_lMaxPlayers];
     int  a_iNbSame[C_iNbCharacters] = { 0 };
     int  i, iCostume, iPlace, iIndex;
 
@@ -520,7 +520,7 @@ static void fn_vStartRace(void)
 static void fn_vConfirm(void)
 {
     char a256_cText[256];
-    long lGame = gs_a_stLine[gs_iLine].lGame, lNbPlayers, lNbLaps;
+    int  lGame = gs_a_stLine[gs_iLine].lGame, lNbPlayers, lNbLaps;
     int  iLevel;
 
     fn_vPlaySound(C_lSoundConfirm);
@@ -559,7 +559,7 @@ static void fn_vConfirm(void)
         if (NET_fn_lCreateGame(gs_a17_cGame, "RaymanM", gs_lNbPlayers))
         {
             NET_fn_vSetGameParameter("MapName", gs_a_stLevel[gs_iLevel].szName);
-            SDL_snprintf(a256_cText, sizeof(a256_cText), "%ld", gs_lNbLaps);
+            SDL_snprintf(a256_cText, sizeof(a256_cText), "%d", gs_lNbLaps);
             NET_fn_vSetGameParameter("LapNumber", a256_cText);
             fn_vWait();
         }
@@ -631,7 +631,7 @@ static void fn_vReadText(void)
 
     if (ucKey == '\b' && ulLength != 0)
         gs_szTyped[ulLength - 1] = 0;
-    else if (ucKey >= ' ' && ucKey < 0x7F && (long)ulLength + 1 < gs_lTypedSize)
+    else if (ucKey >= ' ' && ucKey < 0x7F && (int)ulLength + 1 < gs_lTypedSize)
     {
         gs_szTyped[ulLength] = ucKey;
         gs_szTyped[ulLength + 1] = 0;

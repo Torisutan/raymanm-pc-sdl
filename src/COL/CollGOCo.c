@@ -3,8 +3,8 @@
 COL_tdstCollisionCase COL_g_stCollisionCase[COL_C_xMaxNumberOfCollisions];
 COL_tdstCollisionCase *COL_g_stCollisionCaseReal = COL_g_stCollisionCase;
 COL_tdstGVForCollision COL_g_stGVForCol;
-long COL_g_lNbElementsInTable = 75;
-extern long COL_g_lMaxNumberOfCollisions;
+int COL_g_lNbElementsInTable = 75;
+extern int COL_g_lMaxNumberOfCollisions;
 #define C_wDoubleEdge 2
 #define COL_C_xEdgeTimeEpsilon  0.001f
 #define COL_C_xEdgePosEpsilon   0.005f
@@ -31,7 +31,7 @@ COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
                                   MTH_tdxReal       _xSphereRadius,
                                   MTH3D_tdstVector *_p_stEndPosition)
 {
-    long                   i;
+    int                    i;
     COL_tdstCollisionCase *p_stCollisionCase;
     GMT_tdxHandleToCollideMaterial hCollideMaterial;
 

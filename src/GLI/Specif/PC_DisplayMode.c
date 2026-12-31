@@ -4,48 +4,48 @@
 #include "GAM/GameITF.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-unsigned long GLI_g_ulFadeCurrentFrameOut;           /* 0x0084B65C */
-unsigned long GLI_g_ulFadeNumberOfFrameOut;          /* 0x0084B660 */
-unsigned long GLI_g_ulFadeCurrentFrameIn;            /* 0x0084B664 */
-unsigned long GLI_g_ulFadeNumberOfFrameIn;           /* 0x0084B668 */
+unsigned int GLI_g_ulFadeCurrentFrameOut;            /* 0x0084B65C */
+unsigned int GLI_g_ulFadeNumberOfFrameOut;           /* 0x0084B660 */
+unsigned int GLI_g_ulFadeCurrentFrameIn;             /* 0x0084B664 */
+unsigned int GLI_g_ulFadeNumberOfFrameIn;            /* 0x0084B668 */
 extern struct GLI_tdstMaterial_ *GLI_g_hFadeMaterial;
 
 /* 0x0040F620 */
-long GLI_fn_lIsFullScreenMode(void)
+int GLI_fn_lIsFullScreenMode(void)
 {
     return GLI_g_stDisplayMode.bFullScreen;
 }
 
 /* 0x0040F630 */
-long GLI_fn_lDisplayModeWidth(void)
+int GLI_fn_lDisplayModeWidth(void)
 {
     return GLI_g_stDisplayMode.lWidth;
 }
 
 /* 0x0040F640 */
-long GLI_fn_lDisplayModeHeight(void)
+int GLI_fn_lDisplayModeHeight(void)
 {
     return GLI_g_stDisplayMode.lHeight;
 }
 
 /* 0x0040F650 */
-long GLI_fn_lDisplayModeBPP(void)
+int GLI_fn_lDisplayModeBPP(void)
 {
     return GLI_g_stDisplayMode.lBitsPerPixel;
 }
 
 /* 0x0040F660 */
-long GLI_fn_lGetBrightness(void)
+int GLI_fn_lGetBrightness(void)
 {
     return 100;
 }
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
-void GLI_fn_vInitInstantFadeOut(unsigned long ulNumberOfFrame);
+void GLI_fn_vInitInstantFadeOut(unsigned int ulNumberOfFrame);
 void GLI_fn_vDoInstantFadeOut(void);
 
 /* 0x0040F670 */
-void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
+void GLI_fn_vDoCompleteFadeOut(unsigned int ulNumberOfFrame)
 {
     GLD_tdstViewportAttributes stViewAttrib;
     GLI_tdstSurface *p_stSurface;
@@ -63,7 +63,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
 }
 
 /* 0x0040F7E0 */
-void GLI_fn_vInitInstantFadeOut(unsigned long ulNumberOfFrame)
+void GLI_fn_vInitInstantFadeOut(unsigned int ulNumberOfFrame)
 {
     GLI_g_ulFadeNumberOfFrameOut = ulNumberOfFrame;
     GLI_g_ulFadeCurrentFrameOut = 0;
@@ -90,7 +90,7 @@ void GLI_fn_vDoInstantFadeOut(void)
 }
 
 /* 0x0040F930 */
-void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
+void GLI_fn_vDoCompleteFadeIn(unsigned int ulNumberOfFrame)
 {
     GLD_tdstViewportAttributes stViewAttrib;
     GLI_tdstSurface *p_stSurface;
@@ -109,7 +109,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
 }
 
 /* 0x0040FA80 */
-void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame)
+void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame)
 {
     GLI_g_ulFadeNumberOfFrameIn = ulNumberOfFrame;
     GLI_g_ulFadeCurrentFrameIn = 0;
@@ -129,26 +129,26 @@ void GLI_fn_vDoInstantFadeIn(void)
 }
 
 /* 0x0040FB40 */
-long GLI_fn_lGetNumberOfDisplayModes(void)
+int GLI_fn_lGetNumberOfDisplayModes(void)
 {
     return 0;
 }
 
-long GLI_fn_lGetDisplayModeDescription(long lMode, char *szName)
+int GLI_fn_lGetDisplayModeDescription(int lMode, char *szName)
 {
     return 1;
 }
 
-long GLI_fn_lRequestNewDisplayMode(long lSlot)
+int GLI_fn_lRequestNewDisplayMode(int lSlot)
 {
     return 1;
 }
 
-long GLI_lIsDisplayModeAvailable(long lSlot)
+int GLI_lIsDisplayModeAvailable(int lSlot)
 {
     return 1;
 }
 
-void GLI_fn_vSetBrightness(long lValue)
+void GLI_fn_vSetBrightness(int lValue)
 {
 }

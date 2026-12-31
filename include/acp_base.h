@@ -11,7 +11,7 @@ typedef unsigned char ACP_tdxBool;
 #define TRUE    1
 #define FALSE   0
 
-#define ACP_tdxAddress unsigned long
+#define ACP_tdxAddress unsigned int
 
 #include "HDL/HDL.h"
 

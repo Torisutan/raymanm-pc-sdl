@@ -5,10 +5,10 @@
 
 typedef struct AGO2_MEM_HandleDescriptors_
 {
-	unsigned long Handle;
-	unsigned long Size;
-	long Pointer;
-	unsigned long Shrinked;
+	unsigned int Handle;
+	unsigned int Size;
+	int Pointer;
+	unsigned int Shrinked;
 } AGO2_MEM_HandleDescriptors;
 
 void AGO2_MEM_FreeFromHandle(unsigned int Handle);

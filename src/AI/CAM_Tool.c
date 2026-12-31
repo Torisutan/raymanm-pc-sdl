@@ -12,11 +12,11 @@ extern char cNoDynChangeTheta;
 #include <string.h>
 
 /* 0x004DA060 */
-void CAM_memcpy(void *dest, void *src, long size)
+void CAM_memcpy(void *dest, void *src, int size)
 {
-	long *psrc = (long*)src;
-	long *pdest = (long*)dest;
-	long lsize = size;
+	int *psrc = (int*)src;
+	int *pdest = (int*)dest;
+	int lsize = size;
 	while(lsize >= 4)
 	{
 		*pdest++ = *psrc++;
@@ -35,8 +35,8 @@ void CAM_fn_vSetResetInternalFlag(
 	unsigned short			*_p_uwCurrentValue,
 	unsigned short			*_p_uwVisibilityValue,
 	unsigned short			*_p_uwWorkValue,
-	long					_lTypeOfChange,
-	long					_lChangingMode,
+	int					_lTypeOfChange,
+	int					_lChangingMode,
 	unsigned short			_uwFlag)
 {
 	if (_lTypeOfChange == 1)

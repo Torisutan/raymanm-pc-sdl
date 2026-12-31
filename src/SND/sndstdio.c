@@ -42,7 +42,7 @@ static FIL_tdstConcatFileElement *fn_p_stFindInConcatFile(const char *czName)
     const char *czNameInFile = fn_czGetNameInConcatFile(czName);
     const char *czLast;
     char        czComplete[260];
-    unsigned long i;
+    unsigned int i;
 
     if (czNameInFile == NULL)
         return NULL;
@@ -63,7 +63,7 @@ static FIL_tdstConcatFileElement *fn_p_stFindInConcatFile(const char *czName)
 static SndBool fn_bIsFolderOfConcatFile(const char *czName)
 {
     const char *czNameInFile = fn_czGetNameInConcatFile(czName);
-    unsigned long i;
+    unsigned int i;
     size_t uiLength;
 
     if (czNameInFile == NULL)
@@ -102,7 +102,7 @@ SndBool SND_fn_bOpenStdFile(tdstStdFile *p_stFile, const char *czName, const cha
     /* each has the container open for itself: several sounds are read at the same time */
     p_stFile->p_stFile = FIL_fn_p_stOpenFile(gs_szConcatFile, "rb");
     p_stFile->lOffset = p_stElement->lOffset;
-    p_stFile->lLength = (long)p_stElement->ulFileLength;
+    p_stFile->lLength = (int)p_stElement->ulFileLength;
     p_stFile->ulXorCode = gs_hConcatFile->bUseXorCode ? p_stElement->ulXorCode : 0;
     if (p_stFile->p_stFile == NULL)
         return FALSE;
@@ -120,7 +120,7 @@ int SND_fn_iCloseStdFile(tdstStdFile *p_stFile)
 }
 
 /* 0x00485470 */
-int SND_fn_iSeekStdFile(tdstStdFile *p_stFile, long lOffset, int iFrom)
+int SND_fn_iSeekStdFile(tdstStdFile *p_stFile, int lOffset, int iFrom)
 {
     if (p_stFile->bInConcatFile)
     {
@@ -164,7 +164,7 @@ unsigned int SND_fn_uiReadStdFile(void *pv_Data, unsigned int uiSize, unsigned i
     uiRead = fread(p_ucData, 1, uiWanted < uiLeft ? uiWanted : uiLeft, p_stFile->p_stFile);
     p_stFile->bEnd = uiRead < uiWanted;
     /* the code covers whole groups of four bytes, what is left at the end of the file is plain */
-    for (i = 0; i < uiRead && (long)(iPos + i) < (p_stFile->lLength & ~3L); i++)
+    for (i = 0; i < uiRead && (int)(iPos + i) < (p_stFile->lLength & ~3); i++)
         p_ucData[i] ^= (unsigned char)(p_stFile->ulXorCode >> (8 * ((iPos + i) & 3)));
     return uiRead / uiSize;
 }
@@ -182,13 +182,13 @@ int SND_fn_iIsEndOfStdFile(tdstStdFile *p_stFile)
 }
 
 /* 0x004854D0 */
-SndBool SND_fn_bLoadDataInMemAndSwap(void *adr, unsigned long ulNbBytes, char *czFileName, unsigned long ulOffset, SndBool bSwap)
+SndBool SND_fn_bLoadDataInMemAndSwap(void *adr, unsigned int ulNbBytes, char *czFileName, unsigned int ulOffset, SndBool bSwap)
 {
     return FALSE;
 }
 
 /* 0x004854E0 */
-SndBool SND_fn_bLoadDataInMem(void *adr, unsigned long ulNbBytes, char *czFileName, unsigned long ulOffset)
+SndBool SND_fn_bLoadDataInMem(void *adr, unsigned int ulNbBytes, char *czFileName, unsigned int ulOffset)
 {
     return FALSE;
 }

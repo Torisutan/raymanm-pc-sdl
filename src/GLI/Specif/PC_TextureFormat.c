@@ -24,13 +24,13 @@ void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned 
 }
 
 /* 0x00424C50 */
-long TEX_fn_lGetTextureRealHeight(GLI_tdstTexture *p_stTexture)
+int TEX_fn_lGetTextureRealHeight(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealHeight;
 }
 
 /* 0x00424C60 */
-long TEX_fn_lGetTextureRealWidth(GLI_tdstTexture *p_stTexture)
+int TEX_fn_lGetTextureRealWidth(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealWidth;
 }
@@ -69,7 +69,7 @@ void TEX_vSetTextureIsLightMap(GLI_tdstTexture *p_stTexture, unsigned char ucVal
 
 char GLI_g_szTexturesPath[260];   /* 0x00847240 */
 struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = NULL;
-unsigned long GLI_g_ulNumberOfVisualMaterials = 0;
+unsigned int GLI_g_ulNumberOfVisualMaterials = 0;
 
 /* 0x00424CE0 */
 char *GLI_fn_szGetTexturesPath(void)
@@ -110,10 +110,10 @@ void GLI_fn_vUnallocAllTextures(void)
 }
 
 /* 0x00424D80 */
-unsigned long GLI_lGetBigestSizeOfTexture(void)
+unsigned int GLI_lGetBigestSizeOfTexture(void)
 {
     int  i;
-    long lSize, lBiggest = 0;
+    int  lSize, lBiggest = 0;
 
     for (i = 0; i < 0x400; i++)
     {

@@ -10,7 +10,7 @@ typedef struct tdstFamilyList_
 {
  LST2_M_DynamicElementDeclaration(tdxHandleToFamilyList)
 
- long otObjectFamilyType;
+ int otObjectFamilyType;
 
  LST2_M_StaticAnchorDeclaration(tdxHandleToState) hForStateArray;
 
@@ -21,7 +21,7 @@ typedef struct tdstFamilyList_
 
  GEO_tdxHandleToBoundingSphere hBoundingSphere;
 
- unsigned long ulNumberOfChannels;
+ unsigned int ulNumberOfChannels;
 
  unsigned char ucPriority;
 

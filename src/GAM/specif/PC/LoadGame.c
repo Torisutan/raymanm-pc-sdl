@@ -10,8 +10,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern long g_iSoundOnHD;
-extern long g_iComplete;
+extern int g_iSoundOnHD;
+extern int g_iComplete;
 
 /* 0x0042D270 */
 void fn_vSetGameDataPathToMenu(void)
@@ -42,7 +42,7 @@ void GAM_fn_vTreatExeParameters(void)
 }
 
 /* 0x0042DA30. szValue holds the default */
-void GAM_fn_vReadStringInUbiIniFile(char *szKey, long lSize, char *szValue)
+void GAM_fn_vReadStringInUbiIniFile(char *szKey, int lSize, char *szValue)
 {
     char szIniFile[260];
 
@@ -50,11 +50,11 @@ void GAM_fn_vReadStringInUbiIniFile(char *szKey, long lSize, char *szValue)
     FIL_fn_vReadIniString(szIniFile, GAM_fn_szGetGameName(), szKey, szValue, lSize);
 }
 
-long GAM_fn_lReadIntInUbiIniFile(char *szKey, long lDefault)
+int GAM_fn_lReadIntInUbiIniFile(char *szKey, int lDefault)
 {
     char szValue[32];
 
-    sprintf(szValue, "%ld", lDefault);
+    sprintf(szValue, "%d", lDefault);
     GAM_fn_vReadStringInUbiIniFile(szKey, sizeof(szValue), szValue);
     return atol(szValue);
 }

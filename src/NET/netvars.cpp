@@ -2,7 +2,7 @@
 #include "NET/netvars.h"
 
 /* a variable that is sent when it changes (flag 1), or else each time its period is over */
-static void *fn_p_vNewVar(CVarValue *po_Value, unsigned long ulVarId, unsigned long ulFlag, unsigned long ulPriority, long lTimeOut)
+static void *fn_p_vNewVar(CVarValue *po_Value, unsigned int ulVarId, unsigned int ulFlag, unsigned int ulPriority, int lTimeOut)
 {
     if (lTimeOut == 0)
         lTimeOut = 50;
@@ -12,7 +12,7 @@ static void *fn_p_vNewVar(CVarValue *po_Value, unsigned long ulVarId, unsigned l
 }
 
 /* 0x0049B880 */
-extern "C" void *NET_fn_p_vNewVectorVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulNumber, unsigned long ulMode, long l1, long lTimeOut, MTH3D_tdstVector *p_stVariable)
+extern "C" void *NET_fn_p_vNewVectorVar(unsigned int ulVarId, unsigned int ulFlag, unsigned int ulNumber, unsigned int ulMode, int l1, int lTimeOut, MTH3D_tdstVector *p_stVariable)
 {
     switch (ulNumber)
     {
@@ -46,7 +46,7 @@ void CVarValue::fv_vRead(CBitReader *po_Bits)
 }
 
 /* 0x0049BB30 */
-CPermanentVar::CPermanentVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
+CPermanentVar::CPermanentVar(CVarValue *po_Value, unsigned int ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
     : CSharedVar(ulVarId, oFlag, ucPriority, iTimeOut), m_poValue(po_Value)
 {
 }
@@ -81,7 +81,7 @@ CPermanentVar::~CPermanentVar()
 }
 
 /* 0x0049BC00 */
-CChangedVar::CChangedVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
+CChangedVar::CChangedVar(CVarValue *po_Value, unsigned int ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut)
     : CSharedVar(ulVarId, oFlag, ucPriority, iTimeOut), m_poValue(po_Value)
 {
 }
@@ -146,13 +146,13 @@ void CVectorValue::fv_vRead(CBitReader *po_Bits)
 }
 
 /* 0x0049BE10 */
-extern "C" void *NET_fn_p_vNewVectorVarWithSize(unsigned long ulVarId, unsigned long ulFlag, long l1a, long l1b, long l2a, long l2b, long l3a, long l3b, unsigned long ulMode, long l4, long lTimeOut, MTH3D_tdstVector *p_stVariable)
+extern "C" void *NET_fn_p_vNewVectorVarWithSize(unsigned int ulVarId, unsigned int ulFlag, int l1a, int l1b, int l2a, int l2b, int l3a, int l3b, unsigned int ulMode, int l4, int lTimeOut, MTH3D_tdstVector *p_stVariable)
 {
     return fn_p_vNewVar(new CVectorValue(l1a, l1b, l2a, l2b, l3a, l3b, p_stVariable), ulVarId, ulFlag, ulMode, lTimeOut);
 }
 
 /* 0x0049BF80 */
-extern "C" void *NET_fn_p_vNewRealVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulNumber, unsigned long ulMode, long l1, long lTimeOut, float *p_fVariable)
+extern "C" void *NET_fn_p_vNewRealVar(unsigned int ulVarId, unsigned int ulFlag, unsigned int ulNumber, unsigned int ulMode, int l1, int lTimeOut, float *p_fVariable)
 {
     switch (ulNumber)
     {
@@ -191,13 +191,13 @@ void CRealValue::fv_vRead(CBitReader *po_Bits)
 }
 
 /* 0x0049C270 */
-extern "C" void *NET_fn_p_vNewRealVarWithSize(unsigned long ulVarId, unsigned long ulFlag, long l1, long l2, unsigned long ulMode, long l3, long lTimeOut, float *p_fVariable)
+extern "C" void *NET_fn_p_vNewRealVarWithSize(unsigned int ulVarId, unsigned int ulFlag, int l1, int l2, unsigned int ulMode, int l3, int lTimeOut, float *p_fVariable)
 {
     return fn_p_vNewVar(new CRealValue(l1, l2, p_fVariable), ulVarId, ulFlag, 0, lTimeOut);
 }
 
 /* 0x0049C380 */
-extern "C" void *NET_fn_p_vNewIntegerVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
+extern "C" void *NET_fn_p_vNewIntegerVar(unsigned int ulVarId, unsigned int ulFlag, unsigned int ulMode, int l1, int lTimeOut, int lNbBits, int *p_lVariable)
 {
     switch (lNbBits)
     {
@@ -242,7 +242,7 @@ void CIntegerValue::fv_vRead(CBitReader *po_Bits)
 }
 
 /* 0x0049C670 */
-extern "C" void *NET_fn_p_vNewIntegerVarWithSize(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
+extern "C" void *NET_fn_p_vNewIntegerVarWithSize(unsigned int ulVarId, unsigned int ulFlag, unsigned int ulMode, int l1, int lTimeOut, int lNbBits, int *p_lVariable)
 {
     return fn_p_vNewVar(new CIntegerValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
 }
@@ -267,19 +267,19 @@ void CUnsignedValue::fv_vRead(CBitReader *po_Bits)
 }
 
 /* Rayman Arena, 0x004B3A20 */
-extern "C" void *NET_fn_p_vNewUnsignedVar(unsigned long ulVarId, unsigned long ulFlag, unsigned long ulMode, long l1, long lTimeOut, long lNbBits, long *p_lVariable)
+extern "C" void *NET_fn_p_vNewUnsignedVar(unsigned int ulVarId, unsigned int ulFlag, unsigned int ulMode, int l1, int lTimeOut, int lNbBits, int *p_lVariable)
 {
     return fn_p_vNewVar(new CUnsignedValue(lNbBits, p_lVariable), ulVarId, ulFlag, 0, lTimeOut);
 }
 
 /* 0x0049C770 */
-extern "C" void *NET_fn_p_vNewPersoVar(unsigned long ulVarId, unsigned long ulFlag, long *p_lVariable)
+extern "C" void *NET_fn_p_vNewPersoVar(unsigned int ulVarId, unsigned int ulFlag, int *p_lVariable)
 {
     return new CPersoVar(ulVarId, ulFlag, (HIE_tdxHandleToSuperObject *)p_lVariable);
 }
 
 /* 0x0049C7B0 */
-extern "C" void *NET_fn_p_vNewBooleanVar(unsigned long ulVarId, unsigned long ulFlag, char *p_cVariable)
+extern "C" void *NET_fn_p_vNewBooleanVar(unsigned int ulVarId, unsigned int ulFlag, char *p_cVariable)
 {
     return new CBooleanVar(ulVarId, ulFlag, p_cVariable);
 }

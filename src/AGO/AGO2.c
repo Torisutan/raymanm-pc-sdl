@@ -113,15 +113,15 @@ AGO2_Part *AGO2_vCreatePart(unsigned int ulParticleType, AGO_V4D *Position, AGO_
     p = &g_pAGO2Parts[g_ulNumberOfAgos2];
     memset(p, 0, sizeof(AGO2_Part));
     p->ulType = 0;
-    p->AnimTime = (long)g_ffFrameTime;
+    p->AnimTime = (int)g_ffFrameTime;
     p->fAnimTimeScale = 1.0f;
     p->ulBaseID = ulParticleType;
     p1 = (float *)&p->Position; p2 = (float *)Position;     /* most callers have vectors of three */
     *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = 1.0f;
     p1 = (float *)&p->Direction; p2 = (float *)Direction;
     *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = 1.0f;
-    p->pMaterial1 = (long)pMaterial1;
-    p->pMaterial2 = (long)pMaterial2;
+    p->pMaterial1 = (int)pMaterial1;
+    p->pMaterial2 = (int)pMaterial2;
     p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;
     p->pProcessFnct = g_pAGO2Types[ulParticleType].pProcessFunction;
     p->pTransparencyFunction = g_pAGO2Types[ulParticleType].pTransparencyFunction;
@@ -829,8 +829,8 @@ unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, A
         RandomValue = AGO2_M_xRand(10.0f, 100.0f);
         RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
         RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
-        pParticleArray[i].Pads[0] = (long)AGO2_M_xRand(0.2f, 1.2f);
-        pParticleArray[i].Pads[1] = (long)AGO2_M_xRand(-10.0f, 10.0f);
+        pParticleArray[i].Pads[0] = (int)AGO2_M_xRand(0.2f, 1.2f);
+        pParticleArray[i].Pads[1] = (int)AGO2_M_xRand(-10.0f, 10.0f);
         pParticleArray[i].Position.xX = (double)RandomValue * Direction->xX + Position->xX + RandomValueX;
         pParticleArray[i].Position.xY = (double)RandomValue * Direction->xY + Position->xY + RandomValueY;
         pParticleArray[i].Position.xZ = (double)RandomValue * Direction->xZ + Position->xZ + 15.0f;
@@ -893,8 +893,8 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
             RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
             RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
             RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
-            pParticleArray->Pads[0] = (long)AGO2_M_xRand(0.2f, 1.2f);
-            pParticleArray->Pads[1] = (long)AGO2_M_xRand(-10.0f, 10.0f);
+            pParticleArray->Pads[0] = (int)AGO2_M_xRand(0.2f, 1.2f);
+            pParticleArray->Pads[1] = (int)AGO2_M_xRand(-10.0f, 10.0f);
             pParticleArray->Position.xX = (double)RandomValue * AGO_g_CameraDirectionForRain.xX + AGO_g_CameraCoordinatesForRain.xX + RandomValueX;
             pParticleArray->Position.xY = (double)RandomValue * AGO_g_CameraDirectionForRain.xY + AGO_g_CameraCoordinatesForRain.xY + RandomValueY;
             pParticleArray->Position.xZ = (double)RandomValue * AGO_g_CameraDirectionForRain.xZ + AGO_g_CameraCoordinatesForRain.xZ + RandomValueZ;
@@ -1165,8 +1165,8 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D
         RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
         RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
         RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
-        pParticleArray[i].Pads[0] = (long)AGO2_M_xRand(-5.0f, 5.0f);
-        pParticleArray[i].Pads[1] = (long)AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Pads[0] = (int)AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Pads[1] = (int)AGO2_M_xRand(-5.0f, 5.0f);
         pParticleArray[i].xTransparency = AGO2_M_xRand(-5.0f, 5.0f);
         pParticleArray[i].Position.xX = Position->xX + RandomValueX;
         pParticleArray[i].Position.xY = Position->xY + RandomValueY;
@@ -1395,7 +1395,7 @@ unsigned char AGO2_CreateFireWall(unsigned int ulParticleType, AGO2_Part *p, AGO
     while (i < g_ulNumberOfAgos2 && !bFound)
     {
         pNew = &g_pAGO2Parts[i];
-        if (pNew->ulBaseID == p->ulBaseID && (long)pNew->Vector4.xX == (long)xParam1)
+        if (pNew->ulBaseID == p->ulBaseID && (int)pNew->Vector4.xX == (int)xParam1)
             bFound = 1;
         else
             i++;
@@ -1455,8 +1455,8 @@ void AGO2_DisplayFireWall(AGO2_Part *p)
         Pos.xZ = stStep.xZ * TimeDif + stStart.xZ + 1.0f;
         TimeDif = g_ffFrameTime - (double)p->AnimTime;
         TimeDif = TimeDif * 0.83333331f;
-        TimeDif = TimeDif - (double)(long)TimeDif;
-        CurrentAnim = (long)(TimeDif * 16.0f);
+        TimeDif = TimeDif - (double)(int)TimeDif;
+        CurrentAnim = (int)(TimeDif * 16.0f);
         for (i = 0; i < 10; i++)
         {
             y = CurrentAnim >> 2;
@@ -1511,8 +1511,8 @@ void AGO2_DisplayFireWall2(AGO2_Part *p)
         Pos.xZ = stStep.xZ * TimeDif + stStart.xZ + 2.0f;
         TimeDif = g_ffFrameTime - (double)p->AnimTime;
         TimeDif = TimeDif * 1.3333334f;
-        TimeDif = TimeDif - (double)(long)TimeDif;
-        CurrentAnim = (long)(TimeDif * 16.0f);
+        TimeDif = TimeDif - (double)(int)TimeDif;
+        CurrentAnim = (int)(TimeDif * 16.0f);
         for (i = 0; i < 30; i++)
         {
             y = CurrentAnim >> 2;

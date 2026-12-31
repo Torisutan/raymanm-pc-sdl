@@ -14,7 +14,7 @@ typedef struct	tdstA3dHeader_
 
 typedef struct	tdstCacheLine_
 {
-	signed long		slCacheValue;
+	signed int		slCacheValue;
 	unsigned short	uwNumOfA3dHeader;
 	unsigned short	uwNumOfMemBloc;
 	unsigned short	uwPrev;
@@ -22,7 +22,7 @@ typedef struct	tdstCacheLine_
 }	tdstCacheLine;
 
 extern	unsigned short	*p_uwLastA3dGENERAL;
-extern	unsigned long	*p_ulAnimOffsets;
+extern	unsigned int	*p_ulAnimOffsets;
 extern	char			*p_cLoadAnimBuf;
 extern	unsigned short	uwMaxInTabFrame3d;
 extern	unsigned short	uwMaxInTabElement3d;
@@ -32,12 +32,12 @@ typedef struct	tdstOutputCacheLine_
 	tdstAnim3d			*p_stAnim3d;
 	tdstFrame3d			*p_stFrame3d;
 	tdstElement3d		*p_stElement3d;
-	long				lNumOfLastFrame;
+	int				lNumOfLastFrame;
 	MTH3D_tdstMatrix	stAngularSpeedMatrix;
 }	tdstOutputCacheLine;
 
 extern	tdstA3dGENERAL		*fn_p_GetA3dGENERAL(	unsigned short	uwNumOfA3dGENERAL,
-													unsigned long	ulFrameNumber );
+													unsigned int	ulFrameNumber );
 
 extern char* g_p_cROMAnimBlocStart;
 extern char* g_p_cROMAnimBlocStop;

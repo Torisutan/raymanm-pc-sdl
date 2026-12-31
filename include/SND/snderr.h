@@ -98,8 +98,8 @@ typedef enum e_uwSndErrNumber_{
 } e_uwSndErrNumber;
 
 
-void SND_fn_vUpdateLastError(unsigned long ulChannelId, unsigned short uwErrNum,
-                             long lDebugData, unsigned char ucOpenInfoWindow,
+void SND_fn_vUpdateLastError(unsigned int ulChannelId, unsigned short uwErrNum,
+                             int lDebugData, unsigned char ucOpenInfoWindow,
                              unsigned char ucStopForDebug, char *message);
 
 #define SND_M_UpdateLastError(ulChannelId,uwErrNum,lDebugData,ucOpenInfoWindow,ucStopForDebug,message)	\

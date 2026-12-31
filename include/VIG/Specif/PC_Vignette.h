@@ -15,7 +15,7 @@ extern struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
 
 void VIG_fn_vSetPointToMemoryBuffer(int x, int y, float *p_xBlendDesc);
 
-void VIG_fn_vRefreshBarToVignette(unsigned long ulOldProgress, unsigned long ulNewProgress);
+void VIG_fn_vRefreshBarToVignette(unsigned int ulOldProgress, unsigned int ulNewProgress);
 
 void VIG_fn_vAddBarToVignette(void);
 
@@ -50,11 +50,11 @@ void VIG_fn_vCloseBigFileVignette(void);
 
 /* Rayman M: pictures, GLI/Specif/PC_Surface.c (names not known) */
 struct GLI_tdstSurface_;
-unsigned char GLI_fn_ucCreateSurfaceForBlit(struct GLI_tdstSurface_ **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
+unsigned char GLI_fn_ucCreateSurfaceForBlit(struct GLI_tdstSurface_ **pp_stSurface, int lWidth, int lHeight, unsigned char ucBitsPerPixel);
 void GLI_fn_vFreeSurfaceForBlit(struct GLI_tdstSurface_ **pp_stSurface);
 unsigned char *GLI_fn_p_ucLockSurfaceForBlit(struct GLI_tdstSurface_ *p_stSurface);
 void GLI_fn_vUnlockSurfaceForBlit(struct GLI_tdstSurface_ *p_stSurface, unsigned char **pp_ucBuffer);
 void GLI_fn_vGetPixelFormatOfSurface(struct GLI_tdstSurface_ *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat);
-void GLI_fn_vBlitSurfaceForBlitInBackBuffer(struct GLI_tdstSurface_ *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
+void GLI_fn_vBlitSurfaceForBlitInBackBuffer(struct GLI_tdstSurface_ *p_stSurface, int lWidth, int lHeight, int lLeft, int lTop, int lRight, int lBottom, int lParam);
 
 #endif

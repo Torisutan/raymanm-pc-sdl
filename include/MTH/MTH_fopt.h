@@ -9,9 +9,9 @@
 #endif
 
 
-extern unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
-extern unsigned long MTH_g_a1024_fInverse[1024];
-extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
+extern unsigned int MTH_g_a2048_fSquareRootTable[1024*2];
+extern unsigned int MTH_g_a1024_fInverse[1024];
+extern unsigned int MTH_g_a2048_fInvSquareRootTable[1024*2];
 
 INLINE float MTH_fn_fSquareRootOpt(float f)
 {

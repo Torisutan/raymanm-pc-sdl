@@ -3,10 +3,10 @@
 #include <string.h>
 
 /* 0x0044AD20 */
-unsigned long FIL_fn_ulGetNumberOfPixels(FIL_tdstGF *p_stGF)
+unsigned int FIL_fn_ulGetNumberOfPixels(FIL_tdstGF *p_stGF)
 {
-    unsigned long ulWidth, ulHeight, ulSize;
-    unsigned long i;
+    unsigned int ulWidth, ulHeight, ulSize;
+    unsigned int i;
 
     ulWidth = p_stGF->lWidth;
     ulHeight = p_stGF->lHeight;
@@ -42,7 +42,7 @@ void FIL_fn_vFreePicture(FIL_tdstGF *p_stGF)
 /* 0x0044ADA0 */
 void FIL_fn_vInvertPicture(FIL_tdstGF *p_stGF)
 {
-    unsigned long ulWidth, ulHeight, ulNbLevels, i, y;
+    unsigned int ulWidth, ulHeight, ulNbLevels, i, y;
     unsigned char *p_ucBitMap;
     unsigned char *p_ucLine;
 
@@ -73,12 +73,12 @@ void FIL_fn_vInvertPicture(FIL_tdstGF *p_stGF)
 /* 0x0044AF00 */
 void FIL_fn_vSwapRedAndBlue(FIL_tdstGF *p_stGF)
 {
-    unsigned long i;
+    unsigned int i;
     unsigned char ucTemp;
 
     if (p_stGF->ucBytesPerPixel == 3)
     {
-        for (i = 0; i < (unsigned long)(p_stGF->lWidth * p_stGF->lHeight); i++)
+        for (i = 0; i < (unsigned int)(p_stGF->lWidth * p_stGF->lHeight); i++)
         {
             ucTemp = p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel];
             p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel] = p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel + 2];
@@ -119,10 +119,10 @@ void FIL_fn_vDivideColor(FIL_tdstPictureColor *p_stColor, float fDiv)
     {
     case 0:
         fInv = 1.0 / fDiv;
-        p_stColor->u.stInt.ulB = (unsigned long)(p_stColor->u.stInt.ulB * fInv);
-        p_stColor->u.stInt.ulG = (unsigned long)(p_stColor->u.stInt.ulG * fInv);
-        p_stColor->u.stInt.ulR = (unsigned long)(p_stColor->u.stInt.ulR * fInv);
-        p_stColor->u.stInt.ulA = (unsigned long)(p_stColor->u.stInt.ulA * fInv);
+        p_stColor->u.stInt.ulB = (unsigned int)(p_stColor->u.stInt.ulB * fInv);
+        p_stColor->u.stInt.ulG = (unsigned int)(p_stColor->u.stInt.ulG * fInv);
+        p_stColor->u.stInt.ulR = (unsigned int)(p_stColor->u.stInt.ulR * fInv);
+        p_stColor->u.stInt.ulA = (unsigned int)(p_stColor->u.stInt.ulA * fInv);
         break;
     case 1:
         fInv = 1.0 / fDiv;
@@ -135,17 +135,17 @@ void FIL_fn_vDivideColor(FIL_tdstPictureColor *p_stColor, float fDiv)
 }
 
 /* 0x0044B080 */
-void FIL_fn_vHalveWidthOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
+void FIL_fn_vHalveWidthOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, int lFormat)
 {
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
     unsigned char *p_ucDst, *p_ucSrc, *p_ucEnd;
-    unsigned long *p_ulDst, *p_ulSrc, *p_ulEnd, ulAlpha;
+    unsigned int *p_ulDst, *p_ulSrc, *p_ulEnd, ulAlpha;
     unsigned short *p_uwDst, *p_uwSrc, *p_uwEnd;
     FIL_tdstPictureColor stColor1, stColor2;
 
-    ulWidth = (unsigned long)p_stSrc->lWidth >> 1;
+    ulWidth = (unsigned int)p_stSrc->lWidth >> 1;
     ulHeight = p_stSrc->lHeight;
-    if ((unsigned long)p_stSrc->lWidth <= 1)
+    if ((unsigned int)p_stSrc->lWidth <= 1)
     {
         p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
         p_stDst->lFormat = p_stSrc->lFormat;
@@ -158,10 +158,10 @@ void FIL_fn_vHalveWidthOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long 
     p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
     p_stDst->lFormat = p_stSrc->lFormat;
     p_stDst->lHeight = p_stSrc->lHeight;
-    p_stDst->lWidth = (unsigned long)p_stSrc->lWidth >> 1;
+    p_stDst->lWidth = (unsigned int)p_stSrc->lWidth >> 1;
     p_stDst->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDst->ucBytesPerPixel * p_stDst->lHeight * p_stDst->lWidth, 1);
-    p_ulSrc = (unsigned long *)p_stSrc->p_ucBitMap;
-    p_ulDst = (unsigned long *)p_stDst->p_ucBitMap;
+    p_ulSrc = (unsigned int *)p_stSrc->p_ucBitMap;
+    p_ulDst = (unsigned int *)p_stDst->p_ucBitMap;
     p_ulEnd = p_ulDst + ulWidth * ulHeight;
     p_uwSrc = (unsigned short *)p_ulSrc;
     p_uwDst = (unsigned short *)p_ulDst;
@@ -237,18 +237,18 @@ void FIL_fn_vHalveWidthOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long 
 }
 
 /* 0x0044B370 */
-void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long lFormat)
+void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, int lFormat)
 {
-    unsigned long ulWidth, ulHeight;
-    long x, y;
+    unsigned int ulWidth, ulHeight;
+    int x, y;
     unsigned char *p_ucDst, *p_ucSrc;
-    unsigned long *p_ulDst, *p_ulSrc, ulAlpha;
+    unsigned int *p_ulDst, *p_ulSrc, ulAlpha;
     unsigned short *p_uwDst, *p_uwSrc;
     FIL_tdstPictureColor stColor1, stColor2;
 
     ulWidth = p_stSrc->lWidth;
-    ulHeight = (unsigned long)p_stSrc->lHeight >> 1;
-    if ((unsigned long)p_stSrc->lHeight <= 1)
+    ulHeight = (unsigned int)p_stSrc->lHeight >> 1;
+    if ((unsigned int)p_stSrc->lHeight <= 1)
     {
         p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
         p_stDst->lFormat = p_stSrc->lFormat;
@@ -260,20 +260,20 @@ void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long
     }
     p_stDst->ucBytesPerPixel = p_stSrc->ucBytesPerPixel;
     p_stDst->lFormat = p_stSrc->lFormat;
-    p_stDst->lHeight = (unsigned long)p_stSrc->lHeight >> 1;
+    p_stDst->lHeight = (unsigned int)p_stSrc->lHeight >> 1;
     p_stDst->lWidth = p_stSrc->lWidth;
     p_stDst->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDst->ucBytesPerPixel * p_stDst->lHeight * p_stDst->lWidth, 1);
-    p_ulSrc = (unsigned long *)p_stSrc->p_ucBitMap;
-    p_ulDst = (unsigned long *)p_stDst->p_ucBitMap;
+    p_ulSrc = (unsigned int *)p_stSrc->p_ucBitMap;
+    p_ulDst = (unsigned int *)p_stDst->p_ucBitMap;
     p_uwSrc = (unsigned short *)p_ulSrc;
     p_uwDst = (unsigned short *)p_ulDst;
     p_ucSrc = (unsigned char *)p_ulSrc;
     p_ucDst = (unsigned char *)p_ulDst;
     if (p_stSrc->lFormat == 0x378)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 stColor1.lType = 0;
                 stColor1.u.stInt.ulB = p_ucSrc[0];
@@ -298,9 +298,9 @@ void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long
     }
     if (p_stSrc->lFormat == 0x22B8)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 if (lFormat == 0x613)
                 {
@@ -317,9 +317,9 @@ void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long
     }
     else if (p_stSrc->lFormat == 0x235)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 *p_uwDst = ((p_uwSrc[p_stSrc->lWidth] >> 1) & 0x7BEF) + ((p_uwSrc[0] >> 1) & 0x7BEF);
                 p_uwDst++;
@@ -330,9 +330,9 @@ void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long
     }
     else if (p_stSrc->lFormat == 0x115C)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 *p_uwDst = ((p_uwSrc[p_stSrc->lWidth] >> 1) & 0x7777) + ((p_uwSrc[0] >> 1) & 0x7777);
                 p_uwDst++;
@@ -343,9 +343,9 @@ void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long
     }
     else if (p_stSrc->lFormat == 0x613)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 *p_uwDst = (((p_uwSrc[p_stSrc->lWidth] >> 1) & 0x3DEF) + ((p_uwSrc[0] >> 1) & 0x3DEF)) | (p_uwSrc[0] & p_uwSrc[p_stSrc->lWidth] & 0x8000);
                 p_uwDst++;
@@ -357,7 +357,7 @@ void FIL_fn_vHalveHeightOfPicture(FIL_tdstGF *p_stDst, FIL_tdstGF *p_stSrc, long
 }
 
 /* 0x0044B720 */
-void FIL_fn_vHalvePicture(FIL_tdstGF *p_v, FIL_tdstGF *p_stGF, long lParam)
+void FIL_fn_vHalvePicture(FIL_tdstGF *p_v, FIL_tdstGF *p_stGF, int lParam)
 {
     FIL_tdstGF stTemp;
 

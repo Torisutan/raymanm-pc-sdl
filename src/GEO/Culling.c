@@ -19,7 +19,7 @@ static MTH3D_tdstVector gs_stGlobalNormPlaneDown;
 static MTH3D_tdstVector gs_stGlobalNormPlaneNear;
 static MTH3D_tdstVector gs_stCameraPosInGlobal;
 
-long GEO_lMainCullingSphere ( GLD_tdstViewportAttributes *p_stVpt , MTH3D_tdstVector *p_stShereCenter , MTH_tdxReal xRadius, POS_tdstCompletePosition *p_stMatrix, POS_tdstCompletePosition *p_stMatrixW, long _lCullingResult );
+int GEO_lMainCullingSphere ( GLD_tdstViewportAttributes *p_stVpt , MTH3D_tdstVector *p_stShereCenter , MTH_tdxReal xRadius, POS_tdstCompletePosition *p_stMatrix, POS_tdstCompletePosition *p_stMatrixW, int _lCullingResult );
 
 /* 0x0050E100 */
 void GEO_vSetZFar(float _xZ)
@@ -54,14 +54,14 @@ void GEO_xReinitZFarTransparencyLevel(void)
 }
 
 /* 0x0050E170 */
-long GEO_lMainCullingSphere
+int GEO_lMainCullingSphere
 (
 GLD_tdstViewportAttributes	*p_stVpt ,
 MTH3D_tdstVector			*p_stShereCenter ,
 MTH_tdxReal					xRadius,
 POS_tdstCompletePosition	*p_stMatrix,
 POS_tdstCompletePosition	*p_stMatrixW,
-long _lCullingResult
+int _lCullingResult
 )
 {
     GLI_tdstSpecificAttributesFor3D	*p_stSpecifAttrib3D;
@@ -208,12 +208,12 @@ void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes* p_stV
 }
 
 /* 0x0050E510 */
-long GEO_lCullingSphereNoMMM(
+int GEO_lCullingSphereNoMMM(
     GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stShereCenter,
     MTH_tdxReal              xRadius,
     POS_tdstCompletePosition *p_stMatrix,
-    long                     _lCullingresult)
+    int                      _lCullingresult)
 {
     return GEO_lMainCullingSphere(
         p_stVpt, p_stShereCenter, xRadius,
@@ -221,11 +221,11 @@ long GEO_lCullingSphereNoMMM(
 }
 
 /* 0x0050E540 */
-long GEO_lCullingBox(
+int GEO_lCullingBox(
 GLD_tdstViewportAttributes	*p_stVpt,
 MTH3D_tdstVector			*p_stMin,
 MTH3D_tdstVector			*p_stMax,
-long						_lCullingResult)
+int						_lCullingResult)
 {
     MTH3D_tdstVector				stMinWithCamera, stMaxWithCamera;
     double xValue0, xFarLevel;
@@ -383,12 +383,12 @@ long						_lCullingResult)
 }
 
 /* 0x0050ECC0 */
-long GEO_lCullingSphere(
+int GEO_lCullingSphere(
     GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stSphereCenter,
     MTH_tdxReal              xRadius,
     POS_tdstCompletePosition *p_stMatrix,
-    long                     _lCullingresult)
+    int                      _lCullingresult)
 {
     POS_tdstCompletePosition stCombined;
     MAT_fn_vCompose(

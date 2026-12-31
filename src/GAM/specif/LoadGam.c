@@ -104,7 +104,7 @@ static void fn_vLoadDemoList(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadDemoSO(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstDemoSOList_ *p_stDemoSO = (struct tdstDemoSOList_ *)_p_vObject;
-    long i;
+    int i;
 
     MNC_fn_vLoad(&p_stDemoSO->hNextBrotherSLk, _xAddress + 0x00, &gs_stLoadDemoSO, 1);
     MNC_fn_vLoad(&p_stDemoSO->hCharacterSupObject, _xAddress + 0x04, &HIE_g_stLoadSuperObject, 1);

@@ -20,7 +20,7 @@ char gcGlobAleat = 0;
 
 /* 0x00441BD0 */
 void fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MTH3D_tdstVector *p_stVector,
-                                           unsigned long ulObstacleType, long lMultiTextureIndex)
+                                           unsigned int ulObstacleType, int lMultiTextureIndex)
 {
     DNM_tdstReport      *p_stDynamReport;
     MS_tdxHandleToDynam  h_Dynam;
@@ -279,7 +279,7 @@ void fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj)
 /* 0x00442120 */
 void fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj)
 {
-    unsigned long              ulCurrentBits;
+    unsigned int               ulCurrentBits;
     MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);
 
     ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);

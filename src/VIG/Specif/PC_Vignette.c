@@ -66,11 +66,11 @@ void GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2)
 }
 
 /* 0x0040C6D0 */
-void VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress)
+void VIG_fn_vRefreshBarToVignette(unsigned int old_progress, unsigned int new_progress)
 {
-    unsigned long ulWidth, ulHeight;
-    unsigned long ulX, ulY;
-    unsigned long ulYUp, ulYDown, ulXLeft, ulXRight;
+    unsigned int ulWidth, ulHeight;
+    unsigned int ulX, ulY;
+    unsigned int  ulYUp, ulYDown, ulXLeft, ulXRight;
     float         a_xColor[4];
 
     if (old_progress < new_progress)
@@ -160,7 +160,7 @@ void VIG_fn_vSetPointToMemoryBuffer(                                         int
             unsigned short *p_usPixel;
             unsigned short usPixel;
             GLD_tdstPixelFormat stPixelFormat;
-            long           lRedLoss, lGreenLoss, lBlueLoss;
+            int            lRedLoss, lGreenLoss, lBlueLoss;
             unsigned char uc;
             GLI_fn_vGetPixelFormatOfSurface(VIG_g_stActualVignette.p_stSurface, &stPixelFormat);
             lRedLoss = 8 - stPixelFormat.lRedNbBits;
@@ -188,7 +188,7 @@ void VIG_fn_vSetPointToMemoryBuffer(                                         int
 /* 0x0040C5B0 */
 void VIG_fn_vAddBarToVignette(void)
 {
-    unsigned long ulX, ulY;
+    unsigned int ulX, ulY;
 
     if (VIG_g_stActualVignette.ulProgressBarDivisor == 0)
         VIG_g_stActualVignette.ulProgressBarDivisor = 100;
@@ -211,9 +211,9 @@ void VIG_fn_vAddBarToVignette(void)
 }
 
 /* 0x0040C930 */
-void VIG_fn_vAddToProgressBar(long lIncrement)
+void VIG_fn_vAddToProgressBar(int lIncrement)
 {
-    unsigned long ulSpan;
+    unsigned int ulSpan;
 
     ulSpan = VIG_g_stActualVignette.ulBarXEnd - VIG_g_stActualVignette.ulBarXStart - 3;
     NET_fn_vUpdate();
@@ -294,7 +294,7 @@ void VIG_fn_vLoadBMPVignette(char *p_szName)
     VIG_g_stActualVignette.ucBitsPerPixel = GLI_fn_ucCreateSurfaceForBlit(&VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, ucBitsPerPixel);
     VIG_g_stActualVignette.p_ucBuffer = GLI_fn_p_ucLockSurfaceForBlit(VIG_g_stActualVignette.p_stSurface);
     if (VIG_g_stActualVignette.ucBitsPerPixel == ucBitsPerPixel)
-        memcpy(VIG_g_stActualVignette.p_ucBuffer, stGF.p_ucBitMap, (unsigned long)(VIG_g_stActualVignette.ucBitsPerPixel * VIG_g_stActualVignette.lBufferDim8 * VIG_g_stActualVignette.lBufferDimC) >> 3);
+        memcpy(VIG_g_stActualVignette.p_ucBuffer, stGF.p_ucBitMap, (unsigned int)(VIG_g_stActualVignette.ucBitsPerPixel * VIG_g_stActualVignette.lBufferDim8 * VIG_g_stActualVignette.lBufferDimC) >> 3);
     else if (VIG_g_stActualVignette.ucBitsPerPixel == 32 && ucBitsPerPixel == 24)
         GLI_fn_vConvert24bTo32b(VIG_g_stActualVignette.p_ucBuffer, stGF.p_ucBitMap, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8);
     else if (VIG_g_stActualVignette.ucBitsPerPixel == 16 && ucBitsPerPixel == 24)

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void SND_fn_vDestroyMicroSound(long s32_MicroId);
+void SND_fn_vDestroyMicroSound(int s32_MicroId);
 void SND_fn_vSetRetMicroSound(tdstAllRetMicroSound *pst_IMicro);
 
 #ifdef __cplusplus

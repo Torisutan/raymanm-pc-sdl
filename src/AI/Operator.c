@@ -4,8 +4,8 @@
 
 #include "AI/Getset.h"
 
-static const unsigned long AI_OPER_xDivEpsilon_bits = 0x00800005u;
-static const unsigned long AI_OPER_xOne_bits        = 0x3F800000u;
+static const unsigned int AI_OPER_xDivEpsilon_bits = 0x00800005u;
+static const unsigned int AI_OPER_xOne_bits        = 0x3F800000u;
 #define AI_OPER_xDivEpsilon  (*(const float *)&AI_OPER_xDivEpsilon_bits)
 #define AI_OPER_xOne         (*(const float *)&AI_OPER_xOne_bits)
 
@@ -26,7 +26,7 @@ extern void fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
 extern void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, MTH3D_tdstVector *p_stVector, MTH_tdxReal xReal);
 extern void fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, tdstGetSetParam *p_stParam, MTH_tdxReal xReal);
 
-static const unsigned long AI_OPER_xZero_bits = 0x00000000u;
+static const unsigned int AI_OPER_xZero_bits = 0x00000000u;
 #define AI_OPER_xZero        (*(const float *)&AI_OPER_xZero_bits)
 
 #include "AI/ActConst.h"

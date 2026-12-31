@@ -1,7 +1,7 @@
 #include "ORB/ORB.hpp"
 
 /* 0x00552F40 */
-CORBWindow::CORBWindow(long lId)
+CORBWindow::CORBWindow(int lId)
 {
     m_lId = lId;
     m_szName = NULL;

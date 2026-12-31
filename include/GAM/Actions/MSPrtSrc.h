@@ -39,12 +39,12 @@ typedef struct tdstParticleGenerator_
    PRT_tdstParticlesSource *        p_stPrtSrc;
    PRT_tdstParticlesSystem *        p_stPrtSys;
    PRT_tdstParticlesEnvironment *   p_stPrtEnv;
-   long                             lEnvironmentMask;
+   int                              lEnvironmentMask;
    MTH3D_tdstVector                 stMinPoint;
    MTH3D_tdstVector                 stMaxPoint;
    unsigned char                    ucLinkedToEnvironment;
 
-	unsigned long					ulLinkedPrtGenMask;
+	unsigned int					ulLinkedPrtGenMask;
 	struct tdstParticleGenerator_	*p_stLinkedPrtGen;
 
 } tdstParticleGenerator;

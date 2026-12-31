@@ -5,4 +5,4 @@
 struct GLD_stDevice;
 struct GLD_stViewport;
 
-extern unsigned long GLD_RenderingCounter;
+extern unsigned int GLD_RenderingCounter;

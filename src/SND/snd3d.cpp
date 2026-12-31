@@ -4,9 +4,9 @@
 #include <string.h>
 
 /* 0x00461690 */
-long fn_lSetGetLastHandle(long bSet, long lHandle)
+int fn_lSetGetLastHandle(int bSet, int lHandle)
 {
-    static long s32_SoundHandle = -2;
+    static int s32_SoundHandle = -2;
 
     if (bSet)
         s32_SoundHandle = lHandle;
@@ -14,13 +14,13 @@ long fn_lSetGetLastHandle(long bSet, long lHandle)
 }
 
 /* 0x004616B0 */
-extern "C" long SND_fn_hGetCurrentSoundHandle(void)
+extern "C" int SND_fn_hGetCurrentSoundHandle(void)
 {
     return fn_lSetGetLastHandle(0, 0);
 }
 
 /* 0x004616C0 */
-extern "C" long SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_SemaphoreSize)
+extern "C" int SND_fn_s32AddSemaphoreSound(int s32_SemaphoreId, int s32_SemaphoreSize)
 {
     int s32_Answer;
 
@@ -31,7 +31,7 @@ extern "C" long SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_Semap
 }
 
 /* 0x00461720 */
-extern "C" long SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId)
+extern "C" int SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId)
 {
     int b_Answer;
 
@@ -42,7 +42,7 @@ extern "C" long SND_fn_bRemoveSemaphoreSound(long s32_SemaphoreId)
 }
 
 /* 0x00461770 */
-extern "C" long SND_fn_s32SendRequestSemaphoreSound(long s32_SemaphoreId, long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
+extern "C" int SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
 {
     int s32_Answer = -2;
     CSoundSemaphore *po_Channel = CSoundSemaphoreCont::mfn_roGetInstance().mfn_poFindSoundSemaphore(s32_SemaphoreId);
@@ -57,7 +57,7 @@ extern "C" long SND_fn_s32SendRequestSemaphoreSound(long s32_SemaphoreId, long s
 }
 
 /* 0x00461810 */
-extern "C" long SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
+extern "C" int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
 {
     int s32_Answer = -2;
     CEventResData *ro_EventResData = (CEventResData *)u_RefEvt.pstPtr;
@@ -107,7 +107,7 @@ extern "C" long SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId
 }
 
 /* 0x00461930 */
-extern "C" long SND_fn_bReaffectChannelSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, long s32_NewChannelId)
+extern "C" int SND_fn_bReaffectChannelSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, int s32_NewChannelId)
 {
     int b_Answer = 0;
     CLinkTypeActor *po_Type = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
@@ -131,9 +131,9 @@ extern "C" long SND_fn_bReaffectChannelSound(long s32_ObjectId, long s32_Channel
 }
 
 /* 0x00461980 */
-extern "C" long SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId)
+extern "C" int SND_fn_s32GetSoundHandleState(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
 {
-    long s32_Answer = -1;
+    int s32_Answer = -1;
 
     if (s32_HandleId != -2)
     {
@@ -172,7 +172,7 @@ extern "C" long SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId
 }
 
 /* 0x00461A70 */
-extern "C" long SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
+extern "C" int SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
 {
     unsigned char b_Answer = 0;
     CEventResData *ro_EventResData = (CEventResData *)u_RefEvt.pstPtr;
@@ -224,7 +224,7 @@ extern "C" long SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
 }
 
 /* 0x00461BE0 */
-extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
+extern "C" void SND_fn_vStopSoundFromHandle(int s32_HandleId)
 {
     usnd::sstring o_Name;
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
@@ -257,7 +257,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
 }
 
 /* 0x00461D00 */
-extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
+extern "C" void SND_fn_vPauseSoundFromHandle(int s32_HandleId)
 {
     usnd::sstring o_Name;
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
@@ -290,7 +290,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
 }
 
 /* 0x00461E20 */
-extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
+extern "C" void SND_fn_vResumeSoundFromHandle(int s32_HandleId)
 {
     usnd::sstring o_Name;
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
@@ -332,21 +332,21 @@ extern "C" void SND_fn_vSynchroSound(void)
 }
 
 /* 0x00461FE0 */
-extern "C" SndReal SND_fn_rGetPosSound(long handle)
+extern "C" SndReal SND_fn_rGetPosSound(int handle)
 {
     return -1;
 }
 
-static long gs_lNearestMicro = 1;
+static int gs_lNearestMicro = 1;
 
 /* 0x00461FF0 */
-extern "C" void SND_fn_vSetNearestMicro(long lValue)
+extern "C" void SND_fn_vSetNearestMicro(int lValue)
 {
     gs_lNearestMicro = lValue;
 }
 
 /* 0x00462000 */
-extern "C" long SND_fn_bGetNearestMicro(void)
+extern "C" int SND_fn_bGetNearestMicro(void)
 {
     return gs_lNearestMicro;
 }
@@ -367,7 +367,7 @@ extern "C" void SND_fn_vSetDopplerFactorSound(SndReal factor)
 {
 }
 
-extern "C" void SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume)
+extern "C" void SND_fn_vChangeVolumeSound(int indice, int type, int lNewVolume)
 {
 }
 
@@ -398,7 +398,7 @@ extern "C" SndBool SND_fn_bGetReverseStereoSound(void)
     return 0;
 }
 
-extern "C" SND_tdstBlockEvent *SND_fn_pstGetLastEventForObjectTypeSound(long type)
+extern "C" SND_tdstBlockEvent *SND_fn_pstGetLastEventForObjectTypeSound(int type)
 {
     return 0;
 }

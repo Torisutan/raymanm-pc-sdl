@@ -56,7 +56,7 @@ typedef struct tdstLastErrorInfo_{
         unsigned short uwLastErr;
         unsigned char ucLastFailedModuleId;
         #ifdef __MULTI_THREAD_ERROR_MANAGEMENT__
-        unsigned long ulChannelId;
+        unsigned int ulChannelId;
         #endif
         #ifdef __ERROR_STRINGS__
         char * szLastErrFileName;
@@ -90,7 +90,7 @@ extern unsigned char g_ucErmModuleId  ;
 { \
     (stMyLastErrorInfo).uwLastErr = (uwErrNum); \
     (stMyLastErrorInfo).ucLastFailedModuleId = (ucModuleId); \
-    Erm_M_DebugAffect((stMyLastErrorInfo).lDebugData, (long)(lMyDebugData)); \
+    Erm_M_DebugAffect((stMyLastErrorInfo).lDebugData, (int)(lMyDebugData)); \
     Erm_M_AffectUlChannelId((stMyLastErrorInfo).ulChannelId, (ulMyChannelId)); \
 }
 
@@ -152,22 +152,22 @@ unsigned char Erm_fn_ucInitErrMsg(void);
 #endif
 
 unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId,
-                                   unsigned long ulChannelId);
+                                   unsigned int ulChannelId);
 
-tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId);
+tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned int ulChannelId);
 
 #ifdef __ERROR_STRINGS__
-void Erm_fn_ClearLastError(unsigned long ulChannelId, char *p_cFileName, unsigned short uwLineNumber);
+void Erm_fn_ClearLastError(unsigned int ulChannelId, char *p_cFileName, unsigned short uwLineNumber);
 #else
-void Erm_fn_ClearLastError(unsigned long ulChannelId);
+void Erm_fn_ClearLastError(unsigned int ulChannelId);
 #endif
 
 #ifdef __ERROR_STRINGS__
 void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
                              unsigned char  ucModuleId,
-                             unsigned long  ulChannelId,
+                             unsigned int   ulChannelId,
                              unsigned short uwErrNum,
-                             long           lDebugData,
+                             int            lDebugData,
                              unsigned char  ucOpenInfoWindow,
                              unsigned char  ucStopForDebug,
                              char          *szPersonalMsg,
@@ -176,9 +176,9 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
 #else
 void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId,
                              unsigned char  ucModuleId,
-                             unsigned long  ulChannelId,
+                             unsigned int   ulChannelId,
                              unsigned short uwErrNum,
-                             long           lDebugData,
+                             int            lDebugData,
                              unsigned char  ucOpenInfoWindow,
                              unsigned char  ucStopForDebug,
                              char          *szPersonalMsg);

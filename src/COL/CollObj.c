@@ -67,7 +67,7 @@ void COL_vComputeObjectParallelBox(COL_tdstCollideObject *hObject, ACP_tdxIndex 
     ACP_tdxIndex                     xIndexElement, xIndexInElement;
     MTH3D_tdstVector                *p_stMinPoint, *p_stMaxPoint;
     COL_tdstParallelBox             *hParallelBox;
-    long                             bInit;
+    int                              bInit;
 
     bInit = FALSE;
     hParallelBox = hObject->d_stListOfParallelBoxes + xParallelBox;
@@ -248,7 +248,7 @@ void COL_fn_vAddObjectToSphere(
     MTH3D_tdstVector      *_p_stSphereCenter,
     MTH_tdxReal           *_p_xSphereRadius)
 {
-    long              i, lElementCounter;
+    int               i, lElementCounter;
     MTH3D_tdstVector *p_stVertex;
     MTH3D_tdstVector  stSphereCenterLocal;
     double            xSphereRadiusLocal;

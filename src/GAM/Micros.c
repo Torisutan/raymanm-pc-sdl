@@ -8,26 +8,26 @@
 
 SND_tdstBlockEvent *ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
 
-long g_lSoundObjectTypeAnim = -1;
-long g_lSoundObjectTypeVoice = -1;
-long g_lSoundObjectTypeMenu = -1;
-long g_lSoundObjectTypeMusic = -1;
-long g_lSoundObjectTypeAmbiance = -1;
+int g_lSoundObjectTypeAnim = -1;
+int g_lSoundObjectTypeVoice = -1;
+int g_lSoundObjectTypeMenu = -1;
+int g_lSoundObjectTypeMusic = -1;
+int g_lSoundObjectTypeAmbiance = -1;
 
-long g_lSoundVolumeLineVoices = -1;
-long g_lSoundVolumeLineSound = -1;
-long g_lSoundVolumeLineMusic = -1;
-long g_lSoundVolumeLineAmbiance = -1;
-long g_lSoundVolumeLineMenu = -1;
+int g_lSoundVolumeLineVoices = -1;
+int g_lSoundVolumeLineSound = -1;
+int g_lSoundVolumeLineMusic = -1;
+int g_lSoundVolumeLineAmbiance = -1;
+int g_lSoundVolumeLineMenu = -1;
 
 int fn_bRetRollOffFactor(int s32_ObjectId, RollOffParam* pst_RollOff);
 
 /* 0x0043CB40 */
-void RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
+void RetObjetSonoreExtraCoefAnim(int indice, SND_tduRefEvt evt, int *pitch, int *pan, int *vol)
 {
     DNM_tdstDynamics *p_stDynamics;
     MTH3D_tdstVector stVertex;
-    long rTmpPitch, rTmpVol, rTmpPan;
+    int rTmpPitch, rTmpVol, rTmpPan;
 
     if (((HIE_tdstSuperObject *)indice)->ulTypeOfLinkedObject != HIE_C_ulActor)
     {
@@ -35,7 +35,7 @@ void RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, lo
 
         while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
             hFather = hFather->hFatherDyn;
-        indice = (long)hFather;
+        indice = (int)hFather;
         if (!indice)
         {
             *pitch = 0;
@@ -123,7 +123,7 @@ int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
     DNM_tdstDynamics *pst_Dynamics;
     DNM_tdstReport *pst_Report;
     DNM_tdstObstacle *pst_Obstacle;
-    unsigned long u32_State;
+    unsigned int u32_State;
     MS_tdxHandleToMSSound h_Sound;
     struct tdstDynam_ *h_Dynam;
 
@@ -179,7 +179,7 @@ int fn_bObjectTypeAnimationLink(int objet, int micro)
     HIE_tdstSuperObject *hObjectSector;
     MC_tdxHandleToMainCharacterNode hMCN;
     SECT_tdxHandleOfElementLstSoundInteraction hSoundList;
-    unsigned long ulI;
+    unsigned int ulI;
 
     if (((HIE_tdstSuperObject *)objet)->ulTypeOfLinkedObject != HIE_C_ulActor)
     {
@@ -501,7 +501,7 @@ void GAM_fn_vSaveBlockEventSlotMemory(SND_tdstBlockEvent* pst_BlockEvent, int s3
 }
 
 /* 0x0043D5A0 */
-SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned long s32_Index)
+SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned int s32_Index)
 {
     return (SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
 }

@@ -9,9 +9,9 @@
 #pragma pack(push, 1)
 typedef struct FIL_tdstRMGFFileHeader_
 {
-    unsigned long ulFormat;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
+    unsigned int ulFormat;
+    unsigned int ulWidth;
+    unsigned int ulHeight;
     unsigned char ucBpp;
     unsigned char ucNbLevels;
     unsigned char ucRLECode;
@@ -28,11 +28,11 @@ extern void FIL_fn_vLoadGF(char *, char *, FIL_tdstGF *);
 /* 0x0044C8D0 */
 void FIL_fn_vSaveGF(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
-    unsigned long a_ulCount[256];
+    unsigned int a_ulCount[256];
     FIL_tdstRMGF stGF;
     unsigned char *p_ucSaved, *p_ucPixel;
-    unsigned long ulNbPixels, ulPaletteSize, ulPixel, ulCount, i;
-    long lPlane;
+    unsigned int ulNbPixels, ulPaletteSize, ulPixel, ulCount, i;
+    int lPlane;
     unsigned char ucCount;
     FILE *p_stFile;
 
@@ -147,7 +147,7 @@ void FIL_fn_vLoadGF(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     char szFileName[260];
     FIL_tdstMemFile stFile;
     FIL_tdstRMGF stGF;
-    unsigned long ulNbPixels, ulPaletteSize, ulPlane, ulPixel, i;
+    unsigned int ulNbPixels, ulPaletteSize, ulPlane, ulPixel, i;
     unsigned char ucByte, ucRepeatVal, ucRepeatCount;
 
     if (p_szFileName)
@@ -226,7 +226,7 @@ void FIL_fn_vLoadGFFromConcatFile(FIL_tdxHandleToConcatFile hConcatFile, char *p
 {
     struct FIL_tdstFileInConcatFile_ *hStream;
     FIL_tdstRMGF stGF;
-    unsigned long ulNbPixels, ulPaletteSize, ulPlane, ulPixel, i;
+    unsigned int ulNbPixels, ulPaletteSize, ulPlane, ulPixel, i;
     unsigned char ucByte, ucRepeatVal, ucRepeatCount;
 
     p_stGF->p_ucBitMap = NULL;

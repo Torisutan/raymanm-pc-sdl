@@ -146,13 +146,13 @@ void ReinitDesignerVariables(AI_tdstMind *p_stMind)
 
             for (ucVarId = 0; ucVarId < AI_M_GetDsgVarModel(p_stMind)->ucNbDsgVar; ucVarId++)
             {
-                unsigned long eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
+                unsigned int eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
                 tdeObjectTreeInit eFlags  = M_GetDsgVarInitType(p_stMind, ucVarId);
 
                 if (eFlags != OTI_WhenGameStart)
                 {
-                    unsigned long ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
-                    unsigned long ulMyVarSize;
+                    unsigned int ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
+                    unsigned int ulMyVarSize;
 
                     if (fn_GetDsgVarType(eDsgVarType) == E_vt_Array)
                     {
@@ -211,13 +211,13 @@ void AI_fn_vInsertDsgVarInSAI(AI_tdstMind *p_stMind)
 		if (eFlags!=(SAI_tdeFlags) 0)
 		{
           char *p_MyVarAddr=(char*) M_GetDsgVarAddr(p_stMind,ucVarId);
-		  unsigned long eDsgVarType=M_GetDsgVarType(p_stMind,ucVarId);
+		  unsigned int eDsgVarType=M_GetDsgVarType(p_stMind,ucVarId);
 
 		  if (fn_GetDsgVarType(eDsgVarType)==E_vt_Array)
 		  {
 			unsigned char ucIndex=0;
 			tdstArray *p_stArray=(tdstArray*) p_MyVarAddr;
-			unsigned long eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
+			unsigned int eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
 
 			for (ucIndex=0;ucIndex<M_ARRAY_SIZE(p_stArray);ucIndex++)
 			{
@@ -286,7 +286,7 @@ void fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 
 /* 0x004C6720 */
 char *fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
-                                                 unsigned long ulSize)
+                                                 unsigned int ulSize)
 {
     char *p_cDsgMemBuffer = NULL;
     p_cDsgMemBuffer = (char *)(*p_ptr);
@@ -298,7 +298,7 @@ char *fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
 
 /* 0x004C6750 */
 tdstDsgMem *fn_p_stSimulateAllocDsgMem(
-    char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
+    char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned int ulSize)
 {
     tdstDsgMem *p_stDsgMem = NULL;
     p_stDsgMem = (tdstDsgMem *)(*p_ptr);
@@ -389,9 +389,9 @@ tdstIntelligence *fn_p_stSimulateAllocIntelligence(
     return p_stIntelligence;
 }
 
-static unsigned long fn_ulGetSizeOfIntelligence(tdstScriptAI *p_stScriptAI)
+static unsigned int fn_ulGetSizeOfIntelligence(tdstScriptAI *p_stScriptAI)
 {
-    unsigned long ulSize;
+    unsigned int ulSize;
 
     if (p_stScriptAI == NULL || p_stScriptAI->ulNbComport == 0)
         return 0;
@@ -402,10 +402,10 @@ static unsigned long fn_ulGetSizeOfIntelligence(tdstScriptAI *p_stScriptAI)
 }
 
 /* what fn_vSimulateMindAllocationFromAnotherMind needs for a copy of this mind */
-unsigned long fn_ulGetSizeOfMindWithoutAIModel(AI_tdstMind *p_stMind)
+unsigned int fn_ulGetSizeOfMindWithoutAIModel(AI_tdstMind *p_stMind)
 {
     AI_tdstAIModel *p_stAIModel = AI_M_p_stGetAIModel(p_stMind);
-    unsigned long ulSize = sizeof(AI_tdstMind);
+    unsigned int ulSize = sizeof(AI_tdstMind);
 
     if (p_stAIModel == NULL)
         return ulSize;

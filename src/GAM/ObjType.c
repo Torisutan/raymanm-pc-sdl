@@ -15,9 +15,9 @@ struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPers
 {
  tdstEngineObject *p_stEngineObject = NULL;
  tdstEngineObject *p_stTempEngineObject;
- long lSuperObjectType;
+ int lSuperObjectType;
 	HIE_tdxHandleToSuperObject p_stChild;
- long i;
+ int i;
 
  p_stTempEngineObject = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(p_stSuperObject);
  lSuperObjectType = HIE_fn_ulGetSuperObjectType(p_stSuperObject);
@@ -57,9 +57,9 @@ unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 char *fn_szFindPersonalTypeNameOfPersonalType(tdObjectType otType)
 {
  tdhHandleToObjectTypeElement hHandleToObjectTypeElement;
- unsigned long i;
+ unsigned int i;
 
- LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType,hHandleToObjectTypeElement,(unsigned long)otType,i);
+ LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType,hHandleToObjectTypeElement,(unsigned int)otType,i);
 
  if (hHandleToObjectTypeElement)
   return(hHandleToObjectTypeElement->szName);

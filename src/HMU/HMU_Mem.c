@@ -3,11 +3,11 @@
 unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
 HMU_tdstMemoryStructure HMU_g_stMemoryStructure;
 
-unsigned long HMU_g_ulLastSndDirectAlloc;
+unsigned int HMU_g_ulLastSndDirectAlloc;
 void *HMU_g_p_vSndDirectSoundAlloc[1000];
 
 /* 0x00403090 */
-void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc)
+void *HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char bTempMalloc)
 {
 	void *p_vReturn;
 	e_ucHMUStaticBlocks eMemoryBlockUse;
@@ -94,10 +94,10 @@ void HMU_fn_vFree(void *p_vVariable, unsigned char bTempMalloc)
 }
 
 /* 0x00403290 */
-void *HMU_fn_pvSndMalloc(unsigned long ulSize)
+void *HMU_fn_pvSndMalloc(unsigned int ulSize)
 {
 	static unsigned char bFirstTime = 1;
-	unsigned long i;
+	unsigned int i;
 	unsigned char ucOldHMUTempBloc;
 	void *p_vReturn;
 
@@ -138,7 +138,7 @@ void *HMU_fn_pvSndMalloc(unsigned long ulSize)
 /* 0x00403370 */
 void HMU_fn_vSndFree(void **p_vPointer)
 {
-	unsigned long i;
+	unsigned int i;
 	unsigned char ucOldHMUTempBloc;
 	void *p_vBeginBloc;
 	unsigned short uwBlocId;

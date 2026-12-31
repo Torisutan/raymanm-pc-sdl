@@ -54,21 +54,21 @@ public:
 class CIntegerValue : public CVarValue
 {
 public:
-    CIntegerValue(unsigned int uiBits, long *p_lValue) : m_uiBits(uiBits), m_p_lValue(p_lValue), m_lOld(*p_lValue) {}
+    CIntegerValue(unsigned int uiBits, int *p_lValue) : m_uiBits(uiBits), m_p_lValue(p_lValue), m_lOld(*p_lValue) {}
     virtual int  fv_iGetNbBits(void);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
     unsigned int m_uiBits;
-    long        *m_p_lValue;
-    long         m_lOld;
+    int         *m_p_lValue;
+    int          m_lOld;
 };
 
 /* Rayman Arena, 0x005C19E8: the same without sign */
 class CUnsignedValue : public CIntegerValue
 {
 public:
-    CUnsignedValue(unsigned int uiBits, long *p_lValue) : CIntegerValue(uiBits, p_lValue) {}
+    CUnsignedValue(unsigned int uiBits, int *p_lValue) : CIntegerValue(uiBits, p_lValue) {}
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
 };
@@ -80,14 +80,14 @@ class CSharedVar
 {
 public:
     NET_M_NewDelete
-    CSharedVar(unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
+    CSharedVar(unsigned int ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
     virtual bool fv_bHasChanged(void) { return true; }
     virtual void fv_vWrite(CBitWriter *po_Bits) = 0;
     virtual void fv_vRead(CBitReader *po_Bits) = 0;
     virtual ~CSharedVar();
     virtual int  fv_iGetNbBits(void) = 0;
     virtual void fv_vUpdate(void);
-    unsigned long fn_ulGetSection(void);
+    unsigned int  fn_ulGetSection(void);
     bool          fn_bWasUpdated(void)
     {
         bool bWasUpdated = m_bUpdated;
@@ -96,7 +96,7 @@ public:
         return bWasUpdated;
     }
     int              m_iSection;
-    unsigned long    m_ulVarId;
+    unsigned int     m_ulVarId;
     CNetNumber m_oFlag;
     int              m_iPriority;
     int              m_iTimeOut;
@@ -108,7 +108,7 @@ public:
 class CPermanentVar : public CSharedVar
 {
 public:
-    CPermanentVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
+    CPermanentVar(CVarValue *po_Value, unsigned int ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
@@ -120,7 +120,7 @@ public:
 class CChangedVar : public CSharedVar
 {
 public:
-    CChangedVar(CVarValue *po_Value, unsigned long ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
+    CChangedVar(CVarValue *po_Value, unsigned int ulVarId, CNetNumber oFlag, unsigned char ucPriority, int iTimeOut);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
@@ -132,7 +132,7 @@ public:
 class CPersoVar : public CSharedVar
 {
 public:
-    CPersoVar(unsigned long ulVarId, CNetNumber oFlag, HIE_tdxHandleToSuperObject *p_hValue);
+    CPersoVar(unsigned int ulVarId, CNetNumber oFlag, HIE_tdxHandleToSuperObject *p_hValue);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
@@ -144,7 +144,7 @@ public:
 class CBooleanVar : public CSharedVar
 {
 public:
-    CBooleanVar(unsigned long ulVarId, CNetNumber oFlag, char *p_cValue);
+    CBooleanVar(unsigned int ulVarId, CNetNumber oFlag, char *p_cValue);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);
@@ -178,13 +178,13 @@ public:
     CReceivedMovement(void);
     int  fn_iIsNew(void);
     void fn_vSetUsed(void);
-    void fn_vSet(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned long ulTimeSent, unsigned long ulTimeReceived);
+    void fn_vSet(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned int ulTimeSent, unsigned int ulTimeReceived);
     void fn_vAdvance(void);
     CReckonedVector m_oPosition;
     CReckonedVector m_oSpeed;
     CReckonedVector m_oDirection;
-    unsigned long    m_ulTimeSent;
-    unsigned long    m_ulTimeReceived;
+    unsigned int     m_ulTimeSent;
+    unsigned int     m_ulTimeReceived;
     int              m_iIsNew;
 };
 
@@ -193,14 +193,14 @@ class CDeadReckoning
 public:
     CDeadReckoning(void) { m_iType = 0; }
     void fn_vGet(CVectorPointer oPosition, CVectorPointer oDirection);
-    void fn_vReceive(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned long ulTimeSent, unsigned long ulTimeReceived);
+    void fn_vReceive(CVectorPointer oPosition, CVectorPointer oSpeed, CVectorPointer oDirection, unsigned int ulTimeSent, unsigned int ulTimeReceived);
     void fn_vSetType(unsigned char ucMode);
     void fn_vAdvanceReceived(void);
-    void fn_vUpdate(unsigned long ulTime);
-    void fn_vUpdateAsReceived(unsigned long ulTime);
-    void fn_vUpdateLinear(unsigned long ulTime);
-    void fn_vStay(unsigned long ulTime);
-    void fn_vUpdateType3(unsigned long ulTime);
+    void fn_vUpdate(unsigned int ulTime);
+    void fn_vUpdateAsReceived(unsigned int ulTime);
+    void fn_vUpdateLinear(unsigned int ulTime);
+    void fn_vStay(unsigned int ulTime);
+    void fn_vUpdateType3(unsigned int ulTime);
     CReckonedVector fn_oGetPosition(void) { return m_oPosition; }
     CReckonedVector fn_oGetDirection(void) { return m_oDirection; }
     int              m_iType;
@@ -212,7 +212,7 @@ public:
 class CMatrixVar : public CSharedVar
 {
 public:
-    CMatrixVar(unsigned long ulVarId, HIE_tdxHandleToSuperObject hSuperObject, int iType);
+    CMatrixVar(unsigned int ulVarId, HIE_tdxHandleToSuperObject hSuperObject, int iType);
     virtual bool fv_bHasChanged(void);
     virtual void fv_vWrite(CBitWriter *po_Bits);
     virtual void fv_vRead(CBitReader *po_Bits);

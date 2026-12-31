@@ -25,30 +25,30 @@ typedef struct tdstLipsSynchroEvent_
  
 typedef struct tdstDialText_
 {
-	long lFrameNumber;
+	int lFrameNumber;
 	MTH_tdxReal xPosX,xPosY;
 } tdstDialText;
  
 typedef struct tdstActing_
 {
-	long lFrameNumber;
+	int lFrameNumber;
 	tdxHandleToState hNewState;
 } tdstActing;
  
 typedef struct tdstLipsSynchroTable_
 {
-	long lNumberOfFrames;
-	long lSpeed;
+	int lNumberOfFrames;
+	int lSpeed;
 	struct tdstLipsSynchroEvent_ *p_stTable;
 	SND_tdxHandleToSoundEvent p_stSndEvent;
 	SND_tdxHandleToSoundEvent p_stSndEventStop;
-	long lSoundHandle;
+	int lSoundHandle;
 	unsigned char ucChannelAffected[MAX_NUM_CHAN_SYN];
 	unsigned char ucNumberOfChannelAffected;
 	int iIndex;
-	long lNumberOfTexts;
+	int lNumberOfTexts;
 	struct tdstDialText_ *p_stDialTexts;
-	long lNumberOfActings;
+	int lNumberOfActings;
 	struct tdstActing_ *p_stActing;
 } tdstLipsSynchroTable;
  
@@ -58,10 +58,10 @@ typedef struct tdstLipsSynchroBinTable_
 	tdstLipsSynchroTable *p_stLSTable;
 } tdstLipsSynchroBinTable;
 
-extern long fn_lLSGetSpeed(tdxHandleOfLipsSynchroTable hLSTable);
-extern long fn_lLSGetNumberOfFrame(tdxHandleOfLipsSynchroTable hLSTable);
-extern void fn_vSetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable,long handle);
-extern long fn_lGetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable);
+extern int fn_lLSGetSpeed(tdxHandleOfLipsSynchroTable hLSTable);
+extern int fn_lLSGetNumberOfFrame(tdxHandleOfLipsSynchroTable hLSTable);
+extern void fn_vSetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable,int handle);
+extern int fn_lGetSoundHandle(tdxHandleOfLipsSynchroTable hLSTable);
  
 extern short fn_vGetLipsSynchObject(HIE_tdxHandleToSuperObject hSOM,short);
 

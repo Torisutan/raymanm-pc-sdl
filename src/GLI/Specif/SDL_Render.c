@@ -85,8 +85,8 @@ static SDL_GPUShader *gs_p_stVertexShader, *gs_p_stPixelShader;
 static SDL_GPUTextureFormat gs_eDepthFormat;
 static SDL_GPUTexture *gs_p_stScreen, *gs_p_stScreenDepth, *gs_p_stPresented;
 static SDL_GPUTexture *gs_p_stTargetDepth, *gs_p_stWhite, *gs_p_stBlit;
-static long gs_lScreenWidth, gs_lScreenHeight, gs_lTargetWidth, gs_lTargetHeight, gs_lTargetDepthWidth, gs_lTargetDepthHeight;
-static long gs_lBlitWidth, gs_lBlitHeight;
+static int gs_lScreenWidth, gs_lScreenHeight, gs_lTargetWidth, gs_lTargetHeight, gs_lTargetDepthWidth, gs_lTargetDepthHeight;
+static int gs_lBlitWidth, gs_lBlitHeight;
 static SDL_Rect gs_stViewport;
 
 static SDL_GPUSampler *gs_a_p_stSampler[2][2][3];
@@ -146,7 +146,7 @@ static SDL_GPUShader *fn_p_stCreateShader(SDL_GPUShaderStage eStage, const unsig
     return fn_p_vCheck(SDL_CreateGPUShader(gs_p_stDevice, &stInfo));
 }
 
-static SDL_GPUTexture *fn_p_stCreate(SDL_GPUTextureFormat eFormat, SDL_GPUTextureUsageFlags ulUsage, long lWidth, long lHeight, long lNbLevels)
+static SDL_GPUTexture *fn_p_stCreate(SDL_GPUTextureFormat eFormat, SDL_GPUTextureUsageFlags ulUsage, int lWidth, int lHeight, int lNbLevels)
 {
     SDL_GPUTextureCreateInfo stInfo = { 0 };
 
@@ -159,7 +159,7 @@ static SDL_GPUTexture *fn_p_stCreate(SDL_GPUTextureFormat eFormat, SDL_GPUTextur
     return fn_p_vCheck(SDL_CreateGPUTexture(gs_p_stDevice, &stInfo));
 }
 
-void GLI_fn_vStartRender(void *_p_vWindow, long lWidth, long lHeight)
+void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
 {
     static const Uint32 c_ulWhite = 0xFFFFFFFF;
     SDL_Window *p_stWindow = _p_vWindow;
@@ -318,7 +318,7 @@ static SDL_GPUGraphicsPipeline *fn_p_stGetPipeline(const tdstPipelineKey *p_stKe
     return gs_a_stPipeline[i].p_stPipeline;
 }
 
-static SDL_GPUSampler *fn_p_stGetSampler(const GLI_tdstTextureStage *p_stStage, long lMipFilter)
+static SDL_GPUSampler *fn_p_stGetSampler(const GLI_tdstTextureStage *p_stStage, int lMipFilter)
 {
     unsigned char bClampU = p_stStage->lAddressU == GLI_C_lAddressClamp, bClampV = p_stStage->lAddressV == GLI_C_lAddressClamp;
     SDL_GPUSampler **pp_stSampler = &gs_a_p_stSampler[bClampU][bClampV][lMipFilter];
@@ -502,7 +502,7 @@ static void fn_vNormalMatrix(GLI_tdstDrawMatrix *p_stDest, const GLI_tdstDrawMat
                 p_stDest->a4_a4_f[i][j] /= xDet;
 }
 
-static void fn_vColor(float *a4_x, unsigned long ulColor)
+static void fn_vColor(float *a4_x, unsigned int ulColor)
 {
     a4_x[0] = (double)((ulColor >> 16) & 0xFF) / 255.0f;
     a4_x[1] = (double)((ulColor >> 8) & 0xFF) / 255.0f;
@@ -613,16 +613,16 @@ static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, u
 static unsigned char gs_bElementColor;
 
 /* the vertices of an element with the colours of a layer, for the draws that follow; the state has to be set. Gives the first */
-long GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, long lPass)
+int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
 {
-    long lStride = p_stBuffers->ulVertexSize / sizeof(float);
-    long lNbSets = (p_stBuffers->ulVertexFormat >> 8) & 0xF;
+    int lStride = p_stBuffers->ulVertexSize / sizeof(float);
+    int lNbSets = (p_stBuffers->ulVertexFormat >> 8) & 0xF;
     const float *p_xIn = p_stBuffers->d_xVertex + p_stBuffers->lFirstVertex * lStride;
-    const unsigned long *p_ulColor = p_stBuffers->a5_d_ulColor[lPass];
-    long lColor = p_stBuffers->ulVertexFormat & 0x40 ? 6 : -1;
-    long lFirst = gs_stVertices.ulNumber;
+    const unsigned int *p_ulColor = p_stBuffers->a5_d_ulColor[lPass];
+    int lColor = p_stBuffers->ulVertexFormat & 0x40 ? 6 : -1;
+    int lFirst = gs_stVertices.ulNumber;
     tdstVertex *p_stOut = fn_p_vAdd(&gs_stVertices, p_stBuffers->lNbVertices, sizeof(tdstVertex));
-    long a2_lUV[2], i, j;
+    int a2_lUV[2], i, j;
 
     for (j = 0; j < 2; j++)
         a2_lUV[j] = GLI_g_a2_stTextureStage[j].lCoordinate >= 0 && GLI_g_a2_stTextureStage[j].lCoordinate < lNbSets
@@ -653,11 +653,11 @@ long GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, long lPass)
     return lFirst;
 }
 
-void GLI_fn_vDrawElement(long lFirstVertex, const short *d_xIndex, long lNbIndices, unsigned char bStrip)
+void GLI_fn_vDrawElement(int lFirstVertex, const short *d_xIndex, int lNbIndices, unsigned char bStrip)
 {
     Uint32 ulFirst = gs_stIndices.ulNumber;
     Uint32 *p_ulIndex;
-    long i;
+    int i;
 
     if (lNbIndices < 3)
         return;
@@ -667,11 +667,11 @@ void GLI_fn_vDrawElement(long lFirstVertex, const short *d_xIndex, long lNbIndic
     fn_vAddDraw(ulFirst, lNbIndices, bStrip, 0, gs_bElementColor);
 }
 
-static void fn_vAddQuads(long lNbVertices, unsigned char bQuads, unsigned char bScreen)
+static void fn_vAddQuads(int lNbVertices, unsigned char bQuads, unsigned char bScreen)
 {
     static const Uint32 c_a_ulQuad[6] = { 0, 1, 2, 0, 2, 3 };
     Uint32 ulVertex = gs_stVertices.ulNumber - lNbVertices, ulFirst = gs_stIndices.ulNumber;
-    long lNbIndices = bQuads ? lNbVertices / 4 * 6 : lNbVertices, i;
+    int lNbIndices = bQuads ? lNbVertices / 4 * 6 : lNbVertices, i;
     Uint32 *p_ulIndex = fn_p_vAdd(&gs_stIndices, lNbIndices, sizeof(Uint32));
 
     for (i = 0; i < lNbIndices; i++)
@@ -680,10 +680,10 @@ static void fn_vAddQuads(long lNbVertices, unsigned char bQuads, unsigned char b
 }
 
 /* triangles, or quads whose corners follow each other around */
-void GLI_fn_vDrawSprites(const GLI_tdstSpriteVertex *d_stVertex, long lNbVertices, unsigned char bQuads)
+void GLI_fn_vDrawSprites(const GLI_tdstSpriteVertex *d_stVertex, int lNbVertices, unsigned char bQuads)
 {
     tdstVertex *p_stOut;
-    long i;
+    int i;
 
     if (lNbVertices < 3)
         return;
@@ -703,10 +703,10 @@ void GLI_fn_vDrawSprites(const GLI_tdstSpriteVertex *d_stVertex, long lNbVertice
 }
 
 /* triangles, or quads, given in pixels of the target */
-void GLI_fn_vDrawScreen(const GLI_tdstScreenVertex *d_stVertex, long lNbVertices, unsigned char bQuads)
+void GLI_fn_vDrawScreen(const GLI_tdstScreenVertex *d_stVertex, int lNbVertices, unsigned char bQuads)
 {
     tdstVertex *p_stOut = fn_p_vAdd(&gs_stVertices, lNbVertices, sizeof(tdstVertex));
-    long i;
+    int i;
 
     memset(p_stOut, 0, lNbVertices * sizeof(tdstVertex));
     for (i = 0; i < lNbVertices; i++, p_stOut++, d_stVertex++)
@@ -723,7 +723,7 @@ void GLI_fn_vDrawScreen(const GLI_tdstScreenVertex *d_stVertex, long lNbVertices
 }
 
 /* a rectangle that replaces what is there, with a texture or in one colour */
-static void fn_vFill(const SDL_Rect *p_stRect, SDL_GPUTexture *p_stTexture, unsigned long ulColor, unsigned char bDepth, unsigned char bColor)
+static void fn_vFill(const SDL_Rect *p_stRect, SDL_GPUTexture *p_stTexture, unsigned int ulColor, unsigned char bDepth, unsigned char bColor)
 {
     static GLI_tdstRenderStates s_stStates;
     GLI_tdstTextureStage a2_stStage[2];
@@ -760,7 +760,7 @@ static void fn_vFill(const SDL_Rect *p_stRect, SDL_GPUTexture *p_stTexture, unsi
 }
 
 /* the part of the target in the viewport */
-void GLI_fn_vClearTarget(unsigned char bDepth, unsigned char bColor, unsigned long ulColor)
+void GLI_fn_vClearTarget(unsigned char bDepth, unsigned char bColor, unsigned int ulColor)
 {
     tdstCommand *p_stCommand;
 
@@ -777,7 +777,7 @@ void GLI_fn_vClearTarget(unsigned char bDepth, unsigned char bColor, unsigned lo
         fn_vFill(&gs_stViewport, NULL, ulColor, bDepth, bColor);
 }
 
-void GLI_fn_vSetViewport(long lLeft, long lTop, long lWidth, long lHeight)
+void GLI_fn_vSetViewport(int lLeft, int lTop, int lWidth, int lHeight)
 {
     gs_stViewport.x = lLeft;
     gs_stViewport.y = lTop;
@@ -788,7 +788,7 @@ void GLI_fn_vSetViewport(long lLeft, long lTop, long lWidth, long lHeight)
 /*------------------------------------------------ textures ------------------------------------------------*/
 
 /* without levels: one that can be drawn to, black */
-void *GLI_fn_p_vCreateTexture(long lWidth, long lHeight, long lNbLevels)
+void *GLI_fn_p_vCreateTexture(int lWidth, int lHeight, int lNbLevels)
 {
     SDL_GPUTexture *p_stTexture;
     SDL_GPUCommandBuffer *p_stBuffer;
@@ -806,7 +806,7 @@ void *GLI_fn_p_vCreateTexture(long lWidth, long lHeight, long lNbLevels)
     return p_stTexture;
 }
 
-void GLI_fn_vLoadTexture(void *_p_vTexture, long lWidth, long lHeight, long lNbLevels, GLI_tdePixel ePixel, const void *p_vPixels)
+void GLI_fn_vLoadTexture(void *_p_vTexture, int lWidth, int lHeight, int lNbLevels, GLI_tdePixel ePixel, const void *p_vPixels)
 {
     static const SDL_PixelFormat c_a_eFormat[] =    /* by GLI_tdePixel */
     {
@@ -818,7 +818,7 @@ void GLI_fn_vLoadTexture(void *_p_vTexture, long lWidth, long lHeight, long lNbL
     SDL_GPUTextureTransferInfo stFrom = { 0 };
     SDL_GPUTextureRegion stTo = { 0 };
     Uint8 *p_ucMapped;
-    long i, w, h;
+    int i, w, h;
 
     if (gs_stCommands.ulNumber)     /* what is drawn already has the old picture */
         fn_vSubmit();
@@ -857,7 +857,7 @@ void GLI_fn_vReleaseTexture(void *_p_vTexture)
     SDL_ReleaseGPUTexture(gs_p_stDevice, _p_vTexture);
 }
 
-void GLI_fn_vSetTarget(void *_p_vTexture, long lWidth, long lHeight)
+void GLI_fn_vSetTarget(void *_p_vTexture, int lWidth, int lHeight)
 {
     tdstCommand *p_stCommand;
 
@@ -882,7 +882,7 @@ void GLI_fn_vSetTarget(void *_p_vTexture, long lWidth, long lHeight)
 /*------------------------------------------------ pictures ------------------------------------------------*/
 
 /* stretched over the rectangle, whatever the viewport is */
-void GLI_fn_vBlitToTarget(const GLI_tdstSurface *p_stSurface, long lLeft, long lTop, long lWidth, long lHeight)
+void GLI_fn_vBlitToTarget(const GLI_tdstSurface *p_stSurface, int lLeft, int lTop, int lWidth, int lHeight)
 {
     SDL_Rect stViewport = gs_stViewport;
     SDL_Rect stDest = { lLeft, lTop, lWidth, lHeight };
@@ -934,7 +934,7 @@ GLI_tdstSurface *GLI_fn_p_stGetPicture(unsigned char bPresented)
 /* a test run shows one picture of thirty and keeps those it is asked for */
 void GLI_fn_vPresent(void)
 {
-    static unsigned long s_ulLastShot = 0xFFFFFFFF;
+    static unsigned int s_ulLastShot = 0xFFFFFFFF;
     SDL_GPUBlitInfo stBlit = { 0 };
     SDL_GPUTexture *p_stSwapchain = NULL;
     GLI_tdstSurface *p_stSurface;
@@ -945,7 +945,7 @@ void GLI_fn_vPresent(void)
     {
         s_ulLastShot = REGRESS_fn_ulFrame();
         p_stSurface = GLI_fn_p_stGetPicture(0);
-        SDL_snprintf(szName, sizeof(szName), "shot%05lu.bmp", s_ulLastShot);
+        SDL_snprintf(szName, sizeof(szName), "shot%05u.bmp", s_ulLastShot);
         p_stShot = SDL_CreateSurfaceFrom(p_stSurface->lWidth, p_stSurface->lHeight, SDL_PIXELFORMAT_XRGB8888, p_stSurface->p_ucPixels, p_stSurface->lWidth * 4);
         SDL_SaveBMP(p_stShot, szName);
         SDL_DestroySurface(p_stShot);

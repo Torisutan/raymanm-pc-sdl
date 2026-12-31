@@ -6,10 +6,10 @@
 typedef struct stLensFlareTab_ tdstLensFlareTab ;
 struct stLensFlareTab_ {
   void *p_vReference[GLI_C_MaxLensFlare] ;
-  long lApparitionTrame[GLI_C_MaxLensFlare] ;
-  long lCounter[GLI_C_MaxLensFlare] ;
+  int lApparitionTrame[GLI_C_MaxLensFlare] ;
+  int lCounter[GLI_C_MaxLensFlare] ;
   char bIntersect[GLI_C_MaxLensFlare] ;
-  long lNumberOfLensFlare ;
+  int lNumberOfLensFlare ;
 } ;
 
 extern tdstLensFlareTab g_stLensFlare;

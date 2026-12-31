@@ -170,7 +170,7 @@ unsigned char fn_ucGetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,tdstGetS
 /* 0x004EB870 */
 unsigned char fn_ucGetDsgVarBoolean(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-    long lValue=( (long) (* ((C_TypeOfBoolean *)pMyVarAddr) ) );
+    int lValue=( (int) (* ((C_TypeOfBoolean *)pMyVarAddr) ) );
     ucIndex=ucIndex;
     M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
     return(C_VALID_GET);
@@ -178,7 +178,7 @@ unsigned char fn_ucGetDsgVarBoolean(void *pMyVarAddr,unsigned char ucIndex,tdstG
 
 unsigned char fn_ucGetDsgVar_128To127(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-    long lValue=( (long) (* ((C_TypeOf_128To127 *)pMyVarAddr) ) );
+    int lValue=( (int) (* ((C_TypeOf_128To127 *)pMyVarAddr) ) );
     ucIndex=ucIndex;
     M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
     return(C_VALID_GET);
@@ -187,7 +187,7 @@ unsigned char fn_ucGetDsgVar_128To127(void *pMyVarAddr,unsigned char ucIndex,tds
 /* 0x004EB890 */
 unsigned char fn_ucGetDsgVar0To255(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-	long lValue=( (long) (* ((C_TypeOf0To255 *)pMyVarAddr) ) );
+	int lValue=( (int) (* ((C_TypeOf0To255 *)pMyVarAddr) ) );
 	ucIndex=ucIndex;
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
@@ -196,7 +196,7 @@ unsigned char fn_ucGetDsgVar0To255(void *pMyVarAddr,unsigned char ucIndex,tdstGe
 /* 0x004EB8B0 */
 unsigned char fn_ucGetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-	long lValue=( (long) (* ((C_TypeOf_32768To32767 *)pMyVarAddr) ) );
+	int lValue=( (int) (* ((C_TypeOf_32768To32767 *)pMyVarAddr) ) );
 	ucIndex=ucIndex;
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
@@ -205,7 +205,7 @@ unsigned char fn_ucGetDsgVar_32768To32767(void *pMyVarAddr,unsigned char ucIndex
 /* 0x004EB8D0 */
 unsigned char fn_ucGetDsgVar0To65535(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-	long lValue=( (long) (* ((C_TypeOf0To65535 *)pMyVarAddr) ) );
+	int lValue=( (int) (* ((C_TypeOf0To65535 *)pMyVarAddr) ) );
 	ucIndex=ucIndex;
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
@@ -214,7 +214,7 @@ unsigned char fn_ucGetDsgVar0To65535(void *pMyVarAddr,unsigned char ucIndex,tdst
 /* 0x004EB8F0 */
 unsigned char fn_ucGetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-	long lValue=( (long) (* ((C_TypeOfInteger *)pMyVarAddr) ) );
+	int lValue=( (int) (* ((C_TypeOfInteger *)pMyVarAddr) ) );
 	ucIndex=ucIndex;
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);
@@ -222,7 +222,7 @@ unsigned char fn_ucGetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,tdstG
 
 unsigned char fn_ucGetDsgVarPositiveInteger(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-	long lValue=( (long) (* ((C_TypeOfPositiveInteger *)pMyVarAddr) ) );
+	int lValue=( (int) (* ((C_TypeOfPositiveInteger *)pMyVarAddr) ) );
 	ucIndex=ucIndex;
 	M_Full_GetSetParam_Integer(p_stGetSetParam,lValue);
 	return(C_VALID_GET);

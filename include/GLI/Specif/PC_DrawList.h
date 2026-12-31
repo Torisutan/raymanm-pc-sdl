@@ -17,14 +17,14 @@ typedef struct GLI_tdstDrawState_
 {
 	unsigned char ucNbLights;
 	struct GLI_tdstLight_ *a8_p_stLight[8];
-	unsigned long ulAmbientColor;
+	unsigned int ulAmbientColor;
 	float xGlobalAlpha;
-	long lDrawModeMask;
+	int lDrawModeMask;
 } GLI_tdstDrawState;
 
 typedef struct GLI_tdstDrawElement_
 {
-	long lType;
+	int lType;
 	struct IPO_tdstInstanciatedPhysicalObject_ *hIPO;
 	void *p_vElement;
 	struct GEO_tdstGeometricObject_ *p_stObj;
@@ -33,11 +33,11 @@ typedef struct GLI_tdstDrawElement_
 	GLI_tdstDrawState *p_stState;
 	tdstFogParams stFog;
 	struct ISI_tdstColor_ *p_stRLI;
-	long lCurrentDrawMask;
-	long xSkinIndex;
+	int lCurrentDrawMask;
+	int xSkinIndex;
 	struct GLI_tdstMaterial_ *hSkinMaterial;
 	struct GLI_tdstDrawElement_ *p_stNext;
-	long lPriority;
+	int lPriority;
 } GLI_tdstDrawElement;
 
 typedef struct GLI_tdstDrawElementBlock_
@@ -63,9 +63,9 @@ typedef struct GLI_tdstDrawElementList_
 	GLI_tdstDrawElementBlock stFirstBlock;
 	GLI_tdstDrawElementBlock *p_stCurrentBlock;
 	GLI_tdstDrawElement *p_stCurrent;
-	long lNbBlocks;
-	long lCurrentBlock;
-	long lNbInBlock;
+	int lNbBlocks;
+	int lCurrentBlock;
+	int lNbInBlock;
 } GLI_tdstDrawElementList;
 
 typedef struct GLI_tdstDrawMatrixList_
@@ -73,9 +73,9 @@ typedef struct GLI_tdstDrawMatrixList_
 	GLI_tdstDrawMatrixBlock stFirstBlock;
 	GLI_tdstDrawMatrixBlock *p_stCurrentBlock;
 	GLI_tdstDrawMatrix *p_stCurrent;
-	long lNbBlocks;
-	long lCurrentBlock;
-	long lNbInBlock;
+	int lNbBlocks;
+	int lCurrentBlock;
+	int lNbInBlock;
 } GLI_tdstDrawMatrixList;
 
 typedef struct GLI_tdstDrawStateList_
@@ -83,10 +83,10 @@ typedef struct GLI_tdstDrawStateList_
 	GLI_tdstDrawStateBlock stFirstBlock;
 	GLI_tdstDrawStateBlock *p_stCurrentBlock;
 	GLI_tdstDrawState *p_stCurrent;
-	long lNbBlocks;
-	long lCurrentBlock;
-	long lNbInBlock;
-	long lFlags;
+	int lNbBlocks;
+	int lCurrentBlock;
+	int lNbInBlock;
+	int lFlags;
 } GLI_tdstDrawStateList;
 
 typedef struct GLI_tdstDrawList_
@@ -115,7 +115,7 @@ typedef struct GLI_tdstDrawQuad_
         } stSize;
         MTH3D_tdstVector a3_stCorner[3];
     } u;
-    unsigned long ulColor;
+    unsigned int ulColor;
 } GLI_tdstDrawQuad;
 
 typedef struct GLI_tdstObjectVertex_
@@ -129,7 +129,7 @@ typedef struct GLI_tdstObjectVertex_
 typedef struct GLI_tdstSpriteVertex_
 {
     MTH3D_tdstVector stPosition;
-    unsigned long ulColor;
+    unsigned int ulColor;
     float xU, xV;
 } GLI_tdstSpriteVertex;
 
@@ -137,13 +137,13 @@ typedef struct GLI_tdstSpriteVertex_
 typedef struct GLI_tdstScreenVertex_
 {
     float xX, xY, xZ, xRHW;
-    unsigned long ulColor;
+    unsigned int ulColor;
     float xU, xV;
 } GLI_tdstScreenVertex;
 
 #define GLI_M_ulColor(_A, _R, _G, _B) \
-    ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
+    ((((((((unsigned int)(_A) << 8) | ((unsigned int)(int)(_R) & 0xFF)) << 8) | ((unsigned int)(int)(_G) & 0xFF)) << 8) | ((unsigned int)(int)(_B) & 0xFF)))
 #define GLI_M_ulColorOfBytes(_A, _R, _G, _B) \
-    ((((((((unsigned long)(_A) << 8) | (unsigned char)(_R)) << 8) | (unsigned char)(_G)) << 8) | (unsigned char)(_B)))
+    ((((((((unsigned int)(_A) << 8) | (unsigned char)(_R)) << 8) | (unsigned char)(_G)) << 8) | (unsigned char)(_B)))
 
 #endif

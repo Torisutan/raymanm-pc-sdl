@@ -76,7 +76,7 @@ void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
 }
 
 /* 0x004C2E70 */
-void * fn_p_vAlloc(unsigned long ulSize)
+void * fn_p_vAlloc(unsigned int ulSize)
 {
     void *p_vMem;
 
@@ -167,7 +167,7 @@ INO_tdhDevice INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
     INO_tdstDevice *pDevice;
     unsigned int    uCapsSize, uStateSize;
     int             iHistStride;
-    long            lSlot;
+    int             lSlot;
 
     if (INO_PC_bIsInited())
     {
@@ -365,7 +365,7 @@ static INO_PC_tdstDeviceSlot *fn_p_stFindFFBSlot(INO_tdhDevice hDev)
     return INO_PC_fn_p_stFindSlot(hDev);
 }
 
-static void fn_vStartFFB(INO_PC_tdstDeviceSlot *_p_stSlot, INO_stForceFeedBack *_p_stFFB, unsigned long _ulCurrentTime)
+static void fn_vStartFFB(INO_PC_tdstDeviceSlot *_p_stSlot, INO_stForceFeedBack *_p_stFFB, unsigned int _ulCurrentTime)
 {
     _p_stSlot->p_stRunningFFB = _p_stFFB;
     _p_stSlot->ulStartTime = _ulCurrentTime;
@@ -450,7 +450,7 @@ void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
 }
 
 /* 0x004C4100. An effect that was deleted does not start (retail: its DirectInput effect is gone) */
-void INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vStartPreCreatedFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -461,7 +461,7 @@ void INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice
 }
 
 /* 0x004C4180 */
-void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -471,7 +471,7 @@ void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice 
 }
 
 /* 0x004C46B0 */
-void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+void INO_fn_vStopFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
 
@@ -482,7 +482,7 @@ void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, sign
 }
 
 /* 0x004C4760 */
-void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevice hDev)
+void INO_fn_vStopAllFFBEffectForDevice(unsigned int ulCurrentTime, INO_tdhDevice hDev)
 {
     signed char i;
 
@@ -491,7 +491,7 @@ void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevic
 }
 
 /* 0x004C47A0 */
-void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+void INO_fn_vStopAllFFBEffectForAllDevice(unsigned int ulCurrentTime)
 {
     int i;
 
@@ -500,7 +500,7 @@ void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
 }
 
 /* 0x004C47E0 */
-signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber,
+signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber,
     float xFadeOutStopValue, float xFadeOutTime)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
@@ -519,7 +519,7 @@ signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, INO_tdhDe
 }
 
 /* 0x004C48B0 */
-void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned int ulCurrentTime)
 {
     gs_bFFBPaused = 1;
 }
@@ -531,7 +531,7 @@ void INO_fn_vResumeAllFFBEffectForAllDevice(void)
 }
 
 /* 0x004C4950. Every frame: the value of the running effect to the motor */
-void INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDev)
+void INO_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime, INO_tdhDevice hDev)
 {
     INO_PC_tdstDeviceSlot *p_stSlot = fn_p_stFindFFBSlot(hDev);
     INO_stForceFeedBack   *p_stFFB;
@@ -579,7 +579,7 @@ short INO_fn_wGetNbDevices(unsigned short uwType)
 }
 
 /* 0x004C4200 */
-signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev,
+signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, INO_tdhDevice hDev,
     float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime,
     float xFadeOutStopValue, float xFadeOutTime)
 {
@@ -598,7 +598,7 @@ signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime
             if (xConstantTime < 0.0f)
                 p_stFFB->m_ulInUseUntil = 0xFFFFFFFF;
             else
-                p_stFFB->m_ulInUseUntil = (unsigned long)(ulCurrentTime + ((double)p_stFFB->m_xFadeInTime + xConstantTime + p_stFFB->m_xFadeOutTime) * 1000.0f);
+                p_stFFB->m_ulInUseUntil = (unsigned int)(ulCurrentTime + ((double)p_stFFB->m_xFadeInTime + xConstantTime + p_stFFB->m_xFadeOutTime) * 1000.0f);
             fn_vStartFFB(p_stSlot, p_stFFB, ulCurrentTime);
             return i;
         }
@@ -688,7 +688,7 @@ short INO_PC_ReadMouse(INO_tdstDevice *pDevice)
 
     if (INO_PC_lGetStoredValue() != 0 && INO_PC_lGetStoredValue() != 1) {
         INO_PC_wReadMouseSDL(pDevice);
-        if (((INO_PC_tdstMouseState *)pDevice->m_p_stState)->ulButtons != 0UL) {
+        if (((INO_PC_tdstMouseState *)pDevice->m_p_stState)->ulButtons != 0U) {
             INO_PC_vSetStoredValue(1);
         }
     }
@@ -711,7 +711,7 @@ short INO_PC_ReadMouse(INO_tdstDevice *pDevice)
 #define INO_PC_M_vDemoInput(lInput, lMin, lMax)                                             \
     ucDraw = (unsigned char)INO_PC_M_xRangedRandom(0, 130);                                 \
     if (ucDraw > 125)                                                                       \
-        (lInput) = (long)INO_PC_M_xRangedRandom(lMin, lMax);                                \
+        (lInput) = (int)INO_PC_M_xRangedRandom(lMin, lMax);                                \
     else if (ucDraw > 122)                                                                  \
         (lInput) = 0;
 
@@ -772,7 +772,7 @@ unsigned short INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, sho
 }
 
 /* 0x004C52D0 */
-unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum)
+unsigned int INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum)
 {
     return ((INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;

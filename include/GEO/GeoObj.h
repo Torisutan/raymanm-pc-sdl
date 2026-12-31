@@ -61,7 +61,7 @@ typedef struct GEO_tdstGeometricObject_
 
     GEO_tdstParallelBox             *d_stListOfParallelBoxes;
 
-    unsigned long                   ulType ;
+    unsigned int                    ulType ;
 
     ACP_tdxIndex                    xNbPoints;
     ACP_tdxIndex                    xNbElements;
@@ -73,11 +73,11 @@ typedef struct GEO_tdstGeometricObject_
     ACP_tdxIndex                    xNbEdgesDI;
     unsigned char                   ucDrawnWithEdges;
     unsigned char                   ucNotUsed3F;
-    unsigned long                   ulNotUsed40;
-    long                            bUsedForShadowDrawing;
-    long                            bUsedForShadowCreating;
-    unsigned long                   bIsStatic;
-    unsigned long                   ulNotUsed50;
+    unsigned int                    ulNotUsed40;
+    int                             bUsedForShadowDrawing;
+    int                             bUsedForShadowCreating;
+    unsigned int                    bIsStatic;
+    unsigned int                    ulNotUsed50;
 } GEO_tdstGeometricObject ;
 
 GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
@@ -139,7 +139,7 @@ extern ACP_tdxBool GEO_vGetFaceSurfaceSpeed(
 	ACP_tdxIndex xElement,
 	ACP_tdxIndex xFace,
 	MTH3D_tdstVector * p_vSpeed,
-	long _lMultiTextureIndex);
+	int _lMultiTextureIndex);
 
 extern void
 GEO_vCreateObjectListOfParallelBox

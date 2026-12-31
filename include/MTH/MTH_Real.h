@@ -1,8 +1,8 @@
 #ifndef MTH_MTH_REAL_MIRROR_H
 #define MTH_MTH_REAL_MIRROR_H
 
-typedef signed long	MTH_tdxFixed19_12;
-typedef long    MTH_tdxFixed16_16;
+typedef signed int	MTH_tdxFixed19_12;
+typedef int    MTH_tdxFixed16_16;
 typedef float   MTH_tdxFloat;
 typedef double  MTH_tdxDouble;
 
@@ -11,11 +11,11 @@ typedef MTH_tdxFloat            MTH_tdxReal;
 
 #define MTH_M_xConstFloatToReal(_x) ((MTH_tdxReal)(_x))
 
-#define MTH_M_xFloatToFixed16_16( X )       (long)( (X) * 65536.0F )
+#define MTH_M_xFloatToFixed16_16( X )       (int)( (X) * 65536.0F )
 
 #define MTH_M_xFloatToFloat( X )            (X)
 #define MTH_M_xFloatToDouble( X )           (double) (X)
-#define MTH_M_xFloatToLong( X )             (long) ( X )
+#define MTH_M_xFloatToLong( X )             (int) ( X )
 
 #define MTH_M_xDoubleToFloat( X )           (float) (X)
 

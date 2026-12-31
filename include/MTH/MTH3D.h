@@ -108,9 +108,9 @@ typedef struct MTH3D_tdstMatrix_
 #define MTH3D_M_vSetZofVector( VectDest, Vz)                            { (VectDest)->xZ = (Vz); }
  
 #define MTH3D_M_vCopyVector( VectDest, VectA)                                           \
-	{	((unsigned long *) (VectDest))[0]=	((unsigned long *) (VectA))[0];				\
-		((unsigned long *) (VectDest))[1]=	((unsigned long *) (VectA))[1];				\
-		((unsigned long *) (VectDest))[2]=	((unsigned long *) (VectA))[2];				\
+	{	((unsigned int *) (VectDest))[0]=	((unsigned int *) (VectA))[0];				\
+		((unsigned int *) (VectDest))[1]=	((unsigned int *) (VectA))[1];				\
+		((unsigned int *) (VectDest))[2]=	((unsigned int *) (VectA))[2];				\
 	}
 
 #define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }
@@ -261,15 +261,15 @@ typedef struct MTH3D_tdstMatrix_
 #define MTH3D_M_vTranspMatrix(Mat_Dest, Mat_A)                    \
             if( Mat_Dest==Mat_A )                                 \
             {                                                     \
-			  long lTemp0=*((long*) &((Mat_Dest)->stCol_0.xY));	  \
-			  long lTemp1=*((long*) &((Mat_Dest)->stCol_0.xZ));	  \
-			  long lTemp2=*((long*) &((Mat_Dest)->stCol_1.xZ));   \
+			  int lTemp0=*((int*) &((Mat_Dest)->stCol_0.xY));	  \
+			  int lTemp1=*((int*) &((Mat_Dest)->stCol_0.xZ));	  \
+			  int lTemp2=*((int*) &((Mat_Dest)->stCol_1.xZ));   \
 			  (Mat_Dest)->stCol_0.xY=(Mat_Dest)->stCol_1.xX;	  \
 			  (Mat_Dest)->stCol_0.xZ=(Mat_Dest)->stCol_2.xX;	  \
 			  (Mat_Dest)->stCol_1.xZ=(Mat_Dest)->stCol_2.xY;	  \
-			  *((long*) &((Mat_Dest)->stCol_1.xX))=lTemp0;		  \
-			  *((long*) &((Mat_Dest)->stCol_2.xX))=lTemp1;		  \
-			  *((long*) &((Mat_Dest)->stCol_2.xY))=lTemp2;		  \
+			  *((int*) &((Mat_Dest)->stCol_1.xX))=lTemp0;		  \
+			  *((int*) &((Mat_Dest)->stCol_2.xX))=lTemp1;		  \
+			  *((int*) &((Mat_Dest)->stCol_2.xY))=lTemp2;		  \
             }                                                     \
             else                                                  \
             {                                                     \

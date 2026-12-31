@@ -6,7 +6,7 @@
 #include "GAM/Collisio.h"
 #include "GAM/MainChar.h"
 
-long COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
+int COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
 
 void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
                                                    COL_tdstCollideObject *_hDynamicZdm,
@@ -52,7 +52,7 @@ ACP_tdxBool fn_bIsGeometricObjectValidForCollision(COL_tdstCollideObject *_hGeoO
 }
 
 /* 0x00541560 */
-long COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
+int COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
                                           HIE_tdstSuperObject *_p_stSupObj,
                                           POS_tdstCompletePosition *_p_stStartPosition,
                                           POS_tdstCompletePosition *_p_stEndPosition)
@@ -61,8 +61,8 @@ long COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
     static MTH_tdxReal xReboundCoef = MTH_C_ZERO;
 
     ACP_tdxIndex i;
-    long lResult = 0;
-    long lParameter2 = 0;
+    int lResult = 0;
+    int lParameter2 = 0;
 
     if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
     {
@@ -298,7 +298,7 @@ void COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
     GEO_tdstParallelBox stBackupParallelBox;
     double xBackupSphereRadius = MTH_C_ONE;
 
-    long i, j;
+    int i, j;
 
     hDynamicZDM = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdm, _hCharacter);
 
@@ -407,7 +407,7 @@ COL_tdstCollideObject *_p_stDynamicGeoColl,
 POS_tdstCompletePosition *_p_stStartMatrix,
 POS_tdstCompletePosition *_p_stEndMatrix)
 {
-    unsigned long p;
+    unsigned int p;
     HIE_tdstSuperObject *pChild;
     void *p_stStaticGeoColl;
     void *hPhysicalObject;
@@ -416,7 +416,7 @@ POS_tdstCompletePosition *_p_stEndMatrix)
     GEO_tdxHandleToParallelBox hParallelBoxStatic = NULL;
     GEO_tdxHandleToBoundingSphere hBoundingSphereStatic = NULL;
     void *hBoundingVolumeStatic;
-    long lType;
+    int lType;
 
     if (HIE_fn_SO_bIsNotPickable(_p_stSuperObj))
     {

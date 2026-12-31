@@ -63,8 +63,8 @@ void fn_vAllocMindForAlways(void)
     ALW_tdxHandleToModelList h_AlwaysModelChild;
     MS_tdxHandleToBrain h_Brain;
     AI_tdstMind *p_stMind;
-    unsigned long ulSize, ulMaxSize = 0;
-    unsigned long i;
+    unsigned int ulSize, ulMaxSize = 0;
+    unsigned int i;
 
     LST2_M_DynamicForEachElementOf(&(g_stAlways.ALW_h_LstAlwaysModel), h_AlwaysModelChild, i)
     {
@@ -89,7 +89,7 @@ void fn_vAllocMindForAlways(void)
 /* 0x0043EA90 */
 void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
-    unsigned long i;
+    unsigned int i;
     ALW_tdxHandleToModelList h_AlwaysModelChild;
 
     LST2_M_DynamicForEachElementOf(&(g_stAlways.ALW_h_LstAlwaysModel), h_AlwaysModelChild, i)
@@ -107,7 +107,7 @@ unsigned char fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
 /* 0x0043EAE0 */
 unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
 {
-	unsigned long				i;
+	unsigned int				i;
 	ALW_tdxHandleToModelList	h_AlwaysModelChild;
 
 	if (M_ObjectGetPersonalType(p_stEngineObject) >= C_AlwaysObjectType)
@@ -139,7 +139,7 @@ HIE_tdxHandleToSuperObject fn_p_stAllocateAlways(
 {
     HIE_tdxHandleToSuperObject  h_stSuperObject = NULL;
     HIE_tdxHandleToSuperObject  h_SOSector;
-    unsigned long               i, j;
+    unsigned int                i, j;
     ALW_tdxHandleToModelList    h_AlwaysModelChild;
     struct tdstEngineObject_   *p_stEngineObject = NULL;
     MTH3D_tdstVector           *p_stTempVector;   
@@ -279,15 +279,15 @@ void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     HIE_tdstSuperObject         *h_SuperObject;
     HIE_tdstSuperObject         *h_Child,*h_NextChild;
     tdstEngineObject            *p_stEngineObject;
-    unsigned long                ulRank;
-    unsigned long                i;
+    unsigned int                 ulRank;
+    unsigned int                 i;
 
     ulRank = otPersonalType - C_AlwaysObjectType;
     h_SuperObject = HIE_fn_hGetElementFromSuperObjectTab(g_stAlways.d_stAlwaysSuperObject,ulRank);
 
     TFMT_ucClearNumberOfCurrentTextAffiche(h_SuperObject);
 
-    SND_fn_vKillObjectSound2((long)h_SuperObject,g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((int)h_SuperObject,g_lSoundObjectTypeAnim);
 
     p_stEngineObject = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(h_SuperObject);
 
@@ -333,7 +333,7 @@ void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
 /* 0x0043F060 */
 void fn_vKillAllAlways()
 {
-	unsigned long				i;
+	unsigned int				i;
 	tdstEngineObject			*p_stEngineObject;
 	HIE_tdxHandleToSuperObject	hSO;
 
@@ -358,10 +358,10 @@ void fn_vKillAllAlways()
 }
 
 /* 0x0043F100 */
-unsigned long fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerator)
+unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerator)
 {
-	unsigned long i;
-	unsigned long ulReturn = 0;
+	unsigned int i;
+	unsigned int ulReturn = 0;
 	tdstEngineObject *hAlwaysObject;
 
 	for (i = 0 ; i < g_stAlways.ulMaxNumberOfAlways ; i ++)

@@ -14,7 +14,7 @@
 
 #define GAM_C_NBLOCKEVENTSLOTNUMBER		10
 
-EXTERN long g_lSoundObjectTypeAnim,
+EXTERN int g_lSoundObjectTypeAnim,
 #ifdef D_USE_LIPSYNC
 			g_lSoundObjectTypeVoice,
 #endif
@@ -22,7 +22,7 @@ EXTERN long g_lSoundObjectTypeAnim,
 			g_lSoundObjectTypeMusic,
 			g_lSoundObjectTypeAmbiance;
 
-EXTERN long
+EXTERN int
 #ifdef D_USE_LIPSYNC
 			g_lSoundVolumeLineVoices,
 #endif
@@ -36,7 +36,7 @@ EXTERN long
 
 EXTERN SND_tdstBlockEvent	*ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
 
-SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned long _ulIndex);
+SND_tdstBlockEvent *GAM_p_stGetBlockEventSlotMemory(unsigned int _ulIndex);
 
 void GAM_fn_vSaveBlockEventSlotMemory(SND_tdstBlockEvent *pst_BlockEvent, int s32_Index);
 

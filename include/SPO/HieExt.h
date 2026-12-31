@@ -19,13 +19,13 @@ void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj, HIE_tdstSuperObject *_h
 
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);
 
-HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize);
+HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(int _lSize);
 
-extern struct HIE_tdstSuperObject_ * HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_ * _hParent, long _lNumber);
+extern struct HIE_tdstSuperObject_ * HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_ * _hParent, int _lNumber);
 
 void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj);
 
-void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue);
+void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue);
 
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject *_hSprObj);
 

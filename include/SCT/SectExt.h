@@ -14,7 +14,7 @@ extern void SCT_fn_vSendSectorWhereIAmToViewport(
 	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
   struct GLD_tdstViewportAttributes_ *_p_stVpt,
   HIE_tdstSuperObject *   _hSprObjSector ,
-  long _lDrawMask
+  int _lDrawMask
 );
 
 extern void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
@@ -23,7 +23,7 @@ extern void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	GLD_tdhViewport _hViewport,
 	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	HIE_tdstSuperObject *_hSprObjSector ,
-	long _lDrawMask
+	int _lDrawMask
 );
 
 extern void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(

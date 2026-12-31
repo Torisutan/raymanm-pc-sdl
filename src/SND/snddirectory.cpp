@@ -98,12 +98,12 @@ extern "C" tdhSndFile SND_fn_hOpenFileReadSnd(char *czFileName)
     return 0;
 }
 
-extern "C" unsigned long SND_fn_dwReadFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+extern "C" unsigned int SND_fn_dwReadFileSnd(tdhSndFile hSndFile, unsigned int dwNbBytes, void *ptr)
 {
     return 0;
 }
 
-extern "C" unsigned long SND_fn_dwSeekFileSnd(tdhSndFile hSndFile, unsigned long dwOffset, unsigned long dwOrigin)
+extern "C" unsigned int SND_fn_dwSeekFileSnd(tdhSndFile hSndFile, unsigned int dwOffset, unsigned int dwOrigin)
 {
     return 0;
 }
@@ -112,12 +112,12 @@ extern "C" void SND_fn_vCloseFileSnd(tdhSndFile hSndFile)
 {
 }
 
-extern "C" unsigned long SND_fn_dwFileSndLength(tdhSndFile hSndFile)
+extern "C" unsigned int SND_fn_dwFileSndLength(tdhSndFile hSndFile)
 {
     return 0;
 }
 
-extern "C" unsigned long SND_fn_dwWriteFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+extern "C" unsigned int SND_fn_dwWriteFileSnd(tdhSndFile hSndFile, unsigned int dwNbBytes, void *ptr)
 {
     return 0;
 }

@@ -8,7 +8,7 @@
 #define ACP_FixMemoryChannel           1
 #define ACP_LevelMemoryChannel         2
 
-void *fnp_vGameMallocInHLM(unsigned long ulSize);
+void *fnp_vGameMallocInHLM(unsigned int ulSize);
 
 void fn_vFreeLevelAllowedMemory(void);
 

@@ -18,7 +18,7 @@ void IPT_fn_vGetCenterForPadNumber(unsigned char ucPadNumber, signed char* p_cJo
 void IPT_fn_vSetMinMaxAxeXForPadNumber(unsigned char ucPadNumber, signed char cJoystickXmin, signed char cJoystickXmax);
 void IPT_fn_vSetMinMaxAxeYForPadNumber(unsigned char ucPadNumber, signed char cJoystickYmin, signed char cJoystickYmax);
 void IPT_fn_vSetCenterForPadNumber(unsigned char ucPadNumber, signed char cJoystickXCenter, signed char cJoystickYCenter);
-void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_* p_stGlobalVector, short wHorizontalAxis, short wVerticalAxis, float xAnalogForce, float xTrueAnalogForce, float xRotationAngle, long lSector);
+void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_* p_stGlobalVector, short wHorizontalAxis, short wVerticalAxis, float xAnalogForce, float xTrueAnalogForce, float xRotationAngle, int lSector);
 void IPT_fn_vSetGlobalVectorForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_* p_stGlobalVector);
 void IPT_fn_vGetGlobalVectorForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_* p_stGlobalVector);
 void IPT_fn_vSetHAxisForPadNumber(unsigned char ucPadNumber, short wHorizontalAxis);

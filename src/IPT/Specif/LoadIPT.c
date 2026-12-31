@@ -52,7 +52,7 @@ static void fn_vLoadKeyWordElement(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadInput(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct IPT_tdstInput_ *p_stInput = (struct IPT_tdstInput_ *)_p_vObject;
-    long i, j;
+    int i, j;
 
     /* never in the files: a_stDevice[i].hDeviceHandle, a_stDevice[i].hJoystickAxeX, a_stDevice[i].hJoystickAxeY,
        a_stDevice[i].hJoystickAxeZ, a_stDevice[i].hJoystickAxeR, a_stDevice[i].hKeyUp, a_stDevice[i].hKeyDown,

@@ -8,14 +8,14 @@ HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
 HIE_tdxHandleToSuperObject	gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 unsigned char g_ucContext = 0 ;
-long HIE_gs_lCurrentFrame;
+int HIE_gs_lCurrentFrame;
 
 #undef HIE_fn_bIsSuperObjectValid
 
 #undef HIE_fn_vSetSuperObjectObjectAndType
 
 /* 0x0040A8F0 */
-long HIE_fn_lIsSuperObjectValid(HIE_tdxHandleToSuperObject _hSprObj)
+int HIE_fn_lIsSuperObjectValid(HIE_tdxHandleToSuperObject _hSprObj)
 {
     return _hSprObj != NULL;
 }
@@ -23,7 +23,7 @@ long HIE_fn_lIsSuperObjectValid(HIE_tdxHandleToSuperObject _hSprObj)
 /* 0x0040A900 */
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
                                          void *_hObj,
-                                         unsigned long _ulType)
+                                         unsigned int _ulType)
 {
     if (_hObj == NULL)
         _ulType = HIE_C_ulSuperObject;
@@ -110,7 +110,7 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 }
 
 /* 0x0040AAE0 */
-void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
+void HIE_fn_SO_SwitchSuperImposedTab(int lParam)
 {
     int i;
 
@@ -166,11 +166,11 @@ void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj)
 }
 
 /* 0x0040AC80 */
-HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize)
+HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(int _lSize)
 {
     HIE_tdstSuperObject *p_stNewSuperObjectTab;
     HIE_tdstSuperObject *p_stNewSuperObject;
-    long lIndex;
+    int lIndex;
 
     p_stNewSuperObjectTab = (HIE_tdstSuperObject *)HMU_fn_p_vMalloc(sizeof(HIE_tdstSuperObject) * _lSize, 0);
     for (p_stNewSuperObject = p_stNewSuperObjectTab, lIndex = 0; lIndex < _lSize; p_stNewSuperObject++, lIndex++)
@@ -245,7 +245,7 @@ HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdxHandleT
 }
 
 /* 0x0040AE00 */
-HIE_tdstSuperObject *HIE_fn_hGetChildNumber(HIE_tdstSuperObject *_hParent, long _lNumber)
+HIE_tdstSuperObject *HIE_fn_hGetChildNumber(HIE_tdstSuperObject *_hParent, int _lNumber)
 {
     HIE_tdstSuperObject *hChild;
     ACP_tdxIndex i;
@@ -284,7 +284,7 @@ void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
 }
 
 /* 0x0040AE70 */
-void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
+void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue)
 {
     if (lValue != HIE_C_lCounterNotValid)
         HIE_gs_lCurrentFrame = lValue;

@@ -63,7 +63,7 @@ void CAM_fn_vLoadCameraConstants(void)
 }
 
 /* 0x00442AA0 */
-unsigned long CAM_fn_ulCineinfoSizeOf(void)
+unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {
     return 0x258;
 }
@@ -380,7 +380,7 @@ void fn_vGetPersoSightAxisSystem
 /* 0x004433B0 */
 void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo	_hCineinfo)
 {
-	unsigned long			ulIndex;
+	unsigned int			ulIndex;
     double                  xBaseTime;
     MTH3D_tdstVector        *p_stVectorPos;
 
@@ -427,7 +427,7 @@ void CAM_fn_vRemindTime(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal _dt)
 void CAM_fn_vAverageSpeed(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,MTH3D_tdstVector *p_result)
 {
 	MTH_tdxReal				xCurrentTime,tmpTime;
-	unsigned long			ulIndex;
+	unsigned int			ulIndex;
 	MTH3D_tdstVector		*p_stTmp;
 
 	fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
@@ -458,7 +458,7 @@ void CAM_fn_vAverageSpeed(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWin
 void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,MTH3D_tdstVector *p_result)
 {
 	MTH_tdxReal				xCurrentTime,tmpTime;
-	unsigned long			ulIndex;
+	unsigned int			ulIndex;
 	MTH3D_tdstVector		*p_stTmp;
 
 	fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);

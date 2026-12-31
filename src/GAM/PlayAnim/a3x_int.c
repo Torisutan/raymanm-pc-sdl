@@ -3,7 +3,7 @@
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
 #include <math.h>
 
-signed long		slNext[3]=	{ eQY, eQZ, eQX };
+signed int		slNext[3]=	{ eQY, eQZ, eQX };
 signed short	ax_SinTab[lNbSin];
 tdxQuater4		a4_xQuater1=	{ xZero, xZero, xZero, xOne };
 SEB_xReal xEps = (SEB_xReal)1e-7;
@@ -11,7 +11,7 @@ SEB_xReal xOneSubEps = (SEB_xReal)0.9999999;
 
 /* 0x00448B40 */
 void	fn_v_InitSinTab( void )
-{	signed long	slCnt1;
+{	signed int	slCnt1;
 
 	for	( slCnt1=0 ; slCnt1<lNbSinDiv2 ; slCnt1++ )
 		ax_SinTab[slCnt1]=	(short) ((32767.0 * sin(((double)xTwoPi * slCnt1) / lNbSin )) + 0.5);

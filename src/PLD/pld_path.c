@@ -67,7 +67,7 @@ char *PLD_szAnimationName(char *szName)
 }
 
 /* 0x0042B740 */
-char *PLD_fn_szGetAreaName(long lType, char *szName)
+char *PLD_fn_szGetAreaName(int lType, char *szName)
 {
     return a_p_fn_szNameFunction[lType](szName);
 }
@@ -100,7 +100,7 @@ char *PLD_fn_szAddMultiPlayer(char *szName)
 }
 
 /* 0x0042B830 */
-char *PLD_szLocationFromAreaId(long lType, char *szName)
+char *PLD_szLocationFromAreaId(int lType, char *szName)
 {
     return PLD_szPrependGamedataName(PLD_fn_szAddMultiPlayer(PLD_fn_szGetAreaName(lType, szName)));
 }

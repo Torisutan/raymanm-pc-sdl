@@ -12,7 +12,7 @@ char g_AGO2_Main_Memory[1048576] = {0};
 unsigned int g_AGO2_MEM_CurrentHandle = 1;
 
 /* 0x0051FE50 */
-void AGO2_MEM_vCopy(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize)
+void AGO2_MEM_vCopy(unsigned int *p_ulDest, unsigned int *p_ulSource, unsigned int uiSize)
 {
     unsigned int i;
 
@@ -39,8 +39,8 @@ void AGO2_MEM_Init(void)
     g_AGO2_MEM_NbOfAllocatedBlocs = 0;
     g_AGO2_MEM_CurrentHandle = 1;
     g_AGO2_MEM_NumberOfFreeZones = 1;
-    g_AGO2_MEM_FreeZones[0].pStart = (long)g_AGO2_Main_Memory;
-    g_AGO2_MEM_FreeZones[0].pEnd = (long)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
+    g_AGO2_MEM_FreeZones[0].pStart = (int)g_AGO2_Main_Memory;
+    g_AGO2_MEM_FreeZones[0].pEnd = (int)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
     g_AGO2_MEM_FreeZones[0].Size = sizeof(g_AGO2_Main_Memory);
 }
 
@@ -55,8 +55,8 @@ void AGO2_MEM_Shrink(void)
 
     g_AGO2_MEM_NumberOfFreeZones = 1;
     pCurrentPosition = g_AGO2_Main_Memory;
-    g_AGO2_MEM_FreeZones[0].pStart = (long)g_AGO2_Main_Memory;
-    g_AGO2_MEM_FreeZones[0].pEnd = (long)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
+    g_AGO2_MEM_FreeZones[0].pStart = (int)g_AGO2_Main_Memory;
+    g_AGO2_MEM_FreeZones[0].pEnd = (int)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
     g_AGO2_MEM_FreeZones[0].Size = sizeof(g_AGO2_Main_Memory);
     for (i = 0; i < g_AGO2_MEM_NbOfAllocatedBlocs; i++)
         g_AGO2_MEM_HandleDescriptors[i].Shrinked = 0;
@@ -77,9 +77,9 @@ void AGO2_MEM_Shrink(void)
         if (Found)
         {
             if (pCurrentPosition != pSmallest)
-                AGO2_MEM_vCopy((unsigned long *)pCurrentPosition, (unsigned long *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
+                AGO2_MEM_vCopy((unsigned int *)pCurrentPosition, (unsigned int *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
             g_AGO2_MEM_HandleDescriptors[SmallestIndex].Shrinked = 1;
-            g_AGO2_MEM_HandleDescriptors[SmallestIndex].Pointer = (long)pCurrentPosition;
+            g_AGO2_MEM_HandleDescriptors[SmallestIndex].Pointer = (int)pCurrentPosition;
             pCurrentPosition += g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size;
             g_AGO2_MEM_FreeZones[0].pStart += g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size;
         }

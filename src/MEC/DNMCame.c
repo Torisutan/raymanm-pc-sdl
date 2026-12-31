@@ -432,14 +432,14 @@ DNM_tdstDynamics * DNM_p_stDynamicsCameraParsing (
 }
 
 /* 0x0052B320 */
-long CAM_lHaveITakeSThgIntoTheMug(
+int CAM_lHaveITakeSThgIntoTheMug(
 	DNM_tdstMecObstacle			*_p_stResultObstacle,
 	HIE_tdstSuperObject *_p_stSupObj,
 	POS_tdstCompletePosition	*_p_stStartPosition,
 	POS_tdstCompletePosition	*_p_stEndPosition)
 {
-	long lCounter;
-	long lCollision;
+	int lCounter;
+	int lCollision;
 	DNM_tdstMecObstacle *p_stObstacle;
 	DNM_tdstMecObstacle *p_stReturnObstacle = NULL;
 	GMT_tdxHandleToGameMaterial hGameMat;
@@ -554,7 +554,7 @@ DNM_tdstMecObstacle * DNM_p_stObstacleCameraObstacle (
 	DNM_tdstReport *p_stReport;
 	tdstMACDPID *p_stMACDPID;
 	MTH_tdstRotation stRotation;
-	long lNbCollisions;
+	int lNbCollisions;
 	double xAngle;
 	MTH_tdxReal xNorm;
 	double xNormTempVector;

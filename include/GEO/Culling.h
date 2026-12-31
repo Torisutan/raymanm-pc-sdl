@@ -28,30 +28,30 @@ extern MTH_tdxReal GEO_xGetZFarTransparencyLevel( void );
 
 extern void GEO_fn_vComputeCameraParametersForCulling( GLD_tdstViewportAttributes *p_stVpt, MTH_tdxReal _xZFar );
 
-extern long GEO_lCullingSphere
+extern int GEO_lCullingSphere
 (
 	GLD_tdstViewportAttributes	*p_stVpt ,
 	MTH3D_tdstVector			*p_stSphereCenter ,
 	MTH_tdxReal					xRadius,
 	POS_tdstCompletePosition	*p_stMatrix,
-	long _lCullingresult
+	int _lCullingresult
 );
 
-extern long GEO_lCullingBox
+extern int GEO_lCullingBox
 (
 	GLD_tdstViewportAttributes	*p_stVpt,
 	MTH3D_tdstVector			*p_stMin,
 	MTH3D_tdstVector			*p_stMax,
-	long _lCullingresult
+	int _lCullingresult
 );
 
-extern long GEO_lCullingSphereNoMMM
+extern int GEO_lCullingSphereNoMMM
 (
 	GLD_tdstViewportAttributes	*p_stVpt ,
 	MTH3D_tdstVector			*p_stShereCenter ,
 	MTH_tdxReal					xRadius,
 	POS_tdstCompletePosition	*p_stMatrix,
-	long _lCullingresult
+	int _lCullingresult
 );
 
 void GEO_xReinitZFarTransparencyLevel(void);

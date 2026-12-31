@@ -48,17 +48,17 @@ M_EndDeclareEnumerate(tdeDisplayFixMode, unsigned char)
 
 typedef struct tdstEngineTimerStructure_
 {
- unsigned long ulTrameNumber;
+ unsigned int ulTrameNumber;
  short sTimerHandle;
- unsigned long ulCurrentTimerCount;
- unsigned long ulDeltaTimerCount;
- unsigned long a_ulCounter[C_NumberOfCounter];
- unsigned long ulUsefulDeltaTime;
- unsigned long ulPauseTime;
+ unsigned int ulCurrentTimerCount;
+ unsigned int ulDeltaTimerCount;
+ unsigned int a_ulCounter[C_NumberOfCounter];
+ unsigned int ulUsefulDeltaTime;
+ unsigned int ulPauseTime;
  MTH_tdxReal xFrameLength;
  struct _stTimerCount stRealTimeCount;
  struct _stTimerCount stPauseTime;
- unsigned long ulTickPerMS;
+ unsigned int ulTickPerMS;
 } tdstEngineTimerStructure;
 
 typedef struct tdstLanguageStructure_
@@ -86,7 +86,7 @@ typedef struct tdstEngineStructure_
 
 	tdeInputMode eInputMode;
 	tdeDisplayFixMode eDisplayFixMode;
-	unsigned long ulDisplayMode;
+	unsigned int ulDisplayMode;
 
 	tdstEngineTimerStructure stEngineTimer;
 
@@ -126,7 +126,7 @@ typedef struct tdstEngineStructure_
 	MAT_tdstTransformation		stMainCharacterPosition;
 	MAT_tdstTransformation		stMainCameraPosition;
 
-	long						lSubMapNumber;
+	int						lSubMapNumber;
 
 	unsigned char				bEngineIsInPaused;
 	unsigned char				bEngineHasInPaused;
@@ -154,9 +154,9 @@ typedef struct tdstEngineStructure_
 	char						cCameraMode;
 	unsigned char				ucCurrentImportance;
 
-	unsigned long				ulNumberOfSOLAllocated;
-	unsigned long				ulNumberOfSOLLoaded;
-	unsigned long				ulNumberOfNonPersitentLinksPerSOL;
+	unsigned int				ulNumberOfSOLAllocated;
+	unsigned int				ulNumberOfSOLLoaded;
+	unsigned int				ulNumberOfNonPersitentLinksPerSOL;
 	struct tdstSuperObjectLinks_ **p_hSOL;
 	struct tdstGraphChainedListNode_ *p_GraphChainedList;
 	struct CINE_Manager_		*stCineManager;

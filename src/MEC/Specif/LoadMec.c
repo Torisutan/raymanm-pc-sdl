@@ -157,7 +157,7 @@ static void fn_vLoadComplexDynamics(void *_p_vObject, MNC_tdxAddress _xAddress)
 void DNM_fn_vLoadDynamics(DNM_tdstDynamics **_pp_stDynamics, MNC_tdxAddress _xAddress)
 {
     MNC_tdxAddress xDynamics = MNC_fn_xReadPointer(_xAddress);
-    unsigned long ulEndFlags = xDynamics != 0 ? MNC_fn_ulRead(xDynamics + 0x0C) : 0;
+    unsigned int ulEndFlags = xDynamics != 0 ? MNC_fn_ulRead(xDynamics + 0x0C) : 0;
 
     if (ulEndFlags & DNM_C_ComplexSize)
         MNC_fn_vLoad(_pp_stDynamics, _xAddress, &gs_stLoadComplexDynamics, 1);

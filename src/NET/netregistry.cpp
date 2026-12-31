@@ -29,9 +29,9 @@ void CSlotPort::fv_vReset(void)
 }
 
 /* 0x00545F30 */
-void CSlotPort::fn_vAddSlot(unsigned long ulId, CSlot *po_Object)
+void CSlotPort::fn_vAddSlot(unsigned int ulId, CSlot *po_Object)
 {
-    std::pair<CNetMap<unsigned long, CSlot *>::iterator, bool> oResult = m_oSlots.insert(std::pair<const unsigned long, CSlot *>(ulId, po_Object));
+    std::pair<CNetMap<unsigned int, CSlot *>::iterator, bool> oResult = m_oSlots.insert(std::pair<const unsigned int, CSlot *>(ulId, po_Object));
 
     if (!oResult.second)
     {
@@ -89,13 +89,13 @@ void CSlotPort::fv_vReceive(CBitReader *po_Bits)
 /* 0x00546200 */
 void CSlotPort::fn_vAddFactory(CNetNumber oKind, CSlaveSlotFactory *po_Factory)
 {
-    m_oFactories.insert(std::pair<const unsigned long, CSlaveSlotFactory *>(oKind.m_ulNumber, po_Factory));
+    m_oFactories.insert(std::pair<const unsigned int, CSlaveSlotFactory *>(oKind.m_ulNumber, po_Factory));
 }
 
 /* 0x00546320 */
-void CSlotPort::fv_vUpdate(unsigned long ulTime)
+void CSlotPort::fv_vUpdate(unsigned int ulTime)
 {
-    for (CNetMap<unsigned long, CSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end(); ++oIt)
+    for (CNetMap<unsigned int, CSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end(); ++oIt)
     {
         (*oIt).second->fn_vUpdateOwner();
         (*oIt).second->fv_vUpdate(ulTime);
@@ -114,7 +114,7 @@ void CSlotPort::fn_vAddType(CSlotType oType, tdstSlotDescription *p_stType)
     m_oDescriptions[oType] = p_stType;
 
     CBitWriter *po_Bits = new CBitWriter(p_stType->m_oSections.size() * 48 + 66);
-    unsigned long     ulNb = p_stType->m_oSections.size();
+    unsigned int      ulNb = p_stType->m_oSections.size();
 
     NET_fn_vWriteBits(po_Bits, 0, 3);
     NET_fn_vWriteByte(po_Bits, oType);
@@ -130,7 +130,7 @@ void CSlotPort::fn_vAddType(CSlotType oType, tdstSlotDescription *p_stType)
 }
 
 /* 0x00546630 */
-tdstSlotDescription *CSlotPort::fn_p_stGetDescriptionOf(unsigned long ulType)
+tdstSlotDescription *CSlotPort::fn_p_stGetDescriptionOf(unsigned int ulType)
 {
     CNetMap<CSlotType, tdstSlotDescription *>::iterator oIt = m_oDescriptions.find(ulType);
 
@@ -143,14 +143,14 @@ tdstSlotDescription *CSlotPort::fn_p_stGetDescriptionOf(unsigned long ulType)
 void CSlotPort::fn_vReadNewSlot(CBitReader *po_Bits)
 {
     CNetNumber oType;
-    unsigned long ulTime = NET_fn_lReadLong(po_Bits);
-    unsigned long ulId = NET_fn_ulReadBits(po_Bits, 16);
-    unsigned long ulKind = NET_fn_ulReadBits(po_Bits, 8);
+    unsigned int ulTime = NET_fn_lReadLong(po_Bits);
+    unsigned int ulId = NET_fn_ulReadBits(po_Bits, 16);
+    unsigned int ulKind = NET_fn_ulReadBits(po_Bits, 8);
 
     oType.m_ulNumber = NET_fn_ulReadBits(po_Bits, 8);
 
-    long                                                    lPlayer = NET_fn_ulReadBits(po_Bits, 8);
-    CNetMap<unsigned long, CSlaveSlotFactory *>::iterator oIt = fn_oFindFactory(oType);
+    int                                                     lPlayer = NET_fn_ulReadBits(po_Bits, 8);
+    CNetMap<unsigned int, CSlaveSlotFactory *>::iterator oIt = fn_oFindFactory(oType);
 
     if (oIt == m_oFactories.end())
         NET_fn_vThrowError("No factory registered for this slot type");
@@ -175,12 +175,12 @@ void CSlotPort::fn_vReadNewSlot(CBitReader *po_Bits)
 void CSlotPort::fn_vReadSlotAccepted(CBitReader *po_Bits)
 {
     CNetNumber oNumber;
-    unsigned long ulTime = NET_fn_lReadLong(po_Bits);
-    unsigned long ulId = NET_fn_ulReadBits(po_Bits, 16);
+    unsigned int ulTime = NET_fn_lReadLong(po_Bits);
+    unsigned int ulId = NET_fn_ulReadBits(po_Bits, 16);
 
     oNumber.m_ulNumber = NET_fn_ulReadBits(po_Bits, 8);
 
-    long                                                    lPlayer = NET_fn_ulReadBits(po_Bits, 8);
+    int                                                     lPlayer = NET_fn_ulReadBits(po_Bits, 8);
     CNetMap<CNetNumber, CSlot *>::iterator oIt = fn_oFindWaitingSlot(oNumber);
 
     if (oIt != m_oWaitingSlots.end())
@@ -214,7 +214,7 @@ void CSlotPort::fn_vReadAllSections(CBitReader *po_Bits)
 
     oId.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
+    CNetMap<unsigned int, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt == m_oSlots.end())
     {
@@ -222,10 +222,10 @@ void CSlotPort::fn_vReadAllSections(CBitReader *po_Bits)
         return;
     }
 
-    unsigned long     ulNbVars = NET_fn_ulReadBits(po_Bits, 5);
+    unsigned int      ulNbVars = NET_fn_ulReadBits(po_Bits, 5);
     CSlot *po_Object = (*oIt).second;
 
-    for (unsigned long ulVar = 0; ulVar < ulNbVars; ulVar++)
+    for (unsigned int ulVar = 0; ulVar < ulNbVars; ulVar++)
         po_Object->fv_vReadSection(ulVar, po_Bits);
 }
 
@@ -236,7 +236,7 @@ void CSlotPort::fn_vReadSection(CBitReader *po_Bits)
 
     oId.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
+    CNetMap<unsigned int, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt == m_oSlots.end())
     {
@@ -258,7 +258,7 @@ void CSlotPort::fn_vReadDelete(CBitReader *po_Bits)
 
     oId.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
+    CNetMap<unsigned int, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt != m_oSlots.end())
     {
@@ -279,20 +279,20 @@ void CSlotPort::fn_vReadOwner(CBitReader *po_Bits)
 
     oId.m_ulNumber = NET_fn_ulReadBits(po_Bits, 16);
 
-    long                                                    lPlayer = NET_fn_ulReadBits(po_Bits, 8);
-    CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
+    int                                                     lPlayer = NET_fn_ulReadBits(po_Bits, 8);
+    CNetMap<unsigned int, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt != m_oSlots.end())
         (*oIt).second->fn_vOwnerReceived(lPlayer);
 }
 
 /* 0x00546370 */
-tdstSlotDescription::tdstSlotDescription(unsigned long ulKind, CNetGroups oFlags) : m_ulKind(ulKind), m_oFlags(oFlags)
+tdstSlotDescription::tdstSlotDescription(unsigned int ulKind, CNetGroups oFlags) : m_ulKind(ulKind), m_oFlags(oFlags)
 {
 }
 
 /* 0x00546390 */
-int tdstSlotDescription::fn_iAddSection(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulPriority)
+int tdstSlotDescription::fn_iAddSection(unsigned int ulNbBits, unsigned int ulFlags, unsigned int ulPriority)
 {
     m_oSections.push_back(tdstSection(ulNbBits, ulFlags, ulPriority));
     return m_oSections.size() - 1;

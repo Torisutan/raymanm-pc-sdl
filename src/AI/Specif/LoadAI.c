@@ -150,7 +150,7 @@ static void fn_vLoadTreeInterpret(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstTreeInterpret_ *p_stTreeInterpret = (struct tdstTreeInterpret_ *)_p_vObject;
     MNC_tdxAddress xNode;
-    long lNbNodes = 0;
+    int lNbNodes = 0;
 
     /* the last node is the one of depth 0 */
     xNode = MNC_fn_xReadPointer(_xAddress + 0x00);
@@ -231,7 +231,7 @@ static void fn_vLoadVariable(char *p_cVariable, MNC_tdxAddress xAddress, tdeDsgV
 {
     tdstList *p_stList = (tdstList *)p_cVariable;
     tdstArray *p_stArray = (tdstArray *)p_cVariable;
-    long i;
+    int i;
 
     switch (eType)
     {
@@ -301,8 +301,8 @@ static void fn_vLoadVariables(char **p_p_cDsgMem, MNC_tdxAddress xAddress, MNC_t
 {
     MNC_tdxAddress xDsgMem = MNC_fn_xLoadPointers(p_p_cDsgMem, xAddress, (MNC_fn_lRead(xDsgVar + 0x08) + 3) / 4);
     MNC_tdxAddress xInfo = MNC_fn_xReadPointer(xDsgVar + 0x04);
-    unsigned long ulOffset;
-    long i;
+    unsigned int ulOffset;
+    int i;
 
     for (i = 0; xDsgMem != 0 && i < MNC_fn_ucRead(xDsgVar + 0x0C); i++)
     {

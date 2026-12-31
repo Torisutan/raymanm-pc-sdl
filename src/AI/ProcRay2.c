@@ -35,16 +35,16 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 	char *p_szStringDestination;
 	char *p_szStringModif;
 	char szTempString[12];
-	unsigned long ulTimeInMilli;
-	unsigned long ulTimeInSec;
-	unsigned long ulHour;
-	unsigned long ulMinute;
-	unsigned long ulSecond;
-	unsigned long ulMilliSecond;
-	unsigned long ulComplexDate;
-	unsigned long ulYear;
-	unsigned long ulMounth;
-	unsigned long ulDay;
+	unsigned int ulTimeInMilli;
+	unsigned int ulTimeInSec;
+	unsigned int ulHour;
+	unsigned int ulMinute;
+	unsigned int ulSecond;
+	unsigned int ulMilliSecond;
+	unsigned int ulComplexDate;
+	unsigned int ulYear;
+	unsigned int ulMounth;
+	unsigned int ulDay;
 	char *pszStringFormat;
 	char *pszStringSource;
 	char *pszStringDestination;
@@ -76,7 +76,7 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 			{
 				if (((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y')) && ((p_szStringModif[2] == 'y') || (p_szStringModif[2] == 'Y')) && ((p_szStringModif[3] == 'y') || (p_szStringModif[3] == 'Y')))
 				{
-					sprintf(szTempString, "%04lu", ulYear);
+					sprintf(szTempString, "%04u", ulYear);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 					p_szStringModif[2] = szTempString[2];
@@ -84,37 +84,37 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 				}
 				if ((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y'))
 				{
-					sprintf(szTempString, "%04lu", ulYear);
+					sprintf(szTempString, "%04u", ulYear);
 					p_szStringModif[0] = szTempString[2];
 					p_szStringModif[1] = szTempString[3];
 				}
 				else if ((p_szStringModif[1] == 'n') || (p_szStringModif[1] == 'N'))
 				{
-					sprintf(szTempString, "%02lu", ulMounth);
+					sprintf(szTempString, "%02u", ulMounth);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'd') || (p_szStringModif[1] == 'D'))
 				{
-					sprintf(szTempString, "%02lu", ulDay);
+					sprintf(szTempString, "%02u", ulDay);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'h') || (p_szStringModif[1] == 'H'))
 				{
-					sprintf(szTempString, "%02lu", ulHour);
+					sprintf(szTempString, "%02u", ulHour);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'm') || (p_szStringModif[1] == 'M'))
 				{
-					sprintf(szTempString, "%02lu", ulMinute);
+					sprintf(szTempString, "%02u", ulMinute);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 's') || (p_szStringModif[1] == 'S'))
 				{
-					sprintf(szTempString, "%02lu", ulSecond);
+					sprintf(szTempString, "%02u", ulSecond);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
@@ -122,14 +122,14 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 				{
 					if (((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I')) && ((p_szStringModif[2] == 'i') || (p_szStringModif[2] == 'I')))
 					{
-						sprintf(szTempString, "%03lu", ulMilliSecond);
+						sprintf(szTempString, "%03u", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 						p_szStringModif[2] = szTempString[2];
 					}
 					else if ((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I'))
 					{
-						sprintf(szTempString, "%02lu", ulMilliSecond);
+						sprintf(szTempString, "%02u", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 					}
@@ -344,7 +344,7 @@ tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, t
 	case eProc_SetSuperimposed:
 		{
 			MAT_tdstTransformation *hPersoGlobalMatrix;
-			long lX, lY, lZ;
+			int lX, lY, lZ;
 			double xX, xY, xZ;
 			MTH3D_tdstVector stVertex;
 			MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
@@ -408,7 +408,7 @@ tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, t
 
 	case eProc_SuperimposedClipping:
 		{
-			long lTop, lLeft, lBottom, lRight;
+			int lTop, lLeft, lBottom, lRight;
 			double fSize, fPos, fRate;
 
 			M_EvalNextParameter(&stParam);
@@ -422,15 +422,15 @@ tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, t
 			fSize = (double)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight;
 			fPos = (double)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix;
 			fRate = (double)lTop * (float)(1.0f / 1000.0f);
-			lTop = (long)(fRate * fSize + fPos);
+			lTop = (int)(fRate * fSize + fPos);
 			fRate = (double)lBottom * (float)(1.0f / 1000.0f);
-			lBottom = (long)(fRate * fSize + fPos);
+			lBottom = (int)(fRate * fSize + fPos);
 			fSize = (double)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth;
 			fPos = (double)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix;
 			fRate = (double)lLeft * (float)(1.0f / 1000.0f);
-			lLeft = (long)(fRate * fSize + fPos);
+			lLeft = (int)(fRate * fSize + fPos);
 			fRate = (double)lRight * (float)(1.0f / 1000.0f);
-			lRight = (long)(fRate * fSize + fPos);
+			lRight = (int)(fRate * fSize + fPos);
 			HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lTop, lLeft, lBottom, lRight);
 		}
 		return p_stTree;
@@ -517,8 +517,8 @@ tdstNodeInterpret *fn_p_stMiscProcOnTypeOfWP(HIE_tdstSuperObject *p_SuperObjPers
 	WP_tdHandleOfGraph hGraph;
 	WP_tdhWayPoint hWayPoint;
 	WP_tdhGraphNode hNode, hTheNode;
-	long i;
-	long lTypeOfWP, lValue;
+	int i;
+	int lTypeOfWP, lValue;
 
 	M_EvalNextParameter(&stParam);
 	hGraph = M_GetSetParam_GraphValue(&stParam);
@@ -577,7 +577,7 @@ tdstNodeInterpret *fn_p_stFixePositionFade(HIE_tdstSuperObject *p_SuperObjPerso,
 	tdstGetSetParam stParam;
 	HIE_tdstSuperObject *hSpo;
 	MAT_tdstTransformation *hMatrix;
-	long lX, lY;
+	int lX, lY;
 	MTH3D_tdstVector stVertex, stScale;
 
 	M_EvalNextParameter(&stParam);
@@ -673,14 +673,14 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	tdstGetSetParam stParam;
 	char szMapName[40];
 	char *szDemoFileName;
-	long bTestInput;
+	int bTestInput;
 	char szNextMapName[40];
 	char szDemoCompleteFileName[40];
 	char *p_cDelimiter;
 	char *p_cNextMapName;
-	long lSubMapNumber;
+	int lSubMapNumber;
 	char *p_cMapName;
-	long lCurrentSubMapNumber;
+	int lCurrentSubMapNumber;
 	char szName[40];
 
 	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -722,7 +722,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 		if ((p_cDelimiter == NULL) || (p_cDelimiter[1] == '*'))
 		{
 			if (lCurrentSubMapNumber != 0)
-				sprintf(szNextMapName, "%s$%02ld", fn_p_szGetLevelName(), lCurrentSubMapNumber);
+				sprintf(szNextMapName, "%s$%02d", fn_p_szGetLevelName(), lCurrentSubMapNumber);
 			else
 				strcpy(szNextMapName, fn_p_szGetLevelName());
 		}
@@ -736,7 +736,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 		if ((p_cDelimiter != NULL) && (p_cDelimiter[1] == '*'))
 		{
 			if (lCurrentSubMapNumber != 0)
-				sprintf(p_cDelimiter + 1, "%02ld", lCurrentSubMapNumber);
+				sprintf(p_cDelimiter + 1, "%02d", lCurrentSubMapNumber);
 			else
 				*p_cDelimiter = 0;
 		}
@@ -744,7 +744,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	if ((SDL_strcasecmp(szMapName, fn_p_szGetLevelName()) != 0) || (lSubMapNumber != lCurrentSubMapNumber))
 	{
 		if (lSubMapNumber != 0)
-			sprintf(szName, "%s$%02ld", szMapName, lSubMapNumber);
+			sprintf(szName, "%s$%02d", szMapName, lSubMapNumber);
 		else
 			strcpy(szName, szMapName);
 		GAM_fn_vAskToChangeLevel(szName, 1);
@@ -752,7 +752,7 @@ tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	if (lSubMapNumber == 0)
 		sprintf(szDemoCompleteFileName, "Demos\\%s\\%s", szMapName, szDemoFileName);
 	else
-		sprintf(szDemoCompleteFileName, "Demos\\%s\\%02ld\\%s", szMapName, lSubMapNumber, szDemoFileName);
+		sprintf(szDemoCompleteFileName, "Demos\\%s\\%02d\\%s", szMapName, lSubMapNumber, szDemoFileName);
 	DEMO_fn_vAllocateMemory();
 	DEMO_fn_vAskToLoadDemo(szDemoCompleteFileName);
 	DEMO_fn_vSetTestInputDuringDemo(bTestInput);
@@ -768,15 +768,15 @@ tdstNodeInterpret *fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject *p_Supe
 	int NbOfTreatedObjects;
 	tdstArray *p_stArray;
 	unsigned char ucVarId;
-	unsigned long ulMyVarSize;
-	unsigned long ul;
+	unsigned int ulMyVarSize;
+	unsigned int ul;
 	unsigned char uc;
 	tdeDsgVarTypeId eDsgVarTypeId;
 	HIE_tdstSuperObject *hLinkedSpo;
 	WP_tdHandleOfGraph hGraph;
-	long ulNumberOfWP;
-	long nb;
-	long TypeOfWP;
+	int ulNumberOfWP;
+	int nb;
+	int TypeOfWP;
 	WP_tdhWayPoint hWP;
 	HIE_tdstSuperObject *hPerso;
 
@@ -852,16 +852,16 @@ tdstNodeInterpret *fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperOb
 	int NbOfTreatedObjects;
 	tdstArray *p_stArray;
 	unsigned char ucVarId;
-	unsigned long ulMyVarSize;
-	unsigned long ul;
+	unsigned int ulMyVarSize;
+	unsigned int ul;
 	unsigned char uc;
 	tdeDsgVarTypeId eDsgVarTypeId;
 	MAT_tdstTransformation stTransformation;
 	HIE_tdstSuperObject *hLinkedSpo;
 	WP_tdHandleOfGraph hGraph;
-	long ulNumberOfWP;
-	long nb;
-	long TypeOfWP;
+	int ulNumberOfWP;
+	int nb;
+	int TypeOfWP;
 	WP_tdhWayPoint hWP;
 	HIE_tdstSuperObject *hPerso;
 
@@ -1375,7 +1375,7 @@ tdstNodeInterpret *fn_p_stSubAnimProc(HIE_tdstSuperObject *p_SuperObjPerso, tdst
 {
 	HIE_tdstSuperObject *hNewSuperObjPerso;
 	tdstGetSetParam stParam;
-	unsigned long ulSubAnimNumber;
+	unsigned int ulSubAnimNumber;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1403,7 +1403,7 @@ tdstNodeInterpret *fn_p_stSubAnimProc(HIE_tdstSuperObject *p_SuperObjPerso, tdst
 		break;
 	case eProc_WriteCustomBitSubAnim:
 		{
-			unsigned long ulBitNumber;
+			unsigned int ulBitNumber;
 
 			M_EvalNextParameter(&stParam);
 			ulBitNumber = M_GetSetParam_ulValue(&stParam);
@@ -1425,7 +1425,7 @@ tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNode
 	tdstGetSetParam stParam;
 	tdstSuperObjectLinks *hSOL;
 	MAT_tdstTransformation stMatrixInit;
-	unsigned long ulRef;
+	unsigned int ulRef;
 	HIE_tdstSuperObject *hPerso;
 	void *p_vObject;
 

@@ -13,7 +13,7 @@ typedef unsigned short AI_GMT_tdxMask;
 
 /* 0x00502390 */
 tdstNodeInterpret *fn_p_stIsInStereoMode(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, int *p_lValue)
 {
 	*p_lValue = SND_fn_bGetStereoSound();
 	return(p_stTree);
@@ -21,7 +21,7 @@ tdstNodeInterpret *fn_p_stIsInStereoMode(
 
 /* 0x005023A0 */
 tdstNodeInterpret *fn_p_stIsMusicPlaying(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, int *p_lValue)
 {
 	*p_lValue = SND_fn_bIsMusicPlayingSound();
 	return(p_stTree);
@@ -29,14 +29,14 @@ tdstNodeInterpret *fn_p_stIsMusicPlaying(
 
 /* 0x005023B0 */
 tdstNodeInterpret *CAM_fn_p_stIs(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, int *p_lValue)
 {
     HIE_tdstSuperObject         *hCamera;
     MS_tdxHandleToCineinfo       hCineInfo;
     MS_tdxHandleToInternalCineinfo hIntCineInfo;
     tdstGetSetParam           stValue;
-    long                         lCurrentValue;
-    long                         lViewport;
+    int                          lCurrentValue;
+    int                          lViewport;
     enum tdeCondId_              eCondId = M_eCondIdInterpret(p_stTree - 1);
 
     fn_vGetUltraOperatorPerso(
@@ -77,69 +77,69 @@ tdstNodeInterpret *CAM_fn_p_stIs(
     switch (eCondId)
     {
     case eCond_Cam_IsActive:
-        *p_lValue = (long)hIntCineInfo->bIsActive;
+        *p_lValue = (int)hIntCineInfo->bIsActive;
         return p_stTree;
     case eCond_Cam_IsViewportOwner:
         M_EvalNextParameter(&stValue);
         lViewport = M_GetSetParam_lValue(&stValue);
-        *p_lValue = (long)(lViewport == (long)hIntCineInfo->eTypeOfViewport);
+        *p_lValue = (int)(lViewport == (int)hIntCineInfo->eTypeOfViewport);
         return p_stTree;
     case eCond_Cam_IsFlagNoDynamicTarget:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynamicTarget);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynamicTarget);
         return p_stTree;
     case eCond_Cam_IsFlagNoAverageMoveTgtPerso:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoAverageMoveTgtPerso);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoAverageMoveTgtPerso);
         return p_stTree;
     case eCond_Cam_IsFlagNoParseCutAngle:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoParseCutAngle);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoParseCutAngle);
         return p_stTree;
     case eCond_Cam_IsFlagNoVisibility:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoVisibility);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoVisibility);
         return p_stTree;
     case eCond_Cam_IsFlagNoVisibilityWithDynHie:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoVisibilityWithDynHie);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoVisibilityWithDynHie);
         return p_stTree;
     case eCond_Cam_IsFlagNoDynChangeTheta:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynChangeTheta);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynChangeTheta);
         return p_stTree;
     case eCond_Cam_IsFlagNoShiftUntilPosReached:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoShiftUntilPosReached);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoShiftUntilPosReached);
         return p_stTree;
     case eCond_Cam_IsFlagNoDynSpeed:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynSpeed);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_NoDynSpeed);
         return p_stTree;
     case eCond_Cam_IsFlagNoLinearParsing:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoLinearParsing);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoLinearParsing);
         return p_stTree;
     case eCond_Cam_IsFlagNoLinearInertia:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoLinearInertia);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoLinearInertia);
         return p_stTree;
     case eCond_Cam_IsFlagNoAngularParsing:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoAngularParsing);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoAngularParsing);
         return p_stTree;
     case eCond_Cam_IsFlagNoAngularInertia:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoAngularInertia);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoAngularInertia);
         return p_stTree;
     case eCond_Cam_IsFlagNoTargetParsing:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoTargetParsing);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoTargetParsing);
         return p_stTree;
     case eCond_Cam_IsFlagNoTargetInertia:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoTargetInertia);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoTargetInertia);
         return p_stTree;
     case eCond_Cam_IsFlagNoObstacle:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoObstacle);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_NoObstacle);
         return p_stTree;
     case eCond_Cam_IsFlagFixedOrientation:
-        *p_lValue = (long)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_FixedOrientation);
+        *p_lValue = (int)(hIntCineInfo->uwDNMFlags & DNM_CAM_C_FixedOrientation);
         return p_stTree;
     case eCond_Cam_IsFlagForcedTarget:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed);
         return p_stTree;
     case eCond_Cam_IsFlagForcedAxis:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed);
         return p_stTree;
     case eCond_Cam_IsFlagForcedPosition:
-        *p_lValue = (long)(hIntCineInfo->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed);
+        *p_lValue = (int)(hIntCineInfo->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed);
         return p_stTree;
     default:
         break;

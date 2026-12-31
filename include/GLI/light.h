@@ -45,8 +45,8 @@ extern tdstFogParams GLI_ga_stFogTable[ GLI_C_lMaxFog ];
 extern tdstFogParams *GLI_gp_stLastFog;
 
 struct GLI_tdstLight_;
-void			GLI_xSetLightState ( struct GLI_tdstLight_ *p_stLight , long b_lOnOff ) ;
-void			GLI_xGetLightState ( struct GLI_tdstLight_ *p_stLight , long *pb_lOnOff ) ;
+void			GLI_xSetLightState ( struct GLI_tdstLight_ *p_stLight , int b_lOnOff ) ;
+void			GLI_xGetLightState ( struct GLI_tdstLight_ *p_stLight , int *pb_lOnOff ) ;
 
 void			GLI_xSetLightColor ( struct GLI_tdstLight_ *p_stLight , struct GEO_tdstColor_ *p_stColor ) ;
 
@@ -59,7 +59,7 @@ void			GLI_vSetLightAlphas ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal xLit
 void			GLI_vGetLightAlphas ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal *p_xLittleAlpha, MTH_tdxReal *p_xBigAlpha);
 
 short			GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight );
-void			GLI_vSetLightType (struct GLI_tdstLight_ *p_stLight ,long lNewType);
+void			GLI_vSetLightType (struct GLI_tdstLight_ *p_stLight ,int lNewType);
 
 void			GLI_xGetLightBackgroundColor ( struct GLI_tdstLight_ *p_stLight , struct GEO_tdstColor_ *p_stColor ) ;
 
@@ -82,11 +82,11 @@ extern void GLI_vResetTableOfActiveLightsForChar(char _cValue);
 
 void GLI_vSetLightActivityForChar(int iNum, unsigned char ucState);
 extern void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , struct GLI_tdstLight_ *p_stLight );
-extern void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop);
+extern void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned int lNbLightsToPop);
 extern void GLI_vClearListOfLightInViewport (struct GLD_tdstViewportAttributes_ *p_stVpt);
 ACP_tdxBool GLI_bDoesLightAffectBV( struct GLI_tdstLight_ * p_stLight, MTH3D_tdstVector * p_stCenter, MTH_tdxReal xRadius );
 extern void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
-extern void GLI_xCreateLight ( struct GLI_tdstLight_ **h_stLight , long lTypeOfThis ) ;
+extern void GLI_xCreateLight ( struct GLI_tdstLight_ **h_stLight , int lTypeOfThis ) ;
 extern void GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst,struct GLI_tdstLight_ *p_stLightSrc);
 extern void GLI_vStoreLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);
 extern void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight,SAI_tdeFlags eUserFlags);

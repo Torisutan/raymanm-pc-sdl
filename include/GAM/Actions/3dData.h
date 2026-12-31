@@ -71,14 +71,14 @@ typedef struct tdst3dData_
     unsigned char               ucFlagEndOfAnim;
 
 	CHN_tdxHandleToChannelArray hArrayOfChannels;
-    unsigned long               ulNumberOfChannels;
+    unsigned int                ulNumberOfChannels;
     CHN_tdxHandleToChannel      hFirstActiveChannel;
     struct tdstFrame3d_         stFrame3d;
 
     CHN_tdxHandleToMorphList    hMorphChannelList;
-    unsigned long               ulStartTime;
-    unsigned long               ulTimeDelay;
-    unsigned long               ulTimePreviousFrame;
+    unsigned int                ulStartTime;
+    unsigned int                ulTimeDelay;
+    unsigned int                ulTimePreviousFrame;
     short                       sLastFrame;
     unsigned char               bStateJustModified;
     unsigned char               bSkipCurrentFrame;
@@ -95,8 +95,8 @@ typedef struct tdst3dData_
     unsigned char               ucFrameRate;
     unsigned char               ucFlagModifState;
 
-	long lDrawMaskInit;
-	long lDrawMask;
+	int lDrawMaskInit;
+	int lDrawMask;
 
 #ifdef D_USE_LIPSYNC
 	tdxHandleOfLipsSynchroTable hLipsTable;
@@ -104,7 +104,7 @@ typedef struct tdst3dData_
     unsigned short              uwCurrentSynchroFrame;
 #endif
 
-	long lLastComputeFrame;
+	int lLastComputeFrame;
     MTH3D_tdstVector            stLastEventGlobalPosition;
     unsigned char               bAnimMatrixChanged;
     unsigned char               ucUserEventFlags;
@@ -156,10 +156,10 @@ extern void fn_v3dDataInitValueSAI(MS_tdxHandleTo3dData h_3dData);
 extern void fn_v3dDataSavedValueSAI(MS_tdxHandleTo3dData h_3dData);
 extern void fn_v3dDataFreeInitValueSAI(MS_tdxHandleTo3dData h_3dData);
 
-extern unsigned long fn_ul3dDataSizeOf();
+extern unsigned int fn_ul3dDataSizeOf();
 
 extern void fn_v3dDataSetFrameRate(MS_tdxHandleTo3dData h_3dData,unsigned char ucFrameRate);
-extern void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData,unsigned long _ulFactor100);
+extern void fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData,unsigned int _ulFactor100);
 
 extern int fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFlagIndex, MTH3D_tdstVector *_p_stPosition  );
 extern void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _ucFlagIndex, int _bSet, MTH3D_tdstVector *_p_stPosition );
@@ -305,12 +305,12 @@ void fn_v3dDataSetCurrentHieCouples(MS_tdxHandleTo3dData h_3dData,tdstCouple *_p
 	h_3dData->p_stCurrentHieCouples = _p_stCpl;
 }
 static __inline
-unsigned long fn_ul3dDataGetCurrentHieNbCouples(MS_tdxHandleTo3dData h_3dData)
+unsigned int fn_ul3dDataGetCurrentHieNbCouples(MS_tdxHandleTo3dData h_3dData)
 {
-	return((unsigned long)h_3dData->wCurrentHieNbCouples);
+	return((unsigned int)h_3dData->wCurrentHieNbCouples);
 }
 static __inline
-void fn_v3dDataSetCurrentHieNbCouples(MS_tdxHandleTo3dData h_3dData,unsigned long _ulNbCpl)
+void fn_v3dDataSetCurrentHieNbCouples(MS_tdxHandleTo3dData h_3dData,unsigned int _ulNbCpl)
 {
 	h_3dData->wCurrentHieNbCouples = (unsigned short)_ulNbCpl;
 }
@@ -352,10 +352,10 @@ void fn_v3dDataSetNextEvent(MS_tdxHandleTo3dData h_3dData,unsigned char ucNextEv
 static __inline
 void fn_v3dDataAddNextEvent(MS_tdxHandleTo3dData h_3dData,char _cNextEvent)
 {
-	h_3dData->ucNextEvent = (unsigned char)((long)(h_3dData->ucNextEvent)+(long)_cNextEvent);
+	h_3dData->ucNextEvent = (unsigned char)((int)(h_3dData->ucNextEvent)+(int)_cNextEvent);
 }
 static __inline
-void fn_v3dDataAllocateEventActivation(MS_tdxHandleTo3dData h_3dData,unsigned long ulNumber)
+void fn_v3dDataAllocateEventActivation(MS_tdxHandleTo3dData h_3dData,unsigned int ulNumber)
 {
 	h_3dData->d_ucEventActivation = ( unsigned char * )TMP_M_p_Malloc(sizeof( unsigned char ) * ulNumber );
 }
@@ -366,19 +366,19 @@ void fn_v3dDataFreeEventActivation(MS_tdxHandleTo3dData h_3dData)
 		TMP_M_Free(h_3dData->d_ucEventActivation );
 }
 static __inline
-void fn_v3dDataSetEventActivationByIndex(MS_tdxHandleTo3dData h_3dData,unsigned long ulIndex,unsigned char ucValue)
+void fn_v3dDataSetEventActivationByIndex(MS_tdxHandleTo3dData h_3dData,unsigned int ulIndex,unsigned char ucValue)
 {
 	h_3dData->d_ucEventActivation[ulIndex] = ucValue;
 }
 static __inline
-unsigned char fn_uc3dDataGetEventActivationByIndex(MS_tdxHandleTo3dData h_3dData,unsigned long ulIndex)
+unsigned char fn_uc3dDataGetEventActivationByIndex(MS_tdxHandleTo3dData h_3dData,unsigned int ulIndex)
 {
 	return(h_3dData->d_ucEventActivation[ulIndex]);
 }
 static __inline
-void fn_v3dDataAddEventActivationByIndex(MS_tdxHandleTo3dData h_3dData,unsigned long ulIndex,char _cValue)
+void fn_v3dDataAddEventActivationByIndex(MS_tdxHandleTo3dData h_3dData,unsigned int ulIndex,char _cValue)
 {
-	h_3dData->d_ucEventActivation[ulIndex] = (unsigned char)((long)(h_3dData->d_ucEventActivation[ulIndex])+(long)_cValue);
+	h_3dData->d_ucEventActivation[ulIndex] = (unsigned char)((int)(h_3dData->d_ucEventActivation[ulIndex])+(int)_cValue);
 }
 static __inline
 struct tdstFrame3d_ *fn_p_st3dDataGetCurrentFrame(MS_tdxHandleTo3dData h_3dData)
@@ -471,13 +471,13 @@ CHN_tdxHandleToMorphList fn_h3dDataGetMorphList(MS_tdxHandleTo3dData h_3dData)
 }
 
 static __inline
-unsigned long fn_ul3dDataGetNumberOfChannels(MS_tdxHandleTo3dData h_3dData)
+unsigned int fn_ul3dDataGetNumberOfChannels(MS_tdxHandleTo3dData h_3dData)
 {
 	return (h_3dData->ulNumberOfChannels);
 }
 
 static __inline
-void fn_v3dDataSetNumberOfChannels(MS_tdxHandleTo3dData h_3dData, unsigned long ulNum)
+void fn_v3dDataSetNumberOfChannels(MS_tdxHandleTo3dData h_3dData, unsigned int ulNum)
 {
 	h_3dData->ulNumberOfChannels = ulNum;
 }
@@ -501,13 +501,13 @@ CHN_tdxHandleToChannel fn_h3dDataGetFirstActiveChannel(MS_tdxHandleTo3dData h_3d
 }
 
 static __inline
-unsigned long fn_ul3dDataGetStartTime(MS_tdxHandleTo3dData h_3dData)
+unsigned int fn_ul3dDataGetStartTime(MS_tdxHandleTo3dData h_3dData)
 {
 	return (h_3dData->ulStartTime);
 }
 
 static __inline
-void fn_v3dDataSetStartTime(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
+void fn_v3dDataSetStartTime(MS_tdxHandleTo3dData h_3dData,unsigned int ulValue)
 {
 	h_3dData->ulStartTime=ulValue;
 }
@@ -525,25 +525,25 @@ void fn_v3dDataSetSkipCurrentFrame(MS_tdxHandleTo3dData h_3dData,int bValue)
 }
 
 static __inline
-unsigned long fn_ul3dDataGetTimeDelay(MS_tdxHandleTo3dData h_3dData)
+unsigned int fn_ul3dDataGetTimeDelay(MS_tdxHandleTo3dData h_3dData)
 {
 	return (h_3dData->ulTimeDelay);
 }
 
 static __inline
-void fn_v3dDataSetTimeDelay(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
+void fn_v3dDataSetTimeDelay(MS_tdxHandleTo3dData h_3dData,unsigned int ulValue)
 {
 	h_3dData->ulTimeDelay=ulValue;
 }
 
 static __inline
-unsigned long fn_ul3dDataGetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData)
+unsigned int fn_ul3dDataGetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData)
 {
 	return (h_3dData->ulTimePreviousFrame);
 }
 
 static __inline
-void fn_v3dDataSetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
+void fn_v3dDataSetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData,unsigned int ulValue)
 {
 	h_3dData->ulTimePreviousFrame=ulValue;
 }
@@ -693,13 +693,13 @@ MTH_tdxReal	*fn_p_x3dDataGetSHWHeightFromSO(HIE_tdxHandleToSuperObject _hSO)
 }
 
 static __inline
-void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,long _lDrawMask)
+void fn_v3dDataSetDrawMask(MS_tdxHandleTo3dData _h3dData,int _lDrawMask)
 {
 	_h3dData->lDrawMask = _lDrawMask;
 }
 
 static __inline
-long fn_l3dDataGetDrawMask(MS_tdxHandleTo3dData _h3dData)
+int fn_l3dDataGetDrawMask(MS_tdxHandleTo3dData _h3dData)
 {
 	return _h3dData->lDrawMask;
 }
@@ -777,7 +777,7 @@ int fn_l3dDataGetLastComputeEngineFrame(MS_tdxHandleTo3dData h_3dData)
 }
 
 static __inline
-void fn_v3dDataSetLastComputeEngineFrame(MS_tdxHandleTo3dData h_3dData,long lLastComputeFrame)
+void fn_v3dDataSetLastComputeEngineFrame(MS_tdxHandleTo3dData h_3dData,int lLastComputeFrame)
 {
 	h_3dData->lLastComputeFrame=lLastComputeFrame;
 }
@@ -811,15 +811,15 @@ unsigned short fn_uw3dDataGetMainBrainCounter(MS_tdxHandleTo3dData h_3dData)
 #endif
 
 struct HIE_tdstSuperObject_;
-long fn_bSubAnimRunning(struct HIE_tdstSuperObject_ *_hCharacter);
-long fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_ *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned long ulBitNumber);
-long fn_bTestSubAnim(struct HIE_tdstSuperObject_ *_hCharacter, unsigned long ulNumberOfSubAnim);
+int fn_bSubAnimRunning(struct HIE_tdstSuperObject_ *_hCharacter);
+int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_ *_hCharacter, unsigned int ulNumberOfSubAnim, unsigned int ulBitNumber);
+int fn_bTestSubAnim(struct HIE_tdstSuperObject_ *_hCharacter, unsigned int ulNumberOfSubAnim);
 
 struct HIE_tdstSuperObject_;
 void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor);
-void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_ *_hCharacter, unsigned long ulNumberOfSubAnim);
-void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_ *_hCharacter, unsigned long ulNumberOfSubAnim);
-void fn_vAddSubAnimation(struct HIE_tdstSuperObject_ *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned char bStop, unsigned long ulLoop);
-void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_ *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned long ulBitNumber, long bValue);
+void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_ *_hCharacter, unsigned int ulNumberOfSubAnim);
+void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_ *_hCharacter, unsigned int ulNumberOfSubAnim);
+void fn_vAddSubAnimation(struct HIE_tdstSuperObject_ *_hCharacter, unsigned int ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop);
+void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_ *_hCharacter, unsigned int ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
 
 #endif

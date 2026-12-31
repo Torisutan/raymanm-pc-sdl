@@ -18,7 +18,7 @@ typedef struct MGT_tdstMagnetModification_
     struct HIE_tdstSuperObject_   *h_SuperObject;
     char                         *d_cFieldBitsModifiedPoints;
     char                         *d_cFieldBitsInfluencedPoints;
-    unsigned long                *d_ulCurrentDuration;
+    unsigned int                 *d_ulCurrentDuration;
     ACP_tdxIndex                  xIndexOfActivatedMagnet;
     ACP_tdxBool                   bUsed;
 } MGT_tdstMagnetModification;

@@ -13,10 +13,10 @@ static void fn_vLoadBlockEvent(void *_p_vObject, MNC_tdxAddress _xAddress)
 
 static void fn_vFindBlockEvent(void *p_vObject)
 {
-    *(void **)p_vObject = SND_fn_pstGetBlockEventFromId((unsigned int)(unsigned long)*(void **)p_vObject);
+    *(void **)p_vObject = SND_fn_pstGetBlockEventFromId((unsigned int)(unsigned int)*(void **)p_vObject);
 }
 
-void SND_fn_vFindBlockEvents(long _lAreaId)
+void SND_fn_vFindBlockEvents(int _lAreaId)
 {
     MNC_fn_vForEachObject(_lAreaId, &SND_g_stLoadBlockEvent, fn_vFindBlockEvent);
 }

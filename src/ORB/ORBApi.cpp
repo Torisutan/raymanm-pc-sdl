@@ -24,67 +24,67 @@ extern "C" void ORB_fn_vMenuDestroy(void)
 }
 
 /* 0x0054F820 */
-extern "C" void ORB_fn_vMenuAddPage(long lId, long lBackPage)
+extern "C" void ORB_fn_vMenuAddPage(int lId, int lBackPage)
 {
     ORB_g_poMenu->fn_bAddPage(lId, lBackPage);
 }
 
 /* 0x0054F840 */
-extern "C" void ORB_fn_vMenuRemovePage(long lId)
+extern "C" void ORB_fn_vMenuRemovePage(int lId)
 {
     ORB_g_poMenu->fn_bRemovePage(lId);
 }
 
 /* 0x0054F860 */
-extern "C" void ORB_fn_vMenuAddWindow(long lId)
+extern "C" void ORB_fn_vMenuAddWindow(int lId)
 {
     ORB_g_poMenu->fn_bAddWindow(lId);
 }
 
 /* 0x0054F880 */
-extern "C" void ORB_fn_vMenuRemoveWindow(long lId)
+extern "C" void ORB_fn_vMenuRemoveWindow(int lId)
 {
     ORB_g_poMenu->fn_bRemoveWindow(lId);
 }
 
 /* 0x0054F8A0 */
-extern "C" void ORB_fn_vMenuSetCurrentPage(long lId)
+extern "C" void ORB_fn_vMenuSetCurrentPage(int lId)
 {
     ORB_g_poMenu->fn_bSetCurrentPage(lId);
 }
 
 /* 0x0054F8C0 */
-extern "C" void ORB_fn_vMenuSetCurrentWindow(long lId)
+extern "C" void ORB_fn_vMenuSetCurrentWindow(int lId)
 {
     ORB_g_poMenu->fn_bSetCurrentWindow(lId);
 }
 
 /* 0x0054F8E0 */
-extern "C" void ORB_fn_vMenuSetCurrentOrbit(long lId)
+extern "C" void ORB_fn_vMenuSetCurrentOrbit(int lId)
 {
     ORB_g_poMenu->fn_bSetCurrentOrbit(lId);
 }
 
 /* 0x0054F900 */
-extern "C" void ORB_fn_vMenuSetCurrentDisc(long lId)
+extern "C" void ORB_fn_vMenuSetCurrentDisc(int lId)
 {
     ORB_g_poMenu->fn_bSetCurrentDisc(lId);
 }
 
 /* 0x0054F920 */
-extern "C" void ORB_fn_vMenuSetCurrentButtonSet(long lId)
+extern "C" void ORB_fn_vMenuSetCurrentButtonSet(int lId)
 {
     ORB_g_poMenu->fn_bSetCurrentButtonSet(lId);
 }
 
 /* 0x0054F940 */
-extern "C" void ORB_fn_vMenuSetCurrentButton(long lId)
+extern "C" void ORB_fn_vMenuSetCurrentButton(int lId)
 {
     ORB_g_poMenu->fn_bSetCurrentButton(lId);
 }
 
 /* 0x0054F960 */
-extern "C" long ORB_fn_lMenuGetCurrentPage(void)
+extern "C" int ORB_fn_lMenuGetCurrentPage(void)
 {
     CORBPage *po_Element = ORB_g_poMenu->m_poPage;
 
@@ -92,7 +92,7 @@ extern "C" long ORB_fn_lMenuGetCurrentPage(void)
 }
 
 /* 0x0054F980 */
-extern "C" long ORB_fn_lMenuGetCurrentWindow(void)
+extern "C" int ORB_fn_lMenuGetCurrentWindow(void)
 {
     CORBWindow *po_Element = ORB_g_poMenu->m_poWindow;
 
@@ -100,7 +100,7 @@ extern "C" long ORB_fn_lMenuGetCurrentWindow(void)
 }
 
 /* 0x0054F9A0 */
-extern "C" long ORB_fn_lMenuGetCurrentOrbit(void)
+extern "C" int ORB_fn_lMenuGetCurrentOrbit(void)
 {
     CORBOrbit *po_Element = ORB_g_poMenu->m_poOrbit;
 
@@ -108,7 +108,7 @@ extern "C" long ORB_fn_lMenuGetCurrentOrbit(void)
 }
 
 /* 0x0054F9C0 */
-extern "C" long ORB_fn_lMenuGetCurrentDisc(void)
+extern "C" int ORB_fn_lMenuGetCurrentDisc(void)
 {
     CORBDisc *po_Element = ORB_g_poMenu->m_poDisc;
 
@@ -116,7 +116,7 @@ extern "C" long ORB_fn_lMenuGetCurrentDisc(void)
 }
 
 /* 0x0054F9E0 */
-extern "C" long ORB_fn_lMenuGetCurrentButtonSet(void)
+extern "C" int ORB_fn_lMenuGetCurrentButtonSet(void)
 {
     CORBButtonSet *po_Element = ORB_g_poMenu->m_poButtonSet;
 
@@ -124,7 +124,7 @@ extern "C" long ORB_fn_lMenuGetCurrentButtonSet(void)
 }
 
 /* 0x0054FA00 */
-extern "C" long ORB_fn_lMenuGetCurrentButton(void)
+extern "C" int ORB_fn_lMenuGetCurrentButton(void)
 {
     CORBButton *po_Element = ORB_g_poMenu->m_poButton;
 
@@ -132,7 +132,7 @@ extern "C" long ORB_fn_lMenuGetCurrentButton(void)
 }
 
 /* 0x0054FA20 */
-extern "C" long ORB_fn_lMenuGetFirstWindow(void)
+extern "C" int ORB_fn_lMenuGetFirstWindow(void)
 {
     CORBWindow *po_Element = ORB_g_poMenu->fn_poGetFirstWindow();
 
@@ -140,7 +140,7 @@ extern "C" long ORB_fn_lMenuGetFirstWindow(void)
 }
 
 /* 0x0054FA40 */
-extern "C" long ORB_fn_lMenuGetNextWindow(void)
+extern "C" int ORB_fn_lMenuGetNextWindow(void)
 {
     CORBWindow *po_Element = ORB_g_poMenu->fn_poGetNextWindow();
 
@@ -148,7 +148,7 @@ extern "C" long ORB_fn_lMenuGetNextWindow(void)
 }
 
 /* 0x0054FA60 */
-extern "C" long ORB_fn_lMenuGetPreviousWindow(void)
+extern "C" int ORB_fn_lMenuGetPreviousWindow(void)
 {
     CORBWindow *po_Element = ORB_g_poMenu->fn_poGetPreviousWindow();
 
@@ -156,7 +156,7 @@ extern "C" long ORB_fn_lMenuGetPreviousWindow(void)
 }
 
 /* 0x0054FA80 */
-extern "C" long ORB_fn_lMenuGetLastWindow(void)
+extern "C" int ORB_fn_lMenuGetLastWindow(void)
 {
     CORBWindow *po_Element = ORB_g_poMenu->fn_poGetLastWindow();
 
@@ -164,25 +164,25 @@ extern "C" long ORB_fn_lMenuGetLastWindow(void)
 }
 
 /* 0x0054FAA0 */
-extern "C" long ORB_fn_lMenuGetNumberOfWindows(void)
+extern "C" int ORB_fn_lMenuGetNumberOfWindows(void)
 {
     return ORB_g_poMenu->m_oWindows.size();
 }
 
 /* 0x0054FAB0 */
-extern "C" void ORB_fn_vPageAddOrbit(long lId)
+extern "C" void ORB_fn_vPageAddOrbit(int lId)
 {
     ORB_g_poMenu->fn_bAddOrbit(lId);
 }
 
 /* 0x0054FAD0 */
-extern "C" void ORB_fn_vMenuRemoveOrbit(long lId)
+extern "C" void ORB_fn_vMenuRemoveOrbit(int lId)
 {
     ORB_g_poMenu->fn_bRemoveOrbit(lId);
 }
 
 /* 0x0054FAF0 */
-extern "C" long ORB_fn_lPageGetOrbit(void)
+extern "C" int ORB_fn_lPageGetOrbit(void)
 {
     CORBOrbit *po_Element = ORB_g_poMenu->m_poPage->m_poOrbit;
 
@@ -190,7 +190,7 @@ extern "C" long ORB_fn_lPageGetOrbit(void)
 }
 
 /* 0x0054FB10 */
-extern "C" long ORB_fn_lPageGetBackPage(void)
+extern "C" int ORB_fn_lPageGetBackPage(void)
 {
     return ORB_g_poMenu->m_poPage->m_lBackPage;
 }
@@ -208,25 +208,25 @@ extern "C" void ORB_fn_vWindowResetStatusFlag(unsigned char ucFlag)
 }
 
 /* 0x0054FB60 */
-extern "C" long ORB_fn_lWindowGetStatus(void)
+extern "C" int ORB_fn_lWindowGetStatus(void)
 {
     return ORB_g_poMenu->m_poWindow->m_ucStatus;
 }
 
 /* 0x0054FB70 */
-extern "C" void ORB_fn_vOrbitAddDisc(long lId)
+extern "C" void ORB_fn_vOrbitAddDisc(int lId)
 {
     ORB_g_poMenu->fn_bAddDisc(lId);
 }
 
 /* 0x0054FB90 */
-extern "C" void ORB_fn_vMenuRemoveDisc(long lId)
+extern "C" void ORB_fn_vMenuRemoveDisc(int lId)
 {
     ORB_g_poMenu->fn_bRemoveDisc(lId);
 }
 
 /* 0x0054FBB0 */
-extern "C" long ORB_fn_lOrbitGetFirstDisc(void)
+extern "C" int ORB_fn_lOrbitGetFirstDisc(void)
 {
     CORBDisc *po_Element = ORB_g_poMenu->m_poOrbit->fn_poGetFirstDisc();
 
@@ -234,7 +234,7 @@ extern "C" long ORB_fn_lOrbitGetFirstDisc(void)
 }
 
 /* 0x0054FBD0 */
-extern "C" long ORB_fn_lOrbitGetNextDisc(void)
+extern "C" int ORB_fn_lOrbitGetNextDisc(void)
 {
     CORBDisc *po_Element = ORB_g_poMenu->m_poOrbit->fn_poGetNextDisc();
 
@@ -242,7 +242,7 @@ extern "C" long ORB_fn_lOrbitGetNextDisc(void)
 }
 
 /* 0x0054FBF0 */
-extern "C" long ORB_fn_lOrbitGetPreviousDisc(void)
+extern "C" int ORB_fn_lOrbitGetPreviousDisc(void)
 {
     CORBDisc *po_Element = ORB_g_poMenu->m_poOrbit->fn_poGetPreviousDisc();
 
@@ -250,7 +250,7 @@ extern "C" long ORB_fn_lOrbitGetPreviousDisc(void)
 }
 
 /* 0x0054FC10 */
-extern "C" long ORB_fn_lOrbitGetLastDisc(void)
+extern "C" int ORB_fn_lOrbitGetLastDisc(void)
 {
     CORBDisc *po_Element = ORB_g_poMenu->m_poOrbit->fn_poGetLastDisc();
 
@@ -258,7 +258,7 @@ extern "C" long ORB_fn_lOrbitGetLastDisc(void)
 }
 
 /* 0x0054FC30 */
-extern "C" long ORB_fn_lOrbitGetCurrentDisc(void)
+extern "C" int ORB_fn_lOrbitGetCurrentDisc(void)
 {
     CORBDisc *po_Element = ORB_g_poMenu->m_poOrbit->fn_poGetCurrentDisc();
 
@@ -266,7 +266,7 @@ extern "C" long ORB_fn_lOrbitGetCurrentDisc(void)
 }
 
 /* 0x0054FC50 */
-extern "C" long ORB_fn_lOrbitGetNumberOfDiscs(void)
+extern "C" int ORB_fn_lOrbitGetNumberOfDiscs(void)
 {
     CORBOrbit *po_Orbit = ORB_g_poMenu->m_poOrbit;
 
@@ -274,19 +274,19 @@ extern "C" long ORB_fn_lOrbitGetNumberOfDiscs(void)
 }
 
 /* 0x0054FC70 */
-extern "C" void ORB_fn_vDiscAddButtonSet(long lId)
+extern "C" void ORB_fn_vDiscAddButtonSet(int lId)
 {
     ORB_g_poMenu->fn_bAddButtonSet(lId);
 }
 
 /* 0x0054FC90 */
-extern "C" void ORB_fn_vMenuRemoveButtonSet(long lId)
+extern "C" void ORB_fn_vMenuRemoveButtonSet(int lId)
 {
     ORB_g_poMenu->fn_bRemoveButtonSet(lId);
 }
 
 /* 0x0054FCB0 */
-extern "C" long ORB_fn_lDiscGetFirstButtonSet(void)
+extern "C" int ORB_fn_lDiscGetFirstButtonSet(void)
 {
     CORBButtonSet *po_Element = ORB_g_poMenu->m_poDisc->fn_poGetFirstButtonSet();
 
@@ -294,7 +294,7 @@ extern "C" long ORB_fn_lDiscGetFirstButtonSet(void)
 }
 
 /* 0x0054FCD0 */
-extern "C" long ORB_fn_lDiscGetNextButtonSet(void)
+extern "C" int ORB_fn_lDiscGetNextButtonSet(void)
 {
     CORBButtonSet *po_Element = ORB_g_poMenu->m_poDisc->fn_poGetNextButtonSet();
 
@@ -302,7 +302,7 @@ extern "C" long ORB_fn_lDiscGetNextButtonSet(void)
 }
 
 /* 0x0054FCF0 */
-extern "C" long ORB_fn_lDiscGetPreviousButtonSet(void)
+extern "C" int ORB_fn_lDiscGetPreviousButtonSet(void)
 {
     CORBButtonSet *po_Element = ORB_g_poMenu->m_poDisc->fn_poGetPreviousButtonSet();
 
@@ -310,7 +310,7 @@ extern "C" long ORB_fn_lDiscGetPreviousButtonSet(void)
 }
 
 /* 0x0054FD10 */
-extern "C" long ORB_fn_lDiscGetLastButtonSet(void)
+extern "C" int ORB_fn_lDiscGetLastButtonSet(void)
 {
     CORBButtonSet *po_Element = ORB_g_poMenu->m_poDisc->fn_poGetLastButtonSet();
 
@@ -318,7 +318,7 @@ extern "C" long ORB_fn_lDiscGetLastButtonSet(void)
 }
 
 /* 0x0054FD30 */
-extern "C" long ORB_fn_lDiscGetCurrentButtonSet(void)
+extern "C" int ORB_fn_lDiscGetCurrentButtonSet(void)
 {
     CORBButtonSet *po_Element = ORB_g_poMenu->m_poDisc->fn_poGetCurrentButtonSet();
 
@@ -326,25 +326,25 @@ extern "C" long ORB_fn_lDiscGetCurrentButtonSet(void)
 }
 
 /* 0x0054FD50 */
-extern "C" long ORB_fn_lDiscGetNumberOfButtonSets(void)
+extern "C" int ORB_fn_lDiscGetNumberOfButtonSets(void)
 {
     return ORB_g_poMenu->m_poDisc->m_oButtonSets.size();
 }
 
 /* 0x0054FD70 */
-extern "C" bool ORB_fn_bButtonSetAddButton(long lId)
+extern "C" bool ORB_fn_bButtonSetAddButton(int lId)
 {
     return ORB_g_poMenu->fn_bAddButton(lId);
 }
 
 /* 0x0054FD90 */
-extern "C" void ORB_fn_vMenuRemoveButton(long lId)
+extern "C" void ORB_fn_vMenuRemoveButton(int lId)
 {
     ORB_g_poMenu->fn_bRemoveButton(lId);
 }
 
 /* 0x0054FDB0 */
-extern "C" long ORB_fn_lButtonSetGetFirstButton(void)
+extern "C" int ORB_fn_lButtonSetGetFirstButton(void)
 {
     CORBButton *po_Element = ORB_g_poMenu->m_poButtonSet->fn_poGetFirstButton();
 
@@ -352,7 +352,7 @@ extern "C" long ORB_fn_lButtonSetGetFirstButton(void)
 }
 
 /* 0x0054FDD0 */
-extern "C" long ORB_fn_lButtonSetGetNextButton(void)
+extern "C" int ORB_fn_lButtonSetGetNextButton(void)
 {
     CORBButton *po_Element = ORB_g_poMenu->m_poButtonSet->fn_poGetNextButton();
 
@@ -360,7 +360,7 @@ extern "C" long ORB_fn_lButtonSetGetNextButton(void)
 }
 
 /* 0x0054FDF0 */
-extern "C" long ORB_fn_lButtonSetGetPreviousButton(void)
+extern "C" int ORB_fn_lButtonSetGetPreviousButton(void)
 {
     CORBButton *po_Element = ORB_g_poMenu->m_poButtonSet->fn_poGetPreviousButton();
 
@@ -368,7 +368,7 @@ extern "C" long ORB_fn_lButtonSetGetPreviousButton(void)
 }
 
 /* 0x0054FE10 */
-extern "C" long ORB_fn_lButtonSetGetLastButton(void)
+extern "C" int ORB_fn_lButtonSetGetLastButton(void)
 {
     CORBButton *po_Element = ORB_g_poMenu->m_poButtonSet->fn_poGetLastButton();
 
@@ -376,7 +376,7 @@ extern "C" long ORB_fn_lButtonSetGetLastButton(void)
 }
 
 /* 0x0054FE30 */
-extern "C" long ORB_fn_lButtonSetGetCurrentButton(void)
+extern "C" int ORB_fn_lButtonSetGetCurrentButton(void)
 {
     CORBButton *po_Element = ORB_g_poMenu->m_poButtonSet->fn_poGetCurrentButton();
 
@@ -384,7 +384,7 @@ extern "C" long ORB_fn_lButtonSetGetCurrentButton(void)
 }
 
 /* 0x0054FE50 */
-extern "C" long ORB_fn_lButtonSetGetNumberOfButtons(void)
+extern "C" int ORB_fn_lButtonSetGetNumberOfButtons(void)
 {
     return ORB_g_poMenu->m_poButtonSet->m_oButtons.size();
 }
@@ -412,7 +412,7 @@ extern "C" void ORB_fn_vPageSetData(char *szName, void *hCamera, void *hTarget, 
 }
 
 /* 0x0054FF00 */
-extern "C" void ORB_fn_vOrbitSetData(long lData, float xData)
+extern "C" void ORB_fn_vOrbitSetData(int lData, float xData)
 {
     ORB_g_poMenu->m_poOrbit->m_lData = lData;
     ORB_g_poMenu->m_poOrbit->m_xData = xData;
@@ -433,7 +433,7 @@ extern "C" void ORB_fn_vDiscSetData(char *szName, HIE_tdxHandleToSuperObject hSk
 }
 
 /* 0x0054FFA0 */
-extern "C" bool ORB_fn_bDiscSetCenterButtonData(long lId, char *szName, char *szDescription, long lType, long lData, void *hIcon, void *hInactiveIcon, float xIconSize)
+extern "C" bool ORB_fn_bDiscSetCenterButtonData(int lId, char *szName, char *szDescription, int lType, int lData, void *hIcon, void *hInactiveIcon, float xIconSize)
 {
     if (ORB_g_poMenu->fn_bAddCenterButton(lId))
     {
@@ -450,7 +450,7 @@ extern "C" bool ORB_fn_bDiscSetCenterButtonData(long lId, char *szName, char *sz
 }
 
 /* 0x00550050 */
-extern "C" void ORB_fn_vButtonSetData(char *szName, char *szDescription, long lType, float xWeight, long lData)
+extern "C" void ORB_fn_vButtonSetData(char *szName, char *szDescription, int lType, float xWeight, int lData)
 {
     ORB_g_poMenu->m_poButton->m_szName = szName;
     ORB_g_poMenu->m_poButton->m_szDescription = szDescription;
@@ -562,7 +562,7 @@ extern "C" void ORB_fn_vPageUpdate(void)
 void *ORB_fn_hGetButtonMaterial(CORBButton *po_Button)
 {
     void *a4_hMaterial[4];
-    long  lNb;
+    int   lNb;
 
     if (po_Button->m_ucStatus == 0x20 || po_Button->m_ucStatus == 0x21)
         return ORB_g_poMenu->m_hPointed;
@@ -629,8 +629,8 @@ extern "C" void ORB_fn_vDiscDisplay(MTH3D_tdstVector *p_stCenter, MTH3D_tdstVect
     MTH3D_tdstVector                           a53_stPoint[53];
     MTH3D_tdstVector                           a108_stIcon[108];
     void                                      *p_vMaterial;
-    long                                       l;
-    long                                       lIcon;
+    int                                        l;
+    int                                        lIcon;
 
     ORB_g_poMenu->m_ulFrame++;
     for (l = 0; l < 53; l++)
@@ -723,7 +723,7 @@ extern "C" void ORB_fn_vDiscDisplay(MTH3D_tdstVector *p_stCenter, MTH3D_tdstVect
 }
 
 /* 0x00550AB0 */
-CORBButton *ORB_fn_poFindButton(long lX, long lY)
+CORBButton *ORB_fn_poFindButton(int lX, int lY)
 {
     CORBDisc *po_Disc = ORB_g_poMenu->m_poDisc;
     double            xAngle;
@@ -776,7 +776,7 @@ void ORB_fn_vResetOtherButtonsStatusFlag(CORBButton *po_Button, unsigned char uc
 }
 
 /* 0x00550C10 */
-extern "C" void ORB_fn_vDiscChangePointedButtonStatus(long lX, long lY, unsigned char ucFlags)
+extern "C" void ORB_fn_vDiscChangePointedButtonStatus(int lX, int lY, unsigned char ucFlags)
 {
     CORBButton *po_Button = ORB_fn_poFindButton(lX, lY);
 
@@ -831,7 +831,7 @@ extern "C" void ORB_fn_vDiscChangePointedButtonStatus(long lX, long lY, unsigned
 }
 
 /* 0x00550D10 */
-extern "C" void ORB_fn_vMenuSetButtonModifiers(void *hPointed, void *hSelected, void *hSelectedPointed, long lModifier4, long lModifier5)
+extern "C" void ORB_fn_vMenuSetButtonModifiers(void *hPointed, void *hSelected, void *hSelectedPointed, int lModifier4, int lModifier5)
 {
     ORB_g_poMenu->m_hPointed = hPointed;
     ORB_g_poMenu->m_hSelected = hSelected;
@@ -864,25 +864,25 @@ extern "C" double ORB_fn_xButtonSetGetStartAngle(void)
 }
 
 /* 0x00550E00 */
-extern "C" long ORB_fn_lButtonGetStatus(void)
+extern "C" int ORB_fn_lButtonGetStatus(void)
 {
     return ORB_g_poMenu->m_poButton->m_ucStatus;
 }
 
 /* 0x00550E10 */
-extern "C" long ORB_fn_lButtonGetType(void)
+extern "C" int ORB_fn_lButtonGetType(void)
 {
     return ORB_g_poMenu->m_poButton->m_lType;
 }
 
 /* 0x00550E20 */
-extern "C" long ORB_fn_lButtonGetFather(void)
+extern "C" int ORB_fn_lButtonGetFather(void)
 {
     return ORB_g_poMenu->m_poButton->m_lButtonSet;
 }
 
 /* 0x00550E30 */
-extern "C" long ORB_fn_lButtonGetData(void)
+extern "C" int ORB_fn_lButtonGetData(void)
 {
     return ORB_g_poMenu->m_poButton->m_lData;
 }
@@ -899,7 +899,7 @@ extern "C" MTH3D_tdstVector *ORB_fn_p_stButtonGetIconBasePoint(void)
 }
 
 /* 0x00550E50 */
-extern "C" long ORB_fn_lButtonGetStatusFlag(unsigned char ucFlag)
+extern "C" int ORB_fn_lButtonGetStatusFlag(unsigned char ucFlag)
 {
     return (ORB_g_poMenu->m_poButton->m_ucStatus & ucFlag) != 0;
 }

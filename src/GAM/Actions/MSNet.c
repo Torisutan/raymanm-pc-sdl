@@ -8,7 +8,7 @@
 #define C_MSNet_SAIInitFlags ((unsigned short)0x0032)
 
 /* 0x00443990 */
-unsigned long fn_ulNetSizeOf(void)
+unsigned int fn_ulNetSizeOf(void)
 {
     return sizeof(tdstMSNet);
 }
@@ -36,7 +36,7 @@ void fn_vNetFree(struct tdstEngineObject_ *p_stObject)
 /* 0x00443A30 */
 void fn_vNetInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    switch ((long)eObjectInit)
+    switch ((int)eObjectInit)
     {
     case 1:
         fn_vNetInitValueSAI(p_stObject->h_Net);
@@ -58,7 +58,7 @@ void fn_vNetCopyClone(struct tdstEngineObject_ *p_stObjectDest, struct tdstEngin
 }
 
 /* 0x00443B30 */
-long fn_lNetDeleteSlot(struct tdstEngineObject_ *p_stObject, unsigned long ulRank)
+int fn_lNetDeleteSlot(struct tdstEngineObject_ *p_stObject, unsigned int ulRank)
 {
     if (p_stObject->h_Net->p_vSharedSlot != NULL)
     {

@@ -68,7 +68,7 @@ typedef struct PLD_tdstLinksOfSuperObject_
 PLD_tdstLinksOfSuperObject *g_a_LinksOfSuperObjectInFix;
 
 /* 0x0042A3F0 */
-MNC_tdxAddress PLD_fn_xLoadArea(long lType, char *szName)
+MNC_tdxAddress PLD_fn_xLoadArea(int lType, char *szName)
 {
     char *szFile;
 
@@ -95,25 +95,25 @@ char *PLD_fn_szGetActorBankName(unsigned char ucId)
 typedef struct FIL_tdstFoundFile_
 {
     struct FIL_tdstFoundFile_ *p_stNext;
-    long lNotUsed4;
-    long lNotUsed8;
+    int lNotUsed4;
+    int lNotUsed8;
     char *szName;
 } FIL_tdstFoundFile;
 
 typedef struct _tdstFixInfo_
 {
-    unsigned long ulNbObject;
+    unsigned int ulNbObject;
     struct tdstEngineObject_ *a20_stObjects[20];
 } _tdstFixInfo;
 
 extern _tdstFixInfo g_stFixInfo;
 extern VID_tdstGeneral VID_g_stGeneralVideos;
 
-extern long GAM_g_lNbLoadedLevels;
+extern int GAM_g_lNbLoadedLevels;
 extern unsigned char g_bFrozenWhenStart;
 extern unsigned char IPO_g_ucNumberOfRLITables;
-extern long COL_g_lMaxNumberOfTaggedFaces;
-extern unsigned long GLI_g_ulNbGeometricObjects;
+extern int COL_g_lMaxNumberOfTaggedFaces;
+extern unsigned int GLI_g_ulNbGeometricObjects;
 extern void **GLI_g_d_hGeometricObjects;
 extern void **GLI_g_d_hRadiositiesOfGeometricObjects;
 extern void *g_hDemoSOList;
@@ -133,20 +133,20 @@ extern void *g_hDemoSOList;
     xAddress += _stLoader.ulSizeInFile
 
 /* the last key has the number 0xFFFF */
-static long PLD_fn_lNumberOfKeys(MNC_tdxAddress xKey)
+static int PLD_fn_lNumberOfKeys(MNC_tdxAddress xKey)
 {
-    long lNumber = 0;
+    int lNumber = 0;
 
     while (xKey != 0 && MNC_fn_uwRead(xKey + IPT_g_stLoadKeyAndPadDefine.ulSizeInFile * lNumber++) != 0xFFFF)
         ;
     return lNumber;
 }
 
-static void PLD_fn_vLoadPointers(void *p_vList, MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, unsigned long ulNumber)
+static void PLD_fn_vLoadPointers(void *p_vList, MNC_tdxAddress xAddress, const MNC_tdstLoader *p_stLoader, unsigned int ulNumber)
 {
     MNC_tdxAddress xList = MNC_fn_xLoadPointers(p_vList, xAddress, ulNumber);
     char **p_p_cList;
-    unsigned long i;
+    unsigned int i;
 
     memcpy(&p_p_cList, p_vList, sizeof(p_p_cList));
     for (i = 0; xList != 0 && i < ulNumber; i++)
@@ -186,10 +186,10 @@ void PLD_fn_vLoadFix(void)
 {
     MNC_tdxAddress xAddress;
     unsigned char ucLength;
-    unsigned long i;
-    unsigned long ulNbTextures;
-    unsigned long ulClass;
-    unsigned long ulRandomIndex;
+    unsigned int i;
+    unsigned int ulNbTextures;
+    unsigned int ulClass;
+    unsigned int ulRandomIndex;
     FIL_tdstFoundFile *p_stFile;
     HIE_tdstSuperObject *hSuperObject;
     char *p_cName;
@@ -240,7 +240,7 @@ void PLD_fn_vLoadFix(void)
     xAddress += 4 - (xAddress & 3);
     g_stEngineStructure.ucNbLanguages = MNC_fn_ucRead(xAddress);
     xAddress += 4;
-    PLD_M_vLoad(g_stEngineStructure.p_stLanguageTable, &MNC_g_stLoadBytes, g_stEngineStructure.ucNbLanguages * (long)sizeof(tdstLanguageStructure));
+    PLD_M_vLoad(g_stEngineStructure.p_stLanguageTable, &MNC_g_stLoadBytes, g_stEngineStructure.ucNbLanguages * (int)sizeof(tdstLanguageStructure));
     PLD_M_ulRead(ulNbTextures);
     for (i = 0; i < ulNbTextures; i++)
     {
@@ -277,7 +277,7 @@ void PLD_fn_vLoadFix(void)
         PLD_fn_vReadFont(&g_ListOfFonts[i], xAddress);
         xAddress += 0x12B2;
     }
-    xAddress = (xAddress + 3) & ~3UL;
+    xAddress = (xAddress + 3) & ~3U;
     for (i = 0; i < g_ucNbFontBitmap; i++)
     {
         PLD_M_vLoad(g_TabBitmapFont[i].p_TextureData, &GLI_g_stLoadTexture, 1);
@@ -363,11 +363,11 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     MNC_tdxAddress xAlways;
     char szAnimName[32];
     char szBankName[1024];
-    unsigned long i;
-    unsigned long ulClass;
-    unsigned long ulTempMemSize;
-    unsigned long ulNbTextures;
-    unsigned long ulMapSoundEventId;
+    unsigned int i;
+    unsigned int ulClass;
+    unsigned int ulTempMemSize;
+    unsigned int ulNbTextures;
+    unsigned int ulMapSoundEventId;
     unsigned char ucId;
     struct tdstFamilyList_ *hFamily;
     HIE_tdstSuperObject *hSuperObject;
@@ -417,12 +417,12 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     VIG_g_stActualVignette.a_xCornerBlend[3][1] = 12.0f / 255.0f;
     VIG_g_stActualVignette.a_xCornerBlend[3][2] = 32.0f / 255.0f;
     VIG_g_stActualVignette.a_xCornerBlend[3][3] = 10.0f / 255.0f;
-    VIG_g_stActualVignette.ulBarXStart = 20 * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 640;
-    VIG_g_stActualVignette.ulBarYStart = 20 * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 480;
-    VIG_g_stActualVignette.ulBarXEnd = 620 * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 640;
+    VIG_g_stActualVignette.ulBarXStart = 20 * (unsigned int)VIG_g_stActualVignette.lBufferDimC / 640;
+    VIG_g_stActualVignette.ulBarYStart = 20 * (unsigned int)VIG_g_stActualVignette.lBufferDim8 / 480;
+    VIG_g_stActualVignette.ulBarXEnd = 620 * (unsigned int)VIG_g_stActualVignette.lBufferDimC / 640;
     VIG_g_stActualVignette.ulProgressBarLastPos = 0;
     VIG_g_stActualVignette.ulProgressBarCurPos = 0;
-    VIG_g_stActualVignette.ulBarYEnd = 27 * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 480;
+    VIG_g_stActualVignette.ulBarYEnd = 27 * (unsigned int)VIG_g_stActualVignette.lBufferDim8 / 480;
     VIG_g_stActualVignette.ulProgressBarDivisor = 3;
     VIG_g_stActualVignette.ulProgressBarAccum = 0;
     VIG_fn_vAddBarToVignette();
@@ -553,7 +553,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         }
     }
     SND_fn_vFinishLoad("GAME");
-    g_stBeginMapSoundEvent.Id = (unsigned long)SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
+    g_stBeginMapSoundEvent.Id = (unsigned int)SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
     g_bBeginMapSoundEventFlag = g_stBeginMapSoundEvent.Id != 0;
     SND_fn_vFindBlockEvents(1);
     VIG_fn_vAddToProgressBar(1);

@@ -42,37 +42,37 @@ typedef struct GLI_tdstDeviceMaterial_
 
 typedef struct GLI_tdstRenderStates_
 {
-    long  lSrcBlend;
-    long  lDstBlend;
-    long  lCullMode;
-    unsigned long ulAmbientColor;
+    int   lSrcBlend;
+    int   lDstBlend;
+    int   lCullMode;
+    unsigned int ulAmbientColor;
     float xFogStart;
     float xFogEnd;
-    unsigned long ulFogColor;
-    long  lFog;
-    long  lAlphaTest;                   /* leaves out what has less than 192 */
-    long  lAlphaBlend;
-    long  lLighting;
-    long  lZWriteEnable;
+    unsigned int ulFogColor;
+    int   lFog;
+    int   lAlphaTest;                   /* leaves out what has less than 192 */
+    int   lAlphaBlend;
+    int   lLighting;
+    int   lZWriteEnable;
     /* what retail set without remembering it */
-    long  lZTest;
-    long  lZFunc;
-    long  lNormalizeNormals;
-    long  lMipFilter;                   /* of the first stage; the second has none */
+    int   lZTest;
+    int   lZFunc;
+    int   lNormalizeNormals;
+    int   lMipFilter;                   /* of the first stage; the second has none */
     GLI_tdstDrawMatrix  stWorld;
     GLI_tdstDrawMatrix  stView;
     GLI_tdstDrawMatrix  stProjection;
-    long                lNbLights;
+    int                 lNbLights;
     GLI_tdstDeviceLight a8_stLight[8];
 } GLI_tdstRenderStates;
 
 typedef struct GLI_tdstTextureStage_
 {
-    long            lColorOp, lColorArg1, lColorArg2;
-    long            lAlphaOp, lAlphaArg1, lAlphaArg2;
-    long            lAddressU, lAddressV;
-    long            lTransform;         /* the coordinates go through stMatrix */
-    long            lCoordinate;        /* number of the set in the vertex, or GLI_C_lCameraNormal */
+    int             lColorOp, lColorArg1, lColorArg2;
+    int             lAlphaOp, lAlphaArg1, lAlphaArg2;
+    int             lAddressU, lAddressV;
+    int             lTransform;         /* the coordinates go through stMatrix */
+    int             lCoordinate;        /* number of the set in the vertex, or GLI_C_lCameraNormal */
     GLI_tdstDrawMatrix stMatrix;
     void           *p_vTexture;
 } GLI_tdstTextureStage;
@@ -81,16 +81,16 @@ typedef struct GLI_tdstTextureStage_
  * vertices and colours: these belong to the one with lFirstVertex 0 */
 typedef struct GLI_tdstElementBuffers_
 {
-    unsigned long   ulCoefChangeCounter;
-    unsigned long   ulLightMapUVSet;
+    unsigned int    ulCoefChangeCounter;
+    unsigned int    ulLightMapUVSet;
     float          *d_xVertex;
-    unsigned long  *a5_d_ulColor[5];    /* per layer: colours in the place of those in the vertex, or NULL */
-    long            lNbVertices;
-    unsigned long   ulVertexSize;
-    unsigned long   ulVertexFormat;     /* 0x12: position and normal, 0x40: colour, 0x100 for each set of coordinates */
+    unsigned int   *a5_d_ulColor[5];    /* per layer: colours in the place of those in the vertex, or NULL */
+    int             lNbVertices;
+    unsigned int    ulVertexSize;
+    unsigned int    ulVertexFormat;     /* 0x12: position and normal, 0x40: colour, 0x100 for each set of coordinates */
     short          *d_xFaceIndex;
-    long            lFirstVertex;
-    unsigned long   ulFlags;
+    int             lFirstVertex;
+    unsigned int    ulFlags;
     short           a_xIndex[1];        /* per vertex: point index, then one UV index per stage */
 } GLI_tdstElementBuffers;
 

@@ -20,11 +20,11 @@ void RAY_fn_vComputeLightMapU(GEO_tdstColor *p_stColor, float *p_fLightMap, shor
 
     for (i = 0; i < xNbVertex; i++)
     {
-        if (*(unsigned long *)&p_stColor[i].xR & 0x80000000)
+        if (*(unsigned int *)&p_stColor[i].xR & 0x80000000)
             p_stColor[i].xR = 0.0f;
-        if (*(unsigned long *)&p_stColor[i].xG & 0x80000000)
+        if (*(unsigned int *)&p_stColor[i].xG & 0x80000000)
             p_stColor[i].xG = 0.0f;
-        if (*(unsigned long *)&p_stColor[i].xB & 0x80000000)
+        if (*(unsigned int *)&p_stColor[i].xB & 0x80000000)
             p_stColor[i].xB = 0.0f;
         xLum = ((double)max(p_stColor[i].xR, max(p_stColor[i].xG, p_stColor[i].xB)) + min(p_stColor[i].xR, min(p_stColor[i].xG, p_stColor[i].xB))) * 0.5f;
         if (xLum > 1.0f)
@@ -40,10 +40,10 @@ void RAY_fn_vComputeLightMapU(GEO_tdstColor *p_stColor, float *p_fLightMap, shor
 }
 
 /* 0x0053B750 */
-void RAY_fn_vFinishAllIPO(HIE_tdstSuperObject *p_stNode, long bLightMap)
+void RAY_fn_vFinishAllIPO(HIE_tdstSuperObject *p_stNode, int bLightMap)
 {
     void *hVisualSet;
-    long lNbLOD;
+    int lNbLOD;
     short sLOD;
     ACP_tdxIndex xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
@@ -77,10 +77,10 @@ void RAY_fn_vFinishAllIPO(HIE_tdstSuperObject *p_stNode, long bLightMap)
 }
 
 /* 0x0053B860 */
-void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
+void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, int bShadows)
 {
     void          *hVisualSet;
-    long           lNbLOD;
+    int            lNbLOD;
     short          sLOD;
     ACP_tdxIndex   xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
@@ -128,7 +128,7 @@ void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
 }
 
 /* 0x0053B9E0 */
-void RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj, long bShadows)
+void RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj, int bShadows)
 {
     SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
     struct GLI_tdstLight_ *hLight;
@@ -164,7 +164,7 @@ void RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj, long bShadows)
 }
 
 /* 0x0053BAA0 */
-void RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj, long bShadows)
+void RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj, int bShadows)
 {
     HIE_fn_bLoadIdentity();
     HIE_fn_vInvalidateAllGlobalMatrices();

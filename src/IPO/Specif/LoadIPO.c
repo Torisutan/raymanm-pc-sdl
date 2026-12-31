@@ -16,7 +16,7 @@ static void fn_vLoadIPO(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO = (struct IPO_tdstInstanciatedPhysicalObject_ *)_p_vObject;
     MNC_tdxAddress xList;
-    long i;
+    int i;
 
     MNC_fn_vLoad(&p_stIPO->hPhysicalObject, _xAddress + 0x00, &PO_g_stLoadPhysicalObject, 1);
     MNC_fn_vLoad(&p_stIPO->hReceivedLightIntensity, _xAddress + 0x04, &ISI_g_stLoadISI, 1);

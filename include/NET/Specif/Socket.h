@@ -30,13 +30,13 @@ typedef int NET_tdhSocket;
 bool NET_fn_bStartSockets(void);
 bool NET_fn_bStopSockets(void);
 int  NET_fn_iCloseSocket(NET_tdhSocket hSocket);
-int  NET_fn_iControlSocket(NET_tdhSocket hSocket, long lCommand, unsigned long *p_ulValue);
+int  NET_fn_iControlSocket(NET_tdhSocket hSocket, int lCommand, unsigned int *p_ulValue);
 
 int  NET_fn_iGetSocketError(void);          /* of the last call, a number of the system */
 bool NET_fn_bIsWaiting(int iError);         /* no error: the call would have to wait */
 bool NET_fn_bIsConnectionLost(int iError);
 
 /* the mean time of an answer in ms, -2: no answer, -3: the system does not let us ask */
-int  NET_fn_iPing(unsigned long ulAddress, unsigned long ulTimeout);
+int  NET_fn_iPing(unsigned int ulAddress, unsigned int ulTimeout);
 
 #endif

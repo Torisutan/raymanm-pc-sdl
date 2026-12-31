@@ -155,7 +155,7 @@ typedef struct tdstSightAxisSystem_
 typedef struct tdstTransparentSuperObjectForCamera_
 {
     struct HIE_tdstSuperObject_ *hSuperObject;
-    long                        lInitialDrawMask;
+    int                         lInitialDrawMask;
     float                       fInitialTransparenceLevel;
     float                       fCurrentTransparencyLevel;
     ACP_tdxBool                 bIncrease;
@@ -216,7 +216,7 @@ void CAM_fn_vSetCineinfoCurrentFromVisibility(struct tdstCineinfo_ *hCineinfo);
 void CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_ *hCineinfo);
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern unsigned long						CAM_fn_ulCineinfoSizeOf( void );
+extern unsigned int						CAM_fn_ulCineinfoSizeOf( void );
 extern void								CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject);
 extern MS_tdxHandleToCineinfo			CAM_fn_hCineinfoRealAlloc( void );
 extern MS_tdxHandleToInternalCineinfo	CAM_fn_hCineinfoInternalRealAlloc( void );

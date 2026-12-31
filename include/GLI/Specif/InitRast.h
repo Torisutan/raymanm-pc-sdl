@@ -1,8 +1,8 @@
 #ifndef GLI_SPECIF_INITRAST_H
 #define GLI_SPECIF_INITRAST_H
 
-long          GLI_fn_lRequestNewDisplayMode(long lSlot);
+int           GLI_fn_lRequestNewDisplayMode(int lSlot);
 
-void GLI_fn_vSetBrightness(long lValue);
+void GLI_fn_vSetBrightness(int lValue);
 
 #endif

@@ -9,7 +9,7 @@
 /* 0x00506220 */
 tdstNodeInterpret *fn_p_stExecuteActionInit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    long lNbFrame;
+    int lNbFrame;
     tdxHandleToState h_WantedState;
     enum tdeMetaActionId_ eMetaActionId = M_eMetaActionIdInterpret(p_stTree-1);
 
@@ -100,7 +100,7 @@ unsigned char fn_ucFrozenWait(HIE_tdstSuperObject *p_SuperObjPerso)
     unsigned char ucReturn;
 
     ucReturn = (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount
-                < (unsigned long) fn_lGetActionParamlValue(0, p_SuperObjPerso))
+                < (unsigned int) fn_lGetActionParamlValue(0, p_SuperObjPerso))
         ? C_DefaultMetaActionNotFinished
         : C_DefaultMetaActionFinished;
 

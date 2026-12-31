@@ -8,7 +8,7 @@ CBitReader::CBitReader(unsigned char *p_ucData, unsigned int uiNbBytes)
 }
 
 /* 0x00544830 */
-long NET_fn_lReadLong(CBitReader *po_Bits)
+int NET_fn_lReadLong(CBitReader *po_Bits)
 {
     if (po_Bits->m_iNbBits < 32)
     {
@@ -20,17 +20,17 @@ long NET_fn_lReadLong(CBitReader *po_Bits)
 }
 
 /* 0x00544870 */
-long NET_fn_lReadSigned(CBitReader *po_Bits, unsigned int uiNbBits)
+int NET_fn_lReadSigned(CBitReader *po_Bits, unsigned int uiNbBits)
 {
     int iShift = 32 - uiNbBits;
 
-    return (long)(NET_fn_ulReadBits(po_Bits, uiNbBits) << iShift) >> iShift;
+    return (int)(NET_fn_ulReadBits(po_Bits, uiNbBits) << iShift) >> iShift;
 }
 
 /* 0x005448A0 */
-unsigned long NET_fn_ulReadBits(CBitReader *po_Bits, int iNbBits)
+unsigned int NET_fn_ulReadBits(CBitReader *po_Bits, int iNbBits)
 {
-    unsigned long ulValue;
+    unsigned int ulValue;
 
     po_Bits->m_iNbBits -= iNbBits;
     if (po_Bits->m_iNbBits < 0)
@@ -112,7 +112,7 @@ unsigned int NET_fn_uiReadText(CBitReader *po_Bits, char *szText, unsigned int u
 /* a text as NET_fn_vWriteLongText writes it, cut to its buffer; nothing if the message is shorter than it says */
 void NET_fn_vReadLongText(CBitReader *po_Bits, char *szText, unsigned int uiSize)
 {
-    unsigned long ulLength = NET_fn_lReadLong(po_Bits);
+    unsigned int  ulLength = NET_fn_lReadLong(po_Bits);
     unsigned int  uiNb = ulLength < uiSize ? ulLength : uiSize - 1;
 
     szText[0] = 0;
@@ -155,20 +155,20 @@ CBitWriter::CBitWriter(unsigned int uiNbBits)
 }
 
 /* 0x00544B00 */
-void NET_fn_vWriteLong(CBitWriter *po_Bits, unsigned long ulValue)
+void NET_fn_vWriteLong(CBitWriter *po_Bits, unsigned int ulValue)
 {
     NET_fn_vWriteBits(po_Bits, ulValue >> 16, 16);
     NET_fn_vWriteBits(po_Bits, ulValue & 0xFFFF, 16);
 }
 
 /* 0x00544B30 */
-void NET_fn_vWriteSigned(CBitWriter *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+void NET_fn_vWriteSigned(CBitWriter *po_Bits, unsigned int ulValue, unsigned int uiNbBits)
 {
     NET_fn_vWriteBits(po_Bits, ulValue & (0xFFFFFFFF >> (32 - uiNbBits)), uiNbBits);
 }
 
 /* 0x00544B60 */
-void NET_fn_vWriteBits(CBitWriter *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+void NET_fn_vWriteBits(CBitWriter *po_Bits, unsigned int ulValue, unsigned int uiNbBits)
 {
     uiNbBits += po_Bits->m_uiNbCurrent;
     ulValue = (ulValue << (32 - uiNbBits)) | po_Bits->m_ulCurrent;
@@ -262,7 +262,7 @@ void NET_fn_vFillLastByte(CBitWriter *po_Bits)
 /* 0x00544EC0 */
 double NET_fn_dReadReal(CBitReader *po_Bits, unsigned int uiNbBits, unsigned int uiNbDecimalBits)
 {
-    long lValue;
+    int lValue;
 
     if (uiNbBits + uiNbDecimalBits < 24)
         lValue = NET_fn_lReadSigned(po_Bits, uiNbBits + uiNbDecimalBits);
@@ -274,7 +274,7 @@ double NET_fn_dReadReal(CBitReader *po_Bits, unsigned int uiNbBits, unsigned int
 /* 0x00544F10 */
 void NET_fn_vWriteReal(CBitWriter *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits)
 {
-    long lValue = (long)ldexp(fValue, uiNbDecimalBits);
+    int lValue = (int)ldexp(fValue, uiNbDecimalBits);
 
     if (uiNbBits + uiNbDecimalBits < 24)
         NET_fn_vWriteSigned(po_Bits, lValue, uiNbBits + uiNbDecimalBits);

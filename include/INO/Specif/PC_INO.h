@@ -15,7 +15,7 @@ short INO_PC_wReadMouseSDL(INO_tdstDevice *hDevice);
 short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice);
 short INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice);
 
-unsigned long INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum);
+unsigned int INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum);
 
 unsigned short INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum);
 
@@ -47,7 +47,7 @@ short INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev);
 
 typedef struct INO_PC_tdstAxisDeviceCaps_ {
     unsigned char    m_ucNbButtons;
-    unsigned long    m_ulCapsFlags;
+    unsigned int     m_ulCapsFlags;
     unsigned char    m_ucForceFeedBack;
     INO_tdstAxisCaps a_stAxis[INO_C_wNbMaxAxis];
 } INO_PC_tdstAxisDeviceCaps;
@@ -56,33 +56,33 @@ typedef struct INO_PC_tdstAxisDeviceCaps_ {
 typedef struct INO_PC_tdstJoyState_ {
     unsigned char   m_ucStatus;
     unsigned char   aucPad1[3];
-    unsigned long   ulButtons;
+    unsigned int    ulButtons;
     unsigned short  uwDirection;
     unsigned char   aucPadA[2];
-    long            a_lAxis[INO_C_wNbMaxAxis];
+    int             a_lAxis[INO_C_wNbMaxAxis];
 } INO_PC_tdstJoyState;
 
 typedef struct INO_PC_tdstJoyRecord_ {
-    unsigned long   ulButtons;
+    unsigned int    ulButtons;
     unsigned short  uwDirection;
     unsigned char   aucPad6[2];
-    unsigned long   ulTimeCount;
+    unsigned int    ulTimeCount;
 } INO_PC_tdstJoyRecord;
 
 typedef struct INO_PC_tdstMouseRecord_ {
-    unsigned long   ulButtons;
-    unsigned long   ulTimeCount;
+    unsigned int    ulButtons;
+    unsigned int    ulTimeCount;
 } INO_PC_tdstMouseRecord;
 
 typedef struct INO_PC_tdstMouseState_
 {
     unsigned char   m_ucStatus;
     unsigned char   aucPad1[3];
-    unsigned long   ulButtons;
-    long            lRawX;
-    long            lRawY;
-    long            lRawZ;
-    long            a5_lNotUsed14[5];
+    unsigned int    ulButtons;
+    int             lRawX;
+    int             lRawY;
+    int             lRawZ;
+    int             a5_lNotUsed14[5];
     short           hGLDDevice;
     unsigned char   aucPad3[2];
     float           fScale;

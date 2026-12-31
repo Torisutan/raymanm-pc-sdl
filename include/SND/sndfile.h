@@ -20,8 +20,8 @@ typedef struct {
 	unsigned char	second;
 }tdstTime;
 
-SndBool		SND_fn_bLoadDataInMem(void* adr,unsigned long ulNbBytes,char* czFileName,unsigned long ulOffset);
-SndBool		SND_fn_bLoadDataInMemAndSwap(void* adr,unsigned long ulNbBytes,char* czFileName,unsigned long ulOffset,SndBool bSwap);
+SndBool		SND_fn_bLoadDataInMem(void* adr,unsigned int ulNbBytes,char* czFileName,unsigned int ulOffset);
+SndBool		SND_fn_bLoadDataInMemAndSwap(void* adr,unsigned int ulNbBytes,char* czFileName,unsigned int ulOffset,SndBool bSwap);
 SndBool		SND_fn_bGetCurrentDirectory(char* czDir,int iMaxChar);
 
 #ifdef __cplusplus

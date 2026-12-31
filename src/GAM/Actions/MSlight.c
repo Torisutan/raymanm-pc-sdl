@@ -27,7 +27,7 @@ struct GLI_tdstLight_ **fn_pp_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight)
 }
 
 /* 0x00431280 */
-void fn_vMSCreateLightWithType(MS_tdxHandleToMSLight h_MSLight, long lTypeOfLight)
+void fn_vMSCreateLightWithType(MS_tdxHandleToMSLight h_MSLight, int lTypeOfLight)
 {
     GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
 }
@@ -183,7 +183,7 @@ GEO_tdstGeometricObject *fn_pCreateCone(MTH_tdxReal xS, MTH_tdxReal yS, MTH_tdxR
 }
 
 /* 0x004316B0 */
-unsigned long fn_ulLightSizeOf(void)
+unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;
 }
@@ -353,11 +353,11 @@ void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHan
 }
 
 /* 0x00431B90 */
-void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h, long lTypeOfLight)     { GLI_vSetLightType(fn_p_stMSLightGetLight(h), lTypeOfLight); }
+void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h, int lTypeOfLight)     { GLI_vSetLightType(fn_p_stMSLightGetLight(h), lTypeOfLight); }
 unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h)
 {
-    GLI_xGetLightState(fn_p_stMSLightGetLight(h), (long *)(void *)&h);
-    return (unsigned char)(unsigned long)h;
+    GLI_xGetLightState(fn_p_stMSLightGetLight(h), (int *)(void *)&h);
+    return (unsigned char)(unsigned int)h;
 }
 
 /* 0x00431BD0 */
@@ -627,7 +627,7 @@ unsigned char fn_ucGetNumberOfRLIFromCharacter (HIE_tdstSuperObject *hSprObj, un
 }
 
 /* 0x00432430 */
-void fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNbRLI, long lIndex1, long lIndex2, long lPercent)
+void fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)
 {
     if (hMSLight)
     {

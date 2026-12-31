@@ -40,7 +40,7 @@ extern void GMT_fn_vInitFor3DOS();
 
 extern void GMT_fn_vInitGameMaterialErrorAndMemory(void);
 
-extern unsigned long GMT_fn_b_ulIsValid(GMT_tdxHandleToGameMaterial _hMaterial);
+extern unsigned int GMT_fn_b_ulIsValid(GMT_tdxHandleToGameMaterial _hMaterial);
 
 extern ACP_tdxBool GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat,
 									unsigned short _uwType);

@@ -19,8 +19,8 @@ clUDPSocket::~clUDPSocket()
 /* 0x005546B0 */
 bool clUDPSocket::fn_bOpen(unsigned short uwPort)
 {
-    unsigned long ulNonBlocking;
-    unsigned long ulLocal;
+    unsigned int ulNonBlocking;
+    unsigned int ulLocal;
 
     if (m_iState == 2)
         return false;
@@ -53,7 +53,7 @@ bool clUDPSocket::fn_bOpen(unsigned short uwPort)
 /* 0x00554970 */
 bool clUDPSocket::fn_bOpenShared(unsigned short uwPort, const char *szAddress)
 {
-    unsigned long ulNonBlocking;
+    unsigned int  ulNonBlocking;
     int           iReuse;
 
     if (m_iState == 2)
@@ -81,9 +81,9 @@ bool clUDPSocket::fn_bOpenShared(unsigned short uwPort, const char *szAddress)
 /* 0x00554A60 */
 bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
 {
-    unsigned long   ulNonBlocking;
-    unsigned long   ulAddress;
-    unsigned long   ulLocal;
+    unsigned int    ulNonBlocking;
+    unsigned int    ulAddress;
+    unsigned int    ulLocal;
     struct hostent *p_stHost;
     int             i;
 
@@ -131,9 +131,9 @@ bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
 /* 0x00554D00 */
 bool clUDPSocket::fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort, const char *szOwnAddress)
 {
-    unsigned long   ulNonBlocking;
+    unsigned int    ulNonBlocking;
     int             iBroadcast;
-    unsigned long   ulAddress;
+    unsigned int    ulAddress;
 
     if (m_iState == 1)
         return false;
@@ -172,7 +172,7 @@ bool clUDPSocket::fn_bClose(void)
 }
 
 /* 0x00554F20 */
-bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned long ulAddress, unsigned short uwPort)
+bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned int ulAddress, unsigned short uwPort)
 {
     struct sockaddr_in stAddress;
 
@@ -193,7 +193,7 @@ bool clUDPSocket::fn_bSend(const char *p_cData, int iSize, unsigned long ulAddre
 }
 
 /* 0x00555050 */
-char *clUDPSocket::fn_p_cReceive(unsigned long *p_ulAddress, unsigned short *p_uwPort, int *p_iSize)
+char *clUDPSocket::fn_p_cReceive(unsigned int *p_ulAddress, unsigned short *p_uwPort, int *p_iSize)
 {
     int                iAddressSize;
     struct sockaddr_in stAddress;

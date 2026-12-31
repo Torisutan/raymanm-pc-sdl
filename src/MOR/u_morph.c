@@ -379,7 +379,7 @@ void MOR_fn_vMorphTo2(MOR_tdstMorphStruct *mp)
     MTH_tdxReal xMorphRatio;
     short i;
     short k;
-    unsigned long j;
+    unsigned int j;
     PO_tdstPhysicalObject *phy1;
     PO_tdstPhysicalObject *hMorphedPO;
     GEO_tdstGeometricObject *geo1;
@@ -677,7 +677,7 @@ void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
 {
     GEO_tdstGeometricObject **ppGeo = (GEO_tdstGeometricObject **)_ppGeometricObject;
     GEO_tdstGeometricObject  *pGeo  = *ppGeo;
-    long i;
+    int i;
 
     pGeo->d_stListOfEdgesDI = NULL;
     pGeo->xNbEdgesDI = 0;

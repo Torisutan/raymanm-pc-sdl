@@ -162,7 +162,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureStopRequest(HIE_tdstSuperObject* p_Super
 /* 0x004F3470 */
 tdstNodeInterpret *fn_p_stSoundProcedurePause(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    long s32_TypeId;
+    int s32_TypeId;
     tdstGetSetParam stParam;
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -199,7 +199,7 @@ tdstNodeInterpret *fn_p_stSoundProcedurePause(HIE_tdstSuperObject *p_SuperObjPer
 /* 0x004F3560 */
 tdstNodeInterpret *fn_p_stSoundProcedureResume(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
-    long s32_TypeId;
+    int s32_TypeId;
     tdstGetSetParam stParam;
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 

@@ -102,7 +102,7 @@ typedef struct AGO_Gauge_
 	void *EmptyMaterial;
 	void *FullMaterial;
 	MTH_tdxReal Position;
-	long Transparency;
+	int Transparency;
 	unsigned char DestinationViewport;
 } AGO_Gauge;
 
@@ -111,7 +111,7 @@ typedef struct AGO_Icone_
 	MTH_tdxReal Coords[4];
 	MTH_tdxReal fZ;
 	void *Material;
-	long Transparency;
+	int Transparency;
 	unsigned char DestinationViewport;
 	MTH_tdxReal UVs[2][2];
 } AGO_Icone;
@@ -128,10 +128,10 @@ typedef struct AGO_Triangles_
 	float c[3][3];
 	float uv[3][2];
 	void *VisualMaterial;
-	unsigned long DelayTime;
-	unsigned long type;
+	unsigned int DelayTime;
+	unsigned int type;
 	float fTransparency;
-	unsigned long CreationTime;
+	unsigned int CreationTime;
 
 } AGO_Triangles;
 
@@ -152,7 +152,7 @@ AGO_Icone g_TheIcones[MAX_ICONES];
 #define SINUS(f)                  MTH_M_xSin(f)
 #define COSINUS(f)                MTH_M_xCos(f)
 
-unsigned long g_ulNumberOfAgos = 0;
+unsigned int g_ulNumberOfAgos = 0;
 
 AGO_Part g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];
 int g_AGO_MustReinitStaticVars = 1;
@@ -206,7 +206,7 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
 void InitGauges(void);
 void InitIcones(void);
 
-void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
+void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport);
 
 void AGO_vTrianglesInit(void);
 
@@ -217,11 +217,11 @@ void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
 			 float U2, float V2,
 			 float U3, float V3,
 			 float DelayTime,
-			 unsigned long Parameter);
+			 unsigned int Parameter);
 
 void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
 
-void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *pPos,
+void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector *pPos,
                            MTH3D_tdstVector *pDir, void *hVisualMaterial, MTH_tdxReal parameter);
 #define EXPLOSION_SPEED           MTH_M_xLongToReal(3)
 static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
@@ -256,8 +256,8 @@ extern float gs_fCoefOfMultiplicationForAnimatedTexture;
 
 extern ACP_tdxBool g_bInGameMenu;
 
-unsigned long AGO_g_CurrentFrame;
-unsigned long AGO_g_PreviousCurrentFrame;
+unsigned int AGO_g_CurrentFrame;
+unsigned int AGO_g_PreviousCurrentFrame;
 
 void *g_pHeatSFXMaterial = NULL;
 extern void AGO_fn_vInitRibbons(void);
@@ -338,7 +338,7 @@ extern void AGO_fn_vDisplayLums(GLD_tdstViewportAttributes *_p_stViewport);
 extern void AGO_fn_vDisplayAllCirclingSprites(GLD_tdstViewportAttributes *_p_stViewport);
 
 /* 0x005101D0 */
-AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition,
+AGO_Part *AGO_vCreatePart(unsigned int parm_ulType, MTH3D_tdstVector *pPosition,
                           MTH3D_tdstVector *pDirection, MTH_tdxReal TimeLimit,
                           MTH_tdxReal fScaleX, MTH_tdxReal fScaleY,
                           void *pVisualMaterial)
@@ -354,7 +354,7 @@ AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition
 
     if (g_ulNumberOfAgos == AGO_MAX_NUMBER_OF_AGOS)
     {
-        long i = AGO_ulGetElderOne();
+        int i = AGO_ulGetElderOne();
         if (i == -1)
             return NULL;
         p = &g_AGO[i];
@@ -378,7 +378,7 @@ AGO_Part *AGO_vCreatePart(unsigned long parm_ulType, MTH3D_tdstVector *pPosition
     p->CreationFrame   = AGO_g_CurrentFrame;
     p->LimitParam.fTimeLimit      = TimeLimit;
     p->VisualMaterial  = pVisualMaterial;
-    p->AnimTime        = (unsigned long)((double)(long)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
+    p->AnimTime        = (unsigned int)((double)(int)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
     p->fAnimTimeScale  = g_AGO_AnimTimeScale;
     p->Transparency    = MTH_M_xLongToReal(255);
 	if ((parm_ulType == AGO_RAYMAN_PLOUF) && (pDirection != NULL))
@@ -553,7 +553,7 @@ void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xN
 extern unsigned char g_ucCurrentViewport;
 int AGO_g_iIndexOfClippedSprite = -1;
 char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
-unsigned long AGO_g_b_DisplayingAGOs = 0;
+unsigned int AGO_g_b_DisplayingAGOs = 0;
 extern void *GLI_g_AnimatedTextureToUse;
 
 /* 0x00510710 */
@@ -662,7 +662,7 @@ void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Ma
 }
 
 /* 0x00510A20 */
-void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, void *p_vSurface, unsigned long ulWidth, unsigned long ulHeight)
+void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, void *p_vSurface, unsigned int ulWidth, unsigned int ulHeight)
 {
     if (g_stTheBitmaps[Num].p_vBitmapSurface)
         GLI_fn_vFreeSurfaceForBlit((struct GLI_tdstSurface_ **)&g_stTheBitmaps[Num].p_vBitmapSurface);
@@ -775,10 +775,10 @@ void AGO_fn_vDisplayBitmaps(GLD_tdstViewportAttributes *p_stVpt)
         {
             GLI_fn_vBlitSurfaceForBlitInBackBuffer((void *)g_stTheBitmaps[i].p_vBitmapSurface,
                                                    g_stTheBitmaps[i].ulWidth, g_stTheBitmaps[i].ulHeight,
-                                                   (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * ((double)g_stTheBitmaps[i].a_fCoords[0] * (float)(1.0f / 100.0f))),
-                                                   (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * ((double)g_stTheBitmaps[i].a_fCoords[1] * (float)(1.0f / 100.0f))),
-                                                   (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * ((double)g_stTheBitmaps[i].a_fCoords[2] * (float)(1.0f / 100.0f))),
-                                                   (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * ((double)g_stTheBitmaps[i].a_fCoords[3] * (float)(1.0f / 100.0f))),
+                                                   (int)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * ((double)g_stTheBitmaps[i].a_fCoords[0] * (float)(1.0f / 100.0f))),
+                                                   (int)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * ((double)g_stTheBitmaps[i].a_fCoords[1] * (float)(1.0f / 100.0f))),
+                                                   (int)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * ((double)g_stTheBitmaps[i].a_fCoords[2] * (float)(1.0f / 100.0f))),
+                                                   (int)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * ((double)g_stTheBitmaps[i].a_fCoords[3] * (float)(1.0f / 100.0f))),
                                                    0);
         }
     }
@@ -787,9 +787,9 @@ void AGO_fn_vDisplayBitmaps(GLD_tdstViewportAttributes *p_stVpt)
 /* 0x00511210 */
 void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
 {
-    unsigned long i;
+    unsigned int i;
     MTH_tdxReal AlphaTemp;
-    long Start;
+    int Start;
     void *CurrentTexture;
     void *NextTexture;
 
@@ -853,11 +853,11 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
 void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
 {
     AGO_Part *p;
-    unsigned long i;
-    unsigned long MustDestroy;
-    unsigned long Type;
+    unsigned int i;
+    unsigned int MustDestroy;
+    unsigned int Type;
     MTH_tdxReal AlphaTemp;
-    long Start;
+    int Start;
     void *CurrentTexture;
     void *NextTexture;
     static int LastFrozen = 0;
@@ -1045,7 +1045,7 @@ int GLI_vDrawWorldSpriteWithUVAnimation(void *hMaterial, MTH3D_tdstVector *p_stP
 }
 
 /* 0x00511360 */
-void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
+void AGO_vDisplayPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
 {
     AGO_Part *p;
     float AddX = 0.0f;
@@ -1149,7 +1149,7 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
             MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
             MTH3D_M_vCopyVector(&OldRegularPos, (MTH3D_tdstVector *)p->a3_fPosition);
             Time = (double)g_ffFrameTime * 50.0f;
-            dPos = (double)(unsigned long)Time;
+            dPos = (double)(unsigned int)Time;
             dPos = Time - dPos;
             OldRegularPos.xX += vDir.xX * dPos;
             OldRegularPos.xY += vDir.xY * dPos;
@@ -1456,7 +1456,7 @@ void AGO_vDisplayPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p
 }
 
 /* 0x00512500 */
-void AGO_vProcessPart(unsigned long ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
+void AGO_vProcessPart(unsigned int ulPartNumber, GLD_tdstViewportAttributes *_p_stViewport)
 {
     AGO_Part *p;
     double TempValue;
@@ -2201,10 +2201,10 @@ void CreateType21AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	Offset = xOffset;
 }
 
-extern void AGO_fn_vAddPointToRibbon(unsigned long ulRibbon, float *p_fPosition, void *hMaterial, float fTime, float fSize);
-extern unsigned long LUM_TestPosition(float *pPosition);
+extern void AGO_fn_vAddPointToRibbon(unsigned int ulRibbon, float *p_fPosition, void *hMaterial, float fTime, float fSize);
+extern unsigned int LUM_TestPosition(float *pPosition);
 extern void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance);
-extern void AGO_fn_vAddCirclingSprites(MTH3D_tdstVector *p_stPosition, void *hMaterial, long lNb);
+extern void AGO_fn_vAddCirclingSprites(MTH3D_tdstVector *p_stPosition, void *hMaterial, int lNb);
 void *AGO_g_VisualMaterialForAuras = NULL;
 void *AGO_g_SuperObjectForAuras;
 extern void *AGO_g_SuperObjectForAGOs;
@@ -2587,8 +2587,8 @@ void CreateType13AGO(MTH3D_tdstVector* p_stPosition, MTH3D_tdstVector* p_stDirec
 }
 
 float LUM_g_fSquaredDistance;
-unsigned long LUM_g_NumberOfActiveLums;
-unsigned long LUM_g_NumberOfLums;
+unsigned int LUM_g_NumberOfActiveLums;
+unsigned int LUM_g_NumberOfLums;
 void *LUM_g_pMaterial;
 float LUM_g_LumPositions[150][4];
 unsigned char LUM_g_LumActivity[150];
@@ -2596,7 +2596,7 @@ typedef struct tdstRibbon_
 {
     float a_fPoint[100][3];
     float a_fTime[100];
-    unsigned long ulNbPoints;
+    unsigned int ulNbPoints;
     void *hMaterial;
     float fSize;
 } tdstRibbon;
@@ -2604,11 +2604,11 @@ tdstRibbon g_a50_stRibbon[50];
 typedef struct tdstCirclingSprites_
 {
     MTH3D_tdstVector stPosition;
-    long lNb;
+    int lNb;
     void *hMaterial;
 } tdstCirclingSprites;
 tdstCirclingSprites g_a8_stCirclingSprites[8];
-long g_lNbCirclingSprites = 0;
+int g_lNbCirclingSprites = 0;
 float g_a16_fCirclingSpriteAngle[16] =
 {
     0.0f, 3.1415927f, 1.5707964f, 4.712389f, 0.7853982f, 3.926991f, 2.3561945f, 5.4977875f,
@@ -2845,7 +2845,7 @@ void CreateType24AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 }
 
 /* 0x00515860 */
-void AGO_vAddParticle(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+void AGO_vAddParticle(unsigned int PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
 {
     double xZ;
     float Pos[3];
@@ -3236,7 +3236,7 @@ void AGO_vAddParticle(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MT
 }
 
 /* 0x00516E50 */
-void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
+void AGO_vAddParticleContd(unsigned int PartType, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
 {
     float Pos[3];
     float Direction[3];
@@ -3555,7 +3555,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         break;
     case 500:
     {
-        unsigned long IntParam = (unsigned long)parameter;
+        unsigned int IntParam = (unsigned int)parameter;
         AGO_vCreateTriangle(
             AGO_gExtraParameter1,
             AGO_gExtraParameter2,
@@ -4154,8 +4154,8 @@ void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDi
 #define YELLOW_G 255
 #define YELLOW_B 120
 
-unsigned long   g_NbAGO_Triangles=0;
-unsigned long g_AGO_NbEngineFramesSinceStart=0;
+unsigned int    g_NbAGO_Triangles=0;
+unsigned int g_AGO_NbEngineFramesSinceStart=0;
 
 /* 0x00519850 */
 void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt)
@@ -4196,14 +4196,14 @@ void AGO_vTrianglesInit(void)
 /* 0x005199C0 */
 void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
                          float U1, float V1, float U2, float V2, float U3, float V3,
-                         float DelayTime, unsigned long Parameter)
+                         float DelayTime, unsigned int Parameter)
 {
     AGO_Triangles *p;
     int            i;
 
     if (g_NbAGO_Triangles == MAX_AGO_TRIANGLES)
     {
-        unsigned long Least = g_pAGO_Triangles[0].CreationTime;
+        unsigned int  Least = g_pAGO_Triangles[0].CreationTime;
         int           LeastIndex = 0;
         for (i = 0; i < MAX_AGO_TRIANGLES; i++)
             if (g_pAGO_Triangles[i].CreationTime < Least)
@@ -4230,7 +4230,7 @@ void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
     p->uv[2][0] = U3; p->uv[2][1] = V3;
     p->fTransparency  = 255.0f;
     p->VisualMaterial = VisualMat;
-    p->DelayTime      = (unsigned long)DelayTime;
+    p->DelayTime      = (unsigned int)DelayTime;
     p->type           = 0;
     if (Parameter & 0x02)
         p->type |= AGO_TRI_FADE;
@@ -4293,7 +4293,7 @@ void AGO_vDisplayTriangles(GLD_tdstViewportAttributes *p_stVpt)
 /* 0x00519BC0 */
 void AGO_vClearUnwanted110AGOsForDemos(void)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < g_ulNumberOfAgos; i++)
     {
@@ -4309,7 +4309,7 @@ void AGO_vClearUnwanted110AGOsForDemos(void)
 /* 0x00519C00 */
 void AGO_fn_vInitRibbons(void)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < 50; i++)
         g_a50_stRibbon[i].ulNbPoints = 0;
@@ -4319,9 +4319,9 @@ void AGO_fn_vInitRibbons(void)
 void AGO_fn_vActualizeRibbons(void)
 {
     tdstRibbon *p_stRibbon;
-    unsigned long i;
-    unsigned long j;
-    unsigned long k;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
 
     for (i = 0; i < 50; i++)
     {
@@ -4351,11 +4351,11 @@ void AGO_fn_vActualizeRibbons(void)
 }
 
 /* 0x00519C20 */
-void AGO_fn_vAddPointToRibbon(unsigned long ulRibbon, float *p_fPosition, void *hMaterial, float fTime, float fSize)
+void AGO_fn_vAddPointToRibbon(unsigned int ulRibbon, float *p_fPosition, void *hMaterial, float fTime, float fSize)
 {
     tdstRibbon *p_stRibbon;
     float *p_fPoint;
-    unsigned long i;
+    unsigned int i;
 
     if (ulRibbon >= 50)
         return;
@@ -4398,8 +4398,8 @@ void AGO_fn_vAddPointToRibbon(unsigned long ulRibbon, float *p_fPosition, void *
 /* 0x00519DC0 */
 void AGO_fn_vDisplayRibbons(GLD_tdstViewportAttributes *_p_stViewport)
 {
-    unsigned long i;
-    unsigned long j;
+    unsigned int i;
+    unsigned int j;
     float fStep;
 
     GLI_vEndWorldSprites();
@@ -4431,16 +4431,16 @@ void LUM_vInit(void)
 }
 
 /* 0x00519F40 */
-unsigned long LUM_GetNumberOfActiveLums(void)
+unsigned int LUM_GetNumberOfActiveLums(void)
 {
     return LUM_g_NumberOfActiveLums;
 }
 
 /* 0x00519F50 */
-unsigned long LUM_TestPosition(float *pPosition)
+unsigned int LUM_TestPosition(float *pPosition)
 {
-    unsigned long i;
-    unsigned long ClosestIndex = 150;
+    unsigned int i;
+    unsigned int ClosestIndex = 150;
     double fMinSqDistance = 1e9f;
     double fSquaredDistance;
     double x;
@@ -4475,7 +4475,7 @@ unsigned long LUM_TestPosition(float *pPosition)
 /* 0x00519FF0 */
 void AGO_fn_vDisplayLums(GLD_tdstViewportAttributes *_p_stViewport)
 {
-    unsigned long i;
+    unsigned int i;
 
     GLI_vEndWorldSprites();
     if (LUM_g_NumberOfLums != 0)
@@ -4498,9 +4498,9 @@ void AGO_fn_vDisplayCirclingSprites(GLD_tdstViewportAttributes *_p_stViewport, t
     double fTime;
     float fU;
     float fV;
-    long lFrame;
-    long lRow;
-    long i;
+    int lFrame;
+    int lRow;
+    int i;
 
     for (i = 0; i < p_stGroup->lNb; i++)
     {
@@ -4509,7 +4509,7 @@ void AGO_fn_vDisplayCirclingSprites(GLD_tdstViewportAttributes *_p_stViewport, t
         stPosition.xY = sin(fAngle) + p_stGroup->stPosition.xY;
         stPosition.xZ = p_stGroup->stPosition.xZ + 0.5f;
         fTime = (double)i * 0.234f + g_ffFrameTime;
-        lFrame = (long)((fTime - (double)(long)fTime) * 16.0f);
+        lFrame = (int)((fTime - (double)(int)fTime) * 16.0f);
         if (lFrame == 16)
             lFrame = 0;
         lRow = lFrame >> 2;
@@ -4522,7 +4522,7 @@ void AGO_fn_vDisplayCirclingSprites(GLD_tdstViewportAttributes *_p_stViewport, t
 /* 0x0051A1E0 */
 void AGO_fn_vDisplayAllCirclingSprites(GLD_tdstViewportAttributes *_p_stViewport)
 {
-    long i;
+    int i;
 
     GLI_vEndWorldSprites();
     GLI_vSetGlobalAlpha(255.0f);
@@ -4554,7 +4554,7 @@ void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance)
 }
 
 /* 0x0051A060 */
-void AGO_fn_vAddCirclingSprites(MTH3D_tdstVector *p_stPosition, void *hMaterial, long lNb)
+void AGO_fn_vAddCirclingSprites(MTH3D_tdstVector *p_stPosition, void *hMaterial, int lNb)
 {
     if ((g_lNbCirclingSprites < 8) && (lNb > 0))
     {

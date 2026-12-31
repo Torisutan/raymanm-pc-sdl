@@ -13,6 +13,6 @@ unsigned char IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdxHandleToKeyWordEle
 
 unsigned char IPT_fn_bIsKeyWordValid_MousePressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement);
 
-extern unsigned long IPT_g_ulAnyDeviceInputFlag;
+extern unsigned int IPT_g_ulAnyDeviceInputFlag;
 
 #endif

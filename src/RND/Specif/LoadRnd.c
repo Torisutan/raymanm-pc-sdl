@@ -11,7 +11,7 @@ const MNC_tdstLoader RND_g_stLoadRandom = { "RND_tdstRandom", fn_vLoadRandom, 0x
 static void fn_vLoadRandom(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct RND_tdstRandom_ *p_stRandom = (struct RND_tdstRandom_ *)_p_vObject;
-    long i;
+    int i;
 
     p_stRandom->ulSizeOfTable = MNC_fn_ulRead(_xAddress + 0x00);
     for (i = 0; i < 50; i++)

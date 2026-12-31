@@ -31,7 +31,7 @@ typedef struct tdstIndexMicrosList_
 typedef struct tdstIndexMicros_
 {
  LST2_M_DynamicElementDeclaration(MIC_tdxHandleToMicro)
- long lIndex;
+ int lIndex;
  struct tdstEngineObject_ * hMicroObj;
 } tdstIndexMicros;
 
@@ -46,7 +46,7 @@ EXTERN struct tdstIndexMicrosList_ g_stIndexMicrosList;
 
 #include "GAM/InitEnum.h"
 struct tdstEngineObject_;
-extern unsigned long fn_ulMicroSizeOf();
+extern unsigned int fn_ulMicroSizeOf();
 extern void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToMicro fn_h_MicroRealAlloc();
 extern void fn_vMicroFree(struct tdstEngineObject_ *p_stObject);
@@ -58,7 +58,7 @@ extern ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro);
 void                fn_vInitMicrosFunction(void);
 extern void fn_vRemoveAllMicros();
 extern void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *);
-extern struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex);
+extern struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(int lIndex);
 
 typedef struct _stVector
 {

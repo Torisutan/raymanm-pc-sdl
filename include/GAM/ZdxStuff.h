@@ -69,7 +69,7 @@ typedef struct tdstZoneSetEncapsulation_
 #define C_ucTypeZdr                          (unsigned char)3
 
 struct HIE_tdstSuperObject_;
-long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
+int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
 
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
 
@@ -154,6 +154,6 @@ extern struct COL_tdstCollideObject_ *g_hStaticCollisionGeoObj;
 #define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \
 	LST2_M_StaticForEachElementOf(&_hZoneSet->hZdxIndexList, _hZdxIndexList, _i)
 
-long fn_bHadToCorrectActivationList(struct tdstCsaList_ *_p_stCsaList, long _lNumberOfState);
+int fn_bHadToCorrectActivationList(struct tdstCsaList_ *_p_stCsaList, int _lNumberOfState);
 
 #endif

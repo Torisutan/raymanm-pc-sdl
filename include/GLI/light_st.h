@@ -22,7 +22,7 @@
 struct GLI_tdstLight_
 {
     char                     b_lOnOff;
-    long                     bThisLightIsZBuffered;
+    int                      bThisLightIsZBuffered;
     unsigned short                    lTypeOfLight;
     MTH_tdxReal              xFar;
     MTH_tdxReal              xNear;
@@ -34,7 +34,7 @@ struct GLI_tdstLight_
     MAT_tdstTransformation   stMatrix;
     GLI_tdstZBufferForLight  stZBuffer;
     GEO_tdstColor            stColor;
-    long                     lNotUsedAC;
+    int                      lNotUsedAC;
     unsigned char            bValid;
     unsigned char            ucObjectLighted;
     unsigned char            bIsPainting;
@@ -48,7 +48,7 @@ struct GLI_tdstLight_
     MTH_tdxReal              xIntensity_Min;
     MTH_tdxReal              xIntensity_Max;
     GEO_tdstColor            stBackgroundColor;
-    long                     bCreatesShadows;
+    int                      bCreatesShadows;
 };
 
 #endif

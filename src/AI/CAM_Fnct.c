@@ -24,7 +24,7 @@ MTH_tdxReal CAM_fn_xGetARealParameter
     MTH_tdxReal                *_p_xCurrentValue,
     MTH_tdxReal                *_p_xWorkValue,
     MTH_tdxReal                *_p_xVisValue,
-    long                        _lCurrentValue
+    int                         _lCurrentValue
 )
 {
     double              xValue = MTH_C_ZERO;
@@ -59,7 +59,7 @@ MTH3D_tdstVector *CAM_fn_p_stGetAVectorParameter
     MTH3D_tdstVector           *_p_stCurrentValue,
     MTH3D_tdstVector           *_p_stWorkValue,
     MTH3D_tdstVector           *_p_stVisValue,
-    long                        _lCurrentValue
+    int                         _lCurrentValue
 )
 {
     MTH3D_tdstVector *p_stValue = NULL;
@@ -92,7 +92,7 @@ tdstNodeInterpret *CAM_fn_p_stGetVectorParameter(
 {
     HIE_tdstSuperObject        *hCamera;
     MS_tdxHandleToCineinfo      hCineInfo;
-    long                        lCurrentValue;
+    int                         lCurrentValue;
     MTH3D_tdstVector           *p_stInitialValue = NULL;
     MTH3D_tdstVector           *p_stCurrentValue = NULL;
     MTH3D_tdstVector           *p_stWorkValue = NULL;
@@ -147,7 +147,7 @@ tdstNodeInterpret *CAM_fn_p_stGetRealParameter(
 {
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
-    long                 lCurrentValue;
+    int                  lCurrentValue;
     MTH_tdxReal         *p_xInitialValue = NULL;
     MTH_tdxReal         *p_xCurrentValue = NULL;
     MTH_tdxReal         *p_xWorkValue = NULL;
@@ -310,7 +310,7 @@ tdstNodeInterpret *CAM_fn_p_stGetTargetedSuperObject(
 	HIE_tdstSuperObject	*hCamera;
 	MS_tdxHandleToCineinfo		hCineInfo;
 	HIE_tdstSuperObject	*hSuperObjectTargeted;
-	long						lCurrentValue;
+	int						lCurrentValue;
 	enum tdeFuncId_				eFuncId=M_eFuncIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hCamera);
@@ -354,8 +354,8 @@ tdstNodeInterpret *CAM_fn_p_stGetTypeOfViewport(
 {
 	HIE_tdstSuperObject	*hCamera;
 	MS_tdxHandleToCineinfo		hCineInfo;
-	long						lTypeOfViewport;
-	long						lCurrentValue;
+	int						lTypeOfViewport;
+	int						lCurrentValue;
 	enum tdeFuncId_				eFuncId=M_eFuncIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hCamera);
@@ -368,20 +368,20 @@ tdstNodeInterpret *CAM_fn_p_stGetTypeOfViewport(
 	if (lCurrentValue == 1)
 	{
 		if (hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
-			lTypeOfViewport = (long)(hCineInfo->hWork->eTypeOfViewport);
+			lTypeOfViewport = (int)(hCineInfo->hWork->eTypeOfViewport);
 		else
-			lTypeOfViewport = (long)(hCineInfo->hCurrent->eTypeOfViewport);
+			lTypeOfViewport = (int)(hCineInfo->hCurrent->eTypeOfViewport);
 	}
 	else if(lCurrentValue == -1)
 	{
-		lTypeOfViewport = (long)(hCineInfo->hInit->eTypeOfViewport);
+		lTypeOfViewport = (int)(hCineInfo->hInit->eTypeOfViewport);
 	}
 	else
 	{
 		if (hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
-			lTypeOfViewport = (long)(hCineInfo->hVisibility->eTypeOfViewport);
+			lTypeOfViewport = (int)(hCineInfo->hVisibility->eTypeOfViewport);
 		else
-			lTypeOfViewport = (long)(hCineInfo->hCurrent->eTypeOfViewport);
+			lTypeOfViewport = (int)(hCineInfo->hCurrent->eTypeOfViewport);
 	}
 
 	M_Full_GetSetParam_Integer
@@ -402,7 +402,7 @@ tdstNodeInterpret *CAM_fn_p_stGetSectorCameraType(
     HIE_tdstSuperObject *hCamera;
     MS_tdxHandleToSectInfo hCamCineinfo;
     HIE_tdstSuperObject *hCurrentSectorCamera;
-    long                 lType;
+    int                  lType;
 
     fn_vGetUltraOperatorPerso(
         fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -410,7 +410,7 @@ tdstNodeInterpret *CAM_fn_p_stGetSectorCameraType(
     hCamCineinfo = M_GetMSHandle(hCamera, SectInfo);
     hCurrentSectorCamera = (HIE_tdstSuperObject *)fn_h_SectInfoGetCurrentSector(hCamCineinfo);
 
-	lType = (long) fn_cGetSectorCameraType(hCurrentSectorCamera);
+	lType = (int) fn_cGetSectorCameraType(hCurrentSectorCamera);
 	M_Full_GetSetParam_Integer
 	(
 		p_stValue,
@@ -575,13 +575,13 @@ tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPe
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         bValue = p_stValue->uParam.ucValue;
         CAM_fn_vSetMirrorFlag(hCineinfo, bValue);
-        p_stValue->eType = E_vt_Integer; p_stValue->uParam.lValue = (long)bValue;
+        p_stValue->eType = E_vt_Integer; p_stValue->uParam.lValue = (int)bValue;
 
         p_stValue->uParam.ucValue = bValue; return p_stTree;
 
     case eFunc_Cam_GetMirrorFlag:
         bValue = CAM_fn_bGetMirrorFlag(hCineinfo);
-        M_Full_GetSetParam_Integer(p_stValue, (long)bValue);
+        M_Full_GetSetParam_Integer(p_stValue, (int)bValue);
         return p_stTree;
     }
 
@@ -592,7 +592,7 @@ tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPe
 tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     tdeFuncId eFuncId;
-    long lValue;
+    int lValue;
     struct tdstCineinfo_* hCineinfo;
     HIE_tdstSuperObject* hCamera;
 

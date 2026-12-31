@@ -17,7 +17,7 @@ unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObjec
 
 unsigned char GAM_fn_ucGetTypeOfEvent(tdstEvent* _p_stEvent);
 tdstEvent *fn_p_GetEventsAddress(struct tdstAnim3d_ *_p_stAnim3d,
-								 unsigned long	_ulFrame,
+								 unsigned int	_ulFrame,
 								 struct tdstObjectsTablesList_ * _h_ObjectsTablesListElement);
 void* GAM_fn_p_xGetEventOfEvent(tdstEvent* _p_stEvent);
 unsigned char GAM_fn_ucGetFirstCallOfEvent(tdstEvent* _p_stEvent);
@@ -36,9 +36,9 @@ typedef struct tdstSubAnimInUse_
 	struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn * hFatherDyn;
 	struct tdstSubAnim_ * p_stTheSubAnim;
 	unsigned char * d_ucEventActivation;
-	unsigned long ulStartFrame;
-	unsigned long ulCustombit;
-	unsigned long ulLoop;
+	unsigned int ulStartFrame;
+	unsigned int ulCustombit;
+	unsigned int ulLoop;
 	float xFrameNumber;
 	unsigned char ucNextEvent;
 	unsigned char bStop;
@@ -48,7 +48,7 @@ typedef struct tdstSubAnimInUse_
 struct HIE_tdstSuperObject_;
 struct tdstEvent_;
 struct tdstSubAnimInUse_;
-unsigned long GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_ *_p_stEvent);
+unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_ *_p_stEvent);
 void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse);
 void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse);
 

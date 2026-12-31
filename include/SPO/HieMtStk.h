@@ -19,7 +19,7 @@ extern "C" {
 
 extern GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[HIE_C_lMaxMatrixInStack];
 extern GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix ;
-extern long HIE_g_lNbMatrixInStack ;
+extern int HIE_g_lNbMatrixInStack ;
 
 extern 
 void HIE_fn_vCreateMatrixStack(void);

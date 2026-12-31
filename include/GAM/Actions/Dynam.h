@@ -54,7 +54,7 @@ typedef struct tdstDynam_ * MS_tdxHandleToDynam;
 #define C_szDynamicSizeAdvanced					"Advanced"
 #define C_szDynamicSizeComplex					"Complex"
 
-extern unsigned long fn_ulDynamSizeOf();
+extern unsigned int fn_ulDynamSizeOf();
 extern void fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject);
 extern MS_tdxHandleToDynam fn_h_DynamRealAlloc();
 extern void fn_vDynamFree(struct tdstEngineObject_ *p_stObject);

@@ -13,13 +13,13 @@ unsigned char g_ucGLDModuleId = C_ucModuleNotInitialized;
 static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
 
 /* GLD_RenderingCounter: frame counter; its address goes to the renderer. */
-unsigned long        GLD_RenderingCounter = 0;
-unsigned long        GLI_g_ulFrameLength = 0;
-long                 GLI_gs_lBackGroundColor = 0;
+unsigned int         GLD_RenderingCounter = 0;
+unsigned int         GLI_g_ulFrameLength = 0;
+int                  GLI_gs_lBackGroundColor = 0;
 static unsigned char g_ucDftSynchro = 0;
 static float         GLD_g_fTimerRatio = 0;
-static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
-static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;
+static unsigned int  GLD_PC_s_bSmoothWaitArmed = 0;
+static unsigned int GLD_PC_s_ulSmoothWaitFrames = 0;
 
 #include "GLI/Specif/PC_DevInfo.h"
 tdstGliCaps GLI_g_stCaps;
@@ -42,7 +42,7 @@ void GLD_vCloseErr(void)
 }
 
 /* 0x0040CDA0 */
-long GLD_fn_bInitGLD(void)
+int GLD_fn_bInitGLD(void)
 {
     int           iSlot;
     GLD_tdpstDevice *ppDeviceTable;
@@ -166,7 +166,7 @@ int GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
 }
 
 /* 0x0040D020 */
-long GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
+int GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
 {
     short sSlot;
 
@@ -420,7 +420,7 @@ int GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 void GLD_PC_fn_vRestartFrameTimer(void)
 {
     if (GLD_gs_wTimerForSmoothSyncro == 0xBEEFu) {
-        unsigned long ulFrequency;
+        unsigned int ulFrequency;
 
         GLD_gs_wTimerForSmoothSyncro = TMR_fn_wCreateTimer(1);
         TMR_fn_wGetTimerFrequency(GLD_gs_wTimerForSmoothSyncro, &ulFrequency);

@@ -13,7 +13,7 @@ const MNC_tdstLoader HIE_g_stLoadSuperObject = { "HIE_tdstSuperObject", fn_vLoad
 static void fn_vLoadSuperObject(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct HIE_tdstSuperObject_ *p_stSuperObject = (struct HIE_tdstSuperObject_ *)_p_vObject;
-    long lNbReals;
+    int lNbReals;
 
     p_stSuperObject->ulTypeOfLinkedObject = MNC_fn_ulRead(_xAddress + 0x00);
     switch (p_stSuperObject->ulTypeOfLinkedObject)

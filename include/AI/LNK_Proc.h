@@ -17,7 +17,7 @@ typedef struct LNK_CutPoint_
 	MTH3D_tdstVector Speed;
 	MTH3D_tdstVector Normal;
 	MTH3D_tdstVector prevPosition;
-	long isAgainstActor;
+	int isAgainstActor;
 } LNK_CutPoint;
 
 typedef struct LinkActorType_
@@ -38,17 +38,17 @@ typedef struct LinkActorType_
 	float xGaugeSpeedFactor;
 	struct LNK_CutPoint_ a_Cutpoint[100];
 	unsigned char uiLag;
-	unsigned long ulSendDataPeriod;
-	unsigned long ulSendStatusPeriod;
+	unsigned int ulSendDataPeriod;
+	unsigned int ulSendStatusPeriod;
 	unsigned short ulAvailableBand;
-	long ui_BCPTimeRead;
-	long ui_BCPTimeWrite;
-	unsigned long ulInitTime;
-	unsigned long ulPrevFrameTime;
-	unsigned long ulCurrentTime;
-	unsigned long ulLastFrameDuration;
-	unsigned long ulLastSendDataTime;
-	unsigned long ulLastSendStatusTime;
+	int ui_BCPTimeRead;
+	int ui_BCPTimeWrite;
+	unsigned int ulInitTime;
+	unsigned int ulPrevFrameTime;
+	unsigned int ulCurrentTime;
+	unsigned int ulLastFrameDuration;
+	unsigned int ulLastSendDataTime;
+	unsigned int ulLastSendStatusTime;
 	int bIsMessageSent;
 } LinkActorType;
 
@@ -68,7 +68,7 @@ typedef struct LNK_NetEvent_
 {
 	signed char iLinkID;
 	LinkNetEventType Event;
-	long Time;
+	int Time;
 	unsigned char iValue;
 	union
 	{

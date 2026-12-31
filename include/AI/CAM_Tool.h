@@ -9,7 +9,7 @@ struct tdstCineinfo_;
 struct CAM_tdstUpdateCamera_;
 struct HIE_tdstSuperObject_;
 struct tdstInternalStructurCineinfo_;
-void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_ *_hCineInfo, unsigned short *_p_uwCurrentValue, unsigned short *_p_uwVisibilityValue, unsigned short *_p_uwWorkValue, long _lTypeOfChange, long _lChangingMode, unsigned short _uwFlag);
+void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_ *_hCineInfo, unsigned short *_p_uwCurrentValue, unsigned short *_p_uwVisibilityValue, unsigned short *_p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag);
 extern void			CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_ *, MTH3D_tdstVector *);
 extern void			CAM_fn_vForceCameraTgt(struct HIE_tdstSuperObject_ *, MTH3D_tdstVector *, MTH3D_tdstVector *);
 extern ACP_tdxBool					CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_ *, MTH3D_tdstVector *);
@@ -29,6 +29,6 @@ extern void			Cam_fn_vComputeMovingOnRail(struct CAM_tdstUpdateCamera_ *, MTH3D_
 extern double  Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *,MTH3D_tdstVector *,MTH3D_tdstVector *);
 extern void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_ *_hCamera);
 
-void CAM_memcpy(void *dest, void *src, long size);
+void CAM_memcpy(void *dest, void *src, int size);
 
 #endif

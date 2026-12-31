@@ -1627,21 +1627,21 @@ static const tdeProcedureId a_eArenaProcedure[908] =
     /* 907 */ eProc_RA907,
 };
 
-tdeCondId fn_eGetConditionOfEdition(unsigned long _ulNumber)
+tdeCondId fn_eGetConditionOfEdition(unsigned int _ulNumber)
 {
     if (GAM_g_eEdition == GAM_eRaymanArena)
         return a_eArenaCondition[_ulNumber];
     return (tdeCondId)_ulNumber;
 }
 
-tdeFuncId fn_eGetFunctionOfEdition(unsigned long _ulNumber)
+tdeFuncId fn_eGetFunctionOfEdition(unsigned int _ulNumber)
 {
     if (GAM_g_eEdition == GAM_eRaymanArena)
         return a_eArenaFunction[_ulNumber];
     return (tdeFuncId)_ulNumber;
 }
 
-tdeProcedureId fn_eGetProcedureOfEdition(unsigned long _ulNumber)
+tdeProcedureId fn_eGetProcedureOfEdition(unsigned int _ulNumber)
 {
     if (GAM_g_eEdition == GAM_eRaymanArena)
         return a_eArenaProcedure[_ulNumber];

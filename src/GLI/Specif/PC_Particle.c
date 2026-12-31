@@ -5,7 +5,7 @@
 
 float *GLI_g_d_xNoise = NULL;                                   /* 0x006152F0 */
 
-unsigned long AGO_g_ulNbLights = 0;
+unsigned int AGO_g_ulNbLights = 0;
 
 void *GLI_g_AnimatedTextureToUse = NULL;
 
@@ -32,8 +32,8 @@ AGO_tdstLight GLI_g_a12_stAGOLight[12];   /* 0x00845040 */
 /* 0x00429690 */
 void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_fColor, float xRadius)
 {
-    long i;
-    unsigned long n = AGO_g_ulNbLights;
+    int i;
+    unsigned int n = AGO_g_ulNbLights;
 
     if (n < 12)
     {
@@ -73,10 +73,10 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
     float *p_xLightMap;
     float *p_xValue;
     short xVertex;
-    long i, j;
-    long lNbVertex;
-    unsigned long ulLight;
-    long bFound;
+    int i, j;
+    int lNbVertex;
+    unsigned int ulLight;
+    int bFound;
     double xColorR, xColorG, xColorB, xColorA;
     MTH3D_tdstVector stPosition;
     double xGapX, xGapY, xGapZ;
@@ -216,7 +216,7 @@ void GLI_fn_vAddAGOLightsToElement(ACP_tdxHandleOfObject hObject, GEO_tdstElemen
 /* 0x00429B90 */
 void GLI_fn_vInitNoise(void)
 {
-    long i;
+    int i;
 
     GLI_g_d_xNoise = (float *)HMU_fn_p_vMalloc(GLI_C_lNbNoiseValues * sizeof(float), 1);
     for (i = 0; i < GLI_C_lNbNoiseValues; i++)
@@ -224,9 +224,9 @@ void GLI_fn_vInitNoise(void)
 }
 
 /* 0x00429BE0 */
-long GLI_fn_lGetNoiseIndex(float xA, float xB)
+int GLI_fn_lGetNoiseIndex(float xA, float xB)
 {
-    return (long)(((double)xA * 1.5f + (double)xB * 3.0f) * 1024.0f) & 0x7FF;
+    return (int)(((double)xA * 1.5f + (double)xB * 3.0f) * 1024.0f) & 0x7FF;
 }
 
 /* 0x00429C10 */
@@ -248,7 +248,7 @@ double GLI_fn_xAbs(float xValue)
 }
 
 /* 0x00429C90 */
-long GLI_fn_lIsSamePoint(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB)
+int GLI_fn_lIsSamePoint(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB)
 {
     if (GLI_fn_xAbs(p_stA->xX - p_stB->xX) < 0.0000001f && GLI_fn_xAbs(p_stA->xY - p_stB->xY) < 0.0000001f && GLI_fn_xAbs(p_stA->xZ - p_stB->xZ) < 0.0000001f)
         return 1;
@@ -256,9 +256,9 @@ long GLI_fn_lIsSamePoint(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB)
 }
 
 /* 0x00429D00 */
-void GLI_fn_vMarkDoubleParticles(GLI_tdstParticle *d_stParticle, unsigned long ulNbParticles)
+void GLI_fn_vMarkDoubleParticles(GLI_tdstParticle *d_stParticle, unsigned int ulNbParticles)
 {
-    unsigned long i, j;
+    unsigned int i, j;
 
     for (i = 0; i < ulNbParticles; i++)
     {
@@ -284,11 +284,11 @@ typedef struct GLI_tdstClipVertex_
 float GLI_g_xNoiseAmplitude = 0;
 
 void GLI_fn_vCutSegment(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA, GLI_tdstClipVertex *p_stB, float xV);
-void GLI_fn_vCutEdge(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, long lEdge, float xV);
+void GLI_fn_vCutEdge(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, int lEdge, float xV);
 
 static __inline double fn_xGetFirstStep(float xMin, float xStep, float xInvStep)
 {
-    double x = (double)(long)((double)xMin * xInvStep) * xStep;
+    double x = (double)(int)((double)xMin * xInvStep) * xStep;
 
     return (x < xMin) ? x + xStep : x;
 }
@@ -303,7 +303,7 @@ static __inline double fn_xGetLastStep(double xStart, float xMax, float xStep)
 }
 
 /* 0x00429D60 */
-unsigned long GLI_fn_ulFillTriangleWithParticles(GLI_tdstNoiseVertex *d_stOut, unsigned long ulMaxNb, GLI_tdstClipTriangle *p_stTri, float xStepU, float xStepV, float xNoise)
+unsigned int GLI_fn_ulFillTriangleWithParticles(GLI_tdstNoiseVertex *d_stOut, unsigned int ulMaxNb, GLI_tdstClipTriangle *p_stTri, float xStepU, float xStepV, float xNoise)
 {
     GLI_tdstClipVertex stVertexA, stVertexB;
     GLI_tdstClipVertex *p_stFirst, *p_stLast;
@@ -315,8 +315,8 @@ unsigned long GLI_fn_ulFillTriangleWithParticles(GLI_tdstNoiseVertex *d_stOut, u
     float xInvU, xInvV;
     double xOldMaxU, xOldMinV, xOldMaxV;
     float xOldMinU;
-    unsigned long ulNb;
-    long i, lNbEdges;
+    unsigned int ulNb;
+    int i, lNbEdges;
     char a3_cEdge[3];
     unsigned char bNewStrip;
 
@@ -354,7 +354,7 @@ unsigned long GLI_fn_ulFillTriangleWithParticles(GLI_tdstNoiseVertex *d_stOut, u
     }
     xOldMinU = xMinU;
     xOldMaxU = xMaxU;
-    xMinU = (double)(long)(xMinU * xInvU) * xStepU;     /* fn_xGetFirstStep, but retail compares the rounded value here */
+    xMinU = (double)(int)(xMinU * xInvU) * xStepU;      /* fn_xGetFirstStep, but retail compares the rounded value here */
     if ((float)xMinU < xOldMinU)
         xMinU += xStepU;
     xMaxU = fn_xGetLastStep(xMinU, xMaxU, xStepU);
@@ -411,8 +411,8 @@ unsigned long GLI_fn_ulFillTriangleWithParticles(GLI_tdstNoiseVertex *d_stOut, u
 /* 0x0042A1C0 */
 void GLI_fn_vCutSegment(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA, GLI_tdstClipVertex *p_stB, float xV)
 {
-    long i;
-    long lIndex;
+    int i;
+    int lIndex;
     double xDelta;
     float xT, xInv;
 
@@ -429,10 +429,10 @@ void GLI_fn_vCutSegment(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA,
 }
 
 /* 0x0042A2D0 */
-void GLI_fn_vCutEdge(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, long lEdge, float xV)
+void GLI_fn_vCutEdge(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, int lEdge, float xV)
 {
-    unsigned long i;
-    long lA, lB;
+    unsigned int i;
+    int lA, lB;
     double xT, xInv;
 
     if (lEdge == 0)

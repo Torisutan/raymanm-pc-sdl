@@ -3,6 +3,6 @@
 
 #include "FIL/FIL_Pub.h"
 
-unsigned long FIL_fn_ulGetNumberOfFiles(struct FIL_tdstFileNameList_ *hFileNameList);
+unsigned int FIL_fn_ulGetNumberOfFiles(struct FIL_tdstFileNameList_ *hFileNameList);
 
 #endif

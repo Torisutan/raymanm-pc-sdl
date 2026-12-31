@@ -29,9 +29,9 @@ void CMatchPort::fn_vSend(tdeMatchMessage_ eMessage)
 }
 
 /* Rayman Arena, 0x00575500 */
-void CMatchPort::fn_vSetValue(unsigned long ulValue)
+void CMatchPort::fn_vSetValue(unsigned int ulValue)
 {
-    unsigned long ulClient = m_poSession->fv_lGetClientID();
+    unsigned int ulClient = m_poSession->fv_lGetClientID();
 
     if (fn_ulGetValueOfClient(ulClient) != ulValue)
     {
@@ -44,9 +44,9 @@ void CMatchPort::fn_vSetValue(unsigned long ulValue)
     }
 }
 
-unsigned long CMatchPort::fn_ulGetValueOfClient(unsigned long ulClient)
+unsigned int CMatchPort::fn_ulGetValueOfClient(unsigned int ulClient)
 {
-    CNetMap<unsigned long, unsigned long>::iterator oIt = m_oValues.find(ulClient);
+    CNetMap<unsigned int, unsigned int>::iterator oIt = m_oValues.find(ulClient);
 
     if (oIt == m_oValues.end())
         return NET_C_ulNoValue;
@@ -69,7 +69,7 @@ void CMatchPort::fv_vReceive(CBitReader *po_Bits)
     {
     case NET_eMatchValue:
         {
-            unsigned long ulClient = NET_fn_lReadLong(po_Bits);
+            unsigned int ulClient = NET_fn_lReadLong(po_Bits);
 
             m_oValues[ulClient] = NET_fn_lReadLong(po_Bits);
         }
@@ -83,11 +83,11 @@ void CMatchPort::fv_vReceive(CBitReader *po_Bits)
         m_bEveryoneReady = true;
         break;
     case NET_eMatchShareNumbers:
-        for (unsigned long ulNumber = 1; ulNumber <= 4; ulNumber++)
+        for (unsigned int ulNumber = 1; ulNumber <= 4; ulNumber++)
         {
-            unsigned long ulClient = NET_fn_lReadLong(po_Bits);
+            unsigned int ulClient = NET_fn_lReadLong(po_Bits);
 
-            if (ulClient == (unsigned long)m_poSession->fv_lGetClientID())
+            if (ulClient == (unsigned int)m_poSession->fv_lGetClientID())
                 m_poSession->fv_vSetPlayerID(ulNumber);
             else if (m_poSession->fv_bIsConnected(ulClient))
                 m_poSession->fv_poGetClient(ulClient)->fn_vSetNumbers(ulClient, ulNumber);
@@ -96,7 +96,7 @@ void CMatchPort::fv_vReceive(CBitReader *po_Bits)
     }
 }
 
-void CMatchServerPort::fn_vSend(unsigned long ulPlayer, tdeMatchMessage_ eMessage)
+void CMatchServerPort::fn_vSend(unsigned int ulPlayer, tdeMatchMessage_ eMessage)
 {
     CBitWriter *po_Bits = new CBitWriter(NET_C_ulNbBitsMatchMessage);
 
@@ -104,7 +104,7 @@ void CMatchServerPort::fn_vSend(unsigned long ulPlayer, tdeMatchMessage_ eMessag
     fn_vSendReliableTo(ulPlayer, po_Bits);
 }
 
-void CMatchServerPort::fn_vSendValue(unsigned long ulPlayer, unsigned long ulClient)
+void CMatchServerPort::fn_vSendValue(unsigned int ulPlayer, unsigned int ulClient)
 {
     CBitWriter *po_Bits = new CBitWriter(NET_C_ulNbBitsMatchMessage + 64);
 
@@ -133,7 +133,7 @@ void CMatchServerPort::fn_vSendNumbers(void)
 /* Rayman Arena, 0x0056EA60 */
 void CMatchServerPort::fn_vTestEveryoneReady(void)
 {
-    CNetMap<unsigned long, CMatchClient *>::iterator oIt;
+    CNetMap<unsigned int, CMatchClient *>::iterator oIt;
 
     if (m_oClients.size() == 0)
         return;
@@ -149,7 +149,7 @@ void CMatchServerPort::fn_vTestEveryoneReady(void)
 }
 
 /* Rayman Arena, 0x0056E540 (the messages 6, 7 and 9) and 0x005723E0 (6) */
-void CMatchServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
+void CMatchServerPort::fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits)
 {
     switch (po_Bits->fn_ulRead(NET_C_ulNbBitsMatchMessage))
     {
@@ -171,10 +171,10 @@ void CMatchServerPort::fv_vReceive(unsigned long ulPlayer, CBitReader *po_Bits)
 }
 
 /* the new client hears what the others have chosen, the others that a client of this number has not */
-void CMatchServerPort::fv_vAddClient(unsigned long ulPlayer, unsigned long ulNumber)
+void CMatchServerPort::fv_vAddClient(unsigned int ulPlayer, unsigned int ulNumber)
 {
     CServerPortOfClients<CMatchClient>::fv_vAddClient(ulPlayer, ulNumber);
-    for (CNetMap<unsigned long, CMatchClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
+    for (CNetMap<unsigned int, CMatchClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
     {
         if ((*oIt).first != ulPlayer)
             fn_vSendValue(ulPlayer, (*oIt).first);
@@ -183,7 +183,7 @@ void CMatchServerPort::fv_vAddClient(unsigned long ulPlayer, unsigned long ulNum
 }
 
 /* who has left is not waited for */
-void CMatchServerPort::fv_vRemoveClient(unsigned long ulPlayer)
+void CMatchServerPort::fv_vRemoveClient(unsigned int ulPlayer)
 {
     CServerPortOfClients<CMatchClient>::fv_vRemoveClient(ulPlayer);
     fn_vTestEveryoneReady();

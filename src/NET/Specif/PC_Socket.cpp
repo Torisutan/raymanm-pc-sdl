@@ -24,9 +24,13 @@ int NET_fn_iCloseSocket(NET_tdhSocket hSocket)
     return closesocket(hSocket);
 }
 
-int NET_fn_iControlSocket(NET_tdhSocket hSocket, long lCommand, unsigned long *p_ulValue)
+int NET_fn_iControlSocket(NET_tdhSocket hSocket, int lCommand, unsigned int *p_ulValue)
 {
-    return ioctlsocket(hSocket, lCommand, p_ulValue);
+    u_long ulValue = *p_ulValue;
+    int    iResult = ioctlsocket(hSocket, lCommand, &ulValue);
+
+    *p_ulValue = ulValue;
+    return iResult;
 }
 
 int NET_fn_iGetSocketError(void)
@@ -48,7 +52,7 @@ bool NET_fn_bIsConnectionLost(int iError)
 int NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax)
 {
     INTERFACE_INFO a_stInterfaces[64];
-    unsigned long  ulSize = 0;
+    DWORD          ulSize = 0;
     int            iNb = 0;
     SOCKET         hSocket = socket(AF_INET, SOCK_DGRAM, 0);
 
@@ -57,7 +61,7 @@ int NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax)
     if (WSAIoctl(hSocket, SIO_GET_INTERFACE_LIST, NULL, 0, a_stInterfaces, sizeof(a_stInterfaces), &ulSize, NULL, NULL) != 0)
         ulSize = 0;
     closesocket(hSocket);
-    for (unsigned long i = 0; i < ulSize / sizeof(INTERFACE_INFO) && iNb < iMax; i++)
+    for (unsigned int i = 0; i < ulSize / sizeof(INTERFACE_INFO) && iNb < iMax; i++)
     {
         if (!(a_stInterfaces[i].iiFlags & IFF_UP) || (a_stInterfaces[i].iiFlags & IFF_LOOPBACK) || a_stInterfaces[i].iiAddress.AddressIn.sin_addr.s_addr == 0)
             continue;
@@ -67,7 +71,7 @@ int NET_fn_iGetNetworks(tdstNetwork *a_stNetworks, int iMax)
     return iNb;
 }
 
-int NET_fn_iPing(unsigned long ulAddress, unsigned long ulTimeout)
+int NET_fn_iPing(unsigned int ulAddress, unsigned int ulTimeout)
 {
     IP_OPTION_INFORMATION stOptions;
     ICMP_ECHO_REPLY       a_stReply[180 / sizeof(ICMP_ECHO_REPLY) + 1];

@@ -24,7 +24,7 @@ typedef struct tdstObjectsTableElement_
 {
     MTH3D_tdstVector *p_stCustomZoom;
     void             *h_Target;
-    unsigned long     uwChannelNumber;
+    unsigned int      uwChannelNumber;
     unsigned short    wTypeOfTarget;
     unsigned char     ucPhoneme;
     unsigned char     ucIntensity;

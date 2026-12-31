@@ -2,8 +2,8 @@
 #ifndef GAM_SPECIF_PC_LOADGAME_H
 #define GAM_SPECIF_PC_LOADGAME_H
 
-void GAM_fn_vReadStringInUbiIniFile(char *szKey, long lSize, char *szValue);
-long GAM_fn_lReadIntInUbiIniFile(char *szKey, long lDefault);
+void GAM_fn_vReadStringInUbiIniFile(char *szKey, int lSize, char *szValue);
+int GAM_fn_lReadIntInUbiIniFile(char *szKey, int lDefault);
 void GAM_fn_vWriteStringInUbiIniFile(char *szKey, char *szValue);
 char *GAM_fn_szGetTexturesFileName(void);
 char *GAM_fn_szGetVignettesFileName(void);

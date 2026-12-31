@@ -5,7 +5,7 @@
 #include "GLI.h"
 #include <string.h>
 
-unsigned long g_xMask = 0;
+unsigned int g_xMask = 0;
 
 /* 0x0050A5E0 */
 void INT_fn_vViewAndAddFaceElementInList ( ACP_tdxIndex xNbMaxElements,

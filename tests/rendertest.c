@@ -39,11 +39,11 @@ static int gs_iScenes, gs_iErrors;
 
 #define D3D(name) gs_p_stDevice->lpVtbl->name
 
-static void fn_vCheck(long lResult, int iLine)
+static void fn_vCheck(int lResult, int iLine)
 {
     if (lResult < 0)
     {
-        printf("line %d: Direct3D says %08lx\n", iLine, lResult);
+        printf("line %d: Direct3D says %08x\n", iLine, lResult);
         exit(2);
     }
 }
@@ -144,12 +144,12 @@ static void fn_vState(void)
 /**** Draws, by both ****/
 
 /* iColor: 0 none, 1 in the vertex, 2 in a list of their own */
-static void fn_vDraw(const tdstVertex *d_stVertex, long lNbVertices, const short *d_xIndex, long lNbIndices, unsigned char bStrip, int iColor)
+static void fn_vDraw(const tdstVertex *d_stVertex, int lNbVertices, const short *d_xIndex, int lNbIndices, unsigned char bStrip, int iColor)
 {
     static float s_a_xVertex[1000 * 11];
-    static unsigned long s_a_ulColor[1000];
+    static unsigned int s_a_ulColor[1000];
     GLI_tdstElementBuffers stBuffers = { 0 };
-    long lStride = 6 + (iColor == 1) + 2 * C_lNbSets, lD3d = 6 + (iColor != 0) + 2 * C_lNbSets, i;
+    int lStride = 6 + (iColor == 1) + 2 * C_lNbSets, lD3d = 6 + (iColor != 0) + 2 * C_lNbSets, i;
     static float s_a_xD3d[1000 * 11];
 
     for (i = 0; i < lNbVertices; i++)
@@ -184,17 +184,17 @@ static void fn_vSurface(int iColor)
     fn_vDraw(gs_a_stVertex, SDL_arraysize(gs_a_stVertex), gs_a_xIndex, SDL_arraysize(gs_a_xIndex), 0, iColor);
 }
 
-static void fn_vQuadIndices(short *a_x, long lNbQuads)
+static void fn_vQuadIndices(short *a_x, int lNbQuads)
 {
     static const short c_a_x[6] = { 0, 1, 2, 0, 2, 3 };
-    long i;
+    int i;
 
     for (i = 0; i < lNbQuads * 6; i++)
         a_x[i] = (short)(i / 6 * 4 + c_a_x[i % 6]);
 }
 
 /* a rectangle on the screen */
-static void fn_vRectangle(float xLeft, float xTop, float xRight, float xBottom, float xZ, unsigned long ulColor)
+static void fn_vRectangle(float xLeft, float xTop, float xRight, float xBottom, float xZ, unsigned int ulColor)
 {
     GLI_tdstScreenVertex a4_st[4] = { 0 };
     short a_x[6];
@@ -241,13 +241,13 @@ static void fn_vSprites(void)
     CHECK(D3D(DrawIndexedPrimitiveUP)(gs_p_stDevice, 4, 0, 24, 12, a_x, (D3DFORMAT)101, a_st, sizeof(a_st[0])));
 }
 
-static void fn_vClear(unsigned char bDepth, unsigned char bColor, unsigned long ulColor)
+static void fn_vClear(unsigned char bDepth, unsigned char bColor, unsigned int ulColor)
 {
     GLI_fn_vClearTarget(bDepth, bColor, ulColor);
     CHECK(D3D(Clear)(gs_p_stDevice, 0, NULL, (bDepth ? 2 : 0) | (bColor ? 1 : 0), ulColor, 1.0f, 0));
 }
 
-static void fn_vViewport(long lLeft, long lTop, long lWidth, long lHeight)
+static void fn_vViewport(int lLeft, int lTop, int lWidth, int lHeight)
 {
     D3DVIEWPORT8 st = { lLeft, lTop, lWidth, lHeight, 0.0f, 1.0f };
 
@@ -288,9 +288,9 @@ static void fn_vWorld(float xTurnX, float xTurnY, float xSizeX, float xSizeY, fl
     m[3][2] = xZ;
 }
 
-static void fn_vLoad(tdstTexture *p_st, long lSize, long lNbLevels, const Uint32 *d_ulPixels)
+static void fn_vLoad(tdstTexture *p_st, int lSize, int lNbLevels, const Uint32 *d_ulPixels)
 {
-    long i, y, lLevel = lSize;
+    int i, y, lLevel = lSize;
     D3DLOCKED_RECT stLock;
     const Uint32 *p_ul = d_ulPixels;
 
@@ -310,7 +310,7 @@ static void fn_vMakeThings(void)
 {
     static Uint32 s_a_ul[2][64 * 64 * 2];
     Uint32 *p_ul = s_a_ul[0], *p_ulHoles = s_a_ul[1];
-    long l, x, y, n = 0;
+    int l, x, y, n = 0;
 
     for (l = 64; l > 0; l /= 2)
         for (y = 0; y < l; y++)
@@ -413,7 +413,7 @@ static void fn_vEnd(const char *szName, double xLimit)
     IDirect3DSurface8 *p_stBack;
     D3DLOCKED_RECT stLock;
     GLI_tdstSurface *p_stMine = GLI_fn_p_stGetPicture(0);
-    long x, y, c, lSum = 0, lBad = 0, lMax = 0;
+    int x, y, c, lSum = 0, lBad = 0, lMax = 0;
     double xBad;
 
     if (s_p_stImage == NULL)
@@ -428,7 +428,7 @@ static void fn_vEnd(const char *szName, double xLimit)
 
         for (x = 0; x < C_lWidth; x++)
         {
-            long lWorst = 0;
+            int lWorst = 0;
 
             for (c = 0; c < 3; c++)
                 lWorst = SDL_max(lWorst, SDL_abs(a[x * 4 + c] - b[x * 4 + c]));
@@ -440,7 +440,7 @@ static void fn_vEnd(const char *szName, double xLimit)
     xBad = 100.0 * lBad / (C_lWidth * C_lHeight);
     gs_iScenes++;
     gs_iErrors += xBad > xLimit;
-    printf("%-28s mean %6.3f, over 12: %6.3f %%, most %3ld%s\n", szName, (double)lSum / (C_lWidth * C_lHeight), xBad, lMax, xBad > xLimit ? "  WRONG" : "");
+    printf("%-28s mean %6.3f, over 12: %6.3f %%, most %3d%s\n", szName, (double)lSum / (C_lWidth * C_lHeight), xBad, lMax, xBad > xLimit ? "  WRONG" : "");
     if (gs_szFolder != NULL)
     {
         SDL_Surface *p_stBoth = SDL_CreateSurface(C_lWidth * 2, C_lHeight, SDL_PIXELFORMAT_XRGB8888);
@@ -482,7 +482,7 @@ static GLI_tdstDeviceLight *fn_p_stLight(float xType, float xR, float xG, float 
 
 static void fn_vBlendScenes(void)
 {
-    static const struct { const char *szName; long lSrc, lDst; } c_a_st[] =
+    static const struct { const char *szName; int lSrc, lDst; } c_a_st[] =
     {
         { "blend-alpha", GLI_C_lBlendSrcAlpha, GLI_C_lBlendInvSrcAlpha }, { "blend-add", GLI_C_lBlendSrcAlpha, GLI_C_lBlendOne },
         { "blend-modulate2x", GLI_C_lBlendDstColor, GLI_C_lBlendSrcColor }, { "blend-operator0", GLI_C_lBlendDstColor, GLI_C_lBlendZero },
@@ -503,7 +503,7 @@ static void fn_vBlendScenes(void)
 static void fn_vStageScenes(void)
 {
     enum { D = GLI_C_lArgDiffuse, C = GLI_C_lArgCurrent, T = GLI_C_lArgTexture };
-    static const struct { const char *szName; long a_l[6], a_lSecond[6]; } c_a_st[] =
+    static const struct { const char *szName; int a_l[6], a_lSecond[6]; } c_a_st[] =
     {
         { "stage-modulate", { 4, T, D, 4, T, D }, { 1 } },
         { "stage-modulate2x", { 5, T, D, 2, T, D }, { 1 } },
@@ -518,7 +518,7 @@ static void fn_vStageScenes(void)
 
     for (i = 0; i < SDL_arraysize(c_a_st); i++)
     {
-        const long *a = c_a_st[i].a_l, *b = c_a_st[i].a_lSecond;
+        const int *a = c_a_st[i].a_l, *b = c_a_st[i].a_lSecond;
 
         fn_vBegin();
         GLI_g_stRenderStates.lAlphaBlend = 1;

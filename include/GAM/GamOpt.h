@@ -17,27 +17,27 @@ extern "C"
 
 typedef struct tdstGameOptions_
 {
- unsigned long ulDetails;
- unsigned long ulScreenSize;
- unsigned long ulPal60;
- unsigned long ulScreenSizeLoad;
- long s32VolumeSound;
- long s32VolumeVoice;
- long s32VolumeMusic;
- long s32VolumeAmbiance;
- long s32VolumeMenu;
+ unsigned int ulDetails;
+ unsigned int ulScreenSize;
+ unsigned int ulPal60;
+ unsigned int ulScreenSizeLoad;
+ int s32VolumeSound;
+ int s32VolumeVoice;
+ int s32VolumeMusic;
+ int s32VolumeAmbiance;
+ int s32VolumeMenu;
 } tdstGameOptions;
 
 extern tdstGameOptions g_stGameOptions;
 
 extern void fn_vValidateAllOption(void);
-extern void fn_vChangeDetailsValue(unsigned long _ulValue);
+extern void fn_vChangeDetailsValue(unsigned int _ulValue);
 
-void GAM_fn_vSetVolumeMusic(long s32_Value);
-void GAM_fn_vSetVolumeSound(long s32_Value);
-void GAM_fn_vSetVolumeVoice(long s32_Value);
-void GAM_fn_vSetVolumeAmbiance(long s32_Value);
-void GAM_fn_vSetVolumeMenu(long s32_Value);
+void GAM_fn_vSetVolumeMusic(int s32_Value);
+void GAM_fn_vSetVolumeSound(int s32_Value);
+void GAM_fn_vSetVolumeVoice(int s32_Value);
+void GAM_fn_vSetVolumeAmbiance(int s32_Value);
+void GAM_fn_vSetVolumeMenu(int s32_Value);
 void fn_vInitDefaultValuesForSoundVolumes(void);
 
 #if defined(__cplusplus)

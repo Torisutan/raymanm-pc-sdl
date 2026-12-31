@@ -106,19 +106,19 @@ static __inline ACP_tdxBool MEC_fn_bIsBaseMechanic (DNM_tdstDynamics *p_stDynami
 ACP_tdxBool MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal);
 ACP_tdxBool MEC_fn_bGroundNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal);
 ACP_tdxBool MEC_fn_bCeilObstacle (DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stObstacle);
-void MEC_fn_vDeleteNoCollidedGroundFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
-void MEC_fn_vComputeCollisionTranslation (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, MTH3D_tdstVector *p_stMove);
-void MEC_fn_vDeleteHangingObstacle (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
-void MEC_fn_vDeleteClimbBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
-void MEC_fn_vDeleteNullTranslationObstacle (long lObstacle, DNM_tdstMecObstacle *a_stObstacle);
-void MEC_fn_vDeleteUnderGroundWall (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stGroundObstacle);
-void MEC_fn_vDeleteOnGroundBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector, DNM_tdstMecObstacle *p_stGroundObstacle);
+void MEC_fn_vDeleteNoCollidedGroundFace (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
+void MEC_fn_vComputeCollisionTranslation (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, MTH3D_tdstVector *p_stMove);
+void MEC_fn_vDeleteHangingObstacle (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
+void MEC_fn_vDeleteClimbBackFace (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
+void MEC_fn_vDeleteNullTranslationObstacle (int lObstacle, DNM_tdstMecObstacle *a_stObstacle);
+void MEC_fn_vDeleteUnderGroundWall (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stGroundObstacle);
+void MEC_fn_vDeleteOnGroundBackFace (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector, DNM_tdstMecObstacle *p_stGroundObstacle);
 
-void MEC_fn_vDeleteGiBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle,
+void MEC_fn_vDeleteGiBackFace (int lObstacle, DNM_tdstMecObstacle *p_stObstacle,
                                        DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
-void MEC_fn_vDeleteWallEdge (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
-ACP_tdxBool MEC_fn_bDetectStep (DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstMecObstacle *p_stGroundObstacle, MTH3D_tdstVector *p_stMoveDirection);
-DNM_tdstMecObstacle * MEC_fn_pSelectGround (DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_tdstMecObstacle *p_stObstacle, MTH3D_tdstVector *p_stMove, ACP_tdxBool *bFirstGround);
+void MEC_fn_vDeleteWallEdge (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
+ACP_tdxBool MEC_fn_bDetectStep (DNM_tdstDynamics *p_stDynamic, int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstMecObstacle *p_stGroundObstacle, MTH3D_tdstVector *p_stMoveDirection);
+DNM_tdstMecObstacle * MEC_fn_pSelectGround (DNM_tdstDynamics *p_stDynamic, int lObstacle, DNM_tdstMecObstacle *p_stObstacle, MTH3D_tdstVector *p_stMove, ACP_tdxBool *bFirstGround);
 
 static __inline ACP_tdxBool MEC_fn_bIsEdge (DNM_tdstMecObstacle *o)
 { return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
@@ -147,7 +147,7 @@ ACP_tdxBool MEC_fn_bMainActor (HIE_tdstSuperObject *hSupObj);
 ACP_tdxBool MEC_fn_bCanCrashActor (DNM_tdstMecObstacle *p_stCollideObstacle);
 double MEC_fn_xConvertScale(MTH_tdxReal xValue, ACP_tdxBool _bFrameComp);
 
-void MEC_fn_vDeleteBaseBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
+void MEC_fn_vDeleteBaseBackFace (int lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
 
 int MEC_fn_bDynamicsNeedCollide (DNM_tdstDynamics *p_stDynamic);
 MTH_tdxReal MEC_fn_xGetSlide (DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stObstacle);
@@ -159,8 +159,8 @@ void MEC_fn_vRepeatMove (DNM_tdstDynamics *p_stDynamic);
 
 void MEC_fn_vSetInitialFrameTranslation (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
 
-void MEC_fn_vSlowMode (DNM_tdstDynamics *p_stDynamic, long lMode);
-void MEC_fn_vNormalMode (DNM_tdstDynamics *p_stDynamic, long lMode);
+void MEC_fn_vSlowMode (DNM_tdstDynamics *p_stDynamic, int lMode);
+void MEC_fn_vNormalMode (DNM_tdstDynamics *p_stDynamic, int lMode);
 
 static __inline void MEC_fn_vInvertMatrix (DNM_tdstDynamics *p_stDynamic,
                                            POS_tdxHandleToPosition hInvMatrix,
