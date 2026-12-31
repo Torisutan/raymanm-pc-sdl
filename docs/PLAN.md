@@ -237,7 +237,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] the loader and the save files also convert the byte order (Wii); the colours in the renderer come with the renderer of the system (Phase 9)
 
 ### Phase 7: player features
-- [ ] renderer, step 2 (before the consoles): the elements' vertices stay on the graphics card in place of a copy every frame; same pictures
+- [x] renderer, step 2 (before the consoles): the elements' vertices stay on the graphics card in place of a copy every frame; same pictures
 - [ ] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5)
 - [ ] widescreen with 4:3 interface, high resolutions
 - [ ] rendering above 60 fps by interpolation; game logic and network clock untouched

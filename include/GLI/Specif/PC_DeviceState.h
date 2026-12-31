@@ -77,6 +77,17 @@ typedef struct GLI_tdstTextureStage_
     void           *p_vTexture;
 } GLI_tdstTextureStage;
 
+/* what the renderer keeps of a layer of an element (Render.h) */
+typedef struct GLI_tdstKeptVertices_
+{
+    int             lPage;              /* the place on the card, 0: none yet */
+    int             lFirst;
+    int             a2_lUV[2];          /* the coordinates that were taken */
+    unsigned int    ulChange;           /* of the element, when these were taken or last drawn */
+    unsigned int    ulSeen, ulDrawn;    /* frames: first drawn like this, last drawn from the card */
+    unsigned char   bOnCard;            /* the place holds them */
+} GLI_tdstKeptVertices;
+
 /* buffers of one element, at GEO_tdstElementIndexedTriangles +0x2C (names not known). The elements of a level share their
  * vertices and colours: these belong to the one with lFirstVertex 0 */
 typedef struct GLI_tdstElementBuffers_
@@ -91,6 +102,8 @@ typedef struct GLI_tdstElementBuffers_
     short          *d_xFaceIndex;
     int             lFirstVertex;
     unsigned int    ulFlags;
+    unsigned int    ulChange;           /* counts the changes of vertices and colours */
+    GLI_tdstKeptVertices a5_stKept[5];  /* per layer */
     short           a_xIndex[1];        /* per vertex: point index, then one UV index per stage */
 } GLI_tdstElementBuffers;
 

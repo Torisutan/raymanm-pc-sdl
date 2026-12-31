@@ -33,6 +33,10 @@ double GLI_fn_xGetRefreshRate(void);
 void GLI_fn_vClearTarget(unsigned char bDepth, unsigned char bColor, unsigned int ulColor);
 void GLI_fn_vSetViewport(int lLeft, int lTop, int lWidth, int lHeight);
 int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass);
+/* the vertices of an element that does not change stay on the card: new buffers are told to the renderer, those that go away too, and
+ * who changes vertices or colours counts ulChange up */
+void GLI_fn_vInitKeptVertices(GLI_tdstElementBuffers *p_stBuffers);
+void GLI_fn_vReleaseKeptVertices(GLI_tdstElementBuffers *p_stBuffers);
 void GLI_fn_vDrawElement(int lFirstVertex, const short *d_xIndex, int lNbIndices, unsigned char bStrip);
 void GLI_fn_vDrawSprites(const GLI_tdstSpriteVertex *d_stVertex, int lNbVertices, unsigned char bQuads);
 void GLI_fn_vDrawScreen(const GLI_tdstScreenVertex *d_stVertex, int lNbVertices, unsigned char bQuads);

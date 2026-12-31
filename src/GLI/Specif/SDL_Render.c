@@ -65,6 +65,7 @@ typedef struct tdstCommand_
     tdeCommand eType;
     Uint32 ulState;                     /* draw: index of the state, first index and number */
     Uint32 ulFirst, ulNumber;
+    SDL_GPUBuffer *p_stVertices;        /* NULL: those of the frame */
     SDL_GPUTexture *p_stColor, *p_stDepth;  /* target */
     unsigned char bDepth, bColor;       /* clear */
     SDL_FColor stColor;
@@ -77,7 +78,23 @@ typedef struct tdstArray_
     Uint32 ulNumber, ulMax;
 } tdstArray;
 
+/* vertices that stay on the card: a page is filled from its beginning, and empty again when all that is in it has been released */
+typedef struct tdstPage_
+{
+    SDL_GPUBuffer *p_stBuffer;
+    Uint32 ulSize, ulUsed, ulReleased;
+    Uint32 ulFrame;                     /* emptied then: what is drawn in that frame still needs it */
+} tdstPage;
+
+/* vertices of the frame that go into a page as well */
+typedef struct tdstKeep_
+{
+    SDL_GPUBuffer *p_stBuffer;
+    Uint32 ulFrom, ulTo, ulNumber;
+} tdstKeep;
+
 #define C_ulMaxPipelines 256
+#define C_ulPageSize 65536
 
 static SDL_GPUDevice *gs_p_stDevice;
 static SDL_Window *gs_p_stWindow;
@@ -93,7 +110,9 @@ static SDL_GPUSampler *gs_a_p_stSampler[2][2][3];
 static struct { tdstPipelineKey stKey; SDL_GPUGraphicsPipeline *p_stPipeline; } gs_a_stPipeline[C_ulMaxPipelines];
 static Uint32 gs_ulNbPipelines;
 
-static tdstArray gs_stVertices, gs_stIndices, gs_stStates, gs_stCommands;
+static tdstArray gs_stVertices, gs_stIndices, gs_stStates, gs_stCommands, gs_stKeeps;
+static tdstArray gs_stPages;                         /* stays over the frames */
+static Uint32 gs_ulFrame = 1;
 static SDL_GPUBuffer *gs_p_stVertexBuffer, *gs_p_stIndexBuffer;
 static SDL_GPUTransferBuffer *gs_p_stTransfer;
 static Uint32 gs_ulVertexSize, gs_ulIndexSize, gs_ulTransferSize;
@@ -250,6 +269,9 @@ void GLI_fn_vStopRender(void)
     SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stTargetDepth);
     SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stWhite);
     SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stBlit);
+    for (i = 0; i < gs_stPages.ulNumber; i++)
+        SDL_ReleaseGPUBuffer(gs_p_stDevice, ((tdstPage *)gs_stPages.d_vData)[i].p_stBuffer);
+    gs_stPages.ulNumber = 0;
     SDL_ReleaseGPUBuffer(gs_p_stDevice, gs_p_stVertexBuffer);
     SDL_ReleaseGPUBuffer(gs_p_stDevice, gs_p_stIndexBuffer);
     SDL_ReleaseGPUTransferBuffer(gs_p_stDevice, gs_p_stTransfer);
@@ -390,9 +412,11 @@ static void fn_vCopyVertices(void)
     SDL_GPUTransferBufferCreateInfo stInfo = { 0 };
     SDL_GPUTransferBufferLocation stFrom = { 0 };
     SDL_GPUBufferRegion stTo = { 0 };
+    const tdstKeep *p_stKeep = gs_stKeeps.d_vData;
+    Uint32 i;
     char *p_c;
 
-    if (ulIndices == 0)
+    if (ulVertices + ulIndices == 0)
         return;
     fn_vGrowBuffer(&gs_p_stVertexBuffer, &gs_ulVertexSize, ulVertices, SDL_GPU_BUFFERUSAGE_VERTEX);
     fn_vGrowBuffer(&gs_p_stIndexBuffer, &gs_ulIndexSize, ulIndices, SDL_GPU_BUFFERUSAGE_INDEX);
@@ -409,13 +433,27 @@ static void fn_vCopyVertices(void)
     SDL_UnmapGPUTransferBuffer(gs_p_stDevice, gs_p_stTransfer);
 
     stFrom.transfer_buffer = gs_p_stTransfer;
-    stTo.buffer = gs_p_stVertexBuffer;
-    stTo.size = ulVertices;
-    SDL_UploadToGPUBuffer(fn_p_stCopy(), &stFrom, &stTo, true);
-    stFrom.offset = ulVertices;
-    stTo.buffer = gs_p_stIndexBuffer;
-    stTo.size = ulIndices;
-    SDL_UploadToGPUBuffer(fn_p_stCopy(), &stFrom, &stTo, true);
+    if (ulVertices != 0)
+    {
+        stTo.buffer = gs_p_stVertexBuffer;
+        stTo.size = ulVertices;
+        SDL_UploadToGPUBuffer(fn_p_stCopy(), &stFrom, &stTo, true);
+    }
+    if (ulIndices != 0)
+    {
+        stFrom.offset = ulVertices;
+        stTo.buffer = gs_p_stIndexBuffer;
+        stTo.size = ulIndices;
+        SDL_UploadToGPUBuffer(fn_p_stCopy(), &stFrom, &stTo, true);
+    }
+    for (i = 0; i < gs_stKeeps.ulNumber; i++, p_stKeep++)
+    {
+        stFrom.offset = p_stKeep->ulFrom * sizeof(tdstVertex);
+        stTo.buffer = p_stKeep->p_stBuffer;
+        stTo.offset = p_stKeep->ulTo * sizeof(tdstVertex);
+        stTo.size = p_stKeep->ulNumber * sizeof(tdstVertex);
+        SDL_UploadToGPUBuffer(fn_p_stCopy(), &stFrom, &stTo, false);
+    }
 }
 
 static void fn_vDrawCommand(SDL_GPURenderPass *p_stPass, const tdstCommand *p_stCommand)
@@ -432,7 +470,7 @@ static void fn_vDrawCommand(SDL_GPURenderPass *p_stPass, const tdstCommand *p_st
     stViewport.max_depth = 1.0f;
     SDL_SetGPUViewport(p_stPass, &stViewport);
     SDL_BindGPUGraphicsPipeline(p_stPass, fn_p_stGetPipeline(&p_stState->stKey));
-    stBinding.buffer = gs_p_stVertexBuffer;
+    stBinding.buffer = p_stCommand->p_stVertices != NULL ? p_stCommand->p_stVertices : gs_p_stVertexBuffer;
     SDL_BindGPUVertexBuffers(p_stPass, 0, &stBinding, 1);
     stBinding.buffer = gs_p_stIndexBuffer;
     SDL_BindGPUIndexBuffer(p_stPass, &stBinding, SDL_GPU_INDEXELEMENTSIZE_32BIT);
@@ -492,7 +530,8 @@ static void fn_vReplay(void)
     }
     if (p_stPass != NULL)
         SDL_EndGPURenderPass(p_stPass);
-    gs_stVertices.ulNumber = gs_stIndices.ulNumber = gs_stStates.ulNumber = gs_stCommands.ulNumber = 0;
+    gs_stVertices.ulNumber = gs_stIndices.ulNumber = gs_stStates.ulNumber = gs_stCommands.ulNumber = gs_stKeeps.ulNumber = 0;
+    gs_ulFrame++;
 }
 
 static void fn_vSubmit(void)
@@ -533,8 +572,8 @@ static void fn_vColor(float *a4_x, unsigned int ulColor)
     a4_x[3] = (double)((ulColor >> 24) & 0xFF) / 255.0f;
 }
 
-/* a draw with the state as it is now */
-static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, unsigned char bScreen, unsigned char bColor)
+/* a draw with the state as it is now; p_stVertices as in tdstCommand */
+static void fn_vAddDraw(SDL_GPUBuffer *p_stVertices, Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, unsigned char bScreen, unsigned char bColor)
 {
     const GLI_tdstRenderStates *p_stRS = &GLI_g_stRenderStates;
     tdstDrawState stState, *p_stLast;
@@ -619,7 +658,7 @@ static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, u
     else if (!bStrip)
     {
         p_stCommand = (tdstCommand *)gs_stCommands.d_vData + gs_stCommands.ulNumber - 1;
-        if (p_stCommand->eType == E_Draw && p_stCommand->ulFirst + p_stCommand->ulNumber == ulFirst)
+        if (p_stCommand->eType == E_Draw && p_stCommand->p_stVertices == p_stVertices && p_stCommand->ulFirst + p_stCommand->ulNumber == ulFirst)
         {
             p_stCommand->ulNumber += ulNumber;
             return;
@@ -631,9 +670,61 @@ static void fn_vAddDraw(Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, u
     p_stCommand->ulState = gs_stStates.ulNumber - 1;
     p_stCommand->ulFirst = ulFirst;
     p_stCommand->ulNumber = ulNumber;
+    p_stCommand->p_stVertices = p_stVertices;
 }
 
 static unsigned char gs_bElementColor;
+static SDL_GPUBuffer *gs_p_stElementVertices;
+
+void GLI_fn_vInitKeptVertices(GLI_tdstElementBuffers *p_stBuffers)
+{
+    p_stBuffers->ulChange = 0;
+    memset(p_stBuffers->a5_stKept, 0, sizeof(p_stBuffers->a5_stKept));
+}
+
+void GLI_fn_vReleaseKeptVertices(GLI_tdstElementBuffers *p_stBuffers)
+{
+    tdstPage *p_stPage;
+    int i;
+
+    for (i = 0; i < 5; i++)
+    {
+        if (p_stBuffers->a5_stKept[i].lPage == 0 || p_stBuffers->a5_stKept[i].lPage > (int)gs_stPages.ulNumber)
+            continue;
+        p_stPage = (tdstPage *)gs_stPages.d_vData + p_stBuffers->a5_stKept[i].lPage - 1;
+        p_stPage->ulReleased += p_stBuffers->lNbVertices;
+        if (p_stPage->ulReleased == p_stPage->ulUsed)
+        {
+            p_stPage->ulReleased = p_stPage->ulUsed = 0;
+            p_stPage->ulFrame = gs_ulFrame;
+        }
+        p_stBuffers->a5_stKept[i].lPage = 0;
+    }
+}
+
+/* a place on the card for the vertices of a layer */
+static void fn_vFindPlace(GLI_tdstKeptVertices *p_stKept, Uint32 ulNumber)
+{
+    SDL_GPUBufferCreateInfo stInfo = { 0 };
+    tdstPage *p_stPage = gs_stPages.d_vData;
+    Uint32 i;
+
+    for (i = 0; i < gs_stPages.ulNumber; i++, p_stPage++)
+        if (p_stPage->ulFrame != gs_ulFrame && p_stPage->ulUsed + ulNumber <= p_stPage->ulSize)
+            break;
+    if (i == gs_stPages.ulNumber)
+    {
+        p_stPage = fn_p_vAdd(&gs_stPages, 1, sizeof(tdstPage));
+        memset(p_stPage, 0, sizeof(*p_stPage));
+        p_stPage->ulSize = SDL_max(ulNumber, C_ulPageSize);
+        stInfo.usage = SDL_GPU_BUFFERUSAGE_VERTEX;
+        stInfo.size = p_stPage->ulSize * sizeof(tdstVertex);
+        p_stPage->p_stBuffer = fn_p_vCheck(SDL_CreateGPUBuffer(gs_p_stDevice, &stInfo));
+    }
+    p_stKept->lPage = i + 1;
+    p_stKept->lFirst = p_stPage->ulUsed;
+    p_stPage->ulUsed += ulNumber;
+}
 
 /* the vertices of an element with the colours of a layer, for the draws that follow; the state has to be set. Gives the first */
 int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
@@ -643,8 +734,10 @@ int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
     const float *p_xIn = p_stBuffers->d_xVertex + p_stBuffers->lFirstVertex * lStride;
     const unsigned int *p_ulColor = p_stBuffers->a5_d_ulColor[lPass];
     int lColor = p_stBuffers->ulVertexFormat & 0x40 ? 6 : -1;
-    int lFirst = gs_stVertices.ulNumber;
-    tdstVertex *p_stOut = fn_p_vAdd(&gs_stVertices, p_stBuffers->lNbVertices, sizeof(tdstVertex));
+    GLI_tdstKeptVertices *p_stKept = &p_stBuffers->a5_stKept[lPass];
+    int lFirst;
+    tdstVertex *p_stOut;
+    tdstKeep *p_stKeep;
     int a2_lUV[2], i, j;
 
     for (j = 0; j < 2; j++)
@@ -654,6 +747,35 @@ int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
         p_ulColor += p_stBuffers->lFirstVertex;
     gs_bElementColor = p_ulColor != NULL || lColor > 0;
 
+    gs_p_stElementVertices = NULL;
+    lFirst = gs_stVertices.ulNumber;
+    if (p_stKept->ulSeen == 0 || p_stKept->ulChange != p_stBuffers->ulChange || memcmp(p_stKept->a2_lUV, a2_lUV, sizeof(a2_lUV)))
+    {
+        /* new or changed: from the frame's vertices, until it is drawn in another frame without a change */
+        p_stKept->ulChange = p_stBuffers->ulChange;
+        memcpy(p_stKept->a2_lUV, a2_lUV, sizeof(a2_lUV));
+        p_stKept->ulSeen = gs_ulFrame;
+        p_stKept->bOnCard = 0;
+    }
+    else if (p_stKept->bOnCard)
+    {
+        p_stKept->ulDrawn = gs_ulFrame;
+        gs_p_stElementVertices = ((tdstPage *)gs_stPages.d_vData)[p_stKept->lPage - 1].p_stBuffer;
+        return p_stKept->lFirst;
+    }
+    else if (p_stKept->ulSeen != gs_ulFrame && p_stKept->ulDrawn != gs_ulFrame && p_stBuffers->lNbVertices > 0)
+    {
+        if (p_stKept->lPage == 0)
+            fn_vFindPlace(p_stKept, p_stBuffers->lNbVertices);
+        p_stKeep = fn_p_vAdd(&gs_stKeeps, 1, sizeof(tdstKeep));
+        p_stKeep->p_stBuffer = ((tdstPage *)gs_stPages.d_vData)[p_stKept->lPage - 1].p_stBuffer;
+        p_stKeep->ulFrom = lFirst;
+        p_stKeep->ulTo = p_stKept->lFirst;
+        p_stKeep->ulNumber = p_stBuffers->lNbVertices;
+        p_stKept->bOnCard = 1;
+    }
+
+    p_stOut = fn_p_vAdd(&gs_stVertices, p_stBuffers->lNbVertices, sizeof(tdstVertex));
     for (i = 0; i < p_stBuffers->lNbVertices; i++, p_xIn += lStride, p_stOut++)
     {
         p_stOut->xX = p_xIn[0];
@@ -687,7 +809,7 @@ void GLI_fn_vDrawElement(int lFirstVertex, const short *d_xIndex, int lNbIndices
     p_ulIndex = fn_p_vAdd(&gs_stIndices, lNbIndices, sizeof(Uint32));
     for (i = 0; i < lNbIndices; i++)
         p_ulIndex[i] = lFirstVertex + (unsigned short)d_xIndex[i];
-    fn_vAddDraw(ulFirst, lNbIndices, bStrip, 0, gs_bElementColor);
+    fn_vAddDraw(gs_p_stElementVertices, ulFirst, lNbIndices, bStrip, 0, gs_bElementColor);
 }
 
 static void fn_vAddQuads(int lNbVertices, unsigned char bQuads, unsigned char bScreen)
@@ -699,7 +821,7 @@ static void fn_vAddQuads(int lNbVertices, unsigned char bQuads, unsigned char bS
 
     for (i = 0; i < lNbIndices; i++)
         p_ulIndex[i] = ulVertex + (bQuads ? i / 6 * 4 + c_a_ulQuad[i % 6] : i);
-    fn_vAddDraw(ulFirst, lNbIndices, 0, bScreen, 1);
+    fn_vAddDraw(NULL, ulFirst, lNbIndices, 0, bScreen, 1);
 }
 
 /* triangles, or quads whose corners follow each other around */

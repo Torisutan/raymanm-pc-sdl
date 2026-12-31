@@ -351,6 +351,7 @@ int GLI_fn_lFillSharedBuffersOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxHan
     p_stBuffers->ulVertexFormat = GLI_g_ulSharedVertexFormat;
     p_stBuffers->lFirstVertex = GLI_g_ulSharedCurrentVertex;
     p_stBuffers->ulCoefChangeCounter = 2;
+    GLI_fn_vInitKeptVertices(p_stBuffers);
     p_stBuffers->d_xVertex = GLI_g_a2_d_xSharedVertices[GLI_g_cCurrentSharedBuffer];
     p_stBuffers->d_xFaceIndex = SDL_calloc(p_stElement->xNbOptimizedVertices == 0 ? p_stElement->xNbFaces * 3 : p_stElement->xNbListIndices * 3 + p_stElement->xNbStripIndices, sizeof(short));
     p_stBuffers->ulVertexSize = GLI_g_lSharedFloatsPerVertex * sizeof(float);
@@ -747,6 +748,7 @@ int GLI_fn_lCreateBuffersOfElement(ACP_tdxHandleOfObject hObject, void *hRLI, sh
     d_xLightMapU = NULL;
     p_stBuffers = (GLI_tdstElementBuffers *)HMU_fn_p_vMalloc(sizeof(GLI_tdstElementBuffers) + (p_stElement->xNbUVStages + 1) * lNbVertices * sizeof(short), 1);
     p_stBuffers->ulCoefChangeCounter = 2;
+    GLI_fn_vInitKeptVertices(p_stBuffers);
     p_xVertex = p_stBuffers->d_xVertex = SDL_calloc(lNbVertices * lVertexSize, sizeof(float));
     p_xIndex = p_stBuffers->d_xFaceIndex = SDL_calloc(p_stElement->xNbFaces * 3, sizeof(short));
     p_stBuffers->ulVertexSize = lVertexSize * sizeof(float);
@@ -854,6 +856,7 @@ int GLI_fn_lFreeShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short xEle
     GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
     GLI_tdstElementBuffers          *p_stBuffers = p_stElement->p_vBuffers;
 
+    GLI_fn_vReleaseKeptVertices(p_stBuffers);
     SDL_free(p_stBuffers->d_xVertex);
     SDL_free(p_stBuffers->d_xFaceIndex);
     HMU_fn_vFree((void **)&p_stBuffers, 1);
@@ -888,6 +891,7 @@ void GLI_fn_vFillShadowBuffersOfElement(short xElement, ACP_tdxHandleOfObject hO
 
     p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
     p_stBuffers = p_stElement->p_vBuffers;
+    p_stBuffers->ulChange++;
     ucSize = 6;
     if ((p_stBuffers->ulVertexFormat & 0xF00) <= 0x500)
         ucSize += (unsigned char)((p_stBuffers->ulVertexFormat & 0xF00) >> 7);
@@ -924,6 +928,7 @@ void GLI_fn_vUpdateBuffersOfElement(short xElement, ACP_tdxHandleOfObject hObjec
     d_stNormal = hObject->d_stListOfPointsNormals;
     p_stBuffers = p_stElement->p_vBuffers;
     p_xIndex = p_stBuffers->a_xIndex;
+    p_stBuffers->ulChange++;
     ucSize = 6;
     if (p_stBuffers->ulVertexFormat & 0x40)
         ucSize = 7;
@@ -1596,6 +1601,7 @@ void GLI_fn_vDrawIndexedTriangles(void *p_vElement)
         short i;
 
         GLI_fn_vUpdateBuffersOfObject(GLI_BIG_GLOBALS->p_stObj, 1);
+        p_stBuffers->ulChange++;
         ucSinusSize = 6;
         if ((p_stBuffers->ulVertexFormat & 0xF00) <= 0x500)
             ucSinusSize += (unsigned char)((p_stBuffers->ulVertexFormat & 0xF00) >> 7);
@@ -2087,6 +2093,7 @@ int GLI_fn_lCreateShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short xE
     p_stElement->xNumberOfIndexsUsed = hObject->xNbPoints;
     p_stBuffers = (GLI_tdstElementBuffers *)HMU_fn_p_vMalloc(sizeof(GLI_tdstElementBuffers) + (p_stElement->xNbUVStages + 1) * hObject->xNbPoints * sizeof(short), 1);
     p_stBuffers->lNbVertices = hObject->xNbPoints;
+    GLI_fn_vInitKeptVertices(p_stBuffers);
     p_stBuffers->d_xVertex = SDL_calloc(hObject->xNbPoints * lVertexSize, sizeof(float));
     p_stBuffers->d_xFaceIndex = SDL_calloc(p_stElement->xNbFaces * 3, sizeof(short));
     p_stBuffers->ulVertexFormat = ulVertexFormat;
@@ -2177,6 +2184,7 @@ void GLI_fn_vFreeBuffersOfElement(ACP_tdxHandleOfObject hObject, short xElement)
     p_stBuffers = p_stElement->p_vBuffers;
     if (p_stBuffers != NULL && !GLI_fn_lIsParticleMaterial(*(ACP_tdxHandleOfMaterial *)p_stElement))
     {
+        GLI_fn_vReleaseKeptVertices(p_stBuffers);
         if (!p_stBuffers->lFirstVertex)
         {
             SDL_free(p_stBuffers->d_xVertex);

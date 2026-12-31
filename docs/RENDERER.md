@@ -90,6 +90,10 @@ not 2), a texture in the modulate 2x pass (`p_stLightMapTexture`), and MODULATE 
 - What Direct3D 8 does and SDL_GPU does not: texel centres half a pixel off for the screen vertices, fog and light per vertex, the
   alpha test, the texture matrices. These go into the programs.
 - `TnL`, `TexturesCompressed` and the 16-bit files have no use left: the disc has a 32-bit file beside every 16-bit one.
+- The vertices of an element stay on the card from the second frame in which it is drawn unchanged; until then, and after every change, they
+  go with those of the frame. Three functions change them after they are made (`GLI_fn_vFillShadowBuffersOfElement`,
+  `GLI_fn_vUpdateBuffersOfElement`, the water effect in `GLI_fn_vDrawIndexedTriangles`) and count `ulChange` of the buffers up: a new one has to
+  do so too. In the levels 75 to 95 % of the elements' vertices are drawn from the card. The indices still go every frame.
 - The front buffer cannot be read with SDL_GPU. The engine draws into a texture of its own, which is copied to the window: fades and
   screenshots take that one.
 - The operator 0, the layers with "texture alone", chrome, spot lights, CCW and render to texture were not seen. They have to be written after the source and tried with
