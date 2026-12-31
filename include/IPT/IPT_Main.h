@@ -78,7 +78,7 @@ void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_ *_hElement, un
 
 void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 void IPT_fn_vInitDevices(void *_p_vWindow, int lParam);
-void IPT_fn_vAddPads(void);
+void IPT_fn_vUpdatePads(void);
 void IPT_fn_vEnableInput(unsigned char bEnable);
 unsigned int IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement);
 unsigned char IPT_fn_ucScanForAnASCIIKey(void);

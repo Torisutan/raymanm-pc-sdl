@@ -331,11 +331,38 @@ void IPT_fn_vFirstInitInput(void)
     Erm_M_InitErrMsg(IPT);
 }
 
+/* What the scripts set for a pad, before they do. The keys are there for a player without one too */
+static void fn_vInitPadSettings(int i)
+{
+    IPT_tdstDevice *p_stPad = &IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i];
+    int             j;
+
+    p_stPad->ucValideAndActiveDevice = 0;
+    p_stPad->cJoystickXmin = -50;
+    p_stPad->cJoystickXmax = 50;
+    p_stPad->cJoystickYmin = -50;
+    p_stPad->cJoystickYmax = 50;
+    p_stPad->cJoystickXcenter = 0;
+    p_stPad->cJoystickYcenter = 0;
+    p_stPad->hJoystickAxeX = NULL;
+    p_stPad->hJoystickAxeY = NULL;
+    p_stPad->hKeyUp = NULL;
+    p_stPad->hKeyDown = NULL;
+    p_stPad->hKeyLeft = NULL;
+    p_stPad->hKeyRight = NULL;
+    p_stPad->hKeySpeedUp = NULL;
+    p_stPad->bCancelKeyboardInertia = 0;
+    for (j = 0; j < 16; j++)
+    {
+        p_stPad->hJoystickButtons[j] = 0;
+        p_stPad->hKeyButtons[j] = 0;
+    }
+}
+
 /* 0x00403980 */
 INO_tdhDevice fn_hCreatePad(int i)
 {
     INO_tdhDevice hDevice;
-    int           j;
 
     hDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
     if (hDevice != NULL)
@@ -344,25 +371,6 @@ INO_tdhDevice fn_hCreatePad(int i)
         {
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle = hDevice;
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = IPT_C_ActivateDevice;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = 50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = 50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXcenter = 0;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYcenter = 0;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeX = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeY = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyUp = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyDown = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyLeft = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyRight = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeySpeedUp = NULL;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].bCancelKeyboardInertia = 0;
-            for (j = 0; j < 16; j++)
-            {
-                IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickButtons[j] = 0;
-                IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyButtons[j] = 0;
-            }
             IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ActivateDevice;
         }
         else
@@ -388,7 +396,7 @@ void IPT_fn_vInitDevices(void *_p_vWindow, int lParam)
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
         for (i = 0; i < IPT_E_MouseDeviceEvent - IPT_E_Pad00DeviceEvent; i++)
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = 0;
+            fn_vInitPadSettings(i);
         for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
             fn_hCreatePad(i);
         IPT_PC_g_bMouseEnabled = 1;
@@ -396,15 +404,27 @@ void IPT_fn_vInitDevices(void *_p_vWindow, int lParam)
     }
 }
 
-/* A gamepad was plugged in: a new device if none waits for one */
-void IPT_fn_vAddPads(void)
+/* A gamepad was plugged in or out: a pad that is there can be used at once, one that is gone does not count.
+   The scripts set the pads at the start of a level only, so what they set stays. */
+void IPT_fn_vUpdatePads(void)
 {
-    int i;
+    IPT_tdstDevice *p_stPad;
+    int             i;
 
     INO_fn_vOpenPads();
     for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
-        if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle == NULL)
-            fn_hCreatePad(i);
+    {
+        p_stPad = &IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i];
+        if (p_stPad->hDeviceHandle == NULL && fn_hCreatePad(i) != NULL)
+            INO_fn_wActivateDevice(p_stPad->hDeviceHandle);
+        else if (!INO_fn_bIsPadThere(p_stPad->hDeviceHandle))
+            p_stPad->ucValideAndActiveDevice = 0;
+        else if (p_stPad->ucValideAndActiveDevice == 0)
+        {
+            p_stPad->ucValideAndActiveDevice = IPT_C_ActivateDevice;
+            INO_fn_wActivateDevice(p_stPad->hDeviceHandle);
+        }
+    }
 }
 
 /* 0x00403B00 */

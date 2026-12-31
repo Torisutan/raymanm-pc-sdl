@@ -1,0 +1,23 @@
+# frames 3900
+540 548 ENTER          # title
+720 @103_247
+780 788 CLICK          # new game
+900 908 ENTER          # create a file: no
+1000 1008 LEFT
+1060 1068 ENTER        # go on without saving: yes
+1330 @300_270
+1400 1408 CLICK        # several players
+1800 1808 CLICK        # Globox
+1900 1908 ENTER
+2060 @194_177
+2160 2168 CLICK        # Rayman
+2260 2268 ENTER
+2500 2508 CLICK        # first level
+2580 2588 ENTER        # race
+2660 2668 ENTER
+2900 3900 UP
+2900 3900 PAD_UP       # the second player
+3000 PLUG              # the gamepad comes, goes and comes back
+3100 UNPLUG
+3300 PLUG
+3400 3408 PAD_A

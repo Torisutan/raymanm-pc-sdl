@@ -36,6 +36,7 @@ typedef struct INO_SDL_tdstPad_ {
 static INO_SDL_tdstPad  gs_a_stPad[INO_C_wNbMaxDevice];
 static SDL_Window      *gs_p_stWindow;
 static float            gs_xWheel;
+static int              gs_bGamepads;                       /* SDL looks after them for this module */
 
 #define INO_SDL_M_p_stPad(p_stSlot) (&gs_a_stPad[(p_stSlot) - INO_PC_g_a_stSlot])
 
@@ -115,20 +116,22 @@ static int fn_bHasFocus(void)
     return SDL_GetKeyboardFocus() != NULL;
 }
 
-/* without the gamepads the keyboard and the mouse still work; a test run has none */
+/* without the gamepads the keyboard and the mouse still work; a test run has only the one it plugs in itself */
 void INO_SDL_fn_vInit(void *_p_vWindow)
 {
     memset(gs_a_stPad, 0, sizeof(gs_a_stPad));
     gs_p_stWindow = (SDL_Window *)_p_vWindow;
     gs_xWheel = 0.0f;
-    if (!REGRESS_fn_bActive() && SDL_InitSubSystem(SDL_INIT_GAMEPAD))
+    gs_bGamepads = (!REGRESS_fn_bActive() || SDL_WasInit(SDL_INIT_GAMEPAD)) && SDL_InitSubSystem(SDL_INIT_GAMEPAD);
+    if (gs_bGamepads)
         INO_fn_vOpenPads();
 }
 
 void INO_SDL_fn_vRelease(void)
 {
-    if (SDL_WasInit(SDL_INIT_GAMEPAD))
+    if (gs_bGamepads)
         SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
+    gs_bGamepads = 0;
 }
 
 void INO_SDL_fn_vClosePad(INO_PC_tdstDeviceSlot *_p_stSlot)
@@ -189,6 +192,13 @@ void INO_fn_vOpenPads(void)
             p_stFree->uwType = INO_C_uwJoystick;
     }
     SDL_free(a_ulId);
+}
+
+int INO_fn_bIsPadThere(INO_tdhDevice _hDevice)
+{
+    INO_PC_tdstDeviceSlot *p_stSlot = INO_PC_fn_p_stFindSlot(_hDevice);
+
+    return p_stSlot != NULL && INO_SDL_M_p_stPad(p_stSlot)->p_stJoystick != NULL;
 }
 
 /* The wheel comes as events only; added up until the mouse is read */

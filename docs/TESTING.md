@@ -6,6 +6,8 @@
 
 `menu`, `training`, `race`, `battle` (`tools/scenarios`): scripted input from the title screen on, about 30 s side by side.
 `race-split` and `battle-split` are played by two on a divided screen; their baselines are the port's own, the same from four builds.
+In `race-pad` the second of the two has a gamepad that is plugged in during the race, out and in again (`FRAME PLUG`, `FRAME UNPLUG`, keys `PAD_..`): a virtual
+one of SDL, the real ones of the computer stay out of the runs. Its baseline is the port's own too.
 Each frame gives one line with digests of the engine state (engine, timer, random numbers, camera, players, and of all
 actors their matrices, game values and designer variables). Time is virtual, 1/60 s per frame. Windows stay behind the
 others and take neither focus nor mouse. The harness is `src/app/regress.c`; it does nothing without `RM_REGRESS_OUT`.

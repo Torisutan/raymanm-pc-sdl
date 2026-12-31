@@ -9,6 +9,7 @@ typedef struct REGRESS_tdstInput_
     unsigned char a_ucKey[256];     /* DirectInput scan codes, 0x80 = down */
     int           lMouseX, lMouseY; /* cursor, client pixels of the 640x480 window */
     int           bClick;           /* left button */
+    unsigned int  ulPadButtons;     /* a bit for each SDL_GamepadButton */
 } REGRESS_tdstInput;
 
 #ifdef __cplusplus

@@ -5,8 +5,9 @@
 extern "C" {
 #endif
 
-/* Gamepads: opens the ones that have no device slot yet; the wheel, in notches. */
+/* Gamepads: opens the ones that have no device slot yet; whether a device still has its own; the wheel, in notches. */
 void INO_fn_vOpenPads(void);
+int INO_fn_bIsPadThere(INO_tdhDevice _hDevice);
 void INO_fn_vAddWheel(float _xWheel);
 int INO_fn_bIsKeyDown(short _wKey);
 

@@ -164,8 +164,10 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
 
     if (IPT_g_hInputStructure.ucOnePadActivate == 2)
     {
-        for (i = 2; i < IPT_E_NumberOfDeviceEvent; i++)
+        for (i = IPT_E_Pad00DeviceEvent; i <= IPT_E_Pad15DeviceEvent; i++)
         {
+            if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice != IPT_C_ActivateDevice)
+                continue;
             j = 12;
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
             do

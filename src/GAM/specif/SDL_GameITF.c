@@ -238,7 +238,8 @@ static void fn_vWindowEvent(const SDL_Event *_p_stEvent)
         GAM_PC_fn_vRestoreEngineOnActivate();
         break;
     case SDL_EVENT_JOYSTICK_ADDED:
-        IPT_fn_vAddPads();
+    case SDL_EVENT_JOYSTICK_REMOVED:
+        IPT_fn_vUpdatePads();
         break;
     case SDL_EVENT_MOUSE_WHEEL:
         INO_fn_vAddWheel(_p_stEvent->wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -_p_stEvent->wheel.y : _p_stEvent->wheel.y);

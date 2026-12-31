@@ -15,6 +15,8 @@
 #include "INO/Joystick.h"
 #include "IPT/IPT.h"
 #include "IPT/IPT_Main.h"
+#include "IPT/IPT_Pad.h"
+#include "IPT/IPT_Anal.h"
 #include "IPT/Specif/PC_Anal.h"
 
 /* SDL's side of its drivers: SDL is linked statically */
@@ -44,8 +46,8 @@ static void fn_vEvents(void)
     SDL_Event stEvent;
 
     while (SDL_PollEvent(&stEvent))
-        if (stEvent.type == SDL_EVENT_JOYSTICK_ADDED)
-            IPT_fn_vAddPads();
+        if (stEvent.type == SDL_EVENT_JOYSTICK_ADDED || stEvent.type == SDL_EVENT_JOYSTICK_REMOVED)
+            IPT_fn_vUpdatePads();
         else if (stEvent.type == SDL_EVENT_MOUSE_WHEEL)
             INO_fn_vAddWheel(stEvent.wheel.y);
 }
@@ -222,17 +224,23 @@ static void fn_vTestPads(void)
     SDL_JoystickID       ulPad;
     INO_tdhDevice        hPad;
     INO_PC_tdstJoyState *p_stState;
+    IPT_tdstEntryElement stKey;
+    IPT_tdstEntryElement *p_stLeft, *p_stRight, *p_stUp, *p_stDown, *p_stSpeedUp;
     int                  i;
 
     CHECK(INO_fn_wGetNbDevices(INO_C_uwJoystick), 0);
     CHECK(IPT_fn_bIsJoystickControlAvailable(), 0);
+    IPT_fn_vSetKeyboardAxesForPadNumber(0, &stKey, &stKey, &stKey, &stKey, &stKey);     /* as a level's scripts do */
     ulPad = fn_ulPlugIn(true, &p_stPad);
+    IPT_fn_vGetKeyboardAxesForPadNumber(0, &p_stLeft, &p_stRight, &p_stUp, &p_stDown, &p_stSpeedUp);
+    CHECK(p_stLeft == &stKey && p_stRight == &stKey && p_stUp == &stKey && p_stDown == &stKey && p_stSpeedUp == &stKey, 1);
     CHECK(INO_fn_wGetNbDevices(INO_C_uwJoystick), 1);
     CHECK(IPT_fn_bIsJoystickControlAvailable(), 1);
     hPad = fn_hPad(0);
     if (hPad == NULL)
         return;
-    INO_fn_wActivateDevice(hPad);           /* as the scripts do through IPT */
+    CHECK(IPT_fn_bIsValidJoystick(0), 1);
+    CHECK(IPT_fn_bIsValidJoystick(1), 0);
     p_stState = INO_PC_M_pJoyState(hPad);
     for (i = SDL_GAMEPAD_AXIS_LEFT_TRIGGER; i <= SDL_GAMEPAD_AXIS_RIGHT_TRIGGER; i++)
         SDL_SetJoystickVirtualAxis(p_stPad, i, -32768);     /* at rest */
@@ -245,6 +253,7 @@ static void fn_vTestPads(void)
         fn_vReadPads();
         CHECK(p_stState->ulButtons, 1 << i);
         CHECK(INO_PC_M_bJoystickButtonJustPressed(hPad, 1U << i), 1);
+        CHECK(IPT_fn_bAButtonPadJustPressed(), 1);
         SDL_SetJoystickVirtualButton(p_stPad, a_eButton[i], false);
         fn_vReadPads();
         CHECK(p_stState->ulButtons, 0);
@@ -295,8 +304,11 @@ static void fn_vTestPads(void)
     SDL_DetachVirtualJoystick(ulPad);
     fn_vReadPads();
     CHECK(p_stState->ulButtons, 0);
+    CHECK(IPT_fn_bIsValidJoystick(0), 0);
+    CHECK(IPT_fn_ucGetFirstValidJoystick(), 1);
     CHECK(INO_fn_wGetNbDevices(INO_C_uwJoystick), 2);
     fn_ulPlugIn(true, &p_stOther);
+    CHECK(IPT_fn_bIsValidJoystick(0), 1);
     CHECK(INO_fn_wGetNbDevices(INO_C_uwJoystick), 2);
     SDL_SetJoystickVirtualButton(p_stOther, SDL_GAMEPAD_BUTTON_EAST, true);
     fn_vReadPads();
