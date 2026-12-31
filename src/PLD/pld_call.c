@@ -44,6 +44,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#define PLD_C_ulMaxTempMemory 5000000
+
 extern tdstStackInfos g_tdstStackInfos[100][13];
 extern void *g_ax_pA3dGENERAL[100];
 extern void *g_ax_pVectors[100];
@@ -383,6 +385,9 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
     PLD_M_ulRead(ulTempMemSize);
+    /* the levels ask for 12 to 30 MB and use 3.6 at most; what does not fit comes from the C library */
+    if (ulTempMemSize > PLD_C_ulMaxTempMemory)
+        ulTempMemSize = PLD_C_ulMaxTempMemory;
     HMU_fn_vInitTempLevelMemory(ulTempMemSize);
     PLD_M_vReadText(&VIG_g_stActualVignette.szName[0x104], 0x104);
     VIG_fn_vLoadVignetteInStructure(&VIG_g_stActualVignette.szName[0x104]);
