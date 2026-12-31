@@ -162,7 +162,7 @@ unsigned char fn_ucCollSetGetColliderType(tdstCollSet* _hCollSet)
 HIE_tdstSuperObject* fn_stCollSetGetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex)
 {
     if (_wIndex >= 0 && _wIndex < 2)
-        return (HIE_tdstSuperObject*)_hCollSet->stColliderInfo.a_stColliderActors[_wIndex];
+        return _hCollSet->stColliderInfo.a_stColliderActors[_wIndex];
     return NULL;
 }
 
@@ -181,8 +181,8 @@ void fn_vCollSetSetColliderType(tdstCollSet* _hCollSet, unsigned char _ucType)
 /* 0x004448C0 */
 void fn_vCollSetSetColliderActor(tdstCollSet* _hCollSet, short _wIndex, HIE_tdstSuperObject* _hActor)
 {
-    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
-        *(int*)((char*)&_hCollSet->stColliderInfo.a_stColliderActors[0] + o) = (int)_hActor;
+    if (_wIndex >= 0 && _wIndex < 2)
+        _hCollSet->stColliderInfo.a_stColliderActors[_wIndex] = _hActor;
 }
 
 /* 0x00444950 */

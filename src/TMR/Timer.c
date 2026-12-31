@@ -5,8 +5,6 @@
 #include "TMR/Specif/SDL_Timer.h"
 #include "app/regress.h"
 
-typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
-
 #include "TMR/TimerPrv.h"
 
 #include "TMR/Timer.h"

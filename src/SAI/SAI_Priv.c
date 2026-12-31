@@ -206,10 +206,10 @@ unsigned char SAI_fn_bInsertAnElementInList(
             Mmg_fn_vWhereIs(*(void **)p_stData, &uwBlocId, &p_vBeginBloc);   
             hListEntry->uData.stPointerData.uwBlocAndModuleID = uwBlocId;
             if (uwBlocId == 0xffff) 
-                hListEntry->uData.stPointerData.p_vPointer = (void *)*(int *)p_stData;   
+                hListEntry->uData.stPointerData.p_vPointer = *(void **)p_stData;   
             else
                 hListEntry->uData.stPointerData.p_vPointer =
-                    (void *)((*(int *)p_stData) - (int)p_vBeginBloc);   
+                    (void *)(*(char **)p_stData - (char *)p_vBeginBloc);   
         }
         else
         {

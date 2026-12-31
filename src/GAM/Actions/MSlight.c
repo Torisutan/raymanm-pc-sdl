@@ -356,8 +356,10 @@ void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHan
 void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h, int lTypeOfLight)     { GLI_vSetLightType(fn_p_stMSLightGetLight(h), lTypeOfLight); }
 unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h)
 {
-    GLI_xGetLightState(fn_p_stMSLightGetLight(h), (int *)(void *)&h);
-    return (unsigned char)(unsigned int)h;
+    int lOnOff;
+
+    GLI_xGetLightState(fn_p_stMSLightGetLight(h), &lOnOff);
+    return (unsigned char)lOnOff;
 }
 
 /* 0x00431BD0 */

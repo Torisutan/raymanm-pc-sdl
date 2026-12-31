@@ -42,22 +42,22 @@ extern "C" int SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId)
 }
 
 /* 0x00461770 */
-extern "C" int SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
+extern "C" int SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, SND_tdxObjectId x_ObjectId, SND_tdxObjectId x_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
 {
     int s32_Answer = -2;
     CSoundSemaphore *po_Channel = CSoundSemaphoreCont::mfn_roGetInstance().mfn_poFindSoundSemaphore(s32_SemaphoreId);
 
     if (!po_Channel || po_Channel->size() != po_Channel->mu32ChannelSize)
     {
-        s32_Answer = SND_fn_s32SendRequestSound(s32_ObjectId, s32_ChannelId, s32_TypeId, u_RefEvt, s32_Prio, pfn_Proc);
+        s32_Answer = SND_fn_s32SendRequestSound(x_ObjectId, x_ChannelId, s32_TypeId, u_RefEvt, s32_Prio, pfn_Proc);
         if (po_Channel && s32_Answer != -2)
-            po_Channel->mfn_bAddSoundRequest(s32_ObjectId, s32_TypeId, s32_Answer);
+            po_Channel->mfn_bAddSoundRequest(x_ObjectId, s32_TypeId, s32_Answer);
     }
     return s32_Answer;
 }
 
 /* 0x00461810 */
-extern "C" int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
+extern "C" int SND_fn_s32SendRequestSound(SND_tdxObjectId x_ObjectId, SND_tdxObjectId x_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)
 {
     int s32_Answer = -2;
     CEventResData *ro_EventResData = (CEventResData *)u_RefEvt.pstPtr;
@@ -74,8 +74,8 @@ extern "C" int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, i
         {
             static int s32_Handle = 2;
             CLinkTypeActor *po_TypeActor = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
-            CLinkActor *po_LinkActor = po_TypeActor->mfn_poAddActorInTypeActorInstance(s32_ObjectId, s32_ChannelId);
-            CExtraEventActor *po_EventActor = po_LinkActor->mfn_poAddExtraEventActorInstance(s32_ChannelId, ro_EventResData);
+            CLinkActor *po_LinkActor = po_TypeActor->mfn_poAddActorInTypeActorInstance(x_ObjectId, x_ChannelId);
+            CExtraEventActor *po_EventActor = po_LinkActor->mfn_poAddExtraEventActorInstance(x_ChannelId, ro_EventResData);
 
             if (po_EventActor->mfn_bPlay(*ro_EventResData, s32_Handle, (void (*)(int))pfn_Proc))
                 s32_Answer = s32_Handle++;
@@ -85,11 +85,11 @@ extern "C" int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, i
         {
             CResData *po_ResData = ro_EventResData->m_oTargetRes;
             CLinkTypeActor *po_TypeActor = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
-            CLinkActor *po_LinkActor = po_TypeActor->mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
+            CLinkActor *po_LinkActor = po_TypeActor->mfn_poGetActorFromIdInTypeActorInstance(x_ObjectId);
 
             if (po_LinkActor)
             {
-                CExtraEventActor *po_EventActor = po_LinkActor->mfn_poGetExtraEventActorInstance(s32_ChannelId, NULL);
+                CExtraEventActor *po_EventActor = po_LinkActor->mfn_poGetExtraEventActorInstance(x_ChannelId, NULL);
 
                 if (po_EventActor->mfn_bExecute(1, po_ResData->m_oId))
                     s32_Answer = 1;
@@ -107,22 +107,22 @@ extern "C" int SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, i
 }
 
 /* 0x00461930 */
-extern "C" int SND_fn_bReaffectChannelSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, int s32_NewChannelId)
+extern "C" int SND_fn_bReaffectChannelSound(SND_tdxObjectId x_ObjectId, SND_tdxObjectId x_ChannelId, int s32_TypeId, SND_tdxObjectId x_NewChannelId)
 {
     int b_Answer = 0;
     CLinkTypeActor *po_Type = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
 
     if (po_Type)
     {
-        CLinkActor *po_LinkActor = po_Type->mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
+        CLinkActor *po_LinkActor = po_Type->mfn_poGetActorFromIdInTypeActorInstance(x_ObjectId);
 
         if (po_LinkActor)
         {
-            CExtraEventActor *po_EventActor = po_LinkActor->mfn_poGetExtraEventActorInstance(s32_ChannelId, NULL);
+            CExtraEventActor *po_EventActor = po_LinkActor->mfn_poGetExtraEventActorInstance(x_ChannelId, NULL);
 
             if (po_EventActor)
             {
-                po_EventActor->ms32ACPChannelId = s32_NewChannelId;
+                po_EventActor->mxACPChannelId = x_NewChannelId;
                 b_Answer = 1;
             }
         }
@@ -131,7 +131,7 @@ extern "C" int SND_fn_bReaffectChannelSound(int s32_ObjectId, int s32_ChannelId,
 }
 
 /* 0x00461980 */
-extern "C" int SND_fn_s32GetSoundHandleState(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
+extern "C" int SND_fn_s32GetSoundHandleState(SND_tdxObjectId x_ObjectId, int s32_TypeId, int s32_HandleId)
 {
     int s32_Answer = -1;
 
@@ -143,7 +143,7 @@ extern "C" int SND_fn_s32GetSoundHandleState(int s32_ObjectId, int s32_TypeId, i
         po_TypeActor = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
         if (po_TypeActor)
         {
-            CLinkActor *po_LinkActor = po_TypeActor->mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
+            CLinkActor *po_LinkActor = po_TypeActor->mfn_poGetActorFromIdInTypeActorInstance(x_ObjectId);
 
             if (po_LinkActor)
             {
@@ -367,7 +367,7 @@ extern "C" void SND_fn_vSetDopplerFactorSound(SndReal factor)
 {
 }
 
-extern "C" void SND_fn_vChangeVolumeSound(int indice, int type, int lNewVolume)
+extern "C" void SND_fn_vChangeVolumeSound(SND_tdxObjectId indice, int type, int lNewVolume)
 {
 }
 

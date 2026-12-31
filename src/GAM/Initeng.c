@@ -248,38 +248,7 @@ static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 static unsigned int GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
 
 #include "GAM/Initeng.h"
-#include <stddef.h>
 
-#define GAM_M_AssertEngineOffset(field, off) \
-    typedef char GAM_ct_assert_eng_##field[(offsetof(tdstEngineStructure, field) == (off)) ? 1 : -1]
-GAM_M_AssertEngineOffset(eEngineMode,        0x000);
-GAM_M_AssertEngineOffset(eInputMode,         0x05b);
-GAM_M_AssertEngineOffset(eDisplayFixMode,    0x05c);
-GAM_M_AssertEngineOffset(ulDisplayMode,      0x060);
-GAM_M_AssertEngineOffset(stEngineTimer,      0x064);
-GAM_M_AssertEngineOffset(ucNumberOfPlayersInMultiMode, 0x0d4);
-GAM_M_AssertEngineOffset(hGLDDevice, 0x0e8);
-GAM_M_AssertEngineOffset(a_hGLDViewport, 0x0ea);
-GAM_M_AssertEngineOffset(a_stViewportAttr, 0x0f4);
-GAM_M_AssertEngineOffset(a_hGLDFixViewport, 0x338);
-GAM_M_AssertEngineOffset(a_stFixViewportAttr, 0x344);
-GAM_M_AssertEngineOffset(a_stFixAttributes3D, 0x574);
-GAM_M_AssertEngineOffset(hCameraList, 0x5dc);
-GAM_M_AssertEngineOffset(hDrawSem, 0x5e8);
-GAM_M_AssertEngineOffset(hFamilyList, 0x5ec);
-GAM_M_AssertEngineOffset(hMainCharacterList, 0x604);
-GAM_M_AssertEngineOffset(lSubMapNumber, 0x6c8);
-GAM_M_AssertEngineOffset(bEngineIsInPaused, 0x6cc);
-GAM_M_AssertEngineOffset(a_szLevelName, 0x6cf);
-GAM_M_AssertEngineOffset(ucNumberOfLevels, 0x1300);
-GAM_M_AssertEngineOffset(ucCurrentLanguage, 0x1306);
-GAM_M_AssertEngineOffset(cCameraMode, 0x130a);
-GAM_M_AssertEngineOffset(ulNumberOfSOLLoaded, 0x1310);
-typedef char GAM_ct_assert_eng_sizeof[(sizeof(tdstEngineStructure) == 0x1324) ? 1 : -1];
-typedef char GAM_ct_assert_timer_delta[(offsetof(tdstEngineTimerStructure, ulDeltaTimerCount) == 0x0c) ? 1 : -1];
-typedef char GAM_ct_assert_timer_useful[(offsetof(tdstEngineTimerStructure, ulUsefulDeltaTime) == 0x50) ? 1 : -1];
-typedef char GAM_ct_assert_timer_tick[(offsetof(tdstEngineTimerStructure, ulTickPerMS) == 0x6c) ? 1 : -1];
-typedef char GAM_ct_assert_timer_sizeof[(sizeof(tdstEngineTimerStructure) == 0x70) ? 1 : -1];
 #undef GAM_M_AssertEngineOffset
 
 void fn_vDesinitEngineWhenLeaveApplication(void)

@@ -123,7 +123,7 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
         if (h_Current3dData->h_CurrentCineActor->bUseSoundRequestEnd && h_Current3dData->h_CurrentCineActor->pSoundRequestEnd != NULL)
         {
             stEvt.pstPtr = (SND_tdstBlockEvent *)h_Current3dData->h_CurrentCineActor->pSoundRequestEnd;
-            SND_fn_s32SendRequestSound((int)hCharacter, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)hCharacter, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
         }
         if (h_Current3dData->h_CurrentCineActor->bUseMusicRequestEnd && h_Current3dData->h_CurrentCineActor->pMusicRequestEnd != NULL)
         {
@@ -133,7 +133,7 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
         if (h_Current3dData->h_CurrentCineActor->bUseVoiceRequestEnd && h_Current3dData->h_CurrentCineActor->pVoiceRequestEnd != NULL)
         {
             stEvt.pstPtr = (SND_tdstBlockEvent *)h_Current3dData->h_CurrentCineActor->pVoiceRequestEnd;
-            SND_fn_s32SendRequestSound((int)hCharacter, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)hCharacter, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
         }
         if (h_Current3dData->h_CurrentCineActor->bUseAmbianceRequestEnd && h_Current3dData->h_CurrentCineActor->pAmbianceRequestEnd != NULL)
         {

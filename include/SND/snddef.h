@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <memory.h>
+#include <stdint.h>
 
 #define SUPERVISATER
 #define NB_MICRO_MAX 2
@@ -29,6 +30,9 @@ typedef struct _SND_tdstInitStruct
 } SND_tdstInitStruct;
 
 typedef unsigned int tdxId;
+
+/* what makes a sound: a super-object of the game, the number of a music, -1 for no object; the same for its channel */
+typedef intptr_t SND_tdxObjectId;
 
 typedef void (*SND_td_pfn_vSoundCallback)(int par);
 

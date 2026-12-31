@@ -920,10 +920,10 @@ tdstNodeInterpret *fn_p_stOptionChangerProc(HIE_tdstSuperObject *p_SuperObjPerso
 	case eProc_CurrentKeyValue:
 		p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
 		M_EvalNextParameter(&stParam);
-		strcpy(p_szString, IPT_fn_szGetStringOf((IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam)));
+		strcpy(p_szString, IPT_fn_szGetStringOf(M_GetSetParam_hInputAction(&stParam)));
 		break;
 	case eProc_ChangeKeyValue:
-		hElement = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+		hElement = M_GetSetParam_hInputAction(&stParam);
 		M_EvalNextParameter(&stParam);
 		ucWhichTest = M_GetSetParam_ucValue(&stParam);
 		IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
@@ -931,15 +931,15 @@ tdstNodeInterpret *fn_p_stOptionChangerProc(HIE_tdstSuperObject *p_SuperObjPerso
 			IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
 		break;
 	case eProc_ResetKeyValueToDefault:
-		IPT_fn_vResetIPTValueToDefault((IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam));
+		IPT_fn_vResetIPTValueToDefault(M_GetSetParam_hInputAction(&stParam));
 		break;
 	case eProc_ConfigureKey:
-		hElement = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+		hElement = M_GetSetParam_hInputAction(&stParam);
 		M_EvalNextParameter(&stParam);
-		IPT_fn_bModifyIPTAction(hElement, (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam));
+		IPT_fn_bModifyIPTAction(hElement, M_GetSetParam_hInputAction(&stParam));
 		break;
 	case eProc_OptionChangeActionKey:
-		IPT_fn_bChangeIPTValue((IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam), 1);
+		IPT_fn_bChangeIPTValue(M_GetSetParam_hInputAction(&stParam), 1);
 		break;
 	case eProc_OptionChangeDetailsValue:
 		fn_vChangeDetailsValue(M_GetSetParam_lValue(&stParam));
@@ -957,7 +957,7 @@ tdstNodeInterpret* fn_p_stChangeGameMaterialZDx(HIE_tdstSuperObject* p_SuperObjP
     tdeProcedureId eProcedureId;
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    hPerso = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lZoneNumber = stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -985,7 +985,7 @@ tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, t
     tdeProcedureId eProcedureId;
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    hSPO = (HIE_tdstSuperObject*)stValue.uParam.lValue;
+    hSPO = stValue.uParam.hSuperObject;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     lFlag = stValue.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
@@ -1570,9 +1570,9 @@ tdstNodeInterpret *fn_p_stSetAnalogJoystickAxes(HIE_tdstSuperObject *p_SuperObjP
 			if (ucPadNumber > 15)
 				ucPadNumber = 0;
 			M_EvalNextParameter(&stParam);
-			hJoystickAxeX = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+			hJoystickAxeX = M_GetSetParam_hInputAction(&stParam);
 			M_EvalNextParameter(&stParam);
-			hJoystickAxeY = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+			hJoystickAxeY = M_GetSetParam_hInputAction(&stParam);
 			IPT_fn_vSetJoystickAxesForPadNumber(ucPadNumber, hJoystickAxeX, hJoystickAxeY);
 		}
 		break;
@@ -1595,15 +1595,15 @@ tdstNodeInterpret* fn_p_stInitKeyBoardDirections(HIE_tdstSuperObject* p_SuperObj
     ucPadNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (double)stParam.uParam.lValue);
     if (ucPadNumber > 15) ucPadNumber = 0;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hKeyUp = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    hKeyUp = stParam.uParam.hInputAction;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hKeyDown = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    hKeyDown = stParam.uParam.hInputAction;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hKeyLeft = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    hKeyLeft = stParam.uParam.hInputAction;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hKeyRight = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    hKeyRight = stParam.uParam.hInputAction;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    IPT_fn_vSetKeyboardAxesForPadNumber(ucPadNumber, hKeyLeft, hKeyRight, hKeyUp, hKeyDown, (IPT_tdstEntryElement*)stParam.uParam.lValue);
+    IPT_fn_vSetKeyboardAxesForPadNumber(ucPadNumber, hKeyLeft, hKeyRight, hKeyUp, hKeyDown, stParam.uParam.hInputAction);
     return p_stTree;
 }
 
@@ -1621,9 +1621,9 @@ tdstNodeInterpret* fn_p_stInitKeyBoardPadButton(HIE_tdstSuperObject* p_SuperObjP
     ucButtonNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (double)stParam.uParam.lValue);
     if (ucButtonNumber > 16) ucButtonNumber = 0;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hPadButton = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    hPadButton = stParam.uParam.hInputAction;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    IPT_fn_vSetKeyAndPadButtonForPadNumber(ucPadNumber, ucButtonNumber, hPadButton, (IPT_tdstEntryElement *)stParam.uParam.lValue);
+    IPT_fn_vSetKeyAndPadButtonForPadNumber(ucPadNumber, ucButtonNumber, hPadButton, stParam.uParam.hInputAction);
     return p_stTree;
 }
 
@@ -1701,7 +1701,7 @@ tdstNodeInterpret* fn_p_st_InputProcedure(HIE_tdstSuperObject* p_SuperObjPerso, 
     switch (eProcedureId) {
     case eProc_PAD2_SetLongDescValue:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        IPT_xHandle = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+        IPT_xHandle = stParam.uParam.hInputAction;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         IPT_fn_vSetUniqueValueForHandle(IPT_xHandle, stParam.uParam.lValue);
         break;
@@ -1870,13 +1870,13 @@ tdstNodeInterpret *fn_p_stSetAnalogJoystickAxes2(HIE_tdstSuperObject *p_SuperObj
 	if (ucPadNumber > 15)
 		ucPadNumber = 0;
 	M_EvalNextParameter(&stParam);
-	hJoystickAxeX = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+	hJoystickAxeX = M_GetSetParam_hInputAction(&stParam);
 	M_EvalNextParameter(&stParam);
-	hJoystickAxeY = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+	hJoystickAxeY = M_GetSetParam_hInputAction(&stParam);
 	M_EvalNextParameter(&stParam);
-	hJoystickAxeZ = (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam);
+	hJoystickAxeZ = M_GetSetParam_hInputAction(&stParam);
 	M_EvalNextParameter(&stParam);
-	IPT_fn_vSetJoystickAxesForPadNumber2(ucPadNumber, hJoystickAxeX, hJoystickAxeY, hJoystickAxeZ, (IPT_tdxHandleToEntryElement)M_GetSetParam_lValue(&stParam));
+	IPT_fn_vSetJoystickAxesForPadNumber2(ucPadNumber, hJoystickAxeX, hJoystickAxeY, hJoystickAxeZ, M_GetSetParam_hInputAction(&stParam));
 	return p_stTree;
 }
 

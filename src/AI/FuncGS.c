@@ -198,7 +198,7 @@ tdstNodeInterpret *fn_p_stSNDGetSoundHandleStateFunction(HIE_tdstSuperObject *p_
 		break;
 	}
 	M_EvalNextParameter(&stParam);
-	M_Full_GetSetParam_Integer(p_stValue, SND_fn_s32GetSoundHandleState((int)p_SuperObjPerso, lType, M_GetSetParam_lValue(&stParam)));
+	M_Full_GetSetParam_Integer(p_stValue, SND_fn_s32GetSoundHandleState((SND_tdxObjectId)p_SuperObjPerso, lType, M_GetSetParam_lValue(&stParam)));
 	return p_stTree;
 }
 

@@ -43,7 +43,7 @@ tdstNodeInterpret* fn_p_stMainActorKeyWord(HIE_tdstSuperObject* p_SuperObjPerso,
 /* 0x00501A50 */
 tdstNodeInterpret* fn_p_stNoInputKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
-    p_stValue->uParam.ulValue = 0;
+    p_stValue->uParam.hInputAction = NULL;
     p_stValue->eType = E_vt_Button;
     return p_stTree;
 }

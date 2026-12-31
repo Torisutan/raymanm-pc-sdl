@@ -247,7 +247,7 @@ tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPers
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     if (eProcedureId == eProc_FixeLumierePersoOnOff) {
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         bOnOff = (unsigned char)stParam.uParam.lValue;
         hMSLight = p_SuperObjPersoTreated->hLinkedObject.p_stCharacter->h_MSLight;
@@ -271,7 +271,7 @@ tdstNodeInterpret *fn_p_stSetLight(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 	if (eProcedureId != eProc_CalculeLumiere && eProcedureId != eProc_CalculeLumiereAvecOmbres)
 	{
 		M_EvalNextParameter(&stParam);
-		hLight = (GLI_tdxHandleToLight)M_GetSetParam_lValue(&stParam);
+		hLight = M_GetSetParam_LightValue(&stParam);
 	}
 	switch (eProcedureId)
 	{
@@ -806,7 +806,7 @@ tdstNodeInterpret *fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject *p_Supe
 					}
 					break;
 				case 0x13:
-					hWP = (WP_tdhWayPoint)p_stParam->uParam.lValue;
+					hWP = p_stParam->uParam.m_hWayPoint;
 					if (hWP != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
 					{
 						TreatedObjects[NbOfTreatedObjects] = hWP;
@@ -830,7 +830,7 @@ tdstNodeInterpret *fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject *p_Supe
 					}
 					break;
 				case 0x12:
-					hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)p_stParam->uParam.lValue)->h_StandardGame);
+					hPerso = fn_h_StandardGameGetSuperObject(p_stParam->uParam.p_stEngObjValue->h_StandardGame);
 					if (hPerso != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
 					{
 						TreatedObjects[NbOfTreatedObjects] = hPerso;
@@ -900,7 +900,7 @@ tdstNodeInterpret *fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperOb
 					}
 					break;
 				case 0x13:
-					hWP = (WP_tdhWayPoint)p_stParam->uParam.lValue;
+					hWP = p_stParam->uParam.m_hWayPoint;
 					if (hWP != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
 					{
 						TreatedObjects[NbOfTreatedObjects] = hWP;
@@ -924,7 +924,7 @@ tdstNodeInterpret *fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperOb
 					}
 					break;
 				case 0x12:
-					hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)p_stParam->uParam.lValue)->h_StandardGame);
+					hPerso = fn_h_StandardGameGetSuperObject(p_stParam->uParam.p_stEngObjValue->h_StandardGame);
 					if (hPerso != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
 					{
 						TreatedObjects[NbOfTreatedObjects] = hPerso;
@@ -1342,7 +1342,7 @@ tdstNodeInterpret* fn_p_stSetSOLCoordinates_SPOParam(HIE_tdstSuperObject* p_Supe
     MTH3D_tdstVector* p_stCoordinatesAfter;
     eProcId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hSpo = (HIE_tdstSuperObject*)stParam.uParam.lValue;
+    hSpo = stParam.uParam.hSuperObject;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stCoordinatesAfter = &stParam.uParam.stVectorValue;
     hSOL = SOL_SearchSOLFromSPO(hSpo);
@@ -1361,7 +1361,7 @@ tdstNodeInterpret* fn_p_stSetSOLCoordinates_SOLParam(HIE_tdstSuperObject* p_Supe
     MTH3D_tdstVector* p_stCoordinatesAfter;
     eProcId = M_eProcedureIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hSOL = (struct tdstSuperObjectLinks_*)stParam.uParam.lValue;
+    hSOL = stParam.uParam.hSOLinks;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stCoordinatesAfter = &stParam.uParam.stVectorValue;
     if (!hSOL)
@@ -1430,13 +1430,13 @@ tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNode
 	void *p_vObject;
 
 	M_EvalNextParameter(&stParam);
-	hSOL = (tdstSuperObjectLinks *)M_GetSetParam_lValue(&stParam);
+	hSOL = M_GetSetParam_hSOLinks(&stParam);
 	switch (eProcedureId)
 	{
 	case eProc_SOL_AddCharacter:
 		{
 			M_EvalNextParameter(&stParam);
-			hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)stParam.uParam.lValue)->h_StandardGame);
+			hPerso = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
 			stMatrixInit = *hPerso->hLocalMatrix;
 			GAM_fn_vAddObjetToSOLinks(hSOL, hPerso->hLinkedObject.p_stCharacter, eSOL_Character, &stMatrixInit, eSOL_NonPersistent);
 		}
@@ -1447,7 +1447,7 @@ tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNode
 			MTH3D_tdstVector stVertex;
 
 			M_EvalNextParameter(&stParam);
-			hWP = (WP_tdhWayPoint)M_GetSetParam_lValue(&stParam);
+			hWP = M_GetSetParam_WayPointValue(&stParam);
 			MTH3D_M_vCopyVector(&stVertex, &hWP->m_stVertex);
 			MAT_fn_vSetIdentity(&stMatrixInit);
 			POS_fn_vSetTranslationVector(&stMatrixInit, &stVertex);
@@ -1466,7 +1466,7 @@ tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNode
 		break;
 	case eProc_SOL_DeleteCharacter:
 		M_EvalNextParameter(&stParam);
-		hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)stParam.uParam.lValue)->h_StandardGame);
+		hPerso = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
 		p_vObject = hPerso->hLinkedObject.p_stCharacter;
 		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, p_vObject);
 		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
@@ -1474,7 +1474,7 @@ tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNode
 		break;
 	case eProc_SOL_DeleteWaypoint:
 		M_EvalNextParameter(&stParam);
-		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, (void *)M_GetSetParam_lValue(&stParam));
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, M_GetSetParam_WayPointValue(&stParam));
 		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
 			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
 		break;
@@ -1494,7 +1494,7 @@ tdstNodeInterpret* fn_p_stSetCharacterMaskedForResearch(HIE_tdstSuperObject* p_S
     HIE_tdstSuperObject* hCharacter;
     tdstGetSetParam stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    hCharacter = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    hCharacter = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     fn_vSetCharacterMaskedForResearch(hCharacter);
     return p_stTree;
 }
@@ -1515,7 +1515,7 @@ tdstNodeInterpret* fn_p_stSetOutlineMode(HIE_tdstSuperObject* p_SuperObjPerso, t
         break;
     case eProc_SetOutlineModeSPO:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        hSuperObj = (HIE_tdstSuperObject*)stParam.uParam.lValue;
+        hSuperObj = stParam.uParam.hSuperObject;
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, 0);

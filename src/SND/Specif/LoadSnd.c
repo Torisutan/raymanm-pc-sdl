@@ -1,4 +1,5 @@
 /* SND/Specif/LoadSnd.c -- sound events in the image of an area */
+#include <stdint.h>
 #include "SND/Specif/LoadSnd.h"
 #include "SND/sndbank.h"
 
@@ -8,12 +9,12 @@ const MNC_tdstLoader SND_g_stLoadBlockEvent = { "SND_tdstBlockEvent *", fn_vLoad
 
 static void fn_vLoadBlockEvent(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
-    *(void **)_p_vObject = (void *)MNC_fn_ulRead(_xAddress);
+    *(void **)_p_vObject = (void *)(uintptr_t)MNC_fn_ulRead(_xAddress);
 }
 
 static void fn_vFindBlockEvent(void *p_vObject)
 {
-    *(void **)p_vObject = SND_fn_pstGetBlockEventFromId((unsigned int)(unsigned int)*(void **)p_vObject);
+    *(void **)p_vObject = SND_fn_pstGetBlockEventFromId((unsigned int)(uintptr_t)*(void **)p_vObject);
 }
 
 void SND_fn_vFindBlockEvents(int _lAreaId)

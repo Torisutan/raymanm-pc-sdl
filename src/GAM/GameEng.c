@@ -563,13 +563,13 @@ void fn_vDesinitInactivePerso(void)
 					{
 						PLA_fn_vDesInitAllChildOfCharacter(hChild,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
 						M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
-						SND_fn_vKillObjectSound2((int)hChild,g_lSoundObjectTypeAnim);
+						SND_fn_vKillObjectSound2((SND_tdxObjectId)hChild,g_lSoundObjectTypeAnim);
 					}
 				}
 			}
 			PLA_fn_vDesInitAllChildOfCharacter(hCharacter,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter));
 			M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter));
-			SND_fn_vKillObjectSound2((int)hCharacter,g_lSoundObjectTypeAnim);
+			SND_fn_vKillObjectSound2((SND_tdxObjectId)hCharacter,g_lSoundObjectTypeAnim);
 		}
 	}
 }

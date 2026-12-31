@@ -17,7 +17,7 @@ void CEventVarNotifTarget::fv_vVarAccessed(CVar &ro_Var)
         if (ro_Var.f_roGetVarName() == o_SwitchEnvironement)
             s32_Switch = 0;
         if (s32_Switch != -1)
-            ((TTypedVar<int> &)ro_Var).f_vSetValue(po_Actor->mpoActorType->mstIActor.Switch(po_Actor->ms32ACPObjectId, s32_Switch));
+            ((TTypedVar<int> &)ro_Var).f_vSetValue(po_Actor->mpoActorType->mstIActor.Switch(po_Actor->mxACPObjectId, s32_Switch));
     }
 }
 

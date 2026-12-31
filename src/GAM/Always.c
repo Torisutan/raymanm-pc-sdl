@@ -287,7 +287,7 @@ void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
 
     TFMT_ucClearNumberOfCurrentTextAffiche(h_SuperObject);
 
-    SND_fn_vKillObjectSound2((int)h_SuperObject,g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((SND_tdxObjectId)h_SuperObject,g_lSoundObjectTypeAnim);
 
     p_stEngineObject = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(h_SuperObject);
 

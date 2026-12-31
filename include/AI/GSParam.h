@@ -70,6 +70,8 @@ typedef union tduGetSetParam_
   float                        a_xVectorValue[3];
   struct GLI_tdstMaterial_     *hVisualMaterial;
   struct tdstSuperObjectLinks_ *hSOLinks;
+  struct IPT_tdstEntryElement_ *hInputAction;
+  struct tdstList_             *p_stList;
 } tduGetSetParam;
 
 typedef union tduGetSetParamForNode_
@@ -101,6 +103,9 @@ typedef union tduGetSetParamForNode_
   struct GLI_tdstLight_       *p_stLight;
   struct WP_tdstGraph_        *hGraph;
   struct tdstMacro_        *p_stMacro;
+  struct GLI_tdstMaterial_     *hVisualMaterial;
+  struct tdstSuperObjectLinks_ *hSOLinks;
+  struct IPT_tdstEntryElement_ *hInputAction;
 } tduGetSetParamForNode;
 
 typedef struct tdstGetSetParam_
@@ -143,6 +148,10 @@ typedef struct tdstGetSetParam_
 #define M_tduGetSetParam_ubf32Caps(n)			((n)->ulValue)
 #define M_tduGetSetParam_hGraph(n)				((n)->hGraph)
 #define M_tduGetSetParam_p_stMacro(n)			((n)->p_stMacro)
+#define M_tduGetSetParam_hVisualMaterial(n)			((n)->hVisualMaterial)
+#define M_tduGetSetParam_hSOLinks(n)			((n)->hSOLinks)
+#define M_tduGetSetParam_hInputAction(n)			((n)->hInputAction)
+#define M_tduGetSetParam_p_stList(n)			((n)->p_stList)
 #define M_tduGetSetParam_wValue(n)				((n)->wValue)
 #define M_tduGetSetParam_uwValue(n)				((n)->uwValue)
 #define M_tduGetSetParam_cValue(n)				((n)->cValue)
@@ -213,6 +222,10 @@ typedef struct tdstGetSetParam_
 #define M_GetSetParam_CapsValue(n)          M_tduGetSetParam_ubf32Caps(M_GetSetParam_Param(n))
 #define M_GetSetParam_GraphValue(n)         M_tduGetSetParam_hGraph(M_GetSetParam_Param(n))
 #define M_GetSetParam_p_stMacroValue(n)     M_tduGetSetParam_p_stMacro(M_GetSetParam_Param(n))
+#define M_GetSetParam_hVisualMaterial(n)    M_tduGetSetParam_hVisualMaterial(M_GetSetParam_Param(n))
+#define M_GetSetParam_hSOLinks(n)           M_tduGetSetParam_hSOLinks(M_GetSetParam_Param(n))
+#define M_GetSetParam_hInputAction(n)       M_tduGetSetParam_hInputAction(M_GetSetParam_Param(n))
+#define M_GetSetParam_p_stList(n)           M_tduGetSetParam_p_stList(M_GetSetParam_Param(n))
 
 #define M_GetSetParam_Dsg_Boolean(n)           M_GetSetParam_cValue(n)
 #define M_GetSetParam_Dsg__128To127(n)         M_GetSetParam_cValue(n)
@@ -224,7 +237,7 @@ typedef struct tdstGetSetParam_
 #define M_GetSetParam_Dsg_Float(n)             M_GetSetParam_xValue(n)
 #define M_GetSetParam_Dsg_Perso(n)             M_GetSetParam_lPersoId(n)
 #define M_GetSetParam_Dsg_PersoInList(n)       M_GetSetParam_cValue(n)
-#define M_GetSetParam_Dsg_List(n)              M_GetSetParam_lValue(n)
+#define M_GetSetParam_Dsg_List(n)              M_GetSetParam_p_stList(n)
 #define M_GetSetParam_Dsg_WayPoint(n)          M_GetSetParam_WayPointValue(n)
 #define M_GetSetParam_Dsg_Vector(n)            (&M_GetSetParam_stVectorValue(n))
 #define M_GetSetParam_Dsg_Comport(n)           M_GetSetParam_pComport(n)
@@ -291,7 +304,7 @@ typedef struct tdstGetSetParam_
    M_GetSetParam_Type(p_stValue)=E_vt_Button;
 
 #define M_Full_GetSetParam_List(p_stValue,lValue) \
-   M_GetSetParam_Dsg_List(p_stValue)=(int) ((tdstList*) (lValue) ); \
+   M_GetSetParam_Dsg_List(p_stValue)=(tdstList*) (lValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_List;
 
 #define M_Full_GetSetParam_WayPoint(p_stValue,lWP)\

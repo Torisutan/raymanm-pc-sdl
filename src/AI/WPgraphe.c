@@ -416,7 +416,6 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdstGraphNode* _hStartingNo
     int lWeight;
     WP_tdstGraphNode** ap_hListOfTmpResultNodes;
     int i;
-    int lOffset;
 
     lSizeOfResult = 0;
     lBestWeight = 0x7FFFFFFF;
@@ -476,7 +475,7 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdstGraphNode* _hStartingNo
     if (lSizeOfResult == 1)
         _p_hListOfResultNodes[0] = _hStartingNode;
     else if (lSizeOfResult > 1)
-        *(WP_tdstGraphNode**)((int)_p_hListOfResultNodes - 4 + (lOffset = lSizeOfResult * 4)) = _hStartingNode;
+        _p_hListOfResultNodes[lSizeOfResult - 1] = _hStartingNode;
 
     HMU_fn_vFree((void**)&ap_hListOfTmpResultNodes, 1);
     return lSizeOfResult;

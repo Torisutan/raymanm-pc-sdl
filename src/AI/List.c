@@ -368,7 +368,6 @@ unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdxHandleToSuperObject p_stPerso, un
 HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPosition)
 {
     HIE_tdstSuperObject* pNull;
-    int lOffset;
 
     if (p_List->ucNbElt == 0)
     {
@@ -380,7 +379,7 @@ HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPos
         return NULL;
 
     if (ucPosition == 0xff)
-        return *(HIE_tdstSuperObject**)((int)p_List->p_hTabElt - 4 + (lOffset = p_List->ucNbElt * 4));
+        return p_List->p_hTabElt[p_List->ucNbElt - 1];
     else
         return p_List->p_hTabElt[ucPosition];
 }

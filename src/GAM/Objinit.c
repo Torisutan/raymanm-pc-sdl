@@ -149,7 +149,7 @@ void fn_vForceActiveAnObject(struct tdstEngineObject_ *p_stObject)
 void fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
 {
     PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
-    SND_fn_vKillObjectSound2((int)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((SND_tdxObjectId)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 
     if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame) && M_ObjectIsActivable(p_stObject))
     {
@@ -177,7 +177,7 @@ void fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
             M_UnactivateObject(p_stObject);
     }
 
-    SND_fn_vKillObjectSound2((int)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((SND_tdxObjectId)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 }
 
 /* 0x00438520 */

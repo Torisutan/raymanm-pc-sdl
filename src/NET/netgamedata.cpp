@@ -99,7 +99,7 @@ void clDataBin::fv_vPrint(void)
         printf(" b%d ", lValue);
         break;
     default:
-        printf("... %d ...", size());
+        printf("... %d ...", (int)size());
         break;
     }
 }

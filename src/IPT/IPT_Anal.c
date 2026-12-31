@@ -59,15 +59,15 @@ void IPT_fn_vReadInput(unsigned int ulCurrentTime)
                     if (ucIsActionValid == IPT_C_TRUE && IPT_fn_bIsValidated(hEntryElement))
                     {
                         lState = hEntryElement->lState + 1;
-                        if (lState > LONG_MAX)
-                            lState = LONG_MAX;
+                        if (lState > INT_MAX)
+                            lState = INT_MAX;
                         hEntryElement->lState = lState;
                     }
                     else if (ucIsActionValid == IPT_C_FALSE && IPT_fn_bIsInvalidated(hEntryElement))
                     {
                         lState = hEntryElement->lState - 1;
-                        if (lState < LONG_MIN)
-                            lState = LONG_MIN;
+                        if (lState < INT_MIN)
+                            lState = INT_MIN;
                         hEntryElement->lState = lState;
                     }
                     else if (ucIsActionValid == IPT_C_FALSE && IPT_fn_bIsValidated(hEntryElement))

@@ -6,7 +6,7 @@ RollOffParam  CLinkTypeActorCont::moACPRolloff;
 CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
 
 /* 0x00463900 */
-int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
+int fn_bObjectPosition(SND_tdxObjectId x_Unused0, SND_tdxObjectId x_Unused1, struct _stVector *pst_Vector)
 {
     int b_Answer = 0;
 
@@ -21,7 +21,7 @@ int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_V
 }
 
 /* 0x00463920 */
-int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff)
+int fn_bGhostObjectRollOff(SND_tdxObjectId x_Unused0, SND_tdxObjectId x_Unused1, struct _RollOffParam *pst_RollOff)
 {
     int b_Answer = 0;
 
@@ -35,22 +35,22 @@ int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffPara
 }
 
 /* 0x00463940 */
-int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size)
+int fn_bGhostObjectInfo(SND_tdxObjectId x_Unused0, SND_tdxObjectId x_Unused1, char *pch_String, int s32_Size)
 {
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }
 
-static SndReal fn_s32GhostObjectCoordinate(int obj)
+static SndReal fn_s32GhostObjectCoordinate(SND_tdxObjectId obj)
 {
     return 0;
 }
 
-static unsigned char fn_u8GhostObjectReverb(int obj)
+static unsigned char fn_u8GhostObjectReverb(SND_tdxObjectId obj)
 {
     return 0;
 }
 
-static void fn_vGhostObjectExtraCoef(int obj, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol)
+static void fn_vGhostObjectExtraCoef(SND_tdxObjectId obj, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol)
 {
     if (pitch)
         *pitch = 0x10000;
@@ -60,17 +60,17 @@ static void fn_vGhostObjectExtraCoef(int obj, SND_tduRefEvt evt, SndReal *pitch,
         *vol = 0x400000;
 }
 
-static SND_tdxHandleToSoundInfo fn_s32GhostObjectSwitch(int obj, int type_switch)
+static SND_tdxHandleToSoundInfo fn_s32GhostObjectSwitch(SND_tdxObjectId obj, int type_switch)
 {
     return 0;
 }
 
-static SndBool fn_bGhostObjectLink(int obj, int micro)
+static SndBool fn_bGhostObjectLink(SND_tdxObjectId obj, int micro)
 {
     return 1;
 }
 
-static int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2)
+static int fn_bGhostObjectLinkBis(SND_tdxObjectId x_Unused0, SND_tdxObjectId x_Unused1, int s32_Unused2)
 {
     return 1;
 }

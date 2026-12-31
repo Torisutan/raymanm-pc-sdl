@@ -17,13 +17,13 @@ CSoundSemaphore::~CSoundSemaphore()
 }
 
 /* 0x0046C580 */
-unsigned char CSoundSemaphore::mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
+unsigned char CSoundSemaphore::mfn_bAddSoundRequest(SND_tdxObjectId x_ObjectId, int s32_TypeId, int s32_HandleId)
 {
     unsigned char b_Answer = 0;
 
     if (size() != mu32ChannelSize && find(s32_HandleId) == end())
     {
-        CSoundSemaphoreInfo *po_Info = new CSoundSemaphoreInfo(s32_ObjectId, s32_TypeId, s32_HandleId);
+        CSoundSemaphoreInfo *po_Info = new CSoundSemaphoreInfo(x_ObjectId, s32_TypeId, s32_HandleId);
 
         if (po_Info)
         {

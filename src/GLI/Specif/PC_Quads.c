@@ -125,14 +125,14 @@ void GLI_v_StartDrawingRain(GLD_tdstViewportAttributes *_p_stViewport)
 }
 
 /* 0x004276B0 */
-int GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
+void *GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
 {
     if (hMaterial != NULL && hMaterial->uwNumberOfDisplayNode > 1)
     {
         GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
         GLI_xRefreshAnimatedTexture(hMaterial);
     }
-    return 0;
+    return NULL;
 }
 
 /* 0x00425010 */

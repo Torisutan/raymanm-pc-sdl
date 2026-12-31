@@ -3510,7 +3510,7 @@ tdstNodeInterpret *fn_p_stGetButtonName(
 	IPT_tdxHandleToEntryElement IPT_xHandle;
 	M_EvalNextParameter(&stParam);
 
-    IPT_xHandle = (IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stParam);
+    IPT_xHandle = M_GetSetParam_hInputAction(&stParam);
 	M_Full_GetSetParam_String(p_stValue, IPT_fn_szGetStringOf(IPT_xHandle));
 	return(p_stTree);
 }
@@ -4727,7 +4727,7 @@ tdstNodeInterpret *fn_p_stListFunction(
     enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
     M_EvalNextParameter(p_stValue);
-    p_stList = (tdstList *) M_GetSetParam_Dsg_List(p_stValue);
+    p_stList = M_GetSetParam_Dsg_List(p_stValue);
 
     switch (eFuncId)
     {
@@ -4762,7 +4762,7 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		IPT_tdstEntryElement *hEntryElement;
 
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-		hEntryElement = (IPT_tdstEntryElement*)p_stValue->uParam.lValue;
+		hEntryElement = p_stValue->uParam.hInputAction;
 		M_Full_GetSetParam_Integer(p_stValue, IPT_fn_ulGetUniqueValueForHandle(hEntryElement));
 		break;
 	}
@@ -4827,11 +4827,11 @@ tdstNodeInterpret *fn_p_stInputFunction(HIE_tdstSuperObject *p_SuperObjPerso, td
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
 		if (eFuncId == eFunc_InputAnalogicValue)
 		{
-			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement*)p_stValue->uParam.lValue)));
+			M_Full_GetSetParam_Integer(p_stValue, MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(p_stValue->uParam.hInputAction)));
 		}
 		else if (eFuncId == eFunc_InputRealAnalogicValue)
 		{
-			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue((IPT_tdstEntryElement*)p_stValue->uParam.lValue), 1));
+			M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(IPT_fn_xGetAnalogicValue(p_stValue->uParam.hInputAction), 1));
 		}
 		break;
 	case eFunc_GetFirstActivePad:
@@ -4869,7 +4869,7 @@ tdstNodeInterpret* fn_p_stGameMaterialFunction(HIE_tdstSuperObject* p_SuperObjPe
                 {
                     hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
                     xMask = 0;
-                    if ((int)hMaterialCollide != -1)
+                    if (hMaterialCollide != GMT_C_InvalidCollideMaterial)
                         xMask = GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
                     p_stValue->uParam.ulValue = xMask; p_stValue->eType = E_vt_Mask;
                 }
@@ -4888,7 +4888,7 @@ tdstNodeInterpret* fn_p_stGameMaterialFunction(HIE_tdstSuperObject* p_SuperObjPe
     default:
         break;
     }
-    p_stValue->uParam.lValue = (int)hGameMaterial;
+    p_stValue->uParam.hGameMaterial = hGameMaterial;
     p_stValue->eType = E_vt_GameMaterial;
     return p_stTree;
 }

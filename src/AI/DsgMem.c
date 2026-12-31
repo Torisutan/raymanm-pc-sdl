@@ -382,7 +382,7 @@ unsigned char fn_ucSetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,tdst
 /* 0x004EBAC0 */
 unsigned char fn_ucSetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
-	tdstList *p_SrcList = (tdstList *) M_GetSetParam_Dsg_List(p_stGetSetParam);
+	tdstList *p_SrcList = M_GetSetParam_Dsg_List(p_stGetSetParam);
 	tdstList *p_TgtList = (tdstList *)pMyVarAddr;
 
 	ucIndex=ucIndex;

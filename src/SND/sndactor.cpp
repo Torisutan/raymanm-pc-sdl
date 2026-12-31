@@ -102,13 +102,13 @@ void SND_fn_vScanActor(void)
 }
 
 /* 0x00460020 */
-extern "C" void SND_fn_vKillObjectSound2(int s32_ObjectId, int s32_TypeId)
+extern "C" void SND_fn_vKillObjectSound2(SND_tdxObjectId x_ObjectId, int s32_TypeId)
 {
     CLinkTypeActor *poType;
 
     poType = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
     if (poType)
-        poType->mfn_bExecuteActorInTypeActorInstance(1, s32_ObjectId);
+        poType->mfn_bExecuteActorInTypeActorInstance(1, x_ObjectId);
 }
 
 /* 0x00460050 */

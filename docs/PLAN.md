@@ -222,8 +222,11 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
       32-bit ARM gives the baseline's lines in every frame
 - [x] numbers of 32 bits are `int` everywhere: `long`, which has 64 bits on Linux and macOS, is gone (the prefixes `l` and `ul` stay)
 - [ ] pointer-in-integer sites fixed; warnings for them are errors
-  - [ ] 330 casts between pointers and numbers that gcc names with `-m64`: `GAM` (saves), `AI` (parameters of the scripts), `AGO`, `IPT`, `MMG`, `SND`
-  - [ ] checks of structure sizes that count on pointers of 4 bytes (`Initeng.c`, `IPT_Main.c`, `MECCol.c`, `Timer.c`)
+  - [x] casts between pointers and numbers that gcc names with `-m64` (330 at the start): fields and parameters have the pointer's type;
+        the ids of sounding objects, which are addresses, are `SND_tdxObjectId`. 64-bit builds take these warnings as errors
+  - [x] checks of structure sizes from the time of byte matching: gone, the loaders read each field by itself
+  - [ ] values of the scripts (`tdstGetSetParam`): a number written over a pointer leaves its upper half, so nothing may compare or read
+        the pointer of a value that holds a number (`fn_p_stComparisonOfObjectsCondition`, `fn_vLoadNodeInterpret`)
   - [ ] the programs of the sounds: pointers in 4-byte places of their stack, parameters and variables
 - [ ] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS

@@ -8,7 +8,6 @@ int lZWaterValidity = 0;
 #include "GAM/Collisio.h"
 
 #include "MEC/DNMSurSt.h"
-#include <stddef.h>
 
 ACP_tdxBool MEC_bSoftActorCollision = TRUE;
 
@@ -705,5 +704,3 @@ void MEC_fn_vCrashAnalysis (DNM_tdstDynamics *p_stDynamic, int lObstacle, DNM_td
 			DNM_M_vDynamicsSetCrash(p_stDynamic,TRUE);
 }
 
-typedef char DNM_ct_assert_Obstacle[(sizeof(DNM_tdstObstacle) == 0x28) ? 1 : -1];
-typedef char DNM_ct_assert_MecObstacle[(sizeof(DNM_tdstMecObstacle) == 0x68) ? 1 : -1];

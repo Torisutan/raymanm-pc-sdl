@@ -15,7 +15,7 @@ struct MTH3D_tdstVector_;
 void GLI_fn_vProjectPoints(struct GLI_tdstCamera_ *p_stCam, int lNbPoints, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned3DVector_ *p_stDest);
 void GLI_fn_vTransformPoints(int lNbPoints, struct MTH3D_tdstVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest, struct MAT_tdstTransformation_* p_stMatrix);
 void GLI_v_StartDrawingRain(struct GLD_tdstViewportAttributes_ *_p_stViewport);
-int GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial);
+void *GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial);
 void GLI_fn_vSetQuadAxisAlongVector(struct MAT_tdstTransformation_ *p_stTransform, struct MTH3D_tdstVector_ *p_stAxis, float xSizeX, float xSizeY);
 void GLI_fn_vDrawParticlesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_ *p_stViewportAttributes, struct AGO2_RainParticle_ *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy);

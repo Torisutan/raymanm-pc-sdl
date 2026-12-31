@@ -7,10 +7,10 @@ extern unsigned char fn_bCanBePlayed(const CResData &ro_ResData, CActorProgramCo
 #include <string.h>
 
 /* 0x00466EE0 */
-CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, int e_ExtraCoeff,
+CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_ActorType, SND_tdxObjectId x_ACPObjectId, SND_tdxObjectId x_ACPChannelId, int e_ExtraCoeff,
     float f_CoeffA, float f_CoeffB, float f_CoeffC, float f_CoeffD)
-    : mpoActorObj(po_ActorObj), mpoVolumeModifier(NULL), mpoPitchModifier(NULL), mpoActorType(po_ActorType), ms32ACPObjectId(s32_ACPObjectId),
-      ms32ACPChannelId(s32_ACPChannelId), meExtraCoeff(e_ExtraCoeff), mfCoeffA(f_CoeffA), mfCoeffB(f_CoeffB), mfCoeffC(f_CoeffC), mfCoeffD(f_CoeffD)
+    : mpoActorObj(po_ActorObj), mpoVolumeModifier(NULL), mpoPitchModifier(NULL), mpoActorType(po_ActorType), mxACPObjectId(x_ACPObjectId),
+      mxACPChannelId(x_ACPChannelId), meExtraCoeff(e_ExtraCoeff), mfCoeffA(f_CoeffA), mfCoeffB(f_CoeffB), mfCoeffC(f_CoeffC), mfCoeffD(f_CoeffD)
 {
     mbWaitForKill = 0;
     mbAllSoundPaused = 0;
@@ -49,12 +49,12 @@ CExtraEventActor::CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_Ac
 
     char ch_Info[1024];
 
-    if (!mpoActorType->mstIActor.pfnInfo(ms32ACPObjectId, ms32ACPChannelId, ch_Info, 1023))
+    if (!mpoActorType->mstIActor.pfnInfo(mxACPObjectId, mxACPChannelId, ch_Info, 1023))
         strcpy(ch_Info, "No Info");
     po_ActorObj->f_vSetInfo(sstring(ch_Info));
-    if (ms32ACPObjectId != -1)
+    if (mxACPObjectId != -1)
     {
-        mpoActorType->mstIActor.pfnRollOff(ms32ACPObjectId, ms32ACPChannelId, &mstRollOff);
+        mpoActorType->mstIActor.pfnRollOff(mxACPObjectId, mxACPChannelId, &mstRollOff);
         mstRollOff.rDistSatur--;
         mstRollOff.rDistBackGround--;
         mfn_bApplyAllParams(1);
@@ -102,10 +102,10 @@ CRolloffParam fn_oConvertRollOff(const RollOffParam &ro_RollOff)
 /* 0x00467660 */
 unsigned char CExtraEventActor::mfn_bApplyRollOff(void)
 {
-    unsigned char bNoObject = ms32ACPObjectId == -1;
+    unsigned char bNoObject = mxACPObjectId == -1;
     RollOffParam stRollOff;
 
-    if (!bNoObject && mpoActorType->mstIActor.pfnRollOff(ms32ACPObjectId, ms32ACPChannelId, &stRollOff))
+    if (!bNoObject && mpoActorType->mstIActor.pfnRollOff(mxACPObjectId, mxACPChannelId, &stRollOff))
     {
         if (stRollOff.rDistBackGround != mstRollOff.rDistBackGround || stRollOff.rDistSatur != mstRollOff.rDistSatur)
         {
@@ -126,14 +126,14 @@ unsigned char CExtraEventActor::mfn_bApplySectorActivation(void)
     CLinkMicroCont::iterator it;
     unsigned char b_Answer = 1;
 
-    if (ms32ACPObjectId != -1)
+    if (mxACPObjectId != -1)
     {
         b_Answer = 0;
         for (it = CLinkMicroCont::mfn_roGetInstance().begin(); !b_Answer && it != CLinkMicroCont::mfn_roGetInstance().end(); ++it)
         {
             int s32_MicroId = (*it).first;
 
-            b_Answer |= mpoActorType->mstIActor.pfnMicroLink(ms32ACPObjectId, ms32ACPChannelId, s32_MicroId) != 0;
+            b_Answer |= mpoActorType->mstIActor.pfnMicroLink(mxACPObjectId, mxACPChannelId, s32_MicroId) != 0;
         }
 
         if (!b_Answer && !mbAllSoundPaused)
@@ -161,7 +161,7 @@ unsigned char CExtraEventActor::mfn_bApplyAllParams(unsigned char bForce)
         unsigned char bApply;
 
         ms32RefreshChannel = 0;
-        b_Answer = ms32ACPObjectId == -1;
+        b_Answer = mxACPObjectId == -1;
         bApply = ro_Context.fv_bAreThereRunningObjs() || bForce;
         if (!b_Answer && bApply && !mbWaitForKill)
         {
@@ -183,11 +183,11 @@ unsigned char CExtraEventActor::mfn_bApplyAllParams(unsigned char bForce)
 /* 0x00467870 */
 unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
 {
-    unsigned char b_Answer = ms32ACPObjectId == -1;
+    unsigned char b_Answer = mxACPObjectId == -1;
     struct _stVector stPos;
     struct _stVector stVelocity;
 
-    if (!b_Answer && mpoActorType->mstIActor.pfnPosition(ms32ACPObjectId, ms32ACPChannelId, &stPos))
+    if (!b_Answer && mpoActorType->mstIActor.pfnPosition(mxACPObjectId, mxACPChannelId, &stPos))
     {
         C3DParam &ro_Params = mpoActorObj->f_roGet3DParams();
         V3Ds o_Pos(stPos.f32x, stPos.f32y, stPos.f32z);
@@ -195,7 +195,7 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
         b_Answer = 1;
         if (o_Pos.fX != ro_Params.m_oPos.fX || o_Pos.fY != ro_Params.m_oPos.fY || o_Pos.fZ != ro_Params.m_oPos.fZ)
             mpoActorObj->fv_vSetPos(o_Pos.fX, o_Pos.fY, o_Pos.fZ);
-        if (meExtraCoeff && mpoActorType->mstIActor.pfnVelocity(ms32ACPObjectId, ms32ACPChannelId, &stVelocity))
+        if (meExtraCoeff && mpoActorType->mstIActor.pfnVelocity(mxACPObjectId, mxACPChannelId, &stVelocity))
         {
             V3Ds o_Speed(stVelocity.f32x, stVelocity.f32y, stVelocity.f32z);
 

@@ -1,4 +1,5 @@
 /* GAM/Specif/LoadFam.c -- families, their states, animations and tables of objects from the image of an area */
+#include <stdint.h>
 #include "GAM/Family.h"
 #include "GAM/PlayAnim/PlayEvts.h"
 #include "GAM/Specif/LoadFam.h"
@@ -132,7 +133,7 @@ static void fn_vLoadEventInTable(void *_p_vObject, MNC_tdxAddress _xAddress)
     if (p_stEventInTable->ucTypeOfEvent == C_ucSOUND_EVENT)
         MNC_fn_vLoadInside(&p_stEventInTable->p_xEvent, _xAddress + 0x00, &SND_g_stLoadBlockEvent, 1);
     else
-        p_stEventInTable->p_xEvent = (void *)MNC_fn_ulRead(_xAddress + 0x00);
+        p_stEventInTable->p_xEvent = (void *)(uintptr_t)MNC_fn_ulRead(_xAddress + 0x00);
     p_stEventInTable->ucPriority = MNC_fn_ucRead(_xAddress + 0x05);
     p_stEventInTable->ucFirstCall = MNC_fn_ucRead(_xAddress + 0x06);
     p_stEventInTable->ucPeriod = MNC_fn_ucRead(_xAddress + 0x07);

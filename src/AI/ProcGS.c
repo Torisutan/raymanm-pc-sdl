@@ -44,17 +44,17 @@ tdstNodeInterpret *fn_p_stNetNewVarProcedure(HIE_tdstSuperObject *p_SuperObjPers
             char *szText;
 
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            szText = (char *)stParam.uParam.lValue;
+            szText = stParam.uParam.szString;
             l1a = atoi(szText);
             szText = strchr(szText, ':');
             l1b = szText != NULL ? atoi(szText + 1) : 0;
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            szText = (char *)stParam.uParam.lValue;
+            szText = stParam.uParam.szString;
             l2a = atoi(szText);
             szText = strchr(szText, ':');
             l2b = szText != NULL ? atoi(szText + 1) : 0;
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-            szText = (char *)stParam.uParam.lValue;
+            szText = stParam.uParam.szString;
             l3a = atoi(szText);
             szText = strchr(szText, ':');
             l3b = szText != NULL ? atoi(szText + 1) : 0;
@@ -257,19 +257,20 @@ tdstNodeInterpret *fn_p_stNetConnectOnlineProcedure(HIE_tdstSuperObject *p_Super
 {
     tdstGetSetParam stParam;
     tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
-    int l1, l2, l3, l4;
+    char *szText1, *szText3, *szText4;
+    int l2;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    l1 = stParam.uParam.lValue;
+    szText1 = stParam.uParam.szString;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     l2 = stParam.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    l3 = stParam.uParam.lValue;
+    szText3 = stParam.uParam.szString;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    l4 = stParam.uParam.lValue;
+    szText4 = stParam.uParam.szString;
     if (eProcedureId == eProc_NetConnectOnline)
     {
-        NET_fn_vConnectOnline((char *)l1, l2, (char *)l3, (char *)l4);
+        NET_fn_vConnectOnline(szText1, l2, szText3, szText4);
     }
     else
         fn_vOnAIErm_M_UpdateLastError(40, 0);

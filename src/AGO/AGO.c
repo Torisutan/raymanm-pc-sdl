@@ -694,7 +694,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
         if ((g_TheIcones[i].Transparency > 0) && (g_TheIcones[i].DestinationViewport == g_ucCurrentViewport))
         {
             GLI_vSetGlobalAlpha((double)g_TheIcones[i].Transparency);
-            GLI_g_AnimatedTextureToUse = (void *)GLI_xRefreshAnimatedTextureIfNeeded(g_TheIcones[i].Material);
+            GLI_g_AnimatedTextureToUse = GLI_xRefreshAnimatedTextureIfNeeded(g_TheIcones[i].Material);
             GLI_vDraw2DSpriteWithPercentAndUVs(p_stVpt,
                                                g_TheIcones[i].Coords[0], g_TheIcones[i].Coords[1],
                                                g_TheIcones[i].Coords[2], g_TheIcones[i].Coords[3],
@@ -968,7 +968,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
             g_AGO_AnimTimeScale = p->fAnimTimeScale;
         g_bTakeCareOfAnimationCoordination = (p->ulType & 0x400000) ? 0 : 1;
         g_BaseTimeForParticleAnimation = (double)p->AnimTime;
-        p->pTempTexture = (void *)GLI_xRefreshAnimatedTextureIfNeeded(g_AGO[i].VisualMaterial);
+        p->pTempTexture = GLI_xRefreshAnimatedTextureIfNeeded(g_AGO[i].VisualMaterial);
         g_bOneShotAnim = 0;
         p->Displayed = 0;
         if (g_bHasTextureAnimationFinished)

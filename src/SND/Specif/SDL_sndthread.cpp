@@ -17,21 +17,19 @@ struct tdstTimer
 };
 
 /* 0x0047B450 */
-unsigned int usnd_uiCreateCritSect(void)
+tdstCritSect *usnd_p_stCreateCritSect(void)
 {
     tdstCritSect *p_stCritSect = (tdstCritSect *)usnd_malloc(sizeof(tdstCritSect));
 
     if (!p_stCritSect)
-        return (unsigned int)p_stCritSect;
+        return p_stCritSect;
     p_stCritSect->m_p_stMutex = SDL_CreateMutex();
-    return (unsigned int)p_stCritSect;
+    return p_stCritSect;
 }
 
 /* 0x0047B490 */
-void usnd_vDeleteCritSect(unsigned int uiCS)
+void usnd_vDeleteCritSect(tdstCritSect *p_stCritSect)
 {
-    tdstCritSect *p_stCritSect = (tdstCritSect *)uiCS;
-
     if (p_stCritSect)
     {
         SDL_DestroyMutex(p_stCritSect->m_p_stMutex);
@@ -40,15 +38,15 @@ void usnd_vDeleteCritSect(unsigned int uiCS)
 }
 
 /* 0x0047B4B0 */
-void usnd_vEnterCritSect(unsigned int uiCS)
+void usnd_vEnterCritSect(tdstCritSect *p_stCritSect)
 {
-    SDL_LockMutex(((tdstCritSect *)uiCS)->m_p_stMutex);
+    SDL_LockMutex(p_stCritSect->m_p_stMutex);
 }
 
 /* 0x0047B4E0 */
-void usnd_vLeaveCritSect(unsigned int uiCS)
+void usnd_vLeaveCritSect(tdstCritSect *p_stCritSect)
 {
-    SDL_UnlockMutex(((tdstCritSect *)uiCS)->m_p_stMutex);
+    SDL_UnlockMutex(p_stCritSect->m_p_stMutex);
 }
 
 /* 0x0047B500 */

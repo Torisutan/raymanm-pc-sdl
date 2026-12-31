@@ -278,7 +278,6 @@ static void fn_vLoadCineinfo(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadCollSet(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstCollSet_ *p_stCollSet = (struct tdstCollSet_ *)_p_vObject;
-    int i;
 
     MNC_fn_vLoad(&p_stCollSet->hZddList, _xAddress + 0x00, &gs_stLoadZdxList, 1);
     MNC_fn_vLoad(&p_stCollSet->hZdeList, _xAddress + 0x04, &gs_stLoadZdxList, 1);
@@ -299,8 +298,7 @@ static void fn_vLoadCollSet(void *_p_vObject, MNC_tdxAddress _xAddress)
     p_stCollSet->ucCollComputeFrequency = MNC_fn_ucRead(_xAddress + 0x40);
     p_stCollSet->ucCharacterPriority = MNC_fn_ucRead(_xAddress + 0x41);
     p_stCollSet->ucCollisionFlag = MNC_fn_ucRead(_xAddress + 0x42);
-    for (i = 0; i < 2; i++)
-        p_stCollSet->stColliderInfo.a_stColliderActors[i] = (int)MNC_fn_lRead(_xAddress + i * 0x04 + 0x44);
+    /* stColliderInfo.a_stColliderActors: always 0 in the files */
     MNC_fn_vReadFloats(&p_stCollSet->stColliderInfo.a_stColliderVectors, _xAddress + 0x4C, 6);
     MNC_fn_vReadFloats(&p_stCollSet->stColliderInfo.a_xColliderReals, _xAddress + 0x64, 2);
     p_stCollSet->stColliderInfo.ucColliderType = MNC_fn_ucRead(_xAddress + 0x6C);

@@ -640,7 +640,7 @@ tdstNodeInterpret *fn_p_stListZDDZDEProcedure(
     void *p_stList=NULL;
 
     M_EvalNextParameter(&stValue);
-    p_stList=(void *) M_GetSetParam_Dsg_List(&stValue);
+    p_stList=M_GetSetParam_Dsg_List(&stValue);
 
     if (eProcedureId==eProc_ListAffectTypeZDEWithTypeZDE)
     {
@@ -878,10 +878,10 @@ tdstNodeInterpret *fn_p_stListEnsembleProcedure(
     tdstList *p_stListA,*p_stListB,*p_stListC;
 
     M_EvalNextParameter(&stValue);
-    p_stListA=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+    p_stListA=M_GetSetParam_Dsg_List(&stValue);
 
     M_EvalNextParameter(&stValue);
-    p_stListB=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+    p_stListB=M_GetSetParam_Dsg_List(&stValue);
 
     if (eProcedureId==eProc_ListAdd)
     {
@@ -890,7 +890,7 @@ tdstNodeInterpret *fn_p_stListEnsembleProcedure(
     else
     {
         M_EvalNextParameter(&stValue);
-        p_stListC=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+        p_stListC=M_GetSetParam_Dsg_List(&stValue);
 
         switch(eProcedureId)
         {
@@ -935,7 +935,7 @@ tdstNodeInterpret *fn_p_stLinkTableProcedure(
         return p_stTree;
     case eProc_ChangeCurrentObjectTable:
         M_GetMSHandle(p_SuperObjPerso,3dData)->h_CurrentObjectsTable =
-            (tdxHandleToObjectsTablesList)M_GetSetParam_ulValue(&stParam);
+            M_GetSetParam_hObjectTable(&stParam);
         return p_stTree;
     default:
         break;
@@ -1367,7 +1367,7 @@ tdstNodeInterpret *fn_p_stKeyboardProcedure(
   enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
   M_EvalNextParameter(&stValue);
-  IPT_xHandle=(IPT_tdxHandleToEntryElement) M_GetSetParam_lValue(&stValue);
+  IPT_xHandle=M_GetSetParam_hInputAction(&stValue);
 
   switch(eProcedureId)
   {
@@ -1742,7 +1742,7 @@ tdstNodeInterpret* fn_p_stBatchSetPersoAtModulePosition(HIE_tdstSuperObject* p_S
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stBatchOrder->hPersoToMove = hNewSuperObjPerso;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stBatchOrder->u.stPerso.hRefPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    p_stBatchOrder->u.stPerso.hRefPerso = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     if (p_stBatchOrder->u.stPerso.hRefPerso == hNewSuperObjPerso)
         return fn_p_stSwapNextParameter(p_stTree);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1798,7 +1798,7 @@ tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_Supe
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_stBatchOrder->hPersoToMove = hNewSuperObjPerso;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stBatchOrder->u.stPerso.hRefPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    p_stBatchOrder->u.stPerso.hRefPerso = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
     p_stBatchOrder->u.stPerso.ucRefChannel = 0xff;
     p_stBatchOrder->ucBatchOrderType = 2;
     AI_gs_uwNbrBatchOrder++;
@@ -3133,7 +3133,7 @@ tdstNodeInterpret *fn_p_HierFatherLink(
 
 	case eProc_HierListOfSon:
 		M_EvalNextParameter(&stValue);
-		p_stList=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+		p_stList=M_GetSetParam_Dsg_List(&stValue);
 		M_ClearList(p_stList);
 
 		if ( M_ucGetMaxSizeOfList(p_stList) > 0 )
@@ -3172,7 +3172,7 @@ tdstNodeInterpret *fn_p_SetMechanicListParameter(
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stValue);
-	p_stList=(tdstList *) M_GetSetParam_Dsg_List(&stValue);
+	p_stList=M_GetSetParam_Dsg_List(&stValue);
 
 	M_EvalNextParameter(&stValue);
 	p_stVector = &M_GetSetParam_stVertexValue(&stValue);
@@ -3919,7 +3919,7 @@ tdstNodeInterpret *fn_p_stSetScrollSpeed(HIE_tdstSuperObject *p_SuperObjPerso, t
 	ACP_tdxHandleOfMaterial hMaterial;
 
 	M_EvalNextParameter(&stParam);
-	hMaterial = (ACP_tdxHandleOfMaterial)M_GetSetParam_lValue(&stParam);
+	hMaterial = M_GetSetParam_hVisualMaterial(&stParam);
 	if (eProcedureId == eProc_FixeVitesseTexture)
 	{
 		double xV;
@@ -4459,8 +4459,8 @@ tdstNodeInterpret *fn_p_stSkinMaterialProcedure(HIE_tdstSuperObject *p_SuperObjP
 	{
 	case eProc_SkinMaterial:
 		M_EvalNextParameter(&stParam);
-		if (M_GetSetParam_lValue(&stParam) != 0)
-			hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->hSkinMaterial = (struct GLI_tdstMaterial_ *)M_GetSetParam_lValue(&stParam);
+		if (M_GetSetParam_hVisualMaterial(&stParam) != NULL)
+			hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->hSkinMaterial = M_GetSetParam_hVisualMaterial(&stParam);
 		break;
 	case eProc_SkinIndex:
 		M_EvalNextParameter(&stParam);
@@ -4605,7 +4605,7 @@ tdstNodeInterpret *fn_p_stVisualMaterialProcedure(
 	int lValue=0;
 
 	M_EvalNextParameter(&stParam);
-	hVisualMaterial=(ACP_tdxHandleOfMaterial)M_GetSetParam_lValue(&stParam);
+	hVisualMaterial=M_GetSetParam_hVisualMaterial(&stParam);
 
 	if (hVisualMaterial==NULL)
 	{
@@ -5136,7 +5136,7 @@ tdstNodeInterpret *fn_p_stAGOProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tds
 		if (eProcedureId == eProc_MP_SetBitmapFile)
 			p_ucFilenameOrMemoryAddress = fn_szGetStringFromTextOrStringParam(&stParam);
 		else if (eProcedureId == eProc_MP_SetBitmapMemory)
-			p_ucFilenameOrMemoryAddress = (char*)stParam.uParam.lValue;
+			p_ucFilenameOrMemoryAddress = stParam.uParam.szString;
 
 		if (p_ucFilenameOrMemoryAddress == NULL || *p_ucFilenameOrMemoryAddress == 0)
 			GAM_fn_bLoadBitmapForAGO(NumeroBitmap, NULL, 2, NumeroVp, &stVect1, &stVect2);
@@ -5931,7 +5931,7 @@ tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNo
 						if (hElement->bUseSoundRequestEnd && hElement->pSoundRequestEnd != NULL)
 						{
 							stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pSoundRequestEnd;
-							SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
+							SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
 						}
 						if (hElement->bUseMusicRequestEnd && hElement->pMusicRequestEnd != NULL)
 						{
@@ -5941,7 +5941,7 @@ tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNo
 						if (hElement->bUseVoiceRequestEnd && hElement->pVoiceRequestEnd != NULL)
 						{
 							stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pVoiceRequestEnd;
-							SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
+							SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
 						}
 						if (hElement->bUseAmbianceRequestEnd && hElement->pAmbianceRequestEnd != NULL)
 						{
@@ -6038,7 +6038,7 @@ tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNo
 					if (hElement->bUseSoundRequestBegin && hElement->pSoundRequestBegin != NULL)
 					{
 						stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pSoundRequestBegin;
-						SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
+						SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, stEvt, 0, 0);
 					}
 					if (hElement->bUseMusicRequestBegin && hElement->pMusicRequestBegin != NULL)
 					{
@@ -6048,7 +6048,7 @@ tdstNodeInterpret *fn_p_stStartCine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNo
 					if (hElement->bUseVoiceRequestBegin && hElement->pVoiceRequestBegin != NULL)
 					{
 						stEvt.pstPtr = (SND_tdstBlockEvent *)hElement->pVoiceRequestBegin;
-						SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
+						SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
 					}
 					if (hElement->bUseAmbianceRequestBegin && hElement->pAmbianceRequestBegin != NULL)
 					{
@@ -6155,7 +6155,7 @@ tdstNodeInterpret* fn_p_stDoNotLoadTextures(HIE_tdstSuperObject* p_SuperObjPerso
     switch (eProcedureId)
     {
     case eProc_Procedure_DoNotLoadTextures:
-        fn_vSetUnusedTextures((struct tdstEngineObject_ *)stValue.uParam.lValue);
+        fn_vSetUnusedTextures(stValue.uParam.p_stEngObjValue);
         break;
     }
 

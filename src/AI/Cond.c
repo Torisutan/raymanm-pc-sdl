@@ -158,19 +158,19 @@ tdstNodeInterpret* fn_p_stButtonCondition(HIE_tdstSuperObject* p_SuperObjPerso, 
     switch (eCondId) {
     case eCond_PressedBut:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        *p_lValue = IPT_fn_bIsValidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        *p_lValue = IPT_fn_bIsValidated(stParam.uParam.hInputAction);
         break;
     case eCond_JustPressedBut:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        *p_lValue = IPT_fn_bIsJustValidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        *p_lValue = IPT_fn_bIsJustValidated(stParam.uParam.hInputAction);
         break;
     case eCond_ReleasedBut:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        *p_lValue = IPT_fn_bIsInvalidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        *p_lValue = IPT_fn_bIsInvalidated(stParam.uParam.hInputAction);
         break;
     case eCond_JustReleasedBut:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        *p_lValue = IPT_fn_bIsJustInvalidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        *p_lValue = IPT_fn_bIsJustInvalidated(stParam.uParam.hInputAction);
         break;
     case eCond_AnalJoyPressedBut:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -620,25 +620,25 @@ tdstNodeInterpret *fn_p_stListCondition(
 	{
     case eCond_IsPersoInList :
 		M_EvalNextTwoParameter();
-		*p_lValue = (int)fn_bFindPersoInList((tdstList *)M_GetSetParam_Dsg_List(&stParam1),M_GetSetParam_p_stSupObjValue(&stParam2));
+		*p_lValue = (int)fn_bFindPersoInList(M_GetSetParam_Dsg_List(&stParam1),M_GetSetParam_p_stSupObjValue(&stParam2));
 		return(p_stTree);
 		break;
 
     case eCond_IsModelInList :
 		M_EvalNextTwoParameter();
-		*p_lValue = (int)fn_bFindModelInList((tdstList *)M_GetSetParam_Dsg_List(&stParam1),M_GetSetParam_p_stModel(&stParam2));
+		*p_lValue = (int)fn_bFindModelInList(M_GetSetParam_Dsg_List(&stParam1),M_GetSetParam_p_stModel(&stParam2));
 		return(p_stTree);
 		break;
 
     case eCond_IsFamilyInList :
 		M_EvalNextTwoParameter();
-		*p_lValue = (int)fn_bFindFamilyInList((tdstList *)M_GetSetParam_Dsg_List(&stParam1),M_GetSetParam_hFamily(&stParam2));
+		*p_lValue = (int)fn_bFindFamilyInList(M_GetSetParam_Dsg_List(&stParam1),M_GetSetParam_hFamily(&stParam2));
 		return(p_stTree);
 		break;
 
     case eCond_ListEmptyTest :
 		M_EvalNextParameter(&stParam1);
-		*p_lValue = (int)M_bListEmptyTest((tdstList *) M_GetSetParam_Dsg_List(&stParam1)) ;
+		*p_lValue = (int)M_bListEmptyTest(M_GetSetParam_Dsg_List(&stParam1)) ;
 		return(p_stTree);
 		break;
 
@@ -1454,7 +1454,7 @@ tdstNodeInterpret *fn_p_stCheckAnimEnd(
     case eCond_IsInAction:
         M_EvalNextParameter(&stParam);
         *p_lValue = (int)PLA_fn_bTestCurrentAction(
-                               hNewSuperObjPerso, (void *)M_GetSetParam_lValue(&stParam));
+                               hNewSuperObjPerso, M_GetSetParam_ActionValue(&stParam));
         return p_stTree;
     case eCond_CheckActionEnd:
         *p_lValue = (int)PLA_fn_bTestIfEndOfAction(hNewSuperObjPerso);

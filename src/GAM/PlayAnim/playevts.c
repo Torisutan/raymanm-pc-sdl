@@ -271,16 +271,17 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 	{
 	case C_ucSOUND_EVENT :
 		{
-			int lChannel, lType, lSemaphore, lPriority;
+			SND_tdxObjectId xChannel;
+			int lType, lSemaphore, lPriority;
 
 			if (p_stEvent->uwIsLocalized)
 			{
-				lChannel = (int)fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
-				if (!lChannel)
-					lChannel = -1;
+				xChannel = (SND_tdxObjectId)fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
+				if (!xChannel)
+					xChannel = -1;
 			}
 			else
-				lChannel = -1;
+				xChannel = -1;
 			lType = g_lSoundObjectTypeAnim;
 			SoundEvt.pstPtr=GAM_fn_p_xGetEventOfEvent(p_stEvent);
 			lPriority = fn_ucGetPriorityOfEvent(p_stEvent);
@@ -288,7 +289,7 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 			if (lSemaphore != -3)
 				lType = g_lSoundObjectTypeVoice;
 			if (!g_DEMO_AutoPlay)
-				SND_fn_s32SendRequestSemaphoreSound(lSemaphore,(int)p_stSuperObject,lChannel,lType,SoundEvt,lPriority,NULL);
+				SND_fn_s32SendRequestSemaphoreSound(lSemaphore,(SND_tdxObjectId)p_stSuperObject,xChannel,lType,SoundEvt,lPriority,NULL);
 		}
 		break;
 	case C_ucGENERATE_EVENT :
@@ -296,7 +297,7 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 			MS_tdxHandleTo3dData h3dData = M_GetMSHandle(p_stSuperObject,3dData);
 
 			if (h3dData->h_CurrentCineActor && h3dData->h_CurrentCineActor->pCine)
-				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = (int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
+				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = (int)(intptr_t)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 		}
 		break;
 	case C_ucGENERIC_EVENT :
@@ -305,7 +306,7 @@ void fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperOb
 			unsigned char ucTypeOfEvent;
 			HIE_tdstSuperObject *hSupObjTakenObject;
 
-			lEvent=(int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			lEvent=(int)(intptr_t)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 			ucTypeOfEvent=(unsigned char)(lEvent&0xff);
 
 			if ( (ucTypeOfEvent >= C_ucEvent_User0) && (ucTypeOfEvent <= C_ucEvent_User7) )

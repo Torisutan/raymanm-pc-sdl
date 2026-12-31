@@ -525,13 +525,13 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&uRefEvt, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
-        uRefEvt.Id = (unsigned int)SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
+        uRefEvt.pstPtr = SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
         if (wSO_Number == -1)
             SND_fn_s32SendRequestSound(-1, -1, lSoundObjetType, uRefEvt, 0, NULL);
         else
         {
             LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
-            SND_fn_s32SendRequestSound((int)p_stListElement->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, NULL);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stListElement->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, NULL);
         }
         break;
     }

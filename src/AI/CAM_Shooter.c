@@ -213,17 +213,17 @@ tdstNodeInterpret* fn_p_GetMainActorComports(HIE_tdstSuperObject* p_SuperObjPers
     hCineInfo = CSH_M_hCineInfo(hCamera);
     pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    pcs->pMAComport_Wait = (struct tdstComport_*)stValue.uParam.ulValue;
+    pcs->pMAComport_Wait = stValue.uParam.pComport;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    pcs->pMAComport_Run = (struct tdstComport_*)stValue.uParam.ulValue;
+    pcs->pMAComport_Run = stValue.uParam.pComport;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    pcs->pMAComport_Hang = (struct tdstComport_*)stValue.uParam.ulValue;
+    pcs->pMAComport_Hang = stValue.uParam.pComport;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    pcs->pMAComport_Climb = (struct tdstComport_*)stValue.uParam.ulValue;
+    pcs->pMAComport_Climb = stValue.uParam.pComport;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    pcs->pMAComport_Reborn = (struct tdstComport_*)stValue.uParam.ulValue;
+    pcs->pMAComport_Reborn = stValue.uParam.pComport;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    pcs->pMAComport_Fall = (struct tdstComport_*)stValue.uParam.ulValue;
+    pcs->pMAComport_Fall = stValue.uParam.pComport;
     return p_stTree;
 }
 
@@ -250,9 +250,9 @@ tdstNodeInterpret* fn_p_GetViewFinderVMT(HIE_tdstSuperObject* p_SuperObjPerso, t
     tdstGetSetParam stValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    stCamShooter_CV.hVMTViewFinder_white = (struct GLI_tdstMaterial_*)stValue.uParam.ulValue;
+    stCamShooter_CV.hVMTViewFinder_white = stValue.uParam.hVisualMaterial;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    stCamShooter_CV.hVMTViewFinder_red = (struct GLI_tdstMaterial_*)stValue.uParam.ulValue;
+    stCamShooter_CV.hVMTViewFinder_red = stValue.uParam.hVisualMaterial;
 
     return p_stTree;
 }

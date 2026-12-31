@@ -56,7 +56,7 @@ void usnd::CObjectVarType::fv_vWriteVarValueToFlow(const CVar &ro_Var, CDestFlow
 
         WriteToFlow(ro_Flow, ro_Data.m_oId);
     }
-    WriteToFlow(ro_Flow, (unsigned int)&rpo_Value);
+    WriteToFlow(ro_Flow, (unsigned int)(uintptr_t)&rpo_Value);
 }
 
 /* 0x00485210 */

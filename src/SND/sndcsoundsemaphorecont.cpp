@@ -69,7 +69,7 @@ unsigned char CSoundSemaphoreCont::mfn_bSynchroSoundSemaphore(void)
         {
             CSoundSemaphoreInfo *ro_Info = (*it).second;
 
-            switch (SND_fn_s32GetSoundHandleState(ro_Info->ms32ObjectId, ro_Info->ms32TypeId, ro_Info->ms32HandleId))
+            switch (SND_fn_s32GetSoundHandleState(ro_Info->mxObjectId, ro_Info->ms32TypeId, ro_Info->ms32HandleId))
             {
             case 0:
             case 1:

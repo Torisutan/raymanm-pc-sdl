@@ -219,21 +219,21 @@ tdstNodeInterpret *fn_p_stORBPageSetDataProcedure(HIE_tdxHandleToSuperObject hPe
 {
     tdstGetSetParam stValue;
     char *szText;
-    int l2, l3, l4, l5;
+    struct WP_tdstWayPoint_ *hCameraWP, *hTargetWP, *hCenterWP, *hSideWP;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Page_SetData)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         szText = fn_szGetStringFromTextOrStringParam(&stValue);
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l2 = stValue.uParam.lValue;
+        hCameraWP = stValue.uParam.m_hWayPoint;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l3 = stValue.uParam.lValue;
+        hTargetWP = stValue.uParam.m_hWayPoint;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l4 = stValue.uParam.lValue;
+        hCenterWP = stValue.uParam.m_hWayPoint;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l5 = stValue.uParam.lValue;
-        ORB_fn_vPageSetData(szText, (void *)l2, (void *)l3, (void *)l4, (void *)l5);
+        hSideWP = stValue.uParam.m_hWayPoint;
+        ORB_fn_vPageSetData(szText, hCameraWP, hTargetWP, hCenterWP, hSideWP);
     }
     return p_stTree;
 }
@@ -336,37 +336,38 @@ tdstNodeInterpret *fn_p_stORBMenuButtonModifiersProcedure(HIE_tdxHandleToSuperOb
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_SetButtonModifiers)
     {
-        int l1, l2, l3, l4, l5;
+        struct GLI_tdstMaterial_ *hPointed, *hSelected, *hSelectedPointed;
+        int l4, l5;
 
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l1 = stValue.uParam.lValue;
+        hPointed = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l2 = stValue.uParam.lValue;
+        hSelected = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l3 = stValue.uParam.lValue;
+        hSelectedPointed = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l4 = stValue.uParam.lValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l5 = stValue.uParam.lValue;
-        ORB_fn_vMenuSetButtonModifiers((void *)l1, (void *)l2, (void *)l3, l4, l5);
+        ORB_fn_vMenuSetButtonModifiers(hPointed, hSelected, hSelectedPointed, l4, l5);
     }
     else if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Menu_SetMPButtonModifiers)
     {
-        int l1, l2, l3, l4, l5, l6;
+        struct GLI_tdstMaterial_ *hSelected2, *hSelectedPointed2, *hSelected3, *hSelectedPointed3, *hSelected4, *hSelectedPointed4;
 
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l1 = stValue.uParam.lValue;
+        hSelected2 = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l2 = stValue.uParam.lValue;
+        hSelectedPointed2 = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l3 = stValue.uParam.lValue;
+        hSelected3 = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l4 = stValue.uParam.lValue;
+        hSelectedPointed3 = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l5 = stValue.uParam.lValue;
+        hSelected4 = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l6 = stValue.uParam.lValue;
-        ORB_fn_vMenuSetMPButtonModifiers((void *)l1, (void *)l2, (void *)l3, (void *)l4, (void *)l5, (void *)l6);
+        hSelectedPointed4 = stValue.uParam.hVisualMaterial;
+        ORB_fn_vMenuSetMPButtonModifiers(hSelected2, hSelectedPointed2, hSelected3, hSelectedPointed3, hSelected4, hSelectedPointed4);
     }
     return p_stTree;
 }
@@ -457,7 +458,8 @@ tdstNodeInterpret *fn_p_stORBDiscSetCenterButtonDataProcedure(HIE_tdxHandleToSup
 {
     tdstGetSetParam stValue;
     double l8;
-    int l1, l4, l5, l6, l7;
+    int l1, l4, l5;
+    struct GLI_tdstMaterial_ *hIcon, *hInactiveIcon;
     char *szText1;
     char *szText2;
 
@@ -474,13 +476,13 @@ tdstNodeInterpret *fn_p_stORBDiscSetCenterButtonDataProcedure(HIE_tdxHandleToSup
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l5 = M_ORB_lNumber(stValue);
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l6 = stValue.uParam.lValue;
+        hIcon = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l7 = stValue.uParam.lValue;
+        hInactiveIcon = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l8 = stValue.uParam.xValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        ORB_fn_bDiscSetCenterButtonData(l1, szText1, szText2, l4, l5, (void *)l6, (void *)l7, l8);
+        ORB_fn_bDiscSetCenterButtonData(l1, szText1, szText2, l4, l5, hIcon, hInactiveIcon, l8);
     }
     return p_stTree;
 }
@@ -490,19 +492,19 @@ tdstNodeInterpret *fn_p_stORBButtonSetIconDataProcedure(HIE_tdxHandleToSuperObje
 {
     tdstGetSetParam stValue;
     double l3, x4;
-    int l1, l2;
+    struct GLI_tdstMaterial_ *hIcon, *hInactiveIcon;
 
     if (M_eProcedureIdInterpret(p_stTree - 1) == eProc_ORB_Button_SetIconData)
     {
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l1 = stValue.uParam.lValue;
+        hIcon = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
-        l2 = stValue.uParam.lValue;
+        hInactiveIcon = stValue.uParam.hVisualMaterial;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         l3 = stValue.uParam.xValue;
         p_stTree = fn_p_stEvalTree(hPerso, p_stTree, &stValue);
         x4 = stValue.uParam.xValue;
-        ORB_fn_vButtonSetIconData((void *)l1, (void *)l2, l3, x4);
+        ORB_fn_vButtonSetIconData(hIcon, hInactiveIcon, l3, x4);
     }
     return p_stTree;
 }

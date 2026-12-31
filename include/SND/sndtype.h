@@ -159,12 +159,13 @@ struct _MicroParam{
 	SndVector	dirtan;
 } ;
 
-typedef SndReal (*td_pfn_rRetSoundCoord)(int obj);
-typedef unsigned char (*td_pfn_ucRetSoundMidi)(int obj);
-typedef void (*td_pfn_vRetSoundExtraCoef)(int obj,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol);
+typedef SndReal (*td_pfn_rRetSoundCoord)(SND_tdxObjectId obj);
+typedef SndReal (*td_pfn_rRetMicroCoord)(int micro);
+typedef unsigned char (*td_pfn_ucRetSoundMidi)(SND_tdxObjectId obj);
+typedef void (*td_pfn_vRetSoundExtraCoef)(SND_tdxObjectId obj,SND_tduRefEvt evt,SndReal* pitch,SndReal* pan,SndReal* vol);
 typedef int (*td_pfn_lRetSoundLong)(int obj);
-typedef SND_tdxHandleToSoundInfo (*td_pfn_lRetSoundSwitch)(int obj,int type_switch);
-typedef SndBool (*td_pfn_bRetSoundLink)(int obj,int micro);
+typedef SND_tdxHandleToSoundInfo (*td_pfn_lRetSoundSwitch)(SND_tdxObjectId obj,int type_switch);
+typedef SndBool (*td_pfn_bRetSoundLink)(SND_tdxObjectId obj,int micro);
 typedef void (*td_pfn_vCopyString)(int obj,char* str,int size_str);
 typedef SndBool (*td_pfn_bRetRollOffFactor)(int obj,RollOffParam* rolloff);
 struct _stVector;
@@ -176,16 +177,16 @@ struct _tdstAllRetObjectSound{
 	td_pfn_vRetSoundExtraCoef	ExtraCoef;
 	td_pfn_lRetSoundSwitch		Switch;
     td_pfn_bRetSoundLink        MicroLink;
-	int (*pfnPosition)(int, int, struct _stVector *);
-	int (*pfnVelocity)(int, int, struct _stVector *);
-	int (*pfnMicroLink)(int, int, int);
-	int (*pfnRollOff)(int, int, struct _RollOffParam *);
-	int (*pfnInfo)(int, int, char *, int);
+	int (*pfnPosition)(SND_tdxObjectId, SND_tdxObjectId, struct _stVector *);
+	int (*pfnVelocity)(SND_tdxObjectId, SND_tdxObjectId, struct _stVector *);
+	int (*pfnMicroLink)(SND_tdxObjectId, SND_tdxObjectId, int);
+	int (*pfnRollOff)(SND_tdxObjectId, SND_tdxObjectId, struct _RollOffParam *);
+	int (*pfnInfo)(SND_tdxObjectId, SND_tdxObjectId, char *, int);
 };
 
 struct _tdstAllRetMicroSound{
-	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
-	td_pfn_rRetSoundCoord		DNX,DNY,DNZ,DTX,DTY,DTZ;
+	td_pfn_rRetMicroCoord		X,Y,Z,VX,VY,VZ;
+	td_pfn_rRetMicroCoord		DNX,DNY,DNZ,DTX,DTY,DTZ;
 	td_pfn_lRetSoundLong		Filtre;
 	td_pfn_bRetSoundVector		pfnPosition,pfnVelocity,pfnNormal,pfnTangent;
 };

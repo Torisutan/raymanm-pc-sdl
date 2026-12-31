@@ -553,7 +553,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         }
     }
     SND_fn_vFinishLoad("GAME");
-    g_stBeginMapSoundEvent.Id = (unsigned int)SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
+    g_stBeginMapSoundEvent.pstPtr = SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
     g_bBeginMapSoundEventFlag = g_stBeginMapSoundEvent.Id != 0;
     SND_fn_vFindBlockEvents(1);
     VIG_fn_vAddToProgressBar(1);

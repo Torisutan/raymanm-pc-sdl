@@ -369,7 +369,7 @@ tdstNodeInterpret* fn_p_GetCollidedSPO(HIE_tdstSuperObject* p_SuperObjPerso, tds
             break;
         }
     }
-    p_stValue->uParam.lValue = (int)p_CollidedSPO;
+    p_stValue->uParam.hSuperObject = p_CollidedSPO;
     p_stValue->eType = E_vt_SuperObject;
     return p_stTree;
 }
