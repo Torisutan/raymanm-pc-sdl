@@ -116,6 +116,15 @@ The battle levels have the texts of a network game too ("Waiting for Connection 
 for a newer engine, whose commands have other numbers. Its header names 908 procedures, 517 functions and 186 of a third kind where
 Rayman M has 866, 490 and 182. The engine of Rayman M cannot run it as it is.
 
+## Together with the original programs
+
+| Edition | Port with the original in one game |
+|---|---|
+| Rayman M | works, with either one as the host (`--peer` in `docs/TESTING.md`: the reference build of the original's code). The messages of the original are unchanged. What is repaired in the port works only as far as the original answers: it does not notice that a player has left, waits for ever after "Restart the level" and crashes when a player leaves by the pause menu |
+| Rayman Arena | does not work: the original puts messages of its own into the types 1 and 2, the port has them in a type 4 (below) |
+
+Rayman M's original has no way into a LAN game from its menus (above), so this matters only for one that was changed to have it.
+
 ## Threads and clocks
 
 A LAN game has no thread of its own: all sockets are non-blocking and are read from the engine's frame. Only the online ping
@@ -133,7 +142,7 @@ All three are virtual in the harness.
 
 | What | Port |
 |---|---|
-| LAN list | UDP 41000, in each network bound to the address there with `SO_REUSEADDR`; a second socket broadcasts, a third answers |
+| LAN list | UDP 41000, in each network bound to the address there with `SO_REUSEADDR`; a second socket broadcasts; messages to one computer leave from port 41000 too, so that a firewall that lets only answers in lets the answer of the computer asked through (original: a third socket with any port) |
 | Game | TCP from 41500 up, the first that can be bound (also with `SO_REUSEADDR`), and UDP on the TCP port + 1 |
 | Client | connects to both from any port |
 

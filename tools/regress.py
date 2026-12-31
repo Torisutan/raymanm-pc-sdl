@@ -151,7 +151,8 @@ def used(p):
     return (t[2].value + t[3].value) / 1e7
 
 
-def run(exe, scen, k, shots, frames=0, line=""):
+def run(exe, scen, k, shots, frames=0, line="", far=None):
+    """far: the other instances are on another computer (farlan.py), its address or "" for the one that is asked"""
     net = re.fullmatch(r"(.+)-(\d)", scen)
     net = net if net and scen in lan(net[1]) else None
     names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
@@ -161,10 +162,14 @@ def run(exe, scen, k, shots, frames=0, line=""):
     out = os.path.join(d, "out.txt")
     e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=script, RM_REGRESS_FRAMES=str(frames),
              RM_REGRESS_SHOTS=shots, RM_REGRESS_LEVEL=",".join(names), RM_REGRESS_STAY=str(STAY))
+    if far:
+        ini = os.path.join(d, "UbiSoft", "Ubi.ini")
+        s = open(ini).read()
+        open(ini, "w").write(s.replace("Adapter=0", "Adapter=0\nLanAddresses=" + far))
     if line:
         e["RM_REGRESS_LINE"] = line
     if net:
-        e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d%s" % (net[2], len(lan(net[1])), " menu" if " menu" in head(net[1]) else ""), RM_REGRESS_GROUP=str(group(net[1], k)))
+        e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d%s" % (net[2], len(lan(net[1])), (" menu" if " menu" in head(net[1]) else "") + (" far" if far is not None else "")), RM_REGRESS_GROUP=str(group(net[1], k)))
     t = time.time()
     p = subprocess.Popen([os.path.join(d, "RaymanM.exe")], cwd=d, env=e, stdin=subprocess.DEVNULL,
                          stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "err.txt"), "w"))

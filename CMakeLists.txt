@@ -33,7 +33,8 @@ add_executable(mathtest tests/mathtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCL
 add_executable(filetest tests/filetest.c src/FIL/Specif/PC_Path.c src/FIL/Specif/PC_Directory.c)
 file(GLOB RM_LOADERS CONFIGURE_DEPENDS src/*/[Ss]pecif/Load*.c)
 add_executable(loadtest tests/loadtest.c ${RM_LOADERS} src/AI/Specif/ConvEdit.c src/GAM/Edition.c src/FIL/Specif/PC_Path.c)
-set(RM_TARGETS RaymanM nettest netfuzz mathtest filetest loadtest)
+add_executable(turnlink tests/turnlink.c src/app/Specif/PC_turns.c src/app/Specif/LNX_turns.c)
+set(RM_TARGETS RaymanM nettest netfuzz mathtest filetest loadtest turnlink)
 if(WIN32)
   add_executable(inputtest tests/inputtest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)
   add_executable(rendertest tests/rendertest.c $<FILTER:$<TARGET_OBJECTS:RaymanM>,EXCLUDE,app/Specif/SDL_main>)
@@ -82,7 +83,7 @@ foreach(target ${RM_TARGETS})
     target_compile_options(${target} PRIVATE -ffp-contract=off -fsigned-char -fno-strict-aliasing -fwrapv -g
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
-    if(NOT target MATCHES "filetest|loadtest")
+    if(NOT target MATCHES "filetest|loadtest|turnlink")
       target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs,--wrap=recvfrom   # src/app/Specif/LNX_hook.c
         LINKER:--export-dynamic-symbol=REGRESS_fn_bShot)   # tools/ref/nodraw.c
     endif()

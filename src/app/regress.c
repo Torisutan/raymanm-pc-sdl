@@ -16,6 +16,8 @@
  *   RM_REGRESS_NET=I/N      a LAN game of N instances on this computer, this one is number I and has the address
  *                           127.G.G.(I+2). At the first change of a level 0 opens a game and the others join it, then
  *                           all start a network race. From there on they run one after the other, a frame each
+ *                           With "menu" behind it, the game's own LAN menu does that, and the turns begin with the first frame.
+ *                           With "far", the others are on other computers (tests/turnlink.c): each has its real address
  *   RM_REGRESS_GROUP=G      1 to 65535, the same for the N instances and for no others
  *   RM_REGRESS_PACKETS=FILE what the game sends and receives, a line each: "FRAME WHAT ADDRESS:PORT HEX", WHAT is
  *                           sendto, recvfrom, send, recv or connect
@@ -77,6 +79,7 @@ static unsigned long    gs_ulDump;
 static char            *gs_szLevel;                         /* the levels still to come */
 static unsigned long    gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
 
+static int              gs_bNetFar;                         /* the other instances are on other computers */
 static int              gs_iNet, gs_iNbNet;                 /* RM_REGRESS_NET; 0 instances: no LAN game */
 static unsigned long    gs_ulGroup;
 static int              gs_bNetMenu;                        /* the menu opens and joins the LAN game: turns from the start */
@@ -177,6 +180,7 @@ int REGRESS_fn_bActive(void)
         && (sscanf(sz, "%d/%d", &gs_iNet, &gs_iNbNet) != 2 || gs_iNbNet > REGRESS_C_iMaxNet || gs_iNet >= gs_iNbNet))
         gs_iNbNet = 0;
     gs_bNetMenu = gs_iNbNet != 0 && strstr(sz, "menu") != NULL;
+    gs_bNetFar = gs_iNbNet != 0 && strstr(sz, "far") != NULL;
     if ((sz = getenv("RM_REGRESS_GROUP")) != NULL)
         gs_ulGroup = strtoul(sz, NULL, 10) & 0xFFFF;
     if ((sz = getenv("RM_REGRESS_LINE")) != NULL)
@@ -515,7 +519,7 @@ static void fn_vNextLevel(void)
 
 unsigned long REGRESS_fn_ulNetAddress(void)
 {
-    return gs_iNbNet != 0 ? 0x7F | (gs_ulGroup >> 8 << 8) | ((gs_ulGroup & 0xFF) << 16) | ((unsigned long)(gs_iNet + 2) << 24) : 0;
+    return gs_iNbNet != 0 && !gs_bNetFar ? 0x7F | (gs_ulGroup >> 8 << 8) | ((gs_ulGroup & 0xFF) << 16) | ((unsigned long)(gs_iNet + 2) << 24) : 0;
 }
 
 static void fn_vNetFail(const char *szText)
@@ -683,6 +687,13 @@ static void fn_vStartNet(void)
     }
     else
     {
+        /* another computer may be much slower: its game first */
+        for (iWait = 0; gs_bNetFar && !(SDL_GetAtomicInt(gs_p_stInTurn) & 1); iWait += 10)
+        {
+            if (iWait == REGRESS_C_ulAbsent)
+                fn_vNetFail("the host did not come");
+            SDL_Delay(10);
+        }
         for (iWait = 0; NET_fn_lGetNumberOfGames() == 0; iWait++)
         {
             if (iWait == 1500)

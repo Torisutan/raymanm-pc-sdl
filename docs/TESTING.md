@@ -65,6 +65,14 @@ or, with the original as the host, those of the original.
     python -I tools/regress.py build/ref/RaymanM_h.exe lan lan-finish lan-nohost --peer build/clang/RaymanM.exe --against tests/baseline/original
     python -I tools/regress.py build/clang/RaymanM.exe lan lan-finish lan-lost lan-nohost --peer build/ref/RaymanM_h.exe --against tests/baseline/ref
 
+`tools/farlan.py` plays a LAN scenario between two computers, for example Linux and Windows: started on both, the game's packets go over the
+real network, with each computer's own address. `turnlink` (`tests/turnlink.c`, built beside the game) passes the turns on by TCP (port
+41900), so both sides give the lines of the baseline. Only the host's computer has to let
+connections in. Played so with the host on 32-bit ARM Linux and Windows as the client, all three scenarios as the baseline:
+
+    python -I tools/farlan.py build/linux-gcc/RaymanM 0 lan lan-finish lan-client --against tests/baseline/ref
+    python -I tools/farlan.py build/clang/RaymanM.exe 1 lan lan-finish lan-client --against tests/baseline/ref --peer ADDRESS_OF_THE_HOST
+
 `tests/packets` holds what the instances of the reference sent and received (`--packets DIR`; format: `RM_REGRESS_PACKETS` in
 `src/app/regress.c`), as data for tests of the decoders. The connections (frame 2291) differ from run to run in time and ports.
 
