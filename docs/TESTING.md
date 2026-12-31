@@ -115,7 +115,7 @@ with a message, and messages 2, 3 and 4 about players beyond the recordings.
 about 45 seconds: a minimised game stands still and goes on with the same lines (but for the clock in the frame of the pause), a
 closed one ends by itself. Not checked: the real change of the focus, which would take it from the user.
 
-Other sizes: `--size WxH` of `regress.py`, by eye with `--shots`, looked at in 1280x720, 1920x1080, 3840x2160, 2560x1080 and 1280x1024. Full screen was tried once
+Other sizes: `--size WxH` of `regress.py`, by eye with `--shots`, looked at in 1280x720, 1920x1080, 3840x2160, 2560x1080 and 1280x1024. Full screen (F11 there and back too) was tried
 on Linux, on an invisible X server (Xvfb, 1920 x 1080) with a window manager: 640 x 480 stands in the middle, 1280 x 720 fills it. Not checked: full screen on
 Windows and macOS, a video on a wide screen.
 

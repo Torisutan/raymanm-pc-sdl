@@ -68,6 +68,7 @@ VCPKG_ROOT=/path/to/vcpkg python3 -I tools/build.py            # build/clang64/R
 On Windows, back up the `RaymanM.exe` of your installed game and put the new one in its place. Settings and saves go to `%APPDATA%\RaymanM`; the first start
 takes over those of the original game.
 
+F11 changes between window and full screen; the next start remembers it. Without settings the game chooses the size of the window after the desktop.
 The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
 `Interpolation=1` shows pictures between the game's frames on a screen above 70 Hz.
 

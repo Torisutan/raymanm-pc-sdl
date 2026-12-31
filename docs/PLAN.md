@@ -242,7 +242,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] widescreen with 4:3 interface, high resolutions
 - [x] rendering above 60 fps by interpolation; game logic and network clock untouched
 - [x] gamepad hotplug
-- [ ] port settings
+- [x] port settings: the first window fits the desktop, F11 for full screen, the rest in `Ubi.ini` (README)
 - [ ] proof: scenarios unchanged with every feature off; LAN gate with mixed frame rates
 - [ ] renderer, step 4 (last): a modern renderer as a module of its own beside the original look, never mixed into it
 
@@ -266,7 +266,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   the narrow members of `tduGetSetParam` lie over the low bytes (`FIL_M_LowPart`). The whole game built for 32-bit big-endian PowerPC,
   emulated and with an SDL_GPU that draws nothing, gives the baseline's lines in every scenario (LAN too) and every level of both games. What is drawn there has not been seen: the order
   of the colours in textures and vertices belongs to the system's renderer.
-- **Next:** Phase 7, port settings. A gamepad plugged in during a level works at once (scenario `race-pad`; before, only from the next level on). Widescreen and pictures between the frames are done (`docs/DEVIATIONS.md`, rows 31 to 33): no line of the baselines moved. Not looked at: full screen on Windows and macOS, a video on a wide screen, the pictures between frames on a real fast screen (measured on an invisible one of 144 Hz). `Interpolation` is off without the setting: whether it should be on is the user's choice. The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+- **Next:** Phase 7, the proof with a LAN game of mixed frame rates. The size of the picture and `Interpolation` are set in `Ubi.ini` only, as the setup program did before: the front end has no page for them. A gamepad plugged in during a level works at once (scenario `race-pad`; before, only from the next level on). Widescreen and pictures between the frames are done (`docs/DEVIATIONS.md`, rows 31 to 33): no line of the baselines moved. Not looked at: full screen on Windows and macOS, a video on a wide screen, the pictures between frames on a real fast screen (measured on an invisible one of 144 Hz). `Interpolation` is off without the setting: whether it should be on is the user's choice. The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6

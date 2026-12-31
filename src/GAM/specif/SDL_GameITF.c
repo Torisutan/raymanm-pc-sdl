@@ -8,6 +8,7 @@
 #include "GAM.h"
 #include "GAM/Edition.h"
 #include "GAM/GameITF.h"
+#include "GAM/Specif/PC/LoadGame.h"
 #include "FIL/Specif/PC_Path.h"
 #include "INO/INO.h"
 #include "INO/Specif/PC_INO.h"
@@ -221,6 +222,20 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
     gs_ulTimeOfReturn = TMR_fn_ulGetTicks();
 }
 
+/* F11: from the window to the full screen and back; the next start finds it so */
+static void fn_vSwitchFullScreen(void)
+{
+    if (gs_bPaused || !SDL_SetWindowFullscreen(gs_p_stWindow, !GLI_fn_lIsFullScreenMode()))
+        return;
+    GLI_g_stDisplayMode.bFullScreen = GLI_g_stRequestedDisplayMode.bFullScreen = !GLI_fn_lIsFullScreenMode();
+    if (!GLI_fn_lIsFullScreenMode())        /* some window managers leave it as large as the screen */
+    {
+        SDL_SyncWindow(gs_p_stWindow);
+        SDL_SetWindowSize(gs_p_stWindow, GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+    }
+    GAM_fn_vWriteDisplayMode();
+}
+
 /* one event, as 0x004026E0 (GAM_fn_WndProc) treated it */
 static void fn_vWindowEvent(const SDL_Event *_p_stEvent)
 {
@@ -240,6 +255,10 @@ static void fn_vWindowEvent(const SDL_Event *_p_stEvent)
     case SDL_EVENT_JOYSTICK_ADDED:
     case SDL_EVENT_JOYSTICK_REMOVED:
         IPT_fn_vUpdatePads();
+        break;
+    case SDL_EVENT_KEY_DOWN:
+        if (_p_stEvent->key.scancode == SDL_SCANCODE_F11 && !_p_stEvent->key.repeat)
+            fn_vSwitchFullScreen();
         break;
     case SDL_EVENT_MOUSE_WHEEL:
         INO_fn_vAddWheel(_p_stEvent->wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -_p_stEvent->wheel.y : _p_stEvent->wheel.y);
