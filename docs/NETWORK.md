@@ -172,7 +172,7 @@ The data is scrambled by `NET_fn_vCryptData` (order and xor, no key). Over UDP t
 
 The numbers in game messages have the lowest byte first on every system (`NET_fn_uwGetShort`, `NET_fn_iGetInt` and their `Set`
 counterparts), those of lists the highest first; the bit stream does not depend on the system. The server's time is sent as two
-32-bit numbers, seconds and milliseconds. The lists of the online service still carry some values in the machine's order (Phase 8).
+32-bit numbers, seconds and milliseconds. The lists of the online service still carry values in the machine's order ("The online service").
 
 Game message types: 1 to the others, 2 to a group, 3 to one player, 4 to the server, 5 to all. The first data byte is the
 channel. The game uses channel 1. The library's own channels:
@@ -189,6 +189,106 @@ channel. The game uses channel 1. The library's own channels:
 | 0xF4-0xF8 | groups |
 
 The game sends with mode 4: UDP, only the latest packet, no guarantee. Mode 1 (TCP) exists but the session does not use it.
+
+## The online service
+
+Read from the code, the scripts and the two original programs; no server was asked. Names of messages are the library's own, "(inferred)" where it has none.
+
+### What the games used of it
+
+There were two ways, and the shipped games used only the second.
+
+1. **Login inside the game** (`netonline` and the library behind it, below). It is complete up to the list of sessions, but no script of
+   either game calls `NetConnectOnline`, `NetGetEvent`, `NetGetOnlineSession` or `NetGetNumberOfOnlineSessions`: all level files of both games
+   searched. It holds no server address: that would have come from the script. Everything after the list (create, join, start) has readers
+   and callbacks, but the callbacks do nothing and no code sends the requests.
+2. **Ubi's own program** did login, lobby and chat, then started the game with `-GSLaunch` and handed the match over in shared memory.
+   The port no longer has this (`docs/DEVIATIONS.md`, row 23). In it all players were clients: the host of the match ran at the service.
+
+The handover: memory "GameService ShareMem Block" of 0x10000 bytes, mutex "GameService ShareMem Mutex". It starts with a 16-bit number of messages
+and their offsets; a message is receiver (128 bytes), sender (128), window (32 bits), type (8 bits), text (1024).
+
+| Type | From, to | Text |
+|---|---|---|
+| 1 | each side | empty: "I am here" |
+| 2 | "GSClient" to "RAYMANMP" | `name@address@port@address@port@text`: the second address is tried first |
+| 3 | "RAYMANMP" to "GSClient" | `0.0.0.0@0@none`: the match is over |
+
+In Rayman M this cannot have opened a match: a session opens only after `NetJoinGame` or `NetCreateGame` has set `m_cSessionChosen`, and nothing on
+this way sets it. Rayman Arena has a newer form: its menu ("ONLINE") looks for the service in the registry (`SOFTWARE\Ubi Soft\Game Service`
+and `Game Service Games\RAYMANMP`), starts its program with `-f -l +sg "RAYMANMP"`, waits for the mutex "Ubi Soft GameLoft Client" and for the
+match. After it the host hands the results to a server whose address stands in `ConnectURL` there, through the proxies in `NetTransfertFile.ini`.
+
+### Form of the messages
+
+Library messages (kind 0, "Library messages" above) over TCP. The data is a list in the form of "LAN list messages".
+Numbers are not sent as `L` but as `b` with 4 bytes **in the machine's order**, which on the PC is the lowest byte first; types in an
+answer are `b` with 1 byte. A big-endian system has to turn them. Longest texts, with the final 0: player 16, group, game and arena 33, address 129, data 1024.
+
+The head names sender and receiver: 4 is a player, 1 the service, 2 an arena or a host's arena, 9 a host. A request is answered by 38 `GSSUCCESS`
+`[type, [values]]` or 39 `GSFAIL` `[type, [error, values]]`. A type 209 `LOBBY_MSG` wraps messages of a newer lobby; the game sorts it by the type inside and has no use for it.
+A connection counts as lost after 180 seconds of silence and says something itself after 30.
+
+### Login
+
+| Step | Player sends | Answer, and what the game does |
+|---|---|---|
+| 1 | connects to the address given; 102 `LOGIN` name, password, version "PC3.0" | success: event (2, 20) |
+| 2 | 93 `JOINWAITMODULE`, empty | address, port: the first connection is replaced by one to there; event (2, 40) |
+| 3 | 77 `LOGINWAITMODULE` name | success: event (2, 60) |
+| 4 | 94 `LOGINSESSION` game (always empty) | success: event (2, 100), connected |
+
+The password goes as text; the scrambling has no key, so everybody on the line can read it. Events for the script (`NetGetEvent`): -1 an error with the text `NETERR_nn`,
+1 connection lost, 2 progress in percent, 3 the list has changed. After leaving: 95 `DISCONNECTSESSION`.
+
+### Arenas and sessions
+
+An arena is a server that keeps the sessions (the library's "groups"). It owns the numbers from its own up to its own + count - 1, which is how
+the game finds the arena of a session.
+
+| Type | From | Values |
+|---|---|---|
+| 141 `ARENANEW` | service | arena, count of numbers, name, address. The game measures its ping (ICMP) 3 times, then every 30 seconds |
+| 144 `ARENAREMOVED` | service | arena |
+| 82 `JOINARENA` | player to service | arena; answer: arena, port. The game connects there |
+| 104 `LOGINARENA` | player to arena | name; answer: arena |
+| 206 network (inferred) | player to arena | own network mask, own address, 4 bytes each in network order |
+| 59 `PING` | arena | arena; the answer has the same type and is empty |
+| 143 `NEWBASICGROUP` | service | name, session, parent, four numbers (3 to 6), master, number (8), data, game, more data: the list of sessions |
+| 145 `DELETEBASICGROUP` | service | session |
+| 182 find a session (inferred) | service, then player to arena | name, session; with session 0 a list of arenas to ask one after the other |
+
+Without any arena for 15 seconds the session part ends; an arena with no session joined is left after 30 seconds. Errors the game makes itself:
+40 no connection to the arena, 41 login there not sent, 44 arena lost.
+
+Only read, never asked for (26, 28 and 40 are answers): 26 `CREATESESSION` name, session; 28 `JOINSESSION` session; 27 `SESSIONNEW` and 17 `GROUPINFO` as 143 without the last;
+31 `JOINNEW` player, session, flag; 33 `JOINLEAVE` player, session; 34 `SESSIONREMOVE` session; 48 `MASTERCHANGED` session, player; 51 `UPDATESESSIONSTATE` session,
+state; 60 `PLAYERKICK` session, text, name; 142 join failed (inferred) session, error; 166 `UPDATEPLAYERPING` player, ping, session; 202 `UPDATEGROUPPING` session, ping;
+169 `UPDATEGROUPSIZE` session, size; 40 `BEGINGAME` session; 99 `STARTGAME` session, address, port, other address; 205 `BEGINCLIENTHOSTGAME` session, two texts, address, port.
+The last two are the start: a player is told where the host is.
+
+### The host at the service
+
+`clGameModule`, the host of LAN games too, has a second way to start for the service: a settings file (`DATABASE`, `TRACES`, `SYSTEM` with `ArenaConnected`,
+`PlayerStartPort` 41500, `ClientTimeout` 90) and an arena to report to. The port keeps it; nothing starts it.
+
+| Type | Direction | Values |
+|---|---|---|
+| 2 `CONNECTIONREQUEST` | host to arena | name, number of the match, port for the players |
+| 3 `PLAYERNEW`, 15 `PLAYERLIST` | arena to host | names of the players to expect |
+| 48 `MASTERCHANGED` | arena to host | player |
+| 3 `PLAYERNEW`, 4 `DISCONNECTION` | host to arena | player, number of the match |
+
+From there on a match is the same as on a LAN: TCP and UDP to the host, login 0xFA, session packets.
+
+### What this means for playing online today
+
+- A server for the original service cannot help the port as it is: the game never logs in, and the program that did is Ubi's. For the original's way the port would have to get
+  `-GSLaunch` back (with the missing `m_cSessionChosen`), Ubi's program and a server for it.
+- The match itself needs only an address and a port. What is missing over the internet is a list of games and a way through the routers. The LAN
+  list does not reach that far: request and answer hold the computer's own address, which behind a router is a private one, and the address the packet
+  came from is not looked at. With that repaired, `LanAddresses` and three open ports of the host (UDP 41000, TCP 41500, UDP 41501) would do without any server.
+- Without open ports a relay is needed: one server both sides connect to, which passes TCP and UDP on, with a list of games. It can speak the LAN list's messages and needs none of the login above.
 
 ## Session packets
 
@@ -314,4 +414,4 @@ changes, but reliably.
 | Arena: `NetReportResults`, `NetGetResultsState` | for Ubi's game service, which is gone: always "not accepted" |
 | Arena: `NetGetGameParameterNumber`, `NetSetGameParameterNumber` | a setting of a game as a number |
 
-`NetConnectOnline`, `NetDisconnectOnline`, `NetGetOnlineSession`, `NetGetNumberOfOnlineSessions` and `NetGetEvent` belong to the online service.
+`NetConnectOnline`, `NetDisconnectOnline`, `NetGetOnlineSession`, `NetGetNumberOfOnlineSessions` and `NetGetEvent` belong to the online service; no script uses them.
