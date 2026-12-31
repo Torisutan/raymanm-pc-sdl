@@ -25,6 +25,8 @@
  *   RM_REGRESS_LINE="DELAY JITTER LOSS [FIRST LAST]"  what this instance receives by UDP in a LAN game comes DELAY ms later,
  *                           and up to JITTER more, each packet its own; LOSS in 1000 are lost. From frame FIRST to LAST nothing
  *                           comes at all, by TCP neither. Each frame's line is then followed by "#p OWNER X Y Z" of every player
+ *   RM_REGRESS_STEP=N       a slower computer: from the start of the LAN game on, this instance makes a frame only every N/60 s,
+ *                           and its frames are counted in steps of N, so that the same number is the same time in all instances
  *
  * Time is virtual (1/60 s per frame), rand() has a fixed seed and its state is part of the hash. No pointers, handles
  * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
@@ -78,6 +80,7 @@ static SDL_Joystick    *gs_p_stPad;
 static unsigned int     gs_a_ulShot[REGRESS_C_lMaxShots];
 static int              gs_iNbShots;
 static unsigned int     gs_ulFrame, gs_ulNbFrames = 3600;
+static unsigned int     gs_ulStep = 1;                      /* RM_REGRESS_STEP */
 static unsigned int     gs_ulPolls, gs_ulWaited;
 static unsigned int     gs_ulRand = 1;
 static unsigned int     gs_ulDump;
@@ -203,6 +206,8 @@ int REGRESS_fn_bActive(void)
         gs_bLine = sscanf(sz, "%u %u %u %u %u", &gs_ulDelay, &gs_ulJitter, &gs_ulLoss, &gs_ulCutFirst, &gs_ulCutLast) >= 3;
         gs_ulLineRand = gs_iNet + 1;
     }
+    if ((sz = getenv("RM_REGRESS_STEP")) != NULL)
+        gs_ulStep = SDL_max(1, strtoul(sz, NULL, 10));
     if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
         gs_ulStay = strtoul(sz, NULL, 10);
     if ((sz = getenv("RM_REGRESS_PART")) != NULL)
@@ -773,6 +778,17 @@ static void fn_vStartNet(void)
 
 /* ---- per frame ---- */
 
+static unsigned int fn_ulStep(void)
+{
+    return gs_bSession ? gs_ulStep : 1;
+}
+
+/* a frame of the script that has come since the last frame made */
+static int fn_bIsNow(unsigned int ulFrame)
+{
+    return ulFrame <= gs_ulFrame && gs_ulFrame - ulFrame < fn_ulStep();
+}
+
 /* the main actor is the first player's in every instance: the own player is the actor of the same model with the own number */
 static HIE_tdstSuperObject *fn_p_stOwnPlayer(void)
 {
@@ -854,9 +870,9 @@ static void fn_vPad(void)
     int               i;
 
     for (i = 0; i < gs_iNbLines; i++)
-        if (gs_a_stLine[i].ulFirst == gs_ulFrame && gs_a_stLine[i].bPlug)
+        if (fn_bIsNow(gs_a_stLine[i].ulFirst) && gs_a_stLine[i].bPlug)
             fn_vPlugPad();
-        else if (gs_a_stLine[i].ulFirst == gs_ulFrame && gs_a_stLine[i].bUnplug && gs_ulPad != 0)
+        else if (fn_bIsNow(gs_a_stLine[i].ulFirst) && gs_a_stLine[i].bUnplug && gs_ulPad != 0)
         {
             SDL_CloseJoystick(gs_p_stPad);
             SDL_DetachVirtualJoystick(gs_ulPad);
@@ -877,7 +893,7 @@ static void fn_vPlaceAndEnd(void)
 
     for (p_stLine = gs_a_stLine; p_stLine < gs_a_stLine + gs_iNbLines; p_stLine++)
     {
-        if (gs_ulFrame != p_stLine->ulFirst)
+        if (!fn_bIsNow(p_stLine->ulFirst))
             continue;
         if (p_stLine->bPlace && g_stEngineStructure.eEngineMode == EM_ModePlaying && (p_stPlayer = fn_p_stOwnPlayer()) != NULL)
             MEC_vInitTranslation(fn_p_stDynamGetDynamics(M_GetMSHandle(p_stPlayer, Dynam)), p_stPlayer, &p_stLine->stPlace);
@@ -894,6 +910,8 @@ static void fn_vPlaceAndEnd(void)
 
 void REGRESS_fn_vFrame(void)
 {
+    unsigned int i;
+
     if (gs_ulFrame > 0)
         fn_vHashFrame();
     if (gs_ulFrame > 0 && REGRESS_fn_bLine())
@@ -902,8 +920,11 @@ void REGRESS_fn_vFrame(void)
         fn_vDumpFrame();
     if (gs_p_stInTurn != NULL)
     {
-        fn_vPassTurn();
-        fn_vWaitTurn();
+        for (i = 0; i < fn_ulStep(); i++)
+        {
+            fn_vPassTurn();
+            fn_vWaitTurn();
+        }
     }
     else if (gs_bNetMenu)
         fn_vStartNetMenu();
@@ -923,6 +944,6 @@ void REGRESS_fn_vFrame(void)
     }
     if (gs_ulFrame % 64 == 0)
         fflush(gs_p_stOut); /* a run that hangs or crashes keeps its lines */
-    gs_ulFrame++;
+    gs_ulFrame += fn_ulStep();
     gs_ulPolls = 0;
 }

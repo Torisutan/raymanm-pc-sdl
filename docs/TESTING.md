@@ -83,7 +83,8 @@ connections in. Played so with the host on 32-bit ARM Linux and Windows as the c
 
 plays a LAN scenario over worse lines (`RM_REGRESS_LINE`: packets come later, in another order or not at all) and measures how far the other
 computer shows a player from its place, the longest way made there in one frame and the traffic. `lan-finish` and `lan-client` must say "podium"
-for both players in every case. The results are in `docs/NETWORK.md`.
+for both players in every case. The results are in `docs/NETWORK.md`. The cases `30-60`, `60-30`, `20-60`, `60-20` and `30-20` have a good line, but
+computers of different speed: the host and the client make that many frames a second (`RM_REGRESS_STEP`).
 
     python -I tools/nettest.py [msvc|clang]
 

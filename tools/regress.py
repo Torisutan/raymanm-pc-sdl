@@ -168,8 +168,9 @@ def used(p):
     return (t[2].value + t[3].value) / 1e7
 
 
-def run(exe, scen, k, shots, frames=0, line="", far=None):
-    """far: the other instances are on another computer (farlan.py), its address or "" for the one that is asked"""
+def run(exe, scen, k, shots, frames=0, line="", far=None, step=1):
+    """step: a frame only every step/60 s, in a LAN game
+    far: the other instances are on another computer (farlan.py), its address or "" for the one that is asked"""
     net = re.fullmatch(r"(.+)-(\d)", scen)
     net = net if net and scen in lan(net[1]) else None
     names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
@@ -187,6 +188,8 @@ def run(exe, scen, k, shots, frames=0, line="", far=None):
         e["SDL_MAC_BACKGROUND_APP"] = "1"  # no icon in the dock, and the focus stays where it is
     if line:
         e["RM_REGRESS_LINE"] = line
+    if step != 1:
+        e["RM_REGRESS_STEP"] = str(step)
     if net:
         e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d%s" % (net[2], len(lan(net[1])), (" menu" if " menu" in head(net[1]) else "") + (" far" if far is not None else "")), RM_REGRESS_GROUP=str(group(net[1], k)))
     t = time.time()

@@ -1,7 +1,7 @@
 """linetest.py EXE [CASE ..] [--scenario lan]
 
 A LAN race over lines that are worse than the cable: the harness (RM_REGRESS_LINE in src/app/regress.c) holds back what each of the two
-instances receives by UDP, or loses it. For every case, in the race itself:
+instances receives by UDP, or loses it. In the cases of STEPS the line is the cable, but one of the two is a slower computer. For every case, in the race itself:
 
   behind   how far the other computer shows a player from where the player is, in metres: middle and 95 % of the frames
   jump     the longest way a player makes there in one frame, and the own computer's for comparison
@@ -24,6 +24,10 @@ CASES = {  # delay, up to so much more, lost in 1000, first and last frame witho
     "cable": "0 0 0", "wlan": "5 20 10", "near": "25 10 5", "far": "60 30 10", "bad": "120 80 50", "worst": "250 150 100",
     "break": "0 0 0 3000 3140", "cut": "0 0 0 3000 99999"}
 
+STEPS = {  # the host and the client make a frame every so many 1/60 s
+    "30-60": (2, 1), "60-30": (1, 2), "20-60": (3, 1), "60-20": (1, 3), "30-20": (2, 3)}
+CASES.update(dict.fromkeys(STEPS, "0 0 0"))
+
 
 def places(lines):
     """frame -> {player: place}"""
@@ -42,7 +46,8 @@ def far(a, b):
 
 
 def jumps(d, p):
-    return [far(d[n][p], d[n - 1][p]) for n in d if n - 1 in d and p in d[n] and p in d[n - 1]]
+    n = sorted(d)
+    return [far(d[b][p], d[a][p]) for a, b in zip(n, n[1:]) if b - a <= 3 and p in d[a] and p in d[b]]
 
 
 def report(name, line, two):
@@ -55,8 +60,8 @@ def report(name, line, two):
             continue
         e = sorted(far(own[f][p], other[f][p]) for f in n)
         path = os.path.join(regress.RUN, two[p - 1][2], "packets.txt")
-        sent = [x.split() for x in open(path) if " sendto " in x and int(x.split()[0]) in own and " error" not in x]
-        s = len(own) / 60.0
+        sent = [x.split() for x in open(path) if " sendto " in x and min(own) <= int(x.split()[0]) <= max(own) and " error" not in x]
+        s = (max(own) - min(own)) / 60.0
         print("%-6s %-22s player %d: behind %6.2f %6.2f  jump %6.2f (own %5.2f)  packets %3.0f/s %5.0f bytes/s, %d frames%s"
               % (name, line, p, e[len(e) // 2], e[len(e) * 95 // 100], max(jumps(other, p)), max(jumps(own, p)),
                  len(sent) / s, sum(len(x[3]) // 2 for x in sent) / s, len(n),
@@ -74,7 +79,7 @@ def main():
     names = o.case or list(CASES)
     good = True
     with cf.ThreadPoolExecutor(2 * 6) as ex:
-        res = {(c, i): ex.submit(regress.run, o.exe, "%s-%d" % (o.scenario, i), 10 + list(CASES).index(c), o.shots, o.frames, CASES[c]) for c in names for i in (0, 1)}
+        res = {(c, i): ex.submit(regress.run, o.exe, "%s-%d" % (o.scenario, i), 10 + list(CASES).index(c), o.shots, o.frames, CASES[c], step=STEPS.get(c, (1, 1))[i]) for c in names for i in (0, 1)}
         res = {k: v.result() for k, v in res.items()}
     for c in names:
         two = [res[c, i] + ("%s.%s-%d.%d" % (os.path.basename(os.path.dirname(os.path.abspath(o.exe))), o.scenario, i, 10 + list(CASES).index(c)),) for i in (0, 1)]

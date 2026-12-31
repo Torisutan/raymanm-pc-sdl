@@ -223,6 +223,10 @@ Laps, times and the result reach both sides on all of them. A break goes by with
 player jumps to the right place (up to 18 m), and a lap made in a break of 6 seconds still arrives. If nothing comes any more, both play on for about 80 seconds, then each is told that the
 other is gone: that limit is the original's.
 
+Computers of different speed, on a good line (60, 30 and 20 frames a second, either side the slower one): the other player is shown 0.6 to 1.5 m
+behind in the middle and at most 3.3 m in 95 % of the frames (1.2 and 2.0 m with 60 on both), each sends 10 to 13 packets a second, and laps,
+times, result and podium reach both sides.
+
 A lap is sent only once the computer owns the shared object for it, and the level's script keeps one lap waiting until then. Two laps of one
 player within one break would so reach the others as one: seen in the test, where the laps are 100 frames apart; a real one takes longer.
 
