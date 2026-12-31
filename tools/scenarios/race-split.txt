@@ -1,0 +1,18 @@
+# frames 5000
+540 548 ENTER          # title
+720 @103_247
+780 788 CLICK          # new game
+900 908 ENTER          # create a file: no
+1000 1008 LEFT
+1060 1068 ENTER        # go on without saving: yes
+1330 @300_270
+1400 1408 CLICK        # several players
+1800 1808 CLICK        # Globox
+1900 1908 ENTER
+2060 @194_177
+2160 2168 CLICK        # Rayman
+2260 2268 ENTER
+2500 2508 CLICK        # first level
+2580 2588 ENTER        # race
+2660 2668 ENTER
+2900 4900 UP
