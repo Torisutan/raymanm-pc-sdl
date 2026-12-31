@@ -117,6 +117,11 @@ Other sizes: `--size WxH` of `regress.py`, by eye with `--shots`, looked at in 1
 on Linux, on an invisible X server (Xvfb, 1920 x 1080) with a window manager: 640 x 480 stands in the middle, 1280 x 720 fills it. Not checked: full screen on
 Windows and macOS, a video on a wide screen.
 
+Pictures between the frames: `--part X` draws every picture at the part X of the way from the frame before. The lines must stay the baseline's;
+with `--shots`, part 1 is the frame itself to the last pixel and part 0 the frame before, but for texts and flat icons. The time is real only without
+the harness: measured once on Linux with `gamescope --backend headless -r 144`, 65 frames and 141 pictures a second, as many frames as without. Not
+checked: a real screen above 70 Hz.
+
     python -I tools/inputtest.py [msvc|clang]
 
 runs `tests/inputtest.c`, about a second, without a window or a real device: keys, typed text, mouse, gamepads and joysticks

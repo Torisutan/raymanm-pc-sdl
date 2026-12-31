@@ -67,6 +67,7 @@ typedef struct REGRESS_tdstLine_
     int           lX, lY;
 } REGRESS_tdstLine;
 
+static float            gs_xPart = 1.0f;
 static int              gs_iActive = -1;  /* -1: the environment is not read yet */
 static FILE            *gs_p_stOut;
 static REGRESS_tdstLine gs_a_stLine[REGRESS_C_lMaxLines];
@@ -191,6 +192,8 @@ int REGRESS_fn_bActive(void)
     }
     if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
         gs_ulStay = strtoul(sz, NULL, 10);
+    if ((sz = getenv("RM_REGRESS_PART")) != NULL)
+        gs_xPart = (float)atof(sz);
     if ((sz = getenv("RM_REGRESS_SHOTS")) != NULL)
         while (*sz != 0 && gs_iNbShots < REGRESS_C_lMaxShots)
         {
@@ -245,6 +248,11 @@ void REGRESS_fn_vGetInput(REGRESS_tdstInput *p_stInput)
                     p_stInput->a_ucKey[p_stLine->a_iKey[i]] = 0x80;
         }
     }
+}
+
+float REGRESS_fn_xPart(void)
+{
+    return gs_xPart;
 }
 
 int REGRESS_fn_bShot(void)

@@ -41,6 +41,7 @@ int           REGRESS_fn_iGetPacket(unsigned int ulSocket, char *p_cData, int iS
 void REGRESS_fn_vResetSockets(void); /* the platform's side: all connections end with a reset */
 /* the picture of this frame is asked for (RM_REGRESS_SHOTS) */
 int           REGRESS_fn_bShot(void);
+float         REGRESS_fn_xPart(void);         /* RM_REGRESS_PART: the picture so far between the frame before and this one */
 
 #ifdef __cplusplus
 }

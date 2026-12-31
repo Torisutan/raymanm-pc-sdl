@@ -28,13 +28,13 @@ Work in progress: there is no release yet. It runs on Windows and Linux, 32-bit 
 - LAN play from the main menu of both games, between all these systems
 - One renderer on SDL_GPU (Direct3D 12, Vulkan or Metal) in place of Direct3D 8
 - Widescreen and any resolution; the interface keeps its 4:3 shape
+- Smooth motion on screens above 70 Hz (off by default)
 - Videos through FFmpeg, without `binkw32.dll`
 - Settings and saves in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
 
 **Next:**
 
-- High frame rates
 - Online play
 
 Details and state: [docs/PLAN.md](docs/PLAN.md).
@@ -69,6 +69,7 @@ On Windows, back up the `RaymanM.exe` of your installed game and put the new one
 takes over those of the original game.
 
 The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
+`Interpolation=1` shows pictures between the game's frames on a screen above 70 Hz.
 
 ## Tests
 

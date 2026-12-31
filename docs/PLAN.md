@@ -240,7 +240,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] renderer, step 2 (before the consoles): the elements' vertices stay on the graphics card in place of a copy every frame; same pictures
 - [x] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5); six stay as they are, each with its reason there
 - [x] widescreen with 4:3 interface, high resolutions
-- [ ] rendering above 60 fps by interpolation; game logic and network clock untouched
+- [x] rendering above 60 fps by interpolation; game logic and network clock untouched
 - [ ] gamepad hotplug, port settings
 - [ ] proof: scenarios unchanged with every feature off; LAN gate with mixed frame rates
 - [ ] renderer, step 4 (last): a modern renderer as a module of its own beside the original look, never mixed into it
@@ -265,7 +265,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   the narrow members of `tduGetSetParam` lie over the low bytes (`FIL_M_LowPart`). The whole game built for 32-bit big-endian PowerPC,
   emulated and with an SDL_GPU that draws nothing, gives the baseline's lines in every scenario (LAN too) and every level of both games. What is drawn there has not been seen: the order
   of the colours in textures and vertices belongs to the system's renderer.
-- **Next:** Phase 7, above 60 fps. Widescreen is done (`docs/DEVIATIONS.md`, rows 31 and 32): no line of the baselines moved; full screen on Windows and macOS and a video on a wide screen have not been looked at. The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+- **Next:** Phase 7, gamepad hotplug and port settings. Widescreen and pictures between the frames are done (`docs/DEVIATIONS.md`, rows 31 to 33): no line of the baselines moved. Not looked at: full screen on Windows and macOS, a video on a wide screen, the pictures between frames on a real fast screen (measured on an invisible one of 144 Hz). `Interpolation` is off without the setting: whether it should be on is the user's choice. The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6

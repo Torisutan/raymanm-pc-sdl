@@ -66,6 +66,9 @@ typedef struct tdstCommand_
     Uint32 ulState;                     /* draw: index of the state, first index and number */
     Uint32 ulFirst, ulNumber;
     SDL_GPUBuffer *p_stVertices;        /* NULL: those of the frame */
+    const void *p_vSource;              /* element: its buffers and layer, sprites: NULL */
+    int lPass;
+    Uint32 ulFirstVertex, ulNbVertices; /* of those of the frame */
     SDL_GPUTexture *p_stColor, *p_stDepth;  /* target */
     unsigned char bDepth, bColor;       /* clear */
     SDL_FColor stColor;
@@ -93,6 +96,24 @@ typedef struct tdstKeep_
     Uint32 ulFrom, ulTo, ulNumber;
 } tdstKeep;
 
+/* a draw and its like in the frame before, C_ulNone without one, and the camera it is seen with */
+typedef struct tdstPair_
+{
+    Uint32 ulBefore, ulNext, ulCamera;
+    unsigned char bWorld, bVertices;    /* what moves between the two */
+} tdstPair;
+
+typedef struct tdstCameraPair_
+{
+    GLI_tdstDrawMatrix stView, stProjection;
+    float a4_xViewport[4];
+    GLI_tdstDrawMatrix stViewBefore, stProjectionBefore;
+    unsigned char bFound;
+} tdstCameraPair;
+
+#define C_ulNone 0xFFFFFFFF
+#define C_ulNbHeads 1024
+#define C_xMaxStep 3.0f                 /* what moves farther in a frame jumps */
 #define C_ulMaxPipelines 256
 #define C_ulPageSize 65536
 
@@ -111,6 +132,12 @@ static struct { tdstPipelineKey stKey; SDL_GPUGraphicsPipeline *p_stPipeline; } 
 static Uint32 gs_ulNbPipelines;
 
 static tdstArray gs_stVertices, gs_stIndices, gs_stStates, gs_stCommands, gs_stKeeps;
+static tdstArray gs_stVerticesBefore, gs_stStatesBefore, gs_stCommandsBefore;   /* of the frame before, for GLI_g_ucInterpolation */
+static tdstArray gs_stPairs, gs_stCameras;
+static float gs_xPart = 1.0f;                       /* of the way from the frame before to this one */
+static Uint64 gs_ulLastShown, gs_ulRefresh;         /* pictures between frames: when the last one was, and how far they are apart */
+static unsigned char gs_bCopied, gs_bPaired, gs_bPartOfFrame;
+static SDL_GPUTexture *gs_p_stColor, *gs_p_stDepth; /* the target goes on over the end of a frame */
 static tdstArray gs_stPages;                         /* stays over the frames */
 static Uint32 gs_ulFrame = 1;
 static SDL_GPUBuffer *gs_p_stVertexBuffer, *gs_p_stIndexBuffer;
@@ -280,6 +307,7 @@ void GLI_fn_vStopRender(void)
     SDL_ReleaseWindowFromGPUDevice(gs_p_stDevice, gs_p_stWindow);
     SDL_DestroyGPUDevice(gs_p_stDevice);
     gs_p_stDevice = NULL;
+    gs_stCommandsBefore.ulNumber = 0;
     gs_p_stTargetDepth = gs_p_stBlit = NULL;
     gs_lTargetDepthWidth = gs_lTargetDepthHeight = gs_lBlitWidth = gs_lBlitHeight = 0;
     gs_p_stVertexBuffer = gs_p_stIndexBuffer = NULL;
@@ -456,9 +484,8 @@ static void fn_vCopyVertices(void)
     }
 }
 
-static void fn_vDrawCommand(SDL_GPURenderPass *p_stPass, const tdstCommand *p_stCommand)
+static void fn_vDrawCommand(SDL_GPURenderPass *p_stPass, const tdstCommand *p_stCommand, const tdstDrawState *p_stState)
 {
-    const tdstDrawState *p_stState = (tdstDrawState *)gs_stStates.d_vData + p_stCommand->ulState;
     const float *a4_x = p_stState->stVertex.a4_xViewport;
     SDL_GPUViewport stViewport = { 0 };
     SDL_GPUBufferBinding stBinding = { 0 };
@@ -481,17 +508,288 @@ static void fn_vDrawCommand(SDL_GPURenderPass *p_stPass, const tdstCommand *p_st
     SDL_DrawGPUIndexedPrimitives(p_stPass, p_stCommand->ulNumber, 1, p_stCommand->ulFirst, 0, 0);
 }
 
-/* the copies, then the draws; the command buffer stays open for what the caller adds */
+/*------------------------------------------------ between two frames ------------------------------------------------*/
+
+/* A screen that is faster than the game shows pictures between the last two frames: the draws of the newer one, each on its way from
+   where its like was in the frame before. The game and its clock know nothing of it. */
+
+static float fn_xDistance(const float *a3_xA, const float *a3_xB)
+{
+    float xX = a3_xA[0] - a3_xB[0], xY = a3_xA[1] - a3_xB[1], xZ = a3_xA[2] - a3_xB[2];
+
+    return SDL_sqrtf(xX * xX + xY * xY + xZ * xZ);
+}
+
+static void fn_vMix(float *d_xDest, const float *d_xBefore, const float *d_xNow, int lNumber)
+{
+    int i;
+
+    for (i = 0; i < lNumber; i++)
+        d_xDest[i] = d_xBefore[i] == d_xNow[i] ? d_xNow[i] : d_xBefore[i] + (d_xNow[i] - d_xBefore[i]) * gs_xPart;
+}
+
+/* turned by less than about 60 degrees; two lengths of nothing are alike */
+static unsigned char fn_bAlike(const GLI_tdstDrawMatrix *p_stA, const GLI_tdstDrawMatrix *p_stB)
+{
+    static const float c_a3_xZero[3] = { 0.0f, 0.0f, 0.0f };
+    const float *a4_xA, *a4_xB;
+    int i;
+
+    for (i = 0; i < 3; i++)
+    {
+        a4_xA = p_stA->a4_a4_f[i];
+        a4_xB = p_stB->a4_a4_f[i];
+        if (fn_xDistance(a4_xA, a4_xB) > SDL_max(fn_xDistance(a4_xA, c_a3_xZero), fn_xDistance(a4_xB, c_a3_xZero)))
+            return 0;
+    }
+    return 1;
+}
+
+/* where the camera stands: the view brings it to the origin */
+static void fn_vCameraPosition(float *a3_xDest, const GLI_tdstDrawMatrix *p_stView)
+{
+    int i;
+
+    for (i = 0; i < 3; i++)
+        a3_xDest[i] = -(p_stView->a4_a4_f[3][0] * p_stView->a4_a4_f[i][0] + p_stView->a4_a4_f[3][1] * p_stView->a4_a4_f[i][1] + p_stView->a4_a4_f[3][2] * p_stView->a4_a4_f[i][2]);
+}
+
+static Uint32 fn_ulHead(const tdstCommand *p_stCommand, const tdstDrawState *p_stState)
+{
+    const void *p_v = p_stCommand->p_vSource != NULL ? p_stCommand->p_vSource : p_stState->a2_stTexture[0].texture;
+
+    return (Uint32)((((size_t)p_v >> 4) ^ ((size_t)p_v >> 14)) + p_stCommand->lPass + p_stCommand->ulNumber) % C_ulNbHeads;
+}
+
+/* the same draw of the frame before: of several the nearest */
+static void fn_vFindBefore(tdstPair *p_stPair, const tdstCommand *p_stCommand, const tdstDrawState *p_stState, Uint32 *a_ulHead, Uint32 *d_ulNext)
+{
+    const tdstCommand *p_stBefore;
+    const tdstDrawState *p_stStateBefore;
+    Uint32 *p_ulLink, *p_ulBest = NULL;
+    float xDistance, xBest = 0.0f;
+
+    for (p_ulLink = &a_ulHead[fn_ulHead(p_stCommand, p_stState)]; *p_ulLink != C_ulNone; p_ulLink = &d_ulNext[*p_ulLink])
+    {
+        p_stBefore = (tdstCommand *)gs_stCommandsBefore.d_vData + *p_ulLink;
+        p_stStateBefore = (tdstDrawState *)gs_stStatesBefore.d_vData + p_stBefore->ulState;
+        if (p_stBefore->p_vSource != p_stCommand->p_vSource || p_stBefore->lPass != p_stCommand->lPass || p_stBefore->ulNumber != p_stCommand->ulNumber
+            || p_stStateBefore->a2_stTexture[0].texture != p_stState->a2_stTexture[0].texture || p_stStateBefore->stKey.ucStrip != p_stState->stKey.ucStrip
+            || memcmp(p_stStateBefore->stVertex.a4_xViewport, p_stState->stVertex.a4_xViewport, sizeof(p_stState->stVertex.a4_xViewport)))
+            continue;
+        xDistance = fn_xDistance(p_stStateBefore->stVertex.stWorld.a4_a4_f[3], p_stState->stVertex.stWorld.a4_a4_f[3]);
+        if (p_ulBest == NULL || xDistance < xBest)
+        {
+            p_ulBest = p_ulLink;
+            xBest = xDistance;
+        }
+    }
+    if (p_ulBest == NULL)
+        return;
+    p_stPair->ulBefore = *p_ulBest;
+    *p_ulBest = d_ulNext[*p_ulBest];
+    p_stBefore = (tdstCommand *)gs_stCommandsBefore.d_vData + p_stPair->ulBefore;
+    p_stStateBefore = (tdstDrawState *)gs_stStatesBefore.d_vData + p_stBefore->ulState;
+    p_stPair->bWorld = xBest <= C_xMaxStep && fn_bAlike(&p_stStateBefore->stVertex.stWorld, &p_stState->stVertex.stWorld);
+    p_stPair->bVertices = p_stPair->bWorld && p_stCommand->p_stVertices == NULL && p_stBefore->p_stVertices == NULL && p_stBefore->ulNbVertices == p_stCommand->ulNbVertices;
+}
+
+/* the camera of a draw, known by its matrices and its viewport */
+static Uint32 fn_ulFindCamera(const tdstDrawState *p_stState, Uint32 ulLast)
+{
+    tdstCameraPair *p_stCamera;
+    Uint32 i;
+
+    for (i = 0; i <= gs_stCameras.ulNumber; i++)
+    {
+        Uint32 ulCamera = i == 0 ? ulLast : i - 1;
+
+        if (ulCamera >= gs_stCameras.ulNumber)
+            continue;
+        p_stCamera = (tdstCameraPair *)gs_stCameras.d_vData + ulCamera;
+        if (!memcmp(&p_stCamera->stView, &p_stState->stVertex.stView, sizeof(p_stCamera->stView))
+            && !memcmp(&p_stCamera->stProjection, &p_stState->stVertex.stProjection, sizeof(p_stCamera->stProjection))
+            && !memcmp(p_stCamera->a4_xViewport, p_stState->stVertex.a4_xViewport, sizeof(p_stCamera->a4_xViewport)))
+            return ulCamera;
+    }
+    p_stCamera = fn_p_vAdd(&gs_stCameras, 1, sizeof(tdstCameraPair));
+    p_stCamera->stView = p_stCamera->stViewBefore = p_stState->stVertex.stView;
+    p_stCamera->stProjection = p_stCamera->stProjectionBefore = p_stState->stVertex.stProjection;
+    memcpy(p_stCamera->a4_xViewport, p_stState->stVertex.a4_xViewport, sizeof(p_stCamera->a4_xViewport));
+    p_stCamera->bFound = 0;
+    return gs_stCameras.ulNumber - 1;
+}
+
+/* finds for every draw of the frame its like in the one before */
+static void fn_vPair(void)
+{
+    static tdstArray s_stNext;
+    Uint32 a_ulHead[C_ulNbHeads];
+    const tdstCommand *p_stCommand = gs_stCommandsBefore.d_vData;
+    const tdstDrawState *p_stState, *p_stStateBefore;
+    tdstCameraPair *p_stCamera;
+    tdstPair *p_stPair;
+    float a3_xA[3], a3_xB[3];
+    Uint32 *d_ulNext, ulHead, ulCamera = 0, i;
+
+    memset(a_ulHead, 0xFF, sizeof(a_ulHead));
+    s_stNext.ulNumber = 0;
+    d_ulNext = fn_p_vAdd(&s_stNext, gs_stCommandsBefore.ulNumber, sizeof(Uint32));
+    for (i = gs_stCommandsBefore.ulNumber; i-- > 0;)
+    {
+        p_stState = (tdstDrawState *)gs_stStatesBefore.d_vData + p_stCommand[i].ulState;
+        if (p_stCommand[i].eType != E_Draw || p_stState->stVertex.a4_lFlags[0])
+            continue;
+        ulHead = fn_ulHead(&p_stCommand[i], p_stState);
+        d_ulNext[i] = a_ulHead[ulHead];
+        a_ulHead[ulHead] = i;
+    }
+
+    gs_stPairs.ulNumber = gs_stCameras.ulNumber = 0;
+    p_stPair = fn_p_vAdd(&gs_stPairs, gs_stCommands.ulNumber, sizeof(tdstPair));
+    p_stCommand = gs_stCommands.d_vData;
+    for (i = 0; i < gs_stCommands.ulNumber; i++, p_stPair++, p_stCommand++)
+    {
+        p_stPair->ulBefore = p_stPair->ulCamera = C_ulNone;
+        p_stPair->bWorld = p_stPair->bVertices = 0;
+        p_stState = (tdstDrawState *)gs_stStates.d_vData + p_stCommand->ulState;
+        if (p_stCommand->eType != E_Draw || p_stState->stVertex.a4_lFlags[0])
+            continue;
+        fn_vFindBefore(p_stPair, p_stCommand, p_stState, a_ulHead, d_ulNext);
+        p_stPair->ulCamera = ulCamera = fn_ulFindCamera(p_stState, ulCamera);
+        p_stCamera = (tdstCameraPair *)gs_stCameras.d_vData + ulCamera;
+        if (p_stPair->ulBefore == C_ulNone || p_stCommand->p_vSource == NULL || p_stCamera->bFound)
+            continue;
+        p_stCamera->bFound = 1;
+        p_stStateBefore = (tdstDrawState *)gs_stStatesBefore.d_vData + ((tdstCommand *)gs_stCommandsBefore.d_vData)[p_stPair->ulBefore].ulState;
+        fn_vCameraPosition(a3_xA, &p_stStateBefore->stVertex.stView);
+        fn_vCameraPosition(a3_xB, &p_stState->stVertex.stView);
+        if (fn_xDistance(a3_xA, a3_xB) <= C_xMaxStep && fn_bAlike(&p_stStateBefore->stVertex.stView, &p_stState->stVertex.stView))
+        {
+            p_stCamera->stViewBefore = p_stStateBefore->stVertex.stView;
+            p_stCamera->stProjectionBefore = p_stStateBefore->stVertex.stProjection;
+        }
+    }
+}
+
+/* the vertices of the frame, moved for this picture, to the card */
+static void fn_vCopyMovedVertices(void)
+{
+    const tdstCommand *p_stCommand = gs_stCommands.d_vData;
+    const tdstPair *p_stPair = gs_stPairs.d_vData;
+    const tdstVertex *p_stBefore, *p_stNow;
+    SDL_GPUTransferBufferLocation stFrom = { 0 };
+    SDL_GPUBufferRegion stTo = { 0 };
+    tdstVertex *d_stVertex, *p_stDest;
+    Uint32 i, j, ulGroup;
+
+    if (gs_stVertices.ulNumber == 0)
+        return;
+    d_stVertex = fn_p_vCheck(SDL_MapGPUTransferBuffer(gs_p_stDevice, gs_p_stTransfer, true));
+    memcpy(d_stVertex, gs_stVertices.d_vData, gs_stVertices.ulNumber * sizeof(tdstVertex));
+    for (i = 0; i < gs_stCommands.ulNumber; i++, p_stCommand++, p_stPair++)
+    {
+        if (!p_stPair->bVertices)
+            continue;
+        p_stBefore = (tdstVertex *)gs_stVerticesBefore.d_vData + ((tdstCommand *)gs_stCommandsBefore.d_vData)[p_stPair->ulBefore].ulFirstVertex;
+        p_stNow = (tdstVertex *)gs_stVertices.d_vData + p_stCommand->ulFirstVertex;
+        p_stDest = d_stVertex + p_stCommand->ulFirstVertex;
+        ulGroup = p_stCommand->p_vSource == NULL && p_stCommand->ulNbVertices % 4 == 0 ? 4 : p_stCommand->ulNbVertices;
+        for (j = 0; j < p_stCommand->ulNbVertices; j++)
+        {
+            /* sprites come and go: another one in the place of the last is farther away */
+            if (j % ulGroup == 0 && fn_xDistance(&p_stBefore[j].xX, &p_stNow[j].xX) > (p_stCommand->p_vSource == NULL ? 1.0f : C_xMaxStep))
+            {
+                j += ulGroup - 1;
+                continue;
+            }
+            fn_vMix(&p_stDest[j].xX, &p_stBefore[j].xX, &p_stNow[j].xX, 3);
+            fn_vMix(&p_stDest[j].stNormal.xX, &p_stBefore[j].stNormal.xX, &p_stNow[j].stNormal.xX, 3);
+        }
+    }
+    SDL_UnmapGPUTransferBuffer(gs_p_stDevice, gs_p_stTransfer);
+    stFrom.transfer_buffer = gs_p_stTransfer;
+    stTo.buffer = gs_p_stVertexBuffer;
+    stTo.size = gs_stVertices.ulNumber * sizeof(tdstVertex);
+    SDL_UploadToGPUBuffer(fn_p_stCopy(), &stFrom, &stTo, true);
+}
+
+static void fn_vMoveState(tdstDrawState *p_stState, const tdstPair *p_stPair)
+{
+    const tdstCameraPair *p_stCamera;
+    const tdstVertexConstants *p_stBefore;
+    GLI_tdstDrawMatrix stNow;
+    int i, j;
+
+    if (p_stPair->ulCamera == C_ulNone)
+        return;
+    p_stCamera = (tdstCameraPair *)gs_stCameras.d_vData + p_stPair->ulCamera;
+    fn_vMix(p_stState->stVertex.stView.a4_a4_f[0], p_stCamera->stViewBefore.a4_a4_f[0], p_stCamera->stView.a4_a4_f[0], 16);
+    fn_vMix(p_stState->stVertex.stProjection.a4_a4_f[0], p_stCamera->stProjectionBefore.a4_a4_f[0], p_stCamera->stProjection.a4_a4_f[0], 16);
+    if (!p_stPair->bWorld)
+        return;
+    p_stBefore = &((tdstDrawState *)gs_stStatesBefore.d_vData)[((tdstCommand *)gs_stCommandsBefore.d_vData)[p_stPair->ulBefore].ulState].stVertex;
+    stNow = p_stState->stVertex.stWorld;
+    fn_vMix(p_stState->stVertex.stWorld.a4_a4_f[0], p_stBefore->stWorld.a4_a4_f[0], stNow.a4_a4_f[0], 16);
+    stNow = p_stState->stVertex.stNormal;
+    fn_vMix(p_stState->stVertex.stNormal.a4_a4_f[0], p_stBefore->stNormal.a4_a4_f[0], stNow.a4_a4_f[0], 16);
+    for (i = 0; i < 2; i++)
+    {
+        if (!(p_stState->stVertex.a4_lTextureFlags[i] & p_stBefore->a4_lTextureFlags[i] & 1))
+            continue;
+        stNow = p_stState->stVertex.a2_stTexture[i];
+        for (j = 0; j < 16; j++)        /* a texture that runs starts again from the other side */
+            if (SDL_fabsf(stNow.a4_a4_f[0][j] - p_stBefore->a2_stTexture[i].a4_a4_f[0][j]) > 0.25f)
+                break;
+        if (j == 16)
+            fn_vMix(p_stState->stVertex.a2_stTexture[i].a4_a4_f[0], p_stBefore->a2_stTexture[i].a4_a4_f[0], stNow.a4_a4_f[0], 16);
+    }
+}
+
+/* a whole frame that begins with an empty screen can be drawn more than once */
+static unsigned char fn_bCanMove(void)
+{
+    const tdstCommand *p_stCommand = gs_stCommands.d_vData;
+    Uint32 i;
+
+    if (gs_bPartOfFrame || gs_stCommandsBefore.ulNumber == 0)
+        return 0;
+    for (i = 0; i < gs_stCommands.ulNumber && p_stCommand[i].eType == E_Target; i++)
+        ;
+    return i < gs_stCommands.ulNumber && p_stCommand[i].eType == E_Clear && p_stCommand[i].bColor;
+}
+
+/*------------------------------------------------ the frame ------------------------------------------------*/
+
+/* the copies, then the draws; the command buffer stays open for what the caller adds. Can be repeated until fn_vEndFrame */
 static void fn_vReplay(void)
 {
-    static SDL_GPUTexture *s_p_stColor, *s_p_stDepth;   /* the target goes on over the end of a frame */
+    static SDL_GPUTexture *s_p_stFirstColor, *s_p_stFirstDepth;
     SDL_GPURenderPass *p_stPass = NULL;
     SDL_GPUColorTargetInfo stColor = { 0 };
     SDL_GPUDepthStencilTargetInfo stDepth = { 0 };
     const tdstCommand *p_stCommand = gs_stCommands.d_vData;
+    const tdstDrawState *p_stState;
+    tdstDrawState stMoved;
+    unsigned char bMove = gs_xPart < 1.0f && fn_bCanMove();
     Uint32 i;
 
-    fn_vCopyVertices();
+    if (!gs_bCopied)
+    {
+        fn_vCopyVertices();
+        s_p_stFirstColor = gs_p_stColor;
+        s_p_stFirstDepth = gs_p_stDepth;
+        gs_bCopied = 1;
+    }
+    gs_p_stColor = s_p_stFirstColor;
+    gs_p_stDepth = s_p_stFirstDepth;
+    if (bMove)
+    {
+        if (!gs_bPaired)
+            fn_vPair();
+        gs_bPaired = 1;
+        fn_vCopyMovedVertices();
+    }
     fn_p_stCopy();
     SDL_EndGPUCopyPass(gs_p_stCopyPass);
     gs_p_stCopyPass = NULL;
@@ -508,8 +806,8 @@ static void fn_vReplay(void)
         }
         if (p_stCommand->eType == E_Target)
         {
-            s_p_stColor = p_stCommand->p_stColor;
-            s_p_stDepth = p_stCommand->p_stDepth;
+            gs_p_stColor = p_stCommand->p_stColor;
+            gs_p_stDepth = p_stCommand->p_stDepth;
         }
         else
         {
@@ -517,19 +815,50 @@ static void fn_vReplay(void)
             {
                 unsigned char bClear = p_stCommand->eType == E_Clear;
 
-                stColor.texture = s_p_stColor;
+                stColor.texture = gs_p_stColor;
                 stColor.load_op = bClear && p_stCommand->bColor ? SDL_GPU_LOADOP_CLEAR : SDL_GPU_LOADOP_LOAD;
                 stColor.clear_color = p_stCommand->stColor;
-                stDepth.texture = s_p_stDepth;
+                stDepth.texture = gs_p_stDepth;
                 stDepth.load_op = bClear && p_stCommand->bDepth ? SDL_GPU_LOADOP_CLEAR : SDL_GPU_LOADOP_LOAD;
                 p_stPass = SDL_BeginGPURenderPass(gs_p_stCommandBuffer, &stColor, 1, &stDepth);
             }
             if (p_stCommand->eType == E_Draw)
-                fn_vDrawCommand(p_stPass, p_stCommand);
+            {
+                p_stState = (tdstDrawState *)gs_stStates.d_vData + p_stCommand->ulState;
+                if (bMove)
+                {
+                    stMoved = *p_stState;
+                    fn_vMoveState(&stMoved, (tdstPair *)gs_stPairs.d_vData + i);
+                    p_stState = &stMoved;
+                }
+                fn_vDrawCommand(p_stPass, p_stCommand, p_stState);
+            }
         }
     }
     if (p_stPass != NULL)
         SDL_EndGPURenderPass(p_stPass);
+}
+
+static void fn_vSwap(tdstArray *p_stA, tdstArray *p_stB)
+{
+    tdstArray stA = *p_stA;
+
+    *p_stA = *p_stB;
+    *p_stB = stA;
+}
+
+/* bWhole: the picture is complete, the next one may start from it */
+static void fn_vEndFrame(unsigned char bWhole)
+{
+    gs_stCommandsBefore.ulNumber = 0;
+    if (bWhole && !gs_bPartOfFrame && GLI_g_ucInterpolation)
+    {
+        fn_vSwap(&gs_stVertices, &gs_stVerticesBefore);
+        fn_vSwap(&gs_stStates, &gs_stStatesBefore);
+        fn_vSwap(&gs_stCommands, &gs_stCommandsBefore);
+    }
+    gs_bPartOfFrame = !bWhole;
+    gs_bCopied = gs_bPaired = 0;
     gs_stVertices.ulNumber = gs_stIndices.ulNumber = gs_stStates.ulNumber = gs_stCommands.ulNumber = gs_stKeeps.ulNumber = 0;
     gs_ulFrame++;
 }
@@ -538,7 +867,9 @@ static void fn_vSubmit(void)
 {
     if (gs_stCommands.ulNumber == 0 && gs_p_stCopyPass == NULL)
         return;
+    gs_xPart = 1.0f;
     fn_vReplay();
+    fn_vEndFrame(0);
     if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
         fn_vFatal();
     gs_p_stCommandBuffer = NULL;
@@ -573,7 +904,7 @@ static void fn_vColor(float *a4_x, unsigned int ulColor)
 }
 
 /* a draw with the state as it is now; p_stVertices as in tdstCommand */
-static void fn_vAddDraw(SDL_GPUBuffer *p_stVertices, Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, unsigned char bScreen, unsigned char bColor)
+static void fn_vAddDraw(const tdstCommand *p_stSource, Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, unsigned char bScreen, unsigned char bColor)
 {
     const GLI_tdstRenderStates *p_stRS = &GLI_g_stRenderStates;
     tdstDrawState stState, *p_stLast;
@@ -658,23 +989,24 @@ static void fn_vAddDraw(SDL_GPUBuffer *p_stVertices, Uint32 ulFirst, Uint32 ulNu
     else if (!bStrip)
     {
         p_stCommand = (tdstCommand *)gs_stCommands.d_vData + gs_stCommands.ulNumber - 1;
-        if (p_stCommand->eType == E_Draw && p_stCommand->p_stVertices == p_stVertices && p_stCommand->ulFirst + p_stCommand->ulNumber == ulFirst)
+        if (p_stCommand->eType == E_Draw && p_stCommand->p_stVertices == p_stSource->p_stVertices && p_stCommand->ulFirst + p_stCommand->ulNumber == ulFirst)
         {
             p_stCommand->ulNumber += ulNumber;
+            if (p_stCommand->ulFirstVertex + p_stCommand->ulNbVertices == p_stSource->ulFirstVertex)
+                p_stCommand->ulNbVertices += p_stSource->ulNbVertices;
             return;
         }
     }
     p_stCommand = fn_p_vAdd(&gs_stCommands, 1, sizeof(tdstCommand));
-    memset(p_stCommand, 0, sizeof(*p_stCommand));
+    *p_stCommand = *p_stSource;
     p_stCommand->eType = E_Draw;
     p_stCommand->ulState = gs_stStates.ulNumber - 1;
     p_stCommand->ulFirst = ulFirst;
     p_stCommand->ulNumber = ulNumber;
-    p_stCommand->p_stVertices = p_stVertices;
 }
 
 static unsigned char gs_bElementColor;
-static SDL_GPUBuffer *gs_p_stElementVertices;
+static tdstCommand gs_stElement;     /* what its draws have in common */
 
 void GLI_fn_vInitKeptVertices(GLI_tdstElementBuffers *p_stBuffers)
 {
@@ -747,8 +1079,10 @@ int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
         p_ulColor += p_stBuffers->lFirstVertex;
     gs_bElementColor = p_ulColor != NULL || lColor > 0;
 
-    gs_p_stElementVertices = NULL;
-    lFirst = gs_stVertices.ulNumber;
+    memset(&gs_stElement, 0, sizeof(gs_stElement));
+    gs_stElement.p_vSource = p_stBuffers;
+    gs_stElement.lPass = lPass;
+    lFirst = gs_stElement.ulFirstVertex = gs_stVertices.ulNumber;
     if (p_stKept->ulSeen == 0 || p_stKept->ulChange != p_stBuffers->ulChange || memcmp(p_stKept->a2_lUV, a2_lUV, sizeof(a2_lUV)))
     {
         /* new or changed: from the frame's vertices, until it is drawn in another frame without a change */
@@ -760,7 +1094,7 @@ int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
     else if (p_stKept->bOnCard)
     {
         p_stKept->ulDrawn = gs_ulFrame;
-        gs_p_stElementVertices = ((tdstPage *)gs_stPages.d_vData)[p_stKept->lPage - 1].p_stBuffer;
+        gs_stElement.p_stVertices = ((tdstPage *)gs_stPages.d_vData)[p_stKept->lPage - 1].p_stBuffer;
         return p_stKept->lFirst;
     }
     else if (p_stKept->ulSeen != gs_ulFrame && p_stKept->ulDrawn != gs_ulFrame && p_stBuffers->lNbVertices > 0)
@@ -775,6 +1109,7 @@ int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass)
         p_stKept->bOnCard = 1;
     }
 
+    gs_stElement.ulNbVertices = p_stBuffers->lNbVertices;
     p_stOut = fn_p_vAdd(&gs_stVertices, p_stBuffers->lNbVertices, sizeof(tdstVertex));
     for (i = 0; i < p_stBuffers->lNbVertices; i++, p_xIn += lStride, p_stOut++)
     {
@@ -809,7 +1144,7 @@ void GLI_fn_vDrawElement(int lFirstVertex, const short *d_xIndex, int lNbIndices
     p_ulIndex = fn_p_vAdd(&gs_stIndices, lNbIndices, sizeof(Uint32));
     for (i = 0; i < lNbIndices; i++)
         p_ulIndex[i] = lFirstVertex + (unsigned short)d_xIndex[i];
-    fn_vAddDraw(gs_p_stElementVertices, ulFirst, lNbIndices, bStrip, 0, gs_bElementColor);
+    fn_vAddDraw(&gs_stElement, ulFirst, lNbIndices, bStrip, 0, gs_bElementColor);
 }
 
 static void fn_vAddQuads(int lNbVertices, unsigned char bQuads, unsigned char bScreen)
@@ -818,10 +1153,13 @@ static void fn_vAddQuads(int lNbVertices, unsigned char bQuads, unsigned char bS
     Uint32 ulVertex = gs_stVertices.ulNumber - lNbVertices, ulFirst = gs_stIndices.ulNumber;
     int lNbIndices = bQuads ? lNbVertices / 4 * 6 : lNbVertices, i;
     Uint32 *p_ulIndex = fn_p_vAdd(&gs_stIndices, lNbIndices, sizeof(Uint32));
+    tdstCommand stSource = { 0 };
 
+    stSource.ulFirstVertex = ulVertex;
+    stSource.ulNbVertices = lNbVertices;
     for (i = 0; i < lNbIndices; i++)
         p_ulIndex[i] = ulVertex + (bQuads ? i / 6 * 4 + c_a_ulQuad[i % 6] : i);
-    fn_vAddDraw(NULL, ulFirst, lNbIndices, 0, bScreen, 1);
+    fn_vAddDraw(&stSource, ulFirst, lNbIndices, 0, bScreen, 1);
 }
 
 /* triangles, or quads whose corners follow each other around */
@@ -1089,18 +1427,105 @@ void GLI_fn_vGetPictureInWindow(int lWindowWidth, int lWindowHeight, int *p_lLef
     *p_lTop = (lWindowHeight - *p_lHeight) / 2;
 }
 
+/* the drawn picture to the one that is kept, and into the window if that has room for one now */
+static void fn_vShow(SDL_GPUTexture *p_stSwapchain, Uint32 ulWidth, Uint32 ulHeight)
+{
+    SDL_GPUBlitInfo stBlit = { 0 };
+    int lLeft, lTop, lWidth, lHeight;
+
+    stBlit.source.texture = gs_p_stScreen;
+    stBlit.source.w = stBlit.destination.w = gs_lScreenWidth;
+    stBlit.source.h = stBlit.destination.h = gs_lScreenHeight;
+    stBlit.destination.texture = gs_p_stPresented;
+    stBlit.load_op = SDL_GPU_LOADOP_DONT_CARE;
+    stBlit.filter = SDL_GPU_FILTER_NEAREST;
+    SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
+    if (p_stSwapchain != NULL)      /* none while the window is minimized */
+    {
+        GLI_fn_vGetPictureInWindow(ulWidth, ulHeight, &lLeft, &lTop, &lWidth, &lHeight);
+        stBlit.destination.texture = p_stSwapchain;
+        stBlit.destination.x = lLeft;
+        stBlit.destination.y = lTop;
+        stBlit.destination.w = lWidth;
+        stBlit.destination.h = lHeight;
+        stBlit.load_op = SDL_GPU_LOADOP_CLEAR;
+        stBlit.clear_color.a = 1.0f;
+        stBlit.filter = SDL_GPU_FILTER_LINEAR;
+        SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
+    }
+    if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
+        fn_vFatal();
+    gs_p_stCommandBuffer = NULL;
+}
+
+/* whether pictures between the frames make sense: a screen that is faster than the game, and a frame that can be drawn again */
+unsigned char GLI_fn_bCanPresentBetween(void)
+{
+    double xRate;
+
+    if (!GLI_g_ucInterpolation || REGRESS_fn_bActive() || !fn_bCanMove())
+        return 0;
+    xRate = GLI_fn_xGetRefreshRate();
+    gs_ulRefresh = xRate > 0.0 ? (Uint64)(1000000000.0 / xRate) : 0;
+    return xRate == 0.0 || xRate > 70.0;
+}
+
+/* shows the picture at a part of the way to the frame that is drawn, if the window can take one; the frame stays as it is.
+   The window may let the caller wait for the screen: not if that would last beyond ulEnd, the time of the next frame.
+   xPart is asked for when the window is ready. Gives whether it was shown */
+unsigned char GLI_fn_bPresentBetween(float (*p_fn_xPart)(void), unsigned long long ulEnd)
+{
+    Uint64 ulNow = SDL_GetTicksNS(), ulNext = gs_ulLastShown + gs_ulRefresh;
+    SDL_GPUTexture *p_stSwapchain = NULL;
+    Uint32 ulWidth, ulHeight;
+
+    if (ulNext < ulNow && gs_ulRefresh != 0)
+        ulNext += (ulNow - ulNext + gs_ulRefresh - 1) / gs_ulRefresh * gs_ulRefresh;
+    if (ulNext > ulEnd)
+        return 0;
+    fn_p_stCopy();
+    if (!SDL_AcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &ulWidth, &ulHeight))
+        fn_vFatal();
+    if (p_stSwapchain == NULL)
+        return 0;
+    gs_ulLastShown = SDL_GetTicksNS();
+    gs_xPart = p_fn_xPart();
+    fn_vReplay();
+    fn_vShow(p_stSwapchain, ulWidth, ulHeight);
+    return 1;
+}
+
+/* the frame has been shown by GLI_fn_bPresentBetween */
+void GLI_fn_vEndPresentBetween(void)
+{
+    if (gs_p_stCopyPass != NULL)        /* waited for a picture there was no room for */
+    {
+        SDL_EndGPUCopyPass(gs_p_stCopyPass);
+        gs_p_stCopyPass = NULL;
+        if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
+            fn_vFatal();
+        gs_p_stCommandBuffer = NULL;
+    }
+    fn_vEndFrame(1);
+}
+
 /* a test run shows one picture of thirty and keeps those it is asked for */
 void GLI_fn_vPresent(void)
 {
     static unsigned int s_ulLastShot = 0xFFFFFFFF;
-    SDL_GPUBlitInfo stBlit = { 0 };
     SDL_GPUTexture *p_stSwapchain = NULL;
     GLI_tdstSurface *p_stSurface;
     SDL_Surface *p_stShot;
-    Uint32 ulWidth, ulHeight;
-    int lLeft, lTop, lWidth, lHeight;
+    Uint32 ulWidth = 0, ulHeight = 0;
     char szName[32];
 
+    gs_xPart = REGRESS_fn_bActive() ? REGRESS_fn_xPart() : 1.0f;
+    fn_vReplay();
+    fn_vEndFrame(1);
+    if ((!REGRESS_fn_bActive() || REGRESS_fn_ulFrame() % 30 == 0)
+        && !SDL_WaitAndAcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &ulWidth, &ulHeight))
+        fn_vFatal();
+    fn_vShow(p_stSwapchain, ulWidth, ulHeight);
     if (REGRESS_fn_bShot() && s_ulLastShot != REGRESS_fn_ulFrame())
     {
         s_ulLastShot = REGRESS_fn_ulFrame();
@@ -1111,33 +1536,4 @@ void GLI_fn_vPresent(void)
         SDL_DestroySurface(p_stShot);
         GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
     }
-    fn_vReplay();
-    stBlit.source.texture = gs_p_stScreen;
-    stBlit.source.w = stBlit.destination.w = gs_lScreenWidth;
-    stBlit.source.h = stBlit.destination.h = gs_lScreenHeight;
-    stBlit.destination.texture = gs_p_stPresented;
-    stBlit.load_op = SDL_GPU_LOADOP_DONT_CARE;
-    stBlit.filter = SDL_GPU_FILTER_NEAREST;
-    SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
-    if (!REGRESS_fn_bActive() || REGRESS_fn_ulFrame() % 30 == 0)
-    {
-        if (!SDL_WaitAndAcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &ulWidth, &ulHeight))
-            fn_vFatal();
-        if (p_stSwapchain != NULL)      /* none while the window is minimized */
-        {
-            GLI_fn_vGetPictureInWindow(ulWidth, ulHeight, &lLeft, &lTop, &lWidth, &lHeight);
-            stBlit.destination.texture = p_stSwapchain;
-            stBlit.destination.x = lLeft;
-            stBlit.destination.y = lTop;
-            stBlit.destination.w = lWidth;
-            stBlit.destination.h = lHeight;
-            stBlit.load_op = SDL_GPU_LOADOP_CLEAR;
-            stBlit.clear_color.a = 1.0f;
-            stBlit.filter = SDL_GPU_FILTER_LINEAR;
-            SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
-        }
-    }
-    if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
-        fn_vFatal();
-    gs_p_stCommandBuffer = NULL;
 }

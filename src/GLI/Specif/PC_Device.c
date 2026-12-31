@@ -5,6 +5,7 @@
 #include "GLI/Init_Gli.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include <SDL3/SDL_timer.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -14,10 +15,14 @@ unsigned char        GLI_g_ucTrilinear;                   /* 0x0084B6A6 */
 unsigned int         GLI_g_ulTimeOfLastFlip = 0;               /* 0x005C02AC */
 unsigned int         GLI_g_ulTimeOfFlip = 0;            /* 0x005C02B0 */
 unsigned char        GLI_g_ucHasWaitedForFlip = 0;               /* 0x005C02B4 */
+unsigned char        GLI_g_ucInterpolation = 0;           /* pictures between the frames on a fast screen */
+static Uint64        gs_ulLastFlip;                       /* GLI_g_ulTimeOfLastFlip, finer */
 unsigned char        GLI_g_ucFirstFlip = 1;               /* 0x005AE6B8 */
 void               **GLI_g_d_hGeometricObjects = NULL;             /* 0x0061529C */
 unsigned int         GLI_g_ulNbGeometricObjects = 0;            /* 0x006152A0 */
 void               **GLI_g_d_hRadiositiesOfGeometricObjects = NULL;             /* 0x006152A4 */
+
+#define GLI_C_lShortestFrame 15     /* in milliseconds: not more than 70 pictures a second */
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS; /* 0x0084BF24 */
 
@@ -44,9 +49,17 @@ void GLI_DRV_vClearZBufferRegion(int lParam1, int lParam2, int lParam3, int lPar
     GLI_DRV_vClearDevice(TRUE, FALSE, 0);
 }
 
+/* the time since the last flip, as a part of the shortest frame there is */
+static float GLI_fn_xPartOfFrame(void)
+{
+    return SDL_min((float)(SDL_GetTicksNS() - gs_ulLastFlip) / (GLI_C_lShortestFrame * 1000000.0f), 1.0f);
+}
+
 /* 0x0040E3A0 */
 void GLI_DRV_vFlipDevice(void)
 {
+    unsigned char bBetween, bShown = 0;
+
     if (!GLI_xIsGliInit())
         return;
     if (GLI_g_ucFirstFlip)
@@ -58,20 +71,32 @@ void GLI_DRV_vFlipDevice(void)
     {
         unsigned int ulTime = TMR_fn_ulGetTicks();
 
+        bBetween = GLI_fn_bCanPresentBetween();
         GLI_g_ucHasWaitedForFlip = 0;
         while (1)
         {
             GLI_g_ulTimeOfFlip = ulTime;
-            if ((GLI_g_ulTimeOfFlip - GLI_g_ulTimeOfLastFlip) != 0 && 1000 / (GLI_g_ulTimeOfFlip - GLI_g_ulTimeOfLastFlip) <= 70)
+            if ((GLI_g_ulTimeOfFlip - GLI_g_ulTimeOfLastFlip) >= GLI_C_lShortestFrame)
                 break;
+            if (bBetween)
+            {
+                if (GLI_fn_bPresentBetween(GLI_fn_xPartOfFrame, gs_ulLastFlip + GLI_C_lShortestFrame * 1000000))
+                    bShown = 1;
+                else
+                    SDL_DelayNS(200000);
+            }
             ulTime = TMR_fn_ulGetTicks();
             GLI_g_ucHasWaitedForFlip = 1;
         }
         GLI_g_ulTimeOfLastFlip = GLI_g_ulTimeOfFlip;
     }
+    gs_ulLastFlip = SDL_GetTicksNS();
     GLI_BIG_GLOBALS->lAMirrorIsDetected = 0;
     GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
-    GLI_fn_vPresent();
+    if (bShown)
+        GLI_fn_vEndPresentBetween();
+    else
+        GLI_fn_vPresent();
 }
 
 /* 0x0040E460 */

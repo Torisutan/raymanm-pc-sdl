@@ -6,6 +6,7 @@
 #include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Texture.h"
+#include "GLI/Specif/Render.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -99,6 +100,7 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     GAM_fn_vReadStringInUbiIniFile("GLI_Mode", 255, szValue);
     GLI_fn_vParseDisplayModeIni(szValue);
     GLI_fn_vSetTrilinear(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
+    GLI_g_ucInterpolation = GAM_fn_lReadIntInUbiIniFile("Interpolation", 0) != 0;
     strcpy(szValue, "Agp");
     GAM_fn_vReadStringInUbiIniFile("TexturesMem", 255, szValue);
     GLI_PC_fn_vParseTexturesMemIni(szValue);

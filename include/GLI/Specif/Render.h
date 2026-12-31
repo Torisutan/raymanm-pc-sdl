@@ -42,6 +42,11 @@ void GLI_fn_vDrawElement(int lFirstVertex, const short *d_xIndex, int lNbIndices
 void GLI_fn_vDrawSprites(const GLI_tdstSpriteVertex *d_stVertex, int lNbVertices, unsigned char bQuads);
 void GLI_fn_vDrawScreen(const GLI_tdstScreenVertex *d_stVertex, int lNbVertices, unsigned char bQuads);
 void GLI_fn_vPresent(void);
+/* pictures between the frame before and this one, until GLI_fn_vEndPresentBetween, in place of GLI_fn_vPresent */
+extern unsigned char GLI_g_ucInterpolation;
+unsigned char GLI_fn_bCanPresentBetween(void);
+unsigned char GLI_fn_bPresentBetween(float (*p_fn_xPart)(void), unsigned long long ulEnd);
+void GLI_fn_vEndPresentBetween(void);
 
 /* textures of the card, p_stSpecParam of a GLI_tdstTexture; the levels of a picture lie one after the other, each half the size
  * of the one before. A texture without levels can be drawn to */
