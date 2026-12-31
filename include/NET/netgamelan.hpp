@@ -35,7 +35,6 @@ public:
     unsigned short    m_uwPort;
     clUDPSocket      *m_poReceive;
     clUDPSocket      *m_poReceiveBroadcast;     /* if NET_C_bBroadcastSocket */
-    clUDPSocket      *m_poBroadcast;
     clUDPSocket      *m_poSend;
 };
 

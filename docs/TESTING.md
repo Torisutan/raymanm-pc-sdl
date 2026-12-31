@@ -107,7 +107,7 @@ the online service. Objects made while playing are not made there: that needs a 
     tools/lantest.sh build/linux-gcc/nettest
 
 (Linux, half a minute, without root) hosts, finds and joins LAN games between made computers with several networks: two networks in
-common behind one where nobody is, a router between them, and each player behind a router that hides the address, as on the internet. With the game as a second argument
+common behind one where nobody is, the same with a firewall like that of Windows before the player, a router between them, and each player behind a router that hides the address, as on the internet. With the game as a second argument
 (`tools/lantest.sh build/linux-gcc/nettest build/linux-gcc/RaymanM`, a minute more) it plays `lan-finish` and `lan-client` through both routers, with the lines of the baseline. `RM_REGRESS_NETWORKS=2` gives each instance of a LAN scenario on Windows two
 networks: the host's lines stay the same; the client's differ in the 14 frames around the game's appearance in its list.
 The messages of the online service go through its queues: each whole, cut off and with fields of a wrong kind. Not checked there: what the game does

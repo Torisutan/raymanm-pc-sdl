@@ -2,6 +2,8 @@
 # lantest.sh NETTEST [GAME [SCENARIO ..]]: LAN games between made computers with several networks (Linux, without root). Each is a network namespace; nothing
 # leaves this computer. NETTEST is the program built from tests/nettest.cpp.
 #   both     two networks in common, one of them /22, and first in each computer's list a network where nobody is
+#   firewall the same, the player behind a firewall like that of Windows: only what was asked for comes in, and to a broadcast only an
+#            answer to the asking port, not one that is broadcast itself
 #   routed   no network in common, only a router between them: found by the address in the settings (LanAddresses)
 #   unknown  the same without the address: must not be found
 #   nat      each behind a router of its own that hides its address, as on the internet; both have the same address there. The host's
@@ -40,6 +42,15 @@ alone host 198.18.10.1/24; alone client 198.18.90.1/24
 link host 198.18.20.1/22 client 198.18.20.2/22
 link host 198.18.30.1/24 client 198.18.30.2/24
 play both 0
+ip netns exec client nft -f - << END
+table ip w {
+    set asked { type inet_service; flags dynamic,timeout; timeout 3s; }
+    chain out { type filter hook output priority 0; fib daddr type broadcast add @asked { udp sport }; }
+    chain in { type filter hook input priority 0; policy drop; ct state established,related accept; fib daddr type local udp dport @asked accept; }
+}
+END
+play firewall 0
+ip netns exec client nft delete table ip w
 ip -n client link set y1 down; ip -n client link set y2 down
 link host 198.18.40.1/24 router 198.18.40.2/24; link client 198.18.50.1/24 router 198.18.50.2/24
 ip netns exec router sh -c 'echo 1 > /proc/sys/net/ipv4/ip_forward'

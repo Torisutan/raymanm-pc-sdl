@@ -25,7 +25,7 @@ Work in progress: there is no release yet. It runs on Windows and Linux, 32-bit 
 - Window, input, gamepads (also plugged in later), force feedback, files and sound through SDL3
 - Linux, macOS and 64-bit: the same game to the last bit there too; Linux not yet tried with a graphics card and sound, macOS not with
   sound and input
-- LAN play from the main menu of both games, between all these systems
+- LAN play from the main menu of both games, between all these systems (who opens the game must allow it in the firewall of Windows)
 - One renderer on SDL_GPU (Direct3D 12, Vulkan or Metal) in place of Direct3D 8
 - Widescreen and any resolution; the interface keeps its 4:3 shape
 - Smooth motion on screens above 70 Hz (off by default)

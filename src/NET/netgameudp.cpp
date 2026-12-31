@@ -55,13 +55,16 @@ bool clUDPSocket::fn_bOpenShared(unsigned short uwPort, const char *szAddress)
 {
     unsigned int  ulNonBlocking;
     int           iReuse;
+    int           iBroadcast;
 
     if (m_iState == 2)
         return false;
     m_oSocket.fv_bCreate(SOCK_DGRAM, 0, AF_INET);
     ulNonBlocking = 1;
     iReuse = 1;
+    iBroadcast = 1;
     m_oSocket.fv_bSetOption(SOL_SOCKET, SO_REUSEADDR, (const char *)&iReuse, sizeof(iReuse));
+    m_oSocket.fv_bSetOption(SOL_SOCKET, SO_BROADCAST, (const char *)&iBroadcast, sizeof(iBroadcast));
     m_oSocket.fv_bControl(FIONBIO, &ulNonBlocking);
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
@@ -117,42 +120,6 @@ bool clUDPSocket::fn_bConnect(const char *szAddress, unsigned short uwPort)
     memset(&m_stLocal, 0, sizeof(m_stLocal));
     m_stLocal.sin_family = AF_INET;
     m_stLocal.sin_addr.s_addr = ulLocal;
-    m_stLocal.sin_port = htons(0);
-    if (!m_oSocket.fv_bBindAddress((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
-    {
-        NET_fn_vPrintDebug("Erreur bind udp\n");
-        m_iError = m_oSocket.fv_iGetError();
-        return false;
-    }
-    m_iState = 2;
-    return true;
-}
-
-/* 0x00554D00 */
-bool clUDPSocket::fn_bConnectBroadcast(const char *szAddress, unsigned short uwPort, const char *szOwnAddress)
-{
-    unsigned int    ulNonBlocking;
-    int             iBroadcast;
-    unsigned int    ulAddress;
-
-    if (m_iState == 1)
-        return false;
-    m_oSocket.fv_bCreate(SOCK_DGRAM, 0, AF_INET);
-    ulNonBlocking = 1;
-    iBroadcast = 1;
-    m_oSocket.fv_bSetOption(SOL_SOCKET, SO_BROADCAST, (const char *)&iBroadcast, sizeof(iBroadcast));
-    m_oSocket.fv_bControl(FIONBIO, &ulNonBlocking);
-    ulAddress = inet_addr(szAddress);
-    if (ulAddress == INADDR_NONE)
-        ulAddress = 0;
-    memset(&m_stRemote, 0, sizeof(m_stRemote));
-    m_stRemote.sin_family = AF_INET;
-    m_stRemote.sin_addr.s_addr = ulAddress;
-    m_stRemote.sin_port = htons(uwPort);
-    /* the network that the broadcast belongs to. Retail: the first address of the computer's own name, or no value at all */
-    memset(&m_stLocal, 0, sizeof(m_stLocal));
-    m_stLocal.sin_family = AF_INET;
-    m_stLocal.sin_addr.s_addr = inet_addr(szOwnAddress);
     m_stLocal.sin_port = htons(0);
     if (!m_oSocket.fv_bBindAddress((struct sockaddr *)&m_stLocal, sizeof(m_stLocal)))
     {

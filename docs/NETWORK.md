@@ -142,7 +142,7 @@ All three are virtual in the harness.
 
 | What | Port |
 |---|---|
-| LAN list | UDP 41000, in each network bound to the address there with `SO_REUSEADDR`; a second socket broadcasts; messages to one computer leave from port 41000 too, so that a firewall that lets only answers in lets the answer of the computer asked through (original: a third socket with any port) |
+| LAN list | UDP 41000, in each network bound to the address there with `SO_REUSEADDR`; every message leaves from it, broadcasts too, so that a firewall that lets only answers in lets the answer of the computer asked through (original: a third socket with any port) |
 | Game | TCP from 41500 up, the first that can be bound (also with `SO_REUSEADDR`), and UDP on the TCP port + 1 |
 | Client | connects to both from any port |
 
@@ -153,7 +153,8 @@ The host drops a player after 90 s without TCP data. The client sends a keep-ali
 A 3-byte size (big endian), then a list `["address-counter", [type, [values]]]` (the port: `address-host-counter`) in the library's list form: `[` ... `]` list,
 `s` text with a final 0, `L` 32 bits in network order, `b` 32-bit size and bytes. Numbers are sent as text.
 
-- 4 and 5: request with address and port for the answer. With port 0, as the original always sends it, the answer is a broadcast; the port asks
+- 4 and 5: request with address and port for the answer. With port 0, as the original always sends it, the answer is a broadcast,
+  and from the port also a message to the address and port the question came from (a firewall lets only that one in); the port asks
   the addresses of `LanAddresses` with port 41000. If the packet comes from another address than the written one, the answer goes to the address and port it came from.
 - 6: a game: session name, second text, address, port, settings (`A=B|C=D|`), four numbers (0, 0, most players, 0). In the list stands the address the packet came from.
 

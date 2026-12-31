@@ -284,6 +284,8 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost, char *szFr
                     fn_iSendGame(szFrom, uwFromPort);
                 else if (uwPort == 0 || inet_addr(a129_cAddress) != INADDR_NONE)       /* a name would be looked up for seconds */
                     fn_iSendGame(a129_cAddress, uwPort);
+                if (uwPort == 0)  /* the broadcast does not pass a firewall, the answer to the question does */
+                    fn_iSendGame(szFrom, uwFromPort);
             }
             break;
         case eLan_Game:

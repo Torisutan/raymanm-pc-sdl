@@ -8,7 +8,6 @@ clLobbyLanSockets::clLobbyLanSockets(void)
     memset(m_a129_cAddress, 0, sizeof(m_a129_cAddress));
     m_poReceive = new clUDPSocket;
     m_poReceiveBroadcast = new clUDPSocket;
-    m_poBroadcast = new clUDPSocket;
     m_poSend = new clUDPSocket;
     m_uwPort = 0;
 }
@@ -18,7 +17,6 @@ clLobbyLanSockets::~clLobbyLanSockets()
 {
     delete m_poReceive;
     delete m_poReceiveBroadcast;
-    delete m_poBroadcast;
     delete m_poSend;
 }
 
@@ -44,11 +42,7 @@ int clLobbyLanSockets::fn_iOpenPort(unsigned short uwPort)
         m_poReceiveBroadcast->fn_bClose();
     if (NET_C_bBroadcastSocket && !m_poReceiveBroadcast->fn_bOpenShared(uwPort, m_a129_cBroadcast))
         return 0;
-    if (m_poBroadcast->m_iState != 0)
-        m_poBroadcast->fn_bClose();
-    if (m_poReceive->fn_bOpenShared(uwPort, m_a129_cAddress) && m_poBroadcast->fn_bConnectBroadcast(m_a129_cBroadcast, uwPort, m_a129_cAddress))
-        return 1;
-    return 0;
+    return m_poReceive->fn_bOpenShared(uwPort, m_a129_cAddress) ? 1 : 0;
 }
 
 /* 0x004B0DC0 */
@@ -81,10 +75,8 @@ int clLobbyLanSockets::fn_iSendFromPort(const char *p_cData, int iSize, const ch
     return m_poReceive->fn_bSend(p_cData, iSize, ntohl(inet_addr(szAddress)), uwPort) ? 1 : 0;
 }
 
-/* 0x004B0EA0 */
+/* 0x004B0EA0. From the port of the list as well (retail: from any), for the same reason */
 int clLobbyLanSockets::fn_iBroadcast(const char *p_cData, int iSize)
 {
-    if (m_poBroadcast->m_iState == 0)
-        return 0;
-    return m_poBroadcast->fn_bSend(p_cData, iSize, 0, 0) ? 1 : 0;
+    return fn_iSendFromPort(p_cData, iSize, m_a129_cBroadcast, m_uwPort);
 }
