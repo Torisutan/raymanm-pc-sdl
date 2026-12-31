@@ -1,3 +1,4 @@
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "FIL/Specif/PC_MemFile.h"
 #include "FIL/Specif/PC_Picture.h"
 #include "GLI/Memory.h"
@@ -42,6 +43,15 @@ typedef struct FIL_tdstBMP_
     unsigned char *p_ucBitMap;
 } FIL_tdstBMP;
 
+static void fn_vConvertHeader(FIL_tdstPcBmpHeader *p_stHeader)
+{
+    FIL_fn_vConvertNumbers(&p_stHeader->stFileHeader.usType, 2, 1);
+    FIL_fn_vConvertNumbers(&p_stHeader->stFileHeader.ulSize, 4, 3);
+    FIL_fn_vConvertNumbers(&p_stHeader->stInfoHeader.ulSize, 4, 3);
+    FIL_fn_vConvertNumbers(&p_stHeader->stInfoHeader.usPlanes, 2, 2);
+    FIL_fn_vConvertNumbers(&p_stHeader->stInfoHeader.ulCompression, 4, 6);
+}
+
 /* 0x0044B760 */
 void FIL_fn_vSaveBMP(char *p_szFileName, FIL_tdstGF *p_stGF)
 {
@@ -69,6 +79,7 @@ void FIL_fn_vSaveBMP(char *p_szFileName, FIL_tdstGF *p_stGF)
     p_stFile = FIL_fn_p_stOpenFile(p_szFileName, "wb");
     if (p_stFile)
     {
+        fn_vConvertHeader(&stBmp.stHeader);
         fwrite(&stBmp.stHeader.stFileHeader, sizeof(FIL_tdstPcBmpFileHeader), 1, p_stFile);
         fwrite(&stBmp.stHeader.stInfoHeader, sizeof(FIL_tdstPcBmpInfoHeader), 1, p_stFile);
         for (y = p_stGF->lHeight - 1; y >= 0; y--)
@@ -116,6 +127,7 @@ void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     {
         FIL_fn_ulReadMemFile(&stBmp.stHeader.stFileHeader, sizeof(FIL_tdstPcBmpFileHeader), 1, &stFile);
         FIL_fn_ulReadMemFile(&stBmp.stHeader.stInfoHeader, sizeof(FIL_tdstPcBmpInfoHeader), 1, &stFile);
+        fn_vConvertHeader(&stBmp.stHeader);
         if (stBmp.stHeader.stFileHeader.usType != 0x4D42 || stBmp.stHeader.stInfoHeader.usPlanes != 1
             || (stBmp.stHeader.stInfoHeader.usBitCount != 24 && stBmp.stHeader.stInfoHeader.usBitCount != 8)
             || stBmp.stHeader.stInfoHeader.ulCompression != 0)

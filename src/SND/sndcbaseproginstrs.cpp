@@ -54,7 +54,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
     {
         iOffset = ro_Context.m_uiCodePos + 2;
         p_oValue = (int *)&ro_Context.m_p_ucCode[iOffset];
-        ri_Value = fn_oGetValue<int>(p_oValue);
+        ri_Value = fn_oGetCodeValue<int>(p_oValue);
         ro_Context.m_uiCodePos += 6;
         return;
     }
@@ -217,7 +217,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
     {
         iOffset = ro_Context.m_uiCodePos + 2;
         p_oValue = (float *)&ro_Context.m_p_ucCode[iOffset];
-        double oValue = fn_oGetValue<float>(p_oValue);
+        double oValue = fn_oGetCodeValue<float>(p_oValue);
 
         rf_Value = oValue;
         ro_Context.m_uiCodePos += 6;
@@ -1043,8 +1043,7 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
     case eOperandEnum:
     {
         iOffset = ro_Context.m_uiCodePos + 2;
-        p_uwValue = (unsigned short *)&ro_Context.m_p_ucCode[iOffset];
-        ruw_Value = *p_uwValue;
+        ruw_Value = fn_oGetCodeValue<unsigned short>(&ro_Context.m_p_ucCode[iOffset]);
         ro_Context.m_uiCodePos += 4;
         return;
     }

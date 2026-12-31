@@ -1,6 +1,7 @@
 #ifndef RAYMAN2_AI_GSPARAM_H
 #define RAYMAN2_AI_GSPARAM_H
 
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "MTH/MTH3D.h"
 
 #define C_INVALID_GET 0
@@ -12,10 +13,17 @@
 
 typedef struct RGBAComponent_
 {
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+	unsigned char Alpha;
+	unsigned char Blue;
+	unsigned char Green;
+	unsigned char Red;
+#else
 	unsigned char Red;
 	unsigned char Green;
 	unsigned char Blue;
 	unsigned char Alpha;
+#endif
 } RGBAComponent;
 
 typedef union RGBAStruct_
@@ -36,24 +44,17 @@ typedef union tduGetSetParam_
   float          xValue;
   int            lValue;
   unsigned int   ulValue;
-  short          wValue;
-  unsigned short uwValue;
-  char           cValue;
-  unsigned char  ucValue;
-  unsigned char  bf7Value:7;
-  unsigned char  bf6Value:6;
-  unsigned char  bf5Value:5;
-  unsigned char  bf4Value:4;
-  unsigned char  bf3Value:3;
-  unsigned char  bf2Value:2;
-  unsigned char  bf1Value:1;
+  FIL_M_LowPart(short, wValue);
+  FIL_M_LowPart(unsigned short, uwValue);
+  FIL_M_LowPart(char, cValue);
+  FIL_M_LowPart(unsigned char, ucValue);
   RGBAStruct	   ColorValue;
   char           *szString;
   struct tdstEngineObject_    *p_stEngObjValue;
   struct tdstState_           *tdxstHandleToState;
   struct HIE_tdstSuperObject_  *hSuperObject;
   struct WP_tdstWayPoint_     *m_hWayPoint;
-  unsigned short               xMask;
+  FIL_M_LowPart(unsigned short, xMask);
   struct tdstLipsSynchroTable_ *hLipsSynchro;
   struct tdstObjectsTablesList_ *hObjectTable;
   struct tdstFamilyList_      *hFamily;
@@ -79,17 +80,17 @@ typedef union tduGetSetParamForNode_
   float          xValue;
   int            lValue;
   unsigned int   ulValue;
-  short          wValue;
-  unsigned short uwValue;
-  char           cValue;
-  unsigned char  ucValue;
+  FIL_M_LowPart(short, wValue);
+  FIL_M_LowPart(unsigned short, uwValue);
+  FIL_M_LowPart(char, cValue);
+  FIL_M_LowPart(unsigned char, ucValue);
   RGBAStruct	   ColorValue;
   char           *szString;
   struct tdstEngineObject_    *p_stEngObjValue;
   struct tdstState_           *tdxstHandleToState;
   struct HIE_tdstSuperObject_  *hSuperObject;
   struct WP_tdstWayPoint_     *m_hWayPoint;
-  unsigned short               xMask;
+  FIL_M_LowPart(unsigned short, xMask);
   struct tdstLipsSynchroTable_ *hLipsSynchro;
   struct tdstObjectsTablesList_ *hObjectTable;
   struct tdstFamilyList_      *hFamily;
@@ -156,13 +157,6 @@ typedef struct tdstGetSetParam_
 #define M_tduGetSetParam_uwValue(n)				((n)->uwValue)
 #define M_tduGetSetParam_cValue(n)				((n)->cValue)
 #define M_tduGetSetParam_ucValue(n)				((n)->ucValue)
-#define M_tduGetSetParam_bf7Value(n)			((n)->bf7Value)
-#define M_tduGetSetParam_bf6Value(n)			((n)->bf6Value)
-#define M_tduGetSetParam_bf5Value(n)			((n)->bf5Value)
-#define M_tduGetSetParam_bf4Value(n)			((n)->bf4Value)
-#define M_tduGetSetParam_bf3Value(n)			((n)->bf3Value)
-#define M_tduGetSetParam_bf2Value(n)			((n)->bf2Value)
-#define M_tduGetSetParam_bf1Value(n)			((n)->bf1Value)
 #define M_tduGetSetParam_xMaskValue(n)    ((n)->xMask)
 
 #define M_GetSetParam_Param(n)    (&((n)->uParam))
@@ -179,13 +173,6 @@ typedef struct tdstGetSetParam_
 #define M_GetSetParam_uwValue(n)            M_tduGetSetParam_uwValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_cValue(n)             M_tduGetSetParam_cValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_ucValue(n)            M_tduGetSetParam_ucValue(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf7Value(n)           M_tduGetSetParam_bf7Value(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf6Value(n)           M_tduGetSetParam_bf6Value(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf5Value(n)           M_tduGetSetParam_bf5Value(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf4Value(n)           M_tduGetSetParam_bf4Value(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf3Value(n)           M_tduGetSetParam_bf3Value(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf2Value(n)           M_tduGetSetParam_bf2Value(M_GetSetParam_Param(n))
-#define M_GetSetParam_bf1Value(n)           M_tduGetSetParam_bf1Value(M_GetSetParam_Param(n))
 #define M_GetSetParam_p_stSupObjValue(n)    M_GetSuperObject(M_tduGetSetParam_p_stEngObjValue(M_GetSetParam_Param(n)))
 #define M_GetSetParam_p_stEngineObjValue(n)	M_tduGetSetParam_p_stEngObjValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_lPersoId(n)           M_GetSetParam_lValue(n)

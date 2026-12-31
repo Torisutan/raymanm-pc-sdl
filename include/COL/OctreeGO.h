@@ -13,6 +13,10 @@
 typedef unsigned char COL_tdxFaceIndex;
 typedef unsigned short COL_tdxFaceIndexDouble;
 
+/* a list of indices is as in the files on every machine: bytes, first the number of indices, low byte first */
+#define COL_M_xGetNbFaceIndex(d_xList) ((COL_tdxFaceIndexDouble)((d_xList)[0] | (d_xList)[1] << 8))
+#define COL_M_p_xGetFirstFaceIndex(d_xList) ((d_xList) + sizeof(COL_tdxFaceIndexDouble))
+
 typedef struct COL_tdstOctreeNode_
 {
 	MTH3D_tdstVector stMinPart;

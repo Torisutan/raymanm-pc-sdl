@@ -33,6 +33,12 @@ static void fn_vLoadListEntry(void *_p_vObject, MNC_tdxAddress _xAddress)
     case SAI_eType8:
         MNC_fn_vReadBytes(&p_stListEntry->uData, _xAddress + 0x08, 2);
         break;
+    case SAI_eType16:
+        p_stListEntry->uData.uwShortData = MNC_fn_uwRead(_xAddress + 0x08);
+        break;
+    case SAI_eType64:
+        p_stListEntry->uData.i64Long64Data = (tdLong64)((unsigned long long)MNC_fn_ulRead(_xAddress + 0x0C) << 32 | MNC_fn_ulRead(_xAddress + 0x08));
+        break;
     case SAI_eTypePointer:
         MNC_fn_vLoadReference(&p_stListEntry->uData.stPointerData.p_vPointer, _xAddress + 0x08, NULL);
         p_stListEntry->uData.stPointerData.uwBlocAndModuleID = MNC_fn_uwRead(_xAddress + 0x0C);

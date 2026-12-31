@@ -1,6 +1,7 @@
 #if !defined(__IPT_Str_H__)
 #define __IPT_Str_H__
 
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "IPT/IPT_Hdl.h"
 #include "IPT/IPT_KDef.h"
 #include "LST/LstDef2.h"
@@ -21,14 +22,14 @@ typedef struct IPT_tdstHistoricElement_
 
 union tdu_KeyWordElementUnion_
 {
- signed short swJoyNumber;
- signed short swJoyAction;
- signed short swJoyValueMin;
- signed short swJoyValueMax;
- signed short swPadNumber;
- signed short swPadAction;
- signed short swKey;
- signed short swKeyWord;
+ FIL_M_LowPart(signed short, swJoyNumber);
+ FIL_M_LowPart(signed short, swJoyAction);
+ FIL_M_LowPart(signed short, swJoyValueMin);
+ FIL_M_LowPart(signed short, swJoyValueMax);
+ FIL_M_LowPart(signed short, swPadNumber);
+ FIL_M_LowPart(signed short, swPadAction);
+ FIL_M_LowPart(signed short, swKey);
+ FIL_M_LowPart(signed short, swKeyWord);
  IPT_tdxHandleToEntryElement hEntryElement;
  unsigned int ulNumberOfSequence;
 };

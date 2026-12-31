@@ -1,3 +1,4 @@
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_MemFile.h"
 #include "FIL/Specif/PC_Picture.h"
@@ -72,6 +73,8 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     if (stFile.p_vCurrent)
     {
         FIL_fn_ulReadMemFile(&stTGA.stHeader, sizeof(stTGA.stHeader), 1, &stFile);
+        FIL_fn_vConvertNumbers(&stTGA.stHeader.uwColorMapStart, 2, 2);
+        FIL_fn_vConvertNumbers(&stTGA.stHeader.uwXOrigin, 2, 4);
         if ((stTGA.stHeader.ucPixelDepth == 24 && stTGA.stHeader.ucDescriptor == 0) || (stTGA.stHeader.ucPixelDepth == 32 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)) || (stTGA.stHeader.ucPixelDepth == 8 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)))
         {
             if (stTGA.stHeader.ucImageType == 1 || stTGA.stHeader.ucImageType == 2 || stTGA.stHeader.ucImageType == 3 || stTGA.stHeader.ucImageType == 10)

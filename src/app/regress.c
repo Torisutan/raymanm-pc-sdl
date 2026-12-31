@@ -30,6 +30,7 @@
  */
 #include <SDL3/SDL.h>
 
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "app/regress.h"
 #include "app/Specif/turns.h"
 #include "GAM.h"
@@ -295,6 +296,20 @@ static void fn_vDigestLong(unsigned int *p_ulDigest, unsigned int ulValue)
     fn_vDigest(p_ulDigest, a_ucValue, 4);
 }
 
+/* numbers of ulSize bytes (1, 2 or 4) by their value */
+static void fn_vDigestNumbers(unsigned int *p_ulDigest, const void *p_vNumbers, unsigned int ulSize, unsigned int ulCount)
+{
+    unsigned char a4_ucNumber[4];
+    unsigned int i;
+
+    for (i = 0; i < ulCount; i++)
+    {
+        memcpy(a4_ucNumber, (const unsigned char *)p_vNumbers + i * ulSize, ulSize);
+        FIL_fn_vConvertNumbers(a4_ucNumber, ulSize, 1);
+        fn_vDigest(p_ulDigest, a4_ucNumber, ulSize);
+    }
+}
+
 static void fn_vAdd(const char *szName, unsigned int ulDigest)
 {
     fn_vDigestLong(&gs_ulHash, ulDigest);
@@ -304,7 +319,7 @@ static void fn_vAdd(const char *szName, unsigned int ulDigest)
 static void fn_vDigestMatrix(unsigned int *p_ulDigest, const MAT_tdstTransformation *p_stMatrix)
 {
     fn_vDigestLong(p_ulDigest, (unsigned int)p_stMatrix->eType);
-    fn_vDigest(p_ulDigest, &p_stMatrix->stTransformMatrix, sizeof(p_stMatrix->stTransformMatrix));
+    fn_vDigestNumbers(p_ulDigest, &p_stMatrix->stTransformMatrix, 4, sizeof(p_stMatrix->stTransformMatrix) / 4);
 }
 
 static AI_tdstMind *fn_p_stMindWithDsgVar(tdstEngineObject *p_stObject)
@@ -347,7 +362,7 @@ static void fn_vDigestActor(HIE_tdstSuperObject *p_stActor, unsigned int *p_ulGa
     tdstEngineObject *p_stObject;
     MS_tdxHandleToStandardGame h_StdGame;
     AI_tdstMind *p_stMind;
-    unsigned int i;
+    unsigned int i, ulSize;
 
     if (p_stActor->ulTypeOfLinkedObject != HIE_C_ulActor || p_stActor->hLinkedObject.p_Void == NULL)
         return;
@@ -361,13 +376,17 @@ static void fn_vDigestActor(HIE_tdstSuperObject *p_stActor, unsigned int *p_ulGa
         fn_vDigest(p_ulGame, &h_StdGame->ucHitPoints, 1);
         fn_vDigest(p_ulGame, &h_StdGame->ucHitPointsMax, 1);
         fn_vDigest(p_ulGame, &h_StdGame->ucMiscFlags, 1);
-        fn_vDigest(p_ulGame, h_StdGame->a_xCustomFloats, sizeof(h_StdGame->a_xCustomFloats));
+        fn_vDigestNumbers(p_ulGame, h_StdGame->a_xCustomFloats, 4, sizeof(h_StdGame->a_xCustomFloats) / 4);
         fn_vDigestLong(p_ulGame, (unsigned int)h_StdGame->a_lCustomLongs[0]);
         fn_vDigestLong(p_ulGame, (unsigned int)h_StdGame->a_lCustomLongs[1]);
     }
     if ((p_stMind = fn_p_stMindWithDsgVar(p_stObject)) != NULL)
         for (i = 0; i < M_GetDsgVar(p_stMind)->ucNbDsgVar; i++)
-            fn_vDigest(p_ulDsg, M_GetDsgVarAddr(p_stMind, i), fn_ulDsgVarSize(p_stMind, i));
+        {
+            ulSize = fn_ulDsgVarSize(p_stMind, i);
+            if (ulSize != 0)
+                fn_vDigestNumbers(p_ulDsg, M_GetDsgVarAddr(p_stMind, i), ulSize == 12 ? 4 : ulSize, ulSize == 12 ? 3 : 1);
+        }
 }
 
 static void fn_vHashFrame(void)
@@ -519,7 +538,7 @@ static void fn_vNextLevel(void)
 
 unsigned int REGRESS_fn_ulNetAddress(void)
 {
-    return gs_iNbNet != 0 && !gs_bNetFar ? 0x7F | (gs_ulGroup >> 8 << 8) | ((gs_ulGroup & 0xFF) << 16) | ((unsigned int)(gs_iNet + 2) << 24) : 0;
+    return gs_iNbNet != 0 && !gs_bNetFar ? SDL_Swap32BE(0x7F000000 | (gs_ulGroup >> 8 << 16) | ((gs_ulGroup & 0xFF) << 8) | (unsigned int)(gs_iNet + 2)) : 0;
 }
 
 static void fn_vNetFail(const char *szText)
@@ -556,9 +575,9 @@ void REGRESS_fn_vWaitForOthers(void)
 
 int REGRESS_fn_bOtherGroup(unsigned int ulAddress)
 {
-    unsigned int ulOwn = REGRESS_fn_ulNetAddress();
+    unsigned int ulNet = SDL_Swap32BE(ulAddress) >> 8, ulOwn = SDL_Swap32BE(REGRESS_fn_ulNetAddress()) >> 8;
 
-    return ulOwn != 0 && (ulAddress & 0xFFFFFF) != 0x7F && (ulAddress & 0xFFFFFF) != (ulOwn & 0xFFFFFF);
+    return ulOwn != 0 && ulNet != 0x7F0000 && ulNet != ulOwn;
 }
 
 int REGRESS_fn_bLine(void)

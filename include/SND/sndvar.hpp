@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include <string.h>
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "SND/sstring.hpp"
 #include "SND/sndcflowcontext.hpp"
 #include "SND/sndflow.hpp"
@@ -39,6 +40,7 @@ inline void WriteToFlow(CDestFlow &ro_Flow, unsigned int uiValue)
     {
         uiValue = ((uiValue & 0xFF0000) | (uiValue >> 16)) >> 8 | ((uiValue & 0xFF00) | (uiValue << 16)) << 8;
     }
+    FIL_fn_vConvertNumbers(&uiValue, 4, 1);
     ro_Flow.fv_uiWrite(&uiValue, 4, 1);
 }
 
@@ -46,6 +48,7 @@ inline void WriteToFlow(CDestFlow &ro_Flow, int iValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
         iValue = SwapSigned(iValue);
+    FIL_fn_vConvertNumbers(&iValue, 4, 1);
     ro_Flow.fv_uiWrite(&iValue, 4, 1);
 }
 
@@ -53,6 +56,7 @@ inline void WriteToFlow(CDestFlow &ro_Flow, float fValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
         fValue = SwapFloat(fValue);
+    FIL_fn_vConvertNumbers(&fValue, 4, 1);
     ro_Flow.fv_uiWrite(&fValue, 4, 1);
 }
 
@@ -84,13 +88,14 @@ public:
 template <class T> inline void ReadFromFlow(CSrcFlow &ro_Flow, T &ro_Value)
 {
     ro_Flow.fv_uiRead(&ro_Value, sizeof(T), 1);
+    FIL_fn_vConvertNumbers(&ro_Value, sizeof(T), 1);
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, bool &rb_Value)
 {
     unsigned int uiValue;
 
-    ro_Flow.fv_uiRead(&uiValue, 4, 1);
+    ReadFromFlow(ro_Flow, uiValue);
     rb_Value = uiValue != 0;
 }
 

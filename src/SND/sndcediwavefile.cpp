@@ -90,6 +90,34 @@ void usnd::CEdiWaveFile::f_vReinit(void)
     fv_vFreeData();
 }
 
+/* what consists of 4-byte numbers */
+static unsigned int fs_uiReadNumbers(CSrcFlow &ro_Flow, void *pv_Data, unsigned int uiSize)
+{
+    unsigned int uiRead = ro_Flow.fv_uiRead(pv_Data, 1, uiSize);
+
+    FIL_fn_vConvertNumbers(pv_Data, 4, uiSize / 4);
+    return uiRead;
+}
+
+static void fs_vWriteNumbers(CDestFlow &ro_Flow, const void *pv_Data, unsigned int uiSize)
+{
+    for (unsigned int ui = 0; ui < uiSize / 4; ui++)
+        WriteToFlow(ro_Flow, ((const unsigned int *)pv_Data)[ui]);
+}
+
+static void fs_vConvertFormat(tdstWaveFormat *p_stFormat)
+{
+    FIL_fn_vConvertNumbers(&p_stFormat->m_uwFormat, 2, 2);
+    FIL_fn_vConvertNumbers(&p_stFormat->m_uiFrequency, 4, 2);
+    FIL_fn_vConvertNumbers(&p_stFormat->m_uwNbBlockBytes, 2, 2);
+}
+
+static void fs_vConvertText(tdstLabeledText *p_stText)
+{
+    FIL_fn_vConvertNumbers(&p_stText->m_uiCueId, 4, 3);
+    FIL_fn_vConvertNumbers(&p_stText->m_uwCountry, 2, 4);
+}
+
 /* 0x00487D80 */
 static char gs_szCueText[256];
 
@@ -101,7 +129,7 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 
     f_vReinit();
     m_oMarkers.clear();
-    ro_Flow.fv_uiRead(&st_Header, sizeof(st_Header), 1);
+    fs_uiReadNumbers(ro_Flow, &st_Header, sizeof(st_Header));
     if (st_Header.m_uiId != 'FFIR')
         return false;
     if (st_Header.m_uiType != 'EVAW')
@@ -109,13 +137,14 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
     uiPos = 4;
     while (uiPos < st_Header.m_iSize)
     {
-        uiPos += ro_Flow.fv_uiRead(&st_Chunk, 1, sizeof(st_Chunk));
+        uiPos += fs_uiReadNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
         switch (st_Chunk.m_uiId)
         {
         case ' tmf':
             m_iFormatSize = st_Chunk.m_iSize;
             m_p_stFormat = (tdstWaveFormat *)usnd_malloc(m_iFormatSize);
             ro_Flow.fv_uiRead(m_p_stFormat, m_iFormatSize, 1);
+            fs_vConvertFormat(m_p_stFormat);
             uiPos += st_Chunk.m_iSize;
             uiPos += f_uiReadPaddingBytes(ro_Flow);
             break;
@@ -127,22 +156,22 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
             uiPos += f_uiReadPaddingBytes(ro_Flow);
             break;
         case 'xtad':
-            uiPos += ro_Flow.fv_uiRead(&m_uiSize, 1, sizeof(m_uiSize));
-            uiPos += ro_Flow.fv_uiRead(&m_uiDataPos, 1, sizeof(m_uiDataPos));
+            uiPos += fs_uiReadNumbers(ro_Flow, &m_uiSize, sizeof(m_uiSize));
+            uiPos += fs_uiReadNumbers(ro_Flow, &m_uiDataPos, sizeof(m_uiDataPos));
             break;
         case ' euc':
         {
-            uiPos += ro_Flow.fv_uiRead(&m_iNbCues, 1, sizeof(m_iNbCues));
+            uiPos += fs_uiReadNumbers(ro_Flow, &m_iNbCues, sizeof(m_iNbCues));
             m_poCues = new CCueDescriptor[m_iNbCues];
             for (int i = 0; i < m_iNbCues; i++)
-                uiPos += ro_Flow.fv_uiRead(&m_poCues[i].m_stCue, 1, sizeof(tdstCuePoint));
+                uiPos += fs_uiReadNumbers(ro_Flow, &m_poCues[i].m_stCue, sizeof(tdstCuePoint));
             break;
         }
         case 'TSIL':
         {
             unsigned int uiType;
 
-            uiPos += ro_Flow.fv_uiRead(&uiType, 1, sizeof(uiType));
+            uiPos += fs_uiReadNumbers(ro_Flow, &uiType, sizeof(uiType));
             break;
         }
         case 'txtl':
@@ -150,6 +179,7 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
             tdstLabeledText *p_stText = new tdstLabeledText;
 
             uiPos += ro_Flow.fv_uiRead(p_stText, 1, sizeof(tdstLabeledText));
+            fs_vConvertText(p_stText);
             m_poCues[p_stText->m_uiCueId - 1].m_p_stText = p_stText;
             break;
         }
@@ -157,7 +187,7 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
         {
             unsigned int uiCueId;
 
-            uiPos += ro_Flow.fv_uiRead(&uiCueId, 1, sizeof(uiCueId));
+            uiPos += fs_uiReadNumbers(ro_Flow, &uiCueId, sizeof(uiCueId));
 
             CCueDescriptor &ro_Cue = m_poCues[uiCueId - 1];
 
@@ -194,25 +224,27 @@ void usnd::CEdiWaveFile::fv_vWriteToFlow(CDestFlow &ro_Flow)
     if (st_Header.m_iSize % 2)
         st_Header.m_iSize++;
     st_Header.m_uiType = 'EVAW';
-    ro_Flow.fv_uiWrite(&st_Header, sizeof(st_Header), 1);
+    fs_vWriteNumbers(ro_Flow, &st_Header, sizeof(st_Header));
     st_Chunk.m_uiId = ' tmf';
     st_Chunk.m_iSize = m_iFormatSize;
-    ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
+    fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
+    fs_vConvertFormat(m_p_stFormat);
     ro_Flow.fv_uiWrite(m_p_stFormat, m_iFormatSize, 1);
+    fs_vConvertFormat(m_p_stFormat);
     if (m_pvData)
     {
         st_Chunk.m_uiId = 'atad';
         st_Chunk.m_iSize = m_uiSize;
-        ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
+        fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
         ro_Flow.fv_uiWrite(m_pvData, m_uiSize, 1);
     }
     else
     {
         st_Chunk.m_uiId = 'xtad';
         st_Chunk.m_iSize = 8;
-        ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
-        ro_Flow.fv_uiWrite(&m_uiSize, sizeof(m_uiSize), 1);
-        ro_Flow.fv_uiWrite(&m_uiDataPos, sizeof(m_uiDataPos), 1);
+        fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
+        fs_vWriteNumbers(ro_Flow, &m_uiSize, sizeof(m_uiSize));
+        fs_vWriteNumbers(ro_Flow, &m_uiDataPos, sizeof(m_uiDataPos));
     }
     if (m_poCues)
         f_vWriteMarkerInfo(ro_Flow);
@@ -228,15 +260,15 @@ void usnd::CEdiWaveFile::f_vWriteMarkerInfo(CDestFlow &ro_Flow)
 
         st_Chunk.m_uiId = ' euc';
         st_Chunk.m_iSize = m_iNbCues * sizeof(tdstCuePoint) + 4;
-        ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
-        ro_Flow.fv_uiWrite(&m_iNbCues, sizeof(m_iNbCues), 1);
+        fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
+        fs_vWriteNumbers(ro_Flow, &m_iNbCues, sizeof(m_iNbCues));
         for (i = 0; i < m_iNbCues; i++)
-            ro_Flow.fv_uiWrite(&m_poCues[i].m_stCue, sizeof(tdstCuePoint), 1);
+            fs_vWriteNumbers(ro_Flow, &m_poCues[i].m_stCue, sizeof(tdstCuePoint));
         st_Chunk.m_iSize = f_uiGetMarkerInfoSize(false);
         st_Chunk.m_uiId = 'TSIL';
-        ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
+        fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
         st_Chunk.m_uiId = 'ltda';
-        ro_Flow.fv_uiWrite(&st_Chunk.m_uiId, sizeof(st_Chunk.m_uiId), 1);
+        fs_vWriteNumbers(ro_Flow, &st_Chunk.m_uiId, sizeof(st_Chunk.m_uiId));
         for (i = 0; i < m_iNbCues; i++)
         {
             CCueDescriptor &ro_Cue = m_poCues[i];
@@ -245,8 +277,10 @@ void usnd::CEdiWaveFile::f_vWriteMarkerInfo(CDestFlow &ro_Flow)
             {
                 st_Chunk.m_iSize = sizeof(tdstLabeledText);
                 st_Chunk.m_uiId = 'txtl';
-                ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
+                fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
+                fs_vConvertText(ro_Cue.m_p_stText);
                 ro_Flow.fv_uiWrite(ro_Cue.m_p_stText, sizeof(tdstLabeledText), 1);
+                fs_vConvertText(ro_Cue.m_p_stText);
             }
         }
         for (i = 0; i < m_iNbCues; i++)
@@ -255,15 +289,15 @@ void usnd::CEdiWaveFile::f_vWriteMarkerInfo(CDestFlow &ro_Flow)
 
             st_Chunk.m_iSize = ro_Cue.m_oLabel.size() + 5;
             st_Chunk.m_uiId = 'lbal';
-            ro_Flow.fv_uiWrite(&st_Chunk, sizeof(st_Chunk), 1);
+            fs_vWriteNumbers(ro_Flow, &st_Chunk, sizeof(st_Chunk));
             st_Chunk.m_uiId = i + 1;
-            ro_Flow.fv_uiWrite(&st_Chunk.m_uiId, sizeof(st_Chunk.m_uiId), 1);
+            fs_vWriteNumbers(ro_Flow, &st_Chunk.m_uiId, sizeof(st_Chunk.m_uiId));
             ro_Flow.fv_uiWrite(ro_Cue.m_oLabel.c_str(), ro_Cue.m_oLabel.size() + 1, 1);
             if (st_Chunk.m_iSize % 2)
-                ro_Flow.fv_uiWrite(&st_Chunk.m_uiId, 1, 1);
+                WriteToFlow(ro_Flow, (char)st_Chunk.m_uiId);
         }
         if (st_Chunk.m_iSize % 2)
-            ro_Flow.fv_uiWrite(&st_Chunk.m_uiId, 1, 1);
+            WriteToFlow(ro_Flow, (char)st_Chunk.m_uiId);
     }
 }
 

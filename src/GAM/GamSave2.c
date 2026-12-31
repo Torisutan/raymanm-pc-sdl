@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "GAM/Edition.h"
 #include "TMR/Specif/SDL_Timer.h"
 #include "AI/GSParam.h"
@@ -548,8 +549,9 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
             strcpy(SAV2_g_stList.stListHeader.szSaveName, p_szSaveName);
             SAV2_g_stList.stListHeader.ulDate = (stTime.lYear * 12 + stTime.lMonth) * 31 + stTime.lDay;
             SAV2_g_stList.stListHeader.ulTime = ((stTime.lHour * 60 + stTime.lMinute) * 60 + stTime.lSecond) * 1000 + stTime.lMillisecond;
-            fwrite(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader), 1, hFile);
-            fwrite(&g_stGameOptions, sizeof(tdstGameOptions), 1, hFile);
+            fwrite(SAV2_g_stList.stListHeader.szSaveName, 1, sizeof(SAV2_g_stList.stListHeader.szSaveName), hFile);
+            FIL_fn_vWriteNumbers(&SAV2_g_stList.stListHeader.ulDate, 4, 2, hFile);
+            FIL_fn_vWriteNumbers(&g_stGameOptions, 4, sizeof(tdstGameOptions) / 4, hFile);
 
             for (p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn; p_stElement != NULL; p_stElement = p_stElement->hNextBrotherDyn)
             {
@@ -568,16 +570,16 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
                     fwrite(&p_stElement->uData.u8Data, 1, 1, hFile);
                     break;
                 case SAV2_eU16:
-                    fwrite(&p_stElement->uData.u16Data, 2, 1, hFile);
+                    FIL_fn_vWriteNumbers(&p_stElement->uData.u16Data, 2, 1, hFile);
                     break;
                 case SAV2_eU32:
-                    fwrite(&p_stElement->uData.u32Data, 4, 1, hFile);
+                    FIL_fn_vWriteNumbers(&p_stElement->uData.u32Data, 4, 1, hFile);
                     break;
                 case SAV2_eFloat:
-                    fwrite(&p_stElement->uData.fFloat, 4, 1, hFile);
+                    FIL_fn_vWriteNumbers(&p_stElement->uData.fFloat, 4, 1, hFile);
                     break;
                 case SAV2_eVector:
-                    fwrite(p_stElement->uData.p_stVector, sizeof(MTH3D_tdstVector), 1, hFile);
+                    FIL_fn_vWriteNumbers(p_stElement->uData.p_stVector, 4, 3, hFile);
                     break;
                 case SAV2_eString:
                     ucElementNumber = (unsigned char)(strlen(p_stElement->uData.p_szString) + 1);
@@ -594,18 +596,18 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
                     fwrite(p_stElement->uData.p_vArray, 1, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eU16:
-                    fwrite(p_stElement->uData.p_vArray, 2, p_stElement->ucNumberOfData, hFile);
+                    FIL_fn_vWriteNumbers(p_stElement->uData.p_vArray, 2, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eU32:
-                    fwrite(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    FIL_fn_vWriteNumbers(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eFloat:
-                    fwrite(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    FIL_fn_vWriteNumbers(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eVector:
                     for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
                     {
-                        fwrite(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8], sizeof(MTH3D_tdstVector), p_stElement->ucNumberOfData, hFile);
+                        FIL_fn_vWriteNumbers(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8], 4, 3, hFile);
                     }
                     break;
                 case SAV2_eString:
@@ -643,7 +645,8 @@ unsigned char SAV2_fn_bReadHeader(char* p_szSaveName, SAV2_tdstHeader* p_stHeade
     hFile = FIL_fn_p_stOpenFile(szPath, "rb");
     if (hFile != NULL)
     {
-        fread(p_stHeader, sizeof(SAV2_tdstHeader), 1, hFile);
+        fread(p_stHeader->szSaveName, 1, sizeof(p_stHeader->szSaveName), hFile);
+        FIL_fn_ulReadNumbers(&p_stHeader->ulDate, 4, 2, hFile);
         fclose(hFile);
         return 1;
     }
@@ -670,8 +673,9 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
     if (hFile != NULL)
     {
         SAV2_fn_vDeleteSavedElements();
-        fread(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader), 1, hFile);
-        fread(&g_stGameOptions, sizeof(tdstGameOptions), 1, hFile);
+        fread(SAV2_g_stList.stListHeader.szSaveName, 1, sizeof(SAV2_g_stList.stListHeader.szSaveName), hFile);
+        FIL_fn_ulReadNumbers(&SAV2_g_stList.stListHeader.ulDate, 4, 2, hFile);
+        FIL_fn_ulReadNumbers(&g_stGameOptions, 4, sizeof(tdstGameOptions) / 4, hFile);
         fread(&ucElementNumber, 1, 1, hFile);
         while (ucElementNumber != 0)
         {
@@ -688,17 +692,17 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
                     fread(&p_stElement->uData.u8Data, 1, 1, hFile);
                     break;
                 case SAV2_eU16:
-                    fread(&p_stElement->uData.u16Data, 2, 1, hFile);
+                    FIL_fn_ulReadNumbers(&p_stElement->uData.u16Data, 2, 1, hFile);
                     break;
                 case SAV2_eU32:
-                    fread(&p_stElement->uData.u32Data, 4, 1, hFile);
+                    FIL_fn_ulReadNumbers(&p_stElement->uData.u32Data, 4, 1, hFile);
                     break;
                 case SAV2_eFloat:
-                    fread(&p_stElement->uData.fFloat, 4, 1, hFile);
+                    FIL_fn_ulReadNumbers(&p_stElement->uData.fFloat, 4, 1, hFile);
                     break;
                 case SAV2_eVector:
                     p_stElement->uData.p_stVector = (MTH3D_tdstVector*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector));
-                    fread(p_stElement->uData.p_stVector, sizeof(MTH3D_tdstVector), 1, hFile);
+                    FIL_fn_ulReadNumbers(p_stElement->uData.p_stVector, 4, 3, hFile);
                     break;
                 case SAV2_eString:
                     fread(&ucElementNumber, 1, 1, hFile);
@@ -715,19 +719,19 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
                     fread(p_stElement->uData.p_vArray, 1, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eU16:
-                    fread(p_stElement->uData.p_vArray, 2, p_stElement->ucNumberOfData, hFile);
+                    FIL_fn_ulReadNumbers(p_stElement->uData.p_vArray, 2, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eU32:
-                    fread(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    FIL_fn_ulReadNumbers(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eFloat:
-                    fread(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    FIL_fn_ulReadNumbers(p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
                     break;
                 case SAV2_eVector:
                     for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
                     {
                         ((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8] = (MTH3D_tdstVector*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector));
-                        fread(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8], sizeof(MTH3D_tdstVector), p_stElement->ucNumberOfData, hFile);
+                        FIL_fn_ulReadNumbers(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8], 4, 3, hFile);
                     }
                     break;
                 case SAV2_eString:

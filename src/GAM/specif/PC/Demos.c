@@ -1,3 +1,4 @@
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/MainChar.h"
@@ -139,6 +140,7 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompresse
     memset(_p_stCompressedTransform, 0, 42);
     p_coef = _p_stCompressedTransform->a_sCoef;
     memcpy(&_p_stCompressedTransform->uwType, gp_DEMO_CurrentPosInMemory, 2);
+    FIL_fn_vConvertNumbers(&_p_stCompressedTransform->uwType, 2, 1);
     gp_DEMO_CurrentPosInMemory += 2;
     switch (_p_stCompressedTransform->uwType)
     {
@@ -162,21 +164,26 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompresse
         p_coef[5] = 0x3C00;
         p_coef[0] = 0x3C00;
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(&_p_stCompressedTransform->a_sCoef[12], 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         break;
     case 3:
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(&_p_stCompressedTransform->a_sCoef[12], 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
         memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(p_coef, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         p_coef[0] = p_coef[5] = p_coef[10] = p_coef[15] = p_coef[16] = p_coef[17] = p_coef[18] = p_coef[19] = p_coef[0];
         break;
     case 4:
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(&_p_stCompressedTransform->a_sCoef[12], 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
         memcpy(&p_coef[16], gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(&p_coef[16], 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         p_coef[0] = p_coef[16];
         p_coef[5] = p_coef[17];
@@ -188,9 +195,11 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompresse
         MTH4D_tdstVector *p_stVector;
         double xTemp;
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(&_p_stCompressedTransform->a_sCoef[12], 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
         memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 8);
+        FIL_fn_vConvertNumbers(p_coef, 2, 4);
         gp_DEMO_CurrentPosInMemory += 8;
         MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
         p_coef = _p_stCompressedTransform->a_sCoef;
@@ -235,11 +244,14 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompresse
         MTH4D_tdstVector *p_stVector;
         double xTemp;
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(&_p_stCompressedTransform->a_sCoef[12], 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
         memcpy(&_p_stCompressedTransform->a_sCoef[16], gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&_p_stCompressedTransform->a_sCoef[16], 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 8);
+        FIL_fn_vConvertNumbers(p_coef, 2, 4);
         gp_DEMO_CurrentPosInMemory += 8;
         MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
         xScale = fn_fUncompressNumber(_p_stCompressedTransform->a_sCoef[16]);
@@ -284,10 +296,12 @@ void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompresse
     }
     case 7:
         memcpy(_p_stCompressedTransform, gp_DEMO_CurrentPosInMemory, 42);
+        FIL_fn_vConvertNumbers(_p_stCompressedTransform, 2, 21);
         gp_DEMO_CurrentPosInMemory += 42;
         break;
     case 8:
         memcpy(_p_stCompressedTransform, gp_DEMO_CurrentPosInMemory, 42);
+        FIL_fn_vConvertNumbers(_p_stCompressedTransform, 2, 21);
         gp_DEMO_CurrentPosInMemory += 42;
         break;
     }
@@ -340,8 +354,8 @@ void DEMO_fn_vAskToLoadDemo(char *szDemoName)
     p_stFile = FIL_fn_p_stOpenFile(szDemoName, "rb");
     if (p_stFile == NULL)
         fn_vFileNotFound(szDemoName);
-    fread(&gl_DEMO_NumberOfFrames, 4, 1, p_stFile);
-    fread(&ulSize, 4, 1, p_stFile);
+    FIL_fn_ulReadNumbers(&gl_DEMO_NumberOfFrames, 4, 1, p_stFile);
+    FIL_fn_ulReadNumbers(&ulSize, 4, 1, p_stFile);
     fread(gp_DEMO_AllocatedMemory, ulSize, 1, p_stFile);
     fclose(p_stFile);
 }
@@ -373,6 +387,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     if (g_DEMO_KeybTest != 2)
         return;
     memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+    FIL_fn_vConvertNumbers(&Demo_Flag, 2, 1);
     gp_DEMO_CurrentPosInMemory += 2;
     Demo_Flag &= 0x7FFF;
     switch (Demo_Flag)
@@ -396,6 +411,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
@@ -424,6 +440,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
@@ -460,12 +477,14 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         if (g_iNbMoveModule >= 20)
             g_iNbMoveModule--;
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
         if (Demo_Flag == 8)
         {
             memcpy(&stTranslationVector, gp_DEMO_CurrentPosInMemory, 12);
+            FIL_fn_vConvertNumbers(&stTranslationVector, 4, 3);
             gp_DEMO_CurrentPosInMemory += 12;
         }
         else if (Demo_Flag == 26)
@@ -484,17 +503,22 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         void *hVisualMaterial;
 
         memcpy(&uwShort, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&uwShort, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         PartType = uwShort;
         memcpy(a3_fCompressedVector, gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(a3_fCompressedVector, 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         MTH3D_M_vSetVectorElements(&stPosition, fn_fUncompressNumber(a3_fCompressedVector[0]), fn_fUncompressNumber(a3_fCompressedVector[1]), fn_fUncompressNumber(a3_fCompressedVector[2]));
         memcpy(a3_fCompressedVector, gp_DEMO_CurrentPosInMemory, 6);
+        FIL_fn_vConvertNumbers(a3_fCompressedVector, 2, 3);
         gp_DEMO_CurrentPosInMemory += 6;
         MTH3D_M_vSetVectorElements(&stDirection, fn_fUncompressNumber(a3_fCompressedVector[0]), fn_fUncompressNumber(a3_fCompressedVector[1]), fn_fUncompressNumber(a3_fCompressedVector[2]));
         memcpy(&uwMaterialIndex, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&uwMaterialIndex, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&uwShort, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&uwShort, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         xParameter = fn_fUncompressNumber(uwShort);
         hVisualMaterial = fn_hGetVisualMaterialFromIndex(uwMaterialIndex);
@@ -520,10 +544,13 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&lSoundObjetType, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&lSoundObjetType, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&uRefEvt, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&uRefEvt, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         uRefEvt.pstPtr = SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
         if (wSO_Number == -1)
@@ -553,34 +580,44 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         {
         case 1:
             memcpy(&l1, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&l1, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&l2, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&l2, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&l3, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&l3, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             GLI_fn_SinusEffect_vSetFreq(l1, l2, l3);
             GLI_fn_SinusEffect_vSetFreqRLI(l1, l2, l3);
             break;
         case 2:
             memcpy(&stV, gp_DEMO_CurrentPosInMemory, 12);
+            FIL_fn_vConvertNumbers(&stV, 4, 3);
             gp_DEMO_CurrentPosInMemory += 12;
             GLI_fn_SinusEffect_vSetAmplitude(&stV);
             break;
         case 3:
             memcpy(&x1, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&x1, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&x2, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&x2, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&x3, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&x3, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             GLI_vSetSinusEffectOnRLIAmp(x1, x2, x3);
             break;
         case 4:
             memcpy(&x1, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&x1, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&x2, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&x2, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&x3, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&x3, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             GLI_vSetSinusEffectOnRLIBase(x1, x2, x3);
             break;
@@ -608,8 +645,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ulFlagId, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&ulFlagId, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&ucSet, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
@@ -631,8 +670,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&lDrawMask, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&lDrawMask, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
         p_stListElement->hCharacterSupObject->lDrawModeMask = lDrawMask;
@@ -649,11 +690,14 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
         memcpy(&uwModuleBlockId, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&uwModuleBlockId, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ulOffset, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&ulOffset, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable = (tdxHandleToObjectsTablesList)((char *)Mmg_fn_p_vGiveTheBeginingAddress(uwModuleBlockId) + ulOffset);
         break;
@@ -674,16 +718,21 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         p_szString = NULL;
         hText = -1;
         memcpy(&NumeroVp, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&NumeroVp, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&iStringNumber, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&stPosition, gp_DEMO_CurrentPosInMemory, 12);
+        FIL_fn_vConvertNumbers(&stPosition, 4, 3);
         gp_DEMO_CurrentPosInMemory += 12;
         memcpy(&xParameter, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&xParameter, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         if (Demo_Flag == 27)
         {
             memcpy(&ulStringLen, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&ulStringLen, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             p_szString = gp_DEMO_CurrentPosInMemory;
             gp_DEMO_CurrentPosInMemory += ulStringLen;
@@ -691,14 +740,17 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         else if (Demo_Flag == 16)
         {
             memcpy(&hText, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&hText, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             p_szString = FON_fn_szGetTextPointerForHandle(hText);
         }
         else if (Demo_Flag == 28)
         {
             memcpy(&hText, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&hText, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&ulStringLen, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&ulStringLen, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             szTableString = gp_DEMO_CurrentPosInMemory;
             gp_DEMO_CurrentPosInMemory += ulStringLen;
@@ -717,12 +769,16 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned int ulBlue;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&iStringNumber, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&ulRed, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&ulRed, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&ulGreen, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&ulGreen, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&ulBlue, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&ulBlue, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         TXT_vSetColor(iStringNumber, ulRed, ulGreen, ulBlue);
         break;
@@ -733,8 +789,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned int ulTransparence;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&iStringNumber, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&ulTransparence, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&ulTransparence, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         TXT_vSetTransparence(iStringNumber, ulTransparence);
         break;
@@ -744,6 +802,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int iStringNumber;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&iStringNumber, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         TXT_vDoFadeIn(iStringNumber);
         break;
@@ -753,6 +812,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int iStringNumber;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&iStringNumber, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         TXT_vDoFadeOut(iStringNumber);
         break;
@@ -763,8 +823,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int bFrameMode;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&iStringNumber, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&bFrameMode, gp_DEMO_CurrentPosInMemory, 4);
+        FIL_fn_vConvertNumbers(&bFrameMode, 4, 1);
         gp_DEMO_CurrentPosInMemory += 4;
         TXT_vSetFrameMode(iStringNumber, bFrameMode);
         break;
@@ -778,8 +840,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&stColor, gp_DEMO_CurrentPosInMemory, 16);
+        FIL_fn_vConvertNumbers(&stColor, 4, 4);
         gp_DEMO_CurrentPosInMemory += 16;
         LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
         h_MSLight = M_GetEngineObject(p_stListElement->hCharacterSupObject)->h_MSLight;
@@ -795,8 +859,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&bOnOff, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&bOnOff, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
         h_MSLight = M_GetEngineObject(p_stListElement->hCharacterSupObject)->h_MSLight;
@@ -815,10 +881,13 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&bLocal, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&bLocal, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&bOnlyLocal, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&bOnlyLocal, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
         p_SuperObjPersoTreated = p_stListElement->hCharacterSupObject;
@@ -858,8 +927,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&stTranslationVector, gp_DEMO_CurrentPosInMemory, 12);
+        FIL_fn_vConvertNumbers(&stTranslationVector, 4, 3);
         gp_DEMO_CurrentPosInMemory += 12;
         LST2_M_StaticGetNthBrother(g_hDemoSOList->hFirstElementSLk, p_stListElement, wSO_Number, i);
         fn_v_TranslateOneSpoImmediateTeleportation(p_stListElement->hCharacterSupObject, &stTranslationVector);
@@ -885,8 +956,10 @@ void DEMO_fn_vReadAndChangeActivationDesactivation(HIE_tdstSuperObject *hSO)
     if (g_DEMO_KeybTest == 2)
     {
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&Demo_Flag, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         p_stObj = (tdstEngineObject *)hSO->hLinkedObject.p_stCharacter;
         if ((Demo_Flag & 0x100) == 0x100)
@@ -935,16 +1008,21 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdstSuperObject *hSO)
     if (g_DEMO_KeybTest == 2)
     {
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&Demo_Flag, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&wAlwaysNumber, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wAlwaysNumber, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         if ((Demo_Flag & 0x100) == 0x100)
         {
             memcpy(&otObjectModelType, gp_DEMO_CurrentPosInMemory, 4);
+            FIL_fn_vConvertNumbers(&otObjectModelType, 4, 1);
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&stTempVector, gp_DEMO_CurrentPosInMemory, 12);
+            FIL_fn_vConvertNumbers(&stTempVector, 4, 3);
             gp_DEMO_CurrentPosInMemory += 12;
             printf("activate\n");
             POS_fn_vSetTranslationVector(&p_stPosMatrix, &stTempVector);
@@ -985,6 +1063,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         p_stListElement = DEMO_p_stFindSO(hSO);
         hMatrix = hSO->hLocalMatrix;
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&Demo_Flag, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         if ((Demo_Flag & 0x2000) == 0x2000)
         {
@@ -995,11 +1074,13 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         else
         {
             memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+            FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
             gp_DEMO_CurrentPosInMemory += 2;
         }
         if ((Demo_Flag & 1) == 1)
         {
             memcpy(&uwDelta, gp_DEMO_CurrentPosInMemory, 2);
+            FIL_fn_vConvertNumbers(&uwDelta, 2, 1);
             gp_DEMO_CurrentPosInMemory += 2;
             g_ulDEMO_ElapsedDemoTimerCount += uwDelta;
             gl_DEMO_CurrentFrame++;
@@ -1007,6 +1088,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         if ((Demo_Flag & 0x10) == 0x10)
         {
             memcpy(&p_stListElement->_stTrs, gp_DEMO_CurrentPosInMemory, 12);
+            FIL_fn_vConvertNumbers(&p_stListElement->_stTrs, 4, 3);
             gp_DEMO_CurrentPosInMemory += 12;
             POS_fn_vSetTranslationVector(hMatrix, &p_stListElement->_stTrs);
         }
@@ -1020,6 +1102,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         if ((Demo_Flag & 0x40) == 0x40)
         {
             memcpy(&stTranslation, gp_DEMO_CurrentPosInMemory, 12);
+            FIL_fn_vConvertNumbers(&stTranslation, 4, 3);
             gp_DEMO_CurrentPosInMemory += 12;
             fn_vDemoReadCompressedTransform(&stCompressedTransform);
             memcpy(&p_stListElement->stCompressedTransform, &stCompressedTransform, 42);
@@ -1040,6 +1123,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         if ((Demo_Flag & 2) == 2)
         {
             memcpy(&wStateNumber, gp_DEMO_CurrentPosInMemory, 2);
+            FIL_fn_vConvertNumbers(&wStateNumber, 2, 1);
             gp_DEMO_CurrentPosInMemory += 2;
             p_stListElement->wStateNumber = wStateNumber;
         }
@@ -1048,6 +1132,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdstSuperObject *hSO)
         if ((Demo_Flag & 4) == 4)
         {
             memcpy(&uwForcedFrame, gp_DEMO_CurrentPosInMemory, 2);
+            FIL_fn_vConvertNumbers(&uwForcedFrame, 2, 1);
             gp_DEMO_CurrentPosInMemory += 2;
             p_stListElement->uwCurrentFrame = uwForcedFrame;
         }
@@ -1131,15 +1216,18 @@ static __inline void DEMO_fn_vMoveModuleDelayedHandling(void)
     {
         gp_DEMO_CurrentPosInMemory = g_aRemindedMoveModule[ii];
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&Demo_Flag, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         Demo_Flag &= 0x7FFF;
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        FIL_fn_vConvertNumbers(&wSO_Number, 2, 1);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
         if (Demo_Flag == 8)
         {
             memcpy(&stTranslationVector, gp_DEMO_CurrentPosInMemory, 12);
+            FIL_fn_vConvertNumbers(&stTranslationVector, 4, 3);
             gp_DEMO_CurrentPosInMemory += 12;
         }
         else if (Demo_Flag == 0x1A)
@@ -1198,6 +1286,7 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
         do
         {
             memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+            FIL_fn_vConvertNumbers(&Demo_Flag, 2, 1);
             if ((Demo_Flag & 0x8000) == 0x8000)
                 DEMO_fn_vReadAndTreatAllExtendedFlag(Demo_Flag);
             else
@@ -1208,7 +1297,10 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
                     wCurrentSO_Number = ucCurrentSO_Number;
                 }
                 else
+                {
                     memcpy(&wCurrentSO_Number, gp_DEMO_CurrentPosInMemory + 2, 2);
+                    FIL_fn_vConvertNumbers(&wCurrentSO_Number, 2, 1);
+                }
                 if (wCurrentSO_Number < 0x4000)
                     bSuperimposedSO = FALSE;
                 else

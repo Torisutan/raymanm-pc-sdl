@@ -234,7 +234,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] Windows x64 (clang, MSVC), Linux x86_64 (gcc), ARM64 Linux (clang, on the Raspberry Pi)
   - [ ] macOS
 - [x] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
-- [ ] the loader and the save files also convert the byte order (Wii)
+- [x] the loader and the save files also convert the byte order (Wii); the colours in the renderer come with the renderer of the system (Phase 9)
 
 ### Phase 7: player features
 - [ ] renderer, step 2 (before the consoles): the elements' vertices stay on the graphics card in place of a copy every frame; same pictures
@@ -259,8 +259,13 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 - **64-bit:** Windows x64 and Linux x86_64 give the baseline's lines in every scenario and level of both games, the Raspberry Pi in the
   scenarios of Rayman M; so do LAN games between a 32-bit and a 64-bit build, either as the host. In memory the structures have true pointers,
-  the files keep theirs of 4 bytes, and the loaders stand between. A save has the same form in both by its layout; not yet tried.
-- **Next:** Phase 6, byte order of the loader and the saves; macOS. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+  the files keep theirs of 4 bytes, and the loaders stand between. A save has the same bytes in both.
+- **Byte order:** files are little-endian and are turned where they are read or written (`FIL/Specif/PC_ByteOrder.h`): archives, pictures,
+  saves, demos, sound banks; the level loaders read by the byte anyway. The scripts write a value as 4 bytes and read it as 1 or 2, so
+  the narrow members of `tduGetSetParam` lie over the low bytes (`FIL_M_LowPart`). The whole game built for 32-bit big-endian PowerPC,
+  emulated and with an SDL_GPU that draws nothing, gives the baseline's lines in every scenario (LAN too) and every level of both games. What is drawn there has not been seen: the order
+  of the colours in textures and vertices belongs to the system's renderer.
+- **Next:** Phase 7; of Phase 6 only macOS is open, for want of a machine. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6

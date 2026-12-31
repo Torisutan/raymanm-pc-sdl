@@ -1,3 +1,4 @@
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "FIL/Specif/PC_MemFile.h"
 #include "FIL/Specif/PC_Picture.h"
 #include "GLI/Memory.h"
@@ -59,6 +60,7 @@ void FIL_fn_vSaveGF(char *p_szFileName, FIL_tdstGF *p_stGF)
     p_stFile = FIL_fn_p_stOpenFile(p_szFileName, "wb");
     if (p_stFile)
     {
+        FIL_fn_vConvertNumbers(&stGF.stHeader.ulFormat, 4, 3);
         fwrite(&stGF.stHeader, sizeof(stGF.stHeader), 1, p_stFile);
         if (p_stGF->ucBytesPerPixel == 1)
         {
@@ -169,6 +171,7 @@ void FIL_fn_vLoadGF(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
     if (stFile.p_vCurrent)
     {
         FIL_fn_ulReadMemFile(&stGF.stHeader, sizeof(stGF.stHeader), 1, &stFile);
+        FIL_fn_vConvertNumbers(&stGF.stHeader.ulFormat, 4, 3);
         if (stGF.stHeader.ulFormat == 0x613 || stGF.stHeader.ulFormat == 0x235 || stGF.stHeader.ulFormat == 0x115C || stGF.stHeader.ulFormat == 0x58)
         {
             p_stGF->ucNbLevels = stGF.stHeader.ucNbLevels;
@@ -239,6 +242,7 @@ void FIL_fn_vLoadGFFromConcatFile(FIL_tdxHandleToConcatFile hConcatFile, char *p
     if (hStream)
     {
         FIL_fn_lReadFileInConcatFile(&stGF.stHeader, sizeof(stGF.stHeader), 1, hStream);
+        FIL_fn_vConvertNumbers(&stGF.stHeader.ulFormat, 4, 3);
         p_stGF->ucNbLevels = stGF.stHeader.ucNbLevels;
         p_stGF->ucBytesPerPixel = stGF.stHeader.ucBpp;
         p_stGF->lWidth = stGF.stHeader.ulWidth;

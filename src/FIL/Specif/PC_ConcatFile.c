@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "GLI/Memory.h"
@@ -188,6 +189,7 @@ int fn_lCheckForFileinAVI(FILE *pFile,
         (strncmp(FIL_g_aucRiffHeaderScratch, "RIFF", 4) == 0) &&
         (strncmp(FIL_g_aucRiffTypeScratch, "AVI ", 4) == 0))
     {
+        FIL_fn_vConvertNumbers(&FIL_g_stRiffHeaderScratch.ulPayloadSize, 4, 1);
         lScanEnd = (int)(FIL_g_stRiffHeaderScratch.ulPayloadSize + 8);
         ucNameLength = 0;
         lPos = s_ftell(pFile);
@@ -195,6 +197,7 @@ int fn_lCheckForFileinAVI(FILE *pFile,
         {
             if (s_fread(FIL_g_aucRiffChunkScratch, 1, 8, pFile) != 8)
                 break;
+            FIL_fn_vConvertNumbers(&FIL_g_stRiffChunkScratch.ulChunkSize, 4, 1);
             if ((strncmp(FIL_g_aucRiffChunkScratch, szExtension, 4) == 0) &&
                 (s_fread(&ucNameLength, 1, 1, pFile) == 1) &&
                 (s_fread(szRecordName, 1, ucNameLength, pFile) == ucNameLength) &&
@@ -277,8 +280,8 @@ FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
     pFile = fn_p_stExtendedFopenForCNTinAVI(p_szFilename, &lSectionBase);
     if (pFile != NULL)
     {
-        s_fread(&ulNumberOfPath, 4, 1, pFile);
-        s_fread(&ulNumberOfFile, 4, 1, pFile);
+        FIL_fn_ulReadNumbers(&ulNumberOfPath, 4, 1, pFile);
+        FIL_fn_ulReadNumbers(&ulNumberOfFile, 4, 1, pFile);
         hConcatFile = FIL_fn_hCreateConcatFileHandle(ulNumberOfPath, ulNumberOfFile);
         s_fread(&hConcatFile->bUseXorCode,   1, 1, pFile);
         s_fread(&hConcatFile->bUseCheckSum,  1, 1, pFile);
@@ -288,7 +291,7 @@ FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
         ucComputedCheckSum = 0;
         for (i = 0; i < hConcatFile->ulNumberOfPath; i++)
         {
-            s_fread(&ulNameLen, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&ulNameLen, 4, 1, pFile);
             s_fread(szNameBuf, 1, ulNameLen, pFile);
             szNameBuf[ulNameLen] = '\0';
             if (hConcatFile->bUseXorCode || hConcatFile->bUseCheckSum)
@@ -314,8 +317,8 @@ FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
 
         for (i = 0; i < hConcatFile->ulNumberOfFile; i++)
         {
-            s_fread(&hConcatFile->d_stConcatFileElement[i].lPathNumber, 4, 1, pFile);
-            s_fread(&ulNameLen, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&hConcatFile->d_stConcatFileElement[i].lPathNumber, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&ulNameLen, 4, 1, pFile);
             s_fread(szNameBuf, 1, ulNameLen, pFile);
             szNameBuf[ulNameLen] = '\0';
             if (hConcatFile->bUseXorCode)
@@ -324,10 +327,10 @@ FIL_tdxHandleToConcatFile FIL_fn_vOpenConcatFile(char *p_szFilename)
                     szNameBuf[j] ^= hConcatFile->ucPathXorCode;
             }
             FIL_fn_bSetConcatFileElement(hConcatFile, i, szNameBuf);
-            s_fread(&hConcatFile->d_stConcatFileElement[i].ulXorCode,    4, 1, pFile);
-            s_fread(&hConcatFile->d_stConcatFileElement[i].ulCheckSum,   4, 1, pFile);
-            s_fread(&hConcatFile->d_stConcatFileElement[i].lOffset,      4, 1, pFile);
-            s_fread(&hConcatFile->d_stConcatFileElement[i].ulFileLength, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&hConcatFile->d_stConcatFileElement[i].ulXorCode, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&hConcatFile->d_stConcatFileElement[i].ulCheckSum, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&hConcatFile->d_stConcatFileElement[i].lOffset, 4, 1, pFile);
+            FIL_fn_ulReadNumbers(&hConcatFile->d_stConcatFileElement[i].ulFileLength, 4, 1, pFile);
             hConcatFile->d_stConcatFileElement[i].lOffset += lSectionBase;
         }
     }
@@ -461,6 +464,7 @@ unsigned int FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToF
 
     if (hHandleToFile->ulFileXorCode || hHandleToFile->ulFileCheckSum)
     {
+        FIL_fn_vConvertNumbers(hHandleToFile->p_ucCache, 4, ulBytesRead >> 2);
         for (ulIdx = 0; ulIdx < (ulBytesRead >> 2); ulIdx++)
         {
             if (hHandleToFile->ulFileXorCode)
@@ -468,6 +472,7 @@ unsigned int FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToF
             if (hHandleToFile->ulFileCheckSum)
                 hHandleToFile->ulCacheCheckSum += ((unsigned int *)hHandleToFile->p_ucCache)[ulIdx];
         }
+        FIL_fn_vConvertNumbers(hHandleToFile->p_ucCache, 4, ulBytesRead >> 2);
     }
     return ulBytesRead;
 }

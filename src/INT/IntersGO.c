@@ -197,8 +197,8 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( MTH3D_tdstVector *
 
 		for ( xNodeIndex = 0 ; xNodeIndex < xNumberOfSelectedNodes ; xNodeIndex++ )
 		{
-			xNbElements  = *((COL_tdxFaceIndexDouble*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
-			p_xListIndex = (COL_tdxFaceIndex*)(((COL_tdxFaceIndexDouble*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList)+1);
+			xNbElements  = COL_M_xGetNbFaceIndex(aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
+			p_xListIndex = COL_M_p_xGetFirstFaceIndex(aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
 
 			for ( xIndex = 0 ; xIndex < xNbElements ; xIndex++ )
 			{
@@ -706,8 +706,8 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
 
         for ( xNodeIndex = 0 ; xNodeIndex < xNumberOfSelectedNodes ; xNodeIndex++ )
         {
-            xNbElements  = *((COL_tdxFaceIndexDouble*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
-            p_xListIndex = (COL_tdxFaceIndex*)(((COL_tdxFaceIndexDouble*)aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList) + 1);
+            xNbElements  = COL_M_xGetNbFaceIndex(aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
+            p_xListIndex = COL_M_p_xGetFirstFaceIndex(aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
 
             for ( xIndex = 0 ; xIndex < xNbElements ; xIndex++ )
             {

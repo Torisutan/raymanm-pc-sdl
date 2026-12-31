@@ -1546,7 +1546,7 @@ void usnd::CProgInstrs::fs_vProgHandlerCall(CProgExecContext &ro_Context)
     ro_Context.m_uiCodePos += 2;
     fs_vReadObj(ro_Context, poObj);
 
-    int iOffset = fn_oGetValue<int>(&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos]);
+    int iOffset = fn_oGetCodeValue<int>(&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos]);
 
     ro_Context.m_uiCodePos += 4;
     if (poObj)
@@ -1794,9 +1794,9 @@ void usnd::CProgInstrs::fs_vPushTwoValues(CProgExecContext &ro_Context)
     int iValue1;
     int iValue2;
 
-    fn_vReadValue(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 2, iValue1);
+    iValue1 = fn_oGetCodeValue<int>(&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]);
     fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, iValue1);
-    fn_vReadValue(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 6, iValue2);
+    iValue2 = fn_oGetCodeValue<int>(&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 6]);
     fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, iValue2);
     ro_Context.m_uiStackPos += 8;
     ro_Context.m_uiCodePos += 10;

@@ -1,6 +1,7 @@
 #ifndef SND_SNDVALUE_HPP
 #define SND_SNDVALUE_HPP
 
+#include "FIL/Specif/PC_ByteOrder.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -41,6 +42,15 @@ template <class T> struct CProgValue<T *>
 template <class T> inline T fn_oGetValue(const void *p_vValue)
 {
     return CProgValue<T>::fs_oGet(p_vValue);
+}
+
+/* a number in the code of a program, which stays as the file has it */
+template <class T> inline T fn_oGetCodeValue(const void *p_vValue)
+{
+    T oValue = fn_oGetValue<T>(p_vValue);
+
+    FIL_fn_vConvertNumbers(&oValue, sizeof(T), 1);
+    return oValue;
 }
 
 template <class T> inline void fn_vSetValue(void *p_vValue, T oValue)

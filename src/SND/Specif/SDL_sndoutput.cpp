@@ -93,8 +93,8 @@ static void SDLCALL fn_vGiveSamples(void *pv_User, SDL_AudioStream *p_stStream, 
             }
             else
             {
-                a2_fOut[ui][0] = (double)((const short *)p_ucSample)[0] / 32768.0f * fLeft;
-                a2_fOut[ui][1] = (double)((const short *)p_ucSample)[uiRight] / 32768.0f * fRight;
+                a2_fOut[ui][0] = (double)(short)SDL_Swap16LE(((const short *)p_ucSample)[0]) / 32768.0f * fLeft;
+                a2_fOut[ui][1] = (double)(short)SDL_Swap16LE(((const short *)p_ucSample)[uiRight]) / 32768.0f * fRight;
             }
         }
         SDL_PutAudioStreamData(p_stStream, a2_fOut, uiNb * sizeof(a2_fOut[0]));

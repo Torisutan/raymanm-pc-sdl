@@ -62,8 +62,8 @@ public:
     void f_vCopyProgram(CProgExecContext &ro_Context);
     bool f_bSetWithoutStack(CProgramHdr &ro_Hdr);
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn);
-    unsigned short f_uwGetCode(void) { return fn_oGetValue<unsigned short>(&m_p_ucCode[m_uiCodePos]); }
-    int f_iGetOperand(void) { return fn_oGetValue<int>(&m_p_ucCode[m_uiCodePos + 2]); }
+    unsigned short f_uwGetCode(void) { return fn_oGetCodeValue<unsigned short>(&m_p_ucCode[m_uiCodePos]); }
+    int f_iGetOperand(void) { return fn_oGetCodeValue<int>(&m_p_ucCode[m_uiCodePos + 2]); }
     void f_vNextOperand(void) { m_uiCodePos += 6; }
     unsigned char *f_p_ucGetParams(void) { if (m_uiBasePos < m_uiStackSize) return &m_p_ucStack[m_uiBasePos]; return 0; }
     const tdpfn_poGetFn &m_ro_pfnGetFn;

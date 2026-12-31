@@ -24,9 +24,9 @@ void usnd::CIdObjInfo::f_vReadInfoFromFlow(CSrcFlow &ro_Flow)
 
     CSrcFlowHelper::fs_vRead(ro_Flow, m_oClassName);
     m_oId.f_vReadFromFlow(ro_Flow);
-    ro_Flow.fv_uiRead(&m_uiPos, sizeof(unsigned int), 1);
-    ro_Flow.fv_uiRead(&m_uiSize, sizeof(unsigned int), 1);
-    ro_Flow.fv_uiRead(&bLoadWithFile, sizeof(int), 1);
+    ReadFromFlow(ro_Flow, m_uiPos);
+    ReadFromFlow(ro_Flow, m_uiSize);
+    ReadFromFlow(ro_Flow, bLoadWithFile);
     m_bLoadWithFile = bLoadWithFile != 0;
     if (ms_uiLoadedVersion > 1)
         m_oRefs.f_vReadRefsFromFlow(ro_Flow);
@@ -50,7 +50,7 @@ void usnd::CIdObjRefs::f_vReadRefsFromFlow(CSrcFlow &ro_Flow)
     unsigned int ui_NbKeys;
     unsigned int i;
 
-    ro_Flow.fv_uiRead(&ui_Nb, sizeof(unsigned int), 1);
+    ReadFromFlow(ro_Flow, ui_Nb);
     for (i = 0; i < ui_Nb; i++)
     {
         CUUID o_Id;
@@ -58,7 +58,7 @@ void usnd::CIdObjRefs::f_vReadRefsFromFlow(CSrcFlow &ro_Flow)
         o_Id.f_vReadFromFlow(ro_Flow);
         m_oIds.insert(o_Id);
     }
-    ro_Flow.fv_uiRead(&ui_NbKeys, sizeof(unsigned int), 1);
+    ReadFromFlow(ro_Flow, ui_NbKeys);
 
     smultimap<unsigned int, CUUID, less<unsigned int> >::iterator o_End = m_oRefsByKey.end();
 
@@ -67,8 +67,8 @@ void usnd::CIdObjRefs::f_vReadRefsFromFlow(CSrcFlow &ro_Flow)
         unsigned int ui_Key = 0;
         unsigned int j;
 
-        ro_Flow.fv_uiRead(&ui_Key, sizeof(unsigned int), 1);
-        ro_Flow.fv_uiRead(&ui_Nb, sizeof(unsigned int), 1);
+        ReadFromFlow(ro_Flow, ui_Key);
+        ReadFromFlow(ro_Flow, ui_Nb);
         for (j = 0; j < ui_Nb; j++)
         {
             CUUID o_Id;

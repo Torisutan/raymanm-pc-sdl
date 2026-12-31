@@ -175,6 +175,19 @@ its place in the file: values equal, every pointer leads to what was loaded from
 bytes that no loader reads and pointers that nobody follows, and compares the sound events with the table of the file. All 30 levels take
 about two seconds. In a 64-bit build the structures differ from the file's: there every pointer of the file must be found in the object loaded.
 
+## Byte order of the files
+
+    RAYMANM_USER_DIR=build/run/order build/clang/ordertest [-v] FILE..
+
+`tests/ordertest.cpp` writes a save and reads it back, reads a picture, every 8th picture of each archive (`.cnt`) given, and loads each sound
+bank (`.hxd`) given and writes it again. It prints a hash of every result: the lines must be the same on every system. They are, for the
+9 archives and 117 banks of Rayman M, in the 32-bit and 64-bit builds of Windows, on 64-bit Linux and on emulated 32-bit big-endian PowerPC. `-v`
+gives a line for each object of a bank, to find the first that differs.
+
+The whole game runs so too (gcc for `powerpc-linux-gnu`, qemu's `qemu-ppc-static`, a static SDL without video and sound drivers): linked
+with functions of SDL_GPU that do nothing and an `avformat_open_input` that opens nothing, started by `regress.py` with the emulator in
+front of the program. The state hash takes numbers by their value, so the baseline is the same. A scenario takes half a minute to a minute and a half.
+
 ## Reference
 
 `build/ref/RaymanM.exe` and `.map`: the decompilation's VC6 test link at `57c9495`, frozen.

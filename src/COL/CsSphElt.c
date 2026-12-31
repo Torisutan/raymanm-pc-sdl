@@ -637,8 +637,8 @@ void COL_fn_vCollideStaticElementSpheresWithStaticOctree ( COL_tdstGVForCollisio
 
 		for ( xNodeIndex = 0 ; xNodeIndex < p_stGV->xNumberOfSelectedNodes ; xNodeIndex++ )
 		{
-			xNbElements  = *((COL_tdxFaceIndexDouble*)p_stGV->aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
-			p_xListIndex = (COL_tdxFaceIndex*)(((COL_tdxFaceIndexDouble*)p_stGV->aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList)+1);
+			xNbElements  = COL_M_xGetNbFaceIndex(p_stGV->aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
+			p_xListIndex = COL_M_p_xGetFirstFaceIndex(p_stGV->aDEF_pstSelectedNode[xNodeIndex]->d_xFaceIndexList);
 
 			for (xIndex = 0 ; xIndex < xNbElements ; xIndex++)
 			{

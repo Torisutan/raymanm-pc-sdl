@@ -151,6 +151,7 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         o_Id.f_vReadFromFlow(ro_Flow);
         f_vAddReferencedRes(o_Id);
     }
+    FIL_fn_vConvertNumbers(m_p_ucData + m_oHdr.m_uiHandlersPos, 4, m_oHdr.m_uiHandlersSize / 4);
     m_oHdr.f_vInitHandlers(m_p_ucData);
 }
 
@@ -192,12 +193,14 @@ void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 
     if (uiSize)
     {
+        FIL_fn_vConvertNumbers(m_p_ucData + m_oHdr.m_uiHandlersPos, 4, m_oHdr.m_uiHandlersSize / 4);
         for (unsigned int ui = 0; ui < uiSize; ui++)
         {
             char cByte = m_p_ucData[ui];
 
             WriteToFlow(ro_Flow, cByte);
         }
+        FIL_fn_vConvertNumbers(m_p_ucData + m_oHdr.m_uiHandlersPos, 4, m_oHdr.m_uiHandlersSize / 4);
         unsigned int uiNb = m_oReferencedRes.size();
 
         WriteToFlow(ro_Flow, uiNb);
