@@ -126,7 +126,7 @@ clMessage *clConnectList::fn_poReceiveByUDP(int *p_iId)
     po_Message = m_poSocket->fn_poReceiveByUDP(&iPeerTime, &iOwnTime, &ulAddress, &uwPort);
     if (po_Message)
     {
-        po_Elem = fn_poFind(ulAddress, uwPort);
+        po_Elem = fn_poFind(ulAddress, uwPort, po_Message->m_ucKind == 1 ? ((clGameMessage *)po_Message)->m_wSender : 0);
         if (po_Elem)
         {
             po_Elem->fn_vSetPeerTime(iOwnTime, iPeerTime);
@@ -176,8 +176,17 @@ bool clConnectList::fn_bSendGameMessage(int iId, clGameMessage *po_Message)
 }
 
 /* 0x0056D8F0 */
-clConnectElem *clConnectList::fn_poFind(unsigned int ulAddress, unsigned short uwPort)
+/* players behind one router have the same address, and the router may change a port at any time: the number in the message says who it is.
+   Retail: a new port belongs to the first player with that address who has none, and nobody may change his */
+clConnectElem *clConnectList::fn_poFind(unsigned int ulAddress, unsigned short uwPort, int iSender)
 {
+    iterator oSender = find(iSender);
+
+    if (oSender != end() && (*oSender).second->m_ulAddress == ulAddress)
+    {
+        (*oSender).second->m_iPort = uwPort;
+        return (*oSender).second;
+    }
     for (iterator oIt = begin(); oIt != end(); ++oIt)
     {
         if ((*oIt).second->m_ulAddress == ulAddress)

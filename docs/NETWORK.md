@@ -154,8 +154,8 @@ A 3-byte size (big endian), then a list `["address-counter", [type, [values]]]` 
 `s` text with a final 0, `L` 32 bits in network order, `b` 32-bit size and bytes. Numbers are sent as text.
 
 - 4 and 5: request with address and port for the answer. With port 0, as the original always sends it, the answer is a broadcast; the port asks
-  the addresses of `LanAddresses` with port 41000.
-- 6: a game: session name, second text, address, port, settings (`A=B|C=D|`), four numbers (0, 0, most players, 0).
+  the addresses of `LanAddresses` with port 41000. If the packet comes from another address than the written one, the answer goes to the address and port it came from.
+- 6: a game: session name, second text, address, port, settings (`A=B|C=D|`), four numbers (0, 0, most players, 0). In the list stands the address the packet came from.
 
 ## Library messages
 
@@ -285,9 +285,9 @@ From there on a match is the same as on a LAN: TCP and UDP to the host, login 0x
 
 - A server for the original service cannot help the port as it is: the game never logs in, and the program that did is Ubi's. For the original's way the port would have to get
   `-GSLaunch` back (with the missing `m_cSessionChosen`), Ubi's program and a server for it.
-- The match itself needs only an address and a port. What is missing over the internet is a list of games and a way through the routers. The LAN
-  list does not reach that far: request and answer hold the computer's own address, which behind a router is a private one, and the address the packet
-  came from is not looked at. With that repaired, `LanAddresses` and three open ports of the host (UDP 41000, TCP 41500, UDP 41501) would do without any server.
+- The match itself needs only an address and a port. What is missing over the internet is a list of games and a way through the routers.
+  With the host's public address in `LanAddresses` the port plays over the internet without any server, if the host's router passes on three
+  ports: UDP 41000, TCP 41500, UDP 41501 (tested between made routers, `tools/lantest.sh`; `docs/DEVIATIONS.md`, row 34).
 - Without open ports a relay is needed: one server both sides connect to, which passes TCP and UDP on, with a list of games. It can speak the LAN list's messages and needs none of the login above.
 
 ## Session packets

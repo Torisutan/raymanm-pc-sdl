@@ -348,7 +348,7 @@ static void fn_vLibrary(void)
         if (oLan.fn_bReadList((char *)oList.data(), oList.size(), &oRead) && oRead.fn_bGetTextCut(a161_cId, 0, 160))
         {
             oRead.fn_bGetList(&oMessage, 1);
-            oLan.fn_iReadMessage(&oMessage, a161_cId);
+            oLan.fn_iReadMessage(&oMessage, a161_cId, (char *)"127.0.0.1", 41000);
             oLan.m_oToSend.clear();
         }
     }

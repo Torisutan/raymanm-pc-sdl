@@ -162,6 +162,36 @@ static void fn_vTestConnectNumbers(void)
     M_CHECK(oList.size() == 1, 0, oList.size());
 }
 
+/* two players with one address, as behind a router: who sends by UDP is known by his number, also with a new port */
+static void fn_vTestSameAddress(void)
+{
+    clConnectList  oList(2, 30, 9, 4, 0);
+    clTCPClient    a2_oClient[2];
+    int            a2_iId[2] = { 0, 0 };
+    int            iPort, i, iWait;
+    unsigned int   ulAddress;
+
+    iPort = oList.fn_iListen(47200, 1);
+    M_CHECK(iPort > 0, 0, iPort);
+    for (i = 0; i < 2; i++)
+    {
+        M_CHECK(a2_oClient[i].fn_bConnect(NET_g_szLocalAddress, (unsigned short)iPort), i, 0);
+        for (iWait = 0; iWait < 500 && !(a2_iId[i] = oList.fn_iAccept(0)); iWait++)
+            SDL_Delay(1);
+        M_CHECK(a2_iId[i] != 0, i, 0);
+        if (!a2_iId[i])
+            return;
+    }
+    ulAddress = oList.find(a2_iId[0])->second->m_ulAddress;
+    M_CHECK(oList.fn_poFind(ulAddress, 5002, a2_iId[1])->m_iId == a2_iId[1], 0, a2_iId[1]);     /* the second one is first */
+    M_CHECK(oList.fn_poFind(ulAddress, 5001, a2_iId[0])->m_iId == a2_iId[0], 1, a2_iId[0]);
+    M_CHECK(oList.fn_poFind(ulAddress, 5003, a2_iId[1])->m_iId == a2_iId[1], 2, a2_iId[1]);
+    M_CHECK(oList.find(a2_iId[1])->second->m_iPort == 5003, 3, 0);
+    M_CHECK(oList.fn_poFind(ulAddress, 5001, 0)->m_iId == a2_iId[0], 4, 0);                     /* without a number: by the port */
+    M_CHECK(oList.fn_poFind(ulAddress + 1, 5003, a2_iId[1]) == NULL, 5, 0);                     /* another computer with his number */
+    M_CHECK(oList.fn_poFind(ulAddress, 5002, 0) == NULL, 6, 0);
+}
+
 /* numbers in packets have the same bytes on every system: the lowest first in game messages, the highest first in lists */
 static void fn_vTestByteOrder(void)
 {
@@ -1339,8 +1369,9 @@ static void fn_vTestOnline(void)
     delete gs_poOnline;
 }
 
-/* "lan host" opens a game for ten seconds, "lan join" finds it, joins it and wants to see the host there: tools/lantest.sh */
-static int fn_iLan(bool bHost)
+/* "lan host" opens a game for ten seconds, "lan join" finds it, joins it and wants to see all players there (2 unless given):
+   tools/lantest.sh */
+static int fn_iLan(bool bHost, int lNbPlayers)
 {
     char          a256_c[256];
     unsigned int  ulEnd = NET_fn_ulGetTicks() + (bHost ? 10000 : 5000);
@@ -1374,7 +1405,7 @@ static int fn_iLan(bool bHost)
     }
     printf("%s%d players\n", bHost ? "host: " : ", ", NET_fn_lGetNumberOfPlayers());
     fflush(stdout);
-    return NET_fn_lGetNumberOfPlayers() == 2 ? 0 : 1;
+    return NET_fn_lGetNumberOfPlayers() == lNbPlayers ? 0 : 1;
 }
 
 int main(int argc, char **argv)
@@ -1389,14 +1420,15 @@ int main(int argc, char **argv)
     Mmg_fn_vFirstInitMmgModule(10);
     HMU_fn_vFirstInit();
     HMU_fn_vInitTempFixMemory(15000000);
-    if (argc == 3 && strcmp(argv[1], "lan") == 0)
-        _Exit(fn_iLan(strcmp(argv[2], "host") == 0));
+    if (argc >= 3 && strcmp(argv[1], "lan") == 0)
+        _Exit(fn_iLan(strcmp(argv[2], "host") == 0, argc > 3 ? atoi(argv[3]) : 2));
     gs_poSession = new tdSession;
 
     fn_vTestNumbers();
     fn_vTestSections();
     fn_vTestPing();
     fn_vTestConnectNumbers();
+    fn_vTestSameAddress();
     fn_vTestByteOrder();
     fn_vTestFields();
     fn_vTestConfig();

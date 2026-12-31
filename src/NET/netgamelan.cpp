@@ -223,11 +223,13 @@ int clLobbyLan::fn_iReceive(void)
 
     for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
     {
-        int        iSize = 0;
-        char      *p_cData = m_a_poSockets[iNetwork]->fn_p_cReceive(&iSize);
-        clDataList oList;
-        char       a161_cId[161];
-        bool       bRead;
+        int            iSize = 0;
+        unsigned int   ulFrom = 0;
+        unsigned short uwFromPort = 0;
+        char          *p_cData = m_a_poSockets[iNetwork]->fn_p_cReceive(&iSize, &ulFrom, &uwFromPort);
+        clDataList     oList;
+        char           a161_cId[161];
+        bool           bRead;
 
         if (p_cData == NULL)
             continue;
@@ -237,17 +239,23 @@ int clLobbyLan::fn_iReceive(void)
             iResult = 0;
         else if (oList.fn_bGetTextCut(a161_cId, 0, 160))
         {
-            clDataList oMessage;
+            clDataList     oMessage;
+            struct in_addr stFrom;
+            char           a16_cFrom[16];
 
             oList.fn_bGetList(&oMessage, 1);
-            fn_iReadMessage(&oMessage, fn_szGetHost(a161_cId));
+            stFrom.s_addr = htonl(ulFrom);
+            SDL_strlcpy(a16_cFrom, inet_ntoa(stFrom), sizeof(a16_cFrom));
+            fn_iReadMessage(&oMessage, fn_szGetHost(a161_cId), a16_cFrom, uwFromPort);
         }
     }
     return iResult;
 }
 
 /* 0x004B0160 */
-int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost)
+/* a message that comes from another address than the one written in it has passed a router that changed it: the written one is valid only
+   behind that router. Retail: only the written one counts */
+int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost, char *szFrom, unsigned short uwFromPort)
 {
     int        iType;
     char       a129_cAddress[129];
@@ -272,12 +280,14 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost)
                 oValues.fn_bGetTextCut(a129_cAddress, 0, 128);
                 oValues.fn_bGetTextCut(a32_cPort, 1, 31);
                 uwPort = atoi(a32_cPort);
-                if (uwPort == 0 || inet_addr(a129_cAddress) != INADDR_NONE)       /* a name would be looked up for seconds */
+                if (uwPort != 0 && strcmp(a129_cAddress, szFrom) != 0)
+                    fn_iSendGame(szFrom, uwFromPort);
+                else if (uwPort == 0 || inet_addr(a129_cAddress) != INADDR_NONE)       /* a name would be looked up for seconds */
                     fn_iSendGame(a129_cAddress, uwPort);
             }
             break;
         case eLan_Game:
-            fn_iReadGame(&oValues, szHost);
+            fn_iReadGame(&oValues, szHost, szFrom);
             break;
         default:
             NET_fn_vPrintDebug("Bad message type.\n");
@@ -290,7 +300,7 @@ int clLobbyLan::fn_iReadMessage(clDataList *po_Message, char *szHost)
 }
 
 /* 0x004B0350 */
-int clLobbyLan::fn_iReadGame(clDataList *po_Message, char *szHost)
+int clLobbyLan::fn_iReadGame(clDataList *po_Message, char *szHost, char *szFrom)
 {
     char           a33_cSessionName[33];
     char           a33_cGameName[33];
@@ -318,7 +328,7 @@ int clLobbyLan::fn_iReadGame(clDataList *po_Message, char *szHost)
             && po_Message->fn_bGetTextCut(a1025_cParameters, 4, 1024) && po_Message->fn_bGetInt(&iNbPlayers, 5)
             && po_Message->fn_bGetInt(&iReserved1, 6) && po_Message->fn_bGetInt(&iNbMaxPlayers, 7) && po_Message->fn_bGetInt(&iReserved2, 8))
         {
-            m_pfnGameFound(szHost, a33_cSessionName, a33_cGameName, a129_cAddress, uwPort, a1025_cParameters, iNbPlayers, iReserved1, iNbMaxPlayers, iReserved2);
+            m_pfnGameFound(szHost, a33_cSessionName, a33_cGameName, szFrom, uwPort, a1025_cParameters, iNbPlayers, iReserved1, iNbMaxPlayers, iReserved2);
             return 1;
         }
     }

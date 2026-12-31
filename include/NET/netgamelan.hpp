@@ -25,7 +25,7 @@ public:
     ~clLobbyLanSockets();
     int   fn_iOpen(const tdstNetwork *p_stNetwork, unsigned short uwPort);
     int   fn_iOpenPort(unsigned short uwPort);
-    char *fn_p_cReceive(int *p_iSize);
+    char *fn_p_cReceive(int *p_iSize, unsigned int *p_ulAddress, unsigned short *p_uwPort);
     int   fn_iSend(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
     int   fn_iSendFromPort(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
     int   fn_iBroadcast(const char *p_cData, int iSize);
@@ -63,8 +63,8 @@ public:
     int            fn_iSendWaiting(void);
     int            fn_iSendFrom(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
     int            fn_iReceive(void);
-    int            fn_iReadMessage(clDataList *po_Message, char *szHost);
-    int            fn_iReadGame(clDataList *po_Message, char *szHost);
+    int            fn_iReadMessage(clDataList *po_Message, char *szHost, char *szFrom, unsigned short uwFromPort);
+    int            fn_iReadGame(clDataList *po_Message, char *szHost, char *szFrom);
     int            fn_iStartAnnouncing(unsigned short uwPort, int iInterval);
     int            fn_iStopAnnouncing(void);
     int            fn_iSetGame(const char *szGameName, const char *szSessionName, const char *szParameters, int iNbMaxPlayers, int iReserved);

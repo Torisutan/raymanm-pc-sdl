@@ -211,7 +211,7 @@ public:
     clMessage *fn_poReceiveByUDP(int *p_iId);
     clMessage *fn_poReceive(int *p_iId, unsigned char *p_ucWay);
     bool fn_bSendGameMessage(int iId, clGameMessage *po_Message);
-    clConnectElem *fn_poFind(unsigned int ulAddress, unsigned short uwPort);
+    clConnectElem *fn_poFind(unsigned int ulAddress, unsigned short uwPort, int iSender);
     clConnectSocket *m_poSocket;
     int               m_iKeepAliveTime;
     unsigned char     m_ucSender;
