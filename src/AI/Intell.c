@@ -1,4 +1,5 @@
 #define __DeclareGlobalVariableIntell_h__
+#include <stdint.h>
 #include "AI/Intell.h"
 #include "AI/List.h"
 #undef __DeclareGlobalVariableIntell_h__
@@ -73,6 +74,8 @@ tdstNodeInterpret *fn_p_stEvalDsgVarRef(
 /* 0x004EA880 */
 tdstNodeInterpret* fn_p_stEvalConstant(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
+    /* 0 and -1 also stand for a pointer, which may be longer than the number */
+    p_stValue->uParam.p_stEngObjValue = (struct tdstEngineObject_ *)(intptr_t)p_stTree->uParam.lValue;
     p_stValue->uParam.ulValue = p_stTree->uParam.ulValue;
     p_stTree++;
     p_stValue->eType = E_vt_Integer;
