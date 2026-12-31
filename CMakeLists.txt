@@ -1,5 +1,5 @@
-# Rayman M for Windows (a current MSVC or clang-cl) and Linux (gcc or clang), 32-bit and 64-bit, x86 or ARM. tools/build.py sets up the
-# compiler and calls this.
+# Rayman M for Windows (a current MSVC or clang-cl) and Linux (gcc or clang), 32-bit and 64-bit, x86 or ARM, and for
+# macOS. tools/build.py sets up the compiler and calls this.
 cmake_minimum_required(VERSION 3.25)
 project(RaymanM C CXX)
 
@@ -10,7 +10,7 @@ endif()
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreadedDLL)
 
 file(GLOB_RECURSE RM_SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
-# the hooks of the test harness; Linux has its own in src/app/Specif
+# the hooks of the test harness; the others have their own in src/app/Specif
 if(WIN32)
   list(APPEND RM_SOURCES tools/ref/hook.c)
 endif()
@@ -42,9 +42,12 @@ endif()
 set(RM_WARNINGS $<IF:$<BOOL:${MSVC}>,/W4,-Wall> -Wextra -Werror -Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-function
   -Wno-unused-value -Wno-switch -Wno-implicit-fallthrough -Wno-missing-braces -Wno-sign-compare -Wno-char-subscripts -Wno-multichar
   -Wno-type-limits -Wno-write-strings $<IF:$<COMPILE_LANGUAGE:C>,-Wno-pointer-sign,-Wno-deprecated-copy>)
-if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+if(CMAKE_C_COMPILER_ID MATCHES "Clang")
   list(APPEND RM_WARNINGS -Wno-self-assign -Wno-bitwise-instead-of-logical -Wno-microsoft-enum-forward-reference -Wno-deprecated-non-prototype -Wno-writable-strings
     -Wno-tautological-unsigned-zero-compare -Wno-four-char-constants -Wno-unused-const-variable)
+  if(APPLE)
+    list(APPEND RM_WARNINGS -Wno-deprecated-declarations)   # sprintf, as _CRT_SECURE_NO_WARNINGS
+  endif()
 else()
   list(APPEND RM_WARNINGS -Wno-sequence-point -Wno-maybe-uninitialized -Wno-unused-result -Wno-stringop-truncation
     -Wno-unused-const-variable -Wno-cast-function-type $<$<COMPILE_LANGUAGE:C>:-Wno-old-style-declaration>)
@@ -80,7 +83,7 @@ foreach(target ${RM_TARGETS})
     target_compile_options(${target} PRIVATE -ffp-contract=off -fsigned-char -fno-strict-aliasing -fwrapv -g
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
-    if(NOT target MATCHES "filetest|loadtest|turnlink")
+    if(NOT APPLE AND NOT target MATCHES "filetest|loadtest|turnlink")
       target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs,--wrap=recvfrom   # src/app/Specif/LNX_hook.c
         LINKER:--export-dynamic-symbol=REGRESS_fn_bShot)   # tools/ref/nodraw.c
     endif()

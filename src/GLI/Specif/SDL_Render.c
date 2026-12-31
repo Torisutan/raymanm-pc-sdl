@@ -104,7 +104,9 @@ static SDL_GPUCopyPass *gs_p_stCopyPass;
 static void fn_vFatal(void)
 {
     SDL_LogError(SDL_LOG_CATEGORY_GPU, "%s", SDL_GetError());
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, SDL_GetWindowTitle(gs_p_stWindow), SDL_GetError(), REGRESS_fn_bActive() ? NULL : gs_p_stWindow);
+    if (REGRESS_fn_bActive()) /* nobody closes the box */
+        _Exit(3);
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, SDL_GetWindowTitle(gs_p_stWindow), SDL_GetError(), gs_p_stWindow);
     exit(1);
 }
 
@@ -131,14 +133,30 @@ static void *fn_p_vAdd(tdstArray *p_stArray, Uint32 ulNumber, Uint32 ulSize)
 
 /*------------------------------------------------ start and end ------------------------------------------------*/
 
-static SDL_GPUShader *fn_p_stCreateShader(SDL_GPUShaderStage eStage, const unsigned char *p_ucDxil, size_t ulDxil, const unsigned char *p_ucSpirv, size_t ulSpirv)
+static SDL_GPUShader *fn_p_stCreateShader(SDL_GPUShaderStage eStage, const unsigned char *p_ucDxil, size_t ulDxil, const unsigned char *p_ucSpirv, size_t ulSpirv,
+                                          const unsigned char *p_ucMetal, size_t ulMetal)
 {
     SDL_GPUShaderCreateInfo stInfo = { 0 };
-    unsigned char bDxil = (SDL_GetGPUShaderFormats(gs_p_stDevice) & SDL_GPU_SHADERFORMAT_DXIL) != 0;
+    SDL_GPUShaderFormat ulFormats = SDL_GetGPUShaderFormats(gs_p_stDevice);
 
-    stInfo.code = bDxil ? p_ucDxil : p_ucSpirv;
-    stInfo.code_size = bDxil ? ulDxil : ulSpirv;
-    stInfo.format = bDxil ? SDL_GPU_SHADERFORMAT_DXIL : SDL_GPU_SHADERFORMAT_SPIRV;
+    if (ulFormats & SDL_GPU_SHADERFORMAT_DXIL)
+    {
+        stInfo.format = SDL_GPU_SHADERFORMAT_DXIL;
+        stInfo.code = p_ucDxil;
+        stInfo.code_size = ulDxil;
+    }
+    else if (ulFormats & SDL_GPU_SHADERFORMAT_SPIRV)
+    {
+        stInfo.format = SDL_GPU_SHADERFORMAT_SPIRV;
+        stInfo.code = p_ucSpirv;
+        stInfo.code_size = ulSpirv;
+    }
+    else
+    {
+        stInfo.format = SDL_GPU_SHADERFORMAT_MSL;
+        stInfo.code = p_ucMetal;
+        stInfo.code_size = ulMetal;
+    }
     stInfo.stage = eStage;
     stInfo.entrypoint = eStage == SDL_GPU_SHADERSTAGE_VERTEX ? "VertexMain" : "PixelMain";
     stInfo.num_samplers = eStage == SDL_GPU_SHADERSTAGE_VERTEX ? 0 : 2;
@@ -170,6 +188,9 @@ void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
     SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false); /* SDL has it on */
     SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN, true);
     SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN, true);
+    SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN, true);
+    /* graphics of Macs before 2015 too: all they lack is writing to sRGB textures, which the game does not */
+    SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_METAL_ALLOW_MACFAMILY1_BOOLEAN, true);
     /* everything is clipped at the near and the far end: a card need not be able to clamp there (Raspberry Pi 4) */
     SDL_SetBooleanProperty(ulProperties, SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN, false);
     gs_p_stDevice = SDL_CreateGPUDeviceWithProperties(ulProperties);
@@ -179,8 +200,10 @@ void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
     if (REGRESS_fn_bActive() && SDL_WindowSupportsGPUPresentMode(gs_p_stDevice, p_stWindow, SDL_GPU_PRESENTMODE_IMMEDIATE))
         SDL_SetGPUSwapchainParameters(gs_p_stDevice, p_stWindow, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, SDL_GPU_PRESENTMODE_IMMEDIATE);
 
-    gs_p_stVertexShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_VERTEX, gs_a_ucVertexMainDxil, sizeof(gs_a_ucVertexMainDxil), gs_a_ucVertexMainSpirv, sizeof(gs_a_ucVertexMainSpirv));
-    gs_p_stPixelShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_FRAGMENT, gs_a_ucPixelMainDxil, sizeof(gs_a_ucPixelMainDxil), gs_a_ucPixelMainSpirv, sizeof(gs_a_ucPixelMainSpirv));
+    gs_p_stVertexShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_VERTEX, gs_a_ucVertexMainDxil, sizeof(gs_a_ucVertexMainDxil), gs_a_ucVertexMainSpirv, sizeof(gs_a_ucVertexMainSpirv),
+        gs_a_ucVertexMainMetal, sizeof(gs_a_ucVertexMainMetal));
+    gs_p_stPixelShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_FRAGMENT, gs_a_ucPixelMainDxil, sizeof(gs_a_ucPixelMainDxil), gs_a_ucPixelMainSpirv, sizeof(gs_a_ucPixelMainSpirv),
+        gs_a_ucPixelMainMetal, sizeof(gs_a_ucPixelMainMetal));
     gs_eDepthFormat = SDL_GPUTextureSupportsFormat(gs_p_stDevice, SDL_GPU_TEXTUREFORMAT_D24_UNORM, SDL_GPU_TEXTURETYPE_2D, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET)
         ? SDL_GPU_TEXTUREFORMAT_D24_UNORM : SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
 

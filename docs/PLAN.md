@@ -230,9 +230,9 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] the programs of the sounds: the 4-byte places of their stack, parameters and variables hold the address in 32-bit builds, in 64-bit
         ones the number of the pointer in a table (`SND/sndvalue.cpp`)
 - [x] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
-- [ ] Windows x64, Linux x86_64, then ARM64 and macOS
+- [x] Windows x64, Linux x86_64, then ARM64 and macOS
   - [x] Windows x64 (clang, MSVC), Linux x86_64 (gcc), ARM64 Linux (clang, on the Raspberry Pi)
-  - [ ] macOS
+  - [x] macOS (clang, on an Intel Mac, drawn with Metal; `docs/TESTING.md`)
 - [x] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game
 - [x] the loader and the save files also convert the byte order (Wii); the colours in the renderer come with the renderer of the system (Phase 9)
 
@@ -265,7 +265,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   the narrow members of `tduGetSetParam` lie over the low bytes (`FIL_M_LowPart`). The whole game built for 32-bit big-endian PowerPC,
   emulated and with an SDL_GPU that draws nothing, gives the baseline's lines in every scenario (LAN too) and every level of both games. What is drawn there has not been seen: the order
   of the colours in textures and vertices belongs to the system's renderer.
-- **Next:** Phase 7; of Phase 6 only macOS is open, for want of a machine. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+- **Next:** Phase 7. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6

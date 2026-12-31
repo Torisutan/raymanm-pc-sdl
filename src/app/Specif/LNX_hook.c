@@ -1,7 +1,9 @@
-/* app/Specif/LNX_hook.c -- test only: the harness (app/regress.c) at the C library's functions of the game, for Linux. The game's
- * code stays as it is: the linker sends its calls of these functions here (--wrap in CMakeLists.txt). Windows: tools/ref/hook.c */
-#ifdef __linux__
+/* app/Specif/LNX_hook.c -- test only: the harness (app/regress.c) at the C library's functions of the game, for Linux and macOS. The
+ * game's code stays as it is: on Linux the linker sends its calls of these functions here (--wrap in CMakeLists.txt), on macOS a function
+ * of the program comes before one of the system with the same name. Windows: tools/ref/hook.c */
+#ifndef _WIN32
 
+#include <dlfcn.h>
 #include <errno.h>
 #include <ifaddrs.h>
 #include <net/if.h>
@@ -18,7 +20,43 @@ int REGRESS_fn_bEngine(void)
     return SDL_IsMainThread();
 }
 
-time_t __real_time(time_t *p);
+#ifdef __APPLE__
+#define __wrap_time         time
+#define __wrap_getifaddrs   getifaddrs
+#define __wrap_recvfrom     recvfrom
+
+static time_t __real_time(time_t *p)
+{
+    static time_t (*s_pfn)(time_t *);
+
+    if (s_pfn == NULL)
+        *(void **)&s_pfn = dlsym(RTLD_NEXT, "time");
+    return s_pfn(p);
+}
+
+static int __real_getifaddrs(struct ifaddrs **d_st)
+{
+    static int (*s_pfn)(struct ifaddrs **);
+
+    if (s_pfn == NULL)
+        *(void **)&s_pfn = dlsym(RTLD_NEXT, "getifaddrs");
+    return s_pfn(d_st);
+}
+
+static ssize_t __real_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struct sockaddr *p_stAddress, socklen_t *p_ulLength)
+{
+    static ssize_t (*s_pfn)(int, void *, size_t, int, struct sockaddr *, socklen_t *);
+
+    if (s_pfn == NULL)
+        *(void **)&s_pfn = dlsym(RTLD_NEXT, "recvfrom");
+    return s_pfn(iSocket, p_v, ulSize, iFlags, p_stAddress, p_ulLength);
+}
+#else
+time_t  __real_time(time_t *p);
+int     __real_getifaddrs(struct ifaddrs **d_st);
+ssize_t __real_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struct sockaddr *p_stAddress, socklen_t *p_ulLength);
+#endif
+
 time_t __wrap_time(time_t *p)
 {
     time_t t = REGRESS_fn_bActive() ? (time_t)(1007121600 + REGRESS_fn_ulClock(0) / 1000) : __real_time(NULL);
@@ -30,7 +68,6 @@ time_t __wrap_time(time_t *p)
 
 /* ---- network: each instance has an address of its own on the loopback; a broadcast reaches them all ---- */
 
-int __real_getifaddrs(struct ifaddrs **d_st);
 int __wrap_getifaddrs(struct ifaddrs **d_st)
 {
     struct ifaddrs *p_st;
@@ -50,7 +87,6 @@ int __wrap_getifaddrs(struct ifaddrs **d_st)
     return iResult;
 }
 
-ssize_t __real_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struct sockaddr *p_stAddress, socklen_t *p_ulLength);
 ssize_t __wrap_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struct sockaddr *p_stAddress, socklen_t *p_ulLength)
 {
     ssize_t lRead;

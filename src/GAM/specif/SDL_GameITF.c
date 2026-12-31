@@ -303,6 +303,10 @@ static int GAM_fn_bCreateMainWindow(void)
         ulFlags |= SDL_WINDOW_BORDERLESS;
     if (REGRESS_fn_bActive())   /* behind the other windows, never with the focus: tools/ref/hook.c */
         ulFlags |= SDL_WINDOW_NOT_FOCUSABLE | SDL_WINDOW_UTILITY;
+#ifndef _WIN32
+    if (REGRESS_fn_bActive())
+        ulFlags |= SDL_WINDOW_HIDDEN;
+#endif
     gs_p_stWindow = SDL_CreateWindow(GAM_fn_szGetTitle(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), ulFlags);
     if (gs_p_stWindow == NULL)
     {

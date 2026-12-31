@@ -2,11 +2,12 @@
 
 src/DIR compiles only the files of that folder.
 msvc and clang on Windows, clang and gcc on Linux, where VCPKG_ROOT is the folder of vcpkg; 64: for 64-bit x86. Without a name: both of
-the system, 32-bit.
+the system, 32-bit. On macOS there is clang64 alone, for the processor of the computer.
 -k goes on after errors and ends with a count of them; the full output is in build/NAME/log.txt."""
 import collections
 import glob
 import os
+import platform
 import re
 import subprocess
 import sys
@@ -19,7 +20,8 @@ CLANG = "C:/Program Files/LLVM/bin/"
 VSWHERE = "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
 JOBS = str(os.cpu_count())
 WINDOWS = os.name == "nt"
-COMPILERS = ["msvc", "clang"] if WINDOWS else ["clang", "gcc"]
+MACOS = sys.platform == "darwin"
+COMPILERS = ["msvc", "clang"] if WINDOWS else ["clang64"] if MACOS else ["clang", "gcc"]
 
 
 def environment(wide):
@@ -52,6 +54,8 @@ def build(name, env, keep, targets):
         else:
             cc = ["gcc", "g++"] if compiler == "gcc" else ["clang", "clang++"]
             vcpkg, triplet = env["VCPKG_ROOT"], "x64-linux" if wide else "x86-linux"
+            if MACOS:
+                triplet = "arm64-osx" if platform.machine() == "arm64" else "x64-osx"
         args = ["cmake", "-S", ROOT, "-B", d, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_C_COMPILER=" + cc[0],
                 "-DCMAKE_CXX_COMPILER=" + cc[1], "-DCMAKE_TOOLCHAIN_FILE=" + vcpkg + "/scripts/buildsystems/vcpkg.cmake",
                 "-DVCPKG_TARGET_TRIPLET=" + triplet, "-DVCPKG_INSTALLED_DIR=" + ROOT.replace("\\", "/") + ("/build/vcpkg64" if wide else "/build/vcpkg")]
@@ -79,7 +83,7 @@ def build(name, env, keep, targets):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "-k"]
-    names = [a for a in args if a.removesuffix("64") in COMPILERS] or COMPILERS
+    names = [a for a in args if a in COMPILERS or a.removesuffix("64") in COMPILERS] or COMPILERS
     environments = {wide: environment(wide) for wide in {n.endswith("64") for n in names}}
     results = [build(n, environments[n.endswith("64")], "-k" in sys.argv, [a for a in args if a not in names]) for n in names]
     sys.exit(any(results))

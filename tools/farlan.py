@@ -4,7 +4,6 @@ A LAN scenario between two computers: started on each of them with the same scen
 gets the host's address. The game's packets go over the network as they do for a player; turnlink (tests/turnlink.c, beside EXE)
 passes the turns on, so that the lines are those of the baseline."""
 import argparse
-import glob
 import gzip
 import os
 import subprocess
@@ -28,8 +27,7 @@ def main():
     good = True
     for s in o.scenario:
         name, group = "%s-%d" % (s, o.instance), regress.group(s, 0)
-        for f in glob.glob("/dev/shm/*RM_REGRESS_%d_*" % group):
-            os.remove(f)
+        regress.forget(group)
         exe = os.path.join(os.path.dirname(os.path.abspath(o.exe)), "turnlink" + (".exe" if regress.WINDOWS else ""))
         p = subprocess.Popen([exe, str(group), str(o.instance), PORT] + ([o.peer] if o.peer else []))
         ok, lines = regress.run(o.exe, name, 0, "", far=o.peer)

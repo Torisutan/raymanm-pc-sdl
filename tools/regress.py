@@ -37,6 +37,7 @@ RUN = os.path.join(ROOT, "build", "run")
 GAME = os.path.join(ROOT, "build", "game")  # a copy of the installed game: runs never see the original
 SCEN = os.path.join(ROOT, "tools", "scenarios")
 WINDOWS = os.name == "nt"
+MACOS = sys.platform == "darwin"
 DLLS = ("MSVCP60.DLL", "binkw32.dll", "stlport_vc6.4.1.b6.dll") if WINDOWS else ()  # of the reference
 STILL = 60  # seconds of processor time a run may use without a new line; a level loads in five
 WALL = 600  # and seconds that may pass: on a busy computer a level loads for minutes
@@ -89,7 +90,7 @@ def folder(name, exe):
     if os.path.isdir(d):  # only what a run made: links are removed as links
         for f in os.listdir(d):
             p = os.path.join(d, f)
-            if os.path.isjunction(p):
+            if WINDOWS and os.path.isjunction(p):
                 os.rmdir(p)
             elif os.path.isdir(p) and not os.path.islink(p):
                 shutil.rmtree(p)
@@ -138,8 +139,22 @@ def group(scen, k):
     return GROUP + 32 * k + sorted(os.listdir(SCEN)).index(scen + ".txt")
 
 
+def forget(group):
+    """remove what an earlier run of the group has left of its turns (src/app/Specif/LNX_turns.c)"""
+    if MACOS:
+        libc = ctypes.CDLL(None)
+        libc.shm_unlink(b"/RM_REGRESS_%d_M" % group)
+        for i in range(4):
+            libc.sem_unlink(b"/RM_REGRESS_%d_%d" % (group, i))
+    for f in glob.glob("/dev/shm/*RM_REGRESS_%d_*" % group):
+        os.remove(f)
+
+
 def used(p):
     """seconds of processor time a running process has used"""
+    if MACOS:
+        t = subprocess.run(["ps", "-o", "time=", "-p", str(p.pid)], capture_output=True, text=True).stdout.strip()
+        return sum(float(x) * 60 ** i for i, x in enumerate(reversed(t.split(":")))) if t else 0
     if os.name != "nt":
         try:
             f = open("/proc/%d/stat" % p.pid).read().rsplit(")", 1)[1].split()
@@ -166,6 +181,8 @@ def run(exe, scen, k, shots, frames=0, line="", far=None):
         ini = os.path.join(d, "UbiSoft", "Ubi.ini")
         s = open(ini).read()
         open(ini, "w").write(s.replace("Adapter=0", "Adapter=0\nLanAddresses=" + far))
+    if MACOS:
+        e["SDL_MAC_BACKGROUND_APP"] = "1"  # no icon in the dock, and the focus stays where it is
     if line:
         e["RM_REGRESS_LINE"] = line
     if net:

@@ -175,13 +175,26 @@ its place in the file: values equal, every pointer leads to what was loaded from
 bytes that no loader reads and pointers that nobody follows, and compares the sound events with the table of the file. All 30 levels take
 about two seconds. In a 64-bit build the structures differ from the file's: there every pointer of the file must be found in the object loaded.
 
+## macOS
+
+    VCPKG_ROOT=.. python3 -I tools/build.py          (the compiler of the Command Line Tools, CMake, Ninja, nasm)
+    python3 -I tools/regress.py build/clang64/RaymanM race battle menu training --shots 700,2500 --against tests/baseline/ref
+
+Draws with Metal, in a hidden window and without an icon in the dock; somebody has to be signed in at the screen. `nettest.py`, `filetest.py`
+and `loadtest.py` take `clang64`. macOS has no `--wrap`: the harness's functions have the names of the system's and come before them.
+The loopback has one address only, so the LAN scenarios run between two computers (`farlan.py`).
+
+Played on an Intel Mac: the four scenarios and all levels of Rayman M and the race, the battle and the levels of Rayman Arena
+give the baseline's lines, and so do `lan`, `lan-finish` and `lan-client` with the Mac as the host and 64-bit Windows as the client. Ten pictures of the scenarios against
+Windows: mean difference below 0.2 of 255, at most 0.001 % of the pixels more than 24 apart. Not tried: sound, videos, input, a Mac with an ARM processor.
+
 ## Byte order of the files
 
     RAYMANM_USER_DIR=build/run/order build/clang/ordertest [-v] FILE..
 
 `tests/ordertest.cpp` writes a save and reads it back, reads a picture, every 8th picture of each archive (`.cnt`) given, and loads each sound
 bank (`.hxd`) given and writes it again. It prints a hash of every result: the lines must be the same on every system. They are, for the
-9 archives and 117 banks of Rayman M, in the 32-bit and 64-bit builds of Windows, on 64-bit Linux and on emulated 32-bit big-endian PowerPC. `-v`
+9 archives and 117 banks of Rayman M, in the 32-bit and 64-bit builds of Windows, on 64-bit Linux, on macOS and on emulated 32-bit big-endian PowerPC. `-v`
 gives a line for each object of a bank, to find the first that differs.
 
 The whole game runs so too (gcc for `powerpc-linux-gnu`, qemu's `qemu-ppc-static`, a static SDL without video and sound drivers): linked
