@@ -63,6 +63,45 @@ static void fn_vLoadElementAlignedBoxes(void *_p_vObject, MNC_tdxAddress _xAddre
     p_stElementAlignedBoxes->xIndexOfParallelBox = (short)MNC_fn_uwRead(_xAddress + 0x06);
 }
 
+/* The files hold the edges of as many faces as there are edges: too few where a mesh has more faces. The edges are numbered in the order
+   in which the faces come to them, so those of the faces behind are found again */
+static void fn_vLoadEdgesOfAllFaces(struct COL_tdstElementIndexedTriangles_ *p_stElementIndexedTriangles, MNC_tdxAddress _xAddress)
+{
+    MNC_tdxAddress xPoints = MNC_fn_xReadPointer(_xAddress + 0x04);
+    MNC_tdxAddress xEdges = MNC_fn_xReadPointer(_xAddress + 0x14);
+    short *d_xEdge;
+    int lNbKnown = 3 * p_stElementIndexedTriangles->xNbEdges;
+    int lNext = 0;
+    int i, j;
+
+    MNC_fn_vLoadOwn(&p_stElementIndexedTriangles->d_stListOfFacesEdges, _xAddress + 0x14, p_stElementIndexedTriangles->xNbFaces * sizeof(COL_tdstTripledIndex));
+    if (p_stElementIndexedTriangles->d_stListOfFacesEdges == NULL || xPoints == 0 || xEdges == 0)
+        return;
+    d_xEdge = p_stElementIndexedTriangles->d_stListOfFacesEdges->a3_xIndex;
+    for (i = 0; i < 3 * p_stElementIndexedTriangles->xNbFaces; i++)
+    {
+        unsigned short uwPoint1 = MNC_fn_uwRead(xPoints + 2 * i);
+        unsigned short uwPoint2 = MNC_fn_uwRead(xPoints + 2 * (i / 3 * 3 + (i + 1) % 3));
+
+        if (i < lNbKnown)
+            d_xEdge[i] = (short)MNC_fn_uwRead(xEdges + 2 * i);
+        else
+        {
+            for (j = 0; j < i; j++)
+            {
+                unsigned short uwOther1 = MNC_fn_uwRead(xPoints + 2 * j);
+                unsigned short uwOther2 = MNC_fn_uwRead(xPoints + 2 * (j / 3 * 3 + (j + 1) % 3));
+
+                if ((uwOther1 == uwPoint1 && uwOther2 == uwPoint2) || (uwOther1 == uwPoint2 && uwOther2 == uwPoint1))
+                    break;
+            }
+            d_xEdge[i] = j < i ? d_xEdge[j] : (short)lNext;
+        }
+        if (d_xEdge[i] >= lNext)
+            lNext = d_xEdge[i] + 1;
+    }
+}
+
 /* COL_tdstElementIndexedTriangles, 0x24 bytes */
 static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
@@ -74,9 +113,11 @@ static void fn_vLoadElementIndexedTriangles(void *_p_vObject, MNC_tdxAddress _xA
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfFacesNormals, _xAddress + 0x08, &MNC_g_stLoadFloats, 3 * p_stElementIndexedTriangles->xNbFaces);
     p_stElementIndexedTriangles->xIndexOfParallelBox = (short)MNC_fn_uwRead(_xAddress + 0x0E);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->p_stGeometricElementForVisualisation, _xAddress + 0x10, &GEO_g_a_stLoadElementIndexedTriangles[GAM_g_eEdition], 1);
-    /* the files hold one for each edge, not for each face: too few where a mesh has more faces */
     p_stElementIndexedTriangles->xNbEdges = (short)MNC_fn_uwRead(_xAddress + 0x20);
-    MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfFacesEdges, _xAddress + 0x14, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbEdges);
+    if (p_stElementIndexedTriangles->xNbFaces > p_stElementIndexedTriangles->xNbEdges)
+        fn_vLoadEdgesOfAllFaces(p_stElementIndexedTriangles, _xAddress);
+    else
+        MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfFacesEdges, _xAddress + 0x14, &MNC_g_stLoadWords, 3 * p_stElementIndexedTriangles->xNbEdges);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_stListOfEdgesNormals, _xAddress + 0x18, &MNC_g_stLoadFloats, 3 * p_stElementIndexedTriangles->xNbEdges);
     MNC_fn_vLoad(&p_stElementIndexedTriangles->d_xListOfEdgesCoeff, _xAddress + 0x1C, &MNC_g_stLoadFloats, p_stElementIndexedTriangles->xNbEdges);
 }
