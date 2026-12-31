@@ -24,16 +24,16 @@ void *HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char bTempMalloc)
 	}
 	if (bTempMalloc)
 		Mmg_fn_vDisableAllocationError();
-	Mmg_M_SetModeAlloc4Ch(HMU, eMemoryBlockUse, C_ucMmgDefaultChannel);
-	p_vReturn = Mmg_fn_p_vAlloc4Ch(ulSize, C_ucMmgDefaultChannel);
+	Mmg_M_SetModeAlloc4Ch(HMU, eMemoryBlockUse, HMU_C_ucMmgChannel);
+	p_vReturn = Mmg_fn_p_vAlloc4Ch(ulSize, HMU_C_ucMmgChannel);
 	if (p_vReturn == NULL)
 	{
 		if (bTempMalloc)
 		{
 			if (!HMU_g_stMemoryStructure.bUseDynamicMemory[eMemoryBlockUse])
 				HMU_g_stMemoryStructure.bUseDynamicMemory[eMemoryBlockUse] = 1;
-			Mmg_M_SetModeAlloc4Ch(HMU, E_ucDynamic, C_ucMmgDefaultChannel);
-			p_vReturn = Mmg_fn_p_vAlloc4Ch(ulSize, C_ucMmgDefaultChannel);
+			Mmg_M_SetModeAlloc4Ch(HMU, E_ucDynamic, HMU_C_ucMmgChannel);
+			p_vReturn = Mmg_fn_p_vAlloc4Ch(ulSize, HMU_C_ucMmgChannel);
 			if (p_vReturn == NULL)
 			{
 				Erm_M_ClearLastError(C_ucErmDefaultChannel);
@@ -75,7 +75,7 @@ void HMU_fn_vFree(void *p_vVariable, unsigned char bTempMalloc)
 			eMemoryBlockUse = HMU_fn_ucGetActualTempMemoryBlockUsed();
 		else
 			eMemoryBlockUse = HMU_fn_ucGetActualNormalMemoryBlockUsed();
-		Mmg_M_SetModeAlloc4Ch(HMU, E_ucDynamic, C_ucMmgDefaultChannel);
+		Mmg_M_SetModeAlloc4Ch(HMU, E_ucDynamic, HMU_C_ucMmgChannel);
 	}
 	else
 	{
@@ -85,10 +85,10 @@ void HMU_fn_vFree(void *p_vVariable, unsigned char bTempMalloc)
 			HMU_fn_vLeaveCriticalSection();
 			return;
 		}
-		Mmg_M_SetModeAlloc4Ch(HMU, (unsigned char)eMemoryBlockUse, C_ucMmgDefaultChannel);
+		Mmg_M_SetModeAlloc4Ch(HMU, (unsigned char)eMemoryBlockUse, HMU_C_ucMmgChannel);
 	}
 	HMU_g_stMemoryStructure.u32NumberOfAllocation[eMemoryBlockUse]--;
-	Mmg_fn_vFree4Ch(*p_vPointer, C_ucMmgDefaultChannel);
+	Mmg_fn_vFree4Ch(*p_vPointer, HMU_C_ucMmgChannel);
 	*p_vPointer = NULL;
 	HMU_fn_vLeaveCriticalSection();
 }
