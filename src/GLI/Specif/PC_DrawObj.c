@@ -2082,7 +2082,8 @@ int GLI_fn_lCreateShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short xE
     GLI_tdstElementBuffers *p_stBuffers;
     unsigned int ulVertexFormat;
     int lVertexSize;
-    short i;
+    short *p_xIndex;
+    short i, j;
 
     ulVertexFormat = 0x12;
     lVertexSize = 6;
@@ -2098,6 +2099,14 @@ int GLI_fn_lCreateShadowBuffersOfElement(ACP_tdxHandleOfObject hObject, short xE
     p_stBuffers->d_xFaceIndex = SDL_calloc(p_stElement->xNbFaces * 3, sizeof(short));
     p_stBuffers->ulVertexFormat = ulVertexFormat;
     p_stBuffers->lFirstVertex = 0;
+    /* a vertex for each point, retail never says so; the wave effect asks */
+    p_xIndex = p_stBuffers->a_xIndex;
+    for (i = 0; i < hObject->xNbPoints; i++)
+    {
+        *p_xIndex++ = i;
+        for (j = 0; j < p_stElement->xNbUVStages; j++)
+            *p_xIndex++ = i * p_stElement->xNbUVStages + j;
+    }
     p_stBuffers->ulVertexSize = lVertexSize * sizeof(float);
     p_stBuffers->ulFlags = 0;
     for (i = 0; i < 5; i++)

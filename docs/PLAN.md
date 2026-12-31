@@ -238,7 +238,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ### Phase 7: player features
 - [x] renderer, step 2 (before the consoles): the elements' vertices stay on the graphics card in place of a copy every frame; same pictures
-- [ ] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5)
+- [x] the original's bugs still open in `docs/BUGS.md` repaired (those of the network code in Phase 5); six stay as they are, each with its reason there
 - [ ] widescreen with 4:3 interface, high resolutions
 - [ ] rendering above 60 fps by interpolation; game logic and network clock untouched
 - [ ] gamepad hotplug, port settings
@@ -265,7 +265,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   the narrow members of `tduGetSetParam` lie over the low bytes (`FIL_M_LowPart`). The whole game built for 32-bit big-endian PowerPC,
   emulated and with an SDL_GPU that draws nothing, gives the baseline's lines in every scenario (LAN too) and every level of both games. What is drawn there has not been seen: the order
   of the colours in textures and vertices belongs to the system's renderer.
-- **Next:** Phase 7. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+- **Next:** Phase 7, widescreen. The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6
