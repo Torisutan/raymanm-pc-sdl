@@ -158,6 +158,18 @@ int clLobbyLan::fn_iSendGame(const char *szAddress, unsigned short uwPort)
     return 1;
 }
 
+/* in the network that leads to the address */
+int clLobbyLan::fn_iSendFrom(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort)
+{
+    char a129_cOwn[129];
+
+    NET_fn_vGetAddressFor(szAddress, a129_cOwn);
+    for (int iNetwork = 0; iNetwork < m_iNbNetworks; iNetwork++)
+        if (strcmp(m_a_poSockets[iNetwork]->m_a129_cAddress, a129_cOwn) == 0)
+            return m_a_poSockets[iNetwork]->fn_iSendFromPort(p_cData, iSize, szAddress, uwPort);
+    return m_a_poSockets[0]->fn_iSend(p_cData, iSize, szAddress, uwPort);
+}
+
 /* 0x004AFD50 */
 int clLobbyLan::fn_iSendWaiting(void)
 {
@@ -174,7 +186,7 @@ int clLobbyLan::fn_iSendWaiting(void)
         (*oIt)->fn_bGetShort((short *)&uwPort, 1);
         (*oIt)->fn_bGetList(&oList, 2);
         p_cData = fn_p_cWriteList(&oList, &iSize);
-        m_a_poSockets[0]->fn_iSend(p_cData, iSize, a129_cAddress, uwPort);
+        fn_iSendFrom(p_cData, iSize, a129_cAddress, uwPort);
         NET_fn_vFree(p_cData);
         oIt = m_oToSend.erase(oIt);
     }

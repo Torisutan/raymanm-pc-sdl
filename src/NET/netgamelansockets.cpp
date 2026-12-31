@@ -77,6 +77,12 @@ int clLobbyLanSockets::fn_iSend(const char *p_cData, int iSize, const char *szAd
     return 0;
 }
 
+/* from the port of the list: a firewall that lets only answers in then takes the other computer's message for the answer */
+int clLobbyLanSockets::fn_iSendFromPort(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort)
+{
+    return m_poReceive->fn_bSend(p_cData, iSize, ntohl(inet_addr(szAddress)), uwPort) ? 1 : 0;
+}
+
 /* 0x004B0EA0 */
 int clLobbyLanSockets::fn_iBroadcast(const char *p_cData, int iSize)
 {

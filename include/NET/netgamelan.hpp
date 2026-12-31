@@ -27,6 +27,7 @@ public:
     int   fn_iOpenPort(unsigned short uwPort);
     char *fn_p_cReceive(int *p_iSize);
     int   fn_iSend(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
+    int   fn_iSendFromPort(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
     int   fn_iBroadcast(const char *p_cData, int iSize);
 
     char              m_a129_cBroadcast[129];
@@ -60,6 +61,7 @@ public:
     void           fn_vBroadcast(clDataList *po_Message, int iNetwork);
     int            fn_iSendGame(const char *szAddress, unsigned short uwPort);
     int            fn_iSendWaiting(void);
+    int            fn_iSendFrom(const char *p_cData, int iSize, const char *szAddress, unsigned short uwPort);
     int            fn_iReceive(void);
     int            fn_iReadMessage(clDataList *po_Message, char *szHost);
     int            fn_iReadGame(clDataList *po_Message, char *szHost);
