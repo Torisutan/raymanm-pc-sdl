@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include <SDL3/SDL_endian.h>
 #include "GLI/Cache.h"
 #include "GLI/Specif/PC_Texture.h"
 
@@ -6,6 +7,7 @@
 #include "GLI.h"
 #include "FIL/Specif/PC_Picture.h"
 #include "FIL/Specif/PC_PicGF.h"
+#include "FIL/Specif/PC_ByteOrder.h"
 #include "GLI/Tex.h"
 
 int g_lTextureMode = 6;
@@ -205,6 +207,8 @@ int GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, void
             lWidth = stGF.lWidth;
             lHeight = stGF.lHeight;
             p_ucBuffer += stGF.ucBytesPerPixel * lHeight * lWidth;
+            if (stGF.ucBytesPerPixel != 3)
+                FIL_fn_vConvertNumbers(stGF.p_ucBitMap, stGF.ucBytesPerPixel, lWidth * lHeight);
             for (lLod = 1; lLod < p_stTexture->lNumberOfLod; lLod++)
             {
                 if (lWidth != 1)
@@ -216,6 +220,8 @@ int GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, void
                 else
                     FIL_fn_vHalvePicture(&stSmall, &stGF, 0);
                 memcpy(p_ucBuffer, stSmall.p_ucBitMap, stSmall.ucBytesPerPixel * stSmall.lHeight * stSmall.lWidth);
+                if (stSmall.ucBytesPerPixel != 3)
+                    FIL_fn_vConvertNumbers(p_ucBuffer, stSmall.ucBytesPerPixel, stSmall.lHeight * stSmall.lWidth);
                 p_ucBuffer += stSmall.ucBytesPerPixel * lHeight * lWidth;
                 FIL_fn_vFreePicture(&stGF);
                 stGF = stSmall;
@@ -238,10 +244,10 @@ int GLI_fn_lReadTextureFile(GLI_tdstTexture *p_stTexture, char *szFileName, void
             {
                 for (x = 0; x < ulWidth; x++)
                 {
-                    ulValue = (p_ulFirst[x] & 0xFF) - (p_ulFirst[0] & 0xFF) + (p_ulFirst[y] & 0xFF);
+                    ulValue = (SDL_Swap32LE(p_ulFirst[x]) & 0xFF) - (SDL_Swap32LE(p_ulFirst[0]) & 0xFF) + (SDL_Swap32LE(p_ulFirst[y]) & 0xFF);
                     if (ulValue > 0xFF)
                         ulValue = 0xFF;
-                    *p_ulDst++ = ((((0xFFFFFF00 | ulValue) << 8) | ulValue) << 8) | ulValue;
+                    *p_ulDst++ = SDL_Swap32LE(((((0xFFFFFF00 | ulValue) << 8) | ulValue) << 8) | ulValue);
                 }
             }
         }

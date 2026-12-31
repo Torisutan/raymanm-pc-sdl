@@ -1,11 +1,11 @@
 /* GLI/Specif/Render.h -- the renderer: draws with the state of GLI/Specif/PC_DeviceState.h. Each system has its own behind these
- * functions, one of them is built: GLI/Specif/SDL_Render.c */
+ * functions, one of them is built: GLI/Specif/SDL_Render.c, on the Wii GLI/Specif/WII_Render.c */
 #ifndef GLI_SPECIF_RENDER_H
 #define GLI_SPECIF_RENDER_H
 
 #include "GLI/Specif/PC_DeviceState.h"
 
-/* the bits of a pixel, the highest first */
+/* the bits of a pixel, the highest first. In memory its lowest byte comes first, as in the files, on every machine */
 typedef enum GLI_tdePixel_
 {
     GLI_ePixelX8R8G8B8,

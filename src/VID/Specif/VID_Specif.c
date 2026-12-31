@@ -220,7 +220,7 @@ static void VIDSPE_fn_vShowFrame(void)
                                    p_stFrame->linesize, p_stFrame->format, p_stFrame->width, p_stFrame->height, 1) < 0)
         return;
     SDL_ConvertPixelsAndColorspace(p_stFrame->width, p_stFrame->height, SDL_PIXELFORMAT_IYUV, SDL_COLORSPACE_BT601_LIMITED, 0,
-                                   gs_stPlayer.p_ucPlanes, p_stFrame->width, SDL_PIXELFORMAT_XRGB8888, SDL_COLORSPACE_SRGB, 0,
+                                   gs_stPlayer.p_ucPlanes, p_stFrame->width, SDL_PIXELFORMAT_BGRX32, SDL_COLORSPACE_SRGB, 0,
                                    gs_stPlayer.p_ucPixels, p_stFrame->width * 4);
     GLI_fn_vLoadTexture(gs_p_vVideoTexture, p_stFrame->width, p_stFrame->height, 1, GLI_ePixelX8R8G8B8, gs_stPlayer.p_ucPixels);
     VIDSPE_fn_vFlip();
