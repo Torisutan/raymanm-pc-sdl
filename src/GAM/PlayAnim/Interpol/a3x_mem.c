@@ -2,9 +2,8 @@
 
 #include "GAM/PlayAnim/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
-#include "GAM/Edition.h"
 
-unsigned int ulFreePlaceInMergeStack = 0;
+unsigned int ulFreePlaceInMergeStack = 0;               /* a bit for every place in use */
 tdstA3dGENERAL_ForTransitions a32_stA3dGENERALTransitionArray[32];
 tdstStackInfos g_tdstStackInfos[100][13];
 void *g_ax_pA3dGENERAL[100];
@@ -95,6 +94,7 @@ void fn_vLockStorageBanks(void)
         for (j = 0; j < 13; j++)
             fn_vSetMaxOfStorageBank(i, j, 0);
     fn_vChangeStorageBank(0);
+    ulFreePlaceInMergeStack = 0;    /* the level ends, its animations go with its memory */
 }
 
 /* 0x00437FC0 */
@@ -103,14 +103,13 @@ tdstA3dGENERAL_ForTransitions *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_
     unsigned int ulTest;
     int i;
 
+    /* the original of Rayman M looks at the first place only */
     ulTest = 1;
     i = 0;
     while ((ulTest & ulFreePlaceInMergeStack) && (i < 32))
     {
         i++;
-        /* Rayman M looks at the first place only */
-        if (GAM_g_eEdition == GAM_eRaymanArena)
-            ulTest <<= 1;
+        ulTest <<= 1;
     }
     if (i < 32)
     {
@@ -124,7 +123,7 @@ tdstA3dGENERAL_ForTransitions *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_
 /* 0x00438000 */
 void fn_vReleaseMergeA3dGeneral(unsigned short _uwIndex)
 {
-    ulFreePlaceInMergeStack = 0;
+    ulFreePlaceInMergeStack &= ~(1u << _uwIndex);   /* the original frees all places */
 }
 
 /* 0x00438010 */

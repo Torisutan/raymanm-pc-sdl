@@ -10,6 +10,7 @@
 
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/PlayAnim/PlayEvts.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include <string.h>
 
 float g_fGlobalAccelerationFactorForAnims = 1.0f;
@@ -250,6 +251,10 @@ void fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit
 
         C3D_M_h3dData(p_stObject)->hLipsTable = NULL;
 
+        /* a smooth passage that is cut off gives its place back */
+        if (eObjectInit != OTI_MapLoaded && C3D_M_h3dData(p_stObject)->h_CurrentState != NULL && C3D_M_h3dData(p_stObject)->h_CurrentState->p_stAnim != NULL
+            && C3D_M_h3dData(p_stObject)->h_CurrentState->p_stAnim->ucFlagMergeAnim == 1)
+            fn_vReleaseMergeA3dGeneral(C3D_M_h3dData(p_stObject)->h_CurrentState->p_stAnim->uwNumOfA3dGENERAL);
         fn_v3dDataSetCurrentState(C3D_M_h3dData(p_stObject), NULL);
 
         C3D_M_h3dData(p_stObject)->stFrame3d.p_stArrayOfElts3d = NULL;

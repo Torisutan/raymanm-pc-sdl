@@ -760,6 +760,9 @@ tdstAnim3d* fn_p_stCreateIntermediateAnimation(tdstAnim3d* p_stPreviousAnim, tds
         p_stA3dGENERAL->xNLParameter = xNLParameter;
         return p_stNewAnim;
     }
+    if (p_stNewAnim->d_stMorphDataArray != NULL)
+        HMU_fn_vFree(&p_stNewAnim->d_stMorphDataArray, 1);
+    HMU_fn_vFree(&p_stNewAnim, 1);
     return NULL;
 }
 
