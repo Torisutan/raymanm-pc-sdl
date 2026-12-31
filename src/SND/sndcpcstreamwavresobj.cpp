@@ -143,16 +143,16 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
         break;
     case 4:
-        ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
+        CBoolRefParam::fs_vSetValue(pv_Param, fv_bIsPlaying());
         break;
     case 0x3E8:
-        m_poNext = *(CPCStreamWavResObj **)pv_Param;
+        m_poNext = fn_oGetValue<CPCStreamWavResObj *>(pv_Param);
         break;
     case 0x3E9:
         if (m_poNext)
         {
             CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
-            CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+            CNotifTarget *po_Target = fn_oGetValue<CNotifTarget *>(pv_Param);
 
             if (m_poEndTarget)
                 m_poEndTarget->fv_vNotCalled(this, NULL);
@@ -165,7 +165,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         break;
     case 0x3EA:
     {
-        CPCStreamWavResObj *po_Other = *(CPCStreamWavResObj **)pv_Param;
+        CPCStreamWavResObj *po_Other = fn_oGetValue<CPCStreamWavResObj *>(pv_Param);
         CPCStreamAheadSample *po_Stream = ((CPCStreamAheadSample *)m_poSample);
 
         po_Stream->m_oMarkers.f_vClearMarkers();
@@ -196,7 +196,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case 0x3EF:
     {
         CEdiWaveFile *po_Edi = ((CWaveFileIdObj *)((CPCWavResData &)f_roGetResData()).m_oWaveFile)->m_poEdiWaveFile;
-        const sstring *po_Name = *(const sstring **)pv_Param;
+        const sstring *po_Name = fn_oGetValue<const sstring *>(pv_Param);
 
         for (smultimap<unsigned int, sstring, less<unsigned int> >::iterator o_It = po_Edi->m_oMarkers.begin(); o_It != po_Edi->m_oMarkers.end(); ++o_It)
             if ((*o_It).second == *po_Name)
@@ -217,7 +217,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     {
         CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
 
-        m_poLoopTarget = *(CNotifTarget **)pv_Param;
+        m_poLoopTarget = fn_oGetValue<CNotifTarget *>(pv_Param);
         if (m_poSample)
             ((CPCStreamAheadSample *)m_poSample)->m_oMarkers.f_vSetEndTarget(this, NULL);
         break;
@@ -236,7 +236,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     }
     case 0x3F2:
     {
-        CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+        CNotifTarget *po_Target = fn_oGetValue<CNotifTarget *>(pv_Param);
 
         if (m_poSample)
             f_vSetMarkerTarget(NULL, po_Target);

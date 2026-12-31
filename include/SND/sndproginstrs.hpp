@@ -2,6 +2,7 @@
 #define SND_SNDPROGINSTRS_HPP
 
 #include "SND/slist.hpp"
+#include "SND/sndvalue.hpp"
 #include "SND/sndvar.hpp"
 #include "SND/sndcprogramcontext.hpp"
 #include "SND/sndcprogramresobj.hpp"
@@ -61,7 +62,8 @@ public:
     void f_vCopyProgram(CProgExecContext &ro_Context);
     bool f_bSetWithoutStack(CProgramHdr &ro_Hdr);
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn);
-    int f_iGetOperand(void) { return *(int *)&m_p_ucCode[m_uiCodePos + 2]; }
+    unsigned short f_uwGetCode(void) { return fn_oGetValue<unsigned short>(&m_p_ucCode[m_uiCodePos]); }
+    int f_iGetOperand(void) { return fn_oGetValue<int>(&m_p_ucCode[m_uiCodePos + 2]); }
     void f_vNextOperand(void) { m_uiCodePos += 6; }
     unsigned char *f_p_ucGetParams(void) { if (m_uiBasePos < m_uiStackSize) return &m_p_ucStack[m_uiBasePos]; return 0; }
     const tdpfn_poGetFn &m_ro_pfnGetFn;
@@ -169,11 +171,14 @@ public:
     sstring           **m_ppoValue;
 };
 
+#pragma pack(push, 1)
 struct tdstOutParam
 {
     unsigned char m_eType;
+    unsigned char m_a3_ucGap[3];
     void         *m_pvValue;
 };
+#pragma pack(pop)
 
 typedef void (*tdpfn_vLibFn)(CProgExecContext &ro_Context, unsigned char *p_ucParams);
 
@@ -338,10 +343,6 @@ public:
     static void fs_vXorInt(CProgExecContext &ro_Context);
 };
 
-template <class T> inline void fn_vReadValue(unsigned char *p_ucBase, unsigned int uiOffset, T &ro_Value)
-{
-    ro_Value = *(T *)&p_ucBase[uiOffset];
-}
 }
 
 #endif

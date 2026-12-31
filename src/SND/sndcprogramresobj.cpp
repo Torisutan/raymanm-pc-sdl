@@ -92,7 +92,7 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         if (po_Handler)
             f_vInterpretHdlr(*po_Handler, pv_Param, so_Name);
         else
-            ((CBoolRefParam *)pv_Param)->f_vSetValue(true);
+            CBoolRefParam::fs_vSetValue(pv_Param, true);
         break;
     case 5:
         g_oPlayCritSect.f_vEnter();
@@ -141,9 +141,8 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case 0x3EA:
         {
             tdstParentCmd *p_stCmd = (tdstParentCmd *)pv_Param;
-            CBoolRefParam *po_Done = (CBoolRefParam *)p_stCmd->m_pvParam;
 
-            po_Done->f_vSetValue(f_roGetGlobals().f_roGetHdlrMgr().f_poGetCmdHdlr(*p_stCmd->m_p_uiCmd) != 0);
+            CBoolRefParam::fs_vSetValue(p_stCmd->m_pvParam, f_roGetGlobals().f_roGetHdlrMgr().f_poGetCmdHdlr(*p_stCmd->m_p_uiCmd) != 0);
         }
         break;
     case 0x3EB:
@@ -178,7 +177,7 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case 0x3EE:
         g_oPlayCritSect.f_vEnter();
         {
-            unsigned int uiId = *(unsigned int *)pv_Param;
+            unsigned int uiId = fn_oGetValue<unsigned int>(pv_Param);
 
             m_oTimers.f_vRemoveTimers(uiId);
         }
@@ -274,7 +273,7 @@ bool usnd::CProgramResObj::f_vInterpret(CProgExecContext &ro_Context)
         if (ro_Context.m_uiCodePos >= ro_Context.m_uiCodeSize)
             break;
 
-        unsigned short uwInstr = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+        unsigned short uwInstr = ro_Context.f_uwGetCode();
         tdpfn_vProgInstr pfn_vInstr = ro_Context.m_ro_pfnGetFn(uwInstr);
 
         pfn_vInstr(ro_Context);

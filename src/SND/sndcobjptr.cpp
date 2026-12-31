@@ -12,22 +12,22 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
     int  iOffset;
     bool bResult;
 
-    switch (*(unsigned short *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos])
+    switch (m_roContext.f_uwGetCode())
     {
         case eOperandLocal:
-            m_ppoValue = (CResObj **)(m_roContext.m_p_ucStack - *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2] + m_roContext.m_uiStackPos);
+            m_ppoValue = (CResObj **)(m_roContext.m_p_ucStack - m_roContext.f_iGetOperand() + m_roContext.m_uiStackPos);
             m_bIsObjVar = false;
             m_roContext.m_uiCodePos += 6;
             bResult = true;
             break;
         case eOperandProgGlobal:
-            m_ppoValue = (CResObj **)&m_roContext.m_p_ucGlobals[*(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2]];
+            m_ppoValue = (CResObj **)&m_roContext.m_p_ucGlobals[m_roContext.f_iGetOperand()];
             m_bIsObjVar = false;
             m_roContext.m_uiCodePos += 6;
             bResult = true;
             break;
         case eOperandOutParam:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             m_roContext.m_uiCodePos += 6;
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
@@ -63,7 +63,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
         case 9:
         {
             CVarAccess *poAccess = m_roContext.m_poVarAccess4C;
-            int         iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            int         iOffset = m_roContext.f_iGetOperand();
 
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)
@@ -98,7 +98,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
         case 11:
         {
             CVarAccess *poAccess = m_roContext.m_poVarAccess50;
-            int         iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            int         iOffset = m_roContext.f_iGetOperand();
 
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)
@@ -160,9 +160,9 @@ void usnd::CObjPtr::f_vWrite(CResObj *poValue)
     {
         if (poValue)
             m_roContext.m_poContext->fv_vAddRunningObjRef(*poValue);
-        if (*m_ppoValue)
-            m_roContext.m_poContext->fv_vReleaseRunningObjRef(**m_ppoValue);
-        *m_ppoValue = poValue;
+        if (fn_oGetValue<CResObj *>(m_ppoValue))
+            m_roContext.m_poContext->fv_vReleaseRunningObjRef(*fn_oGetValue<CResObj *>(m_ppoValue));
+        fn_vSetValue<CResObj *>(m_ppoValue, poValue);
     }
 }
 

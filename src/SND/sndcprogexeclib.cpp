@@ -24,7 +24,7 @@ void usnd::CProgExecLib::fs_vRandom(CProgExecContext &ro_Context, unsigned char 
 {
     CIntPtr      o_Dest(ro_Context);
     bool         bAccess = o_Dest.f_bWriteAccess();
-    unsigned int uiMax = *(unsigned int *)p_ucParams;
+    unsigned int uiMax = fn_oGetValue<unsigned int>(p_ucParams);
     int          iValue = (int)((double)fn_iRandom() * uiMax * (float)(1.0f / 32767.0f));
 
     if (bAccess)
@@ -38,8 +38,8 @@ void usnd::CProgExecLib::fs_vfRandom(CProgExecContext &ro_Context, unsigned char
 
     if (o_Dest.f_bWriteAccess())
     {
-        float fMin = ((float *)p_ucParams)[0];
-        float fMax = ((float *)p_ucParams)[1];
+        float fMin = fn_oGetValue<float>(p_ucParams);
+        float fMax = fn_oGetValue<float>(p_ucParams + 4);
 
         float fValue = fn_iRandom() * ((double)fMax - fMin) * (float)(1.0f / 32767.0f) + fMin;
 
@@ -50,7 +50,7 @@ void usnd::CProgExecLib::fs_vfRandom(CProgExecContext &ro_Context, unsigned char
 /* 0x00494040 */
 void usnd::CProgExecLib::fs_vOutputDebugString(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring     *po_Text = *(sstring **)p_ucParams;
+    sstring     *po_Text = fn_oGetValue<sstring *>(p_ucParams);
     CPrgDbgCtrl *po_Ctrl;
 
     if (po_Text)
@@ -109,7 +109,7 @@ void usnd::CProgExecLib::fs_vfAbs(CProgExecContext &ro_Context, unsigned char *p
 
     if (o_Dest.f_bWriteAccess())
     {
-        double fSrc = *(float *)p_ucParams;
+        double fSrc = fn_oGetValue<float>(p_ucParams);
         float fValue = fSrc < 0.0f ? -fSrc : fSrc;
 
         o_Dest.f_vWrite(fValue);
@@ -123,7 +123,7 @@ void usnd::CProgExecLib::fs_viAbs(CProgExecContext &ro_Context, unsigned char *p
 
     if (o_Dest.f_bWriteAccess())
     {
-        int iValue = *(int *)p_ucParams;
+        int iValue = fn_oGetValue<int>(p_ucParams);
 
         if (iValue < 0)
             iValue = -iValue;
@@ -138,8 +138,8 @@ void usnd::CProgExecLib::fs_vfMod(CProgExecContext &ro_Context, unsigned char *p
 
     if (o_Dest.f_bWriteAccess())
     {
-        float fValue = ((float *)p_ucParams)[0];
-        float fDiv = ((float *)p_ucParams)[1];
+        float fValue = fn_oGetValue<float>(p_ucParams);
+        float fDiv = fn_oGetValue<float>(p_ucParams + 4);
 
         if (fDiv == 0.0f)
             o_Dest.f_vWrite(0.0f);
@@ -171,7 +171,7 @@ void usnd::CProgExecLib::fs_vfInt2Float(CProgExecContext &ro_Context, unsigned c
     CFloatPtr o_Dest(ro_Context);
 
     if (o_Dest.f_bWriteAccess())
-        o_Dest.f_vWrite((double)*(int *)p_ucParams);
+        o_Dest.f_vWrite((double)fn_oGetValue<int>(p_ucParams));
 }
 
 /* 0x004943C0 */
@@ -181,7 +181,7 @@ void usnd::CProgExecLib::fs_vfPitchFromHalfTone(CProgExecContext &ro_Context, un
 
     if (o_Dest.f_bWriteAccess())
     {
-        float fValue = *(float *)p_ucParams;
+        float fValue = fn_oGetValue<float>(p_ucParams);
 
         if (fValue >= 0.0f)
         {
@@ -225,7 +225,7 @@ void usnd::CProgExecLib::fs_vfFloor(CProgExecContext &ro_Context, unsigned char 
 
     if (o_Dest.f_bWriteAccess())
     {
-        float fValue = floor(*(float *)p_ucParams);
+        float fValue = floor(fn_oGetValue<float>(p_ucParams));
 
         o_Dest.f_vWrite(fValue);
     }
@@ -237,7 +237,7 @@ void usnd::CProgExecLib::fs_viFloor(CProgExecContext &ro_Context, unsigned char 
     CIntPtr o_Dest(ro_Context);
 
     if (o_Dest.f_bWriteAccess())
-        o_Dest.f_vWrite((int)floor(*(float *)p_ucParams));
+        o_Dest.f_vWrite((int)floor(fn_oGetValue<float>(p_ucParams)));
 }
 
 /* 0x00494620 */
@@ -246,7 +246,7 @@ void usnd::CProgExecLib::fs_vfCos(CProgExecContext &ro_Context, unsigned char *p
     CFloatPtr o_Dest(ro_Context);
 
     if (o_Dest.f_bWriteAccess())
-        o_Dest.f_vWrite(cos(*(float *)p_ucParams));
+        o_Dest.f_vWrite(cos(fn_oGetValue<float>(p_ucParams)));
 }
 
 /* 0x00494660 */
@@ -255,7 +255,7 @@ void usnd::CProgExecLib::fs_vfSin(CProgExecContext &ro_Context, unsigned char *p
     CFloatPtr o_Dest(ro_Context);
 
     if (o_Dest.f_bWriteAccess())
-        o_Dest.f_vWrite(sin(*(float *)p_ucParams));
+        o_Dest.f_vWrite(sin(fn_oGetValue<float>(p_ucParams)));
 }
 
 /* 0x004946A0 */
@@ -265,7 +265,7 @@ void usnd::CProgExecLib::fs_vfLog10(CProgExecContext &ro_Context, unsigned char 
 
     if (o_Dest.f_bWriteAccess())
     {
-        float fValue = *(float *)p_ucParams;
+        float fValue = fn_oGetValue<float>(p_ucParams);
 
         if (fValue <= 0.0f)
             fValue = 0.0f;
@@ -282,7 +282,7 @@ void usnd::CProgExecLib::fs_vfLog(CProgExecContext &ro_Context, unsigned char *p
 
     if (o_Dest.f_bWriteAccess())
     {
-        float fValue = *(float *)p_ucParams;
+        float fValue = fn_oGetValue<float>(p_ucParams);
 
         if (fValue <= 0.0f)
             fValue = 0.0f;
@@ -298,7 +298,7 @@ void usnd::CProgExecLib::fs_vfExp(CProgExecContext &ro_Context, unsigned char *p
     CFloatPtr o_Dest(ro_Context);
 
     if (o_Dest.f_bWriteAccess())
-        o_Dest.f_vWrite(exp(*(float *)p_ucParams));
+        o_Dest.f_vWrite(exp(fn_oGetValue<float>(p_ucParams)));
 }
 
 /* 0x004947D0 */

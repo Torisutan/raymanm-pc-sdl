@@ -11,10 +11,10 @@ void CActorObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     switch (uiCmd)
     {
     case 6:
-        f_vSetActorVolume(*(float *)pv_Param);
+        f_vSetActorVolume(fn_oGetValue<float>(pv_Param));
         break;
     case 8:
-        *(float *)pv_Param = f_fGetActorVolume();
+        fn_vSetValue<float>(pv_Param, f_fGetActorVolume());
         break;
     case 16:
         fv_vSetPos(((V3Ds *)pv_Param)->fX, ((V3Ds *)pv_Param)->fY, ((V3Ds *)pv_Param)->fZ);

@@ -1,4 +1,5 @@
 #include "SND/sndclink.hpp"
+#include <stddef.h>
 
 /* 0x0046CCE0 */
 CBoolRefParam::CBoolRefParam(void)
@@ -14,15 +15,18 @@ CBoolRefParam::CBoolRefParam(int *p_iValue) : uiRefType(1)
 }
 
 /* 0x0046CD00 */
-void CBoolRefParam::f_vSetValue(char bValue)
+void CBoolRefParam::fs_vSetValue(void *pv_Param, char bValue)
 {
-    switch (uiRefType)
+    const unsigned char *p_ucParam = (const unsigned char *)pv_Param;
+    const unsigned char *p_ucValue = p_ucParam + offsetof(CBoolRefParam, m_uValue);
+
+    switch (fn_oGetValue<int>(p_ucParam + offsetof(CBoolRefParam, uiRefType)))
     {
     case 1:
-        *m_uValue.p_iValue = bValue;
+        fn_vSetValue<int>(fn_oGetValue<int *>(p_ucValue), bValue);
         break;
     case 2:
-        m_uValue.poVar->f_vSetValue(bValue);
+        fn_oGetValue<TTypedVar<char> *>(p_ucValue)->f_vSetValue(bValue);
         break;
     }
 }

@@ -13,6 +13,8 @@ class CProgExecContext;
 typedef void (*tdpfn_vProgInstr)(CProgExecContext &ro_Context);
 typedef tdpfn_vProgInstr (*tdpfn_poGetFn)(unsigned short uwInstr);
 
+/* in the file, at any address */
+#pragma pack(push, 1)
 struct tdstHandlerHdr
 {
     unsigned int m_uiCodePos;
@@ -27,6 +29,7 @@ struct tdstNamedHandlerHdr
     unsigned int m_uiStackSize;
     unsigned int m_uiNamePos;
 };
+#pragma pack(pop)
 
 class CNotifTarget
 {

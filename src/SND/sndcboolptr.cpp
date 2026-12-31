@@ -12,16 +12,16 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
     int  iOffset;
     bool bResult;
 
-    switch (*(unsigned short *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos])
+    switch (m_roContext.f_uwGetCode())
     {
         case eOperandLocal:
-            m_p_bValue = (bool *)(m_roContext.m_p_ucStack - *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2] + m_roContext.m_uiStackPos);
+            m_p_bValue = (bool *)(m_roContext.m_p_ucStack - m_roContext.f_iGetOperand() + m_roContext.m_uiStackPos);
             m_bIsVar = false;
             m_roContext.m_uiCodePos += 6;
             bResult = true;
             break;
         case eOperandProgGlobal:
-            m_p_bValue = (bool *)&m_roContext.m_p_ucGlobals[*(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2]];
+            m_p_bValue = (bool *)&m_roContext.m_p_ucGlobals[m_roContext.f_iGetOperand()];
             m_bIsVar = false;
             m_roContext.m_uiCodePos += 6;
             bResult = true;
@@ -29,7 +29,7 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
         case 9:
         {
             CVarAccess *poAccess = m_roContext.m_poVarAccess4C;
-            int         iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            int         iOffset = m_roContext.f_iGetOperand();
 
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)
@@ -64,7 +64,7 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
             break;
         }
         case eOperandOutParam:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
@@ -95,7 +95,7 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
         case 11:
         {
             CVarAccess *poAccess = m_roContext.m_poVarAccess50;
-            int         iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            int         iOffset = m_roContext.f_iGetOperand();
 
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)

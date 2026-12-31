@@ -1,10 +1,10 @@
-# Rayman M for 32-bit Windows (a current MSVC or clang-cl) and 32-bit Linux (gcc or clang). tools/build.py sets up the compiler
+# Rayman M for 32-bit Windows (a current MSVC or clang-cl) and 32-bit Linux (gcc or clang), x86 or ARM. tools/build.py sets up the compiler
 # and calls this.
 cmake_minimum_required(VERSION 3.25)
 project(RaymanM C CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-  message(FATAL_ERROR "32-bit x86 only until Phase 6 of docs/PLAN.md")
+  message(FATAL_ERROR "32-bit only until Phase 6 of docs/PLAN.md")
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
@@ -74,9 +74,12 @@ foreach(target ${RM_TARGETS})
       ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt legacy_stdio_definitions)
     target_link_options(${target} PRIVATE /DEBUG /OPT:REF /MAP /SAFESEH:NO)
   else()
-    # as the code expects it from Microsoft's compiler: SSE2 and nothing kept in more digits, any type at any address, numbers that
-    # wrap around; singletons as above
-    target_compile_options(${target} PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -fwrapv -g
+    # as the code expects it from Microsoft's compiler: SSE2 and nothing kept in more digits, char with a sign, any type at any
+    # address, numbers that wrap around; singletons as above
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "86")
+      target_compile_options(${target} PRIVATE -msse2 -mfpmath=sse)
+    endif()
+    target_compile_options(${target} PRIVATE -ffp-contract=off -fsigned-char -fno-strict-aliasing -fwrapv -g
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
     if(NOT target MATCHES "filetest|loadtest")

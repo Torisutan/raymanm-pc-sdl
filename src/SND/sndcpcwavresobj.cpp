@@ -1,4 +1,5 @@
 #include "SND/sndcwavresdata.hpp"
+#include "SND/sndvalue.hpp"
 
 using namespace usnd;
 
@@ -35,7 +36,7 @@ void usnd::CPCStaticWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     switch (uiCmd)
     {
     case 0x3F0:
-        m_poEndTarget = *(CNotifTarget **)pv_Param;
+        m_poEndTarget = fn_oGetValue<CNotifTarget *>(pv_Param);
         m_poSample->fv_bSetEndProc(m_pvHandle, CEndNotifier::fs_pfn_vGetProc(), CEndNotifier::fs_pvGetUser(this));
         break;
     default:

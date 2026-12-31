@@ -13,20 +13,20 @@ bool usnd::CFloatPtr::f_bWriteAccess(void)
     const char *czName;
     int         iOffset;
 
-    switch (*(unsigned short *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos])
+    switch (m_roContext.f_uwGetCode())
     {
         case eOperandLocal:
-            m_p_fValue = (float *)(m_roContext.m_p_ucStack - *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2] + m_roContext.m_uiStackPos);
+            m_p_fValue = (float *)(m_roContext.m_p_ucStack - m_roContext.f_iGetOperand() + m_roContext.m_uiStackPos);
             m_bIsVar = false;
             m_roContext.m_uiCodePos += 6;
             return true;
         case eOperandProgGlobal:
-            m_p_fValue = (float *)&m_roContext.m_p_ucGlobals[*(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2]];
+            m_p_fValue = (float *)&m_roContext.m_p_ucGlobals[m_roContext.f_iGetOperand()];
             m_bIsVar = false;
             m_roContext.m_uiCodePos += 6;
             return true;
         case eOperandOutParam:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
@@ -54,7 +54,7 @@ bool usnd::CFloatPtr::f_bWriteAccess(void)
         case 11:
             poAccess = m_roContext.m_poVarAccess50;
         Access:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)
             {
@@ -89,30 +89,30 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
     const char *czName;
     int         iOffset;
 
-    switch (*(unsigned short *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos])
+    switch (m_roContext.f_uwGetCode())
     {
         case eOperandLocal:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             m_p_fValue = (float *)(m_roContext.m_uiStackPos - iOffset + m_roContext.m_p_ucStack);
             {
-                float fValue = *(float *)&m_roContext.m_p_ucStack[m_roContext.m_uiStackPos - iOffset];
+                float fValue = fn_oGetValue<float>(&m_roContext.m_p_ucStack[m_roContext.m_uiStackPos - iOffset]);
                 rf_Value = fValue;
             }
             m_bIsVar = false;
             m_roContext.m_uiCodePos += 6;
             return true;
         case eOperandProgGlobal:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             m_p_fValue = (float *)&m_roContext.m_p_ucGlobals[iOffset];
             {
-                float fValue = *(float *)&m_roContext.m_p_ucGlobals[iOffset];
+                float fValue = fn_oGetValue<float>(&m_roContext.m_p_ucGlobals[iOffset]);
                 rf_Value = fValue;
             }
             m_bIsVar = false;
             m_roContext.m_uiCodePos += 6;
             return true;
         case eOperandOutParam:
-            iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            iOffset = m_roContext.f_iGetOperand();
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case 1:
@@ -121,7 +121,7 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
                     m_roContext.m_uiCodePos += 6;
                     if (m_p_fValue)
                     {
-                        float fValue = *(float *)&((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                        float fValue = fn_oGetValue<float>(&m_roContext.m_p_ucParams[iOffset + 4]);
                         rf_Value = fValue;
                     }
                     else
@@ -143,7 +143,7 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
         case 9:
         {
             CVarAccess *poAccess = m_roContext.m_poVarAccess4C;
-            int         iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            int         iOffset = m_roContext.f_iGetOperand();
 
             m_roContext.m_uiCodePos += 6;
             rf_Value = 0.0f;
@@ -173,7 +173,7 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
         case 11:
         {
             CVarAccess *poAccess = m_roContext.m_poVarAccess50;
-            int         iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
+            int         iOffset = m_roContext.f_iGetOperand();
 
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)
@@ -216,5 +216,5 @@ void usnd::CFloatPtr::f_vWrite(float fValue)
             m_poVar->f_vSetValue(fValue);
     }
     else if (m_p_fValue)
-        *m_p_fValue = fValue;
+        fn_vSetValue<float>(m_p_fValue, fValue);
 }

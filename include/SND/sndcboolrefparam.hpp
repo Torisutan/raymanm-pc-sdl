@@ -1,6 +1,7 @@
 #ifndef SND_SNDCBOOLREFPARAM_HPP
 #define SND_SNDCBOOLREFPARAM_HPP
 
+#include "SND/sndvalue.hpp"
 #include "SND/sndvar.hpp"
 
 using namespace usnd;
@@ -11,7 +12,7 @@ public:
     CBoolRefParam(void);
     CBoolRefParam(int *p_iValue);
     char f_bGetValue(void);
-    void f_vSetValue(char bValue);
+    static void fs_vSetValue(void *pv_Param, char bValue);     /* a program's parameter: at any address */
     int uiRefType;
     union
     {

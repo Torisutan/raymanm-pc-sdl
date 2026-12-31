@@ -217,7 +217,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [ ] proof: Windows against Linux LAN game; fuzz run without findings; retail compatibility stated either way
 
 ### Phase 6: 64-bit
+- [x] nothing is read at an address the processor may refuse: the programs of the sounds keep their values without gaps (`SND/sndvalue.hpp`);
+      32-bit ARM gives the baseline's lines in every frame
 - [ ] pointer-in-integer sites fixed; warnings for them are errors
+  - [ ] the programs of the sounds: pointers in 4-byte places of their stack, parameters and variables
 - [ ] the module loaders of Phase 5 (decision 9) build structures with 64-bit pointers
 - [ ] Windows x64, Linux x86_64, then ARM64 and macOS
 - [ ] proof: all levels load; scenarios against the 32-bit baseline; 32-bit against 64-bit LAN game

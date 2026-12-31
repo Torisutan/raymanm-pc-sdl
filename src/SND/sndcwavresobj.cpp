@@ -55,21 +55,21 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             m_poSample->fv_vResume(m_pvHandle);
         break;
     case 4:
-        ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
+        CBoolRefParam::fs_vSetValue(pv_Param, fv_bIsPlaying());
         break;
     case 6:
     {
-        float fValue = *(float *)pv_Param;
+        float fValue = fn_oGetValue<float>(pv_Param);
 
         f_vSetVolume(fValue);
         break;
     }
     case 8:
-        *(float *)pv_Param = f_fGetVolume();
+        fn_vSetValue<float>(pv_Param, f_fGetVolume());
         break;
     case 9:
     {
-        float fValue = *(float *)pv_Param;
+        float fValue = fn_oGetValue<float>(pv_Param);
 
         m_o2DParams.m_fPitch = fValue;
         if (m_pvHandle)
@@ -77,11 +77,11 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         break;
     }
     case 11:
-        *(float *)pv_Param = m_o2DParams.m_fPitch;
+        fn_vSetValue<float>(pv_Param, m_o2DParams.m_fPitch);
         break;
     case 12:
     {
-        float fValue = *(float *)pv_Param;
+        float fValue = fn_oGetValue<float>(pv_Param);
 
         m_o2DParams.m_fPan = fValue;
         if (m_pvHandle)
@@ -89,16 +89,16 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         break;
     }
     case 13:
-        *(float *)pv_Param = m_o2DParams.m_fPan;
+        fn_vSetValue<float>(pv_Param, m_o2DParams.m_fPan);
         break;
     case 14:
         f_vSet2DParams(*(C2DParams *)pv_Param);
         break;
     case 23:
-        ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
+        CBoolRefParam::fs_vSetValue(pv_Param, false);
         break;
     case 22:
-        ((CBoolRefParam *)pv_Param)->f_vSetValue(ro_ResData.m_bPositionable);
+        CBoolRefParam::fs_vSetValue(pv_Param, ro_ResData.m_bPositionable);
         break;
     }
 }
