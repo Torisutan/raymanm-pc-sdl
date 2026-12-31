@@ -1,10 +1,12 @@
-# Memory for the consoles
+# The consoles
+
+## Memory
 
 Measured on 2026-12-31 with the 32-bit Linux build, 640 x 480, from outside the program: used space of the engine's own blocks, what it takes from
 the C library, textures and buffers it makes. One run for each of the 29 levels of Rayman M and the 8 own ones of Rayman Arena, plus the menu. Not in it: SDL,
 FFmpeg, the graphics driver.
 
-## What the game takes, in MB
+### What the game takes, in MB
 
 | | menu | a battle (`4gem`) | the largest (`pirate2`) |
 |---|---|---|---|
@@ -22,7 +24,7 @@ read. They are freed as soon as nothing reads them any more (`MNC_fn_vEndLoad`);
 Rayman M. The most texture points are in `pirate1` (8.4 million) and Arena's `factory1` (8.6). The program itself has 6.5 MB of code and constants (x86) and 4.2 MB of
 static data. The blocks are made with a fixed size: 60 MB for level data, 15 for the engine (the sounds fill it, the rest of them goes to the C library).
 
-## What follows
+### What follows
 
 | | Memory | Does it fit? |
 |---|---|---|
@@ -39,3 +41,17 @@ In this order, each useful on every system:
 1. Done: free what loading leaves behind.
 2. A lower peak while loading. Sizes of the blocks for each system instead of 60 and 15 MB.
 3. Sounds compressed in memory, textures in the console's own form: made from the player's own files by a tool, or while loading.
+
+## Wii
+
+It comes first: the memory is enough, the whole game already runs on emulated big-endian PowerPC, and SDL3 exists for it.
+
+- Compiler and system library: devkitPPC (gcc 16.2) and libogc2, both in the public container image `ghcr.io/extremscorner/libogc2`. Only `opt/devkitpro`
+  of its layers is needed, in any folder, with `DEVKITPRO` leading there.
+- SDL3: the port for the Wii at github.com/dborth/SDL, branch `ogc-port` (zlib licence). It has no SDL_GPU, so the renderer is one of our own, `WII_Render.c`.
+- First try, 2026-12-31: of the 497 source files 492 compile as they are, with 2.5 MB of code and constants and 3.0 MB of static data. The five others:
+  `LNX_Socket.cpp` and `netgametcp.cpp` (addresses of the network cards, `SOMAXCONN`), `VID_Specif.c` (FFmpeg), `LNX_hook.c` and
+  `LNX_turns.c` (only for the tests). Nothing was linked or started yet.
+
+In this order: a program that links, with nothing drawn, the videos left out; the files from an SD card; a level that runs in an emulator, its lines beside the
+baseline; then the renderer, sound, input and network.
