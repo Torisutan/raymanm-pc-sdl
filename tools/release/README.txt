@@ -27,7 +27,7 @@ NOT YET TRIED
 LAN games with four players on four computers.
 
 LICENCES
-The folder "licenses" has the terms of the libraries in this program. It contains FFmpeg @FFMPEG@ (LGPL 2.1 or later), linked
+The folder "licenses" has the terms of this program (LICENSE.md) and of the libraries in it. The program contains FFmpeg @FFMPEG@ (LGPL 2.1 or later), linked
 statically. FFmpeg's source is offered beside this package; with it and the source of this program (the address above, commit
 @COMMIT@) the program can be built again with another FFmpeg: ports/ffmpeg and "Building" in README.md.
 You may take the program apart to look for errors in such a change.

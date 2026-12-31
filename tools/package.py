@@ -49,7 +49,8 @@ def main(version, *exes):
         values = {"VERSION": version, "BITS": str(bits), "FFMPEG": ffmpeg, "COMMIT": git("rev-parse", "HEAD")}
         readme = re.sub(r"@([A-Z]+)@", lambda m: values[m[1]], text)
         files["README-port.txt"] = readme.replace("\n", "\r\n").encode("ascii")
-        files["licenses/THIRD-PARTY-NOTICES.md"] = open(os.path.join(ROOT, "THIRD-PARTY-NOTICES.md"), "rb").read()
+        for name in ("LICENSE.md", "THIRD-PARTY-NOTICES.md"):
+            files["licenses/" + name] = open(os.path.join(ROOT, name), "rb").read()
         for name in LIBRARIES:
             files["licenses/%s.txt" % name] = open(os.path.join(ROOT, "build", "vcpkg64" if bits == 64 else "vcpkg", x + "-windows-static-md", "share", name, "copyright"), "rb").read()
         with zipfile.ZipFile(os.path.join(OUT, "raymanm-pc-sdl-%s-windows-%d.zip" % (version, bits)), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

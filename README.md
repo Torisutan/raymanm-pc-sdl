@@ -99,5 +99,7 @@ They need a copy of the installed game in `build/game`: [docs/TESTING.md](docs/T
 
 ## Legal
 
+What was written for this port is under the MIT licence; the code reconstructed from the original game is not: [LICENSE.md](LICENSE.md).
+
 Rayman is a trademark of Ubisoft. The screenshots show the original game's artwork, which belongs to Ubisoft. This project is not
 affiliated with or endorsed by Ubisoft. It contains no game data and runs only with your own copy of the game.
