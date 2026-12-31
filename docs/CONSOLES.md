@@ -22,7 +22,11 @@ The races need the most: 15 to 17 MB of level data in all, the battles 13, the b
 places of its pointers and the list of its objects are there too: up to 38 MB for `factory3`, 24 to 25 for a battle, before the most of the sounds are
 read. They are freed as soon as nothing reads them any more (`MNC_fn_vEndLoad`); until 2026-12-31 they stayed, 36 MB in `pirate2`. Arena's levels stay below the same ones of
 Rayman M. The most texture points are in `pirate1` (8.4 million) and Arena's `factory1` (8.6). The program itself has 6.5 MB of code and constants (x86) and 4.2 MB of
-static data. The blocks are made with a fixed size: 60 MB for level data, 15 for the engine (the sounds fill it, the rest of them goes to the C library).
+static data.
+
+Later the same day: level data comes from the C library, piece by piece, no longer from a block of 60 MB, and the tables beside it are smaller. With `factory3` the game
+takes 30 MB from the C library at most, level data included; before, the level data alone took 38. Two blocks of a fixed size are left: 15 MB for the engine (the sounds fill it, the rest of
+them goes to the C library) and one for each level, 5 MB in place of the 12 to 30 the level's file asks for. No level, scenario or split screen used more than 3.6 of it.
 
 ### What follows
 
@@ -39,7 +43,7 @@ development kits.
 In this order, each useful on every system:
 
 1. Done: free what loading leaves behind.
-2. A lower peak while loading. Sizes of the blocks for each system instead of 60 and 15 MB.
+2. Done: a lower peak while loading, no large blocks.
 3. Sounds compressed in memory, textures in the console's own form: made from the player's own files by a tool, or while loading.
 
 ## Wii
@@ -55,9 +59,11 @@ It comes first: the memory is enough, the whole game already runs on emulated bi
 - The game's files go into the folder `raymanm` of the SD card. A test run has its variables (`src/app/regress.c`) in `regress.env` there, `NAME=VALUE` in each line.
 
 State, 2026-12-31, in the emulator Dolphin: the scenarios `race`, `battle` (4000 frames each) and `demo` (9000) give the baseline's line in every
-frame, a race takes about 20 seconds. Without the harness the title, its demo and the title again run too. **With more memory than a Wii has:** the emulator gave
-128 MB in place of 64, as the blocks for level data and for the engine have the sizes of the PC, 60 and 15 MB. With the real 64 MB
-the first of them cannot be had. The other scenarios, the single levels and Rayman Arena were not run. No real console was tried.
+frame, a race takes about 20 seconds. Without the harness the title, its demo and the title again run too. That was with 128 MB in place of 64.
+With the console's own 24 + 64 MB `race` and all 29 levels do so too, three or four levels one after the other in each run; at the end
+22 to 30 MB of the large memory were never taken in the race levels, 34 to 36 in the battles. Pictures and textures are not in it. Rayman Arena was not run. No real console was tried.
+
+- A test run ends in the middle of a frame (`_exit`); libogc then stops the threads that still run, and in 2 of 12 runs it read bad memory there, after the last line. The game's own end was not tried yet.
 
 - Nothing is drawn yet, and videos are left out.
 - Sounds take their time; how they sound was not heard. SDL's output has its own program for the sound processor, which Dolphin knows only with exact emulation
@@ -65,4 +71,4 @@ the first of them cannot be had. The other scenarios, the single levels and Raym
 - Network: compiled, never run. The system does not tell its network mask, so 255.255.255.0 is taken.
 - Stacks: the game used 15 of its 128 KB in a race, the sound's thread 3 of 8.
 
-In this order: sizes of the blocks and a lower peak, so that it fits into 64 MB; the renderer; input; sound by ear; network.
+In this order: the renderer, with the textures in the console's own form; input; sound by ear; network.
