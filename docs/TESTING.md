@@ -113,6 +113,11 @@ networks: the host's lines stay the same; the client's differ in the 14 frames a
 The messages of the online service go through its queues: each whole, cut off and with fields of a wrong kind. Not checked there: what the game does
 with a message, and messages 2, 3 and 4 about players beyond the recordings.
 
+    python -I tools/package.py v0.1.0 build/clang/RaymanM.exe build/clang64/RaymanM.exe
+
+makes the packages of a release in `build/release`: two zips, the source of FFmpeg that has to lie beside them, checksums. The proof must have
+passed with the same programs.
+
     python -I tools/wintest.py build/clang/RaymanM.exe
 
 about 45 seconds: a minimised game stands still and goes on with the same lines (but for the clock in the frame of the pause), a

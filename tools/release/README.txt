@@ -1,0 +1,35 @@
+Rayman M / Rayman Arena, portable engine @VERSION@ (@BITS@-bit, Windows 10 or later)
+https://github.com/Torisutan/raymanm-pc-sdl
+
+This is only the program. You need your own copy of the game for the PC.
+
+INSTALL
+1. Open the folder in which the game is installed: the one with "RaymanM.exe" (Rayman M) or "R_Arena.exe" (Rayman Arena).
+2. Rayman M: rename the RaymanM.exe there, for instance to RaymanM_original.exe.
+3. Copy all files of this package into that folder and start RaymanM.exe. In the folder of Rayman Arena it plays Rayman Arena.
+The 32-bit and the 64-bit package play the same game. The CD and the setup program of the game are not needed.
+To remove it, delete these files and give the original program its name back.
+
+SETTINGS
+Settings and saves are in %APPDATA%\RaymanM or %APPDATA%\Rayman Arena; the first start takes over those of the original game.
+F11 changes between window and full screen. In Ubi.ini there, in the game's section:
+  Gli_Mode=0 - 1280 x 720 x 32     window (0) or full screen (1), and the size of the picture
+  Interpolation=1                  smoother pictures on a screen above 70 Hz
+
+LAN GAMES
+Rayman M: LAN GAME in the main menu, races only. Rayman Arena: its own LAN menu, races and battles.
+All players need this version and the same game: Rayman M and Rayman Arena cannot play together.
+Windows asks once whether the program may use the network. Whoever opens the game has to allow it, for the kind of network in use
+(private or public), or nobody can join. By hand: UDP 41000, TCP 41500 and UDP 41501.
+If a game does not appear in the list, name the address of the computer that opened it in Ubi.ini: LanAddresses=192.0.2.10
+
+NOT YET TRIED
+LAN games with four players on four computers.
+
+LICENCES
+The folder "licenses" has the terms of the libraries in this program. It contains FFmpeg @FFMPEG@ (LGPL 2.1 or later), linked
+statically. FFmpeg's source is offered beside this package; with it and the source of this program (the address above, commit
+@COMMIT@) the program can be built again with another FFmpeg: ports/ffmpeg and "Building" in README.md.
+You may take the program apart to look for errors in such a change.
+
+Rayman is a trademark of Ubisoft. This project is not affiliated with or endorsed by Ubisoft.

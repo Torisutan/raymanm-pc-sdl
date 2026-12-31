@@ -12,6 +12,7 @@ What is imported into this repository or linked into the game, and under which t
 | IJG JPEG library 6b | not in the repository; linked by the VC6 reference build only | IJG licence, sentence below | with the reference build |
 | D3DX8 with its libpng and zlib 1.1.3 | not in the repository; `d3dx8.lib` of the DirectX 8 SDK | Microsoft DirectX SDK licence; libpng and zlib licences | Phase 4 |
 | FFmpeg 9.1: libavformat, libavcodec, libavutil with the Bink reader and decoders | not in the repository; from its own source by `ports/ffmpeg`, linked statically | LGPL 2.1 or later; built without its GPL parts | stays |
+| Runtime of Visual C++ (`msvcp140.dll`, `vcruntime140*.dll`) | not in the repository; beside the program in the packages for Windows | Microsoft, redistributable with a program built by Visual Studio | stays |
 | Bink | not in the repository; the player's own `binkw32.dll`, loaded by the VC6 reference build only | RAD Game Tools, proprietary, not distributed | with the reference build |
 
 The retail game decodes MPEG audio with maplay 1.2+ (GPL v2 or later). That code is **not** here, and the calls to it are
