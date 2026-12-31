@@ -105,13 +105,25 @@ void VIG_fn_vRefreshActualVignette(void)
         VIG_fn_vDisplayVignette(0);
 }
 
+/* the vignettes are drawn for a screen of 4:3; what is beside them stays black */
+static void VIG_fn_vBlitVignette(void)
+{
+    GLD_tdstViewportAttributes stViewAttrib;
+    int iLeft = 0, iTop = 0, iWidth, iHeight;
+
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
+    iWidth = stViewAttrib.dwWidth;
+    iHeight = stViewAttrib.dwHeight;
+    GLD_fn_vGetInterfacePlace(iWidth, iHeight, &iLeft, &iTop, &iWidth, &iHeight);
+    if (iLeft != 0 || iTop != 0)
+        GLD_bClearDeviceWithChoice(VIG_g_hGLDDevice, 1);
+    GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, iLeft, iTop, iLeft + iWidth, iTop + iHeight, 0);
+}
+
 /* 0x0040C1C0 */
 void VIG_fn_vDisplayVignette(unsigned char bFade)
 {
-    GLD_tdstViewportAttributes stViewAttrib;
-
-    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+    VIG_fn_vBlitVignette();
     if (bFade)
         GLI_fn_vDoCompleteFadeIn(4);
     else
@@ -128,10 +140,7 @@ void VIG_fn_vDisplayBarToVignette(void)
 /* 0x0040C2A0 */
 void GLI_RefreshUiSurfaceUnsynchronized(void)
 {
-    GLD_tdstViewportAttributes stViewAttrib;
-
-    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+    VIG_fn_vBlitVignette();
 }
 
 /* 0x0040C300 */

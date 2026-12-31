@@ -1076,6 +1076,19 @@ GLI_tdstSurface *GLI_fn_p_stGetPicture(unsigned char bPresented)
     return p_stSurface;
 }
 
+/* the picture as large as the window has room for, in its own shape: in full screen the window has the size of the desktop */
+void GLI_fn_vGetPictureInWindow(int lWindowWidth, int lWindowHeight, int *p_lLeft, int *p_lTop, int *p_lWidth, int *p_lHeight)
+{
+    *p_lWidth = lWindowWidth;
+    *p_lHeight = lWindowHeight;
+    if (lWindowWidth * gs_lScreenHeight > lWindowHeight * gs_lScreenWidth)
+        *p_lWidth = lWindowHeight * gs_lScreenWidth / gs_lScreenHeight;
+    else
+        *p_lHeight = lWindowWidth * gs_lScreenHeight / gs_lScreenWidth;
+    *p_lLeft = (lWindowWidth - *p_lWidth) / 2;
+    *p_lTop = (lWindowHeight - *p_lHeight) / 2;
+}
+
 /* a test run shows one picture of thirty and keeps those it is asked for */
 void GLI_fn_vPresent(void)
 {
@@ -1084,6 +1097,8 @@ void GLI_fn_vPresent(void)
     SDL_GPUTexture *p_stSwapchain = NULL;
     GLI_tdstSurface *p_stSurface;
     SDL_Surface *p_stShot;
+    Uint32 ulWidth, ulHeight;
+    int lLeft, lTop, lWidth, lHeight;
     char szName[32];
 
     if (REGRESS_fn_bShot() && s_ulLastShot != REGRESS_fn_ulFrame())
@@ -1106,11 +1121,18 @@ void GLI_fn_vPresent(void)
     SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
     if (!REGRESS_fn_bActive() || REGRESS_fn_ulFrame() % 30 == 0)
     {
-        if (!SDL_WaitAndAcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &stBlit.destination.w, &stBlit.destination.h))
+        if (!SDL_WaitAndAcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &ulWidth, &ulHeight))
             fn_vFatal();
         if (p_stSwapchain != NULL)      /* none while the window is minimized */
         {
+            GLI_fn_vGetPictureInWindow(ulWidth, ulHeight, &lLeft, &lTop, &lWidth, &lHeight);
             stBlit.destination.texture = p_stSwapchain;
+            stBlit.destination.x = lLeft;
+            stBlit.destination.y = lTop;
+            stBlit.destination.w = lWidth;
+            stBlit.destination.h = lHeight;
+            stBlit.load_op = SDL_GPU_LOADOP_CLEAR;
+            stBlit.clear_color.a = 1.0f;
             stBlit.filter = SDL_GPU_FILTER_LINEAR;
             SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
         }

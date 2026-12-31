@@ -613,6 +613,7 @@ void fn_vGetViewportCoordinates(MTH3D_tdstVector* pDestination2D, MTH3D_tdstVect
     struct GLI_tdstCamera_* p_stCamera;
     double xRatioX;
     double xRatioY;
+    int iLeft, iTop, iWidth, iHeight;
 
     p_stCamera = ((GLI_tdstSpecificAttributesFor3D*)_p_stViewport->p_vSpecificToXD)->p_stCam;
     GLI_fn_vTransformPoints(1, pWorldPoint, &stRotated, &p_stCamera->stMatrix);
@@ -634,9 +635,19 @@ void fn_vGetViewportCoordinates(MTH3D_tdstVector* pDestination2D, MTH3D_tdstVect
         xRatioY = 1.0f;
         xRatioX = 1.0f;
     }
-    pDestination2D->xX = ((double)stProjected.xX - _p_stViewport->dwLeftInPixForClip) / _p_stViewport->dwWidth * xRatioX * 100.0f;
-    pDestination2D->xY = ((double)stProjected.xY - _p_stViewport->dwTopInPixForClip) / _p_stViewport->dwHeight * xRatioY * 100.0f;
+    GLD_fn_vGetInterfacePlaceOfViewport(_p_stViewport, &iLeft, &iTop, &iWidth, &iHeight);  /* where the point is drawn */
+    pDestination2D->xX = ((double)stProjected.xX - iLeft) / iWidth * xRatioX * 100.0f;
+    pDestination2D->xY = ((double)stProjected.xY - iTop) / iHeight * xRatioY * 100.0f;
     pDestination2D->xZ = stProjected.xZ;
+}
+
+/* whether a point in the interface's percent lies on the left or on the right of the player's viewport */
+unsigned char fn_bIsBesideViewport(const GLD_tdstViewportAttributes* _p_stViewport, float xX)
+{
+    int iLeft, iTop, iWidth, iHeight, iClip = _p_stViewport->dwLeftInPixForClip;
+
+    GLD_fn_vGetInterfacePlaceOfViewport(_p_stViewport, &iLeft, &iTop, &iWidth, &iHeight);
+    return xX < (iClip - iLeft) * 100.0f / iWidth - 5.0f || xX > (iClip + (int)_p_stViewport->dwWidth - iLeft) * 100.0f / iWidth + 5.0f;
 }
 
 /* 0x005018A0 */

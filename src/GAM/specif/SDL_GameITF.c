@@ -285,6 +285,9 @@ int fn_bCreateMainDisplayScreen(void)
     stVpAttrib.dwHeightInPercent      = 100;
     stVpAttrib.iOffsetPosX            = 0;
     stVpAttrib.iOffsetPosY            = 0;
+    stVpAttrib.bInterface             = 0;
+    stVpAttrib.iInterfacePosX         = 0;
+    stVpAttrib.iInterfacePosY         = 0;
     if (GLD_bCreateViewport(g_hDeviceHandle, &stVpAttrib, &g_hViewport) == 0
         || GLD_bGiveSpecificAttributesToViewport(g_hDeviceHandle, g_hViewport, (void *)&g_Attributes3D) == 0)
         return FALSE;
@@ -300,7 +303,7 @@ static int GAM_fn_bCreateMainWindow(void)
     SDL_WindowFlags ulFlags = 0;
 
     if (GLI_fn_lIsFullScreenMode())
-        ulFlags |= SDL_WINDOW_BORDERLESS;
+        ulFlags |= SDL_WINDOW_FULLSCREEN;      /* the desktop keeps its size, the picture is scaled */
     if (REGRESS_fn_bActive())   /* behind the other windows, never with the focus: tools/ref/hook.c */
         ulFlags |= SDL_WINDOW_NOT_FOCUSABLE | SDL_WINDOW_UTILITY;
 #ifndef _WIN32

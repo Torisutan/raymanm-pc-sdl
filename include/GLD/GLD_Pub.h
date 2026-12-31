@@ -58,6 +58,9 @@ typedef struct GLD_tdstViewportAttributes_
     void         *p_vSpecificToXD;
     short         hDevice;
     short         hViewport;
+    int           bInterface;           /* 4:3 in the middle of its place, whatever the screen has */
+    int           iInterfacePosX;       /* what iOffsetPosX and iOffsetPosY hold of that */
+    int           iInterfacePosY;
 } GLD_tdstViewportAttributes, *GLD_tdpstViewportAttributes;
 
 typedef struct GLD_tdstDeviceAttributes_
@@ -95,6 +98,8 @@ extern    int GLD_bClearDeviceWithChoice( GLD_tdhDevice, short );
 extern    int GLD_bSetBackgroundColorForDevice( GLD_tdhDevice, unsigned int );
 
 extern    int GLD_bCreateViewport( GLD_tdhDevice, GLD_tdpstViewportAttributes, GLD_tdhViewport * );
+void GLD_fn_vGetInterfacePlace(int iScreenWidth, int iScreenHeight, int *p_iLeft, int *p_iTop, int *p_iWidth, int *p_iHeight);
+void GLD_fn_vGetInterfacePlaceOfViewport(const GLD_tdstViewportAttributes *p_stViewAttrib, int *p_iLeft, int *p_iTop, int *p_iWidth, int *p_iHeight);
 extern    int GLD_bSetViewportPosition( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes );
 extern    int GLD_bGetViewportAttributes( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes );
 extern    int GLD_bRequestWriteToViewport( GLD_tdhDevice, GLD_tdhViewport, GLD_tdpstViewportAttributes, int * );

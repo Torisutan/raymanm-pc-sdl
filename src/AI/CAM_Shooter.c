@@ -2003,7 +2003,7 @@ void fn_MarioMode_UpdateViewFinder(struct CAM_Shooter_* pcs)
         if (!bLocked && GAM_g_eEdition == GAM_eRaymanArena)
             *pcs->apExternDsgVarPerso[1] = NULL;
         fn_vGetViewportCoordinates(&v2D, &pcs->vViewFinderPosition, pcs->p_stViewport);
-        if (v2D.xX < -5.0f || v2D.xX > 105.0f || v2D.xY < 0.0f)
+        if (fn_bIsBesideViewport(pcs->p_stViewport, v2D.xX) || v2D.xY < 0.0f)
         {
             v2D.xX = -300.0f;
             v2D.xY = -300.0f;
@@ -2151,7 +2151,7 @@ static __inline void CSH_vUpdateViewFinder(struct CAM_Shooter_* pcs)
     }
 
     fn_vGetViewportCoordinates(&pcs->v2DViewFinderPosition, &pcs->vViewFinderPosition, pcs->p_stViewport);
-    if (pcs->v2DViewFinderPosition.xX < -5.0f || pcs->v2DViewFinderPosition.xX > 105.0f || pcs->v2DViewFinderPosition.xY < 0.0f)
+    if (fn_bIsBesideViewport(pcs->p_stViewport, pcs->v2DViewFinderPosition.xX) || pcs->v2DViewFinderPosition.xY < 0.0f)
     {
         pcs->v2DViewFinderPosition.xY = pcs->v2DViewFinderPosition.xX = -300.0f;
         pcs->v2DViewFinderPosition.xZ = 0.0f;

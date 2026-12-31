@@ -30,6 +30,7 @@ void GLI_fn_vStopRender(void);
 double GLI_fn_xGetRefreshRate(void);
 
 /* what is drawn is collected and goes to the card at the end of the frame, or before when its order asks for it */
+void GLI_fn_vGetPictureInWindow(int lWindowWidth, int lWindowHeight, int *p_lLeft, int *p_lTop, int *p_lWidth, int *p_lHeight);
 void GLI_fn_vClearTarget(unsigned char bDepth, unsigned char bColor, unsigned int ulColor);
 void GLI_fn_vSetViewport(int lLeft, int lTop, int lWidth, int lHeight);
 int GLI_fn_lAddElement(GLI_tdstElementBuffers *p_stBuffers, int lPass);

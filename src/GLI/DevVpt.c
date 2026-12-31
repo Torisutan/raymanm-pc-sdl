@@ -180,6 +180,34 @@ int GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
     return 0;
 }
 
+/* The interface is 4:3, in the middle of the screen: where a place of the screen lies in it. With several players each has the part
+   of the one interface that belongs to the own viewport. */
+void GLD_fn_vGetInterfacePlace(int iScreenWidth, int iScreenHeight, int *p_iLeft, int *p_iTop, int *p_iWidth, int *p_iHeight)
+{
+    int iWidth = iScreenWidth, iHeight = iScreenHeight;
+
+    if (iScreenWidth * 3 > iScreenHeight * 4)
+        iWidth = iScreenHeight * 4 / 3;
+    else if (iScreenWidth * 3 < iScreenHeight * 4)
+        iHeight = iScreenWidth * 3 / 4;
+    *p_iLeft = (iScreenWidth - iWidth) / 2 + *p_iLeft * iWidth / iScreenWidth;
+    *p_iTop = (iScreenHeight - iHeight) / 2 + *p_iTop * iHeight / iScreenHeight;
+    *p_iWidth = *p_iWidth * iWidth / iScreenWidth;
+    *p_iHeight = *p_iHeight * iHeight / iScreenHeight;
+}
+
+/* the interface's part of a player's viewport */
+void GLD_fn_vGetInterfacePlaceOfViewport(const GLD_tdstViewportAttributes *p_stViewAttrib, int *p_iLeft, int *p_iTop, int *p_iWidth, int *p_iHeight)
+{
+    GLD_tdpstDevice p_stDev = GLD_pGetDevice(0);
+
+    *p_iLeft = p_stViewAttrib->dwLeftInPixForClip;
+    *p_iTop = p_stViewAttrib->dwTopInPixForClip;
+    *p_iWidth = p_stViewAttrib->dwWidth;
+    *p_iHeight = p_stViewAttrib->dwHeight;
+    GLD_fn_vGetInterfacePlace(p_stDev->stDevAttrib.dwWidth, p_stDev->stDevAttrib.dwHeight, p_iLeft, p_iTop, p_iWidth, p_iHeight);
+}
+
 /* 0x0040D050 */
 void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport *p_stVP )
 {
@@ -190,6 +218,8 @@ void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport 
 
     p_stVP->stViewAttrib.dwWidth  = iWidth;
     p_stVP->stViewAttrib.dwHeight = iHeight;
+    p_stVP->stViewAttrib.iOffsetPosX -= p_stVP->stViewAttrib.iInterfacePosX;
+    p_stVP->stViewAttrib.iOffsetPosY -= p_stVP->stViewAttrib.iInterfacePosY;
 
     p_stVP->stViewAttrib.dwTopInPixForClip = 0;
     p_stVP->stViewAttrib.dwLeftInPixForClip = 0;
@@ -262,6 +292,19 @@ void fn_vUpdateViewportSizesInPixels( GLD_tdstDevice *p_stDev, GLD_tdstViewport 
     p_stVP->stViewAttrib.dwClipBottomInPix = iClipBottom;
     p_stVP->stViewAttrib.dwClipLeftInPix = iClipLeft;
     p_stVP->stViewAttrib.dwClipRightInPix = iClipRight;
+
+    p_stVP->stViewAttrib.iInterfacePosX = p_stVP->stViewAttrib.iInterfacePosY = 0;
+    if (p_stVP->stViewAttrib.bInterface)    /* the drawing is still cut at the whole place */
+    {
+        GLD_fn_vGetInterfacePlace(p_stDev->stDevAttrib.dwWidth, p_stDev->stDevAttrib.dwHeight,
+            &iLeft, &iTop, &iWidth, &iHeight);
+        p_stVP->stViewAttrib.iInterfacePosX = iLeft - p_stVP->stViewAttrib.iOffsetPosX;
+        p_stVP->stViewAttrib.iInterfacePosY = iTop - p_stVP->stViewAttrib.iOffsetPosY;
+        p_stVP->stViewAttrib.dwWidth = iWidth;
+        p_stVP->stViewAttrib.dwHeight = iHeight;
+        p_stVP->stViewAttrib.iOffsetPosX = iLeft;
+        p_stVP->stViewAttrib.iOffsetPosY = iTop;
+    }
 
     p_stVP->bIsLocked = 0;
 

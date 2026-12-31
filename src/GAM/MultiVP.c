@@ -288,6 +288,9 @@ void fn_vCreateViewPort(unsigned char _ucIndex)
     g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwClipRightInPerMille = 1000;
     g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iOffsetPosX = 0;
     g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iOffsetPosY = 0;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].bInterface = 1;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iInterfacePosX = 0;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iInterfacePosY = 0;
     if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stFixViewportAttr[_ucIndex], &g_stEngineStructure.a_hGLDFixViewport[_ucIndex]))
         M_GameFatalError(E_uwGameCantCreateFixViewPort);
     if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixAttributes3D[_ucIndex]))
@@ -422,17 +425,20 @@ void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, u
         {
             stViewAttrib.iOffsetPosX = _lPosX;
             stViewAttrib.iOffsetPosY = _lPosY;
+            stViewAttrib.iInterfacePosX = stViewAttrib.iInterfacePosY = 0;
         }
         else if (_ulWhat == 4)
         {
             stViewAttrib.iOffsetPosX = _lPosX * (int)stViewAttrib.dwWidth / 1000;
             stViewAttrib.iOffsetPosY = _lPosY * (int)stViewAttrib.dwHeight / 1000;
+            stViewAttrib.iInterfacePosX = stViewAttrib.iInterfacePosY = 0;
         }
         else if (_ulWhat == 5)
         {
             GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDeviceAttr);
             stViewAttrib.iOffsetPosX = _lPosX * (int)stDeviceAttr.dwWidth / 100;
             stViewAttrib.iOffsetPosY = _lPosY * (int)stDeviceAttr.dwHeight / 100;
+            stViewAttrib.iInterfacePosX = stViewAttrib.iInterfacePosY = 0;
         }
         if (_ulMode == 1)
         {

@@ -680,6 +680,25 @@ void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, 
         g_stTheBitmaps[Num].ucDestinationViewport = NumeroVp - 1;
 }
 
+extern struct GLI_tdstMaterial_ *GLI_g_hFadeMaterial;
+
+/* a picture over the whole interface hides the scene: what the screen has beside it goes black with it */
+static void AGO_fn_vHideSidesOfInterface(GLD_tdstViewportAttributes *p_stVpt, unsigned int ulAlpha)
+{
+    float xLeft = p_stVpt->dwLeftInPixForClip, xRight = p_stVpt->dwRightInPixForClip + 1;
+    float xTop = p_stVpt->dwTopInPixForClip, xBottom = p_stVpt->dwBottomInPixForClip + 1;
+    float xInterfaceRight = p_stVpt->iOffsetPosX + (int)p_stVpt->dwWidth, xInterfaceBottom = p_stVpt->iOffsetPosY + (int)p_stVpt->dwHeight;
+
+    if (p_stVpt->iOffsetPosX > xLeft)
+        GLI_fn_vDrawColoredRectangle(xLeft, p_stVpt->iOffsetPosX, xTop, xBottom, GLI_g_hFadeMaterial, ulAlpha << 24);
+    if (xInterfaceRight < xRight)
+        GLI_fn_vDrawColoredRectangle(xInterfaceRight, xRight, xTop, xBottom, GLI_g_hFadeMaterial, ulAlpha << 24);
+    if (p_stVpt->iOffsetPosY > xTop)
+        GLI_fn_vDrawColoredRectangle(xLeft, xRight, xTop, p_stVpt->iOffsetPosY, GLI_g_hFadeMaterial, ulAlpha << 24);
+    if (xInterfaceBottom < xBottom)
+        GLI_fn_vDrawColoredRectangle(xLeft, xRight, xInterfaceBottom, xBottom, GLI_g_hFadeMaterial, ulAlpha << 24);
+}
+
 /* 0x00510AB0 */
 void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
 {
@@ -693,6 +712,8 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
 
         if ((g_TheIcones[i].Transparency > 0) && (g_TheIcones[i].DestinationViewport == g_ucCurrentViewport))
         {
+            if (g_TheIcones[i].Coords[0] <= 0.0f && g_TheIcones[i].Coords[1] <= 0.0f && g_TheIcones[i].Coords[2] >= 100.0f && g_TheIcones[i].Coords[3] >= 100.0f)
+                AGO_fn_vHideSidesOfInterface(p_stVpt, (unsigned int)g_TheIcones[i].Transparency);
             GLI_vSetGlobalAlpha((double)g_TheIcones[i].Transparency);
             GLI_g_AnimatedTextureToUse = GLI_xRefreshAnimatedTextureIfNeeded(g_TheIcones[i].Material);
             GLI_vDraw2DSpriteWithPercentAndUVs(p_stVpt,

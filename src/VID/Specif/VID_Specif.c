@@ -321,6 +321,8 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     GLD_bClearViewportWithChoice(0, 0, 1);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     fRatio = (double)((double)stViewAttrib.dwWidth / (double)(gs_ulVideoWidth * 2));
+    if (gs_ulVideoHeight * fRatio > stViewAttrib.dwHeight)  /* a screen wider than the video */
+        fRatio = (double)stViewAttrib.dwHeight / (double)gs_ulVideoHeight;
     ulWidth = (unsigned int)(gs_ulVideoWidth * fRatio * 2.0f);
     ulHeight = (unsigned int)(gs_ulVideoHeight * fRatio);
     gs_stVideoPlace.lTop = (stViewAttrib.dwHeight - ulHeight) / 2;

@@ -12,6 +12,8 @@
 
 #include <SDL3/SDL.h>
 #include "acp_base.h"
+#include "GLD/GLD_Pub.h"
+#include "GLI/Specif/Render.h"
 #include "INO/INO.h"
 #include "INO/Keyboard.h"
 #include "INO/Specif/PC_INO.h"
@@ -230,21 +232,29 @@ void INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice)
     INO_PC_tdstMouseState *pstMouse;
     REGRESS_tdstInput      stInput;
     float                  xX, xY;
-    int                    lWidth, lHeight;
+    int                    lWidth, lHeight, lLeft, lTop, lPictureLeft, lPictureTop, lPictureWidth, lPictureHeight;
 
     pstMouse = (INO_PC_tdstMouseState *)pDevice->m_p_stState;
     if ((pstMouse->m_ucStatus & INO_C_ucGLDLink) == 0 || !SDL_GetWindowSize(gs_p_stWindow, &lWidth, &lHeight))
         return;
+    /* the cursor belongs to the interface, which has its place in the picture, and the picture its place in the window */
+    GLI_fn_vGetPictureInWindow(lWidth, lHeight, &lPictureLeft, &lPictureTop, &lPictureWidth, &lPictureHeight);
+    lLeft = lTop = 0;
+    lWidth = lPictureWidth;
+    lHeight = lPictureHeight;
+    GLD_fn_vGetInterfacePlace(lPictureWidth, lPictureHeight, &lLeft, &lTop, &lWidth, &lHeight);
+    lLeft += lPictureLeft;
+    lTop += lPictureTop;
     SDL_GetMouseState(&xX, &xY);
     if (REGRESS_fn_bActive())
     {
         REGRESS_fn_vGetInput(&stInput);
-        xX = (float)stInput.lMouseX;
-        xY = (float)stInput.lMouseY;
+        xX = (float)(lLeft + stInput.lMouseX * (lWidth - 1) / 639.0);
+        xY = (float)(lTop + stInput.lMouseY * (lHeight - 1) / 479.0);
     }
-    pstMouse->fPosX = (float)((double)xX / (double)(lWidth - 1));
+    pstMouse->fPosX = (float)(((double)xX - lLeft) / (double)(lWidth - 1));
     pstMouse->fPosX = max(0.0f, min(1.0f, pstMouse->fPosX));
-    pstMouse->fPosY = (float)((double)xY / (double)(lHeight - 1));
+    pstMouse->fPosY = (float)(((double)xY - lTop) / (double)(lHeight - 1));
     pstMouse->fPosY = max(0.0f, min(1.0f, pstMouse->fPosY));
 }
 

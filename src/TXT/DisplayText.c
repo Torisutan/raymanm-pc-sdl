@@ -848,7 +848,7 @@ void TXT_GetBoundingBox(int Index, int* x1, int* y1, int* x2, int* y2)
     if (p->pString)
     {
         if (p->DestinationViewport != 255)
-            p_stVpt = &g_stEngineStructure.a_stViewportAttr[p->DestinationViewport];
+            p_stVpt = &g_stEngineStructure.a_stFixViewportAttr[p->DestinationViewport];
         else
             p_stVpt = &g_stEngineStructure.a_stFixViewportAttr[0];
         TXT_g_CurrentWidthRatio = 1.0f;

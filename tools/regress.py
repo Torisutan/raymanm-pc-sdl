@@ -1,4 +1,4 @@
-"""regress.py EXE [SCENARIO ..] [--runs N] [--save DIR] [--against DIR] [--shots N,N] [--peer EXE] [--packets DIR]
+"""regress.py EXE [SCENARIO ..] [--runs N] [--save DIR] [--against DIR] [--size WxH] [--shots N,N] [--peer EXE] [--packets DIR]
 
 Runs the scenarios of tools/scenarios (all of them without a name; "levels": the level sweep) with an exe that has the harness of
 src/app/regress.c, side by side, each in a folder of its own under build/run. No run takes the focus or the mouse.
@@ -9,6 +9,7 @@ src/app/regress.c, side by side, each in a folder of its own under build/run. No
   --arena        Rayman Arena: the data in build/arena, the scenarios of tools/scenarios/arena
   --peer EXE     only LAN scenarios: every instance but the host (number 0) runs this exe
   --packets DIR  keep the packets of the first run of each LAN instance as DIR/NAME.txt.gz
+  --size WxH     another size of the window; the baselines are of 640x480, the camera and the finder of another shape differ
   --shots N,N    pictures of these frames: build/run/BUILD.NAME.0/shotNNNNN.png (BUILD: the folder of the exe)
 
 A scenario is a script (see src/app/regress.c) whose first line is "# frames N", or "# frames N net M" for a LAN game of
@@ -247,11 +248,14 @@ def main():
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--save")
     ap.add_argument("--against")
+    ap.add_argument("--size", default="640x480")
     ap.add_argument("--shots", default="")
     ap.add_argument("--peer")
     ap.add_argument("--packets")
     ap.add_argument("--arena", action="store_true")
     o = ap.parse_args()
+    global UBI
+    UBI = UBI.replace("640 x 480", o.size.replace("x", " x "))
     if o.arena:
         arena()
     if not os.path.isdir(GAME):
