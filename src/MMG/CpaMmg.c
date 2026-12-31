@@ -58,7 +58,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 {
 
         char * p_cBegin;
-        unsigned int ulI;
+        size_t ulI;
         unitAlloc * p_uaPtr;
 		struct tdstBlockInfoPriv_ *p_stMyBlockInfo = _p_stMyBlocksInfo+_ucBlockId;
 		unsigned char ucAlignment;
@@ -86,7 +86,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
         p_cBegin = (char *)CPA_MALLOC(_ulSize);
 
 #ifdef __FATAL_ERR_MMG__
-        ulI = (unsigned int) p_cBegin;
+        ulI = (size_t) p_cBegin;
 
         Mmg_M_BigBoundSize (ulI, ucAlignment);
 
@@ -126,10 +126,10 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 
 			else{
 #ifdef D_CheckSystemForBlockWithoutFree
-				unsigned int lTemporaryValue;
+				size_t lTemporaryValue;
 				tdstInformationHeaderOfBolckWithoutFree *p_stInfoBlockHeader;
 				p_stMyBlockInfo->p_cMaxMem = p_cBegin+sizeof(tdstInformationHeaderOfBolckWithoutFree);
-				lTemporaryValue = (unsigned int)p_stMyBlockInfo->p_cMaxMem;
+				lTemporaryValue = (size_t)p_stMyBlockInfo->p_cMaxMem;
 				Mmg_M_BigBoundSize (lTemporaryValue, ucAlignment);
 				p_stMyBlockInfo->p_cMaxMem = (char*)lTemporaryValue;
 
@@ -190,7 +190,7 @@ void * fn_p_vDynAlloc (unsigned int ulSize, unsigned char ucChannel){
 		char szErrTxt[C_ucSizeOfErrTxt];
 #endif
 
-        unsigned int ulMalloc;
+        size_t ulMalloc;
 
         if (ulSize == 0){
                 return NULL;
@@ -203,7 +203,7 @@ void * fn_p_vDynAlloc (unsigned int ulSize, unsigned char ucChannel){
         ulSize += (C_ucMallocHeaderSize + C_ucMallocFooterSize);
 
         p_uaMalloc = (unitAlloc *) CPA_MALLOC (ulSize<<C_uwShiftAllocSize);
-        ulMalloc = (unsigned int) p_uaMalloc;
+        ulMalloc = (size_t) p_uaMalloc;
 
         Mmg_M_BigBoundSize (ulMalloc, C_uwAllocSize);
 #ifdef __FATAL_ERR_MMG__
@@ -348,7 +348,7 @@ void *fn_p_vStaAlloc (unsigned int ulSize, unsigned char ucChannel){
 
 		}
 		else{
-			unsigned int ulI;
+			size_t ulI;
 #ifdef D_CheckSystemForBlockWithoutFree
 			tdstInformationHeaderOfBolckWithoutFree *p_stInfoHeaderBolck =
 				(tdstInformationHeaderOfBolckWithoutFree *) p_stMyBlockInfo->p_cBeginBlock;
@@ -360,7 +360,7 @@ void *fn_p_vStaAlloc (unsigned int ulSize, unsigned char ucChannel){
 			if (ulSize > ulI) {
 #ifdef __WARNING3_ERR_MMG__
 #ifdef __ERROR_STRINGS__
-				sprintf(szErrTxt, "the is not enought memory(%db) for the allocation size requested (%d)\n", ulI, ulSize);
+				sprintf(szErrTxt, "the is not enought memory(%db) for the allocation size requested (%d)\n", (int)ulI, ulSize);
 				if (Mmg_g_bAllocationError) Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbBLockFull, szErrTxt, ucChannel);
 #else
 				if (Mmg_g_bAllocationError) Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbBLockFull, NULL, ucChannel);
@@ -399,7 +399,7 @@ void *fn_p_vStaAlloc (unsigned int ulSize, unsigned char ucChannel){
 
 				if (ulI != ulSize) {
 #ifdef __ERROR_STRINGS__
-					sprintf(szErrTxt, "the size requested (%d) is not a multiple of the alignment(%d)\n", ulI, p_stInfoHeaderBolck->ucAlignment);
+					sprintf(szErrTxt, "the size requested (%d) is not a multiple of the alignment(%d)\n", (int)ulI, p_stInfoHeaderBolck->ucAlignment);
 					Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbAlignmentAllocationRequested, szErrTxt, ucChannel);
 #else
 					Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbAlignmentAllocationRequested, NULL, ucChannel);
@@ -408,7 +408,7 @@ void *fn_p_vStaAlloc (unsigned int ulSize, unsigned char ucChannel){
 			}
 #endif
 
-			ulI = (unsigned int) p_stMyBlockInfo->p_cMaxMem + 1;
+			ulI = (size_t) p_stMyBlockInfo->p_cMaxMem + 1;
 
 			p_stMyBlockInfo->p_cMaxMem += ulSize;
 

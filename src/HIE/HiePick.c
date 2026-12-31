@@ -63,7 +63,7 @@ short HIE_bIntersectSegmentWithSuperObject(
 }
 
 /* 0x00409660 */
-char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, char cTypeOfSearch, int *a_lHandleOnResult, short *p_NbOfObjectsFound)
+char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj, char cTypeOfSearch, void **a_hHandleOnResult, short *p_NbOfObjectsFound)
 {
     static void *hBoundingSphere;
     static void *hParallelBox;
@@ -78,7 +78,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
     static MTH3D_tdstVector stVertexALocal, stVectAB;
     static MAT_tdstTransformation stInvMatrix;
     HIE_tdstSuperObject *hChild;
-    int a_lTempHandleOnResult[50];
+    void *a_hTempHandleOnResult[50];
 
     *p_NbOfObjectsFound = 0;
     hBoundingSphere = NULL;
@@ -151,13 +151,13 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
             {
                 if (cTypeOfSearch == 0)
                 {
-                    *a_lHandleOnResult = (int)hSentGeometricObject;
+                    *a_hHandleOnResult = hSentGeometricObject;
                     *p_NbOfObjectsFound = 1;
                     return 1;
                 }
                 else if (*p_NbOfObjectsFound < 50)
                 {
-                    a_lHandleOnResult[*p_NbOfObjectsFound] = (int)hSentGeometricObject;
+                    a_hHandleOnResult[*p_NbOfObjectsFound] = hSentGeometricObject;
                     (*p_NbOfObjectsFound)++;
                 }
             }
@@ -165,7 +165,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
             {
                 if (cTypeOfSearch == 0)
                 {
-                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *a_hHandleOnResult = hSentCollideObject;
                     *p_NbOfObjectsFound = 1;
                     return 2;
                 }
@@ -182,12 +182,12 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
                 short TempNb;
                 short i;
 
-                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_lTempHandleOnResult, &TempNb);
+                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_hTempHandleOnResult, &TempNb);
                 if (cTypeOfSearch == 0)
                 {
                     if (cTempResult != 0)
                     {
-                        *a_lHandleOnResult = a_lTempHandleOnResult[0];
+                        *a_hHandleOnResult = a_hTempHandleOnResult[0];
                         return cTempResult;
                     }
                 }
@@ -197,7 +197,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
                     {
                         if (*p_NbOfObjectsFound < 50)
                         {
-                            a_lHandleOnResult[*p_NbOfObjectsFound] = a_lTempHandleOnResult[i];
+                            a_hHandleOnResult[*p_NbOfObjectsFound] = a_hTempHandleOnResult[i];
                             (*p_NbOfObjectsFound)++;
                         }
                         else
@@ -209,7 +209,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
     }
     if (cTypeOfSearch == 0)
     {
-        *a_lHandleOnResult = 0;
+        *a_hHandleOnResult = 0;
         *p_NbOfObjectsFound = 0;
         return 0;
     }
@@ -220,9 +220,9 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVert
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(MTH3D_tdstVector *p_stVertexA, MTH3D_tdstVector *p_stVectAB, HIE_tdstSuperObject *_hSprObj)
 {
     short NumberOfObjectsFound = 0;
-    int lResult;
+    void *hResult;
 
-    return (ACP_tdxBool)(HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) != 0);
+    return (ACP_tdxBool)(HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &hResult, &NumberOfObjectsFound) != 0);
 }
 
 /* 0x004090B0 */

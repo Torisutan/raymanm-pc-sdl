@@ -90,8 +90,8 @@ typedef struct IPT_tdstDevice_
  struct IPT_tdstEntryElement_ *hKeyRight;
  struct IPT_tdstEntryElement_ *hKeySpeedUp;
  unsigned char bCancelKeyboardInertia;
- int hJoystickButtons[16];
- int hKeyButtons[16];
+ struct IPT_tdstEntryElement_ *hJoystickButtons[16];
+ struct IPT_tdstEntryElement_ *hKeyButtons[16];
  IPT_tdstPadReadingOutput stPadReadingOutput;
 } IPT_tdstDevice;
 

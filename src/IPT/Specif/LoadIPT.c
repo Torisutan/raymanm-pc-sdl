@@ -52,12 +52,13 @@ static void fn_vLoadKeyWordElement(void *_p_vObject, MNC_tdxAddress _xAddress)
 static void fn_vLoadInput(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct IPT_tdstInput_ *p_stInput = (struct IPT_tdstInput_ *)_p_vObject;
-    int i, j;
+    int i;
 
     /* never in the files: a_stDevice[i].hDeviceHandle, a_stDevice[i].hJoystickAxeX, a_stDevice[i].hJoystickAxeY,
        a_stDevice[i].hJoystickAxeZ, a_stDevice[i].hJoystickAxeR, a_stDevice[i].hKeyUp, a_stDevice[i].hKeyDown,
        a_stDevice[i].hKeyLeft, a_stDevice[i].hKeyRight, a_stDevice[i].hKeySpeedUp, d_stCommandElementArray, hSearchedCommand,
-       hSwapCommandMode, hClearCommandMode */
+       hSwapCommandMode, hClearCommandMode;
+       a_stDevice[i].hJoystickButtons and a_stDevice[i].hKeyButtons are always 0 */
     p_stInput->ucOnePadActivate = MNC_fn_ucRead(_xAddress + 0x00);
     for (i = 0; i < 19; i++)
     {
@@ -70,10 +71,6 @@ static void fn_vLoadInput(void *_p_vObject, MNC_tdxAddress _xAddress)
         p_stInput->a_stDevice[i].cJoystickXcenter = (signed char)MNC_fn_ucRead(_xAddress + i * 0x124 + 0x5C);
         p_stInput->a_stDevice[i].cJoystickYcenter = (signed char)MNC_fn_ucRead(_xAddress + i * 0x124 + 0x5D);
         p_stInput->a_stDevice[i].bCancelKeyboardInertia = MNC_fn_ucRead(_xAddress + i * 0x124 + 0x84);
-        for (j = 0; j < 16; j++)
-            p_stInput->a_stDevice[i].hJoystickButtons[j] = MNC_fn_lRead(_xAddress + i * 0x124 + j * 0x04 + 0x88);
-        for (j = 0; j < 16; j++)
-            p_stInput->a_stDevice[i].hKeyButtons[j] = MNC_fn_lRead(_xAddress + i * 0x124 + j * 0x04 + 0xC8);
         MNC_fn_vReadFloats(&p_stInput->a_stDevice[i].stPadReadingOutput.stGlobalVector, _xAddress + i * 0x124 + 0x108, 3);
         p_stInput->a_stDevice[i].stPadReadingOutput.wHorizontalAxis = (short)MNC_fn_uwRead(_xAddress + i * 0x124 + 0x114);
         p_stInput->a_stDevice[i].stPadReadingOutput.wVerticalAxis = (short)MNC_fn_uwRead(_xAddress + i * 0x124 + 0x116);

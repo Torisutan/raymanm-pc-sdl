@@ -10,10 +10,10 @@
 #define C_ucTrue (0xFF)
 #define C_ucFalse (0)
 
-#define C_uwAllocSize (4)
-#define C_uwShiftAllocSize (2)
-
-#define unitAlloc unsigned int
+/* what a block is counted in: a unit holds a size or a pointer */
+#define unitAlloc size_t
+#define C_uwAllocSize sizeof(unitAlloc)
+#define C_uwShiftAllocSize (sizeof(unitAlloc) == 8 ? 3 : 2)
 
 #define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
 
@@ -25,7 +25,7 @@
  \
  \
  \
-                (ulSize) = ((ulSize) & (~((unsigned int)(ucAlignment-1)))) + ucAlignment;\
+                (ulSize) = ((ulSize) & (~((size_t)(ucAlignment-1)))) + ucAlignment;\
                 }
 
 #define ModifMmgV5_1_0

@@ -24,7 +24,7 @@ typedef struct tdstSuperObjectLinks_
 	MAT_tdstTransformation POS_SPO_Init;
 	unsigned int ulNbLinkedObjects;
 	unsigned int ulNbLinksAllocated;
-	int LinkedObj;
+	void ** LinkedObj;
 	tdeSOL_ObjType * eTypeOfLinkedObj;
 	struct MAT_tdstTransformation_ * POS_InitOfLinkedObj;
 	tdeSOL_ObjPersistence * ePersistenceOfLinkedObj;

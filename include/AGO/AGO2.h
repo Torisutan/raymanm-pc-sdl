@@ -16,8 +16,8 @@ typedef struct AGO2_Part_
 	unsigned int ulType;
 	unsigned int ulBaseID;
 	unsigned int Channel;
-	int pMaterial1;
-	int pMaterial2;
+	struct GLI_tdstMaterial_ * pMaterial1;
+	struct GLI_tdstMaterial_ * pMaterial2;
 	void (*pDisplayFnct)(struct AGO2_Part_*);
 	void (*pProcessFnct)(struct AGO2_Part_*);
 	void (*pTransparencyFunction)(struct AGO2_Part_*);
@@ -58,8 +58,8 @@ typedef struct AGO2_Types_
 
 typedef struct AGO2_MEM_FreeZone_
 {
-	int pStart;
-	int pEnd;
+	char * pStart;
+	char * pEnd;
 	unsigned int Size;
 } AGO2_MEM_FreeZone;
 

@@ -8,7 +8,7 @@
 #define SOL_C_ucMaxNbMovedOnes 150
 
 unsigned char GAM_g_ucNbMovedOnes;
-int GAM_a_hSolTableOfMovedOnesInTrame[SOL_C_ucMaxNbMovedOnes];
+HIE_tdstSuperObject* GAM_a_hSolTableOfMovedOnesInTrame[SOL_C_ucMaxNbMovedOnes];
 MTH3D_tdstVector GAM_a_stSolTableOfMoves[SOL_C_ucMaxNbMovedOnes];
 
 /* 0x00448EF0 */
@@ -22,7 +22,7 @@ void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p
 {
         if (GAM_g_ucNbMovedOnes >= SOL_C_ucMaxNbMovedOnes)
             return;
-        GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = (int)_hSpo;
+        GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = _hSpo;
         MTH3D_M_vCopyVector(&GAM_a_stSolTableOfMoves[GAM_g_ucNbMovedOnes], _p_stMove);
         GAM_g_ucNbMovedOnes++;
 }
@@ -32,7 +32,7 @@ unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _
 {
     unsigned char i;
     for (i = 0; i < GAM_g_ucNbMovedOnes; i++) {
-        if ((int)_hSpo == GAM_a_hSolTableOfMovedOnesInTrame[i]) {
+        if (_hSpo == GAM_a_hSolTableOfMovedOnesInTrame[i]) {
             MTH3D_M_vCopyVector(_p_stMove, &GAM_a_stSolTableOfMoves[i]);
             return 1;
         }
@@ -57,7 +57,7 @@ void GAM_fn_vReAllocSOL(tdstSuperObjectLinks* _hSOL, unsigned int Increment)
     ePersistenceOfNewLinkedObj = (tdeSOL_ObjPersistence*)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(tdeSOL_ObjPersistence), 0);
     POS_NewInitOfLinkedObj = (MAT_tdstTransformation*)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(MAT_tdstTransformation), 0);
     for (ul = 0; ul < *p_ulNbLinkedObjects; ul++) {
-        NewLinkedObj[ul] = ((void**)_hSOL->LinkedObj)[ul];
+        NewLinkedObj[ul] = _hSOL->LinkedObj[ul];
         eTypeOfNewLinkedObj[ul] = _hSOL->eTypeOfLinkedObj[ul];
         ePersistenceOfNewLinkedObj[ul] = _hSOL->ePersistenceOfLinkedObj[ul];
         POS_NewInitOfLinkedObj[ul] = _hSOL->POS_InitOfLinkedObj[ul];
@@ -66,7 +66,7 @@ void GAM_fn_vReAllocSOL(tdstSuperObjectLinks* _hSOL, unsigned int Increment)
     HMU_fn_vFree((void**)&_hSOL->eTypeOfLinkedObj, 0);
     HMU_fn_vFree((void**)&_hSOL->ePersistenceOfLinkedObj, 0);
     HMU_fn_vFree((void**)&_hSOL->POS_InitOfLinkedObj, 0);
-    _hSOL->LinkedObj = (int)NewLinkedObj;
+    _hSOL->LinkedObj = NewLinkedObj;
     _hSOL->eTypeOfLinkedObj = eTypeOfNewLinkedObj;
     _hSOL->ePersistenceOfLinkedObj = ePersistenceOfNewLinkedObj;
     _hSOL->POS_InitOfLinkedObj = POS_NewInitOfLinkedObj;
@@ -79,7 +79,7 @@ unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks* _hSOL, void* _
 {
     unsigned int ul;
     for (ul = 0; ul < _hSOL->ulNbLinkedObjects; ul++) {
-        if (((void**)_hSOL->LinkedObj)[ul] == _pLinkedObj)
+        if (_hSOL->LinkedObj[ul] == _pLinkedObj)
             return ul + 1;
     }
     return 0;
@@ -121,7 +121,7 @@ void GAM_fn_vDeleteObjetFromSOLinks(tdstSuperObjectLinks* _hSOL, unsigned int ul
     p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
     if (ulPos) {
         for (ul = ulPos; ul < *p_ulNbLinkedObjects; ul++) {
-            ((void**)_hSOL->LinkedObj)[ul - 1] = ((void**)_hSOL->LinkedObj)[ul];
+            _hSOL->LinkedObj[ul - 1] = _hSOL->LinkedObj[ul];
             _hSOL->eTypeOfLinkedObj[ul - 1] = _hSOL->eTypeOfLinkedObj[ul];
             _hSOL->ePersistenceOfLinkedObj[ul - 1] = _hSOL->ePersistenceOfLinkedObj[ul];
             _hSOL->POS_InitOfLinkedObj[ul - 1] = _hSOL->POS_InitOfLinkedObj[ul];
@@ -473,10 +473,10 @@ void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL)
         {
         case eSOL_SPO:
             MAT_fn_vGetRotationVectors(&_hSOL->POS_InitOfLinkedObj[ul], &stI, &stJ, &stK);
-            fn_vReinitSOLRotationOfSPO(((HIE_tdstSuperObject**)_hSOL->LinkedObj)[ul], &stI, &stJ, &stK);
+            fn_vReinitSOLRotationOfSPO(((HIE_tdstSuperObject*)_hSOL->LinkedObj[ul]), &stI, &stJ, &stK);
             break;
         case eSOL_Character:
-            hSuperObj = fn_h_StandardGameGetSuperObject(((tdstEngineObject**)_hSOL->LinkedObj)[ul]->h_StandardGame);
+            hSuperObj = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)_hSOL->LinkedObj[ul])->h_StandardGame);
             if (hSuperObj)
             {
                 MAT_fn_vGetRotationVectors(&_hSOL->POS_InitOfLinkedObj[ul], &stI, &stJ, &stK);
@@ -499,15 +499,15 @@ void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p
         switch (_hSOL->eTypeOfLinkedObj[ul])
         {
         case eSOL_SPO:
-            fn_v_TranslateOneSpoImmediateTeleportation(((HIE_tdstSuperObject**)_hSOL->LinkedObj)[ul], _p_stTranslation);
+            fn_v_TranslateOneSpoImmediateTeleportation(((HIE_tdstSuperObject*)_hSOL->LinkedObj[ul]), _p_stTranslation);
             break;
         case eSOL_Character:
-            hCharacter = fn_h_StandardGameGetSuperObject(((tdstEngineObject**)_hSOL->LinkedObj)[ul]->h_StandardGame);
+            hCharacter = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)_hSOL->LinkedObj[ul])->h_StandardGame);
             if (hCharacter)
                 fn_v_TranslateOneCharacterImmediateTeleportation(hCharacter, _p_stTranslation);
             break;
         case eSOL_Waypoint:
-            fn_v_TranslateOneWaypointImmediateTeleportation(((WP_tdstWayPoint**)_hSOL->LinkedObj)[ul], _p_stTranslation);
+            fn_v_TranslateOneWaypointImmediateTeleportation(((WP_tdstWayPoint*)_hSOL->LinkedObj[ul]), _p_stTranslation);
             break;
         default:
             return;
@@ -532,10 +532,10 @@ void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL)
         case eSOL_SPO:
             p_stTrans = (MTH3D_tdstVector *)&_hSOL->POS_InitOfLinkedObj[ul].stTransformMatrix.stCol_3;
             MTH3D_M_vCopyVector(&stPosition, p_stTrans);
-            fn_v_SetOneSpoImmediateTeleportation(((HIE_tdstSuperObject**)_hSOL->LinkedObj)[ul], &stPosition);
+            fn_v_SetOneSpoImmediateTeleportation(((HIE_tdstSuperObject*)_hSOL->LinkedObj[ul]), &stPosition);
             break;
         case eSOL_Character:
-            hSuperObj = fn_h_StandardGameGetSuperObject(((tdstEngineObject**)_hSOL->LinkedObj)[ul]->h_StandardGame);
+            hSuperObj = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)_hSOL->LinkedObj[ul])->h_StandardGame);
             if (hSuperObj)
             {
                 p_stTrans = (MTH3D_tdstVector *)&_hSOL->POS_InitOfLinkedObj[ul].stTransformMatrix.stCol_3;
@@ -546,7 +546,7 @@ void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL)
         case eSOL_Waypoint:
             p_stTrans = (MTH3D_tdstVector *)&_hSOL->POS_InitOfLinkedObj[ul].stTransformMatrix.stCol_3;
             MTH3D_M_vCopyVector(&stPosition, p_stTrans);
-            fn_vReinitSOLTranslationOfWaypoint(((WP_tdstWayPoint**)_hSOL->LinkedObj)[ul], &stPosition);
+            fn_vReinitSOLTranslationOfWaypoint(((WP_tdstWayPoint*)_hSOL->LinkedObj[ul]), &stPosition);
             break;
         default:
             return;

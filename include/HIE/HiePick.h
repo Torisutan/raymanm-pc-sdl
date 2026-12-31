@@ -4,6 +4,6 @@
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
-char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj, char cTypeOfSearch, int *a_lHandleOnResult, short *p_NbOfObjectsFound);
+char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj, char cTypeOfSearch, void **a_hHandleOnResult, short *p_NbOfObjectsFound);
 
 #endif

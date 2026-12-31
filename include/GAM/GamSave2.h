@@ -11,8 +11,8 @@ typedef union SAV2_tduData_
 	unsigned int u32Data;
 	float fFloat;
 	struct MTH3D_tdstVector_ * p_stVector;
-	int p_szString;
-	int p_vArray;
+	char * p_szString;
+	void * p_vArray;
 } SAV2_tduData;
 
 typedef enum SAV2_tdeDataType_
@@ -31,7 +31,7 @@ typedef struct SAV2_tdstElement_
 	struct SAV2_tdstElement_ * hNextBrotherDyn;
 	struct SAV2_tdstElement_ * hPrevBrotherDyn;
 	struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn * hFatherDyn;
-	int p_szElementName;
+	char * p_szElementName;
 	unsigned char ucDataInformation;
 	unsigned char ucNumberOfData;
 	union SAV2_tduData_ uData;

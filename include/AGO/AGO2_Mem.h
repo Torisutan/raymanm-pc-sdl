@@ -7,7 +7,7 @@ typedef struct AGO2_MEM_HandleDescriptors_
 {
 	unsigned int Handle;
 	unsigned int Size;
-	int Pointer;
+	char * Pointer;
 	unsigned int Shrinked;
 } AGO2_MEM_HandleDescriptors;
 
