@@ -181,7 +181,7 @@ void fn_vSortListByFamily(tdstList *p_List, tdxHandleToFamilyList hFamily)
 	HIE_tdxHandleToSuperObject *p_hSupObjElt, hSupObjElt;
 	tdxHandleToFamilyList hFamilyElt;
 
-	p_hSupObjElt = (HIE_tdxHandleToSuperObject *)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+	p_hSupObjElt = (HIE_tdxHandleToSuperObject *)HMU_fn_p_vMalloc(p_List->ucNbElt * sizeof(*p_hSupObjElt), 1);
     for (ucI = 0; ucI < p_List->ucNbElt; ucI++)
 	{
 		hSupObjElt = p_List->p_hTabElt[ucI];
@@ -208,7 +208,7 @@ void fn_vSortListByModel(tdstList* p_stList, AI_tdstAIModel* _p_stModel)
 
     ucPos = 0;
     ucJ = 0;
-    p_hSupObjElt = (HIE_tdstSuperObject**)HMU_fn_p_vMalloc(p_stList->ucNbElt, 1);
+    p_hSupObjElt = (HIE_tdstSuperObject**)HMU_fn_p_vMalloc(p_stList->ucNbElt * sizeof(*p_hSupObjElt), 1);
     hPerso = fn_p_stGetPersoInList(p_stList, 0);
     while (hPerso != NULL)
     {

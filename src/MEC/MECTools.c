@@ -817,7 +817,9 @@ void MEC_fn_vComputeInertiaTranslation ( DNM_tdstDynamics *p_stDynamic, MTH_tdxR
 /* 0x0052F310 */
 ACP_tdxBool MEC_fn_bMainActor (HIE_tdxHandleToSuperObject hSupObj)
 {
-	return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;
+	/* an obstacle may be a part of an actor, which has no such bits */
+	return hSupObj->ulTypeOfLinkedObject == HIE_C_ulActor
+		&& (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;
 }
 
 /* 0x0052F330 */

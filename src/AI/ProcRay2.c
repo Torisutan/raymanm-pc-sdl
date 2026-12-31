@@ -250,6 +250,8 @@ tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPers
         p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         bOnOff = (unsigned char)stParam.uParam.lValue;
+        if (p_SuperObjPersoTreated == NULL) /* the actor is not in the scene */
+            return p_stTree;
         hMSLight = p_SuperObjPersoTreated->hLinkedObject.p_stCharacter->h_MSLight;
         if (!hMSLight)
             return p_stTree;

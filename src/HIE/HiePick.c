@@ -379,7 +379,19 @@ ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector *_p_stVer
         {
             struct GMT_tdstGameMaterial_ *hMaterial = NULL;
 
-            GEO_vGetGameMaterialOfIndexedTriangles((ACP_tdxHandleOfObject)p_stCollObject, p_stDataOfElement->xElements, &hMaterial);
+            /* the original took every element for triangles */
+            switch (p_stCollObject->d_xListOfElementsTypes[p_stDataOfElement->xElements])
+            {
+            case GEO_C_xElementSpheres:
+                hMaterial = COL_hGetGameMaterialOfIndexedSphere(p_stCollObject, p_stDataOfElement->xElements, p_stDataOfElement->xIndexOfFace);
+                break;
+            case GEO_C_xElementAlignedBoxes:
+                hMaterial = COL_hGetGameMaterialOfIndexedAlignedBox(p_stCollObject, p_stDataOfElement->xElements, p_stDataOfElement->xIndexOfFace);
+                break;
+            default:
+                COL_vGetGameMaterialOfIndexedTriangles(p_stCollObject, p_stDataOfElement->xElements, &hMaterial);
+                break;
+            }
             if (hMaterial)
                 *_p_hColMat = GMT_fn_hGetCollideMaterial(hMaterial);
         }
