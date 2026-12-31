@@ -49,9 +49,20 @@ It comes first: the memory is enough, the whole game already runs on emulated bi
 - Compiler and system library: devkitPPC (gcc 16.2) and libogc2, both in the public container image `ghcr.io/extremscorner/libogc2`. Only `opt/devkitpro`
   of its layers is needed, in any folder, with `DEVKITPRO` leading there.
 - SDL3: the port for the Wii at github.com/dborth/SDL, branch `ogc-port` (zlib licence). It has no SDL_GPU, so the renderer is one of our own, `WII_Render.c`.
-- First try, 2026-12-31: of the 497 source files 492 compile as they are, with 2.5 MB of code and constants and 3.0 MB of static data. The five others:
-  `LNX_Socket.cpp` and `netgametcp.cpp` (addresses of the network cards, `SOMAXCONN`), `VID_Specif.c` (FFmpeg), `LNX_hook.c` and
-  `LNX_turns.c` (only for the tests). Nothing was linked or started yet.
+- Build: `cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/cmake/Wii.cmake -DDKP_OGC_PLATFORM_LIBRARY=libogc2`, then
+  `ninja`: `RaymanM.dol`. The files of its own are `WII_*` in the modules' `Specif` folders, in place of `LNX_*`, `SDL_Render.c`, `SDL_main.c` and
+  `VID_Specif.c`.
+- The game's files go into the folder `raymanm` of the SD card. A test run has its variables (`src/app/regress.c`) in `regress.env` there, `NAME=VALUE` in each line.
 
-In this order: a program that links, with nothing drawn, the videos left out; the files from an SD card; a level that runs in an emulator, its lines beside the
-baseline; then the renderer, sound, input and network.
+State, 2026-12-31, in the emulator Dolphin: the scenarios `race`, `battle` (4000 frames each) and `demo` (9000) give the baseline's line in every
+frame, a race takes about 20 seconds. Without the harness the title, its demo and the title again run too. **With more memory than a Wii has:** the emulator gave
+128 MB in place of 64, as the blocks for level data and for the engine have the sizes of the PC, 60 and 15 MB. With the real 64 MB
+the first of them cannot be had. The other scenarios, the single levels and Rayman Arena were not run. No real console was tried.
+
+- Nothing is drawn yet, and videos are left out.
+- Sounds take their time; how they sound was not heard. SDL's output has its own program for the sound processor, which Dolphin knows only with exact emulation
+  (`DSPHLE = False`): otherwise no sound ever ends.
+- Network: compiled, never run. The system does not tell its network mask, so 255.255.255.0 is taken.
+- Stacks: the game used 15 of its 128 KB in a race, the sound's thread 3 of 8.
+
+In this order: sizes of the blocks and a lower peak, so that it fits into 64 MB; the renderer; input; sound by ear; network.

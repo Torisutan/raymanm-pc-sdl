@@ -19,6 +19,9 @@ typedef SOCKET NET_tdhSocket;
 #include <sys/time.h>
 #include <unistd.h>
 typedef int NET_tdhSocket;
+#ifndef SOMAXCONN
+#define SOMAXCONN 5                 /* the Wii's headers do not have it */
+#endif
 #define NET_C_bBroadcastSocket  true    /* only a socket with the address of the broadcast gets them */
 #define NET_C_bReusePort        true    /* it only frees the port of a program that has ended */
 #endif

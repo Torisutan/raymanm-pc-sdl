@@ -1,5 +1,5 @@
 # Rayman M for Windows (a current MSVC or clang-cl) and Linux (gcc or clang), 32-bit and 64-bit, x86 or ARM, and for
-# macOS. tools/build.py sets up the compiler and calls this.
+# macOS. tools/build.py sets up the compiler and calls this. For the Wii with devkitPro's Wii.cmake (docs/CONSOLES.md).
 cmake_minimum_required(VERSION 3.25)
 project(RaymanM C CXX)
 
@@ -14,10 +14,23 @@ file(GLOB_RECURSE RM_SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
 if(WIN32)
   list(APPEND RM_SOURCES tools/ref/hook.c)
 endif()
+if(NINTENDO_WII)   # has files of its own for these, WII_*
+  list(FILTER RM_SOURCES EXCLUDE REGEX "/(LNX_[^/]*|SDL_Render|SDL_main|VID_Specif)\\.")
+endif()
 add_executable(RaymanM WIN32 ${RM_SOURCES})
 find_package(JPEG REQUIRED)
 find_package(PNG REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)
+if(NINTENDO_WII)
+  target_include_directories(RaymanM PRIVATE include)
+  target_compile_definitions(RaymanM PRIVATE _DLL_COMPILATION_MODE D_USE_LIPSYNC)
+  target_compile_options(RaymanM PRIVATE -ffp-contract=off -fsigned-char -fno-strict-aliasing -fwrapv -g -w
+    $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
+  target_link_libraries(RaymanM PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 wiisocket m)
+  target_link_options(RaymanM PRIVATE LINKER:--wrap=time,--gc-sections)   # src/app/Specif/WII_hook.c
+  ogc_create_dol(RaymanM)
+  return()
+endif()
 find_library(AVFORMAT avformat REQUIRED)   # ports/ffmpeg
 find_library(AVCODEC avcodec REQUIRED)
 find_library(AVUTIL avutil REQUIRED)
