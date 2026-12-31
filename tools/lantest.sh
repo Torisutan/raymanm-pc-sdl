@@ -1,5 +1,5 @@
 #!/bin/bash
-# lantest.sh NETTEST: LAN games between made computers with several networks (Linux, without root). Each is a network namespace; nothing
+# lantest.sh NETTEST [GAME [SCENARIO ..]]: LAN games between made computers with several networks (Linux, without root). Each is a network namespace; nothing
 # leaves this computer. NETTEST is the program built from tests/nettest.cpp.
 #   both     two networks in common, one of them /22, and first in each computer's list a network where nobody is
 #   routed   no network in common, only a router between them: found by the address in the settings (LanAddresses)
@@ -7,8 +7,10 @@
 #   nat      each behind a router of its own that hides its address, as on the internet; both have the same address there. The host's
 #            router passes on UDP 41000, TCP 41500 and UDP 41501
 #   nat2     the same with two players behind the one router, who join at the same moment
+# With GAME, the game itself then plays the scenarios (lan-finish and lan-client unless given) as nat: a whole race through both routers,
+# which must give the lines of the baseline.
 if [ -z "$LANTEST_INSIDE" ]; then
-    exec env LANTEST_INSIDE=1 unshare -rnm "$0" "$(realpath "$1")"
+    exec env LANTEST_INSIDE=1 unshare -rnm "$0" "$(realpath "$1")" ${2:+"$(realpath "$2")"} "${@:3}"
 fi
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mount -t tmpfs none /run && mkdir -p /run/netns
@@ -68,5 +70,15 @@ done
 printf '[RaymanM]\nLanAddresses=198.18.70.1\n' > $T/client/Ubi.ini
 play nat 0
 play nat2 0 player
+if [ -n "$2" ]; then
+    G=$2; shift 2; [ $# = 0 ] && set -- lan-finish lan-client
+    for s in "$@"; do
+        far() { ip netns exec $1 python3 -I "$(dirname "$0")/farlan.py" "$G" $2 $s --same --against tests/baseline/ref "${@:3}"; }
+        far host 0 > $T/h.txt 2>&1 & host=$!; sleep 1
+        far client 1 --peer 198.18.70.1 > $T/c.txt 2>&1; r=$?
+        wait $host && [ $r = 0 ] && w=ok || { w=FAILED; bad=1; }
+        echo "nat $s: $w"; grep -hE "^$s-. |Error" $T/h.txt $T/c.txt
+    done
+fi
 [ -n "$LANTEST_RULES" ] && ip netns exec hostrouter nft list chain ip n in
 exit $bad
