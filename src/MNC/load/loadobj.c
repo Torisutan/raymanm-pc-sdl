@@ -213,14 +213,26 @@ MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, int _lAreaId)
     return xStart;
 }
 
+void MNC_fn_vEndLoad(int _lAreaId)
+{
+    MNC_tdstImage *p_stImage = &gs_a_stImage[_lAreaId];
+
+    if (p_stImage->d_ucData == NULL)
+        return;
+    HMU_fn_vFree(&p_stImage->d_ucData, 0);
+    HMU_fn_vFree(&p_stImage->d_ucIsPointer, 0);
+    HMU_fn_vFree(&p_stImage->d_ulFirst, 0);
+    if (p_stImage->d_stObject != NULL)
+        HMU_fn_vFree(&p_stImage->d_stObject, 0);
+    p_stImage->ulNbObjects = p_stImage->ulMaxObjects = 0;
+}
+
 void MNC_fn_vCloseImage(int _lAreaId)
 {
     MNC_tdstImage *p_stImage = &gs_a_stImage[_lAreaId];
     MNC_tdstBlock *p_stBlock;
     unsigned int i;
 
-    if (p_stImage->d_ucData == NULL)
-        return;
     for (i = 0; i < p_stImage->ulNbLinks; i++)
     {
         if (p_stImage->d_stLink[i].p_cField != NULL)
@@ -233,11 +245,7 @@ void MNC_fn_vCloseImage(int _lAreaId)
         p_stImage->p_stBlock = p_stBlock->p_stNext;
         HMU_fn_vFree(&p_stBlock, 0);
     }
-    HMU_fn_vFree(&p_stImage->d_ucData, 0);
-    HMU_fn_vFree(&p_stImage->d_ucIsPointer, 0);
-    HMU_fn_vFree(&p_stImage->d_ulFirst, 0);
-    if (p_stImage->d_stObject != NULL)
-        HMU_fn_vFree(&p_stImage->d_stObject, 0);
+    MNC_fn_vEndLoad(_lAreaId);
     memset(p_stImage, 0, sizeof(*p_stImage));
 }
 
@@ -594,5 +602,9 @@ void MNC_fn_vFinishLoad(void)
         if (p_stObject != NULL)
             memcpy(gs_d_stReference[i].p_cField, &p_stObject->p_cObject, sizeof(p_stObject->p_cObject));
     }
-    gs_ulNbReferences = 0;
+    gs_ulNbReferences = gs_ulMaxReferences = gs_ulMaxToFill = 0;
+    if (gs_d_stReference != NULL)
+        HMU_fn_vFree(&gs_d_stReference, 0);
+    if (gs_d_stToFill != NULL)
+        HMU_fn_vFree(&gs_d_stToFill, 0);
 }

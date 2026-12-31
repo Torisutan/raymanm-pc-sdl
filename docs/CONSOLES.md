@@ -8,15 +8,17 @@ FFmpeg, the graphics driver.
 
 | | menu | a battle (`4gem`) | the largest (`pirate2`) |
 |---|---|---|---|
-| level data as structures | 6.8 | 12.9 | 15.9 |
-| **left over from loading**: file image, places of the pointers, list of objects | 13.9 | 27.5 | **36.2** |
+| level data as structures | 6.8 | 12.7 | 15.9 |
+| left from loading: the fixed area, which each level changes, and the rest of the last blocks | 0.9 | 0.5 | 0.5 |
 | sounds held in memory | 4.8 | 15.6 | 19.9 |
 | recording of the demo | 2.0 | 2.0 | 2.0 |
 | other blocks of the engine and the renderer | 4 | 3 | 5 |
 | vertex buffers | 3.5 | 3.7 | 3.7 |
 | textures, millions of points with their smaller sizes (as 32 bits: times 4) | 7.3 | 5.5 | 7.4 |
 
-The races need the most: 47 to 53 MB of level data in all, the battles 39 to 41, the bonus levels and `scrol` 40 to 43. Arena's levels stay below the same ones of
+The races need the most: 15 to 17 MB of level data in all, the battles 13, the bonus levels and `scrol` 14. **While a level is loaded** its file, the
+places of its pointers and the list of its objects are there too: up to 38 MB for `factory3`, 24 to 25 for a battle, before the most of the sounds are
+read. They are freed as soon as nothing reads them any more (`MNC_fn_vEndLoad`); until 2026-12-31 they stayed, 36 MB in `pirate2`. Arena's levels stay below the same ones of
 Rayman M. The most texture points are in `pirate1` (8.4 million) and Arena's `factory1` (8.6). The program itself has 6.5 MB of code and constants (x86) and 4.2 MB of
 static data. The blocks are made with a fixed size: 60 MB for level data, 15 for the engine (the sounds fill it, the rest of them goes to the C library).
 
@@ -24,8 +26,8 @@ static data. The blocks are made with a fixed size: 60 MB for level data, 15 for
 
 | | Memory | Does it fit? |
 |---|---|---|
-| today | | about 95 MB and the textures: 110 with textures of 16 bits |
-| Wii | 24 + 64 MB, a part of it for the system | not today. Without the leftovers of loading, with sounds of 4 bits a sample and the console's compressed textures (4 bits a point) about 45 to 50 MB: yes |
+| today | | about 60 MB and the textures: 75 with textures of 16 bits |
+| Wii | 24 + 64 MB, a part of it for the system | in total yes, but the two parts and the system leave little room. With sounds of 4 bits a sample and the console's compressed textures (4 bits a point) about 45 to 50 MB: yes |
 | PSP-2000 and later | 64 MB, about 52 for a game | the same 45 to 50 MB are close to the limit: only with smaller textures or sounds from the card |
 | PSP-1000 | 32 MB, 24 for a game | no: structures and program alone fill it |
 
@@ -34,7 +36,6 @@ development kits.
 
 In this order, each useful on every system:
 
-1. Free what loading leaves behind as soon as nothing reads it any more (36 MB in the largest level). The places that need it later: links between areas
-   that are undone when a level goes (`MNC_fn_vCloseImage`), and areas loaded later that lead into the fixed one.
-2. Sizes of the blocks for each system instead of 60 and 15 MB.
+1. Done: free what loading leaves behind.
+2. A lower peak while loading. Sizes of the blocks for each system instead of 60 and 15 MB.
 3. Sounds compressed in memory, textures in the console's own form: made from the player's own files by a tool, or while loading.

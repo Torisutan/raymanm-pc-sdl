@@ -339,6 +339,7 @@ void PLD_fn_vLoadAnimationsOfActor(char *szName, unsigned char ucId)
     {
         GAM_fn_vLoadAnimationsBanks(xAddress + 4, ucId, 1);
         MNC_fn_vFinishLoad();
+        MNC_fn_vEndLoad(ucId);
     }
 }
 
@@ -549,6 +550,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     g_stBeginMapSoundEvent.pstPtr = SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
     g_bBeginMapSoundEventFlag = g_stBeginMapSoundEvent.Id != 0;
     SND_fn_vFindBlockEvents(1);
+    MNC_fn_vEndLoad(1);
     VIG_fn_vAddToProgressBar(1);
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());

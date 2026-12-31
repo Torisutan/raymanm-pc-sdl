@@ -30,6 +30,8 @@ extern const MNC_tdstLoader MNC_g_stLoadPointers;
 
 /* the area's .lvl and .ptr (name without extension); returns the address of its first byte, 0: no file. The area before is freed */
 MNC_tdxAddress MNC_fn_xOpenImage(char *_szAreaName, int _lAreaId);
+/* the image only, when nothing more is loaded from it and no other area leads into it: what was built from it stays */
+void MNC_fn_vEndLoad(int _lAreaId);
 /* the image and all that was built from it; other areas get back the pointers that this one had changed */
 void MNC_fn_vCloseImage(int _lAreaId);
 
