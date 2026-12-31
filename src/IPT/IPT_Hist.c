@@ -68,7 +68,7 @@ void IPT_fn_vActualizeHistoric(void)
 
     if (!lFound&&IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
     {
-        for (i=IPT_E_Pad00DeviceEvent;!lFound&&i<IPT_E_NumberOfDeviceEvent;i++)
+        for (i=IPT_E_Pad00DeviceEvent;!lFound&&i<=IPT_E_Pad15DeviceEvent;i++)
         {
             lPadNumber = i-IPT_E_Pad00DeviceEvent;
             if (  IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice==IPT_C_ActivateDevice)
@@ -132,7 +132,7 @@ void IPT_fn_vActualizeHistoric(void)
                 IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_E_PadRight] =
                     min(UCHAR_MAX, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_E_PadRight] + 1);
 
-                for (j=IPT_E_PadFirstButton;!lFound&&j<IPT_E_JoyLastButton;j++)
+                for (j=IPT_E_PadFirstButton;!lFound&&j<=IPT_E_PadLastButton;j++)
                 {
                     if (INO_PC_M_bJoystickButtonJustPressed(hDevice, IPT_g_ulPadAndJoyButtonFlag[j-IPT_E_PadFirstButton]))
                     {
