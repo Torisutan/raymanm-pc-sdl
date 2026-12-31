@@ -185,7 +185,7 @@ GEO_tdstGeometricObject *fn_pCreateCone(MTH_tdxReal xS, MTH_tdxReal yS, MTH_tdxR
 /* 0x004316B0 */
 unsigned int fn_ulLightSizeOf(void)
 {
-    return 0x40;
+    return sizeof(struct tdstMSLight_);
 }
 
 /* 0x004316C0 */
@@ -327,7 +327,7 @@ void fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIn
 void fn_vLightCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
     void *p_stLight;
-    void *hLightInSector;
+    SECT_tdxHandleOfElementLstDNMLights hLightInSector;
 
     p_stLight      = fn_p_stMSLightGetLight(_p_stObjectDest->h_MSLight);
     hLightInSector = fn_hMSLightGetLightNodeInSector(_p_stObjectDest->h_MSLight);

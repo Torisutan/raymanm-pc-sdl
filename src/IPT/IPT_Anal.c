@@ -170,7 +170,7 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
             do
             {
-                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_M_pJoyState(hPad)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
                     !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_ulGetHistoricRecordFirstDword(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;

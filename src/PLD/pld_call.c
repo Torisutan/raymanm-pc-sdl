@@ -92,14 +92,6 @@ char *PLD_fn_szGetActorBankName(unsigned char ucId)
     return PLD_g_szActorBankName;
 }
 
-typedef struct FIL_tdstFoundFile_
-{
-    struct FIL_tdstFoundFile_ *p_stNext;
-    int lNotUsed4;
-    int lNotUsed8;
-    char *szName;
-} FIL_tdstFoundFile;
-
 typedef struct _tdstFixInfo_
 {
     unsigned int ulNbObject;
@@ -190,7 +182,8 @@ void PLD_fn_vLoadFix(void)
     unsigned int ulNbTextures;
     unsigned int ulClass;
     unsigned int ulRandomIndex;
-    FIL_tdstFoundFile *p_stFile;
+    FIL_tdxHandleToFileNameList hFileNameList;
+    FIL_tdxHandleToFileNameListElement hFile;
     HIE_tdstSuperObject *hSuperObject;
     char *p_cName;
 
@@ -215,18 +208,18 @@ void PLD_fn_vLoadFix(void)
     {
         PLD_M_vReadText(g_stEngineStructure.a_szDemoLevelName[i], 12);
     }
-    p_stFile = (FIL_tdstFoundFile *)FIL_fn_hSearchFile("Demos/*/*.sav", 0);
+    hFileNameList = FIL_fn_hSearchFile("Demos/*/*.sav", 0);
     g_stEngineStructure.ucNumberOfDemos = 0;
-    for (p_stFile = p_stFile->p_stNext; p_stFile; p_stFile = p_stFile->p_stNext)
+    LST2_M_DynamicForEachElementOf(&hFileNameList->hFileNameListAnchor, hFile, i)
     {
-        ucLength = (unsigned char)strlen(p_stFile->szName);
-        if (SDL_strcasecmp(&p_stFile->szName[ucLength - 4], ".sav") == 0)
+        ucLength = (unsigned char)strlen(hFile->szFileName);
+        if (SDL_strcasecmp(&hFile->szFileName[ucLength - 4], ".sav") == 0)
         {
-            p_cName = strrchr(p_stFile->szName, '/');
+            p_cName = strrchr(hFile->szFileName, '/');
             *p_cName = 0;
             p_cName++;
             strcpy(g_stEngineStructure.a_szDemoName[g_stEngineStructure.ucNumberOfDemos], p_cName);
-            strcpy(g_stEngineStructure.a_szDemoLevelName[g_stEngineStructure.ucNumberOfDemos], p_stFile->szName);
+            strcpy(g_stEngineStructure.a_szDemoLevelName[g_stEngineStructure.ucNumberOfDemos], hFile->szFileName);
             g_stEngineStructure.ucNumberOfDemos++;
         }
     }

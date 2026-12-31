@@ -3,13 +3,16 @@
 #include "AI/Getset.h"
 #include "AI/AITools.h"
 #include "AI/EnumVar.h"
+#include "AI/Array.h"
+#include "AI/List.h"
+#include <stddef.h>
 
 /* 0x004EB570 */
 unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNbElt)
 {
     switch (eDsgVarTypeId) {
     case eDsgVarType_Caps: return 4;
-    case eDsgVarType_Graph: return 4;
+    case eDsgVarType_Graph: return sizeof(void *);
     case eDsgVarType_Boolean: return 1;
     case eDsgVarType__128To127: return 1;
     case eDsgVarType_0To255: return 1;
@@ -18,22 +21,22 @@ unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNb
     case eDsgVarType_Integer: return 4;
     case eDsgVarType_PositiveInteger: return 4;
     case eDsgVarType_Float: return 4;
-    case eDsgVarType_WayPoint: return 4;
-    case eDsgVarType_Perso: return 4;
-    case eDsgVarType_Input: return 4;
-    case eDsgVarType_SoundEvent: return 4;
-    case eDsgVarType_Light: return 4;
-    case eDsgVarType_SuperObject: return 4;
-    case eDsgVarType_SOLinks: return 4;
+    case eDsgVarType_WayPoint: return sizeof(void *);
+    case eDsgVarType_Perso: return sizeof(void *);
+    case eDsgVarType_Input: return sizeof(void *);
+    case eDsgVarType_SoundEvent: return sizeof(void *);
+    case eDsgVarType_Light: return sizeof(void *);
+    case eDsgVarType_SuperObject: return sizeof(void *);
+    case eDsgVarType_SOLinks: return sizeof(void *);
     case eDsgVarType_Text: return 4;
-    case eDsgVarType_List: return 8;
+    case eDsgVarType_List: return sizeof(tdstList);
     case eDsgVarType_Vector: return 12;
-    case eDsgVarType_Action: return 4;
-    case eDsgVarType_Comport: return 4;
-    case eDsgVarType_GameMaterial: return 4;
-    case eDsgVarType_VisualMaterial: return 4;
+    case eDsgVarType_Action: return sizeof(void *);
+    case eDsgVarType_Comport: return sizeof(void *);
+    case eDsgVarType_GameMaterial: return sizeof(void *);
+    case eDsgVarType_VisualMaterial: return sizeof(void *);
     case eDsgVarType_VectorArray:
-        return (unsigned int)ucNbElt * 12 + 8;
+        return offsetof(tdstArray, d_ArrayElement) + ucNbElt * ARRAY_FACTOR * C_SizeOfArrayElement;
     case eDsgVarType_IntegerArray:
     case eDsgVarType_FloatArray:
     case eDsgVarType_PersoArray:
@@ -43,7 +46,7 @@ unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNb
     case eDsgVarType_SuperObjectArray:
     case eDsgVarType_SOLinksArray:
     case eDsgVarType_SoundEventArray:
-        return ((unsigned int)ucNbElt - 1) * 4 + 12;
+        return offsetof(tdstArray, d_ArrayElement) + ucNbElt * C_SizeOfArrayElement;
     default:
         return 0;
     }

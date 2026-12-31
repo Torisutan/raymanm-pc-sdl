@@ -1,7 +1,8 @@
 /*
  * tests/loadtest.c -- the loaders of the modules without the game: loadtest FIX LEVEL (names without extension). In 32 bits a loaded
  * object equals its place in the file but for the pointers, which must lead to what was loaded from the place they name, and for what
- * Rayman Arena stores in another way (the edition is that of the data in the working directory). Prints what
+ * Rayman Arena stores in another way (the edition is that of the data in the working directory). In 64 bits the places are others:
+ * each pointer of the file must be somewhere in the object, and objects without pointers equal their place in the file. Prints what
  * differs and how many pointers were followed. tools/loadtest.py runs it over all levels. The exit code is 1 if something differs.
  */
 #define SDL_MAIN_HANDLED
@@ -43,7 +44,7 @@ static unsigned int gs_ulNbObjectsInFix;
 static MNC_tdxAddress gs_a_xEvents[2];
 
 /* no sound: the numbers of the events stay */
-void *SND_fn_pstGetBlockEventFromId(unsigned int uiId) { return (void *)(unsigned int)uiId; }
+void *SND_fn_pstGetBlockEventFromId(unsigned int uiId) { return (void *)(size_t)uiId; }
 
 /* the memory of the engine */
 void *HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char bTempMalloc) { return malloc(ulSize); }
@@ -186,6 +187,32 @@ static int fn_bSameForcedFrame(struct tdst3dData_ *p_st3dData, MNC_tdxAddress xA
     return p_st3dData->xForcedFrame == MNC_fn_uwRead(xAddress + 0x8C);
 }
 
+/* with longer pointers the fields stand elsewhere */
+static void fn_vCheckWideObject(MNC_tdstObject *p_stObject)
+{
+    MNC_tdstImage *p_stImage = fn_p_stImage(p_stObject->xAddress);
+    unsigned int ulStart = p_stObject->xAddress % MNC_C_ulAreaSize;
+    unsigned int ulSize = p_stObject->lNumber * p_stObject->p_stLoader->ulSize;
+    unsigned int i, j;
+    char *p_cTarget;
+
+    for (i = 0; i + 4 <= p_stObject->lNumber * p_stObject->p_stLoader->ulSizeInFile; i += 4)
+    {
+        if (!p_stImage->d_ucIsPointer[(ulStart + i) / 4])
+            continue;
+        for (j = 0; j + sizeof(p_cTarget) <= ulSize; j += sizeof(p_cTarget))
+        {
+            memcpy(&p_cTarget, p_stObject->p_cObject + j, sizeof(p_cTarget));
+            if (p_cTarget != NULL && fn_bLoadedFrom(p_cTarget, fn_ulGet(&p_stImage->d_ucData[ulStart + i])))
+                break;
+        }
+        if (j + sizeof(p_cTarget) > ulSize)
+            fn_vError("pointer not loaded", p_stObject, i);
+        else
+            gs_a_ucReached[p_stImage - gs_a_stImage][(ulStart + i) / 4] = 1;
+    }
+}
+
 static void fn_vCheckObject(MNC_tdstObject *p_stObject)
 {
     int lPlace;
@@ -201,6 +228,13 @@ static void fn_vCheckObject(MNC_tdstObject *p_stObject)
     for (i = 0; i < ulSize; i++)
     {
         lPlace = fn_lPlaceInObject(p_stObject->p_stLoader, i);
+        /* the places of the variables of scripts, whose memory holds pointers */
+        if (sizeof(void *) != 4 && i % 0x10 < 4 && strcmp(p_stObject->p_stLoader->szName, "tdstDsgVarInfo") == 0)
+        {
+            if (i % 0x10 == 0 && *(unsigned int *)(p_stObject->p_cObject + lPlace) != MNC_fn_ulRead(p_stObject->xAddress + i) * (sizeof(void *) / 4))
+                fn_vError("place of a variable", p_stObject, i);
+            continue;
+        }
         if (lPlace == -1)
             continue;
         if (strcmp(p_stObject->p_stLoader->szName, "tdstNodeInterpret") == 0 && i % 8 < 4 && !p_stImage->d_ucIsPointer[(ulStart + i) / 4])
@@ -415,6 +449,7 @@ static unsigned int fn_ulSumOfFix(unsigned int ulNbObjects)
 int main(int argc, char **argv)
 {
     unsigned int i, ulReached, ulPointers, ulNbInFix = 0, ulSum = 0;
+    MNC_tdstObject *p_stObject;
     MNC_tdxAddress xArea;
     int lArea, a_lArea[MNC_C_lNbAreas], lNbAreas, lRank;
 
@@ -453,9 +488,15 @@ int main(int argc, char **argv)
             fn_vCheckEvents(gs_a_xEvents[lArea]);
         for (i = 1; i < gs_a_stImage[lArea].ulNbObjects; i++)
         {
-            fn_vCheckPlace(&gs_a_stImage[lArea].d_stObject[i]);
-            if (gs_a_stImage[lArea].d_stObject[i].p_stLoader != &gs_stLoadPlace)
-                fn_vCheckObject(&gs_a_stImage[lArea].d_stObject[i]);
+            p_stObject = &gs_a_stImage[lArea].d_stObject[i];
+            if (sizeof(void *) == 4)
+                fn_vCheckPlace(p_stObject);
+            if (p_stObject->p_stLoader == &gs_stLoadPlace)
+                continue;
+            if (sizeof(void *) == 4 || p_stObject->p_stLoader->ulSize == p_stObject->p_stLoader->ulSizeInFile)
+                fn_vCheckObject(p_stObject);
+            else
+                fn_vCheckWideObject(p_stObject);
         }
         ulReached = ulPointers = 0;
         for (i = 0; i <= gs_a_stImage[lArea].ulSize / 4; i++)

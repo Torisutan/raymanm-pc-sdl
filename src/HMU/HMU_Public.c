@@ -31,7 +31,7 @@ void HMU_fn_vInitNormalFixMemory(unsigned int _ulNormalMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
-	Mmg_M_InitSpecificBlock(HMU, E_ucHMUFixNormalMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, 4, C_BlockWithoutFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
+	Mmg_M_InitSpecificBlock(HMU, E_ucHMUFixNormalMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, C_uwAllocSize, C_BlockWithoutFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
 
 	HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUFixNormalMemoryBlock] = 0;
 	HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUFixNormalMemoryBlock] = 1;
@@ -44,7 +44,7 @@ void HMU_fn_vInitTempFixMemory(unsigned int _ulTempMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
-	Mmg_M_InitSpecificBlock(HMU, E_ucHMUFixTempMemoryBlock, _ulTempMemSize, C_ulDefaultMaxNbStaticMalloc, 4, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
+	Mmg_M_InitSpecificBlock(HMU, E_ucHMUFixTempMemoryBlock, _ulTempMemSize, C_ulDefaultMaxNbStaticMalloc, C_uwAllocSize, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
 
 	HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUFixTempMemoryBlock] = 0;
 	HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUFixTempMemoryBlock] = 1;
@@ -57,7 +57,7 @@ void HMU_fn_vInitNormalLevelMemory(unsigned int _ulNormalMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
-	Mmg_M_InitSpecificBlock(HMU, E_ucHMULevelNormalMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, 4, C_BlockWithoutFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
+	Mmg_M_InitSpecificBlock(HMU, E_ucHMULevelNormalMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, C_uwAllocSize, C_BlockWithoutFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
 
 	HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMULevelNormalMemoryBlock] = 0;
 	HMU_g_stMemoryStructure.bIsInitialized[E_ucHMULevelNormalMemoryBlock] = 1;
@@ -70,7 +70,7 @@ void HMU_fn_vInitTempLevelMemory(unsigned int _ulTempMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
-	Mmg_M_InitSpecificBlock(HMU, E_ucHMULevelTempMemoryBlock, _ulTempMemSize, C_ulDefaultMaxNbStaticMalloc, 4, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
+	Mmg_M_InitSpecificBlock(HMU, E_ucHMULevelTempMemoryBlock, _ulTempMemSize, C_ulDefaultMaxNbStaticMalloc, C_uwAllocSize, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
 
 	HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMULevelTempMemoryBlock] = 0;
 	HMU_g_stMemoryStructure.bIsInitialized[E_ucHMULevelTempMemoryBlock] = 1;
@@ -167,7 +167,7 @@ void HMU_fn_vInitBinaryMemory(unsigned int _ulNormalMemSize)
 {
 	HMU_fn_vEnterCriticalSection();
 
-	Mmg_M_InitSpecificBlock(HMU, E_ucHMUBinaryMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, 4, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
+	Mmg_M_InitSpecificBlock(HMU, E_ucHMUBinaryMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, C_uwAllocSize, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
 
 	HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUBinaryMemoryBlock] = 0;
 	HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUBinaryMemoryBlock] = 1;

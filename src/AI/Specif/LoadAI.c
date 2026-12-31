@@ -296,6 +296,12 @@ static void fn_vLoadVariable(char *p_cVariable, MNC_tdxAddress xAddress, tdeDsgV
     }
 }
 
+/* the place of a variable in memory: pointers have 4 bytes in the files, and no variable grows by more than they do */
+static unsigned int fn_ulGetVariablePlace(unsigned int ulOffset)
+{
+    return ulOffset * (unsigned int)(sizeof(tduGetSetParamForNode) / 4);
+}
+
 /* the memory that holds the variables, as the list of the model describes them */
 static void fn_vLoadVariables(char **p_p_cDsgMem, MNC_tdxAddress xAddress, MNC_tdxAddress xDsgVar)
 {
@@ -307,7 +313,7 @@ static void fn_vLoadVariables(char **p_p_cDsgMem, MNC_tdxAddress xAddress, MNC_t
     for (i = 0; xDsgMem != 0 && i < MNC_fn_ucRead(xDsgVar + 0x0C); i++)
     {
         ulOffset = MNC_fn_ulRead(xInfo + i * 0x10);
-        fn_vLoadVariable(*p_p_cDsgMem + ulOffset, xDsgMem + ulOffset, (tdeDsgVarTypeId)MNC_fn_lRead(xInfo + i * 0x10 + 0x04));
+        fn_vLoadVariable(*p_p_cDsgMem + fn_ulGetVariablePlace(ulOffset), xDsgMem + ulOffset, (tdeDsgVarTypeId)MNC_fn_lRead(xInfo + i * 0x10 + 0x04));
     }
 }
 
@@ -319,7 +325,7 @@ static void fn_vLoadDsgVar(void *_p_vObject, MNC_tdxAddress _xAddress)
     fn_vLoadVariables(&p_stDsgVar->p_cDsgMemDefaultInit, _xAddress + 0x00, _xAddress);
     p_stDsgVar->ucNbDsgVar = MNC_fn_ucRead(_xAddress + 0x0C);
     MNC_fn_vLoad(&p_stDsgVar->p_stDsgVarInfo, _xAddress + 0x04, &gs_stLoadDsgVarInfo, p_stDsgVar->ucNbDsgVar);
-    p_stDsgVar->ulSize = MNC_fn_ulRead(_xAddress + 0x08);
+    p_stDsgVar->ulSize = fn_ulGetVariablePlace(MNC_fn_ulRead(_xAddress + 0x08));
 }
 
 /* tdstDsgVarInfo, 0x10 bytes */
@@ -327,7 +333,7 @@ static void fn_vLoadDsgVarInfo(void *_p_vObject, MNC_tdxAddress _xAddress)
 {
     struct tdstDsgVarInfo_ *p_stDsgVarInfo = (struct tdstDsgVarInfo_ *)_p_vObject;
 
-    p_stDsgVarInfo->ulOffsetInDsgMem = MNC_fn_ulRead(_xAddress + 0x00);
+    p_stDsgVarInfo->ulOffsetInDsgMem = fn_ulGetVariablePlace(MNC_fn_ulRead(_xAddress + 0x00));
     p_stDsgVarInfo->eDsgVarTypeId = (enum tdeDsgVarTypeId_)MNC_fn_lRead(_xAddress + 0x04);
     p_stDsgVarInfo->eSaveType = MNC_fn_ulRead(_xAddress + 0x08);
     p_stDsgVarInfo->eInitType = (enum tdeObjectTreeInit_)MNC_fn_lRead(_xAddress + 0x0C);

@@ -9,8 +9,8 @@ unsigned int usnd::gs_uiMaxSize;
 /* 0x00494800 */
 usnd::CProgExecContextAllocator::CProgExecContextAllocator(void) : m_p_ucMemory(0), m_p_ucFree(0), m_uiNbUsed(0)
 {
-    m_uiSize = 1000;
-    m_p_ucMemory = (unsigned char *)salloc::allocate(1000);
+    m_uiSize = 250 * sizeof(void *);
+    m_p_ucMemory = (unsigned char *)salloc::allocate(m_uiSize);
     m_p_ucFree = m_p_ucMemory;
 }
 

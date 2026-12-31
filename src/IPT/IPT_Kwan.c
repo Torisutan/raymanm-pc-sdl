@@ -66,7 +66,6 @@ unsigned int IPT_g_ulSequenceAnalyseNumber;
 
 unsigned int IPT_g_ulAnyDeviceInputFlag;
 
-#define IPT_C_KeyWordElementSize 8
 enum { IPT_C_lAxisCapsRangeOffset = offsetof(INO_PC_tdstAxisDeviceCaps, a_stAxis)
                                   + offsetof(INO_tdstAxisCaps, m_lRange) };
 

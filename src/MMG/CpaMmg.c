@@ -70,6 +70,8 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 #endif
 #endif
 
+		_ulSize *= C_uwAllocSize / 4;	/* the sizes asked for are those with pointers of 4 bytes */
+
 		if (!(_ucMode & C_BlockWithoutFreeFlag)){
 			ucAlignment = C_uwAllocSize;
 		}

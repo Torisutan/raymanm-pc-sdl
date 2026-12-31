@@ -17,7 +17,7 @@ void GMT_fn_vInitGameMaterialErrorAndMemory(void)
 /* 0x00402F60 */
 unsigned int GMT_fn_b_ulIsValid(GMT_tdxHandleToGameMaterial _hMaterial)
 {
-    return (_hMaterial != (GMT_tdxHandleToGameMaterial)GMT_C_ulInvalidHandle) &&
+    return (_hMaterial != GMT_C_ulInvalidHandle) &&
            (_hMaterial != NULL);
 }
 

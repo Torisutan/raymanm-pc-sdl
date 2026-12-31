@@ -80,7 +80,7 @@ void POS_fn_vCopyMatrix (POS_tdxHandleToPosition _hDst, POS_tdxHandleToPosition 
 static __inline
 ACP_tdxBool POS_M_b_lIsValid(POS_tdxHandleToPosition _hPosition)
 {
-	return (ACP_tdxBool)((_hPosition)!=(POS_tdxHandleToPosition)POS_C_ulInvalidHandle);
+	return (ACP_tdxBool)((_hPosition)!=(POS_tdxHandleToPosition)(size_t)POS_C_ulInvalidHandle);
 }
 
 static __inline

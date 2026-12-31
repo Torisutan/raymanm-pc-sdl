@@ -249,7 +249,6 @@ void fn_vComputeCollideResult(HIE_tdstSuperObject *hSender)
     g_hColMatHit = hColMatHit;
 }
 
-#define AI_GMT_C_ulInvalidHandle        ((unsigned int)0xCDCDCDCD)
 #define AI_GMT_C_InvalidCollideMaterial ((unsigned int)0xFFFFFFFF)
 
 tdstNodeInterpret *fn_p_stEvalRGBA( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue);
@@ -4853,7 +4852,7 @@ tdstNodeInterpret* fn_p_stGameMaterialFunction(HIE_tdstSuperObject* p_SuperObjPe
     GMT_tdstGameMaterial* hGameMaterial;
     tdeFuncId eFuncId;
 
-    hGameMaterial = (GMT_tdstGameMaterial*)0xcdcdcdcd;
+    hGameMaterial = GMT_C_ulInvalidHandle;
     eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eFuncId)

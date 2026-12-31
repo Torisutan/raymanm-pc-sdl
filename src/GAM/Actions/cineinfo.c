@@ -65,7 +65,7 @@ void CAM_fn_vLoadCameraConstants(void)
 /* 0x00442AA0 */
 unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {
-    return 0x258;
+    return sizeof(struct tdstCineinfo_);
 }
 
 extern void fn_vInitTransparentSuperObjects(MS_tdxHandleToCineinfo _hCineinfo);

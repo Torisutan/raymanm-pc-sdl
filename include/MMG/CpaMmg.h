@@ -15,7 +15,7 @@
 #define C_uwAllocSize sizeof(unitAlloc)
 #define C_uwShiftAllocSize (sizeof(unitAlloc) == 8 ? 3 : 2)
 
-#define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
+#define C_p_cBlockNotValidKey ((char *)(size_t)0xFFFFFFFF)
 
 #define Mmg_M_BigBoundSize(ulSize, ucAlignment) \
  \
