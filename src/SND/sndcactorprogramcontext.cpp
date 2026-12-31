@@ -1,6 +1,8 @@
 #include "SND/sndclink.hpp"
 
-static CResObjState *gs_a_poEndedStates[100];
+#define SND_C_uiMaxEndedStates 100
+
+static CResObjState *gs_a_poEndedStates[SND_C_uiMaxEndedStates];
 
 usnd::CActorNotifTarget *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
 
@@ -88,7 +90,8 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
     CResObjState *po_State;
 
     g_oPlayCritSect.f_vEnter();
-    for (po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
+    /* those the list has no room for are left to the next call */
+    for (po_State = m_oHead.m_poNext; po_State && uiNb < SND_C_uiMaxEndedStates; po_State = po_State->m_poNext)
     {
         if (po_State->m_iNbRefs == 0 && !po_State->f_bIsPlaying())
             gs_a_poEndedStates[uiNb++] = po_State;
