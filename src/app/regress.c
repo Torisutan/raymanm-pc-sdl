@@ -769,6 +769,15 @@ static void fn_vWritePlayers(void)
     }
 }
 
+/* the system closes the connections of a program that ends: the others would lose this player at a moment of their own */
+static void fn_vWaitForLast(void)
+{
+    unsigned int ulWait;
+
+    for (ulWait = 0; gs_p_stInTurn != NULL && SDL_GetAtomicInt(gs_p_stInTurn) != 0 && ulWait < REGRESS_C_ulAbsent; ulWait += 10)
+        SDL_Delay(10);
+}
+
 static void fn_vPlaceAndEnd(void)
 {
     REGRESS_tdstLine    *p_stLine;
@@ -816,6 +825,7 @@ void REGRESS_fn_vFrame(void)
         fn_vLeaveTurns();
         fprintf(gs_p_stOut, "# end\n");
         fclose(gs_p_stOut);
+        fn_vWaitForLast();
         _Exit(0);
     }
     if (gs_ulFrame % 64 == 0)

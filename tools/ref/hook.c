@@ -137,17 +137,23 @@ static int __cdecl fn_rand(void)
 /* where a run crashed: the address and what looks like return addresses, for the .map file */
 static LONG WINAPI fn_lCrash(EXCEPTION_POINTERS *p_st)
 {
-    DWORD ulBase = (DWORD)GetModuleHandleA(NULL);
-    DWORD ulEnd = ulBase + ((IMAGE_NT_HEADERS *)(ulBase + ((IMAGE_DOS_HEADER *)ulBase)->e_lfanew))->OptionalHeader.BaseOfCode
-                + ((IMAGE_NT_HEADERS *)(ulBase + ((IMAGE_DOS_HEADER *)ulBase)->e_lfanew))->OptionalHeader.SizeOfCode;
-    DWORD *p_ul = (DWORD *)p_st->ContextRecord->Esp;
+    char *p_cBase = (char *)GetModuleHandleA(NULL);
+    IMAGE_NT_HEADERS *p_stNt = (IMAGE_NT_HEADERS *)(p_cBase + ((IMAGE_DOS_HEADER *)p_cBase)->e_lfanew);
+    char *p_cEnd = p_cBase + p_stNt->OptionalHeader.BaseOfCode + p_stNt->OptionalHeader.SizeOfCode;
+#if defined(_M_ARM64)
+    char **d_p_c = (char **)p_st->ContextRecord->Sp;
+#elif defined(_WIN64)
+    char **d_p_c = (char **)p_st->ContextRecord->Rsp;
+#else
+    char **d_p_c = (char **)p_st->ContextRecord->Esp;
+#endif
     int i, n;
 
-    fprintf(stderr, "crash %08lx at %08lx (base %08lx):", p_st->ExceptionRecord->ExceptionCode, p_st->ContextRecord->Eip, ulBase);
-    for (i = n = 0; i < 1000 && n < 24 && !IsBadReadPtr(p_ul + i, 4); i++)
-        if (p_ul[i] > ulBase + 0x1000 && p_ul[i] < ulEnd)
+    fprintf(stderr, "crash %08lx at %p (base %p):", p_st->ExceptionRecord->ExceptionCode, p_st->ExceptionRecord->ExceptionAddress, p_cBase);
+    for (i = n = 0; i < 1000 && n < 24 && !IsBadReadPtr(d_p_c + i, sizeof(*d_p_c)); i++)
+        if (d_p_c[i] > p_cBase + 0x1000 && d_p_c[i] < p_cEnd)
         {
-            fprintf(stderr, " %08lx", p_ul[i]);
+            fprintf(stderr, " %p", d_p_c[i]);
             n++;
         }
     fprintf(stderr, "\n");
@@ -185,9 +191,8 @@ static void __cdecl fn_vStartEngine(void)
 }
 
 /* the C runtime calls this with the constructors of the game, after it has set a filter of its own */
-#pragma data_seg(".CRT$XCY")
-void (__cdecl *REGRESS_g_pfnStartEngine)(void) = fn_vStartEngine;
-#pragma data_seg()
+#pragma section(".CRT$XCY", long, read) /* read only like the C runtime's own, or the linker keeps them apart */
+__declspec(allocate(".CRT$XCY")) void (__cdecl *REGRESS_g_pfnStartEngine)(void) = fn_vStartEngine;
 #endif
 
 /* a function pointer in a table that may be read only */
@@ -195,10 +200,10 @@ static void fn_vPut(void **d_pfn, int i, void *pfn)
 {
     DWORD ulOld;
 
-    if (d_pfn[i] != pfn && VirtualProtect(d_pfn + i, 4, PAGE_EXECUTE_READWRITE, &ulOld))
+    if (d_pfn[i] != pfn && VirtualProtect(d_pfn + i, sizeof(*d_pfn), PAGE_EXECUTE_READWRITE, &ulOld))
     {
         d_pfn[i] = pfn;
-        VirtualProtect(d_pfn + i, 4, ulOld, &ulOld);
+        VirtualProtect(d_pfn + i, sizeof(*d_pfn), ulOld, &ulOld);
     }
 }
 
@@ -723,19 +728,19 @@ static int __cdecl fn_iHookImports(void)
         IMAGE_THUNK_DATA *p_stName = (IMAGE_THUNK_DATA *)(p_cBase + p_stDll->OriginalFirstThunk);
         void **d_pfn = (void **)(p_cBase + p_stDll->FirstThunk);
 
-        for (i = 0; ((DWORD *)p_stName)[i] != 0; i++)
+        for (i = 0; p_stName[i].u1.Ordinal != 0; i++)
         {
-            if (((DWORD *)p_stName)[i] & IMAGE_ORDINAL_FLAG && lstrcmpiA(p_cBase + p_stDll->Name, "ws2_32.dll") == 0)
+            if (p_stName[i].u1.Ordinal & IMAGE_ORDINAL_FLAG && lstrcmpiA(p_cBase + p_stDll->Name, "ws2_32.dll") == 0)
                 for (n = 0; n < sizeof(gs_a_stSocket) / sizeof(gs_a_stSocket[0]); n++)
-                    if (gs_a_stSocket[n].ulOrdinal == (((DWORD *)p_stName)[i] & 0xFFFF))
+                    if (gs_a_stSocket[n].ulOrdinal == (p_stName[i].u1.Ordinal & 0xFFFF))
                     {
                         *(void **)gs_a_stSocket[n].d_pfnReal = d_pfn[i];
                         fn_vPut(d_pfn, i, gs_a_stSocket[n].pfn);
                     }
-            if (((DWORD *)p_stName)[i] & IMAGE_ORDINAL_FLAG)
+            if (p_stName[i].u1.Ordinal & IMAGE_ORDINAL_FLAG)
                 continue;
             for (n = 0; n < sizeof(gs_a_stHook) / sizeof(gs_a_stHook[0]); n++)
-                if (strcmp(gs_a_stHook[n].szName, p_cBase + ((DWORD *)p_stName)[i] + 2) == 0)
+                if (strcmp(gs_a_stHook[n].szName, p_cBase + p_stName[i].u1.Ordinal + 2) == 0)
                 {
                     if (gs_a_stHook[n].d_pfnReal != NULL)
                         *(void **)gs_a_stHook[n].d_pfnReal = d_pfn[i];
@@ -747,6 +752,11 @@ static int __cdecl fn_iHookImports(void)
 }
 
 /* the C runtime calls this before the constructors of the game */
+#if _MSC_VER < 1300
 #pragma data_seg(".CRT$XIY")
 int (__cdecl *REGRESS_g_pfnHookImports)(void) = fn_iHookImports;
 #pragma data_seg()
+#else
+#pragma section(".CRT$XIY", long, read)
+__declspec(allocate(".CRT$XIY")) int (__cdecl *REGRESS_g_pfnHookImports)(void) = fn_iHookImports;
+#endif
