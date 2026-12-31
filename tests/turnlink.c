@@ -145,6 +145,19 @@ int main(int argc, char **argv)
             SDL_AddAtomicInt(p_stInTurn, -(1 << iOther));
         REGRESS_fn_vGiveTurn(iOwn);
     }
+
+    /* the instance that ends first keeps its connections until the other has ended too (fn_vWaitForLast in regress.c) */
+    if (bThere)
+    {
+        fn_bReceive(hSocket);
+        SDL_AddAtomicInt(p_stInTurn, -(1 << iOther));
+    }
+    else
+    {
+        while (SDL_GetAtomicInt(p_stInTurn) & (1 << iOwn))
+            SDL_Delay(5);
+        fn_vSend(hSocket, 0);
+    }
     printf("turnlink: end\n");
     return 0;
 }
