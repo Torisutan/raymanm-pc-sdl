@@ -151,7 +151,7 @@ def used(p):
     return (t[2].value + t[3].value) / 1e7
 
 
-def run(exe, scen, k, shots, frames=0):
+def run(exe, scen, k, shots, frames=0, line=""):
     net = re.fullmatch(r"(.+)-(\d)", scen)
     net = net if net and scen in lan(net[1]) else None
     names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
@@ -161,6 +161,8 @@ def run(exe, scen, k, shots, frames=0):
     out = os.path.join(d, "out.txt")
     e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=script, RM_REGRESS_FRAMES=str(frames),
              RM_REGRESS_SHOTS=shots, RM_REGRESS_LEVEL=",".join(names), RM_REGRESS_STAY=str(STAY))
+    if line:
+        e["RM_REGRESS_LINE"] = line
     if net:
         e.update(RM_REGRESS_PACKETS=os.path.join(d, "packets.txt"), RM_REGRESS_NET="%s/%d%s" % (net[2], len(lan(net[1])), " menu" if " menu" in head(net[1]) else ""), RM_REGRESS_GROUP=str(group(net[1], k)))
     t = time.time()

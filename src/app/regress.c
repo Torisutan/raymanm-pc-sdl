@@ -3,7 +3,7 @@
  *   RM_REGRESS_OUT=FILE     one line per frame: "FRAME HASH name=digest ..", the state the frame before left
  *   RM_REGRESS_FRAMES=N     the run ends after N frames
  *   RM_REGRESS_INPUT=FILE   the script, lines "FIRST LAST KEY[,KEY..]", "FIRST @X_Y" (cursor from there on), "FRAME =X_Y_Z"
- *                           (the main player is placed there, as a script's FixePositionPerso does) or "FRAME END" (the
+ *                           (the own player is placed there, as a script's FixePositionPerso does) or "FRAME END" (the
  *                           program ends at once, as if it had crashed); "I:" before a line: only for instance I of a LAN
  *                           game. Frames count from the start of the program; '#' starts a comment
  *   RM_REGRESS_SHOTS=N,N..  frames whose picture is written
@@ -19,6 +19,9 @@
  *   RM_REGRESS_GROUP=G      1 to 65535, the same for the N instances and for no others
  *   RM_REGRESS_PACKETS=FILE what the game sends and receives, a line each: "FRAME WHAT ADDRESS:PORT HEX", WHAT is
  *                           sendto, recvfrom, send, recv or connect
+ *   RM_REGRESS_LINE="DELAY JITTER LOSS [FIRST LAST]"  what this instance receives by UDP in a LAN game comes DELAY ms later,
+ *                           and up to JITTER more, each packet its own; LOSS in 1000 are lost. From frame FIRST to LAST nothing
+ *                           comes at all, by TCP neither. Each frame's line is then followed by "#p OWNER X Y Z" of every player
  *
  * Time is virtual (1/60 s per frame), rand() has a fixed seed and its state is part of the hash. No pointers, handles
  * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
@@ -48,6 +51,7 @@
 #define REGRESS_C_ulStart   100000        /* the clock's first value in ms */
 #define REGRESS_C_ulGather  30000         /* ms the start of a LAN game takes at most, and counts as */
 #define REGRESS_C_ulAbsent  100000        /* ms of real time after which an instance is taken for lost */
+#define REGRESS_C_lMaxPackets 512
 #define REGRESS_C_ulFnv     0x811C9DC5UL
 
 typedef struct REGRESS_tdstLine_
@@ -78,6 +82,19 @@ static unsigned long    gs_ulGroup;
 static int              gs_bNetMenu;                        /* the menu opens and joins the LAN game: turns from the start */
 static int              gs_bSession;                        /* all instances are there */
 static SDL_AtomicInt   *gs_p_stInTurn;                      /* shared: instances that take turns, a bit each */
+
+typedef struct REGRESS_tdstPacket_
+{
+    char         *p_cData;                /* NULL: free */
+    int           iSize, iAddressSize;
+    unsigned long ulSocket, ulTime;       /* when it arrives */
+    char          a_cAddress[32];
+} REGRESS_tdstPacket;
+
+static int              gs_bLine;                           /* RM_REGRESS_LINE */
+static unsigned long    gs_ulDelay, gs_ulJitter, gs_ulLoss, gs_ulCutFirst, gs_ulCutLast;
+static unsigned long    gs_ulLineRand = 1;
+static REGRESS_tdstPacket gs_a_stPacket[REGRESS_C_lMaxPackets];
 
 static const struct { const char *szName; int iCode; } gs_a_stKey[] = {
     { "ENTER", 0x1C }, { "ESC", 0x01 }, { "SPACE", 0x39 }, { "UP", 0xC8 }, { "DOWN", 0xD0 }, { "LEFT", 0xCB },
@@ -162,6 +179,11 @@ int REGRESS_fn_bActive(void)
     gs_bNetMenu = gs_iNbNet != 0 && strstr(sz, "menu") != NULL;
     if ((sz = getenv("RM_REGRESS_GROUP")) != NULL)
         gs_ulGroup = strtoul(sz, NULL, 10) & 0xFFFF;
+    if ((sz = getenv("RM_REGRESS_LINE")) != NULL)
+    {
+        gs_bLine = sscanf(sz, "%lu %lu %lu %lu %lu", &gs_ulDelay, &gs_ulJitter, &gs_ulLoss, &gs_ulCutFirst, &gs_ulCutLast) >= 3;
+        gs_ulLineRand = gs_iNet + 1;
+    }
     if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
         gs_ulStay = strtoul(sz, NULL, 10);
     if ((sz = getenv("RM_REGRESS_SHOTS")) != NULL)
@@ -535,6 +557,62 @@ int REGRESS_fn_bOtherGroup(unsigned long ulAddress)
     return ulOwn != 0 && (ulAddress & 0xFFFFFF) != 0x7F && (ulAddress & 0xFFFFFF) != (ulOwn & 0xFFFFFF);
 }
 
+int REGRESS_fn_bLine(void)
+{
+    return gs_bLine && gs_bSession;
+}
+
+int REGRESS_fn_bLineCut(void)
+{
+    return REGRESS_fn_bLine() && gs_ulFrame >= gs_ulCutFirst && gs_ulFrame < gs_ulCutLast;
+}
+
+/* numbers of its own: the game's do not change with the line */
+static unsigned long fn_ulLineRand(unsigned long ulNb)
+{
+    gs_ulLineRand = (gs_ulLineRand * 1103515245UL + 12345UL) & 0x7FFFFFFFUL;
+    return (gs_ulLineRand >> 8) % ulNb;
+}
+
+void REGRESS_fn_vPutPacket(unsigned long ulSocket, const char *p_cData, int iSize, const void *p_vAddress, int iAddressSize)
+{
+    unsigned long       ulLost = fn_ulLineRand(1000), ulLate = fn_ulLineRand(gs_ulJitter + 1);
+    REGRESS_tdstPacket *p_stPacket;
+
+    if (REGRESS_fn_bLineCut() || ulLost < gs_ulLoss)
+        return;
+    for (p_stPacket = gs_a_stPacket; p_stPacket < gs_a_stPacket + REGRESS_C_lMaxPackets && p_stPacket->p_cData != NULL; p_stPacket++)
+        ;
+    if (p_stPacket == gs_a_stPacket + REGRESS_C_lMaxPackets || iAddressSize > (int)sizeof(p_stPacket->a_cAddress))
+        fn_vNetFail("too many packets on the line");
+    p_stPacket->p_cData = SDL_malloc(iSize + 1);
+    memcpy(p_stPacket->p_cData, p_cData, iSize);
+    memcpy(p_stPacket->a_cAddress, p_vAddress, iAddressSize);
+    p_stPacket->iSize = iSize;
+    p_stPacket->iAddressSize = iAddressSize;
+    p_stPacket->ulSocket = ulSocket;
+    p_stPacket->ulTime = REGRESS_fn_ulClock(0) + gs_ulDelay + ulLate;
+}
+
+int REGRESS_fn_iGetPacket(unsigned long ulSocket, char *p_cData, int iSize, void *p_vAddress)
+{
+    REGRESS_tdstPacket *p_stPacket, *p_stFirst = NULL;
+
+    for (p_stPacket = gs_a_stPacket; p_stPacket < gs_a_stPacket + REGRESS_C_lMaxPackets; p_stPacket++)
+        if (p_stPacket->p_cData != NULL && p_stPacket->ulSocket == ulSocket && p_stPacket->ulTime <= REGRESS_fn_ulClock(0)
+            && (p_stFirst == NULL || p_stPacket->ulTime < p_stFirst->ulTime))
+            p_stFirst = p_stPacket;
+    if (p_stFirst == NULL)
+        return -1;
+    if (iSize > p_stFirst->iSize)
+        iSize = p_stFirst->iSize;
+    memcpy(p_cData, p_stFirst->p_cData, iSize);
+    memcpy(p_vAddress, p_stFirst->a_cAddress, p_stFirst->iAddressSize);
+    SDL_free(p_stFirst->p_cData);
+    p_stFirst->p_cData = NULL;
+    return iSize;
+}
+
 static void fn_vLeaveTurns(void)
 {
     if (gs_p_stInTurn == NULL || !(SDL_GetAtomicInt(gs_p_stInTurn) & (1 << gs_iNet)))
@@ -647,7 +725,7 @@ static HIE_tdstSuperObject *fn_p_stOwnPlayer(void)
 {
     HIE_tdstSuperObject *p_stFirst = g_stEngineStructure.a_hSO_CurrentMainPlayers[0], *p_stActor;
 
-    if (!gs_bNetMenu || p_stFirst == NULL)
+    if (gs_iNbNet == 0 || p_stFirst == NULL)
         return p_stFirst;
     for (p_stActor = gp_stDynamicWorld->hFirstElementDyn; p_stActor != NULL; p_stActor = p_stActor->hNextBrotherDyn)
     {
@@ -657,6 +735,27 @@ static HIE_tdstSuperObject *fn_p_stOwnPlayer(void)
             return p_stActor;
     }
     return p_stFirst;
+}
+
+static void fn_vWritePlayers(void)
+{
+    HIE_tdstSuperObject *p_stFirst = g_stEngineStructure.a_hSO_CurrentMainPlayers[0], *p_stActor;
+    tdstEngineObject    *p_stObject;
+    MTH3D_tdstVector     stPlace;
+
+    if (g_stEngineStructure.eEngineMode != EM_ModePlaying || p_stFirst == NULL || gp_stDynamicWorld == NULL)
+        return;
+    for (p_stActor = gp_stDynamicWorld->hFirstElementDyn; p_stActor != NULL; p_stActor = p_stActor->hNextBrotherDyn)
+    {
+        if (p_stActor->ulTypeOfLinkedObject != HIE_C_ulActor || p_stActor->hGlobalMatrix == NULL)
+            continue;
+        p_stObject = M_GetEngineObject(p_stActor);
+        if (p_stObject->h_Net == NULL || p_stObject->h_Net->cOwner < 1 || p_stObject->h_Net->cOwner > 4
+            || M_ObjectGetModelType(p_stObject) != M_ObjectGetModelType(M_GetEngineObject(p_stFirst)))
+            continue;
+        POS_fn_vGetTranslationVector(p_stActor->hGlobalMatrix, &stPlace);
+        fprintf(gs_p_stOut, "#p %d %.3f %.3f %.3f\n", p_stObject->h_Net->cOwner, stPlace.xX, stPlace.xY, stPlace.xZ);
+    }
 }
 
 static void fn_vPlaceAndEnd(void)
@@ -685,6 +784,8 @@ void REGRESS_fn_vFrame(void)
 {
     if (gs_ulFrame > 0)
         fn_vHashFrame();
+    if (gs_ulFrame > 0 && REGRESS_fn_bLine())
+        fn_vWritePlayers();
     if (gs_ulDump != 0 && gs_ulFrame == gs_ulDump + 1)
         fn_vDumpFrame();
     if (gs_p_stInTurn != NULL)

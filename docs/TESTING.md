@@ -31,13 +31,16 @@ group of them, so runs side by side do not meet: packets from another group's ad
 | LAN scenario | What happens |
 |---|---|
 | `lan` | 28 s of a race with both players moving |
-| `lan-finish` | three laps by both, result, podium |
+| `lan-finish` | three laps by the host, result, podium |
+| `lan-client` | the same by the client |
 | `lan-lost` | the client's program ends without a word at frame 3000 |
 | `lan-nohost` | the same for the host |
 | `lan-again` | `lan-finish`, then "Restart the level" on both and the start of the second race |
 | `lan-leave` | a race from the LAN menu; the client leaves by the pause menu, the host is told so and goes back to the title |
 
-`lan`, `lan-finish` and `lan-nohost` record what the original does. The lines of the others are the port's own: the original does not notice
+The lines are the port's own. What the original gives in `lan`, `lan-finish` and `lan-nohost` is kept in
+`tests/baseline/original`: only row 98 of `docs/BUGS.md` makes the port differ, and a build without the wait in `CSlot::fn_vOwnerReceived` gives
+the original's lines. In the others the original does not notice
 that a player has gone, waits for ever after "Restart the level" and crashes when a player leaves by the pause menu (`docs/BUGS.md`). For the laps the script places the players around the finish line (`FRAME =X_Y_Z`); `I:` before a line
 is for one instance only, and `FRAME END` ends an instance like a crash.
 
@@ -57,13 +60,19 @@ their lines are the port's own.
 | `lan-leave` | the host leaves a battle by the pause menu, the client is told so |
 
 `--peer EXE` runs another build as the client: the port and the reference play together and give the lines of the baseline,
-whichever of them is the host.
+or, with the original as the host, those of the original.
 
-    python -I tools/regress.py build/ref/RaymanM_h.exe lan lan-finish lan-nohost --peer build/clang/RaymanM.exe --against tests/baseline/ref
+    python -I tools/regress.py build/ref/RaymanM_h.exe lan lan-finish lan-nohost --peer build/clang/RaymanM.exe --against tests/baseline/original
     python -I tools/regress.py build/clang/RaymanM.exe lan lan-finish lan-lost lan-nohost --peer build/ref/RaymanM_h.exe --against tests/baseline/ref
 
 `tests/packets` holds what the instances of the reference sent and received (`--packets DIR`; format: `RM_REGRESS_PACKETS` in
 `src/app/regress.c`), as data for tests of the decoders. The connections (frame 2291) differ from run to run in time and ports.
+
+    python -I tools/linetest.py EXE [CASE ..] [--scenario lan] [--frames N]
+
+plays a LAN scenario over worse lines (`RM_REGRESS_LINE`: packets come later, in another order or not at all) and measures how far the other
+computer shows a player from its place, the longest way made there in one frame and the traffic. `lan-finish` and `lan-client` must say "podium"
+for both players in every case. The results are in `docs/NETWORK.md`.
 
     python -I tools/nettest.py [msvc|clang]
 

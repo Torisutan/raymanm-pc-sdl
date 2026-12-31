@@ -96,7 +96,10 @@ void CSlotPort::fn_vAddFactory(CNetNumber oKind, CSlaveSlotFactory *po_Factory)
 void CSlotPort::fv_vUpdate(unsigned long ulTime)
 {
     for (CNetMap<unsigned long, CSlot *>::iterator oIt = m_oSlots.begin(); oIt != m_oSlots.end(); ++oIt)
+    {
+        (*oIt).second->fn_vUpdateOwner();
         (*oIt).second->fv_vUpdate(ulTime);
+    }
 }
 
 /* 0x00546420 */
@@ -245,6 +248,7 @@ void CSlotPort::fn_vReadSection(CBitReader *po_Bits)
 
     oVar.m_ulNumber = NET_fn_ulReadBits(po_Bits, 5);
     (*oIt).second->fv_vReadSection(oVar, po_Bits);
+    (*oIt).second->m_iUnread = 2;
 }
 
 /* 0x00546970 */
@@ -279,12 +283,7 @@ void CSlotPort::fn_vReadOwner(CBitReader *po_Bits)
     CNetMap<unsigned long, CSlot *>::iterator oIt = fn_oFindSlot(oId);
 
     if (oIt != m_oSlots.end())
-    {
-        CSlot *po_Object = (*oIt).second;
-
-        po_Object->fn_iSetOwner(lPlayer);
-        po_Object->fv_vOwnerChanged();
-    }
+        (*oIt).second->fn_vOwnerReceived(lPlayer);
 }
 
 /* 0x00546370 */

@@ -2,13 +2,13 @@
 
 /* 0x005450F0 */
 CSlot::CSlot(void)
-    : m_ulId(0), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(NET_g_poClientSession->fv_lGetTime()), m_ulType(0), m_p_stDescription(NULL)
+    : m_ulId(0), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(NET_g_poClientSession->fv_lGetTime()), m_ulType(0), m_p_stDescription(NULL), m_iUnread(0), m_bOwnerWaits(false)
 {
 }
 
 /* 0x00545130 */
 CSlot::CSlot(unsigned long ulType, unsigned long ulId)
-    : m_ulId(ulId), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(0), m_ulType(ulType), m_p_stDescription(NULL)
+    : m_ulId(ulId), m_iState(0), m_lOwner(0), m_bDeleteWhenAccepted(false), m_ulTime(0), m_ulType(ulType), m_p_stDescription(NULL), m_iUnread(0), m_bOwnerWaits(false)
 {
 }
 
@@ -144,6 +144,22 @@ int CSlot::fn_iSetOwner(long lPlayer)
     if (lPlayer == 0)
         return m_iState = 3;
     return m_iState = lPlayer != NET_g_poSlotPort->m_poSession->fv_lGetClientID() ? 2 : 1;
+}
+
+/* what came just before is not read yet by the scripts, and an owner writes over it at once: the object is ours one update later */
+void CSlot::fn_vOwnerReceived(long lPlayer)
+{
+    m_bOwnerWaits = m_iUnread != 0 && lPlayer == NET_g_poSlotPort->m_poSession->fv_lGetClientID();
+    if (m_bOwnerWaits)
+        return;
+    fn_iSetOwner(lPlayer);
+    fv_vOwnerChanged();
+}
+
+void CSlot::fn_vUpdateOwner(void)
+{
+    if (m_iUnread != 0 && --m_iUnread == 0 && m_bOwnerWaits)
+        fn_vOwnerReceived(NET_g_poSlotPort->m_poSession->fv_lGetClientID());
 }
 
 /* 0x00545740 */

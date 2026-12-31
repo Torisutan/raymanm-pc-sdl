@@ -597,8 +597,14 @@ static int WINAPI fn_RecvFrom(SOCKET s, char *p, int n, int f, struct sockaddr *
     int r;
 
     do
+    {
         r = gs_pfnRecvFrom(s, p, n, f, a, l);
-    while (r >= 0 && a != NULL && REGRESS_fn_bOtherGroup(((const struct sockaddr_in *)a)->sin_addr.s_addr));
+        if (r >= 0 && a != NULL && !REGRESS_fn_bOtherGroup(((const struct sockaddr_in *)a)->sin_addr.s_addr) && REGRESS_fn_bLine())
+            REGRESS_fn_vPutPacket((unsigned long)s, p, r, a, *l);
+    }
+    while (r >= 0 && a != NULL && (REGRESS_fn_bLine() || REGRESS_fn_bOtherGroup(((const struct sockaddr_in *)a)->sin_addr.s_addr)));
+    if (r < 0 && a != NULL && REGRESS_fn_bLine() && (r = REGRESS_fn_iGetPacket((unsigned long)s, p, n, a)) < 0)
+        WSASetLastError(WSAEWOULDBLOCK);
     if (r >= 0 || WSAGetLastError() != WSAEWOULDBLOCK)
         fn_vPacket("recvfrom", r >= 0 ? a : NULL, p, r);
     return r;
@@ -614,7 +620,14 @@ static int WINAPI fn_Send(SOCKET s, const char *p, int n, int f)
 
 static int WINAPI fn_Recv(SOCKET s, char *p, int n, int f)
 {
-    int r = gs_pfnRecv(s, p, n, f);
+    int r;
+
+    if (REGRESS_fn_bLineCut())
+    {
+        WSASetLastError(WSAEWOULDBLOCK);
+        return -1;
+    }
+    r = gs_pfnRecv(s, p, n, f);
 
     if (r >= 0 || WSAGetLastError() != WSAEWOULDBLOCK)
         fn_vPacket("recv", NULL, p, r);

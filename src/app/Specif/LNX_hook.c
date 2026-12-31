@@ -2,6 +2,7 @@
  * code stays as it is: the linker sends its calls of these functions here (--wrap in CMakeLists.txt). Windows: tools/ref/hook.c */
 #ifdef __linux__
 
+#include <errno.h>
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <netinet/in.h>
@@ -55,8 +56,14 @@ ssize_t __wrap_recvfrom(int iSocket, void *p_v, size_t ulSize, int iFlags, struc
     ssize_t lRead;
 
     do
+    {
         lRead = __real_recvfrom(iSocket, p_v, ulSize, iFlags, p_stAddress, p_ulLength);
-    while (lRead >= 0 && p_stAddress != NULL && REGRESS_fn_bOtherGroup(((struct sockaddr_in *)p_stAddress)->sin_addr.s_addr));
+        if (lRead >= 0 && p_stAddress != NULL && !REGRESS_fn_bOtherGroup(((struct sockaddr_in *)p_stAddress)->sin_addr.s_addr) && REGRESS_fn_bLine())
+            REGRESS_fn_vPutPacket(iSocket, p_v, (int)lRead, p_stAddress, *p_ulLength);
+    }
+    while (lRead >= 0 && p_stAddress != NULL && (REGRESS_fn_bLine() || REGRESS_fn_bOtherGroup(((struct sockaddr_in *)p_stAddress)->sin_addr.s_addr)));
+    if (lRead < 0 && p_stAddress != NULL && REGRESS_fn_bLine() && (lRead = REGRESS_fn_iGetPacket(iSocket, p_v, (int)ulSize, p_stAddress)) < 0)
+        errno = EWOULDBLOCK;
     return lRead;
 }
 

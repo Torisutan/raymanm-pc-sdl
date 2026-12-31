@@ -421,7 +421,10 @@ void CSlotServerPort::fn_vReadOwner(unsigned long ulPlayer, CBitReader *po_Bits)
         if (bTake)
         {
             if (p_stObject->fn_ulGetOwner() == 0)
+            {
+                fn_vSendChangedSections(oSlot.m_ulNumber, p_stObject);     /* later the new owner would not get them */
                 fn_vSetOwner(oSlot.m_ulNumber, p_stObject, ulPlayer, 0);
+            }
         }
         else if (p_stObject->fn_ulGetOwner() == ulPlayer)
             fn_vSetOwner(oSlot.m_ulNumber, p_stObject, 0, ulPlayer);

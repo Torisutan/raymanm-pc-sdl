@@ -196,6 +196,27 @@ The game sends with mode 4: UDP, only the latest packet, no guarantee. Mode 1 (T
 
 Reliable messages are repeated in every packet until the other side has counted them. Both kinds together stay below 0x2000 bits.
 
+### On slow and bad lines
+
+Measured with `tools/linetest.py` in a race of two. "Behind" is how far a player stands from its place on the other computer, in metres, in the middle
+and in 95 % of the frames; each computer moves its own player at once, whatever the line.
+
+| Line, each way | Host's player behind | Client's player behind | Packets a second, each | Bytes a second, each |
+|---|---|---|---|---|
+| cable | 1.2, 2.0 | 1.2, 1.9 | 11 | 1050 |
+| 5 to 25 ms, 1 % lost | 1.5, 2.3 | 1.2, 1.9 | 13 | 1150 |
+| 25 to 35 ms, 0.5 % lost | 1.6, 2.5 | 1.2, 1.9 | 13 | 1200 |
+| 60 to 90 ms, 1 % lost | 2.1, 3.3 | 1.6, 3.3 | 15 | 1350 |
+| 120 to 200 ms, 5 % lost | 3.0, 4.5 | 2.4, 4.5 | 17 | 1600 |
+| 250 to 400 ms, 10 % lost | 4.2, 7.2 | 3.7, 7.5 | 21 | 1900 to 2200 |
+
+Laps, times and the result reach both sides on all of them. A break goes by without help: after 2.3 seconds without any packet the other
+player jumps to the right place (up to 18 m), and a lap made in a break of 6 seconds still arrives. If nothing comes any more, both play on for about 80 seconds, then each is told that the
+other is gone: that limit is the original's.
+
+A lap is sent only once the computer owns the shared object for it, and the level's script keeps one lap waiting until then. Two laps of one
+player within one break would so reach the others as one: seen in the test, where the laps are 100 frames apart; a real one takes longer.
+
 ### Type 1: players and flags (first field 3 bits)
 
 | Kind | Direction | Content |

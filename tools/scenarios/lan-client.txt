@@ -1,0 +1,36 @@
+# frames 4250 net 2
+540 548 ENTER          # title
+720 @103_247
+780 788 CLICK          # new game
+900 908 ENTER          # create a file: no
+1000 1008 LEFT
+1060 1068 ENTER        # go on without saving: yes
+1400 1408 ENTER        # single player
+1640 @194_177
+1760 1768 CLICK        # Rayman
+1900 1908 ENTER
+2160 2168 ENTER        # first ruins
+2230 2238 DOWN
+2290 2298 ENTER        # race
+2360 2368 ENTER
+2420 4000 UP
+# three laps by the client alone, round the finish line (out of its 25 m) and across it, towards -Y
+1:2950 =-6_-30_60
+1:2955 =-6_30_60
+1:2960 =-6_30_6
+1:2970 =-6_5_6
+1:2974 =-6_-5_6
+1:3050 =-6_-30_60
+1:3055 =-6_30_60
+1:3060 =-6_30_6
+1:3070 =-6_5_6
+1:3074 =-6_-5_6
+1:3150 =-6_-30_60
+1:3155 =-6_30_60
+1:3160 =-6_30_6
+1:3170 =-6_5_6
+1:3174 =-6_-5_6
+# the result, the podium, what the game offers after it
+3500 3508 SPACE
+3800 3808 SPACE
+4100 4108 SPACE

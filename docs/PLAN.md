@@ -213,7 +213,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] every length, count, index and string from the network checked; decoders fuzzed under ASan/UBSan
 - [x] the original's network bugs still open in `docs/BUGS.md` repaired: the host never hears that a player has left, leaving by the pause menu
       ends no session, "Restart the level" waits for ever (Rayman M's race, Rayman Arena's battle)
-- [ ] behaviour under delay, loss and disconnects measured
+- [x] behaviour under delay, loss and disconnects measured (`tools/linetest.py`, `docs/NETWORK.md`)
 - [ ] proof: Windows against Linux LAN game; fuzz run without findings; retail compatibility stated either way
 
 ### Phase 6: 64-bit
@@ -244,7 +244,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## State
 
-- **Next:** Phase 5, behaviour under delay, loss and disconnects. The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 97): whoever is
+- **Next:** Phase 5, its proof: a LAN game between Windows and Linux on two machines, the fuzz run, a word on retail compatibility. On slow lines (up to 400 ms, 10 % lost) a race of two
+  keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6
   recordings give no finding under the sanitizers (`tests/netfuzz.cpp`). LAN games of Rayman M are played from the main menu (`GAM/MenuLan.c`), tested with two and three instances on one computer. LAN packets have the same bytes on every
   system: the network test has no error on emulated 32-bit big-endian PowerPC either (the network code alone). Rayman Arena is done: all 29 levels run, ten runs equal the original program's in every frame, and its LAN menu

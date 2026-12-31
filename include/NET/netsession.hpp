@@ -392,6 +392,8 @@ public:
     void fn_vTakeOwnership(void);
     void fn_vGiveUpOwnership(void);
     int  fn_iSetOwner(long lPlayer);
+    void fn_vOwnerReceived(long lPlayer);
+    void fn_vUpdateOwner(void);
     tdstSlotDescription *fn_p_stGetDescription(void);
     unsigned long        m_ulId;
     int                  m_iState;
@@ -400,6 +402,8 @@ public:
     unsigned long        m_ulTime;
     unsigned long        m_ulType;
     tdstSlotDescription *m_p_stDescription;
+    int                  m_iUnread;             /* updates until the scripts have seen what was received last */
+    bool                 m_bOwnerWaits;
 };
 
 class CSharedVarList

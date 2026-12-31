@@ -33,6 +33,11 @@ void          REGRESS_fn_vWaitForOthers(void);
 unsigned long REGRESS_fn_ulNetAddress(void);
 /* a packet from this address (network order) is not for this instance: a broadcast reaches the groups running side by side too */
 int           REGRESS_fn_bOtherGroup(unsigned long ulAddress);
+/* a line that is worse than the computer's own (RM_REGRESS_LINE): the packets that have come are put there and got when their time has come */
+int           REGRESS_fn_bLine(void);
+int           REGRESS_fn_bLineCut(void);
+void          REGRESS_fn_vPutPacket(unsigned long ulSocket, const char *p_cData, int iSize, const void *p_vAddress, int iAddressSize);
+int           REGRESS_fn_iGetPacket(unsigned long ulSocket, char *p_cData, int iSize, void *p_vAddress); /* -1: none */
 void REGRESS_fn_vResetSockets(void); /* the platform's side: all connections end with a reset */
 /* the picture of this frame is asked for (RM_REGRESS_SHOTS) */
 int           REGRESS_fn_bShot(void);
