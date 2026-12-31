@@ -27,8 +27,6 @@ extern unsigned char HMU_fn_ucGetActualNormalMemoryBlockUsed(void);
 extern unsigned char HMU_fn_ucGetActualTempMemoryBlockUsed(void);
 extern unsigned char HMU_fn_ucGetFixNormalMemoryBlock(void);
 extern unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
-extern void HMU_fn_vInitBinaryMemory(unsigned int _ulNormalMemSize);
-extern void HMU_fn_vSetMemoriesInBinaryMode(void);
 
 #if defined(__cplusplus)
 }

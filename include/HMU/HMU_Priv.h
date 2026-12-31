@@ -14,7 +14,6 @@ typedef enum e_ucHMUStaticBlocks_
 	E_ucHMUFixTempMemoryBlock,
 	E_ucHMULevelNormalMemoryBlock,
 	E_ucHMULevelTempMemoryBlock,
-	E_ucHMUBinaryMemoryBlock,
 	E_ucHMUMaxBlocksNb
 } e_ucHMUStaticBlocks;
 

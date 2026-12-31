@@ -269,8 +269,6 @@ void fn_vInitEngineWhenInitApplication(void)
     HMU_fn_vSetMemoriesInFixMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
     HMU_fn_vInitTempFixMemory(15000000);
-    /* 30000000 in the original: while a level is loaded it is there twice, as in the file and as loaded */
-    HMU_fn_vInitBinaryMemory(60000000);
     GAM_fn_vSetEngineInFixMode();
 }
 

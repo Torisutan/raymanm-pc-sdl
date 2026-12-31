@@ -161,24 +161,3 @@ unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void)
 	HMU_fn_vLeaveCriticalSection();
 	return E_ucHMULevelNormalMemoryBlock;
 }
-
-/* 0x00403740 */
-void HMU_fn_vInitBinaryMemory(unsigned int _ulNormalMemSize)
-{
-	HMU_fn_vEnterCriticalSection();
-
-	Mmg_M_InitSpecificBlock(HMU, E_ucHMUBinaryMemoryBlock, _ulNormalMemSize, C_ulDefaultMaxNbStaticMalloc, C_uwAllocSize, C_BlockWithFreeFlag|C_Check_AlignementFlag|C_Check_OverflowFlag);
-
-	HMU_g_stMemoryStructure.bUseDynamicMemory[E_ucHMUBinaryMemoryBlock] = 0;
-	HMU_g_stMemoryStructure.bIsInitialized[E_ucHMUBinaryMemoryBlock] = 1;
-
-	HMU_fn_vLeaveCriticalSection();
-}
-
-/* 0x00403790 */
-void HMU_fn_vSetMemoriesInBinaryMode(void)
-{
-	HMU_fn_vEnterCriticalSection();
-	HMU_g_stMemoryStructure.m_eActualNormalMemoryBlock = E_ucHMUBinaryMemoryBlock;
-	HMU_fn_vLeaveCriticalSection();
-}
