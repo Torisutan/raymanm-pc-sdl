@@ -1647,10 +1647,12 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetPar
             break;
         case eFunc_ReseauLitCapaciteLiaisonAIndex :
             M_Full_GetSetParam_Caps(p_stValue, (unsigned int)0);
-            default : break;
+            break;
+        default :
+            M_Full_GetSetParam_Integer(p_stValue, -1 );
+            break;
         }
-        M_Full_GetSetParam_Integer(p_stValue, -1 );
-        return(p_stTree);
+        return fn_p_stSkipThisArgument(p_stTree-1);     /* its parameters too: the original goes on with them */
     }
 
     switch(eFuncId)

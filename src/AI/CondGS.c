@@ -57,7 +57,7 @@ tdstNodeInterpret *fn_p_stNetWasUpdatedCondition(HIE_tdstSuperObject *p_SuperObj
 
 	fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-	if (eCondId == eCond_NetWasPersoUpdated)
+	if (eCondId == eCond_NetWasUpdated)
 	{
 		*p_lValue = NET_fn_lWasUpdated(hNewSuperObjPerso);
 		return p_stTree;
