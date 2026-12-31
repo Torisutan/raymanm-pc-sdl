@@ -1419,7 +1419,9 @@ void GLI_fn_vGetPictureInWindow(int lWindowWidth, int lWindowHeight, int *p_lLef
 {
     *p_lWidth = lWindowWidth;
     *p_lHeight = lWindowHeight;
-    if (lWindowWidth * gs_lScreenHeight > lWindowHeight * gs_lScreenWidth)
+    if (gs_lScreenWidth == 0)
+        ;                                   /* no picture yet: the whole window */
+    else if (lWindowWidth * gs_lScreenHeight > lWindowHeight * gs_lScreenWidth)
         *p_lWidth = lWindowHeight * gs_lScreenWidth / gs_lScreenHeight;
     else
         *p_lHeight = lWindowWidth * gs_lScreenHeight / gs_lScreenWidth;
