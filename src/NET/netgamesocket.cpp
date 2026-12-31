@@ -299,6 +299,11 @@ bool clInternetSocket::fn_bWait(unsigned int uiSeconds, int iWhat)
     fd_set         stSet;
     int            iNb;
 
+    if (m_hSocket == NET_C_hNoSocket)
+    {
+        m_iError = 1;
+        return false;
+    }
     stTime.tv_sec = uiSeconds / 1000;   /* they are milliseconds */
     stTime.tv_usec = uiSeconds % 1000 * 1000;
     FD_ZERO(&stSet);
