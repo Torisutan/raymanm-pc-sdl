@@ -58,7 +58,7 @@ It comes first: the memory is enough, the whole game already runs on emulated bi
   `VID_Specif.c`.
 - The game's files go into the folder `raymanm` of the SD card. A test run has its variables (`src/app/regress.c`) in `regress.env` there, `NAME=VALUE` in each line.
 
-State, 2027-01-01: the renderer is done, the rest waits (user: first a release for the PC).
+State, 2027-01-01: the renderer is done, the rest is paused.
 
 In the emulator Dolphin: the scenarios `race`, `battle` (4000 frames each) and `demo` (9000) give the baseline's line in every
 frame, a race takes about 20 seconds. Without the harness the title, its demo and the title again run too. That was with 128 MB in place of 64.

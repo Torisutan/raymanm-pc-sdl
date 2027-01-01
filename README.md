@@ -6,7 +6,9 @@ builds it with current compilers, takes out the copy protection, and replaces Di
 parts with SDL3 and FFmpeg. The original engine structure (modules, names, data structures, coding style) is kept; every
 departure is listed in [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
 
-You need your own copy of the game. This repository contains no game data and no executables.
+You need your own copy of the game for the PC: neither this repository nor the releases contain game data.
+
+**Download:** [releases](https://github.com/Torisutan/raymanm-pc-sdl/releases), for Windows 10 or later, 32-bit and 64-bit. Other systems: [Building](#building).
 
 | | | |
 |---|---|---|
@@ -15,7 +17,8 @@ You need your own copy of the game. This repository contains no game data and no
 
 ## Status
 
-Work in progress: there is no release yet. It runs on Windows and Linux, 32-bit and 64-bit x86, on ARM Linux (Raspberry Pi 4) and on macOS (Intel).
+The first release is v0.1.0, for Windows. Built from source it also runs on Linux, 32-bit and 64-bit x86, on ARM Linux (Raspberry Pi 4) and on macOS (Intel).
+Both games can be played from the menu to the end of a race or battle, alone, on a divided screen and over a LAN.
 
 **Done:**
 
@@ -28,16 +31,33 @@ Work in progress: there is no release yet. It runs on Windows and Linux, 32-bit 
 - LAN play from the main menu of both games, between all these systems (who opens the game must allow it in the firewall of Windows)
 - One renderer on SDL_GPU (Direct3D 12, Vulkan or Metal) in place of Direct3D 8
 - Widescreen and any resolution; the interface keeps its 4:3 shape
+- Less delay: at 60 Hz a picture shows the input of one frame ago or less, not of three
 - Smooth motion on screens above 70 Hz (off by default)
 - Videos through FFmpeg, without `binkw32.dll`
 - Settings and saves in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
 
-**Next:**
+**Not tested yet:** full screen on Windows and macOS, a real screen above 70 Hz, LAN games of four players on four computers, a race over the real internet.
 
-- Online play
+**Planned:** online play through a server, a modern renderer beside the original look, the Wii (its renderer runs in an emulator: [docs/CONSOLES.md](docs/CONSOLES.md)).
 
 Details and state: [docs/PLAN.md](docs/PLAN.md).
+
+## Installing
+
+1. Open the folder in which the game is installed: the one with `RaymanM.exe` (Rayman M) or `R_Arena.exe` (Rayman Arena).
+2. Rayman M: rename the `RaymanM.exe` there, for instance to `RaymanM_original.exe`.
+3. Copy the files of the package into that folder and start `RaymanM.exe`. It sees from the data which of the two games it is.
+
+The CD and the setup program are not needed. Settings and saves go to `%APPDATA%\RaymanM` or `%APPDATA%\Rayman Arena`; the first start
+takes over those of the original game.
+
+F11 changes between window and full screen; the next start remembers it. Without settings the game chooses the size of the window after the desktop.
+The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
+`Interpolation=1` shows pictures between the game's frames on a screen above 70 Hz.
+
+LAN games: "LAN GAME" in the main menu of Rayman M, the game's own LAN menu in Rayman Arena. All players need this version and the same game. Who opens the game
+has to allow it in the firewall of Windows (UDP 41000, TCP 41500, UDP 41501).
 
 ## Building
 
@@ -65,12 +85,7 @@ macOS: the Command Line Tools of Xcode, CMake, Ninja, nasm, Python 3 and vcpkg.
 VCPKG_ROOT=/path/to/vcpkg python3 -I tools/build.py            # build/clang64/RaymanM
 ```
 
-On Windows, back up the `RaymanM.exe` of your installed game and put the new one in its place. Settings and saves go to `%APPDATA%\RaymanM`; the first start
-takes over those of the original game.
-
-F11 changes between window and full screen; the next start remembers it. Without settings the game chooses the size of the window after the desktop.
-The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
-`Interpolation=1` shows pictures between the game's frames on a screen above 70 Hz.
+Put the program into the folder of the installed game and start it there, as above.
 
 ## Tests
 
@@ -89,7 +104,8 @@ They need a copy of the installed game in `build/game`: [docs/TESTING.md](docs/T
 [docs/PLAN.md](docs/PLAN.md) plan, decisions, state · [docs/DEVIATIONS.md](docs/DEVIATIONS.md) departures from the original ·
 [docs/BUGS.md](docs/BUGS.md) bugs of the original · [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md) errors of the decompilation ·
 [docs/NETWORK.md](docs/NETWORK.md) network code · [docs/RENDERER.md](docs/RENDERER.md) renderer ·
-[docs/TESTING.md](docs/TESTING.md) tests
+[docs/ARENA.md](docs/ARENA.md) what differs in Rayman Arena · [docs/LEVELDATA.md](docs/LEVELDATA.md) level files ·
+[docs/CONSOLES.md](docs/CONSOLES.md) consoles · [docs/NAMES.md](docs/NAMES.md) where the names come from · [docs/TESTING.md](docs/TESTING.md) tests
 
 ## Credits
 

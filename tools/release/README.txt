@@ -23,8 +23,9 @@ Windows asks once whether the program may use the network. Whoever opens the gam
 (private or public), or nobody can join. By hand: UDP 41000, TCP 41500 and UDP 41501.
 If a game does not appear in the list, name the address of the computer that opened it in Ubi.ini: LanAddresses=192.0.2.10
 
-NOT YET TRIED
-LAN games with four players on four computers.
+NOT TESTED YET
+Full screen on many kinds of computers, screens above 70 Hz, LAN games with four players on four computers.
+Errors: https://github.com/Torisutan/raymanm-pc-sdl/issues
 
 LICENCES
 The folder "licenses" has the terms of this program (LICENSE.md) and of the libraries in it. The program contains FFmpeg @FFMPEG@ (LGPL 2.1 or later), linked

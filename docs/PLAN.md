@@ -244,6 +244,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] gamepad hotplug
 - [x] port settings: the first window fits the desktop, F11 for full screen, the rest in `Ubi.ini` (README)
 - [x] proof: scenarios unchanged with every feature off; LAN gate with mixed frame rates (`linetest.py`, 60, 30 and 20 frames a second)
+- [x] release v0.1.0 for Windows: packages of 32 and 64 bit, proven on every system
 - [ ] renderer, step 4 (last): a modern renderer as a module of its own beside the original look, never mixed into it
 
 ### Phase 8: online
@@ -280,7 +281,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   for each system). It waits for the answer.
 - **Question to the user, Phase 8:** which server? The map shows that the shipped games never log in themselves: Ubi's own program did, and handed the match to the game. So an
   emulator of the service (`ubi-gs`, `ubisoft_gameservice`) helps only with that program. Recommended: a small relay of our own with a list of games, for players who cannot open ports; its address in `Ubi.ini`, none by default.
-- **Next (user, 2026-12-31):** the packages of a first release, v0.1.0, for Windows, 32 and 64 bit; published only when the user says so. After them (user, 2027-01-01): less delay between input and picture, then as stable and as fast as possible, each measured before and after. The delay is down from three pictures to one or less (`docs/DEVIATIONS.md`, row 35). The Wii (`docs/CONSOLES.md`) pauses with its renderer done, the relay of Phase 8 waits; a race over the real internet was not tried. LAN games between computers of 60, 30 and 20 frames a second end on the podium on both sides. The size of the picture and `Interpolation` are set in `Ubi.ini` only, as the setup program did before: the front end has no page for them. A gamepad plugged in during a level works at once (scenario `race-pad`; before, only from the next level on). Widescreen and pictures between the frames are done (`docs/DEVIATIONS.md`, rows 31 to 33): no line of the baselines moved. Not looked at: full screen on Windows and macOS, a video on a wide screen, the pictures between frames on a real fast screen (measured on an invisible one of 144 Hz). `Interpolation` is off without the setting: whether it should be on is the user's choice. The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
+- **Release v0.1.0 (user, 2027-01-01):** for Windows, 32 and 64 bit, built by `tools/package.py` (`docs/TESTING.md`), published on GitHub with the source of FFmpeg beside it.
+- **Next:** reports about the release; then what the user chooses: the modern renderer, the server (both questions above) or the Wii, paused with its renderer done (`docs/CONSOLES.md`).
+  Whether `Interpolation` is on without the setting is the user's choice too: it is off.
+- **Done, and what was not tried:** the delay between input and picture is down from three pictures to one or less (`docs/DEVIATIONS.md`, row 35). A race over the real internet was not tried. LAN games between computers of 60, 30 and 20 frames a second end on the podium on both sides. The size of the picture and `Interpolation` are set in `Ubi.ini` only, as the setup program did before: the front end has no page for them. A gamepad plugged in during a level works at once (scenario `race-pad`; before, only from the next level on). Widescreen and pictures between the frames are done (`docs/DEVIATIONS.md`, rows 31 to 33): no line of the baselines moved. Not looked at: full screen on Windows and macOS, a video on a wide screen, the pictures between frames on a real fast screen (measured on an invisible one of 144 Hz). The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two
   keeps its laps, times and result (`tools/linetest.py`). The original's known network bugs are repaired (`docs/BUGS.md`, rows 90 to 98): whoever is
   left is told so, and "Restart the level" works in both editions. Everything received is checked, and 60 seconds of damaged packets with each of the 6
@@ -335,11 +339,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
     at most; two runs of the old build are 0.13 to 0.6 dB apart in the median and up to 3.2 dB. Equal within that, not exactly.
   - Videos against retail's `binkw32.dll`: all 7666 pictures of the four files, 0.5 of 255 apart in the mean, 99.99 % within 4; the sound
     equal to 16-bit rounding (a few overdriven peaks of the intro apart); a picture every 40 ms as with Bink; its volume is linear too.
-  - Before anything is given to others: FFmpeg is linked statically, so the LGPL asks for the means to link the game again with another
-    FFmpeg (the source of the port, or its object files) and for the licence text next to the game.
+  - FFmpeg is linked statically, so the LGPL asks for the means to link the game again with another FFmpeg and for the licence text next to the game: every
+    release names its commit and has the source of FFmpeg and the licences with it (`tools/package.py`).
   - How to test: `docs/TESTING.md`. The four scenarios are identical in repeated runs of the reference, under load too.
   - The sound library's programs call `rand()` in the engine thread at times that depend on real playback, so they move the
     engine's random numbers (effects only). Its draws need a stream of their own in the port as well.
-  - `clock()` in `NET` (session time) is processor time on Linux: Phase 5 has to replace it.
   - AI scripts can ask whether a sound is playing (`src/AI/AiFuncSound.c`): real time can reach the game state there.
-  - The frame limiter `GLI_DRV_vFlipDevice` waits in a loop on the clock; it is also the place of the present.
+  - The frame limiter `GLI_DRV_vFlipDevice` sleeps until the next frame is due; it is also the place of the present.

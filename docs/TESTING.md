@@ -136,7 +136,7 @@ Delay from the key's state to its picture: measured without the harness and with
 clock noted at the read of the events and after the picture has been handed over. Before row 35 of `docs/DEVIATIONS.md`: 50 ms with Direct3D 12 and
 with Vulkan, three pictures. Since then: 1 to 2 ms with Direct3D 12, which hands over without waiting, and 16.5 ms with Vulkan, which waits for the
 screen in that call. What the system and the screen add is not in these numbers. Frames in flight: on a Raspberry Pi 4, where the graphics chip is
-the limit, one is as fast as two (38 pictures a second at 640x480, 15 at 1280x720).
+the limit, one is as fast as two. Its speed in a race, counted in finished pictures: 78 a second at 640x480 (53 before the two shorter pixel programs), 24 at 1280x720.
 
     python -I tools/inputtest.py [msvc|clang]
 
