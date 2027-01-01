@@ -10,6 +10,7 @@
 #include "GAM/GamSave2.h"
 #include "GAM/Micros.h"
 #include "GAM/MenuLan.h"
+#include "GAM/MenuTool.h"
 #include "GAM/ObjType.h"
 #include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/mater_st.h"
@@ -157,47 +158,6 @@ static int         gs_iLevel, gs_iCharacter;
 static float       gs_xPointerY;
 static int         gs_iNbLinesSeen;     /* by the pointer */
 
-static tdstEngineObject *fn_p_stFindActor(const char *szName)
-{
-    HIE_tdxHandleToSuperObject hChild;
-    tdstEngineObject          *p_stActor;
-    char                      *szActor;
-    int                        i;
-
-    HIE_M_ForEachChildOf(gp_stDynamicWorld, hChild, i)
-    {
-        if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
-            continue;
-        p_stActor = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(hChild);
-        szActor = fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(p_stActor));
-        if (szActor != NULL && strcmp(szActor, szName) == 0)
-            return p_stActor;
-    }
-    return NULL;
-}
-
-static double fn_xGetVariable(tdstEngineObject *p_stActor, unsigned char ucVariable)
-{
-    tdstGetSetParam stValue;
-
-    fn_ucGetDsgVar(ucVariable, 0, p_stActor->h_Brain->p_stMind, &stValue);
-    return stValue.eType == E_vt_Float ? stValue.uParam.xValue : (double)stValue.uParam.lValue;
-}
-
-static void fn_vSetElement(tdstEngineObject *p_stActor, unsigned char ucVariable, int iIndex, int lValue)
-{
-    tdstGetSetParam stValue;
-
-    stValue.eType = E_vt_Integer;
-    stValue.uParam.lValue = lValue;
-    fn_ucSetDsgVar(ucVariable, (unsigned char)iIndex, p_stActor->h_Brain->p_stMind, &stValue);
-}
-
-static void fn_vSetVariable(tdstEngineObject *p_stActor, unsigned char ucVariable, int lValue)
-{
-    fn_vSetElement(p_stActor, ucVariable, 0, lValue);
-}
-
 static void fn_vPlaySound(int lEvent)
 {
     SND_tduRefEvt uEvent;
@@ -208,18 +168,6 @@ static void fn_vPlaySound(int lEvent)
     SND_fn_s32SendRequestSemaphoreSound(-3, -1, -1, g_lSoundObjectTypeMenu, uEvent, 0, 0);
 }
 
-static unsigned char fn_bMakeIcon(struct GLI_tdstMaterial_ *p_stIcon, char *szTexture)
-{
-    struct GLI_tdstMaterial_ *p_stModel = (struct GLI_tdstMaterial_ *)ORB_fn_hButtonGetIcon();
-    struct GLI_tdstTexture_  *p_stTexture = GLI_fn_p_stFindTexture(szTexture);
-
-    if (p_stModel == NULL || p_stTexture == NULL)
-        return 0;
-    *p_stIcon = *p_stModel;
-    p_stIcon->a_stMultiMaterial[0].pst_Texture = p_stTexture;
-    return 1;
-}
-
 /* Before the separators of a disc are made: the last button of the main menu */
 void GAM_fn_vAddLanButton(void)
 {
@@ -228,12 +176,12 @@ void GAM_fn_vAddLanButton(void)
     if (REGRESS_fn_bActive() && !REGRESS_fn_bNetMenu())     /* compared with the original, which has no such button */
         return;
     gs_ePage = E_lp_Closed;
-    gs_p_stControls = fn_p_stFindActor("PAO_MultiControl_I1");
-    gs_p_stPointer = fn_p_stFindActor("FRA_MouseController_I1");
-    gs_p_stBuilder = fn_p_stFindActor("FRA_Menu_Target_I1");
-    gs_p_stLauncher = fn_p_stFindActor("XTE_Waitress_I1");
+    gs_p_stControls = GAM_fn_p_stFindMenuActor("PAO_MultiControl_I1");
+    gs_p_stPointer = GAM_fn_p_stFindMenuActor("FRA_MouseController_I1");
+    gs_p_stBuilder = GAM_fn_p_stFindMenuActor("FRA_Menu_Target_I1");
+    gs_p_stLauncher = GAM_fn_p_stFindMenuActor("XTE_Waitress_I1");
     if (gs_p_stLauncher == NULL || gs_p_stControls == NULL || gs_p_stPointer == NULL || gs_p_stBuilder == NULL ||
-        !fn_bMakeIcon(&gs_stIcon, "icons\\icona_arcade.tga") || !fn_bMakeIcon(&gs_stLineIcon, "windows\\illumina_testo.tga"))
+        !GAM_fn_bMakeMenuIcon(&gs_stIcon, "icons\\icona_arcade.tga") || !GAM_fn_bMakeMenuIcon(&gs_stLineIcon, "windows\\illumina_testo.tga"))
     {
         gs_p_stBuilder = NULL;
         return;
@@ -405,8 +353,8 @@ static void fn_vOpen(void)
     }
     ORB_fn_vMenuAddWindow(C_lLanWindow);
     ORB_fn_vWindowSetData("LAN GAME", &stTopLeft, &stBottomRight);
-    fn_vSetVariable(gs_p_stBuilder, C_ucBuilderWindow, 1);
-    fn_vSetVariable(gs_p_stBuilder, C_ucBuilderWait, 1);
+    GAM_fn_vSetMenuVariable(gs_p_stBuilder, C_ucBuilderWindow, 1);
+    GAM_fn_vSetMenuVariable(gs_p_stBuilder, C_ucBuilderWait, 1);
     NET_fn_vSetMode(3);
     NET_fn_vUsePlayerValues();
     NET_fn_vSetPlayerName(gs_a17_cPlayer);
@@ -421,8 +369,8 @@ static void fn_vClose(void)
     fn_vDrawLines();
     ORB_fn_vMenuRemoveWindow(C_lLanWindow);
     NET_fn_vSetMode(0);
-    fn_vSetVariable(gs_p_stBuilder, C_ucBuilderWindow, 0);
-    fn_vSetVariable(gs_p_stBuilder, C_ucBuilderWait, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stBuilder, C_ucBuilderWindow, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stBuilder, C_ucBuilderWait, 0);
 }
 
 /* the text typed is done: it becomes valid */
@@ -491,15 +439,15 @@ static void fn_vStartRace(void)
             return;
     }
     NET_fn_lStopAnnouncingGame();
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchGame, C_lGameRace);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchMulti, 1);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchPeople, gs_lNbPlayers);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchComputers, 0);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchMode, C_lModeNetwork);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchLaps, gs_lNbLaps);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchBonus, 0);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchKillTime, 0);
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchLevel, gs_a_stLevel[gs_iLevel].lNumber);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchGame, C_lGameRace);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchMulti, 1);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchPeople, gs_lNbPlayers);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchComputers, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchMode, C_lModeNetwork);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchLaps, gs_lNbLaps);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchBonus, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchKillTime, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchLevel, gs_a_stLevel[gs_iLevel].lNumber);
     iPlace = 1;
     for (i = 0; i < gs_lNbPlayers; i++)
     {
@@ -507,12 +455,12 @@ static void fn_vStartRace(void)
         if (gs_a_stCharacter[a4_lCharacter[i]].bCostumes)
             iCostume += a_iNbSame[a4_lCharacter[i]]++;
         iIndex = i + 1 == NET_fn_lGetPlayerID() ? 0 : iPlace++;     /* the race wants the own player first */
-        fn_vSetElement(gs_p_stLauncher, C_ucLaunchCharacter, iIndex, a4_lCharacter[i]);
-        fn_vSetElement(gs_p_stLauncher, C_ucLaunchCostume, iIndex, iCostume);
-        fn_vSetElement(gs_p_stLauncher, C_ucLaunchDevice, iIndex, iIndex == 0 ? 0 : C_lNoDevice);
-        fn_vSetElement(gs_p_stLauncher, C_ucLaunchColour, iIndex, i);
+        GAM_fn_vSetMenuElement(gs_p_stLauncher, C_ucLaunchCharacter, iIndex, a4_lCharacter[i]);
+        GAM_fn_vSetMenuElement(gs_p_stLauncher, C_ucLaunchCostume, iIndex, iCostume);
+        GAM_fn_vSetMenuElement(gs_p_stLauncher, C_ucLaunchDevice, iIndex, iIndex == 0 ? 0 : C_lNoDevice);
+        GAM_fn_vSetMenuElement(gs_p_stLauncher, C_ucLaunchColour, iIndex, i);
     }
-    fn_vSetVariable(gs_p_stLauncher, C_ucLaunchGo, 1);
+    GAM_fn_vSetMenuVariable(gs_p_stLauncher, C_ucLaunchGo, 1);
     gs_bRace = 1;
     fn_vSetPage(E_lp_Start);
 }
@@ -614,8 +562,8 @@ static void fn_vMoveLine(int iStep)
 /* the line under the pointer is chosen when the pointer moves or the line is new */
 static void fn_vFollowPointer(void)
 {
-    float xX = (float)fn_xGetVariable(gs_p_stPointer, C_ucPointerX);
-    float xY = (float)fn_xGetVariable(gs_p_stPointer, C_ucPointerY);
+    float xX = (float)GAM_fn_xGetMenuVariable(gs_p_stPointer, C_ucPointerX);
+    float xY = (float)GAM_fn_xGetMenuVariable(gs_p_stPointer, C_ucPointerY);
     int   i = (int)((xY - C_xFirstLine) / C_xLineHeight);
 
     if ((xY != gs_xPointerY || i >= gs_iNbLinesSeen) && gs_szTyped == NULL && xX > C_xLeft && xX < C_xRight && xY >= C_xFirstLine && i < gs_iNbLines && gs_a_stLine[i].eLine != E_ll_Text)
@@ -665,21 +613,21 @@ void GAM_fn_vUpdateLanMenu(void)
     }
     if (gs_p_stBuilder == NULL)
         return;
-    bConfirm = fn_xGetVariable(gs_p_stControls, C_ucControlsConfirm) != 0;
+    bConfirm = GAM_fn_xGetMenuVariable(gs_p_stControls, C_ucControlsConfirm) != 0;
     if (gs_ePage == E_lp_Closed)
     {
-        if (bConfirm && ORB_fn_lMenuGetCurrentPage() == C_lMainPage && fn_xGetVariable(gs_p_stBuilder, C_ucBuilderWindow) == 0 &&
-            fn_xGetVariable(gs_p_stBuilder, C_ucBuilderButton) == C_lLanButton)
+        if (bConfirm && ORB_fn_lMenuGetCurrentPage() == C_lMainPage && GAM_fn_xGetMenuVariable(gs_p_stBuilder, C_ucBuilderWindow) == 0 &&
+            GAM_fn_xGetMenuVariable(gs_p_stBuilder, C_ucBuilderButton) == C_lLanButton)
         {
-            fn_vSetVariable(gs_p_stControls, C_ucControlsConfirm, 0);
+            GAM_fn_vSetMenuVariable(gs_p_stControls, C_ucControlsConfirm, 0);
             fn_vOpen();
         }
         return;
     }
     if (gs_ePage == E_lp_Start)
         return;
-    fn_vSetVariable(gs_p_stControls, C_ucControlsConfirm, 0);
-    fn_vSetVariable(gs_p_stControls, C_ucControlsBack, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stControls, C_ucControlsConfirm, 0);
+    GAM_fn_vSetMenuVariable(gs_p_stControls, C_ucControlsBack, 0);
     if (gs_ePage == E_lp_Wait && NET_fn_lGetSessionState() != C_lSessionRuns)
         fn_vBack();         /* the host has gone */
     if (gs_szTyped != NULL)
