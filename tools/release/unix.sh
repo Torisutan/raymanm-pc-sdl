@@ -14,7 +14,7 @@ case $target in
  x86)   cross=i686-linux-gnu; processor=i686; libraries=i386-linux-gnu;;
  arm64) cross=aarch64-linux-gnu; processor=aarch64;;
  armhf) cross=arm-linux-gnueabihf; processor=armv7;;
- macos) export MACOSX_DEPLOYMENT_TARGET=11.0;;
+ macos) export MACOSX_DEPLOYMENT_TARGET=11.0; flags=-ffile-prefix-map=$root=.;;   # built in a user's folder, whose name is not to be in the program
  *) sed -n 2,8p "$0"; exit 1;;
 esac
 if [ -n "$cross" ]; then
@@ -57,7 +57,7 @@ if [ ! -f "$work/ffmpeg.done" ]; then
   (cd "$work/ffmpeg" && ./configure --prefix="$prefix" $options "${ffmpeg[@]}" && make -j "$jobs" && make install); touch "$work/ffmpeg.done"
 fi
 linker=; [ -n "$cross" ] && linker="-static-libstdc++ -static-libgcc"
-cmake -S "$root" -B "$work/build" "${common[@]}" -DCMAKE_EXE_LINKER_FLAGS="$linker" -DCMAKE_C_FLAGS=-Wno-error=overflow -DZLIB_LIBRARY="$prefix/lib/libz.a" -DZLIB_INCLUDE_DIR="$prefix/include"
+cmake -S "$root" -B "$work/build" "${common[@]}" -DCMAKE_EXE_LINKER_FLAGS="$linker" -DCMAKE_C_FLAGS="-Wno-error=overflow $flags" -DCMAKE_CXX_FLAGS="$flags" -DZLIB_LIBRARY="$prefix/lib/libz.a" -DZLIB_INCLUDE_DIR="$prefix/include"
 cmake --build "$work/build" -j "$jobs" --target RaymanM
 if [ -n "$cross" ]; then $cross-strip -o "$work/RaymanM" "$work/build/RaymanM"; else strip -S -o "$work/RaymanM" "$work/build/RaymanM"; codesign -f -s - "$work/RaymanM"; fi
 mkdir -p "$work/licenses"; cp "$work/zlib/LICENSE" "$work/licenses/zlib.txt"; cp "$work/libpng/LICENSE" "$work/licenses/libpng.txt"; cp "$work/libjpeg-turbo/LICENSE.md" "$work/licenses/libjpeg-turbo.txt"
