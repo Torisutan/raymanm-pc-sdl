@@ -69,7 +69,7 @@ def unix(version, folder, values):
                     t.addfile(info, io.BytesIO(data))
 
 
-def main(version, exe32, exe64, folder):
+def main(version, exe32, exe64, programs):
     if git("status", "--porcelain"):
         sys.exit("there are changes that are not committed")
     vs = subprocess.run([VSWHERE, "-latest", "-products", "*", "-property", "installationPath"], capture_output=True, text=True, check=True).stdout.strip()
@@ -93,7 +93,7 @@ def main(version, exe32, exe64, folder):
         with zipfile.ZipFile(os.path.join(OUT, "raymanm-pc-sdl-%s-Windows-%s.zip" % (version, x)), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for name, data in files.items():
                 z.writestr(name, data)
-    unix(version, folder, values)
+    unix(version, programs, values)
     source = glob.glob(vs + "/VC/vcpkg/downloads/ffmpeg-*-n%s.tar.gz" % ffmpeg) + glob.glob(os.path.expandvars("%LOCALAPPDATA%/vcpkg/downloads/ffmpeg-*-n") + ffmpeg + ".tar.gz")
     data = open(source[0], "rb").read()
     if hashlib.sha512(data).hexdigest() != re.search(r"SHA512 (\w+)", open(os.path.join(ROOT, "ports", "ffmpeg", "portfile.cmake")).read())[1]:
