@@ -1564,6 +1564,8 @@ void GLI_fn_vPresent(void)
     if (!REGRESS_fn_bActive() || ulPicture % 30 == 0)
         fn_bTakeWindow(1);
     fn_vShow();
+    if (REGRESS_fn_bActive() && ulPicture % 30 == 0)
+        SDL_WaitForGPUIdle(gs_p_stDevice);      /* a test run does not wait for the screen: unfinished pictures would fill the memory */
     if (REGRESS_fn_bShot(ulPicture) && s_ulLastShot != ulPicture)
     {
         s_ulLastShot = ulPicture;

@@ -307,8 +307,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   allocation of its own: no findings.
   The crash of the sound thread seen on Linux was never caught again: two faults were found where it happened and repaired (`docs/BUGS.md`),
   and 36 of 36 runs passed after that. If it comes back, it had another cause.
-  **Open (2027-01-01):** once, `battle-split` with gcc in WSL crashed at frame 4907 of 5000, on a thread that is not the game's, in a `memcpy` to the address
-  0xFFFFFFFF; the lines up to there were right. 36 runs of it alone and seven of the whole set did not show it again. Not known whether it is the sound, SDL or Mesa.
+  A crash of `battle-split` in WSL on 2027-01-01 came from the test run itself: it did not wait for the card, and with a slow driver the unfinished
+  pictures filled the 2.7 GB a 32-bit program gets there. Now it waits every 30 pictures; the game without the harness always waited.
 - Tests are slow next to other programs, but right: a run counts as hung after a minute of its own processor time without a new line, or after ten minutes.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
   the PC version of Rayman Arena had a LAN menu, its pages are described in `docs/NETWORK.md`. The Xbox version
