@@ -309,6 +309,11 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   and 36 of 36 runs passed after that. If it comes back, it had another cause.
   A crash of `battle-split` in WSL on 2027-01-01 (once, at the same address as with full memory) very likely came from the test run itself: it did not wait for the card, and with a slow driver the unfinished
   pictures filled the 2.7 GB a 32-bit program gets there. Now it waits every 30 pictures; the game without the harness always waited.
+- **Long runs and speed (2027-01-01):** 300 level changes in one program on Windows (Vulkan): no crash, the memory grows to some 500 MB over the first 210
+  and then stays; on Linux it stays from the 15th on, and what the program itself has allocated does not grow. All levels of both games twice in one
+  program with the sanitizers: no findings. In a race and a battle on a quiet PC no frame takes longer than 1/60 s but at the start and while the level
+  loads (some 1.5 s). Left out: a depth buffer that is not stored and no copy of the shown picture (1.5 ms of 12 on a Raspberry Pi 4), because
+  the pictures while loading are drawn over the one before.
 - Tests are slow next to other programs, but right: a run counts as hung after a minute of its own processor time without a new line, or after ten minutes.
 - **LAN menu (user, 2026-12-29): as stock as possible, the way Ubisoft would have done it.** Rayman M shows no way to its LAN mode;
   the PC version of Rayman Arena had a LAN menu, its pages are described in `docs/NETWORK.md`. The Xbox version
