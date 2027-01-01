@@ -118,7 +118,8 @@ with a message, and messages 2, 3 and 4 about players beyond the recordings.
 makes the packages of a release in `build/release`, the source of FFmpeg that has to lie beside them, checksums. The proof must have
 passed with the same programs. `build/unix` holds what `tools/release/unix.sh` has built for Linux (on Debian 12, so that the programs run with glibc 2.36) and on a Mac;
 those programs are others than the ones of `tools/build.py` and go through the scenarios themselves: on x86 and ARM with 64 and 32 bits, on the Mac. That found gcc 12 leaving out a
-rounding, which made another game (`CMakeLists.txt`). Their SDL is inside, `nodraw.c` does not reach it: on the Raspberry Pi they draw on its graphics chip, in a Weston without a screen.
+rounding, which made another game (`CMakeLists.txt`). Their SDL is inside, where `nodraw.c` does not reach it: `SDL_VULKAN_LIBRARY` with `tools/ref/nodrawvk.c` leaves the
+draw calls out; on the Raspberry Pi the 64-bit one drew on the graphics chip, in a Weston without a screen.
 
     python -I tools/launchertest.py build/clang/RaymanM.exe
 
