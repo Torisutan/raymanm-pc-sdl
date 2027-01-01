@@ -95,6 +95,10 @@ foreach(target ${RM_TARGETS})
     endif()
     target_compile_options(${target} PRIVATE -ffp-contract=off -fsigned-char -fno-strict-aliasing -fwrapv -g
       $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
+    if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 14)
+      # gcc 12 leaves out the rounding of two doubles to float and back: another game (14 is right, 13 was not tried)
+      target_compile_options(${target} PRIVATE -fno-tree-slp-vectorize)
+    endif()
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
     if(NOT APPLE AND NOT target MATCHES "filetest|loadtest|turnlink")
       target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs,--wrap=recvfrom   # src/app/Specif/LNX_hook.c
