@@ -32,6 +32,7 @@
 #include <string.h>
 
 #define GAM_C_ulNoPause     2000        /* ms after the focus came back in which its loss does not pause */
+#define GAM_C_lTitleBar     40          /* and the edges of a window, more than any desktop needs */
 #define GAM_C_szGameDir     "--game-dir="
 #define GAM_C_iNoGameFiles  10          /* exit code, explained in recomplauncher.json */
 
@@ -223,16 +224,37 @@ static void GAM_PC_fn_vRestoreEngineOnActivate(void)
     gs_ulTimeOfReturn = TMR_fn_ulGetTicks();
 }
 
+/* the size of a window: the picture's, or what the desktop has room for, in the shape of the picture */
+static void fn_vGetWindowSize(SDL_DisplayID _ulDisplay, int *_p_lWidth, int *_p_lHeight)
+{
+    SDL_Rect stDesktop;
+    float    xScale = 1.0f;
+
+    *_p_lWidth = GLI_fn_lDisplayModeWidth();
+    *_p_lHeight = GLI_fn_lDisplayModeHeight();
+    if (SDL_GetDisplayUsableBounds(_ulDisplay, &stDesktop))
+        xScale = SDL_min((float)stDesktop.w / *_p_lWidth, (float)(stDesktop.h - GAM_C_lTitleBar) / *_p_lHeight);
+    if (xScale > 0.0f && xScale < 1.0f)
+    {
+        *_p_lWidth = (int)(*_p_lWidth * xScale);
+        *_p_lHeight = (int)(*_p_lHeight * xScale);
+    }
+}
+
 /* F11: from the window to the full screen and back; the next start finds it so */
 static void fn_vSwitchFullScreen(void)
 {
+    int lWidth, lHeight;
+
     if (gs_bPaused || !SDL_SetWindowFullscreen(gs_p_stWindow, !GLI_fn_lIsFullScreenMode()))
         return;
     GLI_g_stDisplayMode.bFullScreen = GLI_g_stRequestedDisplayMode.bFullScreen = !GLI_fn_lIsFullScreenMode();
     if (!GLI_fn_lIsFullScreenMode())        /* some window managers leave it as large as the screen */
     {
         SDL_SyncWindow(gs_p_stWindow);
-        SDL_SetWindowSize(gs_p_stWindow, GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+        fn_vGetWindowSize(SDL_GetDisplayForWindow(gs_p_stWindow), &lWidth, &lHeight);
+        SDL_SetWindowSize(gs_p_stWindow, lWidth, lHeight);
+        SDL_SetWindowPosition(gs_p_stWindow, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
     }
     GAM_fn_vWriteDisplayMode();
 }
@@ -322,6 +344,7 @@ int fn_bCreateMainDisplayScreen(void)
 static int GAM_fn_bCreateMainWindow(void)
 {
     SDL_WindowFlags ulFlags = 0;
+    int lWidth, lHeight;
 
     if (GLI_fn_lIsFullScreenMode())
         ulFlags |= SDL_WINDOW_FULLSCREEN;      /* the desktop keeps its size, the picture is scaled */
@@ -331,7 +354,8 @@ static int GAM_fn_bCreateMainWindow(void)
     if (REGRESS_fn_bActive())
         ulFlags |= SDL_WINDOW_HIDDEN;
 #endif
-    gs_p_stWindow = SDL_CreateWindow(GAM_fn_szGetTitle(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), ulFlags);
+    fn_vGetWindowSize(SDL_GetPrimaryDisplay(), &lWidth, &lHeight);
+    gs_p_stWindow = SDL_CreateWindow(GAM_fn_szGetTitle(), lWidth, lHeight, ulFlags);
     if (gs_p_stWindow == NULL)
     {
         Erm_fn_iMessageBox((char *)SDL_GetError(), GAM_fn_szGetTitle(), ERM_C_uiWarning);

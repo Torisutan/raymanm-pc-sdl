@@ -242,7 +242,7 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] widescreen with 4:3 interface, high resolutions
 - [x] rendering above 60 fps by interpolation; game logic and network clock untouched
 - [x] gamepad hotplug
-- [x] port settings: the first window fits the desktop, F11 for full screen, the rest in `Ubi.ini` (README)
+- [x] port settings: the first start is in full screen (user, 2027-01-01), F11 for a window, the rest in `Ubi.ini` (README)
 - [x] proof: scenarios unchanged with every feature off; LAN gate with mixed frame rates (`linetest.py`, 60, 30 and 20 frames a second)
 - [x] release v0.1.0 for Windows: packages of 32 and 64 bit, proven on every system
 - [x] RecompLauncher (user, 2027-01-01): `recomplauncher.json` in the packages, both games in one; `tools/launchertest.py`

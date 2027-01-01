@@ -13,7 +13,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define C_lTitleBar 40      /* and the edges of a window, more than any desktop needs */
 
 extern int g_iSoundOnHD;
 extern int g_iComplete;
@@ -103,16 +102,13 @@ void GAM_fn_vWriteDisplayMode(void)
     GAM_fn_vWriteStringInUbiIniFile("Gli_Mode", szValue);
 }
 
-/* without a setting: a window, the largest multiple of 640 x 480 for which the desktop has room */
+/* without a setting: full screen, the picture as large as the desktop */
 static void fn_vChooseDisplayMode(void)
 {
-    char     szValue[80];
-    SDL_Rect stDesktop;
-    int      lTimes = 1;
+    const SDL_DisplayMode *p_stDesktop = SDL_GetDesktopDisplayMode(SDL_GetPrimaryDisplay());
+    char szValue[80];
 
-    if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &stDesktop))
-        lTimes = max(1, min(stDesktop.w / 640, (stDesktop.h - C_lTitleBar) / 480));
-    sprintf(szValue, "0 - %d x %d x 32", 640 * lTimes, 480 * lTimes);
+    sprintf(szValue, "1 - %d x %d x 32", p_stDesktop ? p_stDesktop->w : 640, p_stDesktop ? p_stDesktop->h : 480);
     GLI_fn_vParseDisplayModeIni(szValue);
     GAM_fn_vWriteDisplayMode();
 }

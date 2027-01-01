@@ -95,7 +95,7 @@
       "label": "Screen",
       "group": "Rayman M",
       "in": "raymanm",
-      "help": "F11 changes between window and full screen while playing. Without a choice the game takes a window that fits the desktop.",
+      "help": "F11 changes between window and full screen while playing. Without a choice the game takes full screen in the resolution of the desktop.",
       "choices": [
         {
           "label": "Window 1280 x 720",
@@ -170,7 +170,7 @@
       "label": "Screen",
       "group": "Rayman Arena",
       "in": "arena",
-      "help": "F11 changes between window and full screen while playing. Without a choice the game takes a window that fits the desktop.",
+      "help": "F11 changes between window and full screen while playing. Without a choice the game takes full screen in the resolution of the desktop.",
       "choices": [
         {
           "label": "Window 1280 x 720",

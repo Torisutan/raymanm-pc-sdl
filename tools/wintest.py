@@ -1,8 +1,9 @@
 """wintest.py EXE
 
-The window's events, with the harness (no focus, no sound), two runs side by side of the scenario "training": one is minimised for
+The window's events, with the harness (no focus, no sound) on a desktop nobody sees, three runs side by side of the scenario "training": one is minimised for
 a while; it must stand still, go on afterwards and give the same lines as the
-baseline, but for the clock in the frame of the pause. The other is closed; it must end by itself.
+baseline, but for the clock in the frame of the pause. Another does the same in full screen and goes to
+a window and back with F11 before. The third is closed; it must end by itself.
 About 45 seconds. Exit code 1: a step failed."""
 import concurrent.futures as cf
 import ctypes as C
@@ -14,23 +15,28 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import desktop  # noqa: E402
 import lowprio  # noqa: E402,F401
 import regress  # noqa: E402
 
 u = C.WinDLL("user32")
+u.GetWindowRect.argtypes = [W.HWND, C.POINTER(W.RECT)]
 u.GetWindowTextW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
 u.PostMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
 u.ShowWindow.argtypes = [W.HWND, C.c_int]
 
 
 def window(pid):
+    """the game's; a bare desktop gives the program others, which Windows makes"""
     found = []
 
     @C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
     def each(h, _):
         p = W.DWORD()
         u.GetWindowThreadProcessId(h, C.byref(p))
-        if p.value == pid and u.IsWindowVisible(h):
+        name = C.create_unicode_buffer(20)
+        u.GetClassNameW(W.HWND(h), name, 20)
+        if p.value == pid and u.IsWindowVisible(h) and name.value == "SDL_app":
             found.append(h)
         return True
     u.EnumWindows(each, 0)
@@ -43,8 +49,18 @@ def title(h):
     return t.value
 
 
+def extent(h):
+    r = W.RECT()
+    u.GetWindowRect(h, C.byref(r))
+    return r.right - r.left, r.bottom - r.top
+
+
 def play(exe, what):
     d = regress.folder("wintest." + what, exe)
+    if what == "full":
+        ini = os.path.join(d, "UbiSoft", "Ubi.ini")
+        s = open(ini).read()
+        open(ini, "w").write(s.replace("Gli_Mode=0", "Gli_Mode=1"))
     out = os.path.join(d, "out.txt")
     e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=os.path.join(regress.SCEN, "training.txt"), RM_REGRESS_FRAMES="4000")
     p = subprocess.Popen([os.path.join(d, "RaymanM.exe")], cwd=d, env=e, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
@@ -74,6 +90,14 @@ def play(exe, what):
                 code = "none"
             step("ended, exit code %s" % code, code == 0 and "# end" not in open(out).read())
         else:
+            if what == "full":
+                screen = (u.GetSystemMetrics(0), u.GetSystemMetrics(1))
+                step("fills the screen, %d x %d" % screen, extent(h) == screen)
+                for name, good in (("a window", lambda e: e[0] < screen[0]), ("full screen again", lambda e: e == screen)):
+                    u.PostMessageW(h, 0x100, 0x7A, 0x570001)  # WM_KEYDOWN, VK_F11
+                    u.PostMessageW(h, 0x101, 0x7A, 0xC0570001 - (1 << 32))
+                    time.sleep(2)
+                    step("F11: %s, %d x %d" % ((name,) + extent(h)), good(extent(h)))
             u.ShowWindow(h, 7)  # SW_SHOWMINNOACTIVE
             time.sleep(2)
             n = size()
@@ -94,5 +118,6 @@ def play(exe, what):
 
 
 if __name__ == "__main__":
+    desktop.enter()
     with cf.ThreadPoolExecutor() as pool:
-        sys.exit(0 if all(pool.map(lambda w: play(os.path.abspath(sys.argv[1]), w), ("paused", "closed"))) else 1)
+        sys.exit(0 if all(pool.map(lambda w: play(os.path.abspath(sys.argv[1]), w), ("paused", "full", "closed"))) else 1)

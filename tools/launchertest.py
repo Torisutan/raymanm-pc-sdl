@@ -17,20 +17,13 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import desktop  # noqa: E402
 import lowprio  # noqa: E402,F401
 import regress  # noqa: E402
 
 RUN = os.path.join(regress.ROOT, "build", "run", "launcher")
 FILE = json.load(open(os.path.join(regress.ROOT, "recomplauncher.json"), encoding="utf-8"))
 GAMES = {"raymanm": ("game", "RaymanM", "menu", "ref"), "arena": ("arena", "Rayman Arena", "race", "arena")}
-
-
-class StartupInfo(ctypes.Structure):
-    _fields_ = [("cb", W.DWORD), ("lpReserved", W.LPWSTR), ("lpDesktop", W.LPWSTR), ("lpTitle", W.LPWSTR), ("numbers", W.DWORD * 8), ("words", W.WORD * 2), ("lpReserved2", ctypes.c_void_p), ("handles", W.HANDLE * 3)]
-
-
-class ProcessInformation(ctypes.Structure):
-    _fields_ = [("hProcess", W.HANDLE), ("hThread", W.HANDLE), ("dwProcessId", W.DWORD), ("dwThreadId", W.DWORD)]
 
 
 def files(d):
@@ -95,25 +88,16 @@ def play(game):
 
 def without():
     """the box on a desktop nobody sees is closed; the code is the one the launcher explains"""
-    u, k = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
+    u = ctypes.WinDLL("user32")
     call = ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
-    u.CreateDesktopW.restype = W.HANDLE
-    u.CreateDesktopW.argtypes = [W.LPCWSTR, ctypes.c_void_p, ctypes.c_void_p, W.DWORD, W.DWORD, ctypes.c_void_p]
-    u.EnumDesktopWindows.argtypes = [W.HANDLE, call, W.LPARAM]
-    name = "rm_launcher_%d" % os.getpid()
-    desk = u.CreateDesktopW(name, None, None, 0, 0x10000000, None)  # GENERIC_ALL
-    exe = program("without")
-    info, process, code = StartupInfo(cb=ctypes.sizeof(StartupInfo), lpDesktop=name), ProcessInformation(), W.DWORD()
-    line = ctypes.create_unicode_buffer('"%s" "--game-dir=%s"' % (exe, os.path.join(RUN, "nowhere")))
-    if not desk or not k.CreateProcessW(exe, line, None, None, False, 0, None, os.path.dirname(exe), ctypes.byref(info), ctypes.byref(process)):
-        return report("without", "starts", False)
+    p = start("without", ["--game-dir=" + os.path.join(RUN, "nowhere")], {})
     close = call(lambda h, _: bool(u.PostMessageW(W.HWND(h), 0x10, W.WPARAM(0), W.LPARAM(0))) or True)  # WM_CLOSE
     end = time.time() + 20
-    while k.WaitForSingleObject(process.hProcess, 200) and time.time() < end:
-        u.EnumDesktopWindows(desk, close, 0)
-    k.TerminateProcess(process.hProcess, 99)
-    k.GetExitCodeProcess(process.hProcess, ctypes.byref(code))
-    return report("without", "ends with code 10, which is explained", code.value == 10 and "10" in FILE["exit_codes"])
+    while p.poll() is None and time.time() < end:
+        u.EnumWindows(close, 0)
+        time.sleep(0.2)
+    p.kill()
+    return report("without", "ends with code 10, which is explained", p.wait() == 10 and "10" in FILE["exit_codes"])
 
 
 def report(what, name, good):
@@ -133,6 +117,7 @@ def clean(d):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
+    desktop.enter()
     EXE = os.path.abspath(sys.argv[1])
     clean(RUN)
     os.makedirs(RUN)

@@ -126,11 +126,11 @@ the first start. Both games give the baseline's lines and write nothing into the
     python -I tools/wintest.py build/clang/RaymanM.exe
 
 about 45 seconds: a minimised game stands still and goes on with the same lines (but for the clock in the frame of the pause), a
-closed one ends by itself. Not checked: the real change of the focus, which would take it from the user.
+closed one ends by itself; in full screen F11 leads to a window and back, and the pause gives the same lines too. All on a desktop nobody sees (`tools/desktop.py`). Not checked: the real change of the focus, which would take it from the user.
 
 Other sizes: `--size WxH` of `regress.py`, by eye with `--shots`, looked at in 1280x720, 1920x1080, 3840x2160, 2560x1080 and 1280x1024. Full screen (F11 there and back too) was tried
-on Linux, on an invisible X server (Xvfb, 1920 x 1080) with a window manager: 640 x 480 stands in the middle, 1280 x 720 fills it. Not checked: full screen on
-Windows and macOS, a video on a wide screen.
+on Linux, on an invisible X server (Xvfb, 1920 x 1080) with a window manager: 640 x 480 stands in the middle, 1280 x 720 fills it. On Windows `wintest.py` does it. Not checked: full screen by eye on
+Windows, on macOS at all, a video on a wide screen.
 
 Pictures between the frames: `--part X` draws every picture at the part X of the way from the frame before. The lines must stay the baseline's;
 with `--shots`, part 1 is the frame itself to the last pixel and part 0 the frame before, but for texts and flat icons. The time is real only without

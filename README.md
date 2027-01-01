@@ -37,7 +37,7 @@ Both games can be played from the menu to the end of a race or battle, alone, on
 - Settings and saves in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
 
-**Not tested yet:** full screen on Windows and macOS, a real screen above 70 Hz, LAN games of four players on four computers, a race over the real internet.
+**Not tested yet:** full screen on macOS and by eye on Windows, a real screen above 70 Hz, LAN games of four players on four computers, a race over the real internet.
 
 **Planned:** online play through a server, a modern renderer beside the original look, the Wii (its renderer runs in an emulator: [docs/CONSOLES.md](docs/CONSOLES.md)).
 
@@ -52,7 +52,7 @@ Details and state: [docs/PLAN.md](docs/PLAN.md).
 The CD and the setup program are not needed. Settings and saves go to `%APPDATA%\RaymanM` or `%APPDATA%\Rayman Arena`; the first start
 takes over those of the original game.
 
-F11 changes between window and full screen; the next start remembers it. Without settings the game chooses the size of the window after the desktop.
+The game starts in full screen, in the resolution of the desktop. F11 changes to a window and back; the next start remembers it.
 The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
 On a screen above 70 Hz pictures between the game's frames are shown; `Interpolation=0` leaves them out, what is seen is then up to 15 ms newer.
 
