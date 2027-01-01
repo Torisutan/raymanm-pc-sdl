@@ -129,7 +129,7 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     else
         fn_vChooseDisplayMode();
     GLI_fn_vSetTrilinear(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
-    GLI_g_ucInterpolation = GAM_fn_lReadIntInUbiIniFile("Interpolation", 0) != 0;
+    GLI_g_ucInterpolation = GAM_fn_lReadIntInUbiIniFile("Interpolation", 1) != 0;
     strcpy(szValue, "Agp");
     GAM_fn_vReadStringInUbiIniFile("TexturesMem", 255, szValue);
     GLI_PC_fn_vParseTexturesMemIni(szValue);
