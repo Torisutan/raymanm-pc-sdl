@@ -251,7 +251,10 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   - [x] buttons for the pages of language and video in the options, both editions
   - [x] the cheat menu behind the pause menu of a race
   - [x] the music menu in the same place
-  - [ ] races of 3 and 4 players on a divided screen: a test first, then a way in
+  - [x] races of 3 and 4 players on a divided screen, a test with a start of its own: both editions have the views, the places, the map
+    (3 players), a result for each player, the podium and the next race. The scripts give a race the keyboard and two pads; for a third
+    and a fourth the actions are there (`Action_Pad2_*`, `Action_Pad3_*`), but nothing connects them
+  - [ ] a way in for them: the choice of characters, pads 3 and 4
 - [ ] renderer, step 4 (last): a modern renderer as a module of its own beside the original look, never mixed into it
 
 ### Phase 8: online
