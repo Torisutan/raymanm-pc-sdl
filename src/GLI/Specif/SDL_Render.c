@@ -41,12 +41,16 @@ typedef struct tdstVertex_
     float a2_a2_xUV[2][2];
 } tdstVertex;
 
+/* the pixel programs, in the order of gs_a_p_stPixelShader */
+enum { C_ucPixelMain, C_ucPixelOneStage, C_ucPixelModulate, C_ucNbPixelShaders };
+
 /* everything a pipeline depends on */
 typedef struct tdstPipelineKey_
 {
     Uint8 ucSrcBlend, ucDstBlend;       /* 0: no blending */
     Uint8 ucZFunc;                      /* 0: no test */
     Uint8 ucZWrite, ucCullMode, ucStrip;
+    Uint8 ucPixelShader;
 } tdstPipelineKey;
 
 typedef struct tdstDraw_
@@ -119,7 +123,7 @@ typedef struct tdstCameraPair_
 
 static SDL_GPUDevice *gs_p_stDevice;
 static SDL_Window *gs_p_stWindow;
-static SDL_GPUShader *gs_p_stVertexShader, *gs_p_stPixelShader;
+static SDL_GPUShader *gs_p_stVertexShader, *gs_a_p_stPixelShader[C_ucNbPixelShaders];
 static SDL_GPUTextureFormat gs_eDepthFormat;
 static SDL_GPUTexture *gs_p_stScreen, *gs_p_stScreenDepth, *gs_p_stPresented;
 static SDL_GPUTexture *gs_p_stTargetDepth, *gs_p_stWhite, *gs_p_stBlit;
@@ -182,8 +186,11 @@ static void *fn_p_vAdd(tdstArray *p_stArray, Uint32 ulNumber, Uint32 ulSize)
 
 /*------------------------------------------------ start and end ------------------------------------------------*/
 
-static SDL_GPUShader *fn_p_stCreateShader(SDL_GPUShaderStage eStage, const unsigned char *p_ucDxil, size_t ulDxil, const unsigned char *p_ucSpirv, size_t ulSpirv,
-                                          const unsigned char *p_ucMetal, size_t ulMetal)
+#define M_Shader(Name) #Name, gs_a_uc##Name##Dxil, sizeof(gs_a_uc##Name##Dxil), gs_a_uc##Name##Spirv, sizeof(gs_a_uc##Name##Spirv), \
+    gs_a_uc##Name##Metal, sizeof(gs_a_uc##Name##Metal)
+
+static SDL_GPUShader *fn_p_stCreateShader(SDL_GPUShaderStage eStage, const char *szName, const unsigned char *p_ucDxil, size_t ulDxil,
+                                          const unsigned char *p_ucSpirv, size_t ulSpirv, const unsigned char *p_ucMetal, size_t ulMetal)
 {
     SDL_GPUShaderCreateInfo stInfo = { 0 };
     SDL_GPUShaderFormat ulFormats = SDL_GetGPUShaderFormats(gs_p_stDevice);
@@ -207,7 +214,7 @@ static SDL_GPUShader *fn_p_stCreateShader(SDL_GPUShaderStage eStage, const unsig
         stInfo.code_size = ulMetal;
     }
     stInfo.stage = eStage;
-    stInfo.entrypoint = eStage == SDL_GPU_SHADERSTAGE_VERTEX ? "VertexMain" : "PixelMain";
+    stInfo.entrypoint = szName;
     stInfo.num_samplers = eStage == SDL_GPU_SHADERSTAGE_VERTEX ? 0 : 2;
     stInfo.num_uniform_buffers = eStage == SDL_GPU_SHADERSTAGE_VERTEX ? 2 : 1;
     return fn_p_vCheck(SDL_CreateGPUShader(gs_p_stDevice, &stInfo));
@@ -250,10 +257,10 @@ void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
     if (REGRESS_fn_bActive() && SDL_WindowSupportsGPUPresentMode(gs_p_stDevice, p_stWindow, SDL_GPU_PRESENTMODE_IMMEDIATE))
         SDL_SetGPUSwapchainParameters(gs_p_stDevice, p_stWindow, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, SDL_GPU_PRESENTMODE_IMMEDIATE);
 
-    gs_p_stVertexShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_VERTEX, gs_a_ucVertexMainDxil, sizeof(gs_a_ucVertexMainDxil), gs_a_ucVertexMainSpirv, sizeof(gs_a_ucVertexMainSpirv),
-        gs_a_ucVertexMainMetal, sizeof(gs_a_ucVertexMainMetal));
-    gs_p_stPixelShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_FRAGMENT, gs_a_ucPixelMainDxil, sizeof(gs_a_ucPixelMainDxil), gs_a_ucPixelMainSpirv, sizeof(gs_a_ucPixelMainSpirv),
-        gs_a_ucPixelMainMetal, sizeof(gs_a_ucPixelMainMetal));
+    gs_p_stVertexShader = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_VERTEX, M_Shader(VertexMain));
+    gs_a_p_stPixelShader[C_ucPixelMain] = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_FRAGMENT, M_Shader(PixelMain));
+    gs_a_p_stPixelShader[C_ucPixelOneStage] = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_FRAGMENT, M_Shader(PixelOneStage));
+    gs_a_p_stPixelShader[C_ucPixelModulate] = fn_p_stCreateShader(SDL_GPU_SHADERSTAGE_FRAGMENT, M_Shader(PixelModulate));
     gs_eDepthFormat = SDL_GPUTextureSupportsFormat(gs_p_stDevice, SDL_GPU_TEXTUREFORMAT_D24_UNORM, SDL_GPU_TEXTURETYPE_2D, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET)
         ? SDL_GPU_TEXTUREFORMAT_D24_UNORM : SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
 
@@ -309,7 +316,8 @@ void GLI_fn_vStopRender(void)
     SDL_ReleaseGPUBuffer(gs_p_stDevice, gs_p_stIndexBuffer);
     SDL_ReleaseGPUTransferBuffer(gs_p_stDevice, gs_p_stTransfer);
     SDL_ReleaseGPUShader(gs_p_stDevice, gs_p_stVertexShader);
-    SDL_ReleaseGPUShader(gs_p_stDevice, gs_p_stPixelShader);
+    for (i = 0; i < C_ucNbPixelShaders; i++)
+        SDL_ReleaseGPUShader(gs_p_stDevice, gs_a_p_stPixelShader[i]);
     SDL_ReleaseWindowFromGPUDevice(gs_p_stDevice, gs_p_stWindow);
     SDL_DestroyGPUDevice(gs_p_stDevice);
     gs_p_stDevice = NULL;
@@ -372,7 +380,7 @@ static SDL_GPUGraphicsPipeline *fn_p_stGetPipeline(const tdstPipelineKey *p_stKe
     stTarget.blend_state.color_write_mask = SDL_GPU_COLORCOMPONENT_R | SDL_GPU_COLORCOMPONENT_G | SDL_GPU_COLORCOMPONENT_B;
 
     stInfo.vertex_shader = gs_p_stVertexShader;
-    stInfo.fragment_shader = gs_p_stPixelShader;
+    stInfo.fragment_shader = gs_a_p_stPixelShader[p_stKey->ucPixelShader];
     stInfo.vertex_input_state.vertex_buffer_descriptions = &c_stBuffer;
     stInfo.vertex_input_state.num_vertex_buffers = 1;
     stInfo.vertex_input_state.vertex_attributes = c_a_stAttribute;
@@ -909,6 +917,13 @@ static void fn_vColor(float *a4_x, unsigned int ulColor)
     a4_x[3] = (double)((ulColor >> 24) & 0xFF) / 255.0f;
 }
 
+/* texture x diffuse, in either order */
+static unsigned char fn_bModulate(const Sint32 *a3_lStage)
+{
+    return a3_lStage[0] == GLI_C_lOpModulate && ((a3_lStage[1] == GLI_C_lArgTexture && a3_lStage[2] == GLI_C_lArgDiffuse)
+        || (a3_lStage[1] == GLI_C_lArgDiffuse && a3_lStage[2] == GLI_C_lArgTexture));
+}
+
 /* a draw with the state as it is now; p_stVertices as in tdstCommand */
 static void fn_vAddDraw(const tdstCommand *p_stSource, Uint32 ulFirst, Uint32 ulNumber, unsigned char bStrip, unsigned char bScreen, unsigned char bColor)
 {
@@ -988,6 +1003,9 @@ static void fn_vAddDraw(const tdstCommand *p_stSource, Uint32 ulFirst, Uint32 ul
     }
     stState.stKey.ucCullMode = (Uint8)p_stRS->lCullMode;
     stState.stKey.ucStrip = bStrip;
+    if (!p_stRS->lAlphaTest && stState.stPixel.a2_a4_lColor[1][0] == GLI_C_lOpOff)
+        stState.stKey.ucPixelShader = fn_bModulate(stState.stPixel.a2_a4_lColor[0]) && fn_bModulate(stState.stPixel.a2_a4_lAlpha[0])
+            ? C_ucPixelModulate : C_ucPixelOneStage;
 
     p_stLast = gs_stStates.ulNumber ? (tdstDrawState *)gs_stStates.d_vData + gs_stStates.ulNumber - 1 : NULL;
     if (p_stLast == NULL || memcmp(p_stLast, &stState, sizeof(stState)))

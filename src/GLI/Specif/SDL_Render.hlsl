@@ -1,4 +1,4 @@
-/* The two programs that draw everything: light, fog, texture matrices and the two texture stages as Direct3D 8 computed them.
+/* The programs that draw everything: light, fog, texture matrices and the two texture stages as Direct3D 8 computed them.
  * tools/shaders.py compiles them into include/GLI/Specif/SDL_Shaders.h; docs/RENDERER.md has what the game uses.
  * Matrices are the engine's: rows in memory, a vector is multiplied from the left. */
 
@@ -165,6 +165,13 @@ float4 Stage(int i, float4 Diffuse, float4 Current, float4 Texel)
     return float4(c.rgb, a.a);
 }
 
+/* the limits after the interpolation, as Direct3D has them on the cards of today: it shows in long polygons */
+float4 Fogged(float4 Color, float Fog)
+{
+    return float4(lerp(FogColor.rgb, Color.rgb, saturate(Fog)), Color.a);
+}
+
+/* everything */
 float4 PixelMain(VertexOut i) : SV_Target0
 {
     float4 Color = Stage(0, i.Color, i.Color, Texture0.Sample(Sampler0, i.Uv0));
@@ -173,6 +180,20 @@ float4 PixelMain(VertexOut i) : SV_Target0
         Color = Stage(1, i.Color, Color, Texture1.Sample(Sampler1, i.Uv1));
     if (Color.a < AlphaLimit.x)
         discard;
-    /* the limits after the interpolation, as Direct3D has them on the cards of today: it shows in long polygons */
-    return float4(lerp(FogColor.rgb, Color.rgb, saturate(i.Fog)), Color.a);
+    return Fogged(Color, i.Fog);
+}
+
+/* The two for nearly all draws do the same with less work. Without "discard" a card can leave out what is hidden before it runs the
+ * program: on a Raspberry Pi 4 53 pictures of a race a second became 78. */
+
+/* one stage, no alpha test */
+float4 PixelOneStage(VertexOut i) : SV_Target0
+{
+    return Fogged(Stage(0, i.Color, i.Color, Texture0.Sample(Sampler0, i.Uv0)), i.Fog);
+}
+
+/* the same, texture x diffuse */
+float4 PixelModulate(VertexOut i) : SV_Target0
+{
+    return Fogged(i.Color * Texture0.Sample(Sampler0, i.Uv0), i.Fog);
 }

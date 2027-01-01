@@ -1,6 +1,6 @@
 # The renderer
 
-`include/GLI/Specif/Render.h` is what the engine calls, without a type of SDL. `src/GLI/Specif/SDL_Render.c` is the renderer behind it, on SDL_GPU; `SDL_Render.hlsl` holds its two programs, compiled by `tools/shaders.py` into
+`include/GLI/Specif/Render.h` is what the engine calls, without a type of SDL. `src/GLI/Specif/SDL_Render.c` is the renderer behind it, on SDL_GPU; `SDL_Render.hlsl` holds its programs, compiled by `tools/shaders.py` into
 `include/GLI/Specif/SDL_Shaders.h` (for Direct3D 12, Vulkan and Metal; needs `dxc` and `spirv-cross` of the Vulkan SDK, only after a change). The engine sets its state in the structures of
 `PC_DeviceState.h`; every draw takes it as it is then. A frame is collected and goes to the card as a whole at the present, because
 copies to the card cannot be made while something is drawn. On the Wii `WII_Render.c` stands in its place, on GX (`docs/CONSOLES.md`).
@@ -85,7 +85,7 @@ not 2), a texture in the modulate 2x pass (`p_stLightMapTexture`), and MODULATE 
 
 ## What followed for the port
 
-- One vertex and one fragment program with a few numbers as parameters can do all of it; the pipeline objects of SDL_GPU differ only by
+- One vertex and one fragment program with a few numbers as parameters can do all of it (two shorter fragment programs do the same for nearly all draws, for speed); the pipeline objects of SDL_GPU differ only by
   layout, topology and the 16 combinations. They are made when first needed.
 - What Direct3D 8 does and SDL_GPU does not: texel centres half a pixel off for the screen vertices, fog and light per vertex, the
   alpha test, the texture matrices. These go into the programs.
