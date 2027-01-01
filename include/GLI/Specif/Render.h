@@ -42,6 +42,7 @@ void GLI_fn_vDrawElement(int lFirstVertex, const short *d_xIndex, int lNbIndices
 void GLI_fn_vDrawSprites(const GLI_tdstSpriteVertex *d_stVertex, int lNbVertices, unsigned char bQuads);
 void GLI_fn_vDrawScreen(const GLI_tdstScreenVertex *d_stVertex, int lNbVertices, unsigned char bQuads);
 void GLI_fn_vPresent(void);
+void GLI_fn_vWaitForScreen(void);
 /* pictures between the frame before and this one, until GLI_fn_vEndPresentBetween, in place of GLI_fn_vPresent */
 extern unsigned char GLI_g_ucInterpolation;
 unsigned char GLI_fn_bCanPresentBetween(void);

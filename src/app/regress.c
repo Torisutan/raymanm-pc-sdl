@@ -275,12 +275,12 @@ float REGRESS_fn_xPart(void)
     return gs_xPart;
 }
 
-int REGRESS_fn_bShot(void)
+int REGRESS_fn_bShot(unsigned int ulPicture)
 {
     int i;
 
     for (i = 0; i < gs_iNbShots; i++)
-        if (gs_a_ulShot[i] == gs_ulFrame)
+        if (gs_a_ulShot[i] == ulPicture)
             return 1;
     return 0;
 }

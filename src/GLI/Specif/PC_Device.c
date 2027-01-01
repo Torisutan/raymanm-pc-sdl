@@ -5,6 +5,7 @@
 #include "GLI/Init_Gli.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include "app/regress.h"
 #include <SDL3/SDL_timer.h>
 #include <stdlib.h>
 #include <string.h>
@@ -55,10 +56,19 @@ static float GLI_fn_xPartOfFrame(void)
     return SDL_min((float)(SDL_GetTicksNS() - gs_ulLastFlip) / (GLI_C_lShortestFrame * 1000000.0f), 1.0f);
 }
 
+/* in place of most of the original's loop, which keeps the processor busy; the clock of a test run does not go on meanwhile */
+static void fn_vSleepUntil(unsigned int ulTicks)
+{
+    Uint64 ulNow = SDL_GetTicksNS(), ulEnd = SDL_MS_TO_NS(ulTicks);
+
+    if (!REGRESS_fn_bActive() && ulNow < ulEnd)
+        SDL_DelayPrecise(ulEnd - ulNow);
+}
+
 /* 0x0040E3A0 */
 void GLI_DRV_vFlipDevice(void)
 {
-    unsigned char bBetween, bShown = 0;
+    unsigned char bBetween = 0, bShown = 0;
 
     if (!GLI_xIsGliInit())
         return;
@@ -66,6 +76,7 @@ void GLI_DRV_vFlipDevice(void)
     {
         GLI_g_ucFirstFlip = 0;
         GLI_g_ulTimeOfFlip = GLI_g_ulTimeOfLastFlip = TMR_fn_ulGetTicks();
+        GLI_fn_vPresent();
     }
     else
     {
@@ -73,6 +84,11 @@ void GLI_DRV_vFlipDevice(void)
 
         bBetween = GLI_fn_bCanPresentBetween();
         GLI_g_ucHasWaitedForFlip = 0;
+        if (!bBetween)
+        {
+            GLI_fn_vPresent();      /* before the wait: what follows, the input first of all, is as new as it can be */
+            fn_vSleepUntil(GLI_g_ulTimeOfLastFlip + GLI_C_lShortestFrame);
+        }
         while (1)
         {
             GLI_g_ulTimeOfFlip = ulTime;
@@ -95,8 +111,10 @@ void GLI_DRV_vFlipDevice(void)
     GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
     if (bShown)
         GLI_fn_vEndPresentBetween();
-    else
+    else if (bBetween)
         GLI_fn_vPresent();
+    else
+        GLI_fn_vWaitForScreen();
 }
 
 /* 0x0040E460 */

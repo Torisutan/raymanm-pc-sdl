@@ -872,16 +872,24 @@ GLI_tdstSurface *GLI_fn_p_stGetPicture(unsigned char bPresented)
     return p_stSurface;
 }
 
+/* until the picture before is seen: the next one goes where the one before that is */
+void GLI_fn_vWaitForScreen(void)
+{
+    if (!REGRESS_fn_bActive() && VIDEO_GetRetraceCount() == gs_ulRetrace)
+        VIDEO_WaitVSync();
+}
+
 void GLI_fn_vPresent(void)
 {
     GLI_tdstSurface *p_stSurface;
     SDL_Surface *p_stShot;
     static unsigned int s_ulLastShot = 0xFFFFFFFF;
+    unsigned int ulPicture = REGRESS_fn_ulFrame() + 1;      /* as the original counts, which reads the input before it shows */
     char szName[32];
 
-    if (REGRESS_fn_bShot() && s_ulLastShot != REGRESS_fn_ulFrame())
+    if (REGRESS_fn_bShot(ulPicture) && s_ulLastShot != ulPicture)
     {
-        s_ulLastShot = REGRESS_fn_ulFrame();
+        s_ulLastShot = ulPicture;
         p_stSurface = GLI_fn_p_stGetPicture(0);
         p_stShot = SDL_CreateSurfaceFrom(p_stSurface->lWidth, p_stSurface->lHeight, SDL_PIXELFORMAT_BGRX32, p_stSurface->p_ucPixels, p_stSurface->lWidth * 4);
         SDL_snprintf(szName, sizeof(szName), "shot%05u.bmp", s_ulLastShot);
@@ -890,8 +898,7 @@ void GLI_fn_vPresent(void)
         GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
     }
     GX_DrawDone();
-    if (!REGRESS_fn_bActive() && VIDEO_GetRetraceCount() == gs_ulRetrace)   /* the one before is not seen yet, and this one goes where the one before that is */
-        VIDEO_WaitVSync();
+    GLI_fn_vWaitForScreen();
     GX_CopyDisp(gs_a2_p_vShown[!gs_lShown], GX_FALSE);
     GX_DrawDone();
     gs_lShown = !gs_lShown;

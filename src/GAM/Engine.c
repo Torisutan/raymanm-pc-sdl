@@ -56,6 +56,8 @@ unsigned char g_bSectorDisplayPriorityFixed = 0;
 unsigned char g_a4_ucSectorDisplayPriority[4];
 unsigned char g_ucCurrentViewport = 0;
 
+static unsigned char gs_bFirstFrame;        /* the picture of the loading is still to be faded out */
+
 /* 0x0042CCF0 */
 void fn_vChooseTheGoodInit(void)
 {
@@ -63,6 +65,7 @@ void fn_vChooseTheGoodInit(void)
     char szPath[2 * FIL_PATH_BUFFER_SIZE];
 
     g_stEngineStructure.ucCurrentImportance = 10;
+    gs_bFirstFrame = 1;
     switch (g_stEngineStructure.eEngineMode)
     {
     case 1:
@@ -154,11 +157,23 @@ void fn_vChooseTheGoodDesInit(void)
     }
 }
 
-/* 0x0042CFF0 */
+static void fn_vShowFrame(void)
+{
+    if (g_stEngineStructure.eEngineMode != 8)
+    {
+        GLI_fn_vDoInstantFadeIn();
+        if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, 254))
+            M_GameFatalError(E_uwGameCantFlipDevice);
+    }
+}
+
+/* 0x0042CFF0. The original shows each picture after the next frame has been computed, and reads the input before it waits
+   for the screen: what a key does is seen two frames later than here. */
 void fn_vOneTrame(void)
 {
     int i;
     unsigned char uc_ViewPortIndex;
+    unsigned char bFirstFrame;
 
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     NET_fn_vUpdate();
@@ -169,12 +184,10 @@ void fn_vOneTrame(void)
         AI_vBatchProccessOrder();
         if (g_stEngineStructure.eEngineMode != 2)
         {
-            if (g_stEngineStructure.eEngineMode != 8)
-            {
-                GLI_fn_vDoInstantFadeIn();
-                if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, 254))
-                    M_GameFatalError(E_uwGameCantFlipDevice);
-            }
+            bFirstFrame = gs_bFirstFrame;
+            gs_bFirstFrame = 0;
+            if (bFirstFrame)        /* its wait belongs to the time before the first frame */
+                fn_vShowFrame();
             fn_vActualizeEngineClock();
             SHW_fn_vInitShadowCounter();
             GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, 0, 3);
@@ -204,6 +217,9 @@ void fn_vOneTrame(void)
             HIE_fn_bInitCameraMatrixStack(&g_stEngineStructure.a_stViewportAttr[4]);
             fn_vDisplayFix(4);
             fn_vClearPlayanimTempGeometricObjects();
+            if (!bFirstFrame)
+                fn_vShowFrame();
+            fn_vPumpWindowEvents();
             fn_vEngineReadInput();
         }
     }

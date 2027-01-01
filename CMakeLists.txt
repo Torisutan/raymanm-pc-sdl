@@ -98,7 +98,7 @@ foreach(target ${RM_TARGETS})
     target_link_libraries(${target} PRIVATE JPEG::JPEG PNG::PNG SDL3::SDL3 ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
     if(NOT APPLE AND NOT target MATCHES "filetest|loadtest|turnlink")
       target_link_options(${target} PRIVATE LINKER:--wrap=time,--wrap=getifaddrs,--wrap=recvfrom   # src/app/Specif/LNX_hook.c
-        LINKER:--export-dynamic-symbol=REGRESS_fn_bShot)   # tools/ref/nodraw.c
+        LINKER:--export-dynamic-symbol=REGRESS_fn_bShot,--export-dynamic-symbol=REGRESS_fn_ulFrame)   # tools/ref/nodraw.c
     endif()
   endif()
 endforeach()

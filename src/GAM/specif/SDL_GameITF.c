@@ -102,7 +102,6 @@ void fn_uiEngineMainLoop(void)
         while (GAM_PC_fn_bExitEventOrEndOfOneStep() == 0)
         {
             g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
-            fn_vPumpWindowEvents();
             fn_vOneTrame();
         }
         fn_vChooseTheGoodDesInit();

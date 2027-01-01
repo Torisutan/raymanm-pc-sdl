@@ -265,7 +265,7 @@ static HRESULT WINAPI fn_Present(IDirect3DDevice8 *p, const RECT *a, const RECT 
 {
     static unsigned long s_ulLast;
 
-    if (REGRESS_fn_bShot() && s_ulLast != REGRESS_fn_ulFrame())
+    if (REGRESS_fn_bShot(REGRESS_fn_ulFrame()) && s_ulLast != REGRESS_fn_ulFrame())
     {
         s_ulLast = REGRESS_fn_ulFrame();
         fn_vShot(p);

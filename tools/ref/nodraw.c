@@ -5,14 +5,15 @@
 #include <dlfcn.h>
 #include <SDL3/SDL_gpu.h>
 
-int REGRESS_fn_bShot(void); /* of the game */
+int REGRESS_fn_bShot(unsigned int ulPicture); /* of the game */
+unsigned int REGRESS_fn_ulFrame(void);
 
 void SDL_DrawGPUIndexedPrimitives(SDL_GPURenderPass *p_stPass, Uint32 ulNbIndices, Uint32 ulNbInstances, Uint32 ulIndex, Sint32 lVertex,
                                   Uint32 ulInstance)
 {
     static void (*s_pfn)(SDL_GPURenderPass *, Uint32, Uint32, Uint32, Sint32, Uint32);
 
-    if (!REGRESS_fn_bShot())
+    if (!REGRESS_fn_bShot(REGRESS_fn_ulFrame() + 1))
         return;
     if (s_pfn == NULL)
         *(void **)&s_pfn = dlsym(RTLD_NEXT, "SDL_DrawGPUIndexedPrimitives");

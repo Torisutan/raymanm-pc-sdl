@@ -145,6 +145,9 @@ static SDL_GPUTransferBuffer *gs_p_stTransfer;
 static Uint32 gs_ulVertexSize, gs_ulIndexSize, gs_ulTransferSize;
 
 static SDL_GPUCommandBuffer *gs_p_stCommandBuffer;  /* open while there are copies */
+static SDL_GPUCommandBuffer *gs_p_stWindowBuffer;   /* open while the window's next picture is taken */
+static SDL_GPUTexture *gs_p_stWindowPicture;
+static Uint32        gs_ulWindowWidth, gs_ulWindowHeight;
 static SDL_GPUCopyPass *gs_p_stCopyPass;
 
 static void fn_vFatal(void)
@@ -243,6 +246,7 @@ void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
     SDL_DestroyProperties(ulProperties);
     if (gs_p_stDevice == NULL || !SDL_ClaimWindowForGPUDevice(gs_p_stDevice, p_stWindow))
         fn_vFatal();
+    SDL_SetGPUAllowedFramesInFlight(gs_p_stDevice, 1);      /* two are as fast, but the picture comes a frame later */
     if (REGRESS_fn_bActive() && SDL_WindowSupportsGPUPresentMode(gs_p_stDevice, p_stWindow, SDL_GPU_PRESENTMODE_IMMEDIATE))
         SDL_SetGPUSwapchainParameters(gs_p_stDevice, p_stWindow, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, SDL_GPU_PRESENTMODE_IMMEDIATE);
 
@@ -275,6 +279,7 @@ double GLI_fn_xGetRefreshRate(void)
 }
 
 static void fn_vSubmit(void);
+static void fn_vGiveWindow(void);
 
 void GLI_fn_vStopRender(void)
 {
@@ -283,6 +288,7 @@ void GLI_fn_vStopRender(void)
     if (gs_p_stDevice == NULL)
         return;
     fn_vSubmit();
+    fn_vGiveWindow();
     SDL_WaitForGPUIdle(gs_p_stDevice);
     for (i = 0; i < gs_ulNbPipelines; i++)
         SDL_ReleaseGPUGraphicsPipeline(gs_p_stDevice, gs_a_stPipeline[i].p_stPipeline);
@@ -1429,8 +1435,29 @@ void GLI_fn_vGetPictureInWindow(int lWindowWidth, int lWindowHeight, int *p_lLef
     *p_lTop = (lWindowHeight - *p_lHeight) / 2;
 }
 
-/* the drawn picture to the one that is kept, and into the window if that has room for one now */
-static void fn_vShow(SDL_GPUTexture *p_stSwapchain, Uint32 ulWidth, Uint32 ulHeight)
+/* takes the window's next picture if it is not there yet, with a command buffer of its own: it may be taken long before it is drawn.
+   Gives whether there is one: none while the window is minimized, and without bWait none while the screen needs them all */
+static unsigned char fn_bTakeWindow(unsigned char bWait)
+{
+    if (gs_p_stWindowBuffer == NULL)
+        gs_p_stWindowBuffer = fn_p_vCheck(SDL_AcquireGPUCommandBuffer(gs_p_stDevice));
+    if (gs_p_stWindowPicture == NULL
+        && !(bWait ? SDL_WaitAndAcquireGPUSwapchainTexture : SDL_AcquireGPUSwapchainTexture)(gs_p_stWindowBuffer, gs_p_stWindow, &gs_p_stWindowPicture, &gs_ulWindowWidth, &gs_ulWindowHeight))
+        fn_vFatal();
+    return gs_p_stWindowPicture != NULL;
+}
+
+/* gives the window's picture to the screen */
+static void fn_vGiveWindow(void)
+{
+    if (gs_p_stWindowBuffer != NULL && !SDL_SubmitGPUCommandBuffer(gs_p_stWindowBuffer))
+        fn_vFatal();
+    gs_p_stWindowBuffer = NULL;
+    gs_p_stWindowPicture = NULL;
+}
+
+/* the drawn picture to the one that is kept, and into the window's if that is there */
+static void fn_vShow(void)
 {
     SDL_GPUBlitInfo stBlit = { 0 };
     int lLeft, lTop, lWidth, lHeight;
@@ -1442,10 +1469,13 @@ static void fn_vShow(SDL_GPUTexture *p_stSwapchain, Uint32 ulWidth, Uint32 ulHei
     stBlit.load_op = SDL_GPU_LOADOP_DONT_CARE;
     stBlit.filter = SDL_GPU_FILTER_NEAREST;
     SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
-    if (p_stSwapchain != NULL)      /* none while the window is minimized */
+    if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
+        fn_vFatal();
+    gs_p_stCommandBuffer = NULL;
+    if (gs_p_stWindowPicture != NULL)
     {
-        GLI_fn_vGetPictureInWindow(ulWidth, ulHeight, &lLeft, &lTop, &lWidth, &lHeight);
-        stBlit.destination.texture = p_stSwapchain;
+        GLI_fn_vGetPictureInWindow(gs_ulWindowWidth, gs_ulWindowHeight, &lLeft, &lTop, &lWidth, &lHeight);
+        stBlit.destination.texture = gs_p_stWindowPicture;
         stBlit.destination.x = lLeft;
         stBlit.destination.y = lTop;
         stBlit.destination.w = lWidth;
@@ -1453,11 +1483,9 @@ static void fn_vShow(SDL_GPUTexture *p_stSwapchain, Uint32 ulWidth, Uint32 ulHei
         stBlit.load_op = SDL_GPU_LOADOP_CLEAR;
         stBlit.clear_color.a = 1.0f;
         stBlit.filter = SDL_GPU_FILTER_LINEAR;
-        SDL_BlitGPUTexture(gs_p_stCommandBuffer, &stBlit);
+        SDL_BlitGPUTexture(gs_p_stWindowBuffer, &stBlit);
     }
-    if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
-        fn_vFatal();
-    gs_p_stCommandBuffer = NULL;
+    fn_vGiveWindow();
 }
 
 /* whether pictures between the frames make sense: a screen that is faster than the game, and a frame that can be drawn again */
@@ -1478,59 +1506,49 @@ unsigned char GLI_fn_bCanPresentBetween(void)
 unsigned char GLI_fn_bPresentBetween(float (*p_fn_xPart)(void), unsigned long long ulEnd)
 {
     Uint64 ulNow = SDL_GetTicksNS(), ulNext = gs_ulLastShown + gs_ulRefresh;
-    SDL_GPUTexture *p_stSwapchain = NULL;
-    Uint32 ulWidth, ulHeight;
 
     if (ulNext < ulNow && gs_ulRefresh != 0)
         ulNext += (ulNow - ulNext + gs_ulRefresh - 1) / gs_ulRefresh * gs_ulRefresh;
-    if (ulNext > ulEnd)
-        return 0;
-    fn_p_stCopy();
-    if (!SDL_AcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &ulWidth, &ulHeight))
-        fn_vFatal();
-    if (p_stSwapchain == NULL)
+    if (ulNext > ulEnd || !fn_bTakeWindow(0))
         return 0;
     gs_ulLastShown = SDL_GetTicksNS();
     gs_xPart = p_fn_xPart();
     fn_vReplay();
-    fn_vShow(p_stSwapchain, ulWidth, ulHeight);
+    fn_vShow();
     return 1;
 }
 
 /* the frame has been shown by GLI_fn_bPresentBetween */
 void GLI_fn_vEndPresentBetween(void)
 {
-    if (gs_p_stCopyPass != NULL)        /* waited for a picture there was no room for */
-    {
-        SDL_EndGPUCopyPass(gs_p_stCopyPass);
-        gs_p_stCopyPass = NULL;
-        if (!SDL_SubmitGPUCommandBuffer(gs_p_stCommandBuffer))
-            fn_vFatal();
-        gs_p_stCommandBuffer = NULL;
-    }
     fn_vEndFrame(1);
+}
+
+/* until the window takes the next picture: so the wait for the screen is over before the next frame begins */
+void GLI_fn_vWaitForScreen(void)
+{
+    if (!REGRESS_fn_bActive())
+        fn_bTakeWindow(1);
 }
 
 /* a test run shows one picture of thirty and keeps those it is asked for */
 void GLI_fn_vPresent(void)
 {
     static unsigned int s_ulLastShot = 0xFFFFFFFF;
-    SDL_GPUTexture *p_stSwapchain = NULL;
+    unsigned int ulPicture = REGRESS_fn_ulFrame() + 1;      /* as the original counts, which reads the input before it shows */
     GLI_tdstSurface *p_stSurface;
     SDL_Surface *p_stShot;
-    Uint32 ulWidth = 0, ulHeight = 0;
     char szName[32];
 
     gs_xPart = REGRESS_fn_bActive() ? REGRESS_fn_xPart() : 1.0f;
     fn_vReplay();
     fn_vEndFrame(1);
-    if ((!REGRESS_fn_bActive() || REGRESS_fn_ulFrame() % 30 == 0)
-        && !SDL_WaitAndAcquireGPUSwapchainTexture(gs_p_stCommandBuffer, gs_p_stWindow, &p_stSwapchain, &ulWidth, &ulHeight))
-        fn_vFatal();
-    fn_vShow(p_stSwapchain, ulWidth, ulHeight);
-    if (REGRESS_fn_bShot() && s_ulLastShot != REGRESS_fn_ulFrame())
+    if (!REGRESS_fn_bActive() || ulPicture % 30 == 0)
+        fn_bTakeWindow(1);
+    fn_vShow();
+    if (REGRESS_fn_bShot(ulPicture) && s_ulLastShot != ulPicture)
     {
-        s_ulLastShot = REGRESS_fn_ulFrame();
+        s_ulLastShot = ulPicture;
         p_stSurface = GLI_fn_p_stGetPicture(0);
         SDL_snprintf(szName, sizeof(szName), "shot%05u.bmp", s_ulLastShot);
         p_stShot = SDL_CreateSurfaceFrom(p_stSurface->lWidth, p_stSurface->lHeight, SDL_PIXELFORMAT_XRGB8888, p_stSurface->p_ucPixels, p_stSurface->lWidth * 4);

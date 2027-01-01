@@ -132,6 +132,12 @@ with `--shots`, part 1 is the frame itself to the last pixel and part 0 the fram
 the harness: measured once on Linux with `gamescope --backend headless -r 144`, 65 frames and 141 pictures a second, as many frames as without. Not
 checked: a real screen above 70 Hz.
 
+Delay from the key's state to its picture: measured without the harness and without a screen that is seen (an invisible desktop, 60 Hz), with a
+clock noted at the read of the events and after the picture has been handed over. Before row 35 of `docs/DEVIATIONS.md`: 50 ms with Direct3D 12 and
+with Vulkan, three pictures. Since then: 1 to 2 ms with Direct3D 12, which hands over without waiting, and 16.5 ms with Vulkan, which waits for the
+screen in that call. What the system and the screen add is not in these numbers. Frames in flight: on a Raspberry Pi 4, where the graphics chip is
+the limit, one is as fast as two (38 pictures a second at 640x480, 15 at 1280x720).
+
     python -I tools/inputtest.py [msvc|clang]
 
 runs `tests/inputtest.c`, about a second, without a window or a real device: keys, typed text, mouse, gamepads and joysticks
