@@ -34,6 +34,15 @@ int GLI_fn_lDisplayModeBPP(void)
     return GLI_g_stDisplayMode.lBitsPerPixel;
 }
 
+/* the size of the picture from the one asked for */
+void GLI_fn_vSetWidescreen(unsigned char bWidescreen)
+{
+    GLI_g_ucWidescreen = bWidescreen;
+    GLI_g_stDisplayMode.lWidth = GLI_g_stRequestedDisplayMode.lWidth;
+    if (!bWidescreen && GLI_g_stDisplayMode.lWidth * 3 > GLI_g_stDisplayMode.lHeight * 4)
+        GLI_g_stDisplayMode.lWidth = GLI_g_stDisplayMode.lHeight * 4 / 3;
+}
+
 /* 0x0040F660 */
 int GLI_fn_lGetBrightness(void)
 {

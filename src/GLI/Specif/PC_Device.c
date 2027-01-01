@@ -12,6 +12,7 @@
 
 GLI_tdstDisplayMode  GLI_g_stRequestedDisplayMode;          /* 0x0084B680 */
 GLI_tdstDisplayMode  GLI_g_stDisplayMode;                /* 0x0084B690 */
+unsigned char        GLI_g_ucWidescreen = 1;
 unsigned char        GLI_g_ucTrilinear;                   /* 0x0084B6A6 */
 unsigned int         GLI_g_ulTimeOfLastFlip = 0;               /* 0x005C02AC */
 unsigned int         GLI_g_ulTimeOfFlip = 0;            /* 0x005C02B0 */

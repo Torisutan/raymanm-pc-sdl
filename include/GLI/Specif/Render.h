@@ -27,6 +27,7 @@ typedef struct GLI_tdstSurface_
 /* the window is the one of GAM_fn_p_vGetWindow. A card that cannot do it ends the program with a message */
 void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight);
 void GLI_fn_vStopRender(void);
+void GLI_fn_vResizePicture(int lWidth, int lHeight);      /* between two frames */
 double GLI_fn_xGetRefreshRate(void);
 
 /* what is drawn is collected and goes to the card at the end of the frame, or before when its order asks for it */

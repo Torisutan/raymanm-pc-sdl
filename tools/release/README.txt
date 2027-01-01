@@ -16,6 +16,9 @@ Settings and saves are in %APPDATA%\RaymanM or %APPDATA%\Rayman Arena; the first
 The game starts in full screen. F11 changes to a window and back; the next start remembers it. In Ubi.ini there, in the game's section:
   Gli_Mode=0 - 1280 x 720 x 32     window (0) or full screen (1), and the size of the picture
   Interpolation=0                  no pictures between the game's own on a screen above 70 Hz: less smooth, up to 15 ms newer
+  UnusedContent=1                  the unused pages for language and picture shape in the options
+                                   and for cheats and music in the pause menu
+  Widescreen=0                     a 4:3 picture on a wide screen
 
 LAN GAMES
 Rayman M: LAN GAME in the main menu, races only. Rayman Arena: its own LAN menu, races and battles.

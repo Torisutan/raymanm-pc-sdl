@@ -20,6 +20,7 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "NET/netsession.h"
 #include "SND/snddirectory.h"
+#include "GAM/MenuHidden.h"
 #include "GAM/MenuLan.h"
 #include <stdio.h>
 
@@ -111,12 +112,14 @@ void fn_vChooseTheGoodInit(void)
             }
         }
         fn_vInitLevelLoop();
+        GAM_fn_vOpenPausePages();
         fn_vChangeEngineMode(9);
         fn_vValidateAllOption();
         GLI_fn_vInitInstantFadeIn(4);
         break;
     case 7:
         fn_vInitDeadLoop();
+        GAM_fn_vOpenPausePages();
         fn_vValidateAllOption();
         fn_vChangeEngineMode(9);
         GLI_fn_vInitInstantFadeIn(4);
@@ -178,6 +181,7 @@ void fn_vOneTrame(void)
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     NET_fn_vUpdate();
     GAM_fn_vUpdateLanMenu();
+    GAM_fn_vUpdateHiddenPages();
     if (!fn_bEndOfGame())
     {
         fn_vEngine();

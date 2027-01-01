@@ -233,6 +233,17 @@ static SDL_GPUTexture *fn_p_stCreate(SDL_GPUTextureFormat eFormat, SDL_GPUTextur
     return fn_p_vCheck(SDL_CreateGPUTexture(gs_p_stDevice, &stInfo));
 }
 
+static void fn_vCreateScreen(int lWidth, int lHeight)
+{
+    gs_lScreenWidth = lWidth;
+    gs_lScreenHeight = lHeight;
+    gs_p_stScreen = GLI_fn_p_vCreateTexture(lWidth, lHeight, 0);
+    gs_p_stPresented = GLI_fn_p_vCreateTexture(lWidth, lHeight, 0);
+    gs_p_stScreenDepth = fn_p_stCreate(gs_eDepthFormat, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, lWidth, lHeight, 1);
+    GLI_fn_vSetTarget(NULL, 0, 0);
+    GLI_fn_vClearTarget(1, 1, 0);
+}
+
 void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
 {
     static const Uint32 c_ulWhite = 0xFFFFFFFF;
@@ -264,15 +275,9 @@ void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
     gs_eDepthFormat = SDL_GPUTextureSupportsFormat(gs_p_stDevice, SDL_GPU_TEXTUREFORMAT_D24_UNORM, SDL_GPU_TEXTURETYPE_2D, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET)
         ? SDL_GPU_TEXTUREFORMAT_D24_UNORM : SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
 
-    gs_lScreenWidth = lWidth;
-    gs_lScreenHeight = lHeight;
-    gs_p_stScreen = GLI_fn_p_vCreateTexture(lWidth, lHeight, 0);
-    gs_p_stPresented = GLI_fn_p_vCreateTexture(lWidth, lHeight, 0);
-    gs_p_stScreenDepth = fn_p_stCreate(gs_eDepthFormat, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, lWidth, lHeight, 1);
     gs_p_stWhite = GLI_fn_p_vCreateTexture(1, 1, 1);
     GLI_fn_vLoadTexture(gs_p_stWhite, 1, 1, 1, GLI_ePixelA8R8G8B8, &c_ulWhite);
-    GLI_fn_vSetTarget(NULL, 0, 0);
-    GLI_fn_vClearTarget(1, 1, 0);
+    fn_vCreateScreen(lWidth, lHeight);
 }
 
 double GLI_fn_xGetRefreshRate(void)
@@ -288,24 +293,36 @@ double GLI_fn_xGetRefreshRate(void)
 static void fn_vSubmit(void);
 static void fn_vGiveWindow(void);
 
+static void fn_vReleaseScreen(void)
+{
+    fn_vSubmit();
+    fn_vGiveWindow();
+    SDL_WaitForGPUIdle(gs_p_stDevice);
+    SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stScreen);
+    SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stScreenDepth);
+    SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stPresented);
+    gs_stCommandsBefore.ulNumber = 0;
+}
+
+void GLI_fn_vResizePicture(int lWidth, int lHeight)
+{
+    fn_vReleaseScreen();
+    fn_vCreateScreen(lWidth, lHeight);
+}
+
 void GLI_fn_vStopRender(void)
 {
     Uint32 i;
 
     if (gs_p_stDevice == NULL)
         return;
-    fn_vSubmit();
-    fn_vGiveWindow();
-    SDL_WaitForGPUIdle(gs_p_stDevice);
+    fn_vReleaseScreen();
     for (i = 0; i < gs_ulNbPipelines; i++)
         SDL_ReleaseGPUGraphicsPipeline(gs_p_stDevice, gs_a_stPipeline[i].p_stPipeline);
     gs_ulNbPipelines = 0;
     for (i = 0; i < 12; i++)
         SDL_ReleaseGPUSampler(gs_p_stDevice, (&gs_a_p_stSampler[0][0][0])[i]);
     SDL_zeroa(gs_a_p_stSampler);
-    SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stScreen);
-    SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stScreenDepth);
-    SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stPresented);
     SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stTargetDepth);
     SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stWhite);
     SDL_ReleaseGPUTexture(gs_p_stDevice, gs_p_stBlit);
@@ -321,7 +338,6 @@ void GLI_fn_vStopRender(void)
     SDL_ReleaseWindowFromGPUDevice(gs_p_stDevice, gs_p_stWindow);
     SDL_DestroyGPUDevice(gs_p_stDevice);
     gs_p_stDevice = NULL;
-    gs_stCommandsBefore.ulNumber = 0;
     gs_p_stTargetDepth = gs_p_stBlit = NULL;
     gs_lTargetDepthWidth = gs_lTargetDepthHeight = gs_lBlitWidth = gs_lBlitHeight = 0;
     gs_p_stVertexBuffer = gs_p_stIndexBuffer = NULL;

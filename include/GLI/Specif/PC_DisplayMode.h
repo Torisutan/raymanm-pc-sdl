@@ -23,6 +23,8 @@ int           GLI_fn_lGetDisplayModeDescription(int lMode, char *szName);
 int GLI_fn_lDisplayModeHeight(void);
 int GLI_fn_lDisplayModeWidth(void);
 int GLI_fn_lIsFullScreenMode(void);
+extern unsigned char GLI_g_ucWidescreen;             /* 0: no picture wider than 4:3 */
+void GLI_fn_vSetWidescreen(unsigned char bWidescreen);
 
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 void GLI_fn_vDoInstantFadeIn(void);

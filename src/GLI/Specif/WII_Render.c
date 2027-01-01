@@ -76,6 +76,11 @@ void GLI_fn_vStartRender(void *_p_vWindow, int lWidth, int lHeight)
     GLI_fn_vSetViewport(0, 0, lWidth, lHeight);
 }
 
+/* the television's own */
+void GLI_fn_vResizePicture(int lWidth, int lHeight)
+{
+}
+
 void GLI_fn_vStopRender(void)
 {
     int i;

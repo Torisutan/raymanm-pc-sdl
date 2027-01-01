@@ -14,7 +14,8 @@ src/app/regress.c, side by side, each in a folder of its own under build/run. No
   --shots N,N    pictures of these frames: build/run/BUILD.NAME.0/shotNNNNN.png (BUILD: the folder of the exe)
 
 A scenario is a script (see src/app/regress.c) whose first line is "# frames N", or "# frames N net M" for a LAN game of
-M instances, which are compared as NAME-0, NAME-1 .. ("net M menu": the menu opens and joins the game, not the harness).  "levels" takes the menus of
+M instances, which are compared as NAME-0, NAME-1 .. ("net M menu": the menu opens and joins the game, not the harness),
+and with "unused" at its end the game shows its unused content.  "levels" takes the menus of
 "race" (levels of TribeBin) and "battle" (FishBin) and visits every level of the game in eight runs; level-NAME is one level alone. Exit code 1: a run
 crashed, hung or differs."""
 import argparse
@@ -87,7 +88,7 @@ def link(source, name):
         os.symlink(source, name)
 
 
-def folder(name, exe):
+def folder(name, exe, ini=""):
     d = os.path.join(RUN, name)
     if os.path.isdir(d):  # only what a run made: links are removed as links
         for f in os.listdir(d):
@@ -110,7 +111,8 @@ def folder(name, exe):
         shutil.copy(exe, os.path.join(d, "RaymanM.exe"))
     else:  # a copy could still be open for writing in a process that another thread starts
         os.link(exe, os.path.join(d, "RaymanM.exe"))
-    open(os.path.join(d, "UbiSoft", "Ubi.ini"), "w").write(UBI % d + UBI.replace("[RaymanM]", "[Rayman Arena]") % d)
+    text = UBI + ini
+    open(os.path.join(d, "UbiSoft", "Ubi.ini"), "w").write(text % d + text.replace("[RaymanM]", "[Rayman Arena]") % d)
     return d
 
 
@@ -176,7 +178,7 @@ def run(exe, scen, k, shots, frames=0, line="", far=None, step=1):
     names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
     script = os.path.join(SCEN, ([s for s, n in levels() if names[0] in n][0] if names else net[1] if net else scen) + ".txt")
     frames = frames or (ENTER + len(names) * STAY if names else int(re.search(r"frames (\d+)", open(script).readline())[1]))
-    d = folder("%s.%s%s.%d" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), PREFIX, scen, k), exe)
+    d = folder("%s.%s%s.%d" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), PREFIX, scen, k), exe, "UnusedContent=1\n" if " unused" in open(script).readline() else "")
     out = os.path.join(d, "out.txt")
     e = dict(os.environ, RM_WINDIR=d, RAYMANM_USER_DIR=os.path.join(d, "UbiSoft"), RM_REGRESS_OUT=out, RM_REGRESS_INPUT=script, RM_REGRESS_FRAMES=str(frames),
              RM_REGRESS_SHOTS=shots, RM_REGRESS_LEVEL=",".join(names), RM_REGRESS_STAY=str(STAY))

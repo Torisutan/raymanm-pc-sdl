@@ -5,6 +5,7 @@
 #include "AI/Action.h"
 #include "AI/DsgMem.h"
 #include "GAM.h"
+#include "GAM/MenuHidden.h"
 #include "GAM/ZdxStuff.h"
 
 #include "GAM/LipsSync.h"
@@ -1386,6 +1387,12 @@ break;
 /* 0x004C8710 */
 tdstNodeInterpret* fn_p_stNoneProcedure(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstNodeInterpret* p_stTree)
 {
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stWidescreenProcedure(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    GAM_fn_vSetWidescreen(M_eProcedureIdInterpret(p_stTree - 1) == eProc_EnableWidescreen);
     return p_stTree;
 }
 

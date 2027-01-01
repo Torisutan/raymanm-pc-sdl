@@ -866,8 +866,8 @@ M_DEFINE_PROCEDURE(eProc_SetFamilyToLoad, "", "", "Proc_SetFamilyToLoad", fn_p_s
 M_DEFINE_PROCEDURE(eProc_SetActorToLoad, "", "", "Proc_SetActorToLoad", fn_p_stHandleActorDynamicLoad, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_MonitoringStart, "", "", "Proc_MonitoringStart", fn_p_stMonitoringStart, C_NO_PARAM, 0)
 M_DEFINE_PROCEDURE(eProc_MonitoringStop, "", "", "Proc_MonitoringStop", fn_p_stMonitoringStart, C_NO_PARAM, 0)
-M_DEFINE_PROCEDURE(eProc_EnableWidescreen, "", "", "EnableWidescreen", fn_p_stNoneProcedure, C_NO_PARAM, 0)
-M_DEFINE_PROCEDURE(eProc_DisableWidescreen, "", "", "DisableWidescreen", fn_p_stNoneProcedure, C_NO_PARAM, 0)
+M_DEFINE_PROCEDURE(eProc_EnableWidescreen, "", "", "EnableWidescreen", fn_p_stWidescreenProcedure, C_NO_PARAM, 0)
+M_DEFINE_PROCEDURE(eProc_DisableWidescreen, "", "", "DisableWidescreen", fn_p_stWidescreenProcedure, C_NO_PARAM, 0)
 
 /* Rayman Arena only, by its numbers */
 M_DEFINE_PROCEDURE(eProc_RA109, "", "", "Proc_RA109", fn_p_stNoneProcedure, C_NO_PARAM, 0)

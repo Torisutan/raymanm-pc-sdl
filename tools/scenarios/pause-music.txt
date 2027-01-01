@@ -1,0 +1,21 @@
+# frames 3600 unused
+540 548 ENTER          # title
+720 @103_247
+780 788 CLICK          # new game
+900 908 ENTER          # create a file: no
+1000 1008 LEFT
+1060 1068 ENTER        # go on without saving: yes
+1400 1408 ENTER        # single player
+1640 @194_177
+1760 1768 CLICK        # Rayman
+1900 1908 ENTER
+2160 2168 ENTER        # first ruins
+2230 2238 DOWN
+2290 2298 ENTER        # race
+2360 2368 ENTER
+2700 2708 ESC          # pause
+2780 2786 UP
+2820 2826 ENTER          # music
+2900 2906 ENTER          # Music Team
+3060 3066 ESC          # back
+3140 3146 ENTER          # go on

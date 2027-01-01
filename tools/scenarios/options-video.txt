@@ -1,0 +1,16 @@
+# frames 2700 unused
+540 548 ENTER          # title
+720 @278_295
+780 788 CLICK          # options
+960 @145_190
+1010 1018 CLICK        # video
+1420 @99_273
+1460 1468 CLICK        # normal
+1560 @188_275
+1600 1608 CLICK        # confirm
+1900 @145_190
+1940 1948 CLICK        # there again
+2320 @277_273
+2360 2368 CLICK        # widescreen
+2460 @188_275
+2500 2508 CLICK        # confirm

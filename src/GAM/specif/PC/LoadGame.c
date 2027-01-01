@@ -3,6 +3,7 @@
 #include "FIL/Specif/PC_Path.h"
 #include "GAM/Edition.h"
 #include "GAM/GameITF.h"
+#include "GAM/MenuHidden.h"
 #include "GAM/Specif/PC/LoadGame.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DisplayMode.h"
@@ -98,7 +99,7 @@ void GAM_fn_vWriteDisplayMode(void)
 {
     char szValue[80];
 
-    sprintf(szValue, "%d - %d x %d x %d", GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
+    sprintf(szValue, "%d - %d x %d x %d", GLI_fn_lIsFullScreenMode(), GLI_g_stRequestedDisplayMode.lWidth, GLI_g_stRequestedDisplayMode.lHeight, GLI_g_stRequestedDisplayMode.lBitsPerPixel);
     GAM_fn_vWriteStringInUbiIniFile("Gli_Mode", szValue);
 }
 
@@ -124,6 +125,8 @@ void GAM_fn_vReadUbiIniFileForGame(void)
         GLI_fn_vParseDisplayModeIni(szValue);
     else
         fn_vChooseDisplayMode();
+    GLI_fn_vSetWidescreen(GAM_fn_lReadIntInUbiIniFile("Widescreen", 1) != 0);
+    GAM_g_ucUnusedContent = GAM_fn_lReadIntInUbiIniFile("UnusedContent", 0) != 0;
     GLI_fn_vSetTrilinear(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
     GLI_g_ucInterpolation = GAM_fn_lReadIntInUbiIniFile("Interpolation", 1) != 0;
     strcpy(szValue, "Agp");

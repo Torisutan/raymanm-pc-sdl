@@ -1,0 +1,11 @@
+# frames 2300 unused
+540 548 ENTER          # title
+720 @278_295
+780 788 CLICK          # options
+960 @97_275
+1010 1018 CLICK        # language
+1420 @275_250
+1460 1468 CLICK        # Deutsch
+1560 @188_275
+1600 1608 CLICK        # confirm
+2000 @97_275

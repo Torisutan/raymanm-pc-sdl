@@ -1,0 +1,30 @@
+# frames 3690 unused
+540 548 ENTER          # title
+720 @195_175
+780 788 CLICK          # new game
+900 908 ENTER          # create a file: no
+1000 1008 LEFT
+1060 1068 ENTER        # go on without saving: yes
+1340 @104_273
+1400 1408 CLICK        # single player
+1640 @194_177
+1760 1768 CLICK        # Rayman
+1900 1908 ENTER
+2160 2168 ENTER        # First Ruins
+2300 2308 ENTER        # training
+2700 2708 ESC          # pause
+2780 2786 UP
+2820 2826 ENTER          # cheats
+2870 2876 ENTER          # Woundayae on
+2920 2926 DOWN
+2970 2976 ENTER          # Winiwiz on
+3020 3026 DOWN
+3070 3076 ENTER          # Yip yip on
+3150 3156 ESC          # back
+3230 3236 ENTER          # go on
+3270 3670 UP
+3330 3336 A
+3390 3396 A
+3450 3456 A
+3510 3516 A
+3570 3576 A

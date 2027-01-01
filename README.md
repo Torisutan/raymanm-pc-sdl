@@ -60,6 +60,8 @@ The game starts in full screen, in the resolution of the desktop. F11 changes to
 The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
 On a screen above 70 Hz pictures between the game's frames are shown; `Interpolation=0` leaves them out, what is seen is then up to 15 ms newer.
 
+`UnusedContent=1` in `Ubi.ini` shows what the games have but never offer: the pages for the language and the shape of the picture (4:3 or wide) in the options, and "CheatMode" and "Music mode" in the pause menu.
+
 The program can also lie in a folder of its own: `RaymanM.exe --game-dir=FOLDER` takes the game from there and only reads it.
 
 **RecompLauncher:** the packages after v0.1.0 bring `recomplauncher.json`. The launcher shows Rayman M and Rayman Arena as two games, asks for the folder in which
