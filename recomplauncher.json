@@ -33,7 +33,8 @@
   ],
   "start": {
     "program": [
-      "RaymanM.exe"
+      "RaymanM.exe",
+      "RaymanM"
     ],
     "opens": "game"
   },
@@ -250,7 +251,7 @@
   },
   "exit_codes": {
     "10": "The files of the game were not found. Pick the folder in which the game is installed (the one that holds MenuBin) again on the game's page.",
-    "1": "The graphics card could not be started. Update its driver: the game needs Direct3D 12 or Vulkan."
+    "1": "The graphics card could not be started. Update its driver: the game needs Direct3D 12 or Vulkan, on a Mac Metal."
   },
   "actions": [
     {
@@ -258,5 +259,19 @@
       "label": "Open Saves Folder",
       "open": "saves"
     }
-  ]
+  ],
+  "system": {
+    "windows": {
+      "version": "10"
+    },
+    "linux": {
+      "glibc": "2.36",
+      "graphics": {
+        "vulkan": "1.0"
+      }
+    },
+    "macos": {
+      "version": "11"
+    }
+  }
 }

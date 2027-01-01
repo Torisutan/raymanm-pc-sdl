@@ -113,10 +113,12 @@ networks: the host's lines stay the same; the client's differ in the 14 frames a
 The messages of the online service go through its queues: each whole, cut off and with fields of a wrong kind. Not checked there: what the game does
 with a message, and messages 2, 3 and 4 about players beyond the recordings.
 
-    python -I tools/package.py v0.1.0 build/clang/RaymanM.exe build/clang64/RaymanM.exe
+    python -I tools/package.py v0.1.1 build/clang/RaymanM.exe build/clang64/RaymanM.exe build/unix
 
-makes the packages of a release in `build/release`: two zips, the source of FFmpeg that has to lie beside them, checksums. The proof must have
-passed with the same programs.
+makes the packages of a release in `build/release`, the source of FFmpeg that has to lie beside them, checksums. The proof must have
+passed with the same programs. `build/unix` holds what `tools/release/unix.sh` has built for Linux (on Debian 12, so that the programs run with glibc 2.36) and on a Mac;
+those programs are others than the ones of `tools/build.py` and go through the scenarios themselves: on x86 and ARM with 64 and 32 bits, on the Mac. That found gcc 12 leaving out a
+rounding, which made another game (`CMakeLists.txt`). Their SDL is inside, `nodraw.c` does not reach it: on the Raspberry Pi they draw on its graphics chip, in a Weston without a screen.
 
     python -I tools/launchertest.py build/clang/RaymanM.exe
 

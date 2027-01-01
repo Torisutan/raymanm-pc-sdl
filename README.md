@@ -8,7 +8,7 @@ departure is listed in [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
 
 You need your own copy of the game for the PC: neither this repository nor the releases contain game data.
 
-**Download:** [releases](https://github.com/Torisutan/raymanm-pc-sdl/releases), for Windows 10 or later, 32-bit and 64-bit. Other systems: [Building](#building).
+**Download:** [releases](https://github.com/Torisutan/raymanm-pc-sdl/releases), for Windows 10 or later (x64, x86), Linux (x64, x86, arm64, armhf) and macOS 11 or later (Intel).
 
 | | | |
 |---|---|---|
@@ -17,7 +17,7 @@ You need your own copy of the game for the PC: neither this repository nor the r
 
 ## Status
 
-The first release is v0.1.0, for Windows. Built from source it also runs on Linux, 32-bit and 64-bit x86, on ARM Linux (Raspberry Pi 4) and on macOS (Intel).
+v0.1.0 was for Windows; since v0.1.1 there are packages for Linux, 32-bit and 64-bit, x86 and ARM (Raspberry Pi 4), and for macOS (Intel) too.
 Both games can be played from the menu to the end of a race or battle, alone, on a divided screen and over a LAN.
 
 **Done:**
@@ -51,6 +51,10 @@ Details and state: [docs/PLAN.md](docs/PLAN.md).
 
 The CD and the setup program are not needed. Settings and saves go to `%APPDATA%\RaymanM` or `%APPDATA%\Rayman Arena`; the first start
 takes over those of the original game.
+
+Linux and macOS: `./RaymanM --game-dir=FOLDER` with the folder of the game, or the program copied into it. Linux needs glibc 2.36 (Debian 12, Ubuntu 23.04 or later) and Vulkan;
+settings and saves go to `~/.local/share/RaymanM` or `~/Library/Application Support/RaymanM`. On macOS a downloaded program has to be allowed first:
+`xattr -d com.apple.quarantine RaymanM`. More in `README-port.txt` of the package.
 
 The game starts in full screen, in the resolution of the desktop. F11 changes to a window and back; the next start remembers it.
 The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
@@ -89,6 +93,8 @@ macOS: the Command Line Tools of Xcode, CMake, Ninja, nasm, Python 3 and vcpkg.
 ```
 VCPKG_ROOT=/path/to/vcpkg python3 -I tools/build.py            # build/clang64/RaymanM
 ```
+
+The packages for Linux and macOS come from `tools/release/unix.sh`, without vcpkg and with all libraries inside the program, for ARM too.
 
 Put the program into the folder of the installed game and start it there, as above.
 

@@ -283,6 +283,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   for each system). It waits for the answer.
 - **Question to the user, Phase 8:** which server? The map shows that the shipped games never log in themselves: Ubi's own program did, and handed the match to the game. So an
   emulator of the service (`ubi-gs`, `ubisoft_gameservice`) helps only with that program. Recommended: a small relay of our own with a list of games, for players who cannot open ports; its address in `Ubi.ini`, none by default.
+- **Release v0.1.1 (user, 2027-01-01: "everything that builds and runs"):** Windows x64 and x86, Linux x64, x86, arm64 and armhf, macOS x64 (`tools/release/unix.sh`, `tools/package.py`). Not in it:
+  the Wii (no sound, input and files yet) and macOS for Apple's processors (no such computer to run it on).
 - **Release v0.1.0 (user, 2027-01-01):** for Windows, 32 and 64 bit, built by `tools/package.py` (`docs/TESTING.md`), published on GitHub with the source of FFmpeg beside it.
 - **Next:** reports about the release; then what the user chooses: the modern renderer, the server (both questions above) or the Wii, paused with its renderer done (`docs/CONSOLES.md`).
   The next release carries `recomplauncher.json`: RecompLauncher reads it only from a release. Its catalog lists a game after the owner has submitted it there.

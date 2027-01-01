@@ -6,9 +6,9 @@ What is imported into this repository or linked into the game, and under which t
 |---|---|---|---|
 | SGI STL / STLport 3.12 (modified) | `include/SND/smap.hpp`, `slist.hpp`, `sstring.hpp` | permissive, notice below | stays |
 | STLport 4.1b6 | not in the repository; headers and DLL for the VC6 reference build | permissive, the same authors | with the reference build |
-| libjpeg-turbo 3.2 | not in the repository; from vcpkg | IJG licence (sentence below), modified BSD | stays |
-| SDL 3 | not in the repository; from vcpkg, linked statically | zlib licence | stays |
-| libpng 1.6, zlib | not in the repository; from vcpkg | libpng and zlib licences | stays |
+| libjpeg-turbo 3.2 | not in the repository; from vcpkg or `tools/release/unix.sh` | IJG licence (sentence below), modified BSD | stays |
+| SDL 3 | not in the repository; from vcpkg or `tools/release/unix.sh`, linked statically | zlib licence | stays |
+| libpng 1.6, zlib | not in the repository; from vcpkg or `tools/release/unix.sh` | libpng and zlib licences | stays |
 | IJG JPEG library 6b | not in the repository; linked by the VC6 reference build only | IJG licence, sentence below | with the reference build |
 | D3DX8 with its libpng and zlib 1.1.3 | not in the repository; `d3dx8.lib` of the DirectX 8 SDK, linked by the VC6 reference build only | Microsoft DirectX SDK licence; libpng and zlib licences | with the reference build |
 | FFmpeg 9.1: libavformat, libavcodec, libavutil with the Bink reader and decoders | not in the repository; from its own source by `ports/ffmpeg`, linked statically | LGPL 2.1 or later; built without its GPL parts | stays |
