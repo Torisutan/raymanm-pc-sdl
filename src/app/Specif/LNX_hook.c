@@ -72,12 +72,15 @@ int __wrap_getifaddrs(struct ifaddrs **d_st)
 {
     struct ifaddrs *p_st;
     int             iResult = __real_getifaddrs(d_st);
+    bool            bFound = false;
 
     if (iResult != 0 || REGRESS_fn_ulNetAddress() == 0)
         return iResult;
     for (p_st = *d_st; p_st != NULL; p_st = p_st->ifa_next)
-        if (p_st->ifa_addr != NULL && p_st->ifa_addr->sa_family == AF_INET && (p_st->ifa_flags & IFF_LOOPBACK))
+        if (p_st->ifa_addr != NULL && p_st->ifa_addr->sa_family == AF_INET && (p_st->ifa_flags & IFF_LOOPBACK)
+            && !bFound)     /* the loopback can have more than one address */
         {
+            bFound = true;
             ((struct sockaddr_in *)p_st->ifa_addr)->sin_addr.s_addr = REGRESS_fn_ulNetAddress();
             ((struct sockaddr_in *)p_st->ifa_netmask)->sin_addr.s_addr = htonl(0xFF000000);
             p_st->ifa_flags &= ~IFF_LOOPBACK;
