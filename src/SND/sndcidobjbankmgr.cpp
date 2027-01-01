@@ -2,13 +2,6 @@
 
 using namespace usnd;
 
-/* 0x0046A600 */
-usnd::CIdObjBankMgr::~CIdObjBankMgr()
-{
-    f_bDeleteAllBanks();
-    m_oSource.f_vClearObjs();
-}
-
 /* 0x0046A6C0 */
 CIdObjBank *usnd::CIdObjBankMgr::f_poGetBank(const char *szName)
 {
@@ -47,13 +40,4 @@ bool usnd::CIdObjBankMgr::f_bDeleteBank(const char *szName)
         }
     }
     return bAnswer;
-}
-
-/* 0x0046A900 */
-bool usnd::CIdObjBankMgr::f_bDeleteAllBanks(void)
-{
-    for (tdoBanks::iterator o_It = m_oBanks.begin(); o_It != m_oBanks.end(); o_It++)
-        delete (*o_It).second;
-    m_oBanks.clear();
-    return true;
 }

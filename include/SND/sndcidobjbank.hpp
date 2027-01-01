@@ -22,7 +22,6 @@ class CIdObjBankMgr
 {
 public:
     CIdObjBankMgr(void) {}
-    ~CIdObjBankMgr();
     static CIdObjBankMgr &fs_roGetInst(void)
     {
         static CIdObjBankMgr o_Inst;
@@ -31,7 +30,6 @@ public:
     }
     CIdObjBank *f_poGetBank(const char *szName);
     bool f_bDeleteBank(const char *szName);
-    bool f_bDeleteAllBanks(void);
     typedef smap<sstring, CIdObjBank *, less<sstring> > tdoBanks;
     tdoBanks         m_oBanks;
     CIdObjSource m_oSource;

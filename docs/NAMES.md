@@ -2670,7 +2670,6 @@ service (`FUN_0049E570`, `FUN_0049E580`, `FUN_0049F740`, `FUN_0054E490`, `FUN_00
 | `FUN_004695B0` | `f_vClearInfos` | inferred |
 | `FUN_0046A6C0` | `f_poGetBank` | inferred |
 | `FUN_0046A800` | `f_bDeleteBank` | inferred |
-| `FUN_0046A900` | `f_bDeleteAllBanks` | inferred |
 | `FUN_0046AD50` | `f_poGetFreeElement` | inferred |
 | `FUN_0046AD90` | `f_bIsEmpty` | inferred |
 | `FUN_0046ADA0` | `f_bIsFull` | inferred |
