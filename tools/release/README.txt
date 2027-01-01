@@ -7,6 +7,7 @@ INSTALL
 1. Open the folder in which the game is installed: the one with "RaymanM.exe" (Rayman M) or "R_Arena.exe" (Rayman Arena).
 2. Rayman M: rename the RaymanM.exe there, for instance to RaymanM_original.exe.
 3. Copy all files of this package into that folder and start RaymanM.exe. In the folder of Rayman Arena it plays Rayman Arena.
+Or leave it in a folder of its own and start it with --game-dir=FOLDER, the folder of the game. RecompLauncher does that by itself.
 The 32-bit and the 64-bit package play the same game. The CD and the setup program of the game are not needed.
 To remove it, delete these files and give the original program its name back.
 
@@ -14,7 +15,7 @@ SETTINGS
 Settings and saves are in %APPDATA%\RaymanM or %APPDATA%\Rayman Arena; the first start takes over those of the original game.
 F11 changes between window and full screen. In Ubi.ini there, in the game's section:
   Gli_Mode=0 - 1280 x 720 x 32     window (0) or full screen (1), and the size of the picture
-  Interpolation=1                  smoother pictures on a screen above 70 Hz
+  Interpolation=0                  no pictures between the game's own on a screen above 70 Hz: less smooth, up to 15 ms newer
 
 LAN GAMES
 Rayman M: LAN GAME in the main menu, races only. Rayman Arena: its own LAN menu, races and battles.

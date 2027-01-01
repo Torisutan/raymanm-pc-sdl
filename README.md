@@ -32,7 +32,7 @@ Both games can be played from the menu to the end of a race or battle, alone, on
 - One renderer on SDL_GPU (Direct3D 12, Vulkan or Metal) in place of Direct3D 8
 - Widescreen and any resolution; the interface keeps its 4:3 shape
 - Less delay: at 60 Hz a picture shows the input of one frame ago or less, not of three
-- Smooth motion on screens above 70 Hz (off by default)
+- Smooth motion on screens above 70 Hz (`Interpolation=0` turns it off)
 - Videos through FFmpeg, without `binkw32.dll`
 - Settings and saves in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
@@ -54,7 +54,12 @@ takes over those of the original game.
 
 F11 changes between window and full screen; the next start remembers it. Without settings the game chooses the size of the window after the desktop.
 The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 720 x 32` is a window, `Gli_Mode=1 - 1920 x 1080 x 32` full screen.
-`Interpolation=1` shows pictures between the game's frames on a screen above 70 Hz.
+On a screen above 70 Hz pictures between the game's frames are shown; `Interpolation=0` leaves them out, what is seen is then up to 15 ms newer.
+
+The program can also lie in a folder of its own: `RaymanM.exe --game-dir=FOLDER` takes the game from there and only reads it.
+
+**RecompLauncher:** the packages after v0.1.0 bring `recomplauncher.json`. The launcher shows Rayman M and Rayman Arena as two games, asks for the folder in which
+each is installed (it is only read and has to stay where it is), and keeps settings and saves in its own folder.
 
 LAN games: "LAN GAME" in the main menu of Rayman M, the game's own LAN menu in Rayman Arena. All players need this version and the same game. Who opens the game
 has to allow it in the firewall of Windows (UDP 41000, TCP 41500, UDP 41501).

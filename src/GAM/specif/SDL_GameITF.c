@@ -32,6 +32,8 @@
 #include <string.h>
 
 #define GAM_C_ulNoPause     2000        /* ms after the focus came back in which its loss does not pause */
+#define GAM_C_szGameDir     "--game-dir="
+#define GAM_C_iNoGameFiles  10          /* exit code, explained in recomplauncher.json */
 
 GLI_tdstSpecificAttributesFor3D g_Attributes3D;
 GLD_tdhViewport                 g_hViewport;
@@ -338,27 +340,42 @@ static int GAM_fn_bCreateMainWindow(void)
     return fn_bCreateMainDisplayScreen();
 }
 
-/* the game's files are next to the program */
-static void fn_vGoToGameDirectory(void)
+/* the game's files are next to the program or in the folder given by --game-dir. Gives whether they are there */
+static int fn_bGoToGameDirectory(const char *szFolder)
 {
     extern char g_szTrueExePath[];      /* without a separator at the end */
+    size_t ulLength;
 
-    SDL_strlcpy(g_szTrueExePath, SDL_GetBasePath(), 260);
-    chdir(g_szTrueExePath);
-    g_szTrueExePath[strlen(g_szTrueExePath) - 1] = 0;
+    ulLength = SDL_strlcpy(g_szTrueExePath, szFolder, 260);
+    if (ulLength >= 260 || chdir(g_szTrueExePath) != 0)
+        return 0;
+    if (ulLength && strchr("/\\", g_szTrueExePath[ulLength - 1]))
+        g_szTrueExePath[ulLength - 1] = 0;
+    return FIL_fn_bIsPathExist("MenuBin/fix.lvl");
 }
 
 /* 0x00401E90 (WinMain) */
 int GAM_fn_iMain(int argc, char **argv)
 {
+    const char *szFolder = SDL_GetBasePath();
     int i;
 
     for (i = 1; i < argc; i++)
     {
+        if (!strncmp(argv[i], GAM_C_szGameDir, strlen(GAM_C_szGameDir)))
+        {
+            szFolder = argv[i] + strlen(GAM_C_szGameDir);
+            continue;
+        }
         SDL_strlcat(gs_szCmdLine, argv[i], sizeof(gs_szCmdLine));
         SDL_strlcat(gs_szCmdLine, " ", sizeof(gs_szCmdLine));
     }
-    fn_vGoToGameDirectory();
+    if (!fn_bGoToGameDirectory(szFolder))
+    {
+        Erm_fn_iMessageBox("The files of the game are not here. Put this program into the folder in which Rayman M or Rayman Arena is installed, "
+            "the one with the folder \"MenuBin\", or name that folder with --game-dir=FOLDER.", GAM_fn_szGetTitle(), ERM_C_uiWarning);
+        return GAM_C_iNoGameFiles;
+    }
     GAM_fn_vInitEdition();
     FIL_fn_vInitUserFolder(GAM_fn_szGetGameName());
     if (!SDL_Init(SDL_INIT_VIDEO))

@@ -1,6 +1,6 @@
 """package.py VERSION EXE32 EXE64 : the packages of a release for Windows, in build/release
 
-One zip for 32 and one for 64 bits: the program, the runtime of Visual C++ it needs, how to install it and the licences. Beside them the source
+One zip for 32 and one for 64 bits (RecompLauncher chooses by the words in their names): the program, recomplauncher.json, the runtime of Visual C++ it needs, how to install it and the licences. Beside them the source
 of FFmpeg, which has to be offered in the same place, and the checksums. Nothing is published. The programs must be built from the
 commit that is checked out, without changes."""
 import glob
@@ -49,11 +49,12 @@ def main(version, *exes):
         values = {"VERSION": version, "BITS": str(bits), "FFMPEG": ffmpeg, "COMMIT": git("rev-parse", "HEAD")}
         readme = re.sub(r"@([A-Z]+)@", lambda m: values[m[1]], text)
         files["README-port.txt"] = readme.replace("\n", "\r\n").encode("ascii")
+        files["recomplauncher.json"] = open(os.path.join(ROOT, "recomplauncher.json"), "rb").read()
         for name in ("LICENSE.md", "THIRD-PARTY-NOTICES.md"):
             files["licenses/" + name] = open(os.path.join(ROOT, name), "rb").read()
         for name in LIBRARIES:
             files["licenses/%s.txt" % name] = open(os.path.join(ROOT, "build", "vcpkg64" if bits == 64 else "vcpkg", x + "-windows-static-md", "share", name, "copyright"), "rb").read()
-        with zipfile.ZipFile(os.path.join(OUT, "raymanm-pc-sdl-%s-windows-%d.zip" % (version, bits)), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        with zipfile.ZipFile(os.path.join(OUT, "raymanm-pc-sdl-%s-Windows-%s.zip" % (version, x)), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for name, data in files.items():
                 z.writestr(name, data)
     source = glob.glob(vs + "/VC/vcpkg/downloads/ffmpeg-*-n%s.tar.gz" % ffmpeg) + glob.glob(os.path.expandvars("%LOCALAPPDATA%/vcpkg/downloads/ffmpeg-*-n") + ffmpeg + ".tar.gz")

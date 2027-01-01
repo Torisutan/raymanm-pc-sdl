@@ -133,32 +133,36 @@ static void fn_vTakeOverRetailFiles(const char *szIniFile)
     SDL_free(szGame);
 }
 
-/* The folder has the name of the game, so that each edition has its own; RAYMANM_USER_DIR names another folder. Without any (no home folder) it is the game's own. */
+/* The folder has the name of the game, so that each edition has its own. A launcher names the place for it in RECOMPLAUNCHER_DATA; RAYMANM_USER_DIR
+ * names the folder itself. Without any (no home folder) it is the game's own. */
 void FIL_fn_vInitUserFolder(const char *szGame)
 {
     const char *szWanted = getenv("RAYMANM_USER_DIR");
+    const char *szLauncher = getenv("RECOMPLAUNCHER_DATA");
     char  szFile[C_lPathSize];
     char *szPref;
+    int   bFirstStart;
 
     if (szWanted && *szWanted)
         SDL_snprintf(gs_szUserFolder, sizeof(gs_szUserFolder), "%s/", szWanted);
+    else if (szLauncher && *szLauncher)
+        SDL_snprintf(gs_szUserFolder, sizeof(gs_szUserFolder), "%s/%s/", szLauncher, szGame);
     else if ((szPref = SDL_GetPrefPath(NULL, szGame)) != NULL)
     {
         SDL_strlcpy(gs_szUserFolder, szPref, sizeof(gs_szUserFolder));
         SDL_free(szPref);
     }
     SDL_snprintf(szFile, sizeof(szFile), "%sSaveGame", gs_szUserFolder);
+    bFirstStart = !SDL_GetPathInfo(szFile, NULL);       /* a launcher may have written settings already */
     SDL_CreateDirectory(szFile);
     SDL_snprintf(szFile, sizeof(szFile), "%sUbi.ini", gs_szUserFolder);
+    if (bFirstStart || !SDL_GetPathInfo(szFile, NULL))
+        fn_vTakeOverRetailFiles(szFile);
     if (!SDL_GetPathInfo(szFile, NULL))
     {
-        fn_vTakeOverRetailFiles(szFile);
-        if (!SDL_GetPathInfo(szFile, NULL))
-        {
-            char szSection[64];
+        char szSection[64];
 
-            SDL_SaveFile(szFile, szSection, SDL_snprintf(szSection, sizeof(szSection), "[%s]\r\n", szGame));
-        }
+        SDL_SaveFile(szFile, szSection, SDL_snprintf(szSection, sizeof(szSection), "[%s]\r\n", szGame));
     }
 }
 

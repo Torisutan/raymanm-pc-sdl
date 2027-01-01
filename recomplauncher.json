@@ -1,0 +1,262 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Rayman M / Rayman Arena (raymanm-pc-sdl)",
+  "repo": "Torisutan/raymanm-pc-sdl",
+  "inputs": [
+    {
+      "id": "raymanm",
+      "label": "Your installed Rayman M folder (PC), the one that holds MenuBin",
+      "help": "The folder with RaymanM.exe. It is only read, and it has to stay where it is.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "FishBin/World/Sound/1Shadow.bnh"
+      }
+    },
+    {
+      "id": "arena",
+      "label": "Your installed Rayman Arena folder (PC), the one that holds MenuBin",
+      "help": "The folder with R_Arena.exe. It is only read, and it has to stay where it is.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "FishBin/Sound.cnt"
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "RaymanM.exe"
+    ],
+    "opens": "game"
+  },
+  "games": [
+    {
+      "id": "raymanm",
+      "name": "Rayman M",
+      "args": [
+        "--game-dir={input:raymanm}"
+      ],
+      "opens": "game",
+      "inputs": [
+        "raymanm"
+      ],
+      "saves": [
+        "{data}/RaymanM/SaveGame",
+        "{data}/RaymanM/Ubi.ini"
+      ]
+    },
+    {
+      "id": "arena",
+      "name": "Rayman Arena",
+      "args": [
+        "--game-dir={input:arena}"
+      ],
+      "opens": "game",
+      "inputs": [
+        "arena"
+      ],
+      "saves": [
+        "{data}/Rayman Arena/SaveGame",
+        "{data}/Rayman Arena/Ubi.ini"
+      ]
+    }
+  ],
+  "config": [
+    {
+      "id": "raymanm",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/RaymanM/Ubi.ini"
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/Rayman Arena/Ubi.ini"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "raymanm-screen",
+      "label": "Screen",
+      "group": "Rayman M",
+      "in": "raymanm",
+      "help": "F11 changes between window and full screen while playing. Without a choice the game takes a window that fits the desktop.",
+      "choices": [
+        {
+          "label": "Window 1280 x 720",
+          "set": {
+            "RaymanM/Gli_Mode": "0 - 1280 x 720 x 32"
+          }
+        },
+        {
+          "label": "Window 1600 x 900",
+          "set": {
+            "RaymanM/Gli_Mode": "0 - 1600 x 900 x 32"
+          }
+        },
+        {
+          "label": "Window 1920 x 1080",
+          "set": {
+            "RaymanM/Gli_Mode": "0 - 1920 x 1080 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 1280 x 720",
+          "set": {
+            "RaymanM/Gli_Mode": "1 - 1280 x 720 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 1920 x 1080",
+          "set": {
+            "RaymanM/Gli_Mode": "1 - 1920 x 1080 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 2560 x 1440",
+          "set": {
+            "RaymanM/Gli_Mode": "1 - 2560 x 1440 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 3840 x 2160",
+          "set": {
+            "RaymanM/Gli_Mode": "1 - 3840 x 2160 x 32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "raymanm-interpolation",
+      "label": "Interpolation",
+      "group": "Rayman M",
+      "in": "raymanm",
+      "help": "Smooth motion on screens above 70 Hz. Off: only the game's own pictures, up to 15 ms newer.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "RaymanM/Interpolation": "1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "RaymanM/Interpolation": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "RaymanM/Interpolation": "1"
+      }
+    },
+    {
+      "id": "arena-screen",
+      "label": "Screen",
+      "group": "Rayman Arena",
+      "in": "arena",
+      "help": "F11 changes between window and full screen while playing. Without a choice the game takes a window that fits the desktop.",
+      "choices": [
+        {
+          "label": "Window 1280 x 720",
+          "set": {
+            "Rayman Arena/Gli_Mode": "0 - 1280 x 720 x 32"
+          }
+        },
+        {
+          "label": "Window 1600 x 900",
+          "set": {
+            "Rayman Arena/Gli_Mode": "0 - 1600 x 900 x 32"
+          }
+        },
+        {
+          "label": "Window 1920 x 1080",
+          "set": {
+            "Rayman Arena/Gli_Mode": "0 - 1920 x 1080 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 1280 x 720",
+          "set": {
+            "Rayman Arena/Gli_Mode": "1 - 1280 x 720 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 1920 x 1080",
+          "set": {
+            "Rayman Arena/Gli_Mode": "1 - 1920 x 1080 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 2560 x 1440",
+          "set": {
+            "Rayman Arena/Gli_Mode": "1 - 2560 x 1440 x 32"
+          }
+        },
+        {
+          "label": "Full Screen 3840 x 2160",
+          "set": {
+            "Rayman Arena/Gli_Mode": "1 - 3840 x 2160 x 32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena-interpolation",
+      "label": "Interpolation",
+      "group": "Rayman Arena",
+      "in": "arena",
+      "help": "Smooth motion on screens above 70 Hz. Off: only the game's own pictures, up to 15 ms newer.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "Rayman Arena/Interpolation": "1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "Rayman Arena/Interpolation": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "Rayman Arena/Interpolation": "1"
+      }
+    }
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}"
+      }
+    ]
+  },
+  "exit_codes": {
+    "10": "The files of the game were not found. Pick the folder in which the game is installed (the one that holds MenuBin) again on the game's page.",
+    "1": "The graphics card could not be started. Update its driver: the game needs Direct3D 12 or Vulkan."
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    }
+  ]
+}

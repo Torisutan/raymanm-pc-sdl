@@ -118,6 +118,11 @@ with a message, and messages 2, 3 and 4 about players beyond the recordings.
 makes the packages of a release in `build/release`: two zips, the source of FFmpeg that has to lie beside them, checksums. The proof must have
 passed with the same programs.
 
+    python -I tools/launchertest.py build/clang/RaymanM.exe
+
+half a minute: the program started as RecompLauncher does it, after `recomplauncher.json`: alone in a folder, the game in another one, settings written before
+the first start. Both games give the baseline's lines and write nothing into the game's folder. Not checked: RecompLauncher itself. After a change of the file, hold it against the launcher's schema too (its address is in the file).
+
     python -I tools/wintest.py build/clang/RaymanM.exe
 
 about 45 seconds: a minimised game stands still and goes on with the same lines (but for the clock in the frame of the pause), a
