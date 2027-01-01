@@ -401,6 +401,7 @@ void fn_vDesInitLevelLoop(void)
     fn_vReputGameViewportCamera();
     GLI_fn_vReleaseRenderingTexture();
     fn_vFreeLevelAllowedMemory();
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hFamilyList);     /* its elements went with the memory of the level */
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
