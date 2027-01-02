@@ -359,12 +359,14 @@ void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
     fn_vDestroyFixViewPort();
 }
 
-/* 0x0042EFE0 */
+/* 0x0042EFE0. The cameras go with the memory of the level: the original gives the views in use the level's own ones again, and in the next
+   level a view of the players who are no longer there changes what has taken their place. Without a camera they are left alone. */
 void fn_vReputGameViewportCamera(void)
 {
-    unsigned char uc_ViewPortIndex;
+    int i;
 
-    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], g_stEngineStructure.a_p_stGameViewportCamera[uc_ViewPortIndex]);
+    for (i = 0; i < (int)(sizeof(g_stEngineStructure.a_stGameAttributes3D) / sizeof(g_stEngineStructure.a_stGameAttributes3D[0])); i++)
+        g_stEngineStructure.a_stGameAttributes3D[i].p_stCam = NULL;
 }
 
 /* 0x0042F250 */
