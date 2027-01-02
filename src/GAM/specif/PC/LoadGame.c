@@ -9,6 +9,8 @@
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/PC_Texture.h"
 #include "GLI/Specif/Render.h"
+#include "IPT/IPT_Str.h"
+#include "IPT/IPT_Main.h"
 #include <SDL3/SDL_video.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -127,6 +129,7 @@ void GAM_fn_vReadUbiIniFileForGame(void)
         fn_vChooseDisplayMode();
     GLI_fn_vSetWidescreen(GAM_fn_lReadIntInUbiIniFile("Widescreen", 1) != 0);
     GAM_g_ucUnusedContent = GAM_fn_lReadIntInUbiIniFile("UnusedContent", 0) != 0;
+    IPT_g_ucFourPads = GAM_g_ucUnusedContent;
     GLI_fn_vSetTrilinear(GAM_fn_lReadIntInUbiIniFile("TriLinear", 1));
     GLI_g_ucInterpolation = GAM_fn_lReadIntInUbiIniFile("Interpolation", 1) != 0;
     strcpy(szValue, "Agp");

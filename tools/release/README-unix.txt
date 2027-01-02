@@ -18,7 +18,8 @@ The game starts in full screen. F11 changes to a window and back; the next start
   Gli_Mode=0 - 1280 x 720 x 32     window (0) or full screen (1), and the size of the picture
   Interpolation=0                  no pictures between the game's own on a screen above 70 Hz: less smooth, up to 15 ms newer
   UnusedContent=1                  the unused pages for language and picture shape in the options
-                                   and for cheats and music in the pause menu
+                                   and for cheats and music in the pause menu; with 3 or 4 gamepads
+                                   also 3 or 4 players on a divided screen (START joins)
   Widescreen=0                     a 4:3 picture on a wide screen
 
 LAN GAMES

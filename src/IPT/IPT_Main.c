@@ -359,10 +359,22 @@ static void fn_vInitPadSettings(int i)
     }
 }
 
+unsigned char IPT_g_ucFourPads = 0;
+
+/* The number the scripts know a pad by. With four players the third and the fourth have 4 and 6, as on the PlayStation's adapter */
+static int fn_iPadNumber(int i)
+{
+    static const unsigned char a_ucNumber[] = { 0, 1, 4, 6, 2, 5, 3 };
+
+    return IPT_g_ucFourPads && i < (int)sizeof(a_ucNumber) ? a_ucNumber[i] : i;
+}
+
 /* 0x00403980 */
 INO_tdhDevice fn_hCreatePad(int i)
 {
     INO_tdhDevice hDevice;
+
+    i = fn_iPadNumber(i);
 
     hDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
     if (hDevice != NULL)
@@ -414,7 +426,7 @@ void IPT_fn_vUpdatePads(void)
     INO_fn_vOpenPads();
     for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
     {
-        p_stPad = &IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i];
+        p_stPad = &IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + fn_iPadNumber(i)];
         if (p_stPad->hDeviceHandle == NULL && fn_hCreatePad(i) != NULL)
             INO_fn_wActivateDevice(p_stPad->hDeviceHandle);
         else if (!INO_fn_bIsPadThere(p_stPad->hDeviceHandle))

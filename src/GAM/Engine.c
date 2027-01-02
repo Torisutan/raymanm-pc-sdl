@@ -20,6 +20,7 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "NET/netsession.h"
 #include "SND/snddirectory.h"
+#include "GAM/FourPlayers.h"
 #include "GAM/MenuHidden.h"
 #include "GAM/MenuLan.h"
 #include <stdio.h>
@@ -182,10 +183,12 @@ void fn_vOneTrame(void)
     NET_fn_vUpdate();
     GAM_fn_vUpdateLanMenu();
     GAM_fn_vUpdateHiddenPages();
+    GAM_fn_vUpdateFourPlayers();
     if (!fn_bEndOfGame())
     {
         fn_vEngine();
         AI_vBatchProccessOrder();
+        GAM_fn_vPlaceTextsOfFourPlayers();
         if (g_stEngineStructure.eEngineMode != 2)
         {
             bFirstFrame = gs_bFirstFrame;

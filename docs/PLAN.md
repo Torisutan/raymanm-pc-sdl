@@ -247,14 +247,15 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - [x] release v0.1.0 for Windows: packages of 32 and 64 bit, proven on every system
 - [x] RecompLauncher (user, 2027-01-01): `recomplauncher.json` in the packages, both games in one; `tools/launchertest.py`
 - [x] `Interpolation` is on without the setting (user, 2027-01-01)
-- [ ] unused content of the games (user, 2027-01-01), with `UnusedContent=1`, off by default; baselines unchanged without it
+- [x] unused content of the games (user, 2027-01-01), with `UnusedContent=1`, off by default; baselines unchanged without it
   - [x] buttons for the pages of language and video in the options, both editions
   - [x] the cheat menu behind the pause menu of a race
   - [x] the music menu in the same place
   - [x] races of 3 and 4 players on a divided screen, a test with a start of its own: both editions have the views, the places, the map
     (3 players), a result for each player, the podium and the next race. The scripts give a race the keyboard and two pads; for a third
     and a fourth the actions are there (`Action_Pad2_*`, `Action_Pad3_*`), but nothing connects them
-  - [ ] a way in for them: the choice of characters, pads 3 and 4
+  - [x] a way in for them, races and battles: with a third pad the page where up to four choose their characters comes in place of the one for
+    two, and the pads 3 and 4 drive their players (`GAM/FourPlayers.c`; scenarios `race-four`, `battle-four`)
 - [ ] renderer, step 4 (last): a modern renderer as a module of its own beside the original look, never mixed into it
 
 ### Phase 8: online

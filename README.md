@@ -61,6 +61,7 @@ The size of the picture is `Gli_Mode` in `Ubi.ini` there: `Gli_Mode=0 - 1280 x 7
 On a screen above 70 Hz pictures between the game's frames are shown; `Interpolation=0` leaves them out, what is seen is then up to 15 ms newer.
 
 `UnusedContent=1` in `Ubi.ini` shows what the games have but never offer: the pages for the language and the shape of the picture (4:3 or wide) in the options, and "CheatMode" and "Music mode" in the pause menu.
+With three or four gamepads it also lets three or four players race and battle on a divided screen: choose the game for several players, the third and fourth join with START. The first player can use the keyboard and the mouse.
 
 The program can also lie in a folder of its own: `RaymanM.exe --game-dir=FOLDER` takes the game from there and only reads it.
 

@@ -31,6 +31,7 @@
 typedef struct INO_SDL_tdstPad_ {
     SDL_Joystick *p_stJoystick;             /* NULL = unplugged */
     SDL_Gamepad  *p_stGamepad;              /* NULL = no gamepad layout */
+    int           bPlayStation;             /* the buttons are counted as on a PlayStation pad */
 } INO_SDL_tdstPad;
 
 static INO_SDL_tdstPad  gs_a_stPad[INO_C_wNbMaxDevice];
@@ -110,6 +111,20 @@ static const SDL_GamepadButton gs_a_ePadButton[INO_PC_C_ucNbPadButton] =
     SDL_GAMEPAD_BUTTON_BACK,          SDL_GAMEPAD_BUTTON_START,
     SDL_GAMEPAD_BUTTON_LEFT_STICK,    SDL_GAMEPAD_BUTTON_RIGHT_STICK,
 };
+
+/* Cross, circle, square, triangle, L1, R1, select, start, L3, R3, L2, R2 */
+static const unsigned char gs_a_ucPlayStation[INO_PC_C_ucNbPadButton + INO_PC_C_ucNbPadTrigger] = { 2, 1, 3, 0, 6, 7, 8, 11, 9, 10, 4, 5 };
+
+static unsigned int fn_ulToPlayStation(unsigned int _ulButtons)
+{
+    unsigned int ulResult = 0;
+    int          i;
+
+    for (i = 0; i < (int)sizeof(gs_a_ucPlayStation); i++)
+        if (_ulButtons & (1U << i))
+            ulResult |= 1U << gs_a_ucPlayStation[i];
+    return ulResult;
+}
 
 static int fn_bHasFocus(void)
 {
@@ -199,6 +214,16 @@ int INO_fn_bIsPadThere(INO_tdhDevice _hDevice)
     INO_PC_tdstDeviceSlot *p_stSlot = INO_PC_fn_p_stFindSlot(_hDevice);
 
     return p_stSlot != NULL && INO_SDL_M_p_stPad(p_stSlot)->p_stJoystick != NULL;
+}
+
+/* The scripts have actions for the pads of four players ("Action_Pad4_Start"), which count the buttons as a PlayStation pad does on an
+ * adapter for the PC */
+void INO_fn_vSetPadLayout(INO_tdhDevice _hDevice, int _bPlayStation)
+{
+    INO_PC_tdstDeviceSlot *p_stSlot = INO_PC_fn_p_stFindSlot(_hDevice);
+
+    if (p_stSlot != NULL)
+        INO_SDL_M_p_stPad(p_stSlot)->bPlayStation = _bPlayStation;
 }
 
 /* The wheel comes as events only; added up until the mouse is read */
@@ -449,6 +474,8 @@ short INO_PC_wReadJoystickSDL(INO_tdstDevice *pDevice)
             pstJoy->ulButtons |= 1 << INO_PC_C_ucNbPadButton;
         if (SDL_GetGamepadAxis(p_stPad->p_stGamepad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > INO_PC_C_lTriggerPressed)
             pstJoy->ulButtons |= 1 << (INO_PC_C_ucNbPadButton + 1);
+        if (p_stPad->bPlayStation)
+            pstJoy->ulButtons = fn_ulToPlayStation(pstJoy->ulButtons);
     }
     else
     {
