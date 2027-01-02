@@ -69,7 +69,7 @@ def build(name, env, keep, targets):
     p = subprocess.run(["ninja", "-C", d, "-j", JOBS] + (["-k", "0"] if keep else []) + targets, env=env,
                        capture_output=True, text=True, errors="replace")
     open(os.path.join(d, "log.txt"), "w", encoding="utf8").write(p.stdout + p.stderr)
-    errors = sorted(set(re.findall(r"(?m)^.*?(?:fatal |: )error .*$|^.*?: error: .*$|^.*undefined reference.*$", p.stdout)))
+    errors = sorted(set(re.findall(r"(?m)^.*?(?:fatal |: )error .*$|^.*?: (?:fatal )?error: .*$|^.*undefined reference.*$", p.stdout)))
     print("%s: exit %d, %d errors" % (name, p.returncode, len(errors)))
     if keep:
         print("  %d files failed" % p.stdout.count("FAILED: "))

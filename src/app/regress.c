@@ -5,7 +5,8 @@
  *   RM_REGRESS_INPUT=FILE   the script, lines "FIRST LAST KEY[,KEY..]", "FIRST @X_Y" (cursor from there on), "FRAME =X_Y_Z"
  *                           (the own player is placed there, as a script's FixePositionPerso does) or "FRAME END" (the
  *                           program ends at once, as if it had crashed), "FRAME PLUG" and "FRAME UNPLUG" (a virtual gamepad,
- *                           whose buttons are the keys PAD_..); "I:" before a line: only for instance I of a LAN
+ *                           whose buttons are the keys PAD_.., the left stick PAD_LSUP ..; PLUG2 to PLUG4 and PAD2_.. to PAD4_..:
+ *                           the further ones); "I:" before a line: only for instance I of a LAN
  *                           game. Frames count from the start of the program; '#' starts a comment
  *   RM_REGRESS_SHOTS=N,N..  frames whose picture is written
  *   RM_REGRESS_LEVEL=A,B..  level A takes the place of the first one the game asks for (same data folder); the others
@@ -65,8 +66,9 @@ typedef struct REGRESS_tdstLine_
     unsigned int  ulFirst, ulLast;
     int           iNbKeys;                /* 0: the cursor, or one of the two below */
     int           bPlace, bEnd, bPlug, bUnplug;
+    int           iPad;                   /* plugged in or out */
     MTH3D_tdstVector stPlace;
-    int           a_iKey[8];              /* scan code, 256 = left mouse button, from 512 on: button of the gamepad */
+    int           a_iKey[8];              /* scan code, 256 = left mouse button, from 512 on: button of a gamepad, 32 each */
     int           lX, lY;
 } REGRESS_tdstLine;
 
@@ -75,8 +77,8 @@ static int              gs_iActive = -1;  /* -1: the environment is not read yet
 static FILE            *gs_p_stOut;
 static REGRESS_tdstLine gs_a_stLine[REGRESS_C_lMaxLines];
 static int              gs_iNbLines;
-static SDL_JoystickID   gs_ulPad;                           /* 0: not plugged in */
-static SDL_Joystick    *gs_p_stPad;
+static SDL_JoystickID   gs_a_ulPad[REGRESS_C_iMaxPads];     /* 0: not plugged in */
+static SDL_Joystick    *gs_a_p_stPad[REGRESS_C_iMaxPads];
 static unsigned int     gs_a_ulShot[REGRESS_C_lMaxShots];
 static int              gs_iNbShots;
 static unsigned int     gs_ulFrame, gs_ulNbFrames = 3600;
@@ -114,7 +116,9 @@ static const struct { const char *szName; int iCode; } gs_a_stKey[] = {
     { "PAD_LEFT", 512 + SDL_GAMEPAD_BUTTON_DPAD_LEFT }, { "PAD_RIGHT", 512 + SDL_GAMEPAD_BUTTON_DPAD_RIGHT },
     { "PAD_A", 512 + SDL_GAMEPAD_BUTTON_SOUTH }, { "PAD_B", 512 + SDL_GAMEPAD_BUTTON_EAST },
     { "PAD_X", 512 + SDL_GAMEPAD_BUTTON_WEST }, { "PAD_Y", 512 + SDL_GAMEPAD_BUTTON_NORTH },
-    { "PAD_START", 512 + SDL_GAMEPAD_BUTTON_START }
+    { "PAD_START", 512 + SDL_GAMEPAD_BUTTON_START },
+    /* the left stick, bits that no button has */
+    { "PAD_LSLEFT", 512 + 28 }, { "PAD_LSRIGHT", 512 + 29 }, { "PAD_LSUP", 512 + 30 }, { "PAD_LSDOWN", 512 + 31 }
 };
 
 /* ---- environment and script ---- */
@@ -124,7 +128,7 @@ static void fn_vReadLine(char *szLine)
     REGRESS_tdstLine *p_stLine = &gs_a_stLine[gs_iNbLines];
     char  szKeys[200];
     char *szTok;
-    int   i;
+    int   i, iPad;
 
     if ((szTok = strchr(szLine, '#')) != NULL)
         *szTok = 0;
@@ -144,6 +148,12 @@ static void fn_vReadLine(char *szLine)
     if (sscanf(szLine, "%u %199s", &p_stLine->ulFirst, szKeys) == 2)
     {
         p_stLine->bEnd = strcmp(szKeys, "END") == 0;
+        i = (int)strlen(szKeys) - 1;
+        if (i > 0 && szKeys[i] >= '2' && szKeys[i] < '1' + REGRESS_C_iMaxPads)
+        {
+            p_stLine->iPad = szKeys[i] - '1';
+            szKeys[i] = 0;
+        }
         p_stLine->bPlug = strcmp(szKeys, "PLUG") == 0;
         p_stLine->bUnplug = strcmp(szKeys, "UNPLUG") == 0;
         if (p_stLine->bEnd || p_stLine->bPlug || p_stLine->bUnplug)
@@ -161,6 +171,12 @@ static void fn_vReadLine(char *szLine)
         return;
     for (szTok = strtok(szKeys, ","); szTok != NULL && p_stLine->iNbKeys < 8; szTok = strtok(NULL, ","))
     {
+        iPad = 0;
+        if (strncmp(szTok, "PAD", 3) == 0 && szTok[3] >= '2' && szTok[3] < '1' + REGRESS_C_iMaxPads)
+        {
+            iPad = szTok[3] - '1';
+            memmove(szTok + 3, szTok + 4, strlen(szTok + 4) + 1);
+        }
         for (i = 0; i < (int)(sizeof(gs_a_stKey) / sizeof(gs_a_stKey[0])) && strcmp(szTok, gs_a_stKey[i].szName) != 0; i++)
             ;
         if (i == (int)(sizeof(gs_a_stKey) / sizeof(gs_a_stKey[0])))
@@ -168,7 +184,7 @@ static void fn_vReadLine(char *szLine)
             fprintf(gs_p_stOut, "# unknown key %s\n", szTok);
             continue;
         }
-        p_stLine->a_iKey[p_stLine->iNbKeys++] = gs_a_stKey[i].iCode;
+        p_stLine->a_iKey[p_stLine->iNbKeys++] = gs_a_stKey[i].iCode + 32 * iPad;
     }
     gs_iNbLines++;
 }
@@ -261,7 +277,7 @@ void REGRESS_fn_vGetInput(REGRESS_tdstInput *p_stInput)
         {
             for (i = 0; i < p_stLine->iNbKeys; i++)
                 if (p_stLine->a_iKey[i] >= 512)
-                    p_stInput->ulPadButtons |= 1U << (p_stLine->a_iKey[i] - 512);
+                    p_stInput->a_ulPadButtons[(p_stLine->a_iKey[i] - 512) / 32] |= 1U << (p_stLine->a_iKey[i] - 512) % 32;
                 else if (p_stLine->a_iKey[i] == 256)
                     p_stInput->bClick = 1;
                 else
@@ -479,10 +495,15 @@ static void fn_vHashFrame(void)
 
 static int fn_lComport(struct tdstIntelligence_ *p_stIntelligence)
 {
+    struct tdstScriptAI_ *p_stScript;
+
     if (p_stIntelligence == NULL || p_stIntelligence->p_stCurrentComport == NULL || p_stIntelligence->p_p_stScriptAI == NULL
         || *p_stIntelligence->p_p_stScriptAI == NULL)
         return -1;
-    return p_stIntelligence->p_stCurrentComport - (*p_stIntelligence->p_p_stScriptAI)->p_stComport;
+    p_stScript = *p_stIntelligence->p_p_stScriptAI;
+    if (p_stIntelligence->p_stCurrentComport < p_stScript->p_stComport || p_stIntelligence->p_stCurrentComport >= p_stScript->p_stComport + p_stScript->ulNbComport)
+        return -2;      /* one of the engine's own (GAM/FourPlayers.c) */
+    return p_stIntelligence->p_stCurrentComport - p_stScript->p_stComport;
 }
 
 /* to find the actor behind a "matrix" or "dsg" that differs */
@@ -837,7 +858,7 @@ static void fn_vWaitForLast(void)
 }
 
 /* The gamepad of the test. SDL gets no other: the real ones of this computer stay out of the run */
-static void fn_vPlugPad(void)
+static void fn_vPlugPad(int iPad)
 {
     static const char *const a_szDriver[] =
     {
@@ -847,7 +868,7 @@ static void fn_vPlugPad(void)
     SDL_VirtualJoystickDesc stDesc;
     int                     i;
 
-    if (gs_ulPad != 0)
+    if (gs_a_ulPad[iPad] != 0)
         return;
     for (i = 0; i < (int)(sizeof(a_szDriver) / sizeof(a_szDriver[0])); i++)
         SDL_SetHint(a_szDriver[i], "0");
@@ -858,32 +879,39 @@ static void fn_vPlugPad(void)
     stDesc.naxes = SDL_GAMEPAD_AXIS_COUNT;
     stDesc.nbuttons = SDL_GAMEPAD_BUTTON_DPAD_RIGHT + 1;
     stDesc.name = "test";
-    gs_ulPad = SDL_AttachVirtualJoystick(&stDesc);
-    gs_p_stPad = SDL_OpenJoystick(gs_ulPad);
-    SDL_SetJoystickVirtualAxis(gs_p_stPad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER, -32768);
-    SDL_SetJoystickVirtualAxis(gs_p_stPad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, -32768);
+    gs_a_ulPad[iPad] = SDL_AttachVirtualJoystick(&stDesc);
+    gs_a_p_stPad[iPad] = SDL_OpenJoystick(gs_a_ulPad[iPad]);
+    SDL_SetJoystickVirtualAxis(gs_a_p_stPad[iPad], SDL_GAMEPAD_AXIS_LEFT_TRIGGER, -32768);
+    SDL_SetJoystickVirtualAxis(gs_a_p_stPad[iPad], SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, -32768);
 }
 
 static void fn_vPad(void)
 {
     REGRESS_tdstInput stInput;
-    int               i;
+    int               i, iPad;
 
     for (i = 0; i < gs_iNbLines; i++)
         if (fn_bIsNow(gs_a_stLine[i].ulFirst) && gs_a_stLine[i].bPlug)
-            fn_vPlugPad();
-        else if (fn_bIsNow(gs_a_stLine[i].ulFirst) && gs_a_stLine[i].bUnplug && gs_ulPad != 0)
+            fn_vPlugPad(gs_a_stLine[i].iPad);
+        else if (fn_bIsNow(gs_a_stLine[i].ulFirst) && gs_a_stLine[i].bUnplug && gs_a_ulPad[gs_a_stLine[i].iPad] != 0)
         {
-            SDL_CloseJoystick(gs_p_stPad);
-            SDL_DetachVirtualJoystick(gs_ulPad);
-            gs_ulPad = 0;
+            SDL_CloseJoystick(gs_a_p_stPad[gs_a_stLine[i].iPad]);
+            SDL_DetachVirtualJoystick(gs_a_ulPad[gs_a_stLine[i].iPad]);
+            gs_a_ulPad[gs_a_stLine[i].iPad] = 0;
         }
-    if (gs_ulPad == 0)
-        return;
     REGRESS_fn_vGetInput(&stInput);
-    for (i = 0; i <= SDL_GAMEPAD_BUTTON_DPAD_RIGHT; i++)
-        SDL_SetJoystickVirtualButton(gs_p_stPad, i, (stInput.ulPadButtons >> i) & 1);
-    SDL_UpdateJoysticks();
+    for (iPad = 0; iPad < REGRESS_C_iMaxPads; iPad++)
+    {
+        if (gs_a_ulPad[iPad] == 0)
+            continue;
+        for (i = 0; i <= SDL_GAMEPAD_BUTTON_DPAD_RIGHT; i++)
+            SDL_SetJoystickVirtualButton(gs_a_p_stPad[iPad], i, (stInput.a_ulPadButtons[iPad] >> i) & 1);
+        for (i = 0; i < 2; i++)
+            SDL_SetJoystickVirtualAxis(gs_a_p_stPad[iPad], SDL_GAMEPAD_AXIS_LEFTX + i,
+                                       (Sint16)((int)((stInput.a_ulPadButtons[iPad] >> (29 + 2 * i) & 1) - (stInput.a_ulPadButtons[iPad] >> (28 + 2 * i) & 1)) * 32767));
+    }
+    if (SDL_WasInit(SDL_INIT_GAMEPAD))
+        SDL_UpdateJoysticks();
 }
 
 static void fn_vPlaceAndEnd(void)

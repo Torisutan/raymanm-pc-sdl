@@ -3,13 +3,14 @@
 #define APP_REGRESS_H
 
 #define REGRESS_C_ulFps 60
+#define REGRESS_C_iMaxPads 4
 
 typedef struct REGRESS_tdstInput_
 {
     unsigned char a_ucKey[256];     /* DirectInput scan codes, 0x80 = down */
     int           lMouseX, lMouseY; /* cursor, client pixels of the 640x480 window */
     int           bClick;           /* left button */
-    unsigned int  ulPadButtons;     /* a bit for each SDL_GamepadButton */
+    unsigned int  a_ulPadButtons[REGRESS_C_iMaxPads]; /* a bit for each SDL_GamepadButton */
 } REGRESS_tdstInput;
 
 #ifdef __cplusplus
