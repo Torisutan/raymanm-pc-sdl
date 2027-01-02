@@ -288,7 +288,7 @@ def main():
             good &= compare(s + " / baseline", res[s, 0][1], gzip.open(os.path.join(o.against, s + ".txt.gz"), "rt").read().split("\n"))
         if o.packets and lan(s[:-2]):
             exe = o.peer if o.peer and not s.endswith("-0") else o.exe
-            d = os.path.join(RUN, "%s.%s.0" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), s))
+            d = os.path.join(RUN, "%s.%s%s.0" % (os.path.basename(os.path.dirname(os.path.abspath(exe))), PREFIX, s))
             os.makedirs(o.packets, exist_ok=True)
             with gzip.GzipFile(os.path.join(o.packets, s + ".txt.gz"), "wb", mtime=0) as f:
                 f.write(("\n".join(packets(d, group(s[:-2], 0))) + "\n").encode())
