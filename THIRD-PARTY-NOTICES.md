@@ -7,6 +7,7 @@ What is imported into this repository or linked into the game, and under which t
 | SGI STL / STLport 3.12 (modified) | `include/SND/smap.hpp`, `slist.hpp`, `sstring.hpp` | permissive, notice below | stays |
 | STLport 4.1b6 | not in the repository; headers and DLL for the VC6 reference build | permissive, the same authors | with the reference build |
 | libjpeg-turbo 3.2 | not in the repository; from vcpkg or `tools/release/unix.sh` | IJG licence (sentence below), modified BSD | stays |
+| Monocypher 4.0.3 | `src/NET/monocypher`, unchanged | 2-clause BSD or CC0, notice at the head of its files | stays |
 | SDL 3 | not in the repository; from vcpkg or `tools/release/unix.sh`, linked statically | zlib licence | stays |
 | libpng 1.6, zlib | not in the repository; from vcpkg or `tools/release/unix.sh` | libpng and zlib licences | stays |
 | IJG JPEG library 6b | not in the repository; linked by the VC6 reference build only | IJG licence, sentence below | with the reference build |

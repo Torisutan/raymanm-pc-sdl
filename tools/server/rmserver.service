@@ -1,0 +1,30 @@
+# /etc/systemd/system/rmserver.service: the program in /usr/local/bin, its key in /var/lib/rmserver
+[Unit]
+Description=List and relay for games of Rayman M and Rayman Arena
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/rmserver --key /var/lib/rmserver/key --port 41510
+DynamicUser=yes
+StateDirectory=rmserver
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+MemoryMax=128M
+TasksMax=8
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
