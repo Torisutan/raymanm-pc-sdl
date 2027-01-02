@@ -12,8 +12,9 @@ You need your own copy of the game for the PC: neither this repository nor the r
 
 | | | |
 |---|---|---|
-| <img src="docs/screenshots/menu.jpg" width="270" alt="Main menu"> | <img src="docs/screenshots/race-lagoon.jpg" width="270" alt="Race"> | <img src="docs/screenshots/race-factory.jpg" width="270" alt="Race"> |
-| <img src="docs/screenshots/race-lagoon2.jpg" width="270" alt="Race"> | <img src="docs/screenshots/battle-palm.jpg" width="270" alt="Battle"> | <img src="docs/screenshots/battle-ly.jpg" width="270" alt="Battle"> |
+| <img src="docs/screenshots/menu.jpg" width="270" alt="Main menu"> | <img src="docs/screenshots/race-ruins.jpg" width="270" alt="Race"> | <img src="docs/screenshots/race-factory.jpg" width="270" alt="Race"> |
+| <img src="docs/screenshots/race-beach.jpg" width="270" alt="Race"> | <img src="docs/screenshots/battle-lava.jpg" width="270" alt="Battle on a divided screen"> | <img src="docs/screenshots/battle-ice.jpg" width="270" alt="Battle"> |
+| <img src="docs/screenshots/four-characters.jpg" width="270" alt="Four players choose their characters"> | <img src="docs/screenshots/four-race.jpg" width="270" alt="Race of four players"> | <img src="docs/screenshots/four-battle.jpg" width="270" alt="Battle of four players"> |
 
 ## Status
 
@@ -35,9 +36,11 @@ Both games can be played from the menu to the end of a race or battle, alone, on
 - Smooth motion on screens above 70 Hz (`Interpolation=0` turns it off)
 - Videos through FFmpeg, without `binkw32.dll`
 - Settings and saves in the user's folder; no setup program needed
+- What the games have but never offer, with `UnusedContent=1`: races and battles of three and four players on a divided screen, pages for language, picture shape,
+  cheats and music
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
 
-**Not tested yet:** full screen on macOS and by eye on Windows, a real screen above 70 Hz, LAN games of four players on four computers, a race over the real internet.
+**Not tested yet:** three and four players with real gamepads, full screen on macOS and by eye on Windows, a real screen above 70 Hz, LAN games of four players on four computers, a race over the real internet.
 
 **Planned:** online play through a server, a modern renderer beside the original look, the Wii (its renderer runs in an emulator: [docs/CONSOLES.md](docs/CONSOLES.md)).
 
