@@ -120,6 +120,8 @@ public:
     void                 fn_vAnnounce(char *szText1, char *szText2, int iNbPlayers);
     void                 fn_vSetParameter(char *szName, char *szValue);
     void                 fn_vSendParameters(void);
+    bool                 fn_bIsFar(CLanGame *po_Game);
+    void                 fn_vSetJoinedParameters(const char *szParameters);
     tdstGameParameter *fn_p_stFindParameter(const char *szName);
     tdNetString                           m_oOwnAddress;
     tdNetString                           m_oAddresses;    /* of the settings */
@@ -131,6 +133,7 @@ public:
     tdNetString                           m_oParametersText;
     CNetVector<tdstGameParameter *> m_oParameters;
     bool                                  m_bAnnounced;
+    tdNetString                           m_oJoined;       /* the address in the list of the game joined */
     int                                   m_iNbMaxPlayers;
 };
 

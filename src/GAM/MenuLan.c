@@ -256,6 +256,8 @@ static void fn_vMakeLines(void)
         fn_vAddLine(E_ll_Character, 0, "Character: %s", FON_fn_szGetTextPointerForHandle(gs_a_stCharacter[gs_iCharacter].lText));
         fn_vAddField(E_ll_Address, "IP address: %s", gs_a40_cAddress);
         fn_vAddLine(E_ll_ToCreate, 0, "%s", "Create game");
+        if (NET_fn_szGetOnlineState()[0] != 0)
+            fn_vAddLine(E_ll_Text, 0, "%s", NET_fn_szGetOnlineState());
         lNbGames = NET_fn_lGetNumberOfGames();
         fn_vAddLine(E_ll_Text, 0, "%s", lNbGames == 0 ? "Searching for games ..." : "Join game:");
         for (i = 0; i < lNbGames && gs_iNbLines < C_iMaxLines; i++)

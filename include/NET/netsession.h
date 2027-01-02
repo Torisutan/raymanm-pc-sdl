@@ -20,6 +20,7 @@ int NET_fn_lStopAnnouncingGame(void);
 void NET_fn_vSetGameParameter(char *szText1, char *szText2);
 int NET_fn_lGetGameParameter(int lGame, char *szName, char *szValue);
 int NET_fn_lGetMode(void);
+const char *NET_fn_szGetOnlineState(void);      /* netrelay.cpp, for the player; "" without a server */
 void NET_fn_vUpdate(void);
 void NET_fn_vCloseSession(void);
 /* Rayman Arena */

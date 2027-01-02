@@ -17,10 +17,12 @@ enum tdeMatchMessage_
     NET_eMatchAskForChange, /* to the host: this player is ready for the next level */
     NET_eMatchClear,        /* from the host: forget the shared objects; the answer to it: done */
     NET_eMatchEveryone,     /* from the host: everyone has */
-    NET_eMatchShareNumbers  /* to the host: number the players anew; from it: the clients of the players 1 to 4 */
+    NET_eMatchShareNumbers, /* to the host: number the players anew; from it: the clients of the players 1 to 4 */
+    NET_eMatchSettings      /* to the host: this player is in another network, where its list does not come; from it: the settings, now and at each change */
 };
 
 #define NET_C_ulNbBitsMatchMessage 3
+#define NET_C_iMaxSettings 1024
 
 class CMatchPort : public CPort
 {
@@ -41,15 +43,17 @@ public:
 class CMatchClient : public CClientGroups
 {
 public:
-    CMatchClient(void) : m_ulValue(NET_C_ulNoValue), m_bCleared(false) {}
+    CMatchClient(void) : m_ulValue(NET_C_ulNoValue), m_bCleared(false), m_bFar(false) {}
     unsigned int  m_ulValue;
     bool          m_bCleared;
+    bool          m_bFar;       /* gets the settings */
 };
 
 class CMatchServerPort : public CServerPortOfClients<CMatchClient>
 {
 public:
-    CMatchServerPort(CSlotServerPort *po_Slots) : m_poSlots(po_Slots) {}
+    CMatchServerPort(CSlotServerPort *po_Slots);
+    virtual ~CMatchServerPort();
     virtual void fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits);
     virtual void fv_vAddClient(unsigned int ulPlayer, unsigned int ulNumber);
     virtual void fv_vRemoveClient(unsigned int ulPlayer);
@@ -58,11 +62,13 @@ public:
     void fn_vSend(unsigned int ulPlayer, tdeMatchMessage_ eMessage);
     void fn_vSendValue(unsigned int ulPlayer, unsigned int ulClient);
     void fn_vSendNumbers(void);
+    void fn_vSendSettings(void);
     void fn_vTestEveryoneReady(void);
     CSlotServerPort *m_poSlots;
 };
 
 extern CMatchPort *NET_g_poMatchPort;
+extern CMatchServerPort *NET_g_poMatchServerPort;
 extern bool NET_g_bPlayerValues;    /* Rayman M: the sessions of its LAN menu have this channel too; the original stumbles over it */
 
 #endif

@@ -28,6 +28,7 @@
  *                           comes at all, by TCP neither. Each frame's line is then followed by "#p OWNER X Y Z" of every player
  *   RM_REGRESS_STEP=N       a slower computer: from the start of the LAN game on, this instance makes a frame only every N/60 s,
  *                           and its frames are counted in steps of N, so that the same number is the same time in all instances
+ *   RM_REGRESS_REAL=1       no faster than 60 frames a second, for what comes from outside in real time (a server)
  *
  * Time is virtual (1/60 s per frame), rand() has a fixed seed and its state is part of the hash. No pointers, handles
  * or real time counts are hashed. How the platform's clock, input and present reach this file is the platform's side.
@@ -87,6 +88,7 @@ static unsigned int     gs_ulPolls, gs_ulWaited;
 static unsigned int     gs_ulRand = 1;
 static unsigned int     gs_ulDump;
 static char            *gs_szLevel;                         /* the levels still to come */
+static int              gs_bReal;
 static unsigned int     gs_ulStay, gs_ulFirstChange, gs_ulLastChange;
 
 static int              gs_bNetFar;                         /* the other instances are on other computers */
@@ -224,6 +226,7 @@ int REGRESS_fn_bActive(void)
     }
     if ((sz = getenv("RM_REGRESS_STEP")) != NULL)
         gs_ulStep = SDL_max(1, strtoul(sz, NULL, 10));
+    gs_bReal = getenv("RM_REGRESS_REAL") != NULL;
     if ((sz = getenv("RM_REGRESS_STAY")) != NULL)
         gs_ulStay = strtoul(sz, NULL, 10);
     if ((sz = getenv("RM_REGRESS_PART")) != NULL)
@@ -938,8 +941,12 @@ static void fn_vPlaceAndEnd(void)
 
 void REGRESS_fn_vFrame(void)
 {
-    unsigned int i;
+    static Uint64 s_ullNext;
+    unsigned int  i;
 
+    while (gs_bReal && SDL_GetTicks() < s_ullNext)
+        SDL_Delay(1);
+    s_ullNext = SDL_GetTicks() + 16;
     if (gs_ulFrame > 0)
         fn_vHashFrame();
     if (gs_ulFrame > 0 && REGRESS_fn_bLine())

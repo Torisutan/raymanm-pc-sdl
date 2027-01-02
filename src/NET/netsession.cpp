@@ -1,5 +1,6 @@
 #include "NET/netserverway.hpp"
 #include "NET/netmatch.hpp"
+#include "NET/netrelay.hpp"
 #include "GAM/Edition.h"
 #include "NET/netsession.h"
 #include <SDL3/SDL_stdinc.h>
@@ -61,13 +62,25 @@ extern "C" int NET_fn_lJoinGame(int lGame)
 
         if (po_Game)
         {
+            char a16_cAddress[16];
+            int  iPort = po_Game->m_iPort;
+            bool bFar = ((CLanService *)NET_g_poService)->fn_bIsFar(po_Game);
+
+            SDL_strlcpy(a16_cAddress, po_Game->fn_szGetAddress(), sizeof(a16_cAddress));
+            if (iPort == 0 && !NET_fn_bJoinOnline(po_Game->fn_szGetAddress(), a16_cAddress, sizeof(a16_cAddress), &iPort))
+                return 0;
+            ((CLanService *)NET_g_poService)->m_oJoined = po_Game->m_oAddress;
             NET_fn_poGetOptions()->fn_vSetHost(0);
             NET_fn_poGetOptions()->fn_vSetSessionChosen(1);
-            NET_fn_poGetOptions()->fn_vSetAddress(po_Game->fn_szGetAddress());
-            NET_fn_poGetOptions()->fn_vSetPort(po_Game->m_iPort);
+            NET_fn_poGetOptions()->fn_vSetAddress(a16_cAddress);
+            NET_fn_poGetOptions()->fn_vSetPort(iPort);
             NET_fn_poGetOptions()->fn_vSetMaxPlayers(po_Game->m_iNbMaxPlayers);
             if (NET_fn_lOpenSession())
+            {
+                if (bFar && NET_g_poMatchPort)
+                    NET_g_poMatchPort->fn_vSend(NET_eMatchSettings);
                 return 1;
+            }
         }
     }
     return 0;
@@ -80,6 +93,7 @@ extern "C" int NET_fn_lCreateGame(char *szText1, char *szText2, int lNbPlayers)
     {
         NET_fn_poGetOptions()->fn_vSetMaxPlayers((char)lNbPlayers);
         NET_fn_poGetOptions()->fn_vSetHost(1);
+        ((CLanService *)NET_g_poService)->m_oJoined = "";
         NET_fn_poGetOptions()->fn_vSetAddress(((CLanService *)NET_g_poService)->m_oOwnAddress.c_str());    /* not that of a game joined before */
         NET_fn_poGetOptions()->fn_vSetSessionChosen(1);
         if (NET_fn_lOpenSession())

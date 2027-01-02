@@ -1,6 +1,8 @@
 #include <SDL3/SDL_stdinc.h>
 #include "NET/netonline.hpp"
 #include "NET/netgamelan.hpp"
+#include "NET/netmatch.hpp"
+#include "NET/netrelay.hpp"
 extern "C"
 {
 #include "GAM/Specif/PC/LoadGame.h"
@@ -52,11 +54,13 @@ CLanService::CLanService(void) : m_iPort(0xA028)
     NET_fn_poGetOptions()->fn_vSetAddress(a129_cAddress);
     NET_fn_iLanSetGameFound(NET_fn_vLanGameFound);
     m_bAnnounced = false;
+    NET_fn_vStartOnline(a129_cAddress);
 }
 
 /* 0x0049F4B0 */
 CLanService::~CLanService()
 {
+    NET_fn_vStopOnline();
     fn_iStopAnnouncing();
     NET_fn_iLanUpdate();
     NET_fn_iLanClose();
@@ -103,13 +107,19 @@ void CLanService::fn_vRemoveGame(CLanGame *po_Game)
 void CLanService::fv_vUpdate(void)
 {
     NET_fn_iLanUpdate();
+    NET_fn_vUpdateOnline(this);
     if (NET_g_poSession == NULL && !m_oAddresses.empty() && NET_fn_ulGetTicks() - m_ulTimeAsked > 10000)
         fn_vAskAddresses();
     if (m_bAnnounced)
         NET_fn_iLanSetNbPlayers(NET_fn_lGetNumberOfPlayers());
+
+    CLanGame *po_Joined = NET_g_poSession != NULL ? fn_poFindGame(m_oJoined.c_str()) : NULL;
+
+    if (po_Joined != NULL && fn_bIsFar(po_Joined))
+        po_Joined->m_iNbPlayers = NET_fn_lGetNumberOfPlayers();     /* Arena starts its level with that many */
     for (CNetVector<CLanGame *>::iterator oIt = m_oGames.begin(); oIt != m_oGames.end(); ++oIt)
     {
-        if (NET_fn_ulGetTicks() - (*oIt)->m_ulTimeHeard > 30000)
+        if (NET_fn_ulGetTicks() - (*oIt)->m_ulTimeHeard > 30000 && *oIt != po_Joined)
         {
             fn_vRemoveGame(*oIt);
             break;
@@ -224,7 +234,24 @@ void CLanService::fn_vSendParameters(void)
     {
         NET_fn_iLanSetGame(m_oGameName.c_str(), m_oSessionName.c_str(), m_oParametersText.c_str(), m_iNbMaxPlayers, 0);
         NET_fn_iLanSendGame();
+        if (NET_g_poMatchServerPort != NULL)
+            NET_g_poMatchServerPort->fn_vSendSettings();
     }
+}
+
+/* a game of the server, or of an address in the settings: nothing that its host announces comes here by itself */
+bool CLanService::fn_bIsFar(CLanGame *po_Game)
+{
+    return po_Game->m_iPort == 0 || m_oAddresses.find(po_Game->m_oAddress.c_str()) != tdNetString::npos;
+}
+
+/* from the host of the session: what it announces does not reach who is in another network */
+void CLanService::fn_vSetJoinedParameters(const char *szParameters)
+{
+    CLanGame *po_Game = fn_poFindGame(m_oJoined.c_str());
+
+    if (po_Game != NULL)
+        po_Game->m_oParameters = szParameters;
 }
 
 /* 0x0049FCB0 */

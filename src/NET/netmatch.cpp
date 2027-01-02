@@ -1,6 +1,7 @@
 #include "NET/netmatch.hpp"
 
 CMatchPort *NET_g_poMatchPort = NULL;
+CMatchServerPort *NET_g_poMatchServerPort = NULL;
 bool NET_g_bPlayerValues = false;
 
 CMatchPort::CMatchPort(void) : m_bEveryoneReady(false), m_bResultsReported(false)
@@ -93,6 +94,14 @@ void CMatchPort::fv_vReceive(CBitReader *po_Bits)
                 m_poSession->fv_poGetClient(ulClient)->fn_vSetNumbers(ulClient, ulNumber);
         }
         break;
+    case NET_eMatchSettings:
+        {
+            char szSettings[NET_C_iMaxSettings];
+
+            if (NET_fn_uiReadText(po_Bits, szSettings, sizeof(szSettings), 16) != 0 && NET_g_poService != NULL && NET_fn_lGetMode() == 3)
+                ((CLanService *)NET_g_poService)->fn_vSetJoinedParameters(szSettings);
+        }
+        break;
     }
 }
 
@@ -128,6 +137,39 @@ void CMatchServerPort::fn_vSendNumbers(void)
         po_Bits->fn_vWrite(wClient == -1 ? 0 : wClient, 32);
     }
     fn_vSendReliableTo(0, po_Bits);
+}
+
+CMatchServerPort::CMatchServerPort(CSlotServerPort *po_Slots) : m_poSlots(po_Slots)
+{
+    NET_g_poMatchServerPort = this;
+}
+
+CMatchServerPort::~CMatchServerPort()
+{
+    NET_g_poMatchServerPort = NULL;
+}
+
+/* to the players in other networks */
+void CMatchServerPort::fn_vSendSettings(void)
+{
+    if (NET_g_poService == NULL || NET_fn_lGetMode() != 3)
+        return;
+
+    const tdNetString &r_oSettings = ((CLanService *)NET_g_poService)->m_oParametersText;
+
+    if (r_oSettings.size() == 0 || r_oSettings.size() >= NET_C_iMaxSettings)
+        return;
+    for (CNetMap<unsigned int, CMatchClient *>::iterator oIt = m_oClients.begin(); oIt != m_oClients.end(); ++oIt)
+    {
+        if ((*oIt).second->m_bFar)
+        {
+            CBitWriter *po_Bits = new CBitWriter(NET_C_ulNbBitsMatchMessage + 16 + 8 * r_oSettings.size());
+
+            po_Bits->fn_vWrite(NET_eMatchSettings, NET_C_ulNbBitsMatchMessage);
+            NET_fn_vWriteText(po_Bits, r_oSettings.c_str(), 16);
+            fn_vSendReliableTo((*oIt).first, po_Bits);
+        }
+    }
 }
 
 /* Rayman Arena, 0x0056EA60 */
@@ -166,6 +208,10 @@ void CMatchServerPort::fv_vReceive(unsigned int ulPlayer, CBitReader *po_Bits)
         break;
     case NET_eMatchShareNumbers:
         fn_vSendNumbers();
+        break;
+    case NET_eMatchSettings:
+        fn_poGetClient(ulPlayer)->m_bFar = true;
+        fn_vSendSettings();
         break;
     }
 }
