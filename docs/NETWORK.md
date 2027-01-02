@@ -109,6 +109,8 @@ Read in its data (`MenuBin/fix.lvl` for the texts, `menu.lvl` for the scripts) a
 - "Create or join session": a list with "Session", "Map name", "Mode", "Nb players", and "Create", "Join", "Refresh".
 - "Create": "Enter Session Name", then mode, level and settings, then "Launch". The settings go to the others as named values:
   `MapName`, `GameMode`, `ModeOfPlay`, `MatchTime`, `MatchPoints`, `MatchWeapons`, `LapNumber`, `BonusMode`, `KillTime`, `NbPlayer`, `Start`.
+  The list takes them only to its own network, so in the port a player who found the game by the relay or by `LanAddresses` asks for them in the session
+  (channel 4, `NET_eMatchSettings`), and then gets them there at each change. `NbPlayer`, with which the level starts, is then the number of players in the session.
 - "Waiting for other players": four players, each "Loading ...", "Ready to play" or "Not connected !". "ESC = Cancel & Back".
 
 The battle levels have the texts of a network game too ("Waiting for Connection ...", "There are not enough connected players to play",
@@ -128,7 +130,7 @@ Rayman M's original has no way into a LAN game from its menus (above), so this m
 ## Threads and clocks
 
 A LAN game has no thread of its own: all sockets are non-blocking and are read from the engine's frame. Only the online ping
-(`netgameping`) starts one.
+(`netgameping`) starts one, and the relay (`netrelay`), which the harness never has unless asked for.
 
 | Clock | Used for |
 |---|---|
@@ -289,7 +291,45 @@ From there on a match is the same as on a LAN: TCP and UDP to the host, login 0x
 - The match itself needs only an address and a port. What is missing over the internet is a list of games and a way through the routers.
   With the host's public address in `LanAddresses` the port plays over the internet without any server, if the host's router passes on three
   ports: UDP 41000, TCP 41500, UDP 41501 (tested between made routers, `tools/lantest.sh`; `docs/DEVIATIONS.md`, row 34).
-- Without open ports a relay is needed: one server both sides connect to, which passes TCP and UDP on, with a list of games. It can speak the LAN list's messages and needs none of the login above.
+- Without open ports a relay is needed, which the port has: next section.
+
+## The relay
+
+With `OnlineServer=NAME`, `NAME:PORT`, `ADDRESS` or `[ADDRESS]:PORT` in `Ubi.ini` games are also played through a server (`tools/server`). Both sides only connect
+outwards, so no router has to be changed. The library stays as it is and knows only IPv4: `NET/netrelay.cpp`, a thread of its own, stands between it and the
+server. To the host's game it is a player on the same computer, to a player's game a host there (TCP port n, UDP n + 1); the server may be reached by IPv6.
+The games of the server stand in the LAN list, with a code of six letters as address and port 0, asked for every 3 s. The thread
+lives as long as the network mode 3.
+
+**Encryption** (`NET/netcrypt.c`, Monocypher). Every connection begins with `Noise_NX_25519_ChaChaPoly_BLAKE2b` (noiseprotocol.org), the first 5 bytes `RMON` and the version as
+prologue: new keys each time, so that a key stolen later opens nothing recorded before. The server proves that it has its lasting key. The player keeps that key in
+`OnlineServer` at the first contact and from then on takes no other. At the first contact alone somebody in between could pass for the server, unless the key was
+written there by hand. The server opens and seals again what it passes on: nobody on the way can read or change it, but the server could.
+
+| By TCP | |
+|---|---|
+| player, first | `RMON\2`, 32 bytes |
+| server | `RMON\2`, 96 bytes; another version: only the 5 bytes of its own, then the end |
+| then each message | size (2 bytes, high first), sealed data (up to 1400 + 16). The number of the message is the nonce: nothing can be left out, repeated or moved |
+
+A message is a line (names and settings with %XX) until a link begins:
+
+| To the server | Answer |
+|---|---|
+| `HELLO M` or `A`, the edition | `OK` |
+| `LIST` | `GAME code name players max settings` for each game of the edition, `END`; `WAIT` within a second of the last |
+| `HOST name players max settings` | `GAME code`; the game is in the list until this connection ends |
+| `UPDATE players max settings`, at a change and every 30 s | |
+| `JOIN code` | `LINK token`, and the host gets `PLAYER token` with another one; `NONE` |
+| `LINK token`, in place of `HELLO`, each side on a new connection | `OK id key key` when both are there; then messages are the bytes of the library's TCP |
+
+By UDP: id (8 bytes), number (8 bytes, low first), sealed data, with the keys of the `OK`. What is not sealed right gets no answer and changes nothing; what comes twice or
+more than 64 numbers late is dropped. The server sends to the address of the newest right packet, so a router may change the port. An empty packet every 5 s
+keeps the way open. 32 bytes more than the library's packet.
+
+**Delay.** The own player never waits for the server: each game moves its own at once, as in a LAN. What comes through the server is later by the way there and on to
+the other, and nothing collects packets on it: TCP is without its bundling, and the thread has a higher priority than the game, for it mostly waits. In a race on one
+computer a packet stayed (median) 0.16 ms in the sending player's thread, 0.20 ms in the server and 0.27 ms in the receiving one, opening and sealing included.
 
 ## Session packets
 

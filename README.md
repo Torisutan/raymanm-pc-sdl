@@ -29,6 +29,7 @@ Both games can be played from the menu to the end of a race or battle, alone, on
 - Window, input, gamepads (also plugged in later), force feedback, files and sound through SDL3
 - Linux, macOS and 64-bit: the same game to the last bit there too; Linux not yet tried with a graphics card and sound, macOS not with
   sound and input
+- Games over the internet through a server of your own ([tools/server](tools/server/README.md)), encrypted, without changes in the routers; none is set
 - LAN play from the main menu of both games, between all these systems (who opens the game must allow it in the firewall of Windows)
 - One renderer on SDL_GPU (Direct3D 12, Vulkan or Metal) in place of Direct3D 8
 - Widescreen and any resolution; the interface keeps its 4:3 shape
@@ -42,7 +43,7 @@ Both games can be played from the menu to the end of a race or battle, alone, on
 
 **Not tested yet:** three and four players with real gamepads, full screen on macOS and by eye on Windows, a real screen above 70 Hz, LAN games of four players on four computers, a race over the real internet.
 
-**Planned:** online play through a server, a modern renderer beside the original look, the Wii (its renderer runs in an emulator: [docs/CONSOLES.md](docs/CONSOLES.md)).
+**Planned:** a modern renderer beside the original look, the Wii (its renderer runs in an emulator: [docs/CONSOLES.md](docs/CONSOLES.md)).
 
 Details and state: [docs/PLAN.md](docs/PLAN.md).
 

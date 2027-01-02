@@ -105,6 +105,7 @@ wrong place shows only in a build with the sanitizers (gcc on Linux, `-fsanitize
 the online service. Objects made while playing are not made there: that needs a level.
 
     tools/lantest.sh build/linux-gcc/nettest
+    RMSERVER=./rmserver tools/lantest.sh build/linux-gcc/nettest      # also through the server (tools/server), which python3 -I tools/servertest.py ./rmserver tests alone
 
 (Linux, half a minute, without root) hosts, finds and joins LAN games between made computers with several networks: two networks in
 common behind one where nobody is, the same with a firewall like that of Windows before the player, a router between them, and each player behind a router that hides the address, as on the internet. With the game as a second argument

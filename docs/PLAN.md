@@ -260,10 +260,12 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ### Phase 8: online
 - [x] map of the Ubi.com login, lobby and arena protocol (`docs/NETWORK.md`, "The online service")
-- [ ] decision with the user: existing emulator (`ubi-gs`, `ubisoft_gameservice`), own small lobby/relay, or both
+- [x] decision with the user: a small server of our own with a list and a relay (2027-01-02), all traffic encrypted
 - [x] games over the internet by address, without a server: request and answer of the list go by the address a packet came from, not by the private one written in it
       (`docs/DEVIATIONS.md`, row 34); two whole races between made networks, each behind its router, give the lines of the baseline (`tools/lantest.sh`)
-- [ ] configurable server address; no default server without the user's decision
+- [x] configurable server address (`OnlineServer` in `Ubi.ini`); empty in every release (user, 2027-01-02)
+- [x] server (`tools/server`), encryption (`NET/netcrypt.c`) and the game's side (`NET/netrelay.cpp`): whole races between made networks whose routers let nothing in give the lines of
+      the baseline, over IPv4 and IPv6 (`RMSERVER=.. tools/lantest.sh`)
 - [ ] proof: a race between two networks
 
 ### Phase 9: consoles
@@ -290,13 +292,15 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - **Question to the user, step 4 of the renderer:** what is the modern renderer to show (sharper only: smoothed edges, better texture filtering, light per
   pixel; or new effects such as real shadows), and is it chosen in `Ubi.ini` beside the original look? The latter changes decision 3 (one renderer
   for each system). It waits for the answer.
-- **Question to the user, Phase 8:** which server? The map shows that the shipped games never log in themselves: Ubi's own program did, and handed the match to the game. So an
-  emulator of the service (`ubi-gs`, `ubisoft_gameservice`) helps only with that program. Recommended: a small relay of our own with a list of games, for players who cannot open ports; its address in `Ubi.ini`, none by default.
+- **Online (user, 2027-01-02):** a server of our own, its name in `Ubi.ini`, IPv6 and IPv4, everything encrypted. Server, encryption and the game's side are built and tested between made
+  networks on one computer and on Windows, Linux, macOS (built, network test) and the Raspberry Pi (the server). On slow lines (50 ms and up to 10 more each way, 2 % lost) races and battles through it reach their ends.
+  Not tried: the real internet. The server can read what it
+  passes on; only the way to it is closed to others. The published program names no server (user): `OnlineServer` is empty until a player writes one.
 - **Release v0.2.0 (user, 2027-01-02: "when its all done, release"):** the same systems as v0.1.1, with the unused content and new pictures in the README.
 - **Release v0.1.1 (user, 2027-01-01: "everything that builds and runs"):** Windows x64 and x86, Linux x64, x86, arm64 and armhf, macOS x64 (`tools/release/unix.sh`, `tools/package.py`). Not in it:
   the Wii (no sound, input and files yet) and macOS for Apple's processors (no such computer to run it on).
 - **Release v0.1.0 (user, 2027-01-01):** for Windows, 32 and 64 bit, built by `tools/package.py` (`docs/TESTING.md`), published on GitHub with the source of FFmpeg beside it.
-- **Next:** reports about the release; then what the user chooses: the modern renderer, the server (both questions above) or the Wii, paused with its renderer done (`docs/CONSOLES.md`).
+- **Next:** reports about the release; then what the user chooses: the modern renderer (question above), a race over the internet (a server has to run first) or the Wii, paused with its renderer done (`docs/CONSOLES.md`).
   RecompLauncher reads `recomplauncher.json` only from a release. Its catalog lists a game after the owner has submitted it there.
 - **Done, and what was not tried:** the delay between input and picture is down from three pictures to one or less (`docs/DEVIATIONS.md`, row 35). A race over the real internet was not tried. LAN games between computers of 60, 30 and 20 frames a second end on the podium on both sides. The size of the picture and `Interpolation` are set in `Ubi.ini` only, as the setup program did before: the front end has no page for them. A gamepad plugged in during a level works at once (scenario `race-pad`; before, only from the next level on). Widescreen and pictures between the frames are done (`docs/DEVIATIONS.md`, rows 31 to 33): no line of the baselines moved. Not looked at: full screen on Windows and macOS, a video on a wide screen, the pictures between frames on a real fast screen (measured on an invisible one of 144 Hz). The vertices stay on the card and the original's known bugs are repaired (rows 104 to 109), none of which moved a line of the baselines. Phase 6 is done, macOS on Intel included; sound, videos and input on Linux and macOS have only been compiled and run silently, not tried by hand. Phase 5 is done: a host on 32-bit ARM Linux and a client on Windows, on two computers, give the baseline's lines in
   `lan`, `lan-finish` and `lan-client`. On slow lines (up to 400 ms, 10 % lost) a race of two

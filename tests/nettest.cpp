@@ -1375,7 +1375,7 @@ static int fn_iLan(bool bHost, int lNbPlayers)
 {
     char          a256_c[256];
     unsigned int  ulEnd = NET_fn_ulGetTicks() + (bHost ? 10000 : 5000);
-    int           lNbGames, lGame, lJoined = 0;
+    int           lNbGames, lGame, lJoined = 0, lOnline = 0;
 
     FIL_fn_vInitUserFolder("RaymanM");
     NET_fn_vSetMode(3);
@@ -1396,8 +1396,12 @@ static int fn_iLan(bool bHost, int lNbPlayers)
             lNbGames = NET_fn_lGetNumberOfGames();
             printf("%d games:", lNbGames);
             for (lGame = 0; lGame < lNbGames; lGame++)
+            {
                 printf(" %s", NET_fn_lGetGameParameter(lGame, (char *)"IP", a256_c) ? a256_c : "?");
-            lJoined = NET_fn_lJoinGame(0);
+                if (strchr(a256_c, '.') == NULL)        /* that of a server has a code instead of an address */
+                    lOnline = lGame;
+            }
+            lJoined = NET_fn_lJoinGame(lOnline);
             printf(", joined: %d", lJoined);
             if (!lJoined)
                 break;

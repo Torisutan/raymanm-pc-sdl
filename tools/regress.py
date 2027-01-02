@@ -172,7 +172,8 @@ def used(p):
 
 def run(exe, scen, k, shots, frames=0, line="", far=None, step=1):
     """step: a frame only every step/60 s, in a LAN game
-    far: the other instances are on another computer (farlan.py), its address or "" for the one that is asked"""
+    far: the other instances are on another computer (farlan.py), its address, or "" for the one that is asked;
+    OnlineServer=NAME on all of them: by way of a server"""
     net = re.fullmatch(r"(.+)-(\d)", scen)
     net = net if net and scen in lan(net[1]) else None
     names = [scen[6:]] if scen.startswith("level-") else sweep()[scen] if scen.startswith("levels-") else []
@@ -185,7 +186,7 @@ def run(exe, scen, k, shots, frames=0, line="", far=None, step=1):
     if far:
         ini = os.path.join(d, "UbiSoft", "Ubi.ini")
         s = open(ini).read()
-        open(ini, "w").write(s.replace("Adapter=0", "Adapter=0\nLanAddresses=" + far))
+        open(ini, "w").write(s.replace("Adapter=0", "Adapter=0\n" + (far if "=" in far else "LanAddresses=" + far)))
     if MACOS:
         e["SDL_MAC_BACKGROUND_APP"] = "1"  # no icon in the dock, and the focus stays where it is
     if line:

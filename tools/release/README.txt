@@ -28,6 +28,11 @@ Windows asks once whether the program may use the network. Whoever opens the gam
 (private or public), or nobody can join. By hand: UDP 41000, TCP 41500 and UDP 41501.
 If a game does not appear in the list, name the address of the computer that opened it in Ubi.ini: LanAddresses=192.0.2.10
 
+GAMES OVER THE INTERNET
+They need a server that somebody runs (tools/server in the source); none is set. Everybody writes its name into Ubi.ini: OnlineServer=games.example.org
+Then its games are in the list of LAN games, and a LAN game opened on this computer is in its list too. Nothing has to be changed in a router.
+The data are encrypted on the way. The game notes the server's key behind its name; if "its key has changed" appears, ask who runs the server.
+
 NOT TESTED YET
 Full screen on many kinds of computers, screens above 70 Hz, LAN games with four players on four computers.
 Errors: https://github.com/Torisutan/raymanm-pc-sdl/issues
